@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class m7f implements sy7 {
-    public static final m7f a = new m7f();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class m7f {
+    public static c1a a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new c1a();
+            }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new c1a(hashMap);
         }
-        throw null;
+        ClassLoader classLoader = c1a.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
+            xpb.d("Invalid bundle passed as restored state");
+            return null;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = parcelableArrayList.size();
+        for (int i = 0; i < size; i++) {
+            Object obj = parcelableArrayList.get(i);
+            obj.getClass();
+            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+        }
+        return new c1a(linkedHashMap);
     }
 }

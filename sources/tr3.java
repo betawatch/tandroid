@@ -1,70 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class tr3 extends y1 {
-    public final /* synthetic */ byte a;
-    public final ql0 b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public tr3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new wvb();
-                break;
-            default:
-                this.b = new sr3();
-                break;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class tr3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final iwb c;
+    public final hwb d;
+
+    public tr3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        iwb P0 = jwb.P0(jwb.q0(themeSettings));
+        this.c = P0;
+        P0.getClass();
+        hwb hwbVar = new hwb();
+        iwb.g(hwbVar, themeSettings);
+        hwbVar.b = P0;
+        this.d = hwbVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
+            this.id = -2147483648L;
+            this.dc_id = TLObject.FLAG_31;
+            return;
         }
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
-    }
-
-    @Override // y1
-    public final boolean b(ql0 ql0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(ql0Var);
-        }
-    }
-
-    @Override // y1
-    public final ql0 e() {
-        byte b = this.a;
-        ql0 ql0Var = this.b;
-        switch (b) {
-            case 0:
-                return (sr3) ql0Var;
-            default:
-                return (wvb) ql0Var;
-        }
-    }
-
-    @Override // y1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override // y1
-    public final qm2 h(xr3 xr3Var) {
-        switch (this.a) {
-            case 0:
-                return qm2.a(xr3Var.b);
-            default:
-                return null;
-        }
-    }
-
-    private final void i(CharSequence charSequence) {
+        TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+        this.b = document;
+        this.id = document.id;
+        this.access_hash = document.access_hash;
+        this.file_reference = document.file_reference;
+        this.user_id = document.user_id;
+        this.date = document.date;
+        this.file_name = document.file_name;
+        this.mime_type = document.mime_type;
+        this.size = document.size;
+        this.thumbs = document.thumbs;
+        this.version = document.version;
+        this.dc_id = document.dc_id;
+        this.key = document.key;
+        this.iv = document.iv;
+        this.attributes = document.attributes;
     }
 }

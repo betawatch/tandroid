@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ohe implements sy7 {
-    public static final ohe a = new ohe();
+public enum ohe {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(o8e.class),
+    s(Integer.class),
+    w(Object.class);
+
+    public final Class a;
 
     static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
+        o8e o8eVar = o8e.c;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    ohe(Class cls) {
+        this.a = cls;
     }
 }

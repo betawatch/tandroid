@@ -2,7 +2,7 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class yb0 {
     public final int a;
@@ -18,7 +18,7 @@ public final class yb0 {
         String str3 = Build.PRODUCT;
         this.a = i;
         if (str == null) {
-            c9d.i("Null model");
+            t8d.i("Null model");
             throw null;
         }
         this.b = i2;
@@ -27,13 +27,13 @@ public final class yb0 {
         this.e = z;
         this.f = i3;
         if (str2 == null) {
-            c9d.i("Null manufacturer");
+            t8d.i("Null manufacturer");
             throw null;
         }
         if (str3 != null) {
             return;
         }
-        c9d.i("Null modelClass");
+        t8d.i("Null modelClass");
         throw null;
     }
 
@@ -86,6 +86,6 @@ public final class yb0 {
         sb.append(", manufacturer=");
         sb.append(Build.MANUFACTURER);
         sb.append(", modelClass=");
-        return k10.k(sb, Build.PRODUCT, "}");
+        return j10.k(sb, Build.PRODUCT, "}");
     }
 }

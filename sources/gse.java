@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class gse {
-    public static final void a(gc1 gc1Var, gz2 gz2Var, boolean z) {
-        Object r = gc1Var.r();
-        Throwable f = gc1Var.f(r);
-        Object cm9Var = f != null ? new cm9(f) : gc1Var.g(r);
-        if (!z) {
-            gz2Var.resumeWith(cm9Var);
-            return;
+public final class gse implements fy7 {
+    public static final gse a = new gse();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        gz2Var.getClass();
-        ir3 ir3Var = (ir3) gz2Var;
-        hz2 hz2Var = ir3Var.e;
-        Object obj = ir3Var.h;
-        tz2 context = hz2Var.getContext();
-        Object c = jrd.c(context, obj);
-        ohc c2 = c != jrd.a ? cne.c(hz2Var, context, c) : null;
-        try {
-            hz2Var.resumeWith(cm9Var);
-            if (c2 == null || c2.S()) {
-                jrd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                jrd.a(context, c);
-            }
-            throw th;
-        }
+        throw null;
     }
 }

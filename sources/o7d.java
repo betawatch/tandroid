@@ -1,532 +1,594 @@
 // default package
 
-import android.os.AsyncTask;
-import java.net.URLDecoder;
-import java.net.URLEncoder;
+import android.net.Uri;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import j$.util.concurrent.atomic.DesugarAtomicInteger;
+import java.net.IDN;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
-import java.util.regex.Matcher;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class o7d extends AsyncTask {
-    public static final /* synthetic */ int f = 0;
-    public final String a;
-    public final CountDownLatch b = new CountDownLatch(1);
-    public final String[] c = new String[2];
-    public String d;
-    public final /* synthetic */ p7d e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class o7d implements qr4 {
+    public static o7d A;
+    public static final Object y = new Object();
+    public static o7d z;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final ServerSocket i;
+    public WebView o;
+    public r06 p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public i7d x;
+    public final Object a = new Object();
+    public final ExecutorService j = Executors.newCachedThreadPool();
+    public final ExecutorService k = Executors.newSingleThreadExecutor();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final HashMap m = new HashMap();
+    public final ArrayDeque n = new ArrayDeque();
 
-    public o7d(p7d p7dVar, String str) {
-        this.e = p7dVar;
-        this.a = str;
+    public o7d(op9 op9Var, String str, byte[] bArr) {
+        this.b = (String) op9Var.d;
+        String str2 = (String) op9Var.b;
+        this.c = str2;
+        String str3 = (String) op9Var.c;
+        String y2 = str3.isEmpty() ? "/" : ah4.y("/", str3, "/");
+        this.d = y2;
+        this.e = str;
+        String concat = "https://".concat(str2);
+        this.f = concat;
+        byte[] bArr2 = new byte[32];
+        new SecureRandom().nextBytes(bArr2);
+        String encodeToString = Base64.encodeToString(bArr2, 11);
+        this.h = encodeToString;
+        String concat2 = str3.isEmpty() ? "tdesktop-web-proxy-bridge-v1\n".concat(str2) : ah4.q("tdesktop-web-proxy-bridge-v2\n", str2, "\n", str3);
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(bArr, "HmacSHA256"));
+        StringBuilder l = gwb.l(concat, y2, "?bridge=", Base64.encodeToString(mac.doFinal(concat2.getBytes(StandardCharsets.UTF_8)), 11), "#android=");
+        l.append(encodeToString);
+        this.g = l.toString();
+        this.i = new ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x023e, code lost:
-    
-        r2 = r24.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x0242, code lost:
-    
-        if (r2[r19] != null) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:124:0x0244, code lost:
-    
-        if (r10 == null) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:125:0x0246, code lost:
-    
-        r2[r19] = r10;
-        r2[1] = "other";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:126:0x024e, code lost:
-    
-        r2 = r2[r19];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:127:0x0250, code lost:
-    
-        if (r2 == null) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:128:0x0252, code lost:
-    
-        if (r0 != 0) goto L106;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:130:0x0258, code lost:
-    
-        if (r2.contains("/s/") == false) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x025a, code lost:
-    
-        if (r4 == null) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:132:0x025c, code lost:
-    
-        r0 = r24.c[r19].indexOf("/s/");
-        r2 = r24.c[r19].indexOf(47, r0 + 10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x0271, code lost:
-    
-        if (r0 == (-1)) goto L166;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x0273, code lost:
-    
-        if (r2 != (-1)) goto L111;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x0275, code lost:
-    
-        r2 = r24.c[r19].length();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:136:0x027d, code lost:
-    
-        r24.d = r24.c[r19].substring(r0, r2);
-        r0 = p7d.v0.matcher(r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:137:0x0291, code lost:
-    
-        if (r0.find() == false) goto L121;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x02b1, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:139:0x02b2, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:140:0x02b3, code lost:
-    
-        if (r0 != null) goto L124;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:141:0x02b5, code lost:
-    
-        r2 = p7d.B0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:142:0x02bf, code lost:
-    
-        if (r2.find() != false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:143:0x02c1, code lost:
-    
-        r2 = r2.group(r3) + r2.group(2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:144:0x02db, code lost:
-    
-        r5 = r19;
-        r3 = org.telegram.messenger.a.b.getSharedPreferences("youtubecode", r5);
-        r6 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:145:0x02e8, code lost:
-    
-        if (r2 != null) goto L130;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:146:0x02ea, code lost:
-    
-        r7 = r3.getString(r2, null);
-        r8 = r3.getString(r2.concat("n"), null);
-        r6 = r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:147:0x02f9, code lost:
-    
-        if (r6 == null) goto L133;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:149:0x0301, code lost:
-    
-        if (r0.startsWith("//") != false) goto L135;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:150:0x0303, code lost:
-    
-        r0 = "https:".concat(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:151:0x0318, code lost:
-    
-        r24.e.getClass();
-        r7 = null;
-        r0 = p7d.c(r24, r0, null, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:152:0x0327, code lost:
-    
-        if (isCancelled() == false) goto L141;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x0329, code lost:
-    
-        if (r0 != null) goto L142;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:154:0x032b, code lost:
-    
-        r10 = p7d.w0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:155:0x0335, code lost:
-    
-        if (r10.find() != false) goto L144;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:156:0x0337, code lost:
-    
-        r8 = r10.group(1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:157:0x034c, code lost:
-    
-        if (r8 != null) goto L175;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:159:0x034e, code lost:
-    
-        r6 = new uga(r0).v(r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:160:0x035b, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r6) == false) goto L151;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:162:0x035f, code lost:
-    
-        r3.edit().putString(r2, r6).putString(r2 + "n", r8).commit();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:164:0x037e, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:165:0x037f, code lost:
-    
-        mf4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:166:0x033c, code lost:
-    
-        r10 = p7d.x0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:167:0x0346, code lost:
-    
-        if (r10.find() != false) goto L147;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:168:0x0348, code lost:
-    
-        r8 = r10.group(1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:170:0x0389, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r6) == false) goto L159;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:173:0x03ae, code lost:
-    
-        bm.f3(new w6d(r24, r6 + r8 + "('" + r24.d.substring(3) + "');", 2));
-        r24.b.await();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x03d1, code lost:
-    
-        if (isCancelled() == false) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:178:?, code lost:
-    
-        return r24.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:180:0x03bd, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x03be, code lost:
-    
-        r3 = 1;
-        mf4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:182:0x03c9, code lost:
-    
-        r5 = r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:183:0x03c3, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:185:0x03d9, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x0310, code lost:
-    
-        if (r0.startsWith("/") != false) goto L138;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:188:0x0312, code lost:
-    
-        r0 = "https://www.youtube.com".concat(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:189:0x0384, code lost:
-    
-        r7 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:190:0x02f8, code lost:
-    
-        r8 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:191:0x02da, code lost:
-    
-        r2 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:192:0x03c5, code lost:
-    
-        r7 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:194:0x0293, code lost:
-    
-        r0 = new org.json.JSONTokener(r0.group(1)).nextValue();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x02a3, code lost:
-    
-        if ((r0 instanceof java.lang.String) == false) goto L117;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:196:0x02a5, code lost:
-    
-        r0 = (java.lang.String) r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x02a9, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:199:0x02a8, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:200:0x02ab, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x02ac, code lost:
-    
-        r3 = 1;
-        mf4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x03c7, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:203:0x03cb, code lost:
-    
-        r7 = null;
-        r5 = r0;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x03d3 A[ADDED_TO_REGION] */
-    /* JADX WARN: Type inference failed for: r16v0 */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v3, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r16v4 */
-    /* JADX WARN: Type inference failed for: r16v5 */
-    /* JADX WARN: Type inference failed for: r3v42, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v14, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v28 */
-    /* JADX WARN: Type inference failed for: r5v29 */
-    @Override // android.os.AsyncTask
+    public static byte[] f(String str) {
+        byte[] bArr;
+        if (str == null) {
+            return null;
+        }
+        String trim = str.trim();
+        if ((trim.length() == 32 || trim.length() == 34) && trim.matches("[0-9a-fA-F]+")) {
+            int length = trim.length() / 2;
+            bArr = new byte[length];
+            for (int i = 0; i < length; i++) {
+                int i2 = i << 1;
+                bArr[i] = (byte) Integer.parseInt(trim.substring(i2, i2 + 2), 16);
+            }
+        } else {
+            try {
+                bArr = Base64.decode(trim, 10);
+            } catch (Exception unused) {
+                return null;
+            }
+        }
+        if (bArr.length == 16 || (bArr.length == 17 && (bArr[0] & 255) == 221)) {
+            return bArr;
+        }
+        return null;
+    }
+
+    public static op9 k(String str) {
+        if (str == null) {
+            return null;
+        }
+        int indexOf = str.indexOf(47);
+        String l = l(indexOf >= 0 ? str.substring(0, indexOf) : str);
+        String substring = indexOf >= 0 ? str.substring(indexOf + 1) : "";
+        if (TextUtils.isEmpty(l) || substring.length() > 128) {
+            return null;
+        }
+        if (!substring.isEmpty()) {
+            for (String str2 : substring.split("/", -1)) {
+                if (str2.isEmpty() || !Character.isLetterOrDigit(str2.charAt(0))) {
+                    return null;
+                }
+                for (int i = 0; i < str2.length(); i++) {
+                    char charAt = str2.charAt(i);
+                    if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && !((charAt >= '0' && charAt <= '9') || charAt == '_' || charAt == '-'))) {
+                        return null;
+                    }
+                }
+            }
+        }
+        return new op9(l, substring);
+    }
+
+    public static String l(String str) {
+        if (str == null) {
+            return "";
+        }
+        String trim = str.trim();
+        if (trim.endsWith(".")) {
+            trim = ku2.m(1, 0, trim);
+        }
+        try {
+            String lowerCase = IDN.toASCII(trim, 2).toLowerCase(Locale.US);
+            if (lowerCase.length() <= 253 && lowerCase.indexOf(46) > 0 && !lowerCase.contains(":") && !lowerCase.matches("[0-9.]+")) {
+                for (String str2 : lowerCase.split("\\.", -1)) {
+                    if (str2.isEmpty() || str2.length() > 63 || str2.startsWith("-") || str2.endsWith("-")) {
+                        return "";
+                    }
+                }
+                return lowerCase;
+            }
+        } catch (Exception unused) {
+        }
+        return "";
+    }
+
+    public static int o(String str, String str2) {
+        boolean z2;
+        op9 k = k(str);
+        byte[] f = f(str2);
+        if (k != null && f != null) {
+            byte b = 1;
+            try {
+                z2 = a8d.a("WEB_MESSAGE_LISTENER");
+            } catch (Throwable th) {
+                lf4.g(th, true);
+                z2 = false;
+            }
+            if (z2) {
+                synchronized (y) {
+                    o7d o7dVar = z;
+                    if (o7dVar != null && !o7dVar.i.isClosed() && z.b.equals((String) k.d) && z.e.equals(str2)) {
+                        return z.i.getLocalPort();
+                    }
+                    o7d o7dVar2 = z;
+                    if (o7dVar2 != null) {
+                        o7dVar2.q();
+                        z = null;
+                    }
+                    try {
+                        o7d o7dVar3 = new o7d(k, str2, f);
+                        z = o7dVar3;
+                        ss ssVar = ss.f;
+                        if (ssVar != null) {
+                            ssVar.d.add(o7dVar3);
+                        }
+                        o7dVar3.j.execute(new l7d(o7dVar3, b));
+                        am.f3(new l7d(o7dVar3, (byte) 2));
+                        return z.i.getLocalPort();
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        o7d o7dVar4 = z;
+                        if (o7dVar4 != null) {
+                            o7dVar4.q();
+                            z = null;
+                        }
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    public static void p() {
+        synchronized (y) {
+            o7d o7dVar = z;
+            if (o7dVar != null) {
+                o7dVar.q();
+                z = null;
+            }
+        }
+    }
+
+    @Override // qr4
+    public final void b() {
+        am.f3(new l7d(this, (byte) 2));
+    }
+
+    public final void c() {
+        int andUpdate;
+        while (true) {
+            try {
+                Socket accept = this.i.accept();
+                accept.setTcpNoDelay(true);
+                synchronized (this.a) {
+                    if (this.u || this.m.size() >= 64) {
+                        try {
+                            accept.close();
+                        } catch (Exception unused) {
+                        }
+                    } else {
+                        while (true) {
+                            andUpdate = DesugarAtomicInteger.getAndUpdate(this.l, new m7d());
+                            if (andUpdate != 0 && !this.m.containsKey(Integer.valueOf(andUpdate))) {
+                                break;
+                            }
+                        }
+                        n7d n7dVar = new n7d(andUpdate, accept);
+                        this.m.put(Integer.valueOf(andUpdate), n7dVar);
+                        if (this.t) {
+                            n7dVar.e = true;
+                            n(1, andUpdate, null);
+                        }
+                        this.j.execute(new m6d(this, n7dVar, (byte) 3));
+                    }
+                }
+            } catch (Exception e) {
+                synchronized (this.a) {
+                    if (this.u) {
+                        return;
+                    }
+                    lf4.g(e, true);
+                    h();
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void d(n7d n7dVar, boolean z2) {
+        synchronized (this.a) {
+            if (this.m.get(Integer.valueOf(n7dVar.a)) != n7dVar) {
+                return;
+            }
+            this.m.remove(Integer.valueOf(n7dVar.a));
+            boolean z3 = z2 && this.t && n7dVar.e;
+            this.a.notifyAll();
+            try {
+                n7dVar.b.close();
+            } catch (Exception unused) {
+            }
+            if (z3) {
+                n(3, n7dVar.a, null);
+            }
+        }
+    }
+
+    public final void e() {
+        synchronized (this.a) {
+            if (this.u || this.o != null) {
+                return;
+            }
+            ss ssVar = ss.f;
+            if (ssVar != null) {
+                if (ssVar.a == 0) {
+                    this.v = true;
+                    return;
+                }
+            }
+            this.v = false;
+            g();
+            try {
+                WebView webView = new WebView(a.b);
+                this.o = webView;
+                this.q = a8d.a("WEB_MESSAGE_ARRAY_BUFFER");
+                this.r = false;
+                webView.setBackgroundColor(0);
+                WebSettings settings = webView.getSettings();
+                settings.setJavaScriptEnabled(true);
+                settings.setDomStorageEnabled(false);
+                settings.setDatabaseEnabled(false);
+                settings.setAllowFileAccess(false);
+                settings.setAllowContentAccess(false);
+                settings.setCacheMode(2);
+                settings.setJavaScriptCanOpenWindowsAutomatically(false);
+                settings.setSupportMultipleWindows(false);
+                settings.setGeolocationEnabled(false);
+                settings.setMediaPlaybackRequiresUserGesture(true);
+                settings.setMixedContentMode(1);
+                if (Build.VERSION.SDK_INT >= 26) {
+                    settings.setSafeBrowsingEnabled(true);
+                }
+                webView.setWebViewClient(new ov(this, (byte) 3));
+                HashSet hashSet = new HashSet();
+                hashSet.add(this.f);
+                x7d.a(webView, "TelegramWebProxy", hashSet, new cyb(this, (byte) 22));
+                webView.loadUrl(this.g);
+            } catch (Exception e) {
+                lf4.g(e, true);
+                h();
+            }
+        }
+    }
+
+    public final void g() {
+        WebView webView = this.o;
+        this.o = null;
+        this.p = null;
+        this.r = false;
+        if (webView != null) {
+            try {
+                webView.stopLoading();
+                webView.loadUrl("about:blank");
+                webView.removeAllViews();
+                webView.destroy();
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.a) {
+            if (this.u || this.v) {
+                return;
+            }
+            this.v = true;
+            int i = 0;
+            this.t = false;
+            this.p = null;
+            this.n.clear();
+            this.w = 0;
+            ArrayList arrayList = new ArrayList(this.m.values());
+            this.m.clear();
+            this.a.notifyAll();
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                try {
+                    ((n7d) obj).b.close();
+                } catch (Exception unused) {
+                }
+            }
+            am.f3(new l7d(this, (byte) 3));
+        }
+    }
+
+    public final void i(String str, r06 r06Var) {
+        o7d o7dVar;
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            String optString = jSONObject.optString("t");
+            if (!"tproxy-android-init".equals(optString) || jSONObject.optInt("v") != 1 || !this.h.equals(jSONObject.optString("nonce"))) {
+                if ("close".equals(optString) || "failed".equals(jSONObject.optString("state"))) {
+                    h();
+                    return;
+                }
+                return;
+            }
+            synchronized (this.a) {
+                try {
+                    if (this.u || this.p != null) {
+                        return;
+                    }
+                    this.p = r06Var;
+                    if (this.q) {
+                        this.r = true;
+                        n(16, 0, new byte[]{1});
+                        return;
+                    }
+                    WebView webView = this.o;
+                    nyc nycVar = new nyc(this, webView, r06Var, (byte) 11);
+                    am.g3(nycVar, 5000L);
+                    try {
+                        o7dVar = this;
+                    } catch (Exception e) {
+                        e = e;
+                        o7dVar = this;
+                    }
+                    try {
+                        webView.evaluateJavascript("(function(){\n'use strict';\ntry {\n var bridge=window.TelegramWebProxy;\n if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.onmessage!=='function')return false;\n var nativePost=bridge.postMessage;\n var receive=bridge.onmessage;\n var prefix='tproxy-base64:';\n var maxBytes=1048584;\n var maxChars=1398112;\n function post(value){\n  if(value instanceof ArrayBuffer){\n   if(value.byteLength>maxBytes)throw new Error('WEB proxy frame too large');\n   var bytes=new Uint8Array(value),parts=[];\n   for(var i=0;i<bytes.length;i+=8192){\n    parts.push(String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length))));\n   }\n   nativePost.call(bridge,prefix+btoa(parts.join('')));\n  }else nativePost.call(bridge,value);\n }\n function onmessage(event){\n  var data=event.data;\n  if(typeof data==='string'&&data.indexOf(prefix)===0){\n   try {\n    var encoded=data.substring(prefix.length);\n    if(encoded.length>maxChars)throw new Error('WEB proxy frame too large');\n    var binary=atob(encoded);\n    if(binary.length>maxBytes)throw new Error('WEB proxy frame too large');\n    var bytes=new Uint8Array(binary.length);\n    for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);\n    receive.call(bridge,{data:bytes.buffer});\n   }catch(error){nativePost.call(bridge,'{\"t\":\"close\"}');}\n  }else receive.call(bridge,event);\n }\n bridge.postMessage=post;\n bridge.onmessage=onmessage;\n return bridge.postMessage===post&&bridge.onmessage===onmessage;\n}catch(error){return false;}\n})()\n", new i6d(o7dVar, nycVar, webView, r06Var, (byte) 2));
+                    } catch (Exception e2) {
+                        e = e2;
+                        Exception exc = e;
+                        am.r(nycVar);
+                        lf4.g(exc, true);
+                        lf4.d("WEB proxy: Base64 bridge installation threw an exception; transport stopped");
+                        o7dVar.q();
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final boolean j(WebView webView) {
+        String url = webView.getUrl();
+        if (url == null) {
+            return false;
+        }
+        Uri parse = Uri.parse(url);
+        return "https".equalsIgnoreCase(parse.getScheme()) && this.c.equalsIgnoreCase(parse.getHost()) && parse.getUserInfo() == null && parse.getPort() == -1 && this.d.equals(parse.getPath());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0179 A[LOOP:0: B:2:0x0002->B:31:0x0179, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0175 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object doInBackground(Object[] objArr) {
-        int i;
-        int i2;
-        int i3;
-        String str;
-        int i4;
-        int i5;
-        p7d p7dVar = this.e;
-        String str2 = "https://www.youtube.com/embed/" + this.a;
-        p7dVar.getClass();
-        HashMap hashMap = null;
-        boolean z = true;
-        String c = p7d.c(this, str2, null, true);
-        if (!isCancelled()) {
-            String k = k10.k(new StringBuilder("video_id="), this.a, "&ps=default&gl=US&hl=en");
-            try {
-                StringBuilder sb = new StringBuilder();
-                sb.append(k);
-                sb.append("&eurl=");
-                sb.append(URLEncoder.encode("https://youtube.googleapis.com/v/" + this.a, "UTF-8"));
-                k = sb.toString();
-            } catch (Exception e) {
-                mf4.g(e, true);
+    public final void m(byte[] bArr) {
+        int i = 0;
+        while (i < bArr.length) {
+            if (bArr.length - i < 8) {
+                h();
+                return;
             }
-            if (c != null) {
-                Matcher matcher = p7d.u0.matcher(c);
-                if (matcher.find()) {
-                    StringBuilder l = k10.l(k, "&sts=");
-                    l.append(c.substring(matcher.start() + 6, matcher.end()));
-                    k = l.toString();
-                } else {
-                    k = k.concat("&sts=");
-                }
+            int i2 = bArr[i] & 255;
+            int i3 = ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+            long j = ((bArr[i + 4] & 255) << 24) | ((bArr[i + 5] & 255) << 16) | ((bArr[i + 6] & 255) << 8) | (bArr[i + 7] & 255);
+            int i4 = i + 8;
+            long j2 = i4 + j;
+            if (j > 1048576 || j2 > bArr.length) {
+                h();
+                return;
             }
-            this.c[1] = "dash";
-            String[] strArr = {"", "&el=leanback", "&el=embedded", "&el=detailpage", "&el=vevo"};
-            int i6 = 0;
-            String str3 = null;
-            int i7 = 0;
-            int i8 = 0;
-            while (true) {
-                int i9 = 2;
-                if (i8 >= 5) {
-                    i = i6;
-                    break;
-                }
-                p7d p7dVar2 = this.e;
-                StringBuilder l2 = k10.l("https://www.youtube.com/get_video_info?", k);
-                l2.append(strArr[i8]);
-                String sb2 = l2.toString();
-                p7dVar2.getClass();
-                String c2 = p7d.c(this, sb2, hashMap, z);
-                if (!isCancelled()) {
-                    if (c2 != null) {
-                        String[] split = c2.split("&");
-                        ?? r16 = hashMap;
-                        int i10 = i6;
-                        i2 = i10;
-                        i3 = i2;
-                        String str4 = str3;
-                        int i11 = i7;
-                        ?? r5 = z;
-                        while (i10 < split.length) {
-                            if (split[i10].startsWith("dashmpd")) {
-                                String[] split2 = split[i10].split("=");
-                                if (split2.length == i9) {
+            int i5 = (int) j;
+            byte[] bArr2 = new byte[i5];
+            System.arraycopy(bArr, i4, bArr2, 0, i5);
+            boolean z2 = true;
+            if (i3 != 0) {
+                synchronized (this.a) {
+                    n7d n7dVar = (n7d) this.m.get(Integer.valueOf(i3));
+                    if (n7dVar == null) {
+                        if (i2 != 2 && i2 != 4 && i2 != 3) {
+                            z2 = false;
+                        }
+                    } else if (i2 == 2) {
+                        if (i5 != 0) {
+                            synchronized (this.a) {
+                                long j3 = n7dVar.d;
+                                long j4 = i5;
+                                if (j3 >= j4) {
+                                    n7dVar.d = j3 - j4;
                                     try {
-                                        this.c[i6] = URLDecoder.decode(split2[r5], "UTF-8");
-                                    } catch (Exception e2) {
-                                        mf4.g(e2, r5);
-                                    }
-                                }
-                                i3 = r5;
-                                i4 = i6;
-                            } else {
-                                i4 = i6;
-                                if (split[i10].startsWith("url_encoded_fmt_stream_map")) {
-                                    String[] split3 = split[i10].split("=");
-                                    if (split3.length == i9) {
-                                        try {
-                                            String[] split4 = URLDecoder.decode(split3[r5], "UTF-8").split("[&,]");
-                                            i5 = r5;
-                                            int i12 = i4;
-                                            int i13 = i12;
-                                            String str5 = null;
-                                            while (true) {
-                                                try {
-                                                    if (i12 < split4.length) {
-                                                        String[] split5 = split4[i12].split("=");
-                                                        String[] strArr2 = split4;
-                                                        if (split5[i4].startsWith(TeXSymbolParser.TYPE_ATTR)) {
-                                                            if (URLDecoder.decode(split5[i5], "UTF-8").contains("video/mp4")) {
-                                                                i13 = i5;
-                                                            }
-                                                        } else if (split5[i4].startsWith("url")) {
-                                                            str5 = URLDecoder.decode(split5[i5], "UTF-8");
-                                                        } else if (split5[i4].startsWith("itag")) {
-                                                            i13 = i4;
-                                                            str5 = null;
-                                                        }
-                                                        if (i13 != 0 && str5 != null) {
-                                                            str4 = str5;
-                                                            break;
-                                                        }
-                                                        i12++;
-                                                        split4 = strArr2;
-                                                    }
-                                                } catch (Exception e3) {
-                                                    e = e3;
-                                                    mf4.g(e, i5);
-                                                    i10++;
-                                                    i6 = i4;
-                                                    r5 = 1;
-                                                    i9 = 2;
-                                                    r16 = r16;
-                                                }
+                                        n7dVar.b.getOutputStream().write(bArr2);
+                                        synchronized (this.a) {
+                                            if (this.m.get(Integer.valueOf(n7dVar.a)) == n7dVar) {
+                                                n7dVar.d += j4;
+                                                n(4, n7dVar.a, ByteBuffer.allocate(4).putInt(i5).array());
                                             }
-                                        } catch (Exception e4) {
-                                            e = e4;
-                                            i5 = r5;
                                         }
-                                    }
-                                } else if (split[i10].startsWith("use_cipher_signature")) {
-                                    String[] split6 = split[i10].split("=");
-                                    if (split6.length == 2 && split6[1].toLowerCase().equals("true")) {
-                                        i11 = 1;
-                                    }
-                                } else if (split[i10].startsWith("hlsvp")) {
-                                    String[] split7 = split[i10].split("=");
-                                    if (split7.length == 2) {
-                                        try {
-                                            r16 = URLDecoder.decode(split7[1], "UTF-8");
-                                        } catch (Exception e5) {
-                                            mf4.g(e5, true);
-                                        }
-                                    }
-                                } else if (split[i10].startsWith("livestream")) {
-                                    String[] split8 = split[i10].split("=");
-                                    if (split8.length == 2 && split8[1].toLowerCase().equals("1")) {
-                                        i2 = 1;
+                                    } catch (Exception unused) {
+                                        d(n7dVar, true);
                                     }
                                 }
                             }
-                            i10++;
-                            i6 = i4;
-                            r5 = 1;
-                            i9 = 2;
-                            r16 = r16;
                         }
-                        i = i6;
-                        i7 = i11;
-                        str3 = str4;
-                        str = r16;
-                    } else {
-                        i = i6;
-                        i2 = i;
-                        i3 = i2;
-                        str = null;
-                    }
-                    if (i2 != 0) {
-                        if (str == null || i7 != 0 || str.contains("/s/")) {
-                            break;
+                    } else if (i2 == 4 && i5 == 4) {
+                        long j5 = ByteBuffer.wrap(bArr2).getInt() & 4294967295L;
+                        if (j5 != 0) {
+                            synchronized (this.a) {
+                                long j6 = n7dVar.c;
+                                if (j6 <= 4294967295L - j5) {
+                                    n7dVar.c = j6 + j5;
+                                    this.a.notifyAll();
+                                }
+                            }
                         }
-                        String[] strArr3 = this.c;
-                        strArr3[i] = str;
-                        strArr3[1] = "hls";
+                    } else if (i2 == 3 && i5 == 0) {
+                        d(n7dVar, false);
                     }
-                    if (i3 != 0) {
-                        break;
-                    }
-                    i8++;
-                    i6 = i;
-                    hashMap = null;
-                    z = true;
-                } else {
-                    return hashMap;
                 }
+                if (z2) {
+                }
+            } else if (i2 == 17 && i5 == 0) {
+                synchronized (this.a) {
+                    if (!this.u && !this.t) {
+                        this.t = true;
+                        ArrayList arrayList = new ArrayList(this.m.values());
+                        int size = arrayList.size();
+                        int i6 = 0;
+                        while (i6 < size) {
+                            Object obj = arrayList.get(i6);
+                            i6++;
+                            n7d n7dVar2 = (n7d) obj;
+                            n7dVar2.e = true;
+                            n(1, n7dVar2.a, null);
+                        }
+                        i7d i7dVar = this.x;
+                        this.a.notifyAll();
+                        if (i7dVar != null) {
+                            am.f3(new j2d(i7dVar, (byte) 8));
+                        }
+                    }
+                }
+                if (z2) {
+                }
+            } else if (i2 == 5 && i5 <= 64) {
+                n(6, 0, bArr2);
+                if (z2) {
+                    h();
+                    return;
+                }
+                i = (int) j2;
             }
-        } else {
-            return null;
+            z2 = false;
+            if (z2) {
+            }
         }
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String[] strArr = (String[]) obj;
-        String str = strArr[0];
-        p7d p7dVar = this.e;
-        if (str == null) {
-            if (isCancelled()) {
+    public final void n(int i, int i2, byte[] bArr) {
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        byte[] array = ByteBuffer.allocate(bArr.length + 8).put((byte) i).put((byte) (i2 >> 16)).put((byte) (i2 >> 8)).put((byte) i2).putInt(bArr.length).put(bArr).array();
+        synchronized (this.a) {
+            if (this.u || this.n.size() >= 8192 || this.w > 67108864 - array.length) {
+                h();
                 return;
             }
-            p7dVar.h();
-            return;
+            this.n.add(array);
+            this.w += array.length;
+            am.f3(new l7d(this, (byte) 4));
         }
-        if (o21.a) {
-            StringBuilder sb = new StringBuilder("start play youtube video ");
-            sb.append(strArr[1]);
-            sb.append(" ");
-            op9.s(strArr[0], sb);
+    }
+
+    public final void q() {
+        synchronized (this.a) {
+            if (this.u) {
+                return;
+            }
+            this.u = true;
+            byte b = 0;
+            this.t = false;
+            this.v = false;
+            ArrayList arrayList = new ArrayList(this.m.values());
+            this.m.clear();
+            this.n.clear();
+            this.w = 0;
+            this.a.notifyAll();
+            try {
+                this.i.close();
+            } catch (Exception unused) {
+            }
+            ss ssVar = ss.f;
+            if (ssVar != null) {
+                ssVar.d.remove(this);
+            }
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                try {
+                    ((n7d) obj).b.close();
+                } catch (Exception unused2) {
+                }
+            }
+            am.f3(new l7d(this, b));
+            this.j.shutdownNow();
+            this.k.shutdownNow();
         }
-        p7dVar.x = true;
-        p7dVar.y = strArr[0];
-        String str2 = strArr[1];
-        p7dVar.E = str2;
-        if (str2.equals("hls")) {
-            p7dVar.I = true;
-        }
-        if (p7dVar.s) {
-            p7dVar.i();
-        }
-        p7dVar.j(false, true);
-        p7dVar.g0.d(true, true);
+    }
+
+    @Override // qr4
+    public final void a() {
     }
 }

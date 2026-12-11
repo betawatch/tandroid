@@ -1,31 +1,25 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class udd {
-    public static final /* synthetic */ int a = 0;
+public final class udd extends c4 {
+    public static final Parcelable.Creator<udd> CREATOR = new s27((byte) 24);
+    public final ArrayList a;
 
-    static {
-        udd.class.getClassLoader();
+    public udd(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(op9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = i7f.r(parcel, 20293);
+        i7f.p(parcel, 1, this.a);
+        i7f.s(parcel, r);
     }
 }

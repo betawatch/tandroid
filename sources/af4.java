@@ -1,39 +1,34 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class af4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hf4 b;
+    public final /* synthetic */ gf4 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ af4(hf4 hf4Var, byte b) {
+    public /* synthetic */ af4(gf4 gf4Var, TLRPC.Document document, boolean z, byte b) {
         this.a = b;
-        this.b = hf4Var;
+        this.b = gf4Var;
+        this.c = document;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        hf4 hf4Var = this.b;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        gf4 gf4Var = this.b;
         switch (b) {
             case 0:
-                jf4[] jf4VarArr = hf4Var.c;
-                jf4[] jf4VarArr2 = hf4Var.b;
-                for (int i = 0; i < jf4VarArr2.length; i++) {
-                    if (((ArrayList) jf4VarArr2[i].d).size() > 0 || ((ArrayList) jf4VarArr[i].d).size() > 0) {
-                        mf4.b("download queue: dc" + (i + 1) + " account=" + hf4Var.currentAccount + " small_operations=" + ((ArrayList) jf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) jf4VarArr[i].d).size());
-                    }
-                }
-                if (o21.a) {
-                    hf4.K.a(hf4Var.I);
-                    hf4.K.c(hf4Var.I, 10000L);
-                    break;
-                }
+                gf4Var.f0(document, z);
                 break;
             default:
-                hf4Var.getNotificationCenter().k(dv7.g5, new Object[0]);
+                gf4Var.c0(document, z);
                 break;
         }
     }

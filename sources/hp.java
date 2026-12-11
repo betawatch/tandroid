@@ -4,12 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class hp extends c4 {
     public static final Parcelable.Creator<hp> CREATOR = p41.b;
     public static final hp d;
-    public final cs2 a;
+    public final bs2 a;
     public final boolean b;
     public boolean c;
 
@@ -19,8 +19,8 @@ public final class hp extends c4 {
         d = hpVar;
     }
 
-    public hp(cs2 cs2Var, boolean z) {
-        this.a = cs2Var;
+    public hp(bs2 bs2Var, boolean z) {
+        this.a = bs2Var;
         this.b = z;
     }
 
@@ -29,7 +29,7 @@ public final class hp extends c4 {
             return false;
         }
         hp hpVar = (hp) obj;
-        return m4f.a(this.a, hpVar.a) && this.c == hpVar.c && this.b == hpVar.b;
+        return d4f.a(this.a, hpVar.a) && this.c == hpVar.c && this.b == hpVar.b;
     }
 
     public final int hashCode() {
@@ -38,7 +38,7 @@ public final class hp extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return j07.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return xz6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override // android.os.Parcelable
@@ -49,10 +49,10 @@ public final class hp extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.q(parcel, 2, 4);
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        r7f.s(parcel, r);
+        i7f.s(parcel, r);
     }
 }

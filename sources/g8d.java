@@ -1,48 +1,18 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class g8d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class g8d {
+    public final /* synthetic */ h8d a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public g8d(h8d h8dVar) {
+        this.a = h8dVar;
     }
 
-    public static void a(WebView webView, String str, Set set, f8d f8dVar) {
-        if (!j8d.c.b()) {
-            ffc.f("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
-        }
-        l8d c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new sm9((Object) f8dVar, (byte) 20)));
-    }
-
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static l8d c(WebView webView) {
-        if (!j8d.e.b() || !a) {
-            return new l8d(k8d.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        l8d l8dVar = (l8d) weakHashMap.get(webView);
-        if (l8dVar != null) {
-            return l8dVar;
-        }
-        l8d l8dVar2 = new l8d(k8d.a.createWebView(webView));
-        weakHashMap.put(webView, l8dVar2);
-        return l8dVar2;
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        am.f3(new m6d(this, str, (byte) 6));
     }
 }

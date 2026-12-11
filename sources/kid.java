@@ -1,42 +1,27 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class kid {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ qh0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ qh0 f;
+public final class kid extends c4 {
+    public static final Parcelable.Creator<kid> CREATOR = new ytd((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    public kid(qh0 qh0Var, int i, Bundle bundle) {
-        this.f = qh0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = qh0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public kid(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(bv2 bv2Var);
-
-    public final void c() {
-        d();
-        qh0 qh0Var = this.c;
-        synchronized (qh0Var.q) {
-            qh0Var.q.remove(this);
-        }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.o(parcel, 2, this.a, i);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        i7f.s(parcel, r);
     }
 }

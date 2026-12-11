@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class oa7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oa7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ya7 b;
 
-    public oa7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        this.e = z && z3;
-        this.f = str;
+    public /* synthetic */ oa7(ya7 ya7Var, byte b) {
+        this.a = b;
+        this.b = ya7Var;
     }
 
-    public oa7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ya7 ya7Var = this.b;
+        switch (b) {
+            case 0:
+                boolean z = ya7Var.d0.d.r;
+                bv bvVar = ya7Var.f;
+                if (!z) {
+                    bvVar.B0(bvVar.computeVerticalScrollRange() - (bvVar.computeVerticalScrollExtent() + bvVar.computeVerticalScrollOffset()), ru7.Y3, xc2.V);
+                    break;
+                } else {
+                    bvVar.B0(-bvVar.computeVerticalScrollOffset(), ru7.Y3, xc2.V);
+                    break;
+                }
+            default:
+                ya7Var.g(true, false);
+                break;
+        }
     }
 }

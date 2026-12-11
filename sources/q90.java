@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class q90 extends l13 {
+public final class q90 extends j13 {
     public final List a;
     public final String b;
 
@@ -17,10 +17,10 @@ public final class q90 extends l13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof l13)) {
+        if (!(obj instanceof j13)) {
             return false;
         }
-        q90 q90Var = (q90) ((l13) obj);
+        q90 q90Var = (q90) ((j13) obj);
         if (!this.a.equals(q90Var.a)) {
             return false;
         }
@@ -39,6 +39,6 @@ public final class q90 extends l13 {
         StringBuilder sb = new StringBuilder("FilesPayload{files=");
         sb.append(this.a);
         sb.append(", orgId=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

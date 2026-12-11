@@ -1,61 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x43 implements dv4 {
+public final /* synthetic */ class x43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ b53 b;
+    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ x43(Object obj, Object obj2, byte b) {
+    public /* synthetic */ x43(b53 b53Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = b53Var;
+        this.c = jSONException;
     }
 
-    @Override // dv4
-    public final Object invoke() {
-        String[] names;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        whc whcVar = whc.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        JSONException jSONException = this.c;
+        b53 b53Var = this.b;
         switch (b) {
             case 0:
-                ((fv4) obj2).invoke(((sg9) obj).a);
-                return whcVar;
-            case 1:
-                ((fv4) obj2).invoke(((sg9) obj).a);
-                return whcVar;
-            default:
-                oga ogaVar = (oga) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                kod.a((g26) obj, ogaVar);
-                int f = ogaVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = ogaVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof p26) {
-                            arrayList.add(obj3);
-                        }
-                    }
-                    p26 p26Var = (p26) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (p26Var != null && (names = p26Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = hx5.a(ogaVar.e(), qga.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new o26("The suggested name '" + str + "' for " + str2 + ' ' + ogaVar.g(i) + " is already one of the names for " + str2 + ' ' + ogaVar.g(((Number) sq6.a(linkedHashMap, str)).intValue()) + " in " + ogaVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
-                        }
-                    }
+                n43 n43Var = b53Var.f;
+                if (n43Var != null) {
+                    n43Var.D(new y33(new i1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    fx5.e("callback");
+                    throw null;
                 }
-                return linkedHashMap.isEmpty() ? k54.a : linkedHashMap;
+            default:
+                n43 n43Var2 = b53Var.f;
+                if (n43Var2 == null) {
+                    fx5.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                n43Var2.D((message == null || message.length() <= 0) ? new y33(new i1((byte) 4), "Unknown error") : new y33(new i1((byte) 4), message));
+                return;
         }
     }
 }

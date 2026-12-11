@@ -10,7 +10,7 @@ import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class wo2 extends ReplacementSpan {
     public int E;
@@ -64,7 +64,7 @@ public class wo2 extends ReplacementSpan {
         if (fontMetricsInt != null) {
             c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
             if (this.E == 0) {
-                c(bm.M(20.0f));
+                c(am.M(20.0f));
             }
         }
     }
@@ -100,7 +100,7 @@ public class wo2 extends ReplacementSpan {
                             this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
                         }
                     } else {
-                        i6 = nwb.x0(null, this.h, false);
+                        i6 = jwb.x0(null, this.h, false);
                     }
                 }
                 z = false;
@@ -115,7 +115,7 @@ public class wo2 extends ReplacementSpan {
             byte b = this.G;
             if (b != 1) {
                 if (b == 2) {
-                    int g = js8.g(i5, i3, 2, i3);
+                    int g = zr8.g(i5, i3, 2, i3);
                     Drawable drawable2 = this.c;
                     i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
                 } else if (b == 0) {
@@ -124,7 +124,7 @@ public class wo2 extends ReplacementSpan {
                     if (i9 == 0) {
                         i9 = this.c.getIntrinsicHeight();
                     }
-                    i7 = js8.g(i8, i9, 2, i3) + bm.M(this.n);
+                    i7 = zr8.g(i8, i9, 2, i3) + am.M(this.n);
                 }
             }
             canvas.translate(f + this.r, i7 + this.s);

@@ -1,42 +1,14 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vuf extends h55 {
-    @Override // qh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof hqe ? (hqe) queryLocalInterface : new hqe(iBinder);
+public final /* synthetic */ class vuf {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void a(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 
-    @Override // qh0
-    public final ib4[] f() {
-        return esd.b;
-    }
-
-    @Override // qh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // qh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // qh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // qh0
-    public final boolean x() {
-        return true;
+    public static /* synthetic */ void b(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
     }
 }

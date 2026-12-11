@@ -1,32 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class uha {
-    public final aia a;
-    public final qs b;
+public interface uha {
+    void a(nga ngaVar, int i);
 
-    public uha(aia aiaVar, qs qsVar) {
-        this.a = aiaVar;
-        this.b = qsVar;
-    }
+    void b(nga ngaVar);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof uha)) {
-            return false;
-        }
-        uha uhaVar = (uha) obj;
-        return this.a.equals(uhaVar.a) && this.b.equals(uhaVar.b);
-    }
+    void d(nga ngaVar, int i);
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (s74.b.hashCode() * 31)) * 31);
-    }
+    void e(nga ngaVar);
 
-    public final String toString() {
-        return "SessionEvent(eventType=" + s74.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
-    }
+    void i(nga ngaVar, boolean z);
+
+    void j(nga ngaVar, int i);
+
+    void k(nga ngaVar, int i);
+
+    void m(nga ngaVar, String str);
+
+    void o(nga ngaVar, String str);
 }

@@ -1,37 +1,184 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class lsb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final egf f;
+public final class lsb extends j27 {
+    public final /* synthetic */ msb g;
 
-    static {
-        String str;
-        int i = ppb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lsb(msb msbVar) {
+        super((byte) 1);
+        this.g = msbVar;
+    }
+
+    @Override // j27
+    public final void A(String str, Bundle bundle) {
+        t(str);
+    }
+
+    @Override // j27
+    public final void G(long j) {
+        ca7 ca7Var = MediaController.y().v0;
+        if (ca7Var != null) {
+            MediaController.y().g0(ca7Var, (float) ((j / 1000.0d) / ca7Var.M0()));
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+    }
+
+    @Override // j27
+    public final void M(int i) {
+        uma.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+        this.g.f();
+        am.f3(new lab(this, (byte) 28));
+    }
+
+    @Override // j27
+    public final void P(int i) {
+        boolean z = true;
+        if (i != 1 && i != 2) {
+            z = false;
         }
-        a = str;
-        b = e9f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = ppb.a;
-        if (i2 < 2) {
-            i2 = 2;
+        if (z != uma.I0) {
+            MediaController.y().k0(z ? 2 : 0);
         }
-        c = e9f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = e9f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(e9f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = egf.d;
+        this.g.b.u0(uma.I0 ? 1 : 0);
+        am.f3(new lab(this, (byte) 28));
+    }
+
+    @Override // j27
+    public final void S() {
+        ca7 ca7Var = MediaController.y().v0;
+        if (ca7Var == null || !ca7Var.J3()) {
+            return;
+        }
+        MediaController.y().T(false);
+    }
+
+    @Override // j27
+    public final void V() {
+        ca7 ca7Var = MediaController.y().v0;
+        if (ca7Var == null || !ca7Var.J3()) {
+            return;
+        }
+        MediaController.y().U();
+    }
+
+    @Override // j27
+    public final void Y(long j) {
+        MediaController.y().S((int) j);
+    }
+
+    @Override // j27
+    public final void f(String str) {
+        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
+        msb msbVar = this.g;
+        if (equals) {
+            uma.D((uma.N0 + 1) % 3);
+            msbVar.f();
+        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+            MediaController.y().k0(uma.I0 ? 0 : 2);
+            msbVar.b.u0(uma.I0 ? 1 : 0);
+        }
+    }
+
+    @Override // j27
+    public final void k() {
+        MediaController.y().Q(MediaController.y().v0, true);
+    }
+
+    @Override // j27
+    public final void n() {
+        ca7 ca7Var = MediaController.y().v0;
+        if (ca7Var != null) {
+            MediaController.y().R(ca7Var);
+            return;
+        }
+        msb msbVar = this.g;
+        if (msbVar.d != 0) {
+            q(xz6.p(new StringBuilder(), msbVar.d, "_0"), null);
+        }
+    }
+
+    @Override // j27
+    public final void q(String str, Bundle bundle) {
+        msb msbVar = this.g;
+        x27 x27Var = msbVar.b;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        String[] split = str.split("_");
+        if (split.length == 2) {
+            try {
+                long parseLong = Long.parseLong(split[0]);
+                int parseInt = Integer.parseInt(split[1]);
+                ArrayList arrayList = (ArrayList) msbVar.j.f(parseLong);
+                if (arrayList == null) {
+                    msbVar.e(new j0b(this, str, bundle, (byte) 28), parseLong);
+                    return;
+                }
+                ArrayList arrayList2 = (ArrayList) msbVar.k.f(parseLong);
+                if (parseInt < 0 || parseInt >= arrayList.size()) {
+                    return;
+                }
+                msbVar.d = parseLong;
+                li7.s1(msbVar.c).Z3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                MediaController.y().n0(arrayList, (ca7) arrayList.get(parseInt), 0L, false, null, 0L);
+                x27Var.s0(arrayList2);
+                if (fi3.D(parseLong)) {
+                    TLRPC.User user = (TLRPC.User) msbVar.h.f(parseLong);
+                    ((k27) x27Var.b).a.setQueueTitle(user != null ? px2.m(0, user.first_name, user.last_name) : "DELETED USER");
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) msbVar.i.f(-parseLong);
+                    ((k27) x27Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
+                }
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
+        }
+    }
+
+    @Override // j27
+    public final void t(String str) {
+        String str2;
+        msb msbVar = this.g;
+        ArrayList arrayList = msbVar.g;
+        if (str == null || str.length() == 0) {
+            return;
+        }
+        String lowerCase = str.toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (fi3.D(longValue)) {
+                TLRPC.User user = (TLRPC.User) msbVar.h.f(longValue);
+                if (user == null) {
+                    continue;
+                } else {
+                    String str3 = user.first_name;
+                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
+                    String str4 = user.last_name;
+                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
+                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
+                        q(longValue + "_0", null);
+                        return;
+                    }
+                }
+            } else {
+                TLRPC.Chat chat = (TLRPC.Chat) msbVar.i.f(-longValue);
+                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                    q(longValue + "_0", null);
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override // j27
+    public final void x(String str, Bundle bundle) {
+        q(str, bundle);
     }
 }

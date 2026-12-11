@@ -1,31 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dkc implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ikc b;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ dkc(ikc ikcVar, byte b) {
-        this.a = b;
-        this.b = ikcVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class dkc extends zt4 {
+    public final n7 L;
+    public final /* synthetic */ ekc M;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dkc(ekc ekcVar, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.M = ekcVar;
+        n7 n7Var = this.r;
+        this.L = n7Var;
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(jh6.M0(2131742910, null));
+        n7Var.addTextChangedListener(new rl6(this, (byte) 24));
+        n7Var.setOnEditorActionListener(new ckc(this, (byte) 0));
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ikc ikcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                ikcVar.dismiss();
-                break;
-            default:
-                ikcVar.e2 = (String) obj;
-                fsa fsaVar = ikcVar.l2;
-                bm.r(fsaVar);
-                bm.g3(fsaVar, 350L);
-                break;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.z0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

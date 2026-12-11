@@ -2,9 +2,9 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dp2 extends kr5 {
+public final class dp2 extends jr5 {
     public final String b;
     public final String c;
     public final String d;
@@ -28,12 +28,12 @@ public final class dp2 extends kr5 {
     }
 
     public final int hashCode() {
-        int i = lu2.i(lu2.i(527, 31, this.b), 31, this.c);
+        int i = ku2.i(ku2.i(527, 31, this.b), 31, this.c);
         String str = this.d;
         return i + (str != null ? str.hashCode() : 0);
     }
 
-    @Override // kr5
+    @Override // jr5
     public final String toString() {
         return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }

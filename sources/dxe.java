@@ -1,41 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dxe implements sy7 {
-    public static final dxe a = new dxe();
-    public static final ce4 b = new ce4("appId", k10.n(kwb.q(hyd.class, new zwd(1))));
-    public static final ce4 c = new ce4("appVersion", k10.n(kwb.q(hyd.class, new zwd(2))));
-    public static final ce4 d = new ce4("firebaseProjectId", k10.n(kwb.q(hyd.class, new zwd(3))));
-    public static final ce4 e = new ce4("mlSdkVersion", k10.n(kwb.q(hyd.class, new zwd(4))));
-    public static final ce4 f = new ce4("tfliteSchemaVersion", k10.n(kwb.q(hyd.class, new zwd(5))));
-    public static final ce4 g = new ce4("gcmSenderId", k10.n(kwb.q(hyd.class, new zwd(6))));
-    public static final ce4 h = new ce4("apiKey", k10.n(kwb.q(hyd.class, new zwd(7))));
-    public static final ce4 i = new ce4("languages", k10.n(kwb.q(hyd.class, new zwd(8))));
-    public static final ce4 j = new ce4("mlSdkInstanceId", k10.n(kwb.q(hyd.class, new zwd(9))));
-    public static final ce4 k = new ce4("isClearcutClient", k10.n(kwb.q(hyd.class, new zwd(10))));
-    public static final ce4 l = new ce4("isStandaloneMlkit", k10.n(kwb.q(hyd.class, new zwd(11))));
-    public static final ce4 m = new ce4("isJsonLogging", k10.n(kwb.q(hyd.class, new zwd(12))));
-    public static final ce4 n = new ce4("buildLevel", k10.n(kwb.q(hyd.class, new zwd(13))));
-    public static final ce4 o = new ce4("optionalModuleVersion", k10.n(kwb.q(hyd.class, new zwd(14))));
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-    @Override // x54
-    public final void a(Object obj, Object obj2) {
-        zef zefVar = (zef) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, zefVar.a);
-        ty7Var.a(c, zefVar.b);
-        ty7Var.a(d, null);
-        ty7Var.a(e, zefVar.c);
-        ty7Var.a(f, zefVar.d);
-        ty7Var.a(g, null);
-        ty7Var.a(h, null);
-        ty7Var.a(i, zefVar.e);
-        ty7Var.a(j, zefVar.f);
-        ty7Var.a(k, zefVar.g);
-        ty7Var.a(l, zefVar.h);
-        ty7Var.a(m, zefVar.i);
-        ty7Var.a(n, zefVar.j);
-        ty7Var.a(o, zefVar.k);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class dxe {
+    public static zd4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        f5f.h(googleSignInOptions);
+        return new zd4(context, x50.a, googleSignInOptions, new j55(new rrf((byte) 13), Looper.getMainLooper()));
+    }
+
+    public static Task b(Intent intent) {
+        i65 i65Var;
+        GoogleSignInAccount googleSignInAccount;
+        vi0 vi0Var = whd.a;
+        Status status = Status.h;
+        if (intent == null) {
+            i65Var = new i65(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
+                }
+                i65Var = new i65(null, status);
+            } else {
+                i65Var = new i65(googleSignInAccount2, Status.e);
+            }
+        }
+        Status status3 = i65Var.a;
+        return (!status3.b() || (googleSignInAccount = i65Var.b) == null) ? Tasks.forException(wzd.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

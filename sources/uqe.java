@@ -1,19 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class uqe {
-    public static final byte[] a;
+public final class uqe implements fy7 {
+    public static final uqe a = new uqe();
 
     static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

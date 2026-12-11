@@ -1,49 +1,81 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class j59 extends LinearLayout {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class j59 implements nu7 {
+    public static final j59 c;
+    public static final List d;
     public boolean a;
-    public final /* synthetic */ m59 b;
+    public b59 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j59(m59 m59Var, Activity activity) {
-        super(activity);
-        this.b = m59Var;
-        this.a = false;
+    static {
+        j59 j59Var = new j59();
+        j59Var.b = new b59(j59Var, (byte) 1);
+        c = j59Var;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        m59 m59Var = this.b;
-        by7 by7Var = m59Var.I;
-        by7 by7Var2 = m59Var.H;
-        this.a = true;
-        Point point = bm.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        by7Var2.setItemCount(i3);
-        by7Var.setItemCount(i3);
-        by7Var2.getLayoutParams().height = bm.M(54.0f) * i3;
-        by7Var.getLayoutParams().height = bm.M(54.0f) * i3;
+    public final void a() {
         this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        m59Var.O = size;
-        if (size != 0) {
-            m59Var.c(false);
+        if (uma.V0) {
+            ArrayList arrayList = new ArrayList(uma.u1);
+            Collections.sort(arrayList, new or7((byte) 14));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                tma tmaVar = (tma) obj;
+                if (tmaVar != uma.w1 && !tmaVar.c && tmaVar.d) {
+                    SharedPreferences.Editor edit = li7.e1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    tmaVar.a.i(edit);
+                    edit.apply();
+                    uma.w1 = tmaVar;
+                    ru7.e().k(ru7.F4, new Object[0]);
+                    ru7.e().k(ru7.H4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, uma.w1.a);
+                    return;
+                }
+            }
         }
-        super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        b59 b59Var = this.b;
+        if (i == ru7.G4) {
+            boolean z = uma.a;
+            if (li7.e1().getBoolean("proxy_enabled", false) && uma.w1 != null && uma.V0 && uma.u1.size() > 1 && this.a) {
+                a();
+                return;
+            }
             return;
         }
-        super.requestLayout();
+        if (i == ru7.F4) {
+            am.r(b59Var);
+            return;
+        }
+        if (i == ru7.V1 && i2 == djc.t0) {
+            boolean z2 = uma.a;
+            if (((!li7.e1().getBoolean("proxy_enabled", false) || uma.w1 == null) && !uma.V0) || uma.u1.size() <= 1) {
+                return;
+            }
+            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
+                am.r(b59Var);
+            } else {
+                if (this.a) {
+                    return;
+                }
+                am.g3(b59Var, ((Integer) d.get(uma.W0)).intValue() * 1000);
+            }
+        }
     }
 }

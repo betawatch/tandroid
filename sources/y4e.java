@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class y4e implements sy7 {
-    public static final y4e a = new y4e();
-
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class y4e {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
         }
-        throw null;
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        return upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2);
     }
 }

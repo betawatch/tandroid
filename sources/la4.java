@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.List;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class la4 {
+public interface la4 {
+    la4 a();
+
+    int b(ma4 ma4Var, e31 e31Var);
+
+    boolean c(ma4 ma4Var);
+
+    void d(long j, long j2);
+
+    List e();
+
+    void f(na4 na4Var);
+
+    void release();
 }

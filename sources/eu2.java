@@ -1,15 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class eu2 extends au2 {
-    public float d;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-    public final fu2 u(ou2 ou2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        fu2 fu2Var = new fu2(s(), this.a, this.d);
-        q(ou2Var, fu2Var);
-        return fu2Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class eu2 extends cu2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
+
+    public eu2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
+    }
+
+    @Override // cu2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
+        }
+        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
+        }
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
+    }
+
+    @Override // cu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // cu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            lf4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

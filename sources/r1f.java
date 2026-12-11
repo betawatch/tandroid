@@ -1,36 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class r1f extends yfe {
-    private static final r1f zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class r1f implements fy7 {
+    public static final r1f a = new r1f();
 
     static {
-        r1f r1fVar = new r1f();
-        zzb = r1fVar;
-        yfe.k(r1f.class, r1fVar);
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
-    @Override // yfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new qoe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", u4e.h, "zzf"});
-        }
-        if (i2 == 3) {
-            return new r1f();
-        }
-        if (i2 == 4) {
-            return new a3e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

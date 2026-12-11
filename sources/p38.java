@@ -1,37 +1,34 @@
 // default package
 
-import android.view.ViewGroup;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class p38 extends gf9 {
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        return true;
+public final /* synthetic */ class p38 implements m8, tkc {
+    public final /* synthetic */ m48 a;
+
+    public /* synthetic */ p38(m48 m48Var) {
+        this.a = m48Var;
     }
 
-    @Override // mf9
-    public final int b() {
-        return o38.a().size();
-    }
-
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        e38 e38Var = (e38) ig9Var.a;
-        o38 o38Var = (o38) o38.a().get(i);
-        e38Var.getClass();
-        e38Var.setTypeface(o38Var.b());
-        String str = o38Var.c;
-        if (str == null) {
-            str = kh6.N0(o38Var.b);
+    @Override // m8
+    public final void h(KeyEvent keyEvent) {
+        m48 m48Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (m48Var = this.a).h1) != null && o8Var.isShowing()) {
+            m48Var.h1.d(true);
         }
-        e38Var.setText(str);
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        e38 e38Var = new e38(viewGroup.getContext());
-        e38Var.setLayoutParams(new uf9(-1, -2));
-        return new re9(e38Var);
+    @Override // tkc
+    public final void k(Object obj, TLRPC.Document document, Boolean bool) {
+        m48 m48Var = this.a;
+        m48Var.P1 = true;
+        d48 e0 = m48Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
+        }
+        m48Var.U(e0);
     }
 }

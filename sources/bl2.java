@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class bl2 {
     public int a;
@@ -24,20 +24,20 @@ public final class bl2 {
         int action = motionEvent.getAction();
         if (action == 0) {
             b(view, x, y);
-            if (al2Var.U0(x, y)) {
+            if (al2Var.R0(x, y)) {
                 this.a |= 1;
                 this.b = x;
                 this.c = y;
-                al2Var.p0();
-                if (al2Var.Z1() && view != null) {
-                    if (((dc2) this.e) != null) {
-                        pb5.i();
+                al2Var.o0();
+                if (al2Var.Y1() && view != null) {
+                    if (((bc2) this.e) != null) {
+                        pb5.h();
                         return false;
                     }
                     this.a |= 2;
-                    dc2 dc2Var = new dc2(this, view, (byte) 19);
-                    this.e = dc2Var;
-                    view.postDelayed(dc2Var, al2Var.getLongPressDuration());
+                    bc2 bc2Var = new bc2(this, view, (byte) 19);
+                    this.e = bc2Var;
+                    view.postDelayed(bc2Var, al2Var.getLongPressDuration());
                     return true;
                 }
             }
@@ -68,7 +68,7 @@ public final class bl2 {
                 al2Var.E1(view, x, y);
                 return true;
             }
-            if (al2Var.e0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
+            if (al2Var.d0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
                 b(view, x, y);
                 return true;
             }
@@ -81,12 +81,12 @@ public final class bl2 {
         int i = this.a;
         if ((i & 2) != 0) {
             this.a = i & (-3);
-            dc2 dc2Var = (dc2) this.e;
-            if (dc2Var == null) {
-                pb5.i();
+            bc2 bc2Var = (bc2) this.e;
+            if (bc2Var == null) {
+                pb5.h();
                 return;
             } else {
-                view.removeCallbacks(dc2Var);
+                view.removeCallbacks(bc2Var);
                 this.e = null;
             }
         }
@@ -102,7 +102,7 @@ public final class bl2 {
             this.a = i3;
         }
         if ((i3 & 1) != 0) {
-            al2Var.x0();
+            al2Var.w0();
             this.a &= -2;
         }
     }

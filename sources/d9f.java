@@ -1,27 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class d9f {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(TLObject.FLAG_28).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
-        while (it.hasNext()) {
-            ActivityInfo activityInfo = it.next().activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & dv7.M1) != 0) {
-                context.startActivity(putExtra);
-                return true;
+    public static String a(w61 w61Var) {
+        StringBuilder sb = new StringBuilder(w61Var.size());
+        for (int i = 0; i < w61Var.size(); i++) {
+            byte h = w61Var.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
             }
         }
-        return false;
+        return sb.toString();
     }
 }

@@ -1,121 +1,69 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class sw7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cx7 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+    public final /* synthetic */ View c;
     public final /* synthetic */ int d;
 
-    public /* synthetic */ sw7(cx7 cx7Var, long j, int i, byte b) {
+    public /* synthetic */ sw7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
         this.a = b;
-        this.b = cx7Var;
-        this.c = j;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = view;
         this.d = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010e  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
         byte b = this.a;
-        int i2 = this.d;
-        long j = this.c;
-        cx7 cx7Var = this.b;
-        byte b2 = 2;
+        int i = this.d;
+        View view = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
         switch (b) {
             case 0:
-                wn6 wn6Var = cx7Var.c;
-                ArrayList arrayList = cx7Var.a;
-                wn6 wn6Var2 = cx7Var.F;
-                bx7 bx7Var = (bx7) wn6Var2.f(j);
-                if (bx7Var != null) {
-                    HashMap hashMap = bx7Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        wn6Var2.l(j);
-                        cx7Var.E.remove(bx7Var);
-                        ml7 messagesStorage = cx7Var.getMessagesStorage();
-                        messagesStorage.a.b(new nk7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            pa7 pa7Var = (pa7) arrayList.get(i);
-                            if (pa7Var != null && pa7Var.N && pa7Var.f1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) wn6Var.f(pa7.B0(pa7Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(pa7Var.f1());
-                                    if (sparseArray.size() <= 0) {
-                                        wn6Var.l(pa7.B0(pa7Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            cx7Var.Z(false);
-                            break;
-                        }
-                    } else {
-                        ml7 messagesStorage2 = cx7Var.getMessagesStorage();
-                        messagesStorage2.a.b(new sk7(messagesStorage2, bx7Var, b2));
+                ArrayList arrayList = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof htb)) {
+                    notificationsCustomSettingsActivity.r0(true);
+                    break;
+                } else {
+                    if (i >= 0 && i < arrayList.size()) {
+                        ((xw7) arrayList.get(i)).h = notificationsCustomSettingsActivity.h0();
                     }
+                    ((htb) view).b(notificationsCustomSettingsActivity.h0(), jh6.M0(2131748716, "LedColor"), true);
+                    break;
                 }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
-                }
-                if (!z) {
+                break;
+            case 1:
+                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof avb)) {
+                    notificationsCustomSettingsActivity.r0(true);
+                    break;
+                } else {
+                    if (i >= 0 && i < arrayList2.size()) {
+                        ((xw7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.i0();
+                    }
+                    avb avbVar = (avb) view;
+                    avbVar.c(jh6.M0(2131746756, "PopupNotification"), notificationsCustomSettingsActivity.i0(), true, avbVar.h);
+                    break;
                 }
                 break;
             default:
-                wn6 wn6Var3 = cx7Var.c;
-                ArrayList arrayList2 = cx7Var.a;
-                wn6 wn6Var4 = cx7Var.F;
-                bx7 bx7Var2 = (bx7) wn6Var4.f(j);
-                if (bx7Var2 != null) {
-                    wn6Var4.l(j);
-                    cx7Var.E.remove(bx7Var2);
-                    ml7 messagesStorage3 = cx7Var.getMessagesStorage();
-                    messagesStorage3.a.b(new nk7(messagesStorage3, j, b2));
-                    z2 = true;
+                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof avb)) {
+                    notificationsCustomSettingsActivity.r0(true);
+                    break;
                 } else {
-                    z2 = false;
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    pa7 pa7Var2 = (pa7) arrayList2.get(i3);
-                    if (pa7Var2 != null && pa7Var2.N && pa7Var2.f1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) wn6Var3.f(pa7.B0(pa7Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(pa7Var2.f1());
-                            if (sparseArray2.size() <= 0) {
-                                wn6Var3.l(pa7.B0(pa7Var2.k));
-                            }
-                        }
-                        z2 = true;
+                    if (i >= 0 && i < arrayList3.size()) {
+                        ((xw7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.j0();
                     }
-                    i3++;
-                }
-                if (z2) {
-                    cx7Var.Z(false);
-                    cx7Var.d0();
+                    avb avbVar2 = (avb) view;
+                    avbVar2.c(jh6.M0(2131747564, "NotificationsImportance"), notificationsCustomSettingsActivity.j0(), true, avbVar2.h);
                     break;
                 }
                 break;

@@ -3,7 +3,7 @@
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class s65 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final /* synthetic */ class s65 implements Runnable {
                 eVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                jh0 jh0Var = new jh0();
-                jh0Var.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, jh0Var);
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, kh0Var);
                 break;
         }
     }

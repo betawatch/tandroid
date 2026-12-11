@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gd1 implements glc {
+public final /* synthetic */ class gd1 implements xkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wjb b;
+    public final /* synthetic */ rjb b;
 
-    public /* synthetic */ gd1(wjb wjbVar, byte b) {
+    public /* synthetic */ gd1(rjb rjbVar, byte b) {
         this.a = b;
-        this.b = wjbVar;
+        this.b = rjbVar;
     }
 
-    @Override // glc
+    @Override // xkc
     public final void a(Object obj) {
         byte b = this.a;
-        wjb wjbVar = this.b;
+        rjb rjbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                wjbVar.setPeriod(num.intValue());
-                glc glcVar = wjbVar.B1;
-                if (glcVar != null) {
-                    glcVar.a(num);
+                rjbVar.setPeriod(num.intValue());
+                xkc xkcVar = rjbVar.B1;
+                if (xkcVar != null) {
+                    xkcVar.a(num);
                     break;
                 }
                 break;
             default:
-                glc glcVar2 = wjbVar.C1;
-                if (glcVar2 != null) {
-                    glcVar2.a(num);
+                xkc xkcVar2 = rjbVar.C1;
+                if (xkcVar2 != null) {
+                    xkcVar2.a(num);
                     break;
                 }
                 break;

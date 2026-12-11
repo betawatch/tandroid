@@ -1,110 +1,69 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rz1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ Object d;
+public final class rz1 implements Runnable {
+    public final /* synthetic */ ca7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
+    public final /* synthetic */ ca7 d;
+    public final /* synthetic */ TLRPC.User e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    public /* synthetic */ rz1(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public rz1(ChatActivityEnterView chatActivityEnterView, ca7 ca7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ca7 ca7Var2, TLRPC.User user) {
+        this.f = chatActivityEnterView;
+        this.a = ca7Var;
+        this.b = j;
+        this.c = keyboardButtonProto;
+        this.d = ca7Var2;
+        this.e = user;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = ((sz1) obj).d;
-                chatActivityEnterView.H = f2 * floatValue;
-                chatActivityEnterView.z2();
-                chatActivityEnterView.R0.setTranslationX(f * floatValue);
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jw4 jw4Var = ((fo3) obj).a;
-                jw4Var.d = f2 * floatValue2;
-                jw4Var.i = f * floatValue2;
-                break;
-            case 2:
-                k14 k14Var = (k14) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k14Var.L = floatValue3;
-                k14Var.K = bm.U1(f2, f, floatValue3);
-                k14Var.b.invalidate();
-                break;
-            case 3:
-                bb4 bb4Var = (bb4) obj;
-                if (bb4Var.h) {
-                    DecelerateInterpolator decelerateInterpolator = uo.a;
-                    float animatedFraction = valueAnimator.getAnimatedFraction();
-                    bb4Var.d((f * animatedFraction) + f2, animatedFraction);
-                    break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        hw1 hw1Var = chatActivityEnterView.E3;
+        if (chatActivityEnterView.b2.J() > am.M(20.0f) || chatActivityEnterView.T0()) {
+            chatActivityEnterView.M0(false);
+            am.w1(chatActivityEnterView);
+            am.g3(this, 150L);
+            return;
+        }
+        if (hw1Var != null) {
+            int i = chatActivityEnterView.R;
+            long j = this.a.k.dialog_id;
+            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
+            String text = keyboardButtonProto.getText();
+            String url = keyboardButtonProto.getUrl();
+            boolean c = npb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            ca7 ca7Var = this.d;
+            e8d b = e8d.b(i, j, this.b, text, url, c ? 1 : 0, ca7Var != null ? ca7Var.k.id : 0, hw1Var == null ? 0L : hw1Var.k7(), null, false, null, null, 0, false, false);
+            LaunchActivity launchActivity = LaunchActivity.I1;
+            if (launchActivity != null && launchActivity.O() != null && LaunchActivity.I1.O().l(b) != null) {
+                nq0 nq0Var = chatActivityEnterView.m0;
+                if (nq0Var != null) {
+                    nq0Var.setOpened(false);
+                    return;
                 }
-                break;
-            case 4:
-                ((q05) obj).w.a(bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 5:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
-                float f3 = photoViewer.Z5;
-                float f4 = ((photoViewer.d6 - f3) * photoViewer.k6) + f3;
-                cropAreaView.o0 = floatValue4;
-                cropAreaView.p0 = f4;
-                cropAreaView.q0 = 0.0f;
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.D1.c.b(bm.U1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 6:
-                ysc yscVar = (ysc) obj;
-                yscVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f2 + bm.M(28.0f);
-                float M2 = f + bm.M(52.0f);
-                float f5 = yscVar.E;
-                yscVar.H = M - (M * f5);
-                yscVar.I = M2 - (f5 * M2);
-                yscVar.invalidate();
-                break;
-            case 7:
-                gkb gkbVar = (gkb) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gkbVar.r.setTranslationY(f2 * floatValue5);
-                gkbVar.r.b(f * floatValue5);
-                break;
-            case 8:
-                txc txcVar = (txc) obj;
-                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                txcVar.A = (f2 * floatValue6) + txcVar.g();
-                txcVar.B = (f * floatValue6) + (txcVar.k.F * 0.14f);
-                txcVar.D = floatValue6 > 0.0f;
-                txcVar.a.invalidate();
-                break;
-            default:
-                vzc vzcVar = (vzc) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vzcVar.O = f2 * floatValue7;
-                vzcVar.P = f * floatValue7;
-                break;
+                return;
+            }
+            TLRPC.User user = this.e;
+            String E1 = user == null ? null : li7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+            if (!TextUtils.isEmpty(E1)) {
+                li7.s1(chatActivityEnterView.R);
+                li7.g5(E1, hw1Var);
+            } else {
+                fy0 fy0Var = new fy0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
+                fy0Var.m0 = chatActivityEnterView.D3;
+                fy0Var.x(hw1Var, b);
+                fy0Var.show();
+            }
         }
     }
 }

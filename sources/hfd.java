@@ -1,22 +1,20 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hfd extends cdf {
-    public final WeakReference a;
+public abstract class hfd {
+    public static final ExecutorService a;
 
-    public hfd(ifd ifdVar) {
-        this.a = new WeakReference(ifdVar);
-    }
-
-    @Override // cdf
-    public final void a() {
-        ifd ifdVar = (ifd) this.a.get();
-        if (ifdVar == null) {
-            return;
-        }
-        ifdVar.g();
+    static {
+        rx7 rx7Var = new rx7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), rx7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

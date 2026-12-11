@@ -1,31 +1,77 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class zob extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Switch b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class zob extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
 
-    public /* synthetic */ zob(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    public zob(ucf ucfVar) {
+        this.c = ucfVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        xs0 xs0Var = (xs0) this.c;
+        if (xs0Var != null) {
+            Context context = ((FirebaseMessaging) xs0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
+        }
+    }
+
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
             case 0:
-                r1.d = null;
+                xs0 xs0Var = (xs0) this.c;
+                if (xs0Var != null && xs0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    xs0 xs0Var2 = (xs0) this.c;
+                    Object obj = xs0Var2.d;
+                    FirebaseMessaging.b(xs0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
                 break;
             default:
-                r1.e = null;
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((ucf) this.c).a();
+                    b();
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ zob() {
     }
 }

@@ -1,47 +1,62 @@
 // default package
 
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class uka {
-    public final d21 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+public final class uka extends wka {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ tka g;
+    public final /* synthetic */ xka h;
 
-    public uka(d21 d21Var) {
-        this.a = d21Var;
+    public /* synthetic */ uka(xka xkaVar, tka tkaVar, byte b) {
+        this.f = b;
+        this.h = xkaVar;
+        this.g = tkaVar;
     }
 
-    public final void a(RectF rectF) {
-        d21 d21Var = this.a;
-        if (d21Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (d21Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
+    @Override // wka
+    public final void a() {
+        byte b = this.f;
+        xka xkaVar = this.h;
+        switch (b) {
+            case 0:
+                oka okaVar = xkaVar.h;
+                float f = okaVar.i;
+                float f2 = okaVar.j;
+                this.d = f;
+                this.e = f2;
+                break;
+            default:
+                oka okaVar2 = xkaVar.h;
+                float f3 = okaVar2.d;
+                float f4 = okaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                break;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    }
+
+    @Override // wka
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        tka tkaVar = this.g;
+        xka xkaVar = this.h;
+        switch (b) {
+            case 0:
+                oka okaVar = xkaVar.h;
+                okaVar.i = f;
+                okaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                tkaVar.a();
+                break;
+            default:
+                oka okaVar2 = xkaVar.h;
+                okaVar2.d = f;
+                okaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                tkaVar.a();
+                break;
+        }
     }
 }

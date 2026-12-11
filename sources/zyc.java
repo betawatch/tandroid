@@ -1,32 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class zyc extends em3 {
-    public final ShapeDrawable H;
-    public final /* synthetic */ ozc I;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class zyc extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zyc(ozc ozcVar, Context context) {
-        super(context);
-        this.I = ozcVar;
-        this.H = nwb.b0(bm.M(22.0f), ozcVar.getThemedColor(nwb.d6));
+    static {
+        fgc.h(new zyc());
     }
 
-    @Override // em3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(nwb.d6));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ((azc) view).a(ggcVar.k, ggcVar.m, ggcVar.n);
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new azc(context, ewbVar);
+    }
+
+    @Override // fgc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // fgc
+    public final boolean g() {
+        return true;
     }
 }

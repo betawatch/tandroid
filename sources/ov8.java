@@ -1,247 +1,279 @@
 // default package
 
-import android.graphics.RectF;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ov8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class ov8 extends e implements nu7 {
+    public final boolean E;
+    public ye9 a;
+    public pa6 b;
+    public nv8 c;
+    public l54 d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public final boolean y;
 
-    public /* synthetic */ ov8(boolean[] zArr, hv0 hv0Var, TLRPC.UserFull userFull) {
-        this.a = (byte) 15;
-        this.b = zArr;
-        this.d = hv0Var;
-        this.c = userFull;
+    public ov8() {
+        super(null);
+        this.E = true;
+        this.y = true;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pa7 pa7Var = null;
-        r1 = null;
-        r1 = null;
-        am1 am1Var = null;
-        pa7Var = null;
-        char c = 1;
-        char c2 = 1;
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                bm.f3(new ww7((pv8) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error, (byte) 9));
-                break;
-            case 1:
-                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
-                de deVar = (de) this.c;
-                TL_account.setAccountTTL setaccountttl = (TL_account.setAccountTTL) this.d;
-                privacySettingsActivity.getClass();
-                bm.f3(new g47(privacySettingsActivity, deVar, tLObject, setaccountttl, (byte) 27));
-                break;
-            case 2:
-                ProfileActivity profileActivity = (ProfileActivity) this.b;
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) this.c;
-                bz8 bz8Var = (bz8) this.d;
-                RectF rectF = ProfileActivity.s7;
-                bm.f3(new ww7(profileActivity, tLObject, tL_username, bz8Var, tL_error, (byte) 12));
-                break;
-            case 3:
-                ProfileActivity profileActivity2 = (ProfileActivity) this.b;
-                String str = (String) this.c;
-                TLRPC.User user = (TLRPC.User) this.d;
-                RectF rectF2 = ProfileActivity.s7;
-                bm.f3(new ww7(profileActivity2, tLObject, str, user, tL_error, (byte) 11));
-                break;
-            case 4:
-                ProfileActivity profileActivity3 = (ProfileActivity) this.b;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) this.c;
-                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
-                RectF rectF3 = ProfileActivity.s7;
-                bm.f3(new ww7(profileActivity3, tLObject, userFull, tL_birthday, tL_error, (byte) 13));
-                break;
-            case 5:
-                bm.f3(new nx8(this.b, (Object) tLObject, this.c, this.d, (byte) 3));
-                break;
-            case 6:
-                bm.f3(new ww7((i99) this.b, tLObject, (ArrayList) this.c, (TLRPC.TL_messages_sendQuickReplyMessages) this.d, tL_error));
-                break;
-            case 7:
-                bm.f3(new nx8((Object) tLObject, this.b, this.c, this.d, (byte) 11));
-                break;
-            case 8:
-                bm.f3(new ww7((aaa) this.b, tL_error, tLObject, (TwoStepVerificationActivity) this.c, (TLRPC.User) this.d, (byte) 21));
-                break;
-            case 9:
-                bm.f3(new ww7((yca) this.b, tLObject, (TLRPC.TL_inputStorePaymentGiftPremium) this.c, tL_error, (TLRPC.TL_payments_canPurchaseStore) this.d, (byte) 23));
-                break;
-            case 10:
-                bm.f3(new nx8((zu7) this.b, tLObject, this.c, (String) this.d, (byte) 17));
-                break;
-            case 11:
-                qfa qfaVar = (qfa) this.b;
-                e eVar = (e) this.c;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.d;
-                if (tL_error != null) {
-                    bm.f3(new yea(qfaVar, tL_error, eVar, tL_messages_editMessage, (byte) 1));
-                    break;
-                } else {
-                    qfaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    break;
+    public final void a0(Long l, View view) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        uz5 K = uz5.K(this, view);
+        K.Z(new ColorDrawable(jwb.x0(null, jwb.d6, false)));
+        boolean z = this.E;
+        K.l(0, jh6.M0(2131743485, null), new bk8(this, l, (byte) 16), z);
+        boolean z2 = !z;
+        K.m(z ? 0 : R.drawable.msg_user_remove, new km6(this, l), jh6.M0(2131745979, null), z2, true);
+        K.j0 = ru7.T2;
+        K.c0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(jwb.v6));
+        hashSet.add(Integer.valueOf(jwb.u6));
+        hashSet.add(Integer.valueOf(jwb.m6));
+        hashSet.add(Integer.valueOf(jwb.G6));
+        hashSet.add(Integer.valueOf(jwb.L6));
+        hashSet.add(Integer.valueOf(jwb.U7));
+        hashSet.add(Integer.valueOf(jwb.T7));
+        hashSet.add(Integer.valueOf(jwb.S7));
+        hashSet.add(Integer.valueOf(jwb.R7));
+        hashSet.add(Integer.valueOf(jwb.Q7));
+        hashSet.add(Integer.valueOf(jwb.P7));
+        hashSet.add(Integer.valueOf(jwb.O7));
+        hashSet.add(Integer.valueOf(jwb.J7));
+        hashSet.add(Integer.valueOf(jwb.b7));
+        hashSet.add(Integer.valueOf(jwb.i6));
+        hashSet.add(Integer.valueOf(jwb.t8));
+        hashSet.add(Integer.valueOf(jwb.A8));
+        hashSet.add(Integer.valueOf(jwb.v8));
+        hashSet.add(Integer.valueOf(jwb.s8));
+    }
+
+    public final void b0() {
+        this.e = 0;
+        this.f = -1;
+        this.n = -1;
+        this.h = -1;
+        this.x = -1;
+        if (!this.y || getMessagesController().A0 >= 0) {
+            int i = this.e;
+            int i2 = i + 1;
+            this.e = i2;
+            this.f = i;
+            boolean z = this.E;
+            if (!z) {
+                throw null;
+            }
+            this.e = i + 2;
+            this.h = i2;
+            int size = getMessagesController().z0.size();
+            if (size != 0) {
+                if (z) {
+                    int i3 = this.e;
+                    this.e = i3 + 1;
+                    this.n = i3;
                 }
-            case 12:
-                bm.f3(new vda((qfa) this.b, (String) this.c, (List) this.d, c == true ? 1 : 0));
-                break;
-            case 13:
-                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
-                de deVar2 = (de) this.c;
-                TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) this.d;
-                sessionsActivity.getClass();
-                bm.f3(new nx8((Object) sessionsActivity, (Object) deVar2, (Object) tL_error, (Object) tL_authorization, (byte) 21));
-                break;
-            case 14:
-                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
-                de deVar3 = (de) this.c;
-                TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) this.d;
-                sessionsActivity2.getClass();
-                bm.f3(new nx8((Object) sessionsActivity2, (Object) deVar3, (Object) tL_error, (Object) tL_webAuthorization, (byte) 20));
-                break;
-            case 15:
-                bm.f3(new nx8((Object) tLObject, this.b, this.d, this.c, (byte) 24));
-                break;
-            case 16:
-                Utilities.d.b(new ww7((qta) this.b, tLObject, tL_error, (HashSet) this.c, (zt9) this.d, (byte) 27));
-                break;
-            case 17:
-                h3b h3bVar = (h3b) this.b;
-                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
-                de deVar4 = (de) this.d;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    xi7.s1(h3bVar.a).k4(messages_messages.users, false);
-                    xi7.s1(h3bVar.a).d4(messages_messages.chats, false);
-                    int i = 0;
-                    while (true) {
-                        if (i < messages_messages.messages.size()) {
-                            TLRPC.Message message = messages_messages.messages.get(i);
-                            if (message == null || (message instanceof TLRPC.TL_messageEmpty) || message.id != tL_messageActionStarGift.upgrade_msg_id) {
-                                i++;
-                            } else {
-                                pa7Var = new pa7(h3bVar.a, message, false, false);
-                                pa7Var.M5();
-                            }
-                        }
-                    }
+                int i4 = this.e;
+                this.r = i4;
+                int i5 = i4 + size;
+                this.s = i5;
+                int i6 = i5 + 1;
+                this.e = i6;
+                this.w = i5;
+                if (!z) {
+                    this.e = i5 + 2;
+                    this.x = i6;
                 }
-                if (pa7Var == null) {
-                    bm.f3(new fd(deVar4, (byte) 7));
-                    break;
-                } else {
-                    bm.f3(new n0b((Object) h3bVar, (Object) deVar4, (Object) pa7Var, (byte) 4));
-                    break;
-                }
-                break;
-            case 18:
-                h3b h3bVar2 = (h3b) this.b;
-                u11 u11Var = (u11) this.c;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
-                            bm.f3(new n0b((Object) h3bVar2, (Object) u11Var, (Object) tL_error, (byte) (c2 == true ? 1 : 0)));
-                            break;
-                        } else {
-                            bm.f3(new vv6((Object) h3bVar2, (Object) u11Var, Long.parseLong(tL_error.text.substring(26)), (byte) 26));
-                            break;
-                        }
-                    }
-                } else {
-                    xi7.s1(h3bVar2.a).Z3((TLRPC.Updates) tLObject, false);
-                    bm.f3(new n0b(h3bVar2, u11Var, tL_starGiftUnique, b));
-                    break;
-                }
-                break;
-            case 19:
-                bm.f3(new nx8((zu7) this.b, tLObject, this.c, (String) this.d, (byte) 27));
-                break;
-            case 20:
-                bm.f3(new q4b((s5b) this.b, tL_error, (zkc) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d));
-                break;
-            case 21:
-                bm.f3(new ww7((s5b) this.b, tL_error, (kz4) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 29));
-                break;
-            case 22:
-                bm.f3(new ww7((s5b) this.b, tL_error, (pg2) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 28));
-                break;
-            case 23:
-                s9b s9bVar = (s9b) this.b;
-                String str2 = (String) this.c;
-                gab gabVar = (gab) this.d;
-                if (tLObject instanceof TL_stats.TL_statsGraph) {
-                    try {
-                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
-                        t9b t9bVar = s9bVar.r;
-                        am1Var = hab.f0(jSONObject, t9bVar.i, t9bVar == s9bVar.x.x);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                    Toast.makeText(s9bVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
-                }
-                bm.f3(new x0b((Object) s9bVar, (Object) am1Var, (Object) str2, (Object) gabVar, (byte) 2));
-                break;
-            case 24:
-                bm.f3(new q4b((fdb) this.b, (String) this.c, tL_error, tLObject, (TextView) this.d));
-                break;
-            case 25:
-                bm.f3(new q4b((fib) this.b, (de) this.c, tLObject, (TL_phone.getGroupCallStreamRtmpUrl) this.d, tL_error, (byte) 7));
-                break;
-            case 26:
-                bm.f3(new q4b((inb) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error, (byte) 8));
-                break;
-            case 27:
-                bm.f3(new x0b(tLObject, (lwb) this.b, (mwb) this.c, (TLRPC.TL_theme) this.d));
-                break;
-            case 28:
-                bm.f3(new x0b(this.b, tLObject, this.c, this.d, (byte) 14));
-                break;
-            default:
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.b;
-                byte[] bArr = (byte[]) this.c;
-                byte[] bArr2 = (byte[]) this.d;
-                if (tL_error != null) {
-                    bm.f3(new rqb((Object) twoStepVerificationActivity, (Object) tL_error, (byte) 23));
-                    break;
-                } else {
-                    Utilities.e.b(new x0b((Object) twoStepVerificationActivity, (Object) bArr, (Object) tLObject, (Object) bArr2, (byte) 19));
-                    break;
-                }
+            } else {
+                this.n = -1;
+                this.r = -1;
+                this.s = -1;
+                this.w = -1;
+                this.x = -1;
+            }
+        }
+        nv8 nv8Var = this.c;
+        if (nv8Var != null) {
+            nv8Var.f();
         }
     }
 
-    public /* synthetic */ ov8(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        qta qtaVar = this.simpleActionBar;
+        boolean z = this.E;
+        if (z == 1) {
+            qtaVar.setTitle(jh6.M0(2131753667, null));
+        } else if (z == 2) {
+            qtaVar.setTitle(jh6.M0(2131750688, null));
+        } else {
+            qtaVar.setTitle(jh6.M0(2131748017, null));
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new mv8(this, (byte) 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        l54 l54Var = new l54(context, null);
+        this.d = l54Var;
+        if (z == 1) {
+            l54Var.setText(jh6.M0(2131747901, null));
+        } else {
+            l54Var.setText(jh6.M0(2131747885, null));
+        }
+        ye9 ye9Var = new ye9(context, null);
+        this.a = ye9Var;
+        ye9Var.y1();
+        this.a.setItemSelectorColorProvider(new lv8(this));
+        this.a.setSectionsDrawBackground(true);
+        this.a.setEmptyView(this.d);
+        ye9 ye9Var2 = this.a;
+        pa6 pa6Var = new pa6(1, false);
+        this.b = pa6Var;
+        ye9Var2.setLayoutManager(pa6Var);
+        this.a.setVerticalScrollBarEnabled(false);
+        ye9 ye9Var3 = this.a;
+        nv8 nv8Var = new nv8(this, context);
+        this.c = nv8Var;
+        ye9Var3.setAdapter(nv8Var);
+        this.a.setVerticalScrollbarPosition(jh6.a0 ? 1 : 2);
+        frameLayout.addView(this.a, b1f.c(-1.0f, -1));
+        frameLayout.addView(this.d, b1f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new lk4(this, (byte) 26));
+        this.a.setOnItemLongClickListener(new lv8(this));
+        if (z == 1) {
+            this.a.setOnScrollListener(new ao7(this, (byte) 9));
+            int i = getMessagesController().A0;
+            l54 l54Var2 = this.d;
+            if (i < 0) {
+                l54Var2.b();
+            } else {
+                l54Var2.c();
+            }
+        }
+        b0();
+        return this.fragmentView;
+    }
+
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ye9 ye9Var;
+        if (i != 2) {
+            if (i == ru7.i0) {
+                this.d.c();
+                b0();
+                return;
+            }
+            return;
+        }
+        int intValue = ((Integer) objArr[0]).intValue();
+        int i3 = li7.w5;
+        if (((intValue & 2) == 0 && (intValue & 1) == 0) || (ye9Var = this.a) == null) {
+            return;
+        }
+        int childCount = ye9Var.getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = this.a.getChildAt(i4);
+            if (childAt instanceof ip6) {
+                ((ip6) childAt).d(intValue);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ye9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        ac2 ac2Var = new ac2(this, (byte) 6);
+        arrayList.add(new jxb(this.a, 16, new Class[]{ip6.class, fp6.class, yk5.class}, (Paint) null, (Drawable[]) null, (ixb) null, jwb.d6));
+        arrayList.add(new jxb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.c7));
+        arrayList.add(new jxb(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.h6));
+        arrayList.add(new jxb(this.a, 0, new Class[]{ip6.class}, new String[]{"statusColor"}, (Drawable[]) null, ac2Var, jwb.y6));
+        arrayList.add(new jxb(this.a, 0, new Class[]{ip6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, ac2Var, jwb.n6));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        ru7.f(this.currentAccount).b(this, 2);
+        if (this.E) {
+            ru7.f(this.currentAccount).b(this, ru7.i0);
+        }
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ru7.f(this.currentAccount).n(this, 2);
+        if (this.E) {
+            ru7.f(this.currentAccount).n(this, ru7.i0);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        nv8 nv8Var = this.c;
+        if (nv8Var != null) {
+            nv8Var.f();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            l54 l54Var = this.d;
+            if (l54Var != null) {
+                l54Var.setProgressBarColor(jwb.x0(null, jwb.h6, false));
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+        try {
+            super.onThemeColorsChanged();
+        } catch (Exception e2) {
+            lf4.g(e2, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

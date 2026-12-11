@@ -3,11 +3,11 @@ package androidx.car.app.hardware;
 import androidx.car.app.g;
 import androidx.car.app.h;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class ProjectedCarHardwareManager {
-    private final q49 mVehicleInfo;
-    private final r49 mVehicleSensors;
+    private final f49 mVehicleInfo;
+    private final g49 mVehicleSensors;
 
     public ProjectedCarHardwareManager(g gVar, h hVar) {
         throw null;
@@ -17,11 +17,11 @@ public class ProjectedCarHardwareManager {
         throw new UnsupportedOperationException();
     }
 
-    public fe1 getCarInfo() {
+    public ee1 getCarInfo() {
         return this.mVehicleInfo;
     }
 
-    public he1 getCarSensors() {
+    public ge1 getCarSensors() {
         return this.mVehicleSensors;
     }
 }

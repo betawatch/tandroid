@@ -5,18 +5,18 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dd5 extends xw3 {
+public final class dd5 extends vw3 {
     public final /* synthetic */ xe5 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dd5(xe5 xe5Var, LaunchActivity launchActivity, ee5 ee5Var, e eVar, iwb iwbVar) {
-        super(launchActivity, ee5Var, eVar, 5, true, iwbVar);
+    public dd5(xe5 xe5Var, LaunchActivity launchActivity, ee5 ee5Var, e eVar, ewb ewbVar) {
+        super(launchActivity, ee5Var, eVar, 5, true, ewbVar);
         this.d0 = xe5Var;
     }
 
-    @Override // xw3
+    @Override // vw3
     public final void C() {
         this.d0.b.requestApplyInsets();
     }
@@ -34,10 +34,10 @@ public final class dd5 extends xw3 {
         return drawChild;
     }
 
-    @Override // xw3
+    @Override // vw3
     public final void g() {
         super.g();
-        a54 emojiView = getEmojiView();
+        y44 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;
@@ -49,22 +49,22 @@ public final class dd5 extends xw3 {
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        bb4 bb4Var = this.d0.m5;
-        if (bb4Var.f == 0.0f) {
-            bb4Var.c(getMeasuredHeight());
+        ab4 ab4Var = this.d0.m5;
+        if (ab4Var.f == 0.0f) {
+            ab4Var.c(getMeasuredHeight());
         } else {
-            bb4Var.a(getMeasuredHeight());
+            ab4Var.a(getMeasuredHeight());
         }
     }
 
-    @Override // xw3
+    @Override // vw3
     public final void r() {
         int max = this.e ? Math.max(0, getEmojiPadding()) : this.N ? Math.max(0, getKeyboardHeight()) : 0;
-        bcd bcdVar = this.d0.s3;
+        tbd tbdVar = this.d0.s3;
         if (max > 0) {
-            bcdVar.g(max);
+            tbdVar.g(max);
         } else {
-            bcdVar.i(false);
+            tbdVar.i(false);
         }
     }
 }

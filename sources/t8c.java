@@ -1,53 +1,43 @@
 // default package
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class t8c extends yf9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ z8c c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class t8c {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public op9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public t8c(z8c z8cVar, int i, long j) {
-        this.c = z8cVar;
-        this.a = i;
-        this.b = j;
+    public t8c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override // yf9
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            bm.w1(editText);
-            editText.clearFocus();
+    public final synchronized h6c a() {
+        h6c h6cVar;
+        String w = this.b.w();
+        Pattern pattern = h6c.d;
+        h6cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                h6cVar = new h6c(split[0], split[1]);
+            }
         }
+        return h6cVar;
     }
 
-    @Override // yf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        z8c z8cVar = this.c;
-        z8cVar.o();
-        ra6 ra6Var = (ra6) recyclerView.getLayoutManager();
-        if (ra6Var == null || ra6Var.M0() < z8cVar.s.c.size() - 3) {
-            return;
-        }
-        if (z8cVar.i()) {
-            z8cVar.j();
-            return;
-        }
-        boolean z = z8cVar.d;
-        int i3 = this.a;
-        if (z) {
-            xi7.s1(i3).F1().g(false);
-            return;
-        }
-        f7c f7cVar = xi7.s1(i3).j4;
-        long j = -this.b;
-        if (f7cVar.e(j)) {
-            return;
-        }
-        f7cVar.o(j);
+    public final synchronized void b() {
+        this.b = op9.j(this.a, this.c);
+    }
+
+    public final synchronized void c(h6c h6cVar) {
+        this.b.z(h6cVar.c);
     }
 }

@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class SectionedItemList {
     private final CarText mHeader;
@@ -19,12 +19,12 @@ public final class SectionedItemList {
     public static SectionedItemList create(ItemList itemList, CharSequence charSequence) {
         Objects.requireNonNull(charSequence);
         CarText create = CarText.create(charSequence);
-        ie1 ie1Var = ie1.b;
-        ie1Var.getClass();
-        ie1Var.a(create.getSpans());
+        he1 he1Var = he1.b;
+        he1Var.getClass();
+        he1Var.a(create.getSpans());
         Iterator<List<CarText.SpanWrapper>> it = create.getSpansForVariants().iterator();
         while (it.hasNext()) {
-            ie1Var.a(it.next());
+            he1Var.a(it.next());
         }
         Objects.requireNonNull(itemList);
         return new SectionedItemList(itemList, create);

@@ -1,44 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class nuf {
-    public final erf a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public nuf(erf erfVar, String str, Object[] objArr) {
-        this.a = erfVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class nuf extends h55 {
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            }
-        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        return queryLocalInterface instanceof zpe ? (zpe) queryLocalInterface : new zpe(iBinder);
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
+    @Override // rh0
+    public final hb4[] f() {
+        return yrd.b;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

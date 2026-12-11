@@ -1,14 +1,21 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface g3f extends List, RandomAccess {
-    g3f zza(int i);
+public final class g3f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    boolean zza();
-
-    void zzb();
+    public /* synthetic */ g3f(u2f u2fVar) {
+        this.a = u2fVar.a;
+        this.b = u2fVar.b;
+        this.c = u2fVar.c;
+        this.d = u2fVar.d;
+        this.e = u2fVar.e;
+        this.f = u2fVar.f;
+    }
 }

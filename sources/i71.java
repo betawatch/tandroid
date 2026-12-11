@@ -25,9 +25,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class i71 extends View implements fwb {
+public abstract class i71 extends View implements bwb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -46,7 +46,7 @@ public abstract class i71 extends View implements fwb {
     public final ho O;
     public final ho P;
     public final ho Q;
-    public n3b R;
+    public j3b R;
     public boolean S;
     public boolean T;
     public int U;
@@ -59,23 +59,23 @@ public abstract class i71 extends View implements fwb {
     public final boolean e;
     public final int[] f;
     public boolean h;
-    public final gn n;
+    public final fn n;
     public boolean r;
-    public final gn s;
+    public final fn s;
     public final g71[] w;
     public final float[] x;
     public final RectF y;
 
     static {
-        int i = nwb.ak;
-        int i2 = nwb.Wj;
-        int i3 = nwb.Xj;
-        int i4 = nwb.ek;
-        int i5 = nwb.bk;
-        int i6 = nwb.Yj;
-        int i7 = nwb.ck;
-        int i8 = nwb.fk;
-        int i9 = nwb.Zj;
+        int i = jwb.ak;
+        int i2 = jwb.Wj;
+        int i3 = jwb.Xj;
+        int i4 = jwb.ek;
+        int i5 = jwb.bk;
+        int i6 = jwb.Yj;
+        int i7 = jwb.ck;
+        int i8 = jwb.fk;
+        int i9 = jwb.Zj;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{R.raw.cache_photos, R.raw.cache_videos, R.raw.cache_documents, R.raw.cache_music, R.raw.cache_videos, R.raw.cache_music, R.raw.cache_stickers, R.raw.cache_profile_photos, R.raw.cache_other, R.raw.cache_other, R.raw.cache_documents};
         c0 = -1L;
@@ -88,10 +88,10 @@ public abstract class i71 extends View implements fwb {
         this.b = new RectF();
         this.c = new RectF();
         this.h = true;
-        t63 t63Var = t63.h;
-        this.n = new gn(750L, this, t63Var);
+        r63 r63Var = r63.h;
+        this.n = new fn(750L, this, r63Var);
         this.r = false;
-        this.s = new gn(650L, this, t63Var);
+        this.s = new fn(650L, this, r63Var);
         this.x = new float[2];
         this.y = new RectF();
         Paint paint = new Paint(1);
@@ -118,12 +118,12 @@ public abstract class i71 extends View implements fwb {
         this.w = new g71[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(nwb.x0(null, nwb.i6, false));
+        paint.setColor(jwb.x0(null, jwb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.J = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.K = linearGradient2;
         this.L = new Matrix();
         this.M = new Matrix();
@@ -132,28 +132,28 @@ public abstract class i71 extends View implements fwb {
         paint2.setStyle(style);
         paint2.setStrokeCap(Paint.Cap.ROUND);
         paint2.setStrokeJoin(Paint.Join.ROUND);
-        hoVar.n(0.2f, 450L, t63Var);
+        hoVar.n(0.2f, 450L, r63Var);
         hoVar.B = 0.6f;
-        hoVar.u(nwb.x0(null, nwb.G6, false));
-        hoVar.x(bm.o());
-        hoVar.w(bm.M(32.0f));
+        hoVar.u(jwb.x0(null, jwb.G6, false));
+        hoVar.x(am.o());
+        hoVar.w(am.M(32.0f));
         hoVar.b = 17;
-        hoVar2.n(0.6f, 450L, t63Var);
+        hoVar2.n(0.6f, 450L, r63Var);
         hoVar2.B = 0.6f;
-        hoVar2.u(nwb.x0(null, nwb.y6, false));
-        hoVar2.w(bm.M(12.0f));
+        hoVar2.u(jwb.x0(null, jwb.y6, false));
+        hoVar2.w(am.M(12.0f));
         hoVar2.b = 17;
-        hoVar3.n(0.2f, 450L, t63Var);
+        hoVar3.n(0.2f, 450L, r63Var);
         hoVar3.B = 0.6f;
         hoVar3.a.setShader(linearGradient2);
-        hoVar3.x(bm.o());
-        hoVar3.w(bm.M(32.0f));
+        hoVar3.x(am.o());
+        hoVar3.w(am.M(32.0f));
         hoVar3.b = 17;
-        hoVar4.n(0.6f, 450L, t63Var);
+        hoVar4.n(0.6f, 450L, r63Var);
         hoVar4.B = 0.6f;
         hoVar4.a.setShader(linearGradient2);
-        hoVar4.x(bm.o());
-        hoVar4.w(bm.M(12.0f));
+        hoVar4.x(am.o());
+        hoVar4.w(am.M(12.0f));
         hoVar4.b = 17;
         int i3 = 0;
         while (true) {
@@ -163,10 +163,10 @@ public abstract class i71 extends View implements fwb {
             }
             g71 g71Var = new g71(this);
             g71VarArr[i3] = g71Var;
-            int v = nwb.v(nwb.x0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
-            int v2 = nwb.v(nwb.x0(null, iArr[i3], false), 822083583);
-            Typeface typeface = bm.a;
-            RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, bm.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
+            int v = jwb.v(jwb.x0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
+            int v2 = jwb.v(jwb.x0(null, iArr[i3], false), 822083583);
+            Typeface typeface = am.a;
+            RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, am.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
             g71Var.v = radialGradient;
             Matrix matrix = new Matrix();
             g71Var.w = matrix;
@@ -195,7 +195,7 @@ public abstract class i71 extends View implements fwb {
     }
 
     public int b() {
-        return dv7.d3;
+        return ru7.d3;
     }
 
     public abstract void c(int i, boolean z);
@@ -264,13 +264,13 @@ public abstract class i71 extends View implements fwb {
         RectF rectF8 = this.b;
         RectF rectF9 = this.a;
         rectF8.set(rectF9);
-        float U1 = bm.U1(0.0f, bm.O(d()), e2);
+        float U1 = am.U1(0.0f, am.O(d()), e2);
         rectF8.inset(U1, U1);
         RectF rectF10 = this.c;
         rectF10.set(rectF8);
-        float U12 = bm.U1(bm.O(38.0f), bm.O(10.0f), Math.max(e, e2));
+        float U12 = am.U1(am.O(38.0f), am.O(10.0f), Math.max(e, e2));
         rectF10.inset(U12, U12);
-        float X1 = bm.X1(e, 0, bm.M(60.0f));
+        float X1 = am.X1(e, 0, am.M(60.0f));
         if (d0 == null) {
             d0 = Long.valueOf(System.currentTimeMillis());
         }
@@ -334,8 +334,8 @@ public abstract class i71 extends View implements fwb {
                             rectF2 = rectF9;
                             if (e < f3) {
                                 rectF3 = rectF10;
-                                f21 = bm.U1((((float) Math.floor(f20 / 360.0f)) * 360.0f) + g71Var2.e.e(z5, g71Var2.c), f21, e);
-                                abs = bm.U1(g71Var2.f.e(z5, g71Var2.d), abs, e);
+                                f21 = am.U1((((float) Math.floor(f20 / 360.0f)) * 360.0f) + g71Var2.e.e(z5, g71Var2.c), f21, e);
+                                abs = am.U1(g71Var2.f.e(z5, g71Var2.d), abs, e);
                             } else {
                                 rectF3 = rectF10;
                             }
@@ -354,7 +354,7 @@ public abstract class i71 extends View implements fwb {
                         f8 = f19;
                         float e4 = g71Var2.o.e(false, g71Var2.n ? f3 : f2);
                         rectF12.set(rectF8);
-                        rectF12.inset((-bm.M(9.0f)) * e4, e4 * (-bm.M(9.0f)));
+                        rectF12.inset((-am.M(9.0f)) * e4, e4 * (-am.M(9.0f)));
                         float width = (float) ((((rectF3.width() + rectF12.width()) * Math.cos(f(f21))) / 4.0d) + rectF12.centerX());
                         RectF rectF13 = rectF8;
                         float width2 = (float) ((((rectF3.width() + rectF12.width()) * Math.sin(f(f21))) / 4.0d) + rectF12.centerY());
@@ -362,7 +362,7 @@ public abstract class i71 extends View implements fwb {
                         float e6 = g71Var2.m.e(false, g71Var2.l);
                         paint3.setAlpha((int) (f22 * 255.0f));
                         if (abs * 2.0f >= 359.0f) {
-                            canvas2.saveLayerAlpha(rectF12, dv7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, ru7.d4, 31);
                             canvas2.drawCircle(rectF12.centerX(), rectF12.centerY(), rectF12.width() / 2.0f, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             f9 = e5;
@@ -418,7 +418,7 @@ public abstract class i71 extends View implements fwb {
                                         f12 = f25;
                                         f13 = f7;
                                         double d = width6;
-                                        double d2 = js8.d(f(r3), d, rectF12.centerX());
+                                        double d2 = zr8.d(f(r3), d, rectF12.centerX());
                                         i3 = i2;
                                         f14 = abs;
                                         double sin = (Math.sin(f(r3)) * d) + rectF12.centerY();
@@ -436,12 +436,12 @@ public abstract class i71 extends View implements fwb {
                                     if (z6) {
                                         double d3 = width6;
                                         float f30 = f12 - width4;
-                                        float d4 = (float) js8.d(f(f30), d3, rectF12.centerX());
+                                        float d4 = (float) zr8.d(f(f30), d3, rectF12.centerX());
                                         float sin2 = (float) ((Math.sin(f(f30)) * d3) + rectF12.centerY());
                                         rectF11.set(d4 - min3, sin2 - min3, d4 + min3, sin2 + min3);
                                         g71Var2.p.arcTo(rectF11, f30, 90.0f);
                                         double d5 = width7;
-                                        float d6 = (float) js8.d(f(r3), d5, rectF3.centerX());
+                                        float d6 = (float) zr8.d(f(r3), d5, rectF3.centerX());
                                         float sin3 = (float) ((Math.sin(f(r3)) * d5) + rectF3.centerY());
                                         rectF11.set(d6 - min3, sin3 - min3, d6 + min3, sin3 + min3);
                                         g71Var2.p.arcTo(rectF11, (f12 - width5) + 90.0f, 90.0f);
@@ -451,7 +451,7 @@ public abstract class i71 extends View implements fwb {
                                     if (z6) {
                                         double d7 = width7;
                                         float f31 = f24 + width5;
-                                        double d8 = js8.d(f(f31), d7, rectF6.centerX());
+                                        double d8 = zr8.d(f(f31), d7, rectF6.centerX());
                                         double sin4 = (Math.sin(f(f31)) * d7) + rectF6.centerY();
                                         float f32 = (float) d8;
                                         float f33 = (float) sin4;
@@ -466,7 +466,7 @@ public abstract class i71 extends View implements fwb {
                                     g71Var2.w.reset();
                                     g71Var2.w.setTranslate(centerX, centerY);
                                     g71Var2.v.setLocalMatrix(g71Var2.w);
-                                    canvas2.saveLayerAlpha(rectF12, dv7.d4, 31);
+                                    canvas2.saveLayerAlpha(rectF12, ru7.d4, 31);
                                     canvas2.drawPath(g71Var2.p, paint2);
                                     canvas2.drawRect(rectF12, paint3);
                                     float width8 = rectF6.width() / 2.0f;
@@ -497,7 +497,7 @@ public abstract class i71 extends View implements fwb {
                             g71Var2.w.reset();
                             g71Var2.w.setTranslate(centerX2, centerY2);
                             g71Var2.v.setLocalMatrix(g71Var2.w);
-                            canvas2.saveLayerAlpha(rectF12, dv7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, ru7.d4, 31);
                             canvas2.drawPath(g71Var2.p, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             float width82 = rectF6.width() / 2.0f;
@@ -568,45 +568,45 @@ public abstract class i71 extends View implements fwb {
                 z = this.d;
                 if (z) {
                     float f36 = (f3 - f4) * (f3 - f34);
-                    a(canvas2, hoVar4, rectF15.centerX(), rectF15.centerY() - bm.O(5.0f), 1.0f, f36);
-                    a(canvas, hoVar3, rectF15.centerX(), bm.O(22.0f) + rectF15.centerY(), 1.0f, f36);
+                    a(canvas2, hoVar4, rectF15.centerX(), rectF15.centerY() - am.O(5.0f), 1.0f, f36);
+                    a(canvas, hoVar3, rectF15.centerX(), am.O(22.0f) + rectF15.centerY(), 1.0f, f36);
                     z2 = true;
                 } else {
                     z2 = true;
                     if (z) {
                         float f37 = f3 - f34;
-                        float centerX3 = rectF15.centerX() - bm.U1(0.0f, bm.O(4.0f), f4);
-                        float centerY3 = rectF15.centerY() - bm.U1(bm.O(5.0f), 0.0f, f4);
+                        float centerX3 = rectF15.centerX() - am.U1(0.0f, am.O(4.0f), f4);
+                        float centerY3 = rectF15.centerY() - am.U1(am.O(5.0f), 0.0f, f4);
                         float f38 = f3;
-                        float U13 = bm.U1(f38, 2.25f, f4);
+                        float U13 = am.U1(f38, 2.25f, f4);
                         float f39 = f37 * f4;
                         a(canvas, this.P, centerX3, centerY3, U13, f39);
                         float f40 = (f38 - f4) * f37;
                         a(canvas, hoVar4, centerX3, centerY3, U13, f40);
-                        float U14 = bm.U1(0.0f, bm.O(26.0f), f4) + rectF15.centerX();
-                        float U15 = bm.U1(bm.O(22.0f), -bm.O(18.0f), f4) + rectF15.centerY();
-                        float U16 = bm.U1(1.0f, 1.4f, f4);
+                        float U14 = am.U1(0.0f, am.O(26.0f), f4) + rectF15.centerX();
+                        float U15 = am.U1(am.O(22.0f), -am.O(18.0f), f4) + rectF15.centerY();
+                        float U16 = am.U1(1.0f, 1.4f, f4);
                         a(canvas, this.Q, U14, U15, U16, f39);
                         a(canvas, hoVar3, U14, U15, U16, f40);
                     }
                 }
                 if (f4 > 0.0f) {
                     if (this.R == null) {
-                        n3b n3bVar = new n3b(25);
-                        this.R = n3bVar;
-                        n3bVar.N = 100;
-                        n3bVar.L = z2;
-                        n3bVar.G = z2;
-                        n3bVar.J = false;
-                        n3bVar.H = z2;
-                        n3bVar.r = (byte) 18;
-                        n3bVar.B = false;
-                        n3bVar.j = bm.M(80.0f);
-                        n3b n3bVar2 = this.R;
-                        n3bVar2.w = 0.85f;
-                        n3bVar2.v = 0.85f;
-                        n3bVar2.u = 0.85f;
-                        n3bVar2.c();
+                        j3b j3bVar = new j3b(25);
+                        this.R = j3bVar;
+                        j3bVar.N = 100;
+                        j3bVar.L = z2;
+                        j3bVar.G = z2;
+                        j3bVar.J = false;
+                        j3bVar.H = z2;
+                        j3bVar.r = (byte) 18;
+                        j3bVar.B = false;
+                        j3bVar.j = am.M(80.0f);
+                        j3b j3bVar2 = this.R;
+                        j3bVar2.w = 0.85f;
+                        j3bVar2.v = 0.85f;
+                        j3bVar2.u = 0.85f;
+                        j3bVar2.c();
                         rectF = rectF16;
                     } else {
                         RectF rectF17 = this.F;
@@ -614,12 +614,12 @@ public abstract class i71 extends View implements fwb {
                         if (rectF17 != null) {
                         }
                     }
-                    float min4 = Math.min(getMeasuredHeight(), Math.min(getMeasuredWidth(), bm.M(150.0f)));
+                    float min4 = Math.min(getMeasuredHeight(), Math.min(getMeasuredWidth(), am.M(150.0f)));
                     this.R.a.set(0.0f, 0.0f, min4, min4);
                     this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
                     this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                     this.R.f();
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), dv7.d4, 31);
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ru7.d4, 31);
                     this.R.e(canvas, f4);
                     int i4 = (int) (f4 * 255.0f);
                     Paint paint4 = this.I;
@@ -658,7 +658,7 @@ public abstract class i71 extends View implements fwb {
                         this.G.offset(rectF15.left, rectF15.top);
                     }
                     if (!z) {
-                        paint5.setStrokeWidth(bm.O(10.0f));
+                        paint5.setStrokeWidth(am.O(10.0f));
                         canvas.drawPath(this.G, paint5);
                     }
                 }
@@ -723,12 +723,12 @@ public abstract class i71 extends View implements fwb {
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         RectF rectF = this.b;
-        float a = n2f.a(rectF.centerX(), rectF.centerY(), x, y);
+        float a = e2f.a(rectF.centerX(), rectF.centerY(), x, y);
         float atan2 = (float) ((Math.atan2(y - rectF.centerY(), x - rectF.centerX()) / 3.141592653589793d) * 180.0d);
         if (atan2 < 0.0f) {
             atan2 += 360.0f;
         }
-        if (a > this.c.width() / 2.0f && a < (rectF.width() / 2.0f) + bm.M(14.0f)) {
+        if (a > this.c.width() / 2.0f && a < (rectF.width() / 2.0f) + am.M(14.0f)) {
             i = 0;
             while (true) {
                 g71[] g71VarArr = this.w;
@@ -798,8 +798,8 @@ public abstract class i71 extends View implements fwb {
         boolean z4;
         long j3;
         h71[] h71VarArr2 = h71VarArr;
-        gn gnVar = this.n;
-        gn gnVar2 = this.s;
+        fn fnVar = this.n;
+        fn fnVar2 = this.s;
         ho hoVar = this.Q;
         ho hoVar2 = this.P;
         ho hoVar3 = this.O;
@@ -813,8 +813,8 @@ public abstract class i71 extends View implements fwb {
                 z2 = true;
             } else {
                 z2 = true;
-                gnVar.e(true, 0.0f);
-                gnVar2.e(true, this.r ? 1.0f : 0.0f);
+                fnVar.e(true, 0.0f);
+                fnVar2.e(true, this.r ? 1.0f : 0.0f);
             }
             hoVar2.t(hoVar4.i, false, z2);
             hoVar4.t("0", z, z2);
@@ -833,7 +833,7 @@ public abstract class i71 extends View implements fwb {
         }
         this.h = false;
         if (!z) {
-            gnVar.e(true, 0.0f);
+            fnVar.e(true, 0.0f);
         }
         SpannableString spannableString = new SpannableString("%");
         int length = h71VarArr2.length;
@@ -869,8 +869,8 @@ public abstract class i71 extends View implements fwb {
                 z4 = true;
             } else {
                 z4 = true;
-                gnVar.e(true, 0.0f);
-                gnVar2.e(true, this.r ? 1.0f : 0.0f);
+                fnVar.e(true, 0.0f);
+                fnVar2.e(true, this.r ? 1.0f : 0.0f);
             }
             hoVar2.t(hoVar4.i, false, z4);
             hoVar4.t("0", z, z4);
@@ -954,9 +954,9 @@ public abstract class i71 extends View implements fwb {
             g71VarArr3 = g71VarArr;
         }
         g71[] g71VarArr4 = g71VarArr3;
-        bm.d3(fArr, this.V);
+        am.d3(fArr, this.V);
         if (!this.d) {
-            Arrays.sort(h71VarArr2, new wa((byte) 11));
+            Arrays.sort(h71VarArr2, new va((byte) 11));
             int i8 = 0;
             while (true) {
                 if (i8 > h71VarArr2.length) {
@@ -1001,9 +1001,9 @@ public abstract class i71 extends View implements fwb {
                     g71Var4.i = f3;
                     g71Var4.l = f8;
                     if (z) {
-                        gn gnVar3 = g71Var4.h;
+                        fn fnVar3 = g71Var4.h;
                         z3 = true;
-                        gnVar3.e(true, f14);
+                        fnVar3.e(true, f14);
                         g71 g71Var5 = g71VarArr4[i11];
                         g71Var5.j.e(true, g71Var5.i);
                         g71 g71Var6 = g71VarArr4[i11];
@@ -1085,20 +1085,20 @@ public abstract class i71 extends View implements fwb {
         }
         ho hoVar7 = hoVar;
         ho hoVar8 = hoVar2;
-        String[] split = bm.j0(j6, true, true).split(" ");
+        String[] split = am.j0(j6, true, true).split(" ");
         String str = split.length > 0 ? split[0] : "";
         if (str.length() >= 4 && j6 < 1073741824) {
             str = str.split("\\.")[0];
         }
         hoVar4.t(str, z, true);
         hoVar3.t(split.length > 1 ? split[1] : "", z, true);
-        if (gnVar2.c > 0.0f) {
+        if (fnVar2.c > 0.0f) {
             hoVar8.t(hoVar4.i, z, true);
             hoVar7.t(hoVar3.i, z, true);
         }
         this.r = false;
         if (!z) {
-            gnVar2.e(true, 0.0f);
+            fnVar2.e(true, 0.0f);
         }
         invalidate();
     }
@@ -1118,7 +1118,7 @@ public abstract class i71 extends View implements fwb {
                 boolean z = this.e;
                 int[] iArr = this.f;
                 if (z) {
-                    g71Var.b = uob.d(iArr[i], bm.M(16.0f), bm.M(16.0f), -1);
+                    g71Var.b = qob.d(iArr[i], am.M(16.0f), am.M(16.0f), -1);
                 } else {
                     g71Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                 }
@@ -1155,8 +1155,8 @@ public abstract class i71 extends View implements fwb {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        int M = bm.M(b());
-        int M2 = bm.M(172.0f);
+        int M = am.M(b());
+        int M2 = am.M(172.0f);
         RectF rectF = this.a;
         rectF.set((size - M2) / 2.0f, (M - M2) / 2.0f, (size + M2) / 2.0f, (M2 + M) / 2.0f);
         Matrix matrix = this.L;
@@ -1167,9 +1167,9 @@ public abstract class i71 extends View implements fwb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        n3b n3bVar = this.R;
-        if (n3bVar != null) {
-            n3bVar.a.set(0.0f, 0.0f, bm.M(140.0f), bm.M(140.0f));
+        j3b j3bVar = this.R;
+        if (j3bVar != null) {
+            j3bVar.a.set(0.0f, 0.0f, am.M(140.0f), am.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -1201,29 +1201,29 @@ public abstract class i71 extends View implements fwb {
         }
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void updateColors() {
         try {
-            this.E.setColor(nwb.x0(null, nwb.i6, false));
+            this.E.setColor(jwb.x0(null, jwb.i6, false));
             try {
                 ho hoVar = this.N;
                 if (hoVar != null) {
-                    hoVar.u(nwb.x0(null, nwb.G6, false));
+                    hoVar.u(jwb.x0(null, jwb.G6, false));
                 }
                 ho hoVar2 = this.O;
                 if (hoVar2 != null) {
-                    hoVar2.u(nwb.x0(null, nwb.y6, false));
+                    hoVar2.u(jwb.x0(null, jwb.y6, false));
                 }
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            mf4.g(e2, true);
+            lf4.g(e2, true);
         }
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

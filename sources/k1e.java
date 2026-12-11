@@ -1,76 +1,155 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.util.Log;
+import java.util.Collection;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k1e extends zcd {
-    public qh0 b;
-    public final int c;
-
-    public k1e(qh0 qh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = qh0Var;
-        this.c = i;
+public abstract class k1e {
+    public static final Object a(ag3[] ag3VarArr, hob hobVar) {
+        if (ag3VarArr.length == 0) {
+            return h54.a;
+        }
+        ge0 ge0Var = new ge0(ag3VarArr);
+        gc1 gc1Var = new gc1(1, zye.a(hobVar));
+        gc1Var.s();
+        int length = ag3VarArr.length;
+        ee0[] ee0VarArr = new ee0[length];
+        for (int i = 0; i < length; i++) {
+            ag3 ag3Var = ag3VarArr[i];
+            ag3Var.start();
+            ee0 ee0Var = new ee0(ge0Var, gc1Var);
+            ee0Var.f = nze.c(ag3Var, true, ee0Var);
+            ee0VarArr[i] = ee0Var;
+        }
+        fe0 fe0Var = new fe0(ee0VarArr);
+        for (int i2 = 0; i2 < length; i2++) {
+            ee0 ee0Var2 = ee0VarArr[i2];
+            ee0Var2.getClass();
+            ay.a.putObjectVolatile(ee0Var2, ee0.n, fe0Var);
+        }
+        if (gc1Var.r() instanceof au7) {
+            gc1Var.v(fe0Var);
+        } else {
+            fe0Var.b();
+        }
+        return gc1Var.q();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // zcd
+    /* JADX WARN: Removed duplicated region for block: B:13:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) iud.a(parcel, Bundle.CREATOR);
-            iud.c(parcel);
-            o5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            iud.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
-                return false;
+    public static final Object b(Collection collection, ez2 ez2Var) {
+        ie0 ie0Var;
+        int i;
+        Iterator it;
+        if (ez2Var instanceof ie0) {
+            ie0Var = (ie0) ez2Var;
+            int i2 = ie0Var.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ie0Var.c = i2 - TLObject.FLAG_31;
+                Object obj = ie0Var.b;
+                i = ie0Var.c;
+                if (i != 0) {
+                    w6f.b(obj);
+                    it = collection.iterator();
+                } else {
+                    if (i != 1) {
+                        xpb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    it = ie0Var.a;
+                    w6f.b(obj);
+                }
+                while (it.hasNext()) {
+                    t06 t06Var = (t06) it.next();
+                    ie0Var.a = it;
+                    ie0Var.c = 1;
+                    Object join = t06Var.join(ie0Var);
+                    zz2 zz2Var = zz2.a;
+                    if (join == zz2Var) {
+                        return zz2Var;
+                    }
+                }
+                return mhc.a;
             }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            t0f t0fVar = (t0f) iud.a(parcel, t0f.CREATOR);
-            iud.c(parcel);
-            qh0 qh0Var = this.b;
-            o5f.i(qh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            o5f.h(t0fVar);
-            qh0Var.B = t0fVar;
-            if (qh0Var.x()) {
-                dv2 dv2Var = t0fVar.d;
-                xu9 I = xu9.I();
-                yu9 yu9Var = dv2Var == null ? null : dv2Var.a;
-                synchronized (I) {
-                    if (yu9Var == null) {
-                        yu9Var = xu9.d;
-                    } else {
-                        yu9 yu9Var2 = (yu9) I.b;
-                        if (yu9Var2 != null) {
+        }
+        ie0Var = new ie0(ez2Var);
+        Object obj2 = ie0Var.b;
+        i = ie0Var.c;
+        if (i != 0) {
+        }
+        while (it.hasNext()) {
+        }
+        return mhc.a;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:13:0x004f -> B:10:0x0052). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object c(t06[] t06VarArr, ez2 ez2Var) {
+        he0 he0Var;
+        int i;
+        int i2;
+        t06[] t06VarArr2;
+        int length;
+        if (ez2Var instanceof he0) {
+            he0Var = (he0) ez2Var;
+            int i3 = he0Var.e;
+            if ((i3 & TLObject.FLAG_31) != 0) {
+                he0Var.e = i3 - TLObject.FLAG_31;
+                Object obj = he0Var.d;
+                i = he0Var.e;
+                if (i != 0) {
+                    w6f.b(obj);
+                    i2 = 0;
+                    t06VarArr2 = t06VarArr;
+                    length = t06VarArr.length;
+                    if (i2 < length) {
+                    }
+                } else {
+                    if (i != 1) {
+                        xpb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    length = he0Var.c;
+                    i2 = he0Var.b;
+                    t06[] t06VarArr3 = (t06[]) he0Var.a;
+                    w6f.b(obj);
+                    t06VarArr2 = t06VarArr3;
+                    i2++;
+                    if (i2 < length) {
+                        t06 t06Var = t06VarArr2[i2];
+                        he0Var.a = t06VarArr2;
+                        he0Var.b = i2;
+                        he0Var.c = length;
+                        he0Var.e = 1;
+                        Object join = t06Var.join(he0Var);
+                        zz2 zz2Var = zz2.a;
+                        if (join == zz2Var) {
+                            return zz2Var;
+                        }
+                        i2++;
+                        if (i2 < length) {
+                            return mhc.a;
                         }
                     }
-                    I.b = yu9Var;
                 }
             }
-            Bundle bundle2 = t0fVar.a;
-            o5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
         }
-        parcel2.writeNoException();
-        return true;
+        he0Var = new he0(ez2Var);
+        Object obj2 = he0Var.d;
+        i = he0Var.e;
+        if (i != 0) {
+        }
     }
 }

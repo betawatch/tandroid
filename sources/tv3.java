@@ -1,95 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class tv3 extends EdgeEffect {
-    public final byte a;
-    public final sv3 b;
-    public final RecyclerView c;
-    public final ed3 d;
-    public boolean e;
-    public boolean f;
+public final class tv3 {
+    public static final tv3 a;
+    public static final tv3 b;
+    public static final tv3 c;
+    public static final /* synthetic */ tv3[] d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tv3(RecyclerView recyclerView, int i, sv3 sv3Var) {
-        super(recyclerView.getContext());
-        this.d = new ed3(this, (byte) 21);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = sv3Var;
+    static {
+        tv3 tv3Var = new tv3("NONE", 0);
+        a = tv3Var;
+        tv3 tv3Var2 = new tv3("VERTICAL", 1);
+        b = tv3Var2;
+        tv3 tv3Var3 = new tv3("FULL", 2);
+        c = tv3Var3;
+        d = new tv3[]{tv3Var, tv3Var2, tv3Var3};
     }
 
-    public final void a() {
-        boolean b;
-        if (this.f || this.e == (b = b())) {
-            return;
-        }
-        this.e = b;
-        sv3 sv3Var = this.b;
-        if (sv3Var != null) {
-            sv3Var.a(this.a, b);
-        }
+    public static tv3 valueOf(String str) {
+        return (tv3) Enum.valueOf(tv3.class, str);
     }
 
-    public final boolean b() {
-        if (isFinished()) {
-            return false;
-        }
-        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
+    public static tv3[] values() {
+        return (tv3[]) d.clone();
     }
 }

@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hve implements sy7 {
-    public static final hve a = new hve();
+public final class hve extends scd {
+    public final /* synthetic */ ope b;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hve(ope opeVar) {
+        super((byte) 5, false);
+        this.b = opeVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

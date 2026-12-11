@@ -10,9 +10,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fe5 extends qua {
+public final class fe5 extends kua {
     public LinearGradient O0;
     public int P0;
     public final Matrix Q0;
@@ -32,7 +32,7 @@ public final class fe5 extends qua {
         this.R0 = -1.0f;
     }
 
-    @Override // qua
+    @Override // kua
     public final void d(int i) {
         super.d(i);
         int textWidth = getTextWidth();
@@ -41,10 +41,10 @@ public final class fe5 extends qua {
             this.V0 = 1.3f * f;
             float textHeight = getTextHeight();
             float f2 = f * 2.0f;
-            int x0 = nwb.x0(null, nwb.Xh, false);
-            int x02 = nwb.x0(null, nwb.Zh, false);
-            int i2 = nwb.Yh;
-            this.O0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{x0, x02, nwb.x0(null, i2, false), nwb.x0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            int x0 = jwb.x0(null, jwb.Xh, false);
+            int x02 = jwb.x0(null, jwb.Zh, false);
+            int i2 = jwb.Yh;
+            this.O0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{x0, x02, jwb.x0(null, i2, false), jwb.x0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
             getPaint().setShader(this.O0);
             this.P0 = textWidth;
         }
@@ -53,7 +53,7 @@ public final class fe5 extends qua {
     /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
     /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
     /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
-    @Override // qua, android.view.View
+    @Override // kua, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -66,8 +66,8 @@ public final class fe5 extends qua {
         float f4;
         if (this.O0 != null) {
             xe5 xe5Var = this.X0;
-            ue2 ue2Var = xe5Var.P2;
-            if (ue2Var != null && ue2Var.k()) {
+            te2 te2Var = xe5Var.P2;
+            if (te2Var != null && te2Var.k()) {
                 long currentTimeMillis = (xe5Var.P2.b.schedule_date * 1000) - ConnectionsManager.getInstance(xe5Var.j1.a).getCurrentTimeMillis();
                 if (currentTimeMillis < 0) {
                     f = 1.0f;
@@ -86,7 +86,7 @@ public final class fe5 extends qua {
                 f2 = this.T0;
                 if (f2 != 0.0f || this.U0 >= f2) {
                     SecureRandom secureRandom = Utilities.b;
-                    this.T0 = secureRandom.nextInt(dv7.d3) + 1500;
+                    this.T0 = secureRandom.nextInt(ru7.d3) + 1500;
                     this.U0 = 0.0f;
                     f3 = this.R0;
                     if (f3 == -1.0f) {
@@ -97,14 +97,14 @@ public final class fe5 extends qua {
                     this.R0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
                 }
                 float f5 = j;
-                g = lu2.g(f5 * 0.02f, xe5Var.E2, 1.0f * f5, this.U0);
+                g = ku2.g(f5 * 0.02f, xe5Var.E2, 1.0f * f5, this.U0);
                 this.U0 = g;
                 f4 = this.T0;
                 if (g > f4) {
                     this.U0 = f4;
                     g = f4;
                 }
-                float interpolation = t63.g.getInterpolation(g / f4);
+                float interpolation = r63.g.getInterpolation(g / f4);
                 float f6 = this.V0;
                 float f7 = this.S0;
                 matrix.postTranslate(((((this.R0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
@@ -124,7 +124,7 @@ public final class fe5 extends qua {
             if (f2 != 0.0f) {
             }
             SecureRandom secureRandom2 = Utilities.b;
-            this.T0 = secureRandom2.nextInt(dv7.d3) + 1500;
+            this.T0 = secureRandom2.nextInt(ru7.d3) + 1500;
             this.U0 = 0.0f;
             f3 = this.R0;
             if (f3 == -1.0f) {
@@ -132,12 +132,12 @@ public final class fe5 extends qua {
             this.S0 = f3;
             this.R0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
             float f52 = j;
-            g = lu2.g(f52 * 0.02f, xe5Var.E2, 1.0f * f52, this.U0);
+            g = ku2.g(f52 * 0.02f, xe5Var.E2, 1.0f * f52, this.U0);
             this.U0 = g;
             f4 = this.T0;
             if (g > f4) {
             }
-            float interpolation2 = t63.g.getInterpolation(g / f4);
+            float interpolation2 = r63.g.getInterpolation(g / f4);
             float f62 = this.V0;
             float f72 = this.S0;
             matrix2.postTranslate(((((this.R0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);

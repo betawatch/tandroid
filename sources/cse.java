@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cse implements sy7 {
-    public static final cse a = new cse();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public final class cse extends IOException {
+    public cse(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
     }
 }

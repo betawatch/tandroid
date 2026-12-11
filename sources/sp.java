@@ -3,7 +3,7 @@
 import android.content.res.Configuration;
 import android.os.LocaleList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class sp {
     public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
@@ -16,15 +16,15 @@ public abstract class sp {
         configuration3.locale = configuration2.locale;
     }
 
-    public static mh6 b(Configuration configuration) {
-        return mh6.b(configuration.getLocales().toLanguageTags());
+    public static lh6 b(Configuration configuration) {
+        return lh6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(mh6 mh6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(mh6Var.a.a()));
+    public static void c(lh6 lh6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(lh6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, mh6 mh6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(mh6Var.a.a()));
+    public static void d(Configuration configuration, lh6 lh6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(lh6Var.a.a()));
     }
 }

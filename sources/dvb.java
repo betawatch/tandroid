@@ -1,334 +1,216 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class dvb extends View {
-    public int E;
-    public boolean F;
-    public float G;
-    public Animator H;
-    public final psb I;
-    public boolean J;
-    Path K;
-    public StaticLayout a;
-    public final TextPaint b;
-    public final Paint c;
-    public final int d;
-    public final OvershootInterpolator e;
-    public float f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dvb extends c4 {
+    public static final Parcelable.Creator<dvb> CREATOR = new g3e((byte) 6);
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
     public int h;
     public int n;
-    public int r;
-    public float s;
-    public float w;
-    public int x;
-    public int y;
+    public String r;
+    public int s;
+    public int w;
+    public String x;
+    public JSONObject y;
 
-    public dvb(Activity activity, iwb iwbVar) {
-        super(activity);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = bm.M(24.0f);
-        this.e = new OvershootInterpolator();
-        this.I = new psb(this, (byte) 4);
-        this.K = new Path();
-        int w0 = nwb.w0(nwb.wj, iwbVar);
-        int alpha = Color.alpha(w0);
-        textPaint.setTextSize(bm.M(15.0f));
-        textPaint.setColor(w0);
-        paint.setColor(w0);
-        paint.setAlpha((int) (alpha * 0.14d));
-        int M = bm.M(6.0f);
-        int i = nwb.uj;
-        ShapeDrawable b0 = nwb.b0(M, nwb.w0(i, iwbVar));
-        hxb M2 = lxb.M(i);
-        setBackground(b0);
-        lxb.j(this, b0, M2, null, iwbVar);
-    }
-
-    public static void b(Path path, float f, float f2, float f3, float f4, float f5, float f6, boolean z, boolean z2) {
-        path.reset();
-        if (f5 < 0.0f) {
-            f5 = 0.0f;
-        }
-        if (f6 < 0.0f) {
-            f6 = 0.0f;
-        }
-        float f7 = f3 - f;
-        float f8 = f4 - f2;
-        float f9 = f7 / 2.0f;
-        if (f5 > f9) {
-            f5 = f9;
-        }
-        float f10 = f8 / 2.0f;
-        if (f6 > f10) {
-            f6 = f10;
-        }
-        float f11 = f7 - (f5 * 2.0f);
-        float f12 = f8 - (2.0f * f6);
-        path.moveTo(f3, f2 + f6);
-        float f13 = -f6;
-        if (z2) {
-            path.rQuadTo(0.0f, f13, -f5, f13);
-        } else {
-            path.rLineTo(0.0f, f13);
-            path.rLineTo(-f5, 0.0f);
-        }
-        path.rLineTo(-f11, 0.0f);
-        float f14 = -f5;
-        if (z) {
-            path.rQuadTo(f14, 0.0f, f14, f6);
-        } else {
-            path.rLineTo(f14, 0.0f);
-            path.rLineTo(0.0f, f6);
-        }
-        path.rLineTo(0.0f, f12);
-        path.rLineTo(0.0f, f6);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(f11, 0.0f);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(0.0f, -f6);
-        path.rLineTo(0.0f, -f12);
-        path.close();
-    }
-
-    public final void a() {
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
-        }
-        this.F = false;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.G, 0.0f);
-        ofFloat.addUpdateListener(new cvb(this, (byte) 0));
-        ofFloat.addListener(new tcb(this, (byte) 8));
-        this.H = ofFloat;
-        ofFloat.start();
-    }
-
-    public final void c() {
-        psb psbVar = this.I;
-        bm.r(psbVar);
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
-        }
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            this.J = true;
+    public dvb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 == null) {
+            this.y = null;
             return;
         }
-        this.F = true;
-        setVisibility(0);
-        this.G = 0.0f;
-        this.f = 0.0f;
-        this.x = this.h;
-        this.y = this.n;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new cvb(this, (byte) 1));
-        ofFloat.setDuration(210L);
-        ofFloat.setInterpolator(new DecelerateInterpolator());
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new cvb(this, (byte) 2));
-        ofFloat2.setStartDelay(600L);
-        ofFloat2.setDuration(250L);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat3.setStartDelay(500L);
-        ofFloat3.addUpdateListener(new cvb(this, (byte) 3));
-        t63 t63Var = t63.g;
-        ofFloat3.setInterpolator(t63Var);
-        ofFloat3.setDuration(500L);
-        ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat4.setStartDelay(400L);
-        ofFloat4.addUpdateListener(new cvb(this, (byte) 4));
-        ofFloat4.setInterpolator(t63Var);
-        ofFloat4.setDuration(900L);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playSequentially(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-        this.H = animatorSet;
-        animatorSet.start();
-        bm.g3(psbVar, 5000L);
+        try {
+            this.y = new JSONObject(this.x);
+        } catch (JSONException unused) {
+            this.y = null;
+            this.x = null;
+        }
     }
 
-    public float getPrepareProgress() {
-        return this.G;
+    public static final int c(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
+            }
+        }
+        return 0;
     }
 
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.a == null) {
-            return;
-        }
-        super.onDraw(canvas);
-        canvas2.save();
-        canvas2.translate(this.d, (getMeasuredHeight() - this.a.getHeight()) >> 1);
-        float f2 = this.f;
-        Paint paint = this.c;
-        if (f2 != 0.0f) {
-            StaticLayout staticLayout = this.a;
-            int i = this.x;
-            int i2 = this.y;
-            int lineForOffset = staticLayout.getLineForOffset(i);
-            int lineForOffset2 = staticLayout.getLineForOffset(i2);
-            int primaryHorizontal = (int) staticLayout.getPrimaryHorizontal(i);
-            int primaryHorizontal2 = (int) staticLayout.getPrimaryHorizontal(i2);
-            float f3 = primaryHorizontal;
-            if (lineForOffset != lineForOffset2) {
-                canvas.drawRect(f3, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset2), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset2), paint);
-                while (true) {
-                    lineForOffset++;
-                    if (lineForOffset >= lineForOffset2) {
-                        break;
-                    } else {
-                        canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                    }
-                }
-            } else {
-                canvas2.drawRect(f3, staticLayout.getLineTop(lineForOffset), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset), paint);
-            }
-            canvas2 = canvas;
-        }
-        this.a.draw(canvas2);
-        int M = bm.M(14.0f);
-        int lineForOffset3 = this.a.getLineForOffset(this.y);
-        this.a.getPrimaryHorizontal(this.y);
-        int lineBottom = this.a.getLineBottom(lineForOffset3);
-        int i3 = this.y;
-        int i4 = this.r;
-        if (i3 == i4) {
-            b(this.K, this.a.getPrimaryHorizontal(i4), this.a.getLineTop(lineForOffset3), bm.O(4.0f) + this.a.getPrimaryHorizontal(this.r), this.a.getLineBottom(lineForOffset3), bm.O(4.0f), bm.O(4.0f), false, true);
-            canvas2.drawPath(this.K, paint);
-        }
-        float interpolation = this.e.getInterpolation(this.f);
-        int primaryHorizontal3 = (int) (((this.a.getPrimaryHorizontal(this.n) - this.a.getPrimaryHorizontal(this.r)) * this.w) + bh4.A(1.0f, this.w, bm.O(4.0f), this.a.getPrimaryHorizontal(this.r)));
-        canvas2.save();
-        canvas2.translate(primaryHorizontal3, lineBottom);
-        float f4 = M;
-        float f5 = f4 / 2.0f;
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        Path path = this.K;
-        Path.Direction direction = Path.Direction.CCW;
-        path.addCircle(f5, f5, f5, direction);
-        this.K.addRect(0.0f, 0.0f, f5, f5, direction);
-        Path path2 = this.K;
-        TextPaint textPaint = this.b;
-        canvas2.drawPath(path2, textPaint);
-        canvas2.restore();
-        int lineForOffset4 = this.a.getLineForOffset(this.x);
-        this.a.getPrimaryHorizontal(this.x);
-        int lineBottom2 = this.a.getLineBottom(lineForOffset4);
-        if (this.x == 0) {
-            f = 4.0f;
-            b(this.K, -bm.M(4.0f), this.a.getLineTop(lineForOffset4), 0.0f, this.a.getLineBottom(lineForOffset4), bm.M(4.0f), bm.M(4.0f), true, false);
-            canvas2.drawPath(this.K, paint);
-        } else {
-            f = 4.0f;
-        }
-        canvas2.save();
-        float primaryHorizontal4 = this.a.getPrimaryHorizontal(0);
-        canvas2.translate(((int) (((this.a.getPrimaryHorizontal(this.h) - this.a.getPrimaryHorizontal(0)) * this.s) + j07.B(1.0f, this.s, bm.M(f), primaryHorizontal4))) - M, lineBottom2);
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        this.K.addCircle(f5, f5, f5, direction);
-        this.K.addRect(f5, 0.0f, f4, f5, direction);
-        canvas2.drawPath(this.K, textPaint);
-        canvas2.restore();
-        canvas2.restore();
+    public static final String d(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
     }
 
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.E || this.a == null) {
-            Animator animator = this.H;
-            if (animator != null) {
-                animator.removeAllListeners();
-                this.H.cancel();
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", d(i));
             }
-            String M0 = kh6.M0(2131743778, null);
-            Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
-            String group = matcher.matches() ? matcher.group() : null;
-            String replace = M0.replace("**", "");
-            this.a = new StaticLayout(replace, this.b, getMeasuredWidth() - (this.d << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.h = 0;
-            this.n = 0;
-            if (group != null) {
-                i3 = replace.indexOf(group);
-                this.h = i3;
-            } else {
-                i3 = 0;
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", d(i2));
             }
-            if (i3 > 0) {
-                this.n = group.length() + i3;
-            } else {
-                int i4 = 0;
-                for (int i5 = 0; i5 < replace.length(); i5++) {
-                    if (replace.charAt(i5) == ' ') {
-                        i4++;
-                        if (i4 == 2) {
-                            this.h = i5 + 1;
-                        }
-                        if (i4 == 3) {
-                            this.n = i5 - 1;
-                        }
-                    }
-                }
+            int i3 = this.d;
+            if (i3 == 0) {
+                jSONObject.put("edgeType", "NONE");
+            } else if (i3 == 1) {
+                jSONObject.put("edgeType", "OUTLINE");
+            } else if (i3 == 2) {
+                jSONObject.put("edgeType", "DROP_SHADOW");
+            } else if (i3 == 3) {
+                jSONObject.put("edgeType", "RAISED");
+            } else if (i3 == 4) {
+                jSONObject.put("edgeType", "DEPRESSED");
             }
-            int i6 = this.n;
-            if (i6 == 0) {
-                i6 = replace.length();
-                this.n = i6;
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", d(i4));
             }
-            StaticLayout staticLayout = this.a;
-            int offsetForHorizontal = staticLayout.getOffsetForHorizontal(staticLayout.getLineForOffset(i6), this.a.getWidth() - 1);
-            this.r = offsetForHorizontal;
-            this.x = this.h;
-            this.y = this.n;
-            if (this.F) {
-                this.G = 1.0f;
-                this.f = 1.0f;
-                this.x = 0;
-                this.y = offsetForHorizontal;
-                this.s = 0.0f;
-                this.w = 0.0f;
-            } else if (this.J) {
-                c();
+            int i5 = this.f;
+            if (i5 == 0) {
+                jSONObject.put("windowType", "NONE");
+            } else if (i5 == 1) {
+                jSONObject.put("windowType", "NORMAL");
+            } else if (i5 == 2) {
+                jSONObject.put("windowType", "ROUNDED_CORNERS");
             }
-            this.J = false;
-            this.E = getMeasuredWidth();
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", d(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 == 0) {
+                jSONObject.put("fontStyle", "NORMAL");
+            } else if (i7 == 1) {
+                jSONObject.put("fontStyle", "BOLD");
+            } else if (i7 == 2) {
+                jSONObject.put("fontStyle", "ITALIC");
+            } else if (i7 == 3) {
+                jSONObject.put("fontStyle", "BOLD_ITALIC");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
         }
-        int height = this.a.getHeight() + (bm.M(8.0f) << 1);
-        if (height < bm.M(56.0f)) {
-            height = bm.M(56.0f);
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        setMeasuredDimension(getMeasuredWidth(), height);
+        if (!(obj instanceof dvb)) {
+            return false;
+        }
+        dvb dvbVar = (dvb) obj;
+        JSONObject jSONObject = this.y;
+        boolean z = jSONObject == null;
+        JSONObject jSONObject2 = dvbVar.y;
+        if (z != (jSONObject2 == null)) {
+            return false;
+        }
+        return (jSONObject == null || jSONObject2 == null || o26.a(jSONObject, jSONObject2)) && this.a == dvbVar.a && this.b == dvbVar.b && this.c == dvbVar.c && this.d == dvbVar.d && this.e == dvbVar.e && this.f == dvbVar.f && this.h == dvbVar.h && this.n == dvbVar.n && af1.d(this.r, dvbVar.r) && this.s == dvbVar.s && this.w == dvbVar.w;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.y;
+        this.x = jSONObject == null ? null : jSONObject.toString();
+        int r = i7f.r(parcel, 20293);
+        float f = this.a;
+        i7f.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        i7f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        i7f.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        i7f.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        i7f.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        i7f.l(parcel, 10, this.r);
+        int i9 = this.s;
+        i7f.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        i7f.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        i7f.l(parcel, 13, this.x);
+        i7f.s(parcel, r);
     }
 }

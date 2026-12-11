@@ -1,53 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public abstract class due {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw c68.a(str, null);
+    public static pd4 a(long j, int i, long j2, float f, float f2, float f3, float f4, od4 od4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 <= 0.0f || max >= min) {
+            return null;
         }
+        float f6 = f2 - f;
+        if (min - max >= Math.min(f6, f5) / 2.0f) {
+            return new pd4(j, i, j2, max - f, min - f, f6, f5, od4Var);
+        }
+        return null;
     }
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
+    public static String b(String str, boolean z) {
+        if (str == null) {
+            return null;
         }
-        if (i == 30) {
-            return 2250000;
+        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
+        String lowerCase2 = str.toLowerCase();
+        if (str.startsWith("@") || lowerCase.equals("tg")) {
+            return "in_app";
         }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return zd1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
+        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
+            return null;
         }
+        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
     }
 }

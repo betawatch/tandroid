@@ -1,24 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class vg9 {
-    public static final wg9 a;
+import android.os.Handler;
+import android.os.Looper;
 
-    static {
-        wg9 wg9Var = null;
-        try {
-            wg9Var = (wg9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class vg9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vg9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            default:
+                Looper.getMainLooper();
+                break;
         }
-        if (wg9Var == null) {
-            wg9Var = new wg9();
-        }
-        a = wg9Var;
     }
 
-    public static ik2 a(Class cls) {
-        a.getClass();
-        return new ik2(cls);
+    public vg9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

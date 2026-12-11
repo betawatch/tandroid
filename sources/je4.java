@@ -1,39 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class je4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ re4 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ qe4 b;
+    public final /* synthetic */ pe4 c;
 
-    public /* synthetic */ je4(re4 re4Var, int i, byte b) {
+    public /* synthetic */ je4(qe4 qe4Var, pe4 pe4Var, byte b) {
         this.a = b;
-        this.b = re4Var;
-        this.c = i;
+        this.b = qe4Var;
+        this.c = pe4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        re4 re4Var = this.b;
+        pe4 pe4Var = this.c;
+        qe4 qe4Var = this.b;
         switch (b) {
             case 0:
-                ff4 ff4Var = re4Var.g0;
-                if (ff4Var != null) {
-                    ff4Var.b(re4Var, i);
-                }
-                re4Var.g();
-                break;
-            case 1:
-                re4Var.F0.add(Integer.valueOf(i));
-                break;
-            case 2:
-                re4Var.F0.remove(Integer.valueOf(i));
+                qe4Var.k(pe4Var, null);
+                pe4Var.f.freeResources();
                 break;
             default:
-                re4Var.F0.remove(Integer.valueOf(i));
+                pe4Var.l = null;
+                qe4Var.H0.remove(pe4Var);
+                pe4Var.k = true;
                 break;
         }
     }

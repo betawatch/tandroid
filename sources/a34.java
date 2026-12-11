@@ -1,38 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class a34 extends FrameLayout {
-    public final /* synthetic */ a54 a;
+public final class a34 extends xp {
+    public final /* synthetic */ y44 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a34(a54 a54Var, Context context) {
-        super(context);
-        this.a = a54Var;
+    public a34(y44 y44Var) {
+        this.c = y44Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a54 a54Var = this.a;
-        f34 f34Var = a54Var.J;
-        b24 b24Var = a54Var.W;
-        n34 n34Var = a54Var.Q;
-        if (view != n34Var && view != b24Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // xp
+    public final int i(int i) {
+        y44 y44Var = this.c;
+        i34 i34Var = y44Var.S;
+        z24 z24Var = y44Var.R;
+        df9 adapter = y44Var.Q.getAdapter();
+        y34 y34Var = y44Var.T;
+        if (adapter == y34Var) {
+            int d = y34Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return z24Var.J;
+            }
+        } else if ((y44Var.e0 && i == 0) || i == i34Var.d || i == i34Var.c || i == i34Var.f || i34Var.r.indexOfKey(i) >= 0 || i34Var.w.indexOfKey(i) >= 0) {
+            return z24Var.J;
         }
-        canvas.save();
-        float y = f34Var.getY() + f34Var.getMeasuredHeight() + 1.0f;
-        if (view == n34Var && b24Var != null) {
-            y = Math.max(y, b24Var.getY() + b24Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (bm.M(16.0f) * a54Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return 1;
     }
 }

@@ -1,20 +1,24 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class zsf {
-    public static final Charset a;
-    public static final byte[] b;
+public enum zsf {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(krf.class, krf.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+    public final Class a;
+
+    zsf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

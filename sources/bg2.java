@@ -1,35 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bg2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ hzb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ng2 e;
+public final /* synthetic */ class bg2 implements yyb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
+    public final /* synthetic */ ji1 c;
 
-    public bg2(ng2 ng2Var, hzb hzbVar, float f, boolean z) {
-        this.e = ng2Var;
-        this.b = hzbVar;
-        this.c = f;
-        this.d = z;
+    public /* synthetic */ bg2(b32 b32Var, ji1 ji1Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = ji1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ng2 ng2Var = this.e;
-        ng2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    @Override // yyb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ji1 ji1Var = this.c;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.d();
+                ji1Var.a(wallPaper);
+                break;
+            default:
+                b32Var.d();
+                ji1Var.a(wallPaper);
+                break;
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || ng2Var.H1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
     }
 }

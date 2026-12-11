@@ -1,66 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class uf9 extends ViewGroup.MarginLayoutParams {
-    public ig9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+public final class uf9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
+    public int g;
 
-    public uf9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public final int a() {
-        ig9 ig9Var = this.a;
-        if (ig9Var == null) {
-            return -1;
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.f0(i);
+            this.f = false;
+            return;
         }
-        return ig9Var.b();
-    }
-
-    public final int b() {
-        ig9 ig9Var = this.a;
-        if (ig9Var == null) {
-            return -1;
+        if (!this.f) {
+            this.g = 0;
+            return;
         }
-        return ig9Var.c();
+        Interpolator interpolator = this.e;
+        if (interpolator != null && this.c < 1) {
+            xpb.d("If you provide an interpolator, you must set a positive duration");
+            return;
+        }
+        int i2 = this.c;
+        if (i2 < 1) {
+            xpb.d("Scroll duration must be a positive number");
+            return;
+        }
+        recyclerView.s0.b(this.a, this.b, i2, interpolator);
+        int i3 = this.g + 1;
+        this.g = i3;
+        if (i3 > 10) {
+            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+        }
+        this.f = false;
     }
 
-    public uf9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public uf9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public uf9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public uf9(uf9 uf9Var) {
-        super((ViewGroup.LayoutParams) uf9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

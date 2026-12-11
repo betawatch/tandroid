@@ -1,93 +1,254 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dta extends h55 {
-    public final boolean F;
-    public final rg4 G;
-    public final Bundle H;
-    public final Integer I;
+public final class dta extends mg0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public dta(Context context, Looper looper, rg4 rg4Var, Bundle bundle, n55 n55Var, o55 o55Var) {
-        super(44, rg4Var, n55Var, o55Var, context, looper);
-        this.F = true;
-        this.G = rg4Var;
-        this.H = bundle;
-        this.I = (Integer) rg4Var.h;
-    }
-
-    public final void B(ved vedVar) {
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? ndb.a(this.h).b() : null;
-            Integer num = this.I;
-            o5f.h(num);
-            ghd ghdVar = new ghd(2, account, num.intValue(), b);
-            ngd ngdVar = (ngd) k();
-            sgd sgdVar = new sgd(1, ghdVar);
-            Parcel c = ngdVar.c();
-            agd.b(c, sgdVar);
-            agd.c(c, vedVar);
-            ngdVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                vedVar.U(new ygd(1, new bv2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
+    @Override // w30
+    public final void d(ByteBuffer byteBuffer) {
+        int limit;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z = this.k;
+            if (!z) {
+                int limit2 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
+                int limit3 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit3 < byteBuffer.position()) {
+                        position = byteBuffer.position();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
+                        int i = this.i;
+                        position = ((limit3 / i) * i) + i;
+                        break;
+                    }
+                    limit3 -= 2;
+                }
+                if (position == byteBuffer.position()) {
+                    this.k = true;
+                } else {
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                }
+                byteBuffer.limit(limit2);
+            } else {
+                if (!z) {
+                    xpb.b();
+                    return;
+                }
+                g5f.p(this.o < this.n.length);
+                int limit4 = byteBuffer.limit();
+                int position2 = byteBuffer.position() + 1;
+                while (true) {
+                    if (position2 >= byteBuffer.limit()) {
+                        limit = byteBuffer.limit();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                        int i2 = this.i;
+                        limit = (position2 / i2) * i2;
+                        break;
+                    }
+                    position2 += 2;
+                }
+                int position3 = limit - byteBuffer.position();
+                int i3 = this.o;
+                int i4 = this.p;
+                int i5 = i3 + i4;
+                byte[] bArr = this.n;
+                if (i5 < bArr.length) {
+                    i3 = bArr.length;
+                } else {
+                    i5 = i4 - (bArr.length - i3);
+                }
+                int i6 = i3 - i5;
+                boolean z2 = limit < limit4;
+                int min = Math.min(position3, i6);
+                byteBuffer.limit(byteBuffer.position() + min);
+                byteBuffer.get(this.n, i5, min);
+                int i7 = this.p + min;
+                this.p = i7;
+                g5f.p(i7 <= this.n.length);
+                boolean z3 = z2 && position3 < i6;
+                n(z3);
+                if (z3) {
+                    this.k = false;
+                    this.m = 0;
+                }
+                byteBuffer.limit(limit4);
             }
         }
     }
 
-    @Override // qh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // mg0
+    public final void i() {
+        if (isActive()) {
+            int i = this.b.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        return queryLocalInterface instanceof ngd ? (ngd) queryLocalInterface : new ngd(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    @Override // qh0
-    public final Bundle h() {
-        rg4 rg4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) rg4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) rg4Var.a);
+    @Override // mg0, w30
+    public final boolean isActive() {
+        return super.isActive() && this.j;
+    }
+
+    @Override // mg0
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
         }
-        return bundle;
     }
 
-    @Override // qh0
-    public final int i() {
-        return 12451000;
+    @Override // mg0
+    public final void k() {
+        this.j = false;
+        byte[] bArr = nkc.b;
+        this.n = bArr;
+        this.q = bArr;
     }
 
-    @Override // qh0
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
+    public final int m(int i) {
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        g5f.p(length >= 0);
+        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
+        int i2 = this.i;
+        return (min / i2) * i2;
     }
 
-    @Override // qh0
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
+    public final void n(boolean z) {
+        int length;
+        int m;
+        int i = this.p;
+        byte[] bArr = this.n;
+        if (i == bArr.length || z) {
+            if (this.m == 0) {
+                if (z) {
+                    o(i, 3);
+                    length = i;
+                } else {
+                    g5f.p(i >= bArr.length / 2);
+                    length = this.n.length / 2;
+                    o(length, 0);
+                }
+                m = length;
+            } else if (z) {
+                int length2 = i - (bArr.length / 2);
+                int length3 = (bArr.length / 2) + length2;
+                int m2 = m(length2) + (this.n.length / 2);
+                o(m2, 2);
+                m = m2;
+                length = length3;
+            } else {
+                length = i - (bArr.length / 2);
+                m = m(length);
+                o(m, 1);
+            }
+            if (!(length % this.i == 0)) {
+                xpb.d(k8f.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+                return;
+            }
+            g5f.p(i >= m);
+            this.p -= length;
+            int i2 = this.o + length;
+            this.o = i2;
+            this.o = i2 % this.n.length;
+            this.m = (m / this.i) + this.m;
+            this.l += (length - m) / r2;
+        }
     }
 
-    @Override // qh0
-    public final boolean w() {
-        return this.F;
+    public final void o(int i, int i2) {
+        if (i == 0) {
+            return;
+        }
+        g5f.f(this.p >= i);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
+            } else {
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
+                }
+            }
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
+            } else {
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
+            }
+        }
+        g5f.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        g5f.p(this.o < this.n.length);
+        byte[] bArr5 = this.q;
+        g5f.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & ru7.d4);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
+        }
+        l(i).put(bArr5, 0, i).flip();
     }
 }

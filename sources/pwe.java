@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class pwe implements sy7 {
-    public static final pwe a = new pwe();
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class pwe {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return true;
         }
-        throw null;
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
+                return true;
+            }
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

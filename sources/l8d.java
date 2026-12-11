@@ -1,13 +1,14 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class l8d {
-    public final WebViewProviderBoundaryInterface a;
+    public static final ama c = new ama((byte) 19);
+    public final m8d a;
+    public final int b;
 
-    public l8d(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
-        this.a = webViewProviderBoundaryInterface;
+    public l8d(m8d m8dVar, int i) {
+        this.a = m8dVar;
+        this.b = i;
     }
 }

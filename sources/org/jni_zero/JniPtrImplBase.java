@@ -2,24 +2,24 @@ package org.jni_zero;
 
 import org.jni_zero.JniTypeToken;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 abstract class JniPtrImplBase<T extends JniTypeToken> implements JniPtr<T> {
     static RawPtrReleaser sRawPtrReleaser;
     static TrackerFactory sTrackerFactory;
     long mNativePtr;
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     interface RawPtrReleaser {
         void release(long j);
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     interface Tracker {
         void destroy();
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     interface TrackerFactory {
         Tracker create(Object obj, String str);
     }

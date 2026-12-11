@@ -4,32 +4,32 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class j91 extends FrameLayout {
     public final /* synthetic */ byte a;
     public int b;
-    public final /* synthetic */ zu7 c;
+    public final /* synthetic */ nu7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j91(zu7 zu7Var, Context context, byte b) {
+    public /* synthetic */ j91(nu7 nu7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.c = zu7Var;
+        this.c = nu7Var;
         this.b = -1;
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.a;
-        zu7 zu7Var = this.c;
+        nu7 nu7Var = this.c;
         switch (b) {
             case 0:
                 super.onLayout(z, i, i2, i3, i4);
                 int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
                 if (this.b != measuredWidth) {
                     this.b = measuredWidth;
-                    ((v91) zu7Var).M.f();
+                    ((v91) nu7Var).M.f();
                     break;
                 }
                 break;
@@ -37,19 +37,19 @@ public final class j91 extends FrameLayout {
                 super.onLayout(z, i, i2, i3, i4);
                 int i5 = i4 - i2;
                 int i6 = this.b;
-                if (i6 != -1 && Math.abs(i6 - i5) > bm.M(20.0f)) {
-                    ((pf2) zu7Var).b.C0(r1.W - 1);
+                if (i6 != -1 && Math.abs(i6 - i5) > am.M(20.0f)) {
+                    ((of2) nu7Var).b.C0(r1.W - 1);
                 }
                 this.b = i5;
                 break;
             default:
                 super.onLayout(z, i, i2, i3, i4);
-                Point point = bm.q;
+                Point point = am.q;
                 int i7 = point.x + point.y;
                 int i8 = this.b;
                 if (i8 > 0 && i8 != i7) {
                     setVisibility(8);
-                    fg5 fg5Var = (fg5) zu7Var;
+                    fg5 fg5Var = (fg5) nu7Var;
                     fg5Var.y = false;
                     fg5Var.a();
                 }

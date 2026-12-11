@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.view.MotionEvent;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class qe0 extends ImageView {
     public long a;
@@ -19,7 +19,7 @@ public final class qe0 extends ImageView {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        glc glcVar;
+        xkc xkcVar;
         int action = motionEvent.getAction();
         re0 re0Var = this.b;
         if (action == 0) {
@@ -29,11 +29,11 @@ public final class qe0 extends ImageView {
             this.a = System.currentTimeMillis();
             re0Var.b = true;
             re0Var.c = false;
-            bm.g3(new be(re0Var, dv7.U5, (byte) 9), 350L);
+            am.g3(new ae(re0Var, ru7.U5, (byte) 9), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             re0Var.b = false;
-            if (!re0Var.c && (glcVar = re0Var.d) != null) {
-                glcVar.a(Boolean.FALSE);
+            if (!re0Var.c && (xkcVar = re0Var.d) != null) {
+                xkcVar.a(Boolean.FALSE);
                 try {
                     re0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

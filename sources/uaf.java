@@ -1,31 +1,18 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class uaf {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            a6c.a(view, charSequence);
-            return;
+    public static long a(o58 o58Var, int i, int i2) {
+        o58Var.N(i);
+        if (o58Var.a() < 5) {
+            return -9223372036854775807L;
         }
-        c6c c6cVar = c6c.w;
-        if (c6cVar != null && c6cVar.a == view) {
-            c6c.b(null);
+        int m = o58Var.m();
+        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || o58Var.A() < 7 || o58Var.a() < 7 || (o58Var.A() & 16) != 16) {
+            return -9223372036854775807L;
         }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new c6c(view, charSequence);
-            return;
-        }
-        c6c c6cVar2 = c6c.x;
-        if (c6cVar2 != null && c6cVar2.a == view) {
-            c6cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+        o58Var.k(0, 6, new byte[6]);
+        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
     }
 }

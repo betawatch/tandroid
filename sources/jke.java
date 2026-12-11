@@ -1,36 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jke extends mie {
-    public final transient vke s;
-    public final transient pke w;
+public final class jke implements fy7 {
+    public static final jke a = new jke();
 
-    public jke(vke vkeVar, pke pkeVar) {
-        super((byte) 5);
-        this.s = vkeVar;
-        this.w = pkeVar;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override // gdd
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.h;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

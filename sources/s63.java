@@ -1,16 +1,31 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
+import android.graphics.Bitmap;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class s63 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
-    }
+public final class s63 {
+    public CharSequence a = null;
+    public Bitmap b = null;
+    public Layout.Alignment c = null;
+    public Layout.Alignment d = null;
+    public float e = -3.4028235E38f;
+    public int f = TLObject.FLAG_31;
+    public int g = TLObject.FLAG_31;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public int j = TLObject.FLAG_31;
+    public float k = -3.4028235E38f;
+    public float l = -3.4028235E38f;
+    public final float m = -3.4028235E38f;
+    public final boolean n = false;
+    public final int o = -16777216;
+    public int p = TLObject.FLAG_31;
+    public float q;
 
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+    public final t63 a() {
+        return new t63(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
     }
 }

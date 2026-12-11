@@ -1,55 +1,71 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class v07 extends di3 {
-    public boolean B0 = false;
-    public cq C0;
-    public v17 D0;
+public abstract class v07 extends zf9 {
+    public p17 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final /* synthetic */ d17 y;
 
-    public v07() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v07(d17 d17Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = d17Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = d17Var.E;
+        Drawable a = b0e.a(context, R.drawable.mr_cast_mute_button);
+        if (p2f.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
+        imageButton.setImageDrawable(a);
+        if (p2f.h(context)) {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
+        } else {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
+        }
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
-    @Override // di3, qs4
-    public final void I() {
-        super.I();
-        cq cqVar = this.C0;
-        if (cqVar == null || this.B0) {
+    public final void t(p17 p17Var) {
+        this.v = p17Var;
+        int i = p17Var.p;
+        boolean z = i == 0;
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new h6(this, (byte) 10));
+        p17 p17Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(p17Var2);
+        mediaRouteVolumeSlider.setMax(p17Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
             return;
         }
-        ((u07) cqVar).i(false);
-    }
-
-    @Override // di3
-    public final Dialog P() {
-        if (this.B0) {
-            p17 p17Var = new p17(n());
-            this.C0 = p17Var;
-            p17Var.i(this.D0);
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.O;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
         } else {
-            this.C0 = new u07(n());
-        }
-        return this.C0;
-    }
-
-    @Override // qs4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        cq cqVar = this.C0;
-        if (cqVar != null) {
-            if (this.B0) {
-                ((p17) cqVar).j();
-            } else {
-                ((u07) cqVar).s();
-            }
+            hashMap.remove(this.v.c);
         }
     }
 }

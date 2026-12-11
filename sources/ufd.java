@@ -1,13 +1,15 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ufd {
-    void A0(int i);
+public final class ufd {
+    public final mgd a;
+    public final int b;
+    public final k55 c;
 
-    void g1(Bundle bundle);
-
-    void v(bv2 bv2Var);
+    public ufd(mgd mgdVar, int i, k55 k55Var) {
+        this.a = mgdVar;
+        this.b = i;
+        this.c = k55Var;
+    }
 }

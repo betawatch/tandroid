@@ -6,7 +6,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class bd5 implements gf5 {
     public final /* synthetic */ xe5 a;
@@ -35,7 +35,7 @@ public final class bd5 implements gf5 {
             bundle.putLong("chat_id", -j);
         }
         boolean z2 = true;
-        if (groupCallMessage.fromId == njc.h(xe5Var.j1.a).e()) {
+        if (groupCallMessage.fromId == djc.h(xe5Var.j1.a).e()) {
             bundle.putBoolean("my_profile", true);
         }
         ProfileActivity profileActivity = new ProfileActivity(bundle, null);

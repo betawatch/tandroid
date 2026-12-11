@@ -1,23 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gbf {
-    public final Float a;
+public final class gbf implements fy7 {
+    public static final gbf a = new gbf();
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gbf) {
-            return m4f.a(null, null) && m4f.a(this.a, ((gbf) obj).a) && m4f.a(null, null);
-        }
-        return false;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

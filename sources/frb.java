@@ -1,22 +1,11 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public interface frb extends zub {
-    int b();
+public final class frb {
+    public int a;
 
-    void d(Canvas canvas, View view);
-
-    void h(View view);
-
-    void i(int i);
-
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    public frb(int i) {
+        this.a = i;
+    }
 }

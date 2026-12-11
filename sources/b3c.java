@@ -1,53 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum b3c extends g5c {
+public enum b3c extends a5c {
     public b3c() {
-        super("Data", 0);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = ul1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // g5c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char c;
-        char i = ul1Var.i();
-        if (i == 0) {
-            q2cVar.m(this);
-            q2cVar.f(ul1Var.d());
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.o()) {
+            k2cVar.e();
+            k2cVar.h.append(rl1Var.i());
+            k2cVar.h("<" + rl1Var.i());
+            k2cVar.a(a5c.R);
             return;
         }
-        if (i == '&') {
-            q2cVar.a(g5c.b);
-            return;
+        if (rl1Var.m('/')) {
+            k2cVar.e();
+            k2cVar.a(a5c.P);
+        } else {
+            k2cVar.f('<');
+            k2cVar.c = a5c.L;
         }
-        if (i == '<') {
-            q2cVar.a(g5c.h);
-            return;
-        }
-        if (i == 65535) {
-            q2cVar.g(new i2c());
-            return;
-        }
-        ul1Var.b();
-        int i2 = ul1Var.e;
-        int i3 = ul1Var.c;
-        char[] cArr = ul1Var.a;
-        while (true) {
-            int i4 = ul1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                ul1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        q2cVar.h(str);
     }
 }

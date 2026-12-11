@@ -1,46 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dd9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class dd9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ cd9 a;
+    public final /* synthetic */ ed9 b;
 
-    public /* synthetic */ dd9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public dd9(ed9 ed9Var, cd9 cd9Var) {
+        this.b = ed9Var;
+        this.a = cd9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(hab.e0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
-        }
-    }
-
-    public /* synthetic */ dd9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cd9 cd9Var = this.a;
+        cd9Var.setLayerType(0, null);
+        this.b.d.removeView(cd9Var);
     }
 }

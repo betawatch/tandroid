@@ -6,7 +6,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class et0 implements SensorEventListener {
     public long a;
@@ -60,7 +60,7 @@ public final class et0 implements SensorEventListener {
         ft0 ft0Var = this.e;
         ct0 ct0Var = ft0Var.s;
         if (ct0Var != null) {
-            bm.r(ct0Var);
+            am.r(ct0Var);
             ft0Var.s = null;
         }
         if (ft0Var.l || ft0Var.k == null) {
@@ -69,9 +69,9 @@ public final class et0 implements SensorEventListener {
         long currentTimeMillis = System.currentTimeMillis() - this.a;
         long j = ft0Var.j;
         if (currentTimeMillis < j) {
-            ct0 ct0Var2 = new ct0(this, (byte) 2);
+            ct0 ct0Var2 = new ct0(this, (byte) 1);
             ft0Var.s = ct0Var2;
-            bm.g3(ct0Var2, j - currentTimeMillis);
+            am.g3(ct0Var2, j - currentTimeMillis);
         } else {
             if (sensorEvent.sensor.getType() == 15) {
                 this.b = sensorEvent.values;

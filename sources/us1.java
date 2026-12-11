@@ -1,37 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class us1 extends sw1 {
-    public final /* synthetic */ byte f;
-    public boolean h;
+public final class us1 implements Runnable {
+    public final /* synthetic */ hw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ us1(Context context, jq5 jq5Var, Bundle bundle, byte b) {
-        super(context, jq5Var, bundle);
-        this.f = b;
+    public us1(hw1 hw1Var) {
+        this.a = hw1Var;
     }
 
-    @Override // sw1
-    public final void a() {
-        switch (this.f) {
-            case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
-            default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        hw1 hw1Var = this.a;
+        ca7 ca7Var = hw1Var.v5;
+        if (ca7Var == null || hw1Var.n9 == null) {
+            return;
         }
+        int max = Math.max(0, ca7Var.k.ttl_period - (hw1Var.getConnectionsManager().getCurrentTime() - hw1Var.v5.k.date));
+        hw1Var.n9.setSubtext(jh6.a0(null, null, 2131753839, max < 86400 ? am.h0(max, false, true) : jh6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        am.g3(hw1Var.o9, 1000L);
     }
 }

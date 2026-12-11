@@ -1,96 +1,199 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class r0c {
-    public final gn a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final /* synthetic */ y0c l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public boolean i;
+    public long j;
+    private Path m;
+    public final /* synthetic */ t0c n;
+    public final ArrayList d = new ArrayList();
+    public boolean k = false;
+    public final Paint l = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
 
-    public r0c(y0c y0cVar, String str, int i) {
-        this.l = y0cVar;
-        this.a = new gn(y0cVar, 0L, 600L, t63.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
+    public r0c(t0c t0cVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.n = t0cVar;
+        this.h = z;
+        Utilities.i.b(new Runnable() { // from class: p0c
+            /* JADX WARN: Removed duplicated region for block: B:25:0x0087  */
+            /* JADX WARN: Removed duplicated region for block: B:36:0x00e3  */
+            @Override // java.lang.Runnable
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public final void run() {
+                int i3;
+                int i4;
+                int i5;
+                r0c r0cVar = r0c.this;
+                String str2 = str;
+                Long l2 = l;
+                long j4 = j2;
+                long j5 = j3;
+                int i6 = i2;
+                long j6 = j;
+                int i7 = i;
+                Runnable runnable2 = runnable;
+                long maxScrollDuration = r0cVar.n.getMaxScrollDuration();
+                try {
+                    r0cVar.e.setDataSource(str2);
+                    String extractMetadata = r0cVar.e.extractMetadata(9);
+                    if (extractMetadata != null) {
+                        maxScrollDuration = Long.parseLong(extractMetadata);
+                        r0cVar.a = maxScrollDuration;
                     }
-                    i2++;
-                } else {
-                    break;
+                    String extractMetadata2 = r0cVar.e.extractMetadata(18);
+                    i5 = extractMetadata2 != null ? Integer.parseInt(extractMetadata2) : 0;
+                    try {
+                        String extractMetadata3 = r0cVar.e.extractMetadata(19);
+                        r16 = extractMetadata3 != null ? Integer.parseInt(extractMetadata3) : 0;
+                        String extractMetadata4 = r0cVar.e.extractMetadata(24);
+                        if (extractMetadata4 != null) {
+                            int parseInt = Integer.parseInt(extractMetadata4);
+                            if (parseInt == 90 || parseInt == 270) {
+                                int i8 = r16;
+                                r16 = i5;
+                                i5 = i8;
+                            }
+                        }
+                        i4 = r16;
+                    } catch (Exception e) {
+                        e = e;
+                        int i9 = r16;
+                        r16 = i5;
+                        i3 = i9;
+                        r0cVar.e = null;
+                        lf4.g(e, true);
+                        i4 = i3;
+                        i5 = r16;
+                        if (l2 != null) {
+                        }
+                        if (j4 != -1) {
+                            maxScrollDuration = j5 - j4;
+                        }
+                        float i10 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
+                        r0cVar.g = Math.max(1, i6);
+                        r0cVar.f = Math.max(1, (int) Math.ceil(i6 * i10));
+                        int ceil = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / r0cVar.f);
+                        r0cVar.c = ceil;
+                        r0cVar.b = (long) (maxScrollDuration / ceil);
+                        r0cVar.j = -r0cVar.b;
+                        if (j4 != -1) {
+                        }
+                        r0cVar.b();
+                        am.f3(runnable2);
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    i3 = 0;
                 }
+                if (l2 != null) {
+                    maxScrollDuration = l2.longValue();
+                    r0cVar.a = maxScrollDuration;
+                }
+                if (j4 != -1 && j5 != -1) {
+                    maxScrollDuration = j5 - j4;
+                }
+                float i102 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
+                r0cVar.g = Math.max(1, i6);
+                r0cVar.f = Math.max(1, (int) Math.ceil(i6 * i102));
+                int ceil2 = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / r0cVar.f);
+                r0cVar.c = ceil2;
+                r0cVar.b = (long) (maxScrollDuration / ceil2);
+                r0cVar.j = -r0cVar.b;
+                if (j4 != -1) {
+                    r0cVar.j = j4 - r0cVar.b;
+                }
+                r0cVar.b();
+                am.f3(runnable2);
             }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-        int min = Math.min(Math.round((((this.h * 1000) / Math.min(y0cVar.h != null ? r8.e : !y0cVar.s.isEmpty() ? y0cVar.getBaseDuration() : y0cVar.F ? y0cVar.I : this.h * 1000, y0cVar.getMaxScrollDuration())) * i) / Math.round(bm.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h <= 0 || this.g == null) {
-            return;
-        }
-        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
-            this.k = new FfmpegAudioWaveformLoader(str, min, new u7b(this, (byte) 7));
-        } else {
-            Utilities.h.b(new psb(this, (byte) 10));
-        }
+        });
     }
 
     public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
+        this.i = true;
+        Utilities.i.a(new hub(this, (byte) 10));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((q0c) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
         }
-        Utilities.h.a(new psb(this, (byte) 10));
-        synchronized (this.i) {
-            this.j = true;
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                lf4.g(e, true);
+            }
         }
     }
 
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
-            }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
-            }
+    public final void b() {
+        if (this.k || this.e == null || this.d.size() >= this.c) {
+            return;
         }
-        this.c += i;
-        this.l.invalidate();
+        this.k = true;
+        this.j += this.b;
+        byte b = 10;
+        Utilities.i.a(new hub(this, b));
+        Utilities.i.b(new hub(this, b));
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
+            return;
+        }
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.m;
+                    if (path == null) {
+                        path = new Path();
+                        this.m = path;
+                    }
+                    path.rewind();
+                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.m);
+                }
+                canvas.drawBitmap(bitmap, rect, rect2, this.l);
+                bitmap.recycle();
+                bitmap = createBitmap;
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+        am.f3(new nqb((Object) this, (Object) bitmap, (byte) 8));
     }
 }

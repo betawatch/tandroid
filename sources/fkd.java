@@ -1,80 +1,77 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fkd extends lic implements ListIterator {
-    public final int b;
-    public int c;
-    public final ykd d;
+public final class fkd extends scd {
+    public static final dk6 d = new dk6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fkd(ykd ykdVar, int i) {
-        super((byte) 5);
-        int size = ykdVar.size();
-        if (i < 0 || i > size) {
-            hu3.g(kif.c(i, size, "index"));
-            throw null;
+    public fkd() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
+    }
+
+    @Override // scd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            hy7 hy7Var = new hy7(this);
+            parcel2.writeNoException();
+            ztd.d(parcel2, hy7Var);
+            return true;
         }
-        this.b = size;
-        this.c = i;
-        this.d = ykdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            pb5.o();
-            return null;
+        Set set = this.b;
+        dk6 dk6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(dk6Var.a, dk6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((god) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            pb5.o();
-            return null;
+        if (i != 3) {
+            if (i != 4) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        Log.i(dk6Var.a, dk6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            jod jodVar = ((god) it2.next()).a;
+            jod.f.b("Stopping RouteDiscovery.", new Object[0]);
+            jodVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                sxa sxaVar = jodVar.e;
+                r17 r17Var = (r17) sxaVar.c;
+                if (r17Var == null) {
+                    r17Var = r17.d((Context) sxaVar.b);
+                    sxaVar.c = r17Var;
+                }
+                r17Var.h(jodVar);
+            } else {
+                new vg9(Looper.getMainLooper(), (byte) 3).post(new nnd(jodVar, b));
+            }
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -4,7 +4,7 @@ import android.os.RemoteException;
 import androidx.car.app.media.ICarAudioCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class CarAudioCallbackDelegate {
     private final ICarAudioCallback mCallback;
@@ -23,11 +23,11 @@ public class CarAudioCallbackDelegate {
             Objects.requireNonNull(iCarAudioCallback);
             iCarAudioCallback.onStopRecording();
         } catch (RemoteException e) {
-            bqb.f(e);
+            xpb.f(e);
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     private static class CarAudioCallbackStub extends ICarAudioCallback.Stub {
         private final yd1 mCarAudioCallback;
 

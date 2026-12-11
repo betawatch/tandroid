@@ -1,22 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class gbd extends fbd {
-    public gbd() {
+public final class gbd extends fbd {
+    public static final kbd s;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = kbd.h(null, windowInsets);
     }
 
-    @Override // ibd
-    public void c(int i, yv5 yv5Var) {
-        this.c.setInsets(qbd.a(i), yv5Var.d());
+    public gbd(kbd kbdVar, WindowInsets windowInsets) {
+        super(kbdVar, windowInsets);
     }
 
-    @Override // ibd
-    public void i(int i, boolean z) {
-        this.c.setVisible(qbd.a(i), z);
+    @Override // fbd, bbd, hbd
+    public xv5 f(int i) {
+        return xv5.c(this.c.getInsets(jbd.a(i)));
     }
 
-    public gbd(sbd sbdVar) {
-        super(sbdVar);
+    @Override // fbd, bbd, hbd
+    public xv5 g(int i) {
+        return xv5.c(this.c.getInsetsIgnoringVisibility(jbd.a(i)));
+    }
+
+    @Override // fbd, bbd, hbd
+    public boolean p(int i) {
+        return this.c.isVisible(jbd.a(i));
     }
 }

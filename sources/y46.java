@@ -1,11 +1,32 @@
 // default package
 
-import java.io.Closeable;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface y46 extends Closeable, a96, q18 {
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @xz7(r86.ON_DESTROY)
-    void close();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y46 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LanguageSelectActivity b;
+
+    public /* synthetic */ y46(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.m0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
+                break;
+            default:
+                languageSelectActivity.i0();
+                break;
+        }
+    }
 }

@@ -3,7 +3,7 @@
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class p15 implements TextWatcher {
     public final /* synthetic */ q15 a;
@@ -21,7 +21,7 @@ public final class p15 implements TextWatcher {
             editable.delete(indexOf + 3, obj.length());
         }
         q15 q15Var = this.a;
-        q15Var.z0(!z ? ik.i(editable.toString(), q15Var.w1.a) : ik.j(0L, q15Var.w1.a), false, false, true);
+        q15Var.z0(!z ? hk.i(editable.toString(), q15Var.w1.a) : hk.j(0L, q15Var.w1.a), false, false, true);
     }
 
     @Override // android.text.TextWatcher

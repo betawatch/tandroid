@@ -1,209 +1,251 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.BinderWrapper;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import libcore.io.Memory;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tuf extends h55 {
-    public static final ek6 X = new ek6("CastClientImpl", null);
-    public static final Object Y = new Object();
-    public static final Object Z = new Object();
-    public us F;
-    public final CastDevice G;
-    public final qvf H;
-    public final HashMap I;
-    public final Bundle J;
-    public cuf K;
-    public String L;
-    public boolean M;
-    public boolean N;
-    public boolean O;
-    public double P;
-    public aod Q;
-    public int R;
-    public int S;
-    public String T;
-    public String U;
-    public Bundle V;
-    public final HashMap W;
+public abstract class tuf {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final iic c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public tuf(Context context, Looper looper, rg4 rg4Var, CastDevice castDevice, qvf qvfVar, Bundle bundle, n55 n55Var, o55 o55Var) {
-        super(10, rg4Var, n55Var, o55Var, context, looper);
-        this.G = castDevice;
-        this.H = qvfVar;
-        this.J = bundle;
-        this.I = new HashMap();
-        new AtomicLong(0L);
-        this.W = new HashMap();
-        this.R = -1;
-        this.S = -1;
-        this.F = null;
-        this.L = null;
-        this.P = 0.0d;
-        E();
-        this.M = false;
-        this.Q = null;
-        E();
-    }
-
-    public final void B() {
-        X.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.I) {
-            this.I.clear();
+    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
+    static {
+        Unsafe unsafe;
+        boolean z;
+        iic iicVar;
+        boolean z2;
+        Field b2;
+        iic iicVar2;
+        suf sufVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 7));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-    }
-
-    public final void C(int i, long j) {
-        th0 th0Var;
-        synchronized (this.W) {
-            th0Var = (th0) this.W.remove(Long.valueOf(j));
-        }
-        if (th0Var != null) {
-            th0Var.a(new Status(i, null, null, null));
-        }
-    }
-
-    public final void D(int i) {
-        synchronized (Z) {
-        }
-    }
-
-    public final void E() {
-        CastDevice castDevice = this.G;
-        o5f.i(castDevice, "device should not be null");
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
-    }
-
-    @Override // qh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        return queryLocalInterface instanceof vkd ? (vkd) queryLocalInterface : new vkd(iBinder);
-    }
-
-    @Override // qh0
-    public final void c() {
-        Object[] objArr = {this.K, Boolean.valueOf(q())};
-        ek6 ek6Var = X;
-        ek6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
-        cuf cufVar = this.K;
-        tuf tufVar = null;
-        this.K = null;
-        if (cufVar != null) {
-            tuf tufVar2 = (tuf) cufVar.c.getAndSet(null);
-            if (tufVar2 != null) {
-                tufVar2.R = -1;
-                tufVar2.S = -1;
-                tufVar2.F = null;
-                tufVar2.L = null;
-                tufVar2.P = 0.0d;
-                tufVar2.E();
-                tufVar2.M = false;
-                tufVar2.Q = null;
-                tufVar = tufVar2;
+        a = unsafe;
+        int i = arf.a;
+        b = Memory.class;
+        Class<?> cls = Long.TYPE;
+        boolean l = l(cls);
+        Class<?> cls2 = Integer.TYPE;
+        boolean l2 = l(cls2);
+        char c2 = 1;
+        byte b3 = 0;
+        if (unsafe != null) {
+            if (l) {
+                sufVar = new suf(unsafe, c2 == true ? 1 : 0);
+            } else if (l2) {
+                sufVar = new suf(unsafe, b3);
             }
-            if (tufVar != null) {
-                B();
-                try {
+        }
+        c = sufVar;
+        if (sufVar != null) {
+            try {
+                Class<?> cls3 = sufVar.a.getClass();
+                cls3.getMethod("objectFieldOffset", Field.class);
+                cls3.getMethod("getLong", Object.class, cls);
+            } catch (Throwable th) {
+                Logger.getLogger(tuf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
+            }
+            if (b() != null) {
+                z = true;
+                d = z;
+                iicVar = c;
+                if (iicVar != null) {
                     try {
-                        ((vkd) k()).Z();
-                    } finally {
-                        super.c();
+                        Class<?> cls4 = iicVar.a.getClass();
+                        cls4.getMethod("objectFieldOffset", Field.class);
+                        cls4.getMethod("arrayBaseOffset", Class.class);
+                        cls4.getMethod("arrayIndexScale", Class.class);
+                        cls4.getMethod("getInt", Object.class, cls);
+                        cls4.getMethod("putInt", Object.class, cls, cls2);
+                        cls4.getMethod("getLong", Object.class, cls);
+                        cls4.getMethod("putLong", Object.class, cls, cls);
+                        cls4.getMethod("getObject", Object.class, cls);
+                        cls4.getMethod("putObject", Object.class, cls, Object.class);
+                        z2 = true;
+                    } catch (Throwable th2) {
+                        Logger.getLogger(tuf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
                     }
-                } catch (RemoteException | IllegalStateException e) {
-                    ek6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+                    e = z2;
+                    f = m(byte[].class);
+                    m(boolean[].class);
+                    a(boolean[].class);
+                    m(int[].class);
+                    a(int[].class);
+                    m(long[].class);
+                    a(long[].class);
+                    m(float[].class);
+                    a(float[].class);
+                    m(double[].class);
+                    a(double[].class);
+                    m(Object[].class);
+                    a(Object[].class);
+                    b2 = b();
+                    if (b2 != null && (iicVar2 = c) != null) {
+                        iicVar2.a.objectFieldOffset(b2);
+                    }
+                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
                 }
-                return;
+                z2 = false;
+                e = z2;
+                f = m(byte[].class);
+                m(boolean[].class);
+                a(boolean[].class);
+                m(int[].class);
+                a(int[].class);
+                m(long[].class);
+                a(long[].class);
+                m(float[].class);
+                a(float[].class);
+                m(double[].class);
+                a(double[].class);
+                m(Object[].class);
+                a(Object[].class);
+                b2 = b();
+                if (b2 != null) {
+                    iicVar2.a.objectFieldOffset(b2);
+                }
+                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
             }
         }
-        ek6Var.b("already disposed, so short-circuiting", new Object[0]);
+        z = false;
+        d = z;
+        iicVar = c;
+        if (iicVar != null) {
+        }
+        z2 = false;
+        e = z2;
+        f = m(byte[].class);
+        m(boolean[].class);
+        a(boolean[].class);
+        m(int[].class);
+        a(int[].class);
+        m(long[].class);
+        a(long[].class);
+        m(float[].class);
+        a(float[].class);
+        m(double[].class);
+        a(double[].class);
+        m(Object[].class);
+        a(Object[].class);
+        b2 = b();
+        if (b2 != null) {
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    @Override // qh0
-    public final Bundle g() {
-        Bundle bundle = this.V;
-        if (bundle == null) {
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = arf.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field != null) {
+            return field;
+        }
+        try {
+            field2 = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field2 = null;
+        }
+        if (field2 == null || field2.getType() != Long.TYPE) {
             return null;
         }
-        this.V = null;
-        return bundle;
+        return field2;
     }
 
-    @Override // qh0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
-        CastDevice castDevice = this.G;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        Bundle bundle2 = this.J;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public static void c(Object obj, long j, byte b2) {
+        iic iicVar = c;
+        long j2 = (-4) & j;
+        int i = iicVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        iicVar.a.putInt(obj, j2, (i & (~(ru7.d4 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        iic iicVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        iicVar.a.putInt(obj, j2, (iicVar.a.getInt(obj, j2) & (~(ru7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & ru7.d4)) != 0;
+    }
+
+    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & ru7.d4)) != 0;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean l(Class cls) {
+        int i = arf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
-        cuf cufVar = new cuf(this);
-        this.K = cufVar;
-        bundle.putParcelable("listener", new BinderWrapper(cufVar));
-        String str = this.T;
-        if (str != null) {
-            bundle.putString("last_application_id", str);
-            String str2 = this.U;
-            if (str2 != null) {
-                bundle.putString("last_session_id", str2);
-            }
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-        return bundle;
-    }
-
-    @Override // qh0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // qh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override // qh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // qh0
-    public final void s(bv2 bv2Var) {
-        super.s(bv2Var);
-        B();
-    }
-
-    @Override // qh0
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
-        if (i == 0 || i == 2300) {
-            this.N = true;
-            this.O = true;
-        }
-        if (i == 2300) {
-            Bundle bundle2 = new Bundle();
-            this.V = bundle2;
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
+        return -1;
     }
 }

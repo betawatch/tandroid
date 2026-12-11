@@ -1,29 +1,77 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pu7 extends c4 {
-    public static final Parcelable.Creator<pu7> CREATOR = new stf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
+public final class pu7 extends ArrayList {
+    public HashSet a;
 
-    public pu7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        r7f.l(parcel, 4, this.c);
-        r7f.s(parcel, r);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            if (add(it.next())) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

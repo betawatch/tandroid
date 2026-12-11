@@ -2,7 +2,7 @@
 
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gc0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,16 +19,16 @@ public final /* synthetic */ class gc0 implements Runnable {
         wc0 wc0Var = this.b;
         switch (b) {
             case 0:
-                if (!wc0Var.V) {
-                    if (wc0Var.O <= 0.0f) {
-                        wc0Var.l0(!wc0Var.a.w, true, false);
+                if (!wc0Var.T) {
+                    if (wc0Var.N <= 0.0f) {
+                        wc0Var.o0(!wc0Var.a.w, true, false);
                         break;
                     } else {
-                        if (wc0Var.N != null) {
+                        if (wc0Var.M != null) {
                             wc0Var.F = 1.0f;
                             wc0Var.G = true;
                         }
-                        bm.w1(wc0Var.fragmentView);
+                        am.w1(wc0Var.fragmentView);
                         break;
                     }
                 }

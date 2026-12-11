@@ -1,27 +1,23 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t79 implements vd {
-    public final /* synthetic */ a89 a;
+public final class t79 {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-    public /* synthetic */ t79(a89 a89Var) {
-        this.a = a89Var;
-    }
-
-    @Override // vd
-    public final void m(de deVar, int i) {
-        a89 a89Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            a89Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
+    public t79(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

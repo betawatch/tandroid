@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzmf {
     private boolean zza;
@@ -52,10 +52,10 @@ public final class zzmf {
                 str = "d";
                 break;
             default:
-                pb5.i();
+                pb5.h();
                 return null;
         }
-        return bh4.y(format, " ", str);
+        return ah4.y(format, " ", str);
     }
 
     public final long zza(TimeUnit timeUnit) {

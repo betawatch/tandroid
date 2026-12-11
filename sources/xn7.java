@@ -1,27 +1,34 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class xn7 {
-    public final bac a;
-    public final kac b;
-    public final jac c;
-    public final sec d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public ur4 h;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class xn7 extends maa {
+    public final /* synthetic */ byte n;
 
-    public xn7(bac bacVar, kac kacVar, jac jacVar) {
-        this.a = bacVar;
-        this.b = kacVar;
-        this.c = jacVar;
-        int i = bacVar.b;
-        ur4 ur4Var = bacVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(ur4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(ur4Var.t) ? new sec() : null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xn7(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.n = b;
+    }
+
+    @Override // maa
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return am.M(54.0f);
     }
 }

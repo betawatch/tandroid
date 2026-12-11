@@ -3,9 +3,9 @@ package androidx.core.app;
 import android.app.PendingIntent;
 import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class RemoteActionCompat implements rmc {
+public final class RemoteActionCompat implements imc {
     public IconCompat a;
     public CharSequence b;
     public CharSequence c;

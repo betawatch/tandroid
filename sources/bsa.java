@@ -1,127 +1,236 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class bsa extends lob implements tv4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ dsa c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class bsa extends vy0 implements nu7 {
+    public final k3a h1;
+    public final t82 i1;
+    public final Drawable j1;
+    public TextView k1;
+    public int l1;
+    public boolean m1;
+    public final asa n1;
+    public int o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bsa(dsa dsaVar, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
-        this.a = b;
-        this.c = dsaVar;
+    public bsa(Context context, asa asaVar, ewb ewbVar) {
+        super(1, ewbVar, context, false);
+        final byte b = 1;
+        final byte b2 = 0;
+        ru7.e().b(this, ru7.I4);
+        this.n1 = asaVar;
+        F();
+        Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.j1 = mutate;
+        int i = jwb.h5;
+        mutate.setColorFilter(new PorterDuffColorFilter(jwb.w0(i, this.H0), PorterDuff.Mode.MULTIPLY));
+        u76 u76Var = new u76((byte) 24, context, this);
+        this.b = u76Var;
+        u76Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        k3a k3aVar = new k3a((byte) 4, context, this);
+        this.h1 = k3aVar;
+        getContext();
+        k3aVar.setLayoutManager(new pa6(1, false));
+        t82 t82Var = new t82(this, context, (byte) 14);
+        this.i1 = t82Var;
+        k3aVar.setAdapter(t82Var);
+        k3aVar.setVerticalScrollBarEnabled(false);
+        k3aVar.setClipToPadding(false);
+        k3aVar.setEnabled(true);
+        hxb.l(k3aVar, 21, jwb.A5, ewbVar);
+        k3aVar.setOnScrollListener(new ao7(this, (byte) 25));
+        k3aVar.setOnItemClickListener(new cb9(this, (byte) 10));
+        this.b.addView(k3aVar, b1f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        View view = new View(context);
+        view.setBackgroundResource(R.drawable.header_shadow_reverse);
+        this.b.addView(view, b1f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+        b6 b6Var = new b6(context, (byte) 26);
+        hxb.h(jwb.d6, null, b6Var);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        int i3 = jwb.Xi;
+        hxb.X(textView, i3, null);
+        textView.setGravity(17);
+        pg0 f0 = jwb.f0(jwb.x0(null, i3, false) & 268435455, 0, -1);
+        dxb g = hxb.g(i3, 15);
+        textView.setBackground(f0);
+        hxb.j(textView, f0, null, g, null);
+        textView.setPadding(am.M(33.0f), 0, am.M(33.0f), 0);
+        textView.setText(jh6.M0(2131752564, null).toUpperCase());
+        textView.setTypeface(am.o());
+        b6Var.addView(textView, b1f.e(-2, -1, 51));
+        LinearLayout j = gp9.j(context, 0);
+        pg0 f02 = jwb.f0(jwb.x0(null, i3, false) & 268435455, 0, -1);
+        dxb g2 = hxb.g(i3, 15);
+        j.setBackground(f02);
+        hxb.j(j, f02, null, g2, null);
+        j.setPadding(am.M(33.0f), 0, am.M(33.0f), 0);
+        b6Var.addView(j, b1f.e(-2, -1, 53));
+        TextView textView2 = new TextView(context);
+        zr8.v(textView2, 1, 13.0f);
+        hxb.X(textView2, jwb.aj, null);
+        textView2.setGravity(17);
+        int M = am.M(11.0f);
+        int i4 = jwb.Zi;
+        ShapeDrawable b0 = jwb.b0(M, jwb.x0(null, i4, false));
+        dxb M2 = hxb.M(i4);
+        textView2.setBackground(b0);
+        hxb.j(textView2, b0, M2, null, null);
+        textView2.setMinWidth(am.M(23.0f));
+        textView2.setPadding(am.M(8.0f), 0, am.M(8.0f), am.M(1.0f));
+        TextView m = zr8.m(j, textView2, b1f.t(-2, 23, 16, 0, 0, 10, 0), context);
+        m.setTextSize(1, 14.0f);
+        hxb.X(m, i3, null);
+        m.setGravity(17);
+        m.setCompoundDrawablePadding(am.M(8.0f));
+        m.setText(jh6.M0(2131745290, null).toUpperCase());
+        m.setTypeface(am.o());
+        j.addView(m, b1f.r(-2, -2, 16));
+        hxb.h(i, ewbVar, b6Var);
+        this.b.addView(b6Var, b1f.e(-1, 48, 83));
+        textView.setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+        hxb.X(textView, jwb.q7, ewbVar);
+        textView.setText(jh6.M0(2131744416, null));
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: zra
+            public final /* synthetic */ bsa b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b2;
+                bsa bsaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        for (int i5 = 0; i5 < 4; i5++) {
+                            Utilities.d.b(new ui6(dj6.f(i5), (byte) 5));
+                        }
+                        bsaVar.dismiss();
+                        break;
+                    default:
+                        bsaVar.dismiss();
+                        break;
+                }
+            }
+        });
+        hxb.X(m, jwb.n5, ewbVar);
+        m.setText(jh6.M0(2131752000, null).toUpperCase());
+        j.setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+        j.setOnClickListener(new View.OnClickListener(this) { // from class: zra
+            public final /* synthetic */ bsa b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b;
+                bsa bsaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        for (int i5 = 0; i5 < 4; i5++) {
+                            Utilities.d.b(new ui6(dj6.f(i5), (byte) 5));
+                        }
+                        bsaVar.dismiss();
+                        break;
+                    default:
+                        bsaVar.dismiss();
+                        break;
+                }
+            }
+        });
+        textView2.setVisibility(8);
+        t82Var.f();
     }
 
-    @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        byte b = this.a;
-        dsa dsaVar = this.c;
-        switch (b) {
-            case 0:
-                bsa bsaVar = new bsa(dsaVar, gz2Var, (byte) 0);
-                bsaVar.b = obj;
-                return bsaVar;
-            default:
-                bsa bsaVar2 = new bsa(dsaVar, gz2Var, (byte) 1);
-                bsaVar2.b = obj;
-                return bsaVar2;
+    public static cj6 y0(int i) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            ArrayList arrayList = dj6.f(i2).J;
+            if (i < arrayList.size()) {
+                return (cj6) arrayList.get(i);
+            }
+            i -= arrayList.size();
+        }
+        return null;
+    }
+
+    @Override // vy0
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.I4) {
+            if (dj6.g() == 0) {
+                dismiss();
+            } else {
+                this.i1.f();
+            }
         }
     }
 
-    @Override // tv4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        whc whcVar = whc.a;
-        oha ohaVar = (oha) obj;
-        gz2 gz2Var = (gz2) obj2;
-        switch (b) {
-        }
-        return ((bsa) create(ohaVar, gz2Var)).invokeSuspend(whcVar);
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        ru7.e().n(this, ru7.I4);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        boolean z;
-        byte b = this.a;
-        dsa dsaVar = this.c;
-        switch (b) {
-            case 0:
-                f7f.b(obj);
-                oha ohaVar = (oha) this.b;
-                dsaVar.d.getClass();
-                return oha.a(ohaVar, null, g0c.a(), null, 5);
-            default:
-                f7f.b(obj);
-                oha ohaVar2 = (oha) this.b;
-                mw8 mw8Var = dsaVar.f;
-                boolean d = dsaVar.d(ohaVar2);
-                Map map = ohaVar2.c;
-                if (map != null) {
-                    mw8Var.getClass();
-                    z = false;
-                    if (!mw8Var.f) {
-                        ArrayList d2 = t4.d(mw8Var.a);
-                        ArrayList arrayList = new ArrayList();
-                        int size = d2.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = d2.get(i);
-                            i++;
-                            nw8 nw8Var = (nw8) obj2;
-                            kw8 kw8Var = (kw8) map.get(nw8Var.a);
-                            m58 m58Var = kw8Var != null ? new m58(nw8Var, kw8Var) : null;
-                            if (m58Var != null) {
-                                arrayList.add(m58Var);
-                            }
-                        }
-                        if (!arrayList.isEmpty()) {
-                            int size2 = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size2) {
-                                Object obj3 = arrayList.get(i2);
-                                i2++;
-                                m58 m58Var2 = (m58) obj3;
-                                nw8 nw8Var2 = (nw8) m58Var2.a;
-                                kw8 kw8Var2 = (kw8) m58Var2.b;
-                                boolean a = hx5.a(mw8Var.a(), nw8Var2.a);
-                                int i3 = nw8Var2.b;
-                                if (a) {
-                                    if (i3 == kw8Var2.a && hx5.a((String) mw8Var.d.getValue(), kw8Var2.b)) {
-                                    }
-                                } else if (i3 != kw8Var2.a) {
-                                }
-                            }
-                        }
-                        z = true;
-                    }
-                    if (z) {
-                        Log.d("FirebaseSessions", "Cold app start detected");
-                    }
-                } else {
-                    Log.d("FirebaseSessions", "No process data map");
-                    z = true;
-                }
-                boolean c = dsaVar.c(ohaVar2);
-                if (z) {
-                    map = mw8Var.b(k54.a);
-                } else if (c) {
-                    map = mw8Var.b(map);
-                }
-                sha shaVar = z ? null : ohaVar2.a;
-                if (!d && !z) {
-                    return c ? oha.a(ohaVar2, null, null, mw8Var.b(map), 3) : ohaVar2;
-                }
-                sha a2 = dsaVar.b.a(shaVar);
-                yha yhaVar = dsaVar.c;
-                x3e.b(vne.a(yhaVar.e), new wha(yhaVar, a2, null));
-                mw8Var.f = true;
-                return new oha(a2, null, map);
+    @Override // vy0
+    public final void l0() {
+        try {
+            super.l0();
+            int w0 = jwb.w0(jwb.h5, this.H0);
+            Drawable drawable = this.j1;
+            if (drawable == null || w0 == this.o1) {
+                return;
+            }
+            this.o1 = w0;
+            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    public final void z0() {
+        k3a k3aVar = this.h1;
+        if (k3aVar.getChildCount() <= 0) {
+            int paddingTop = k3aVar.getPaddingTop();
+            this.l1 = paddingTop;
+            k3aVar.setTopGlowOffset(paddingTop);
+            this.b.invalidate();
+            return;
+        }
+        int i = 0;
+        View childAt = k3aVar.getChildAt(0);
+        ie9 ie9Var = (ie9) k3aVar.H(childAt);
+        int top = childAt.getTop() - am.M(8.0f);
+        if (top > 0 && ie9Var != null && ie9Var.b() == 0) {
+            i = top;
+        }
+        if (this.l1 != i) {
+            this.l1 = i;
+            k3aVar.setTopGlowOffset(i);
+            this.b.invalidate();
         }
     }
 }

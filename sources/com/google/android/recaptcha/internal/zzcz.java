@@ -8,7 +8,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzcz implements zzda {
     private final m55 zza;
@@ -47,7 +47,7 @@ public final class zzcz implements zzda {
             }
             Iterator<T> it = installedPackages.iterator();
             while (it.hasNext()) {
-                if (hx5.a(((PackageInfo) it.next()).packageName, "com.android.vending")) {
+                if (fx5.a(((PackageInfo) it.next()).packageName, "com.android.vending")) {
                     return true;
                 }
             }

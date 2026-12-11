@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class qt implements Collection, Set {
     public int[] a;
@@ -15,8 +15,8 @@ public final class qt implements Collection, Set {
     public int c;
 
     public qt(int i) {
-        this.a = at3.c;
-        this.b = at3.e;
+        this.a = ys3.c;
+        this.b = ys3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -29,12 +29,12 @@ public final class qt implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = o0e.a(this, null, 0);
+            a = h0e.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = o0e.a(this, obj, hashCode);
+            a = h0e.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -53,7 +53,7 @@ public final class qt implements Collection, Set {
             this.a = iArr2;
             this.b = new Object[i4];
             if (i2 != this.c) {
-                vg.b();
+                ug.b();
                 return false;
             }
             if (iArr2.length != 0) {
@@ -78,7 +78,7 @@ public final class qt implements Collection, Set {
                 return true;
             }
         }
-        vg.b();
+        ug.b();
         return false;
     }
 
@@ -100,7 +100,7 @@ public final class qt implements Collection, Set {
             }
         }
         if (this.c != i) {
-            vg.b();
+            ug.b();
             return false;
         }
         Iterator it = collection.iterator();
@@ -114,20 +114,20 @@ public final class qt implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = at3.c;
-            this.b = at3.e;
+            this.a = ys3.c;
+            this.b = ys3.e;
             i = 0;
             this.c = 0;
         }
         if (i == 0) {
             return;
         }
-        vg.b();
+        ug.b();
     }
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? o0e.a(this, null, 0) : o0e.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? h0e.a(this, null, 0) : h0e.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -199,7 +199,7 @@ public final class qt implements Collection, Set {
         if (i2 == this.c) {
             this.c = i3;
         } else {
-            vg.b();
+            ug.b();
         }
     }
 
@@ -226,7 +226,7 @@ public final class qt implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? o0e.a(this, null, 0) : o0e.a(this, obj, obj.hashCode());
+        int a = obj == null ? h0e.a(this, null, 0) : h0e.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class qt implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (hx5.a(obj, next)) {
+                        if (fx5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

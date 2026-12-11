@@ -1,234 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Choreographer;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class oyc extends mrc {
-    public boolean W;
-    public final nyc a0;
-    public final /* synthetic */ ArrayList b0;
-    public final /* synthetic */ b c0;
-    public final /* synthetic */ int d0;
-    public final /* synthetic */ Rect e0;
-    public final /* synthetic */ View[] f0;
+public final class oyc implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ ol5 a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ myc c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ qkc e;
+    public final /* synthetic */ yq7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r1v1, types: [nyc] */
-    public oyc(Context context, iwb iwbVar, final ArrayList arrayList, final b bVar, int i, Rect rect, View[] viewArr) {
-        super(context, iwbVar);
-        this.b0 = arrayList;
-        this.c0 = bVar;
-        this.d0 = i;
-        this.e0 = rect;
-        this.f0 = viewArr;
-        this.a0 = new zu7() { // from class: nyc
-            @Override // zu7
-            public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
-                ArrayList arrayList2 = arrayList;
-                ArrayList arrayList3 = bVar.c;
-                c[] cVarArr = c.T;
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                HashMap hashMap = new HashMap();
-                for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                    c.L(identityHashMap, hashMap, i4, (TL_wallet.walletTransaction) arrayList2.get(i4), true);
-                }
-                int size = arrayList3.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    Object obj = arrayList3.get(i5);
-                    i5++;
-                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TreeSet treeSet = (TreeSet) identityHashMap.get(wallettransaction);
-                    int intValue = (treeSet == null || treeSet.isEmpty()) ? -1 : ((Integer) treeSet.first()).intValue();
-                    ArrayList y0 = c.y0(wallettransaction);
-                    int size2 = y0.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        Object obj2 = y0.get(i6);
-                        i6++;
-                        TreeSet treeSet2 = (TreeSet) hashMap.get((String) obj2);
-                        if (treeSet2 != null && !treeSet2.isEmpty()) {
-                            int intValue2 = ((Integer) treeSet2.first()).intValue();
-                            intValue = intValue < 0 ? intValue2 : Math.min(intValue, intValue2);
-                        }
-                    }
-                    if (intValue >= 0) {
-                        TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) arrayList2.get(intValue);
-                        if (wallettransaction2 != wallettransaction) {
-                            c.L(identityHashMap, hashMap, intValue, wallettransaction2, false);
-                            arrayList2.set(intValue, wallettransaction);
-                            c.L(identityHashMap, hashMap, intValue, wallettransaction, true);
-                        }
-                    } else {
-                        arrayList2.add(wallettransaction);
-                        c.L(identityHashMap, hashMap, arrayList2.size() - 1, wallettransaction, true);
-                    }
-                }
-            }
-        };
+    public oyc(ol5 ol5Var, TL_wallet.walletTransaction[] wallettransactionArr, myc mycVar, int i, qkc qkcVar, yq7[] yq7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = ol5Var;
+        this.b = wallettransactionArr;
+        this.c = mycVar;
+        this.d = i;
+        this.e = qkcVar;
+        this.f = yq7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    @Override // mrc
-    public final void F(View view, float f) {
-        view.setTranslationX(f);
-        if (getMeasuredWidth() > 0) {
-            float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-            view.setTranslationX(f - ((2.0f * i) * this.e0.left));
-            view.setPivotX(i > 0.0f ? 0.0f : view.getMeasuredWidth());
-            view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-            view.setScaleX(1.0f - Math.abs(0.25f * i));
-            view.setRotationY(10.0f * i);
-            v0d v0dVar = (v0d) view.findViewWithTag(v0d.class);
-            if (v0dVar != null) {
-                boolean z = this.W;
-                long nanoTime = System.nanoTime();
-                if (!v0dVar.T) {
-                    v0dVar.T = true;
-                    v0dVar.O = i;
-                    v0dVar.S = nanoTime;
-                    return;
-                }
-                float f2 = i - v0dVar.O;
-                v0dVar.O = i;
-                if (!z) {
-                    v0dVar.R = 0.0f;
-                    v0dVar.S = nanoTime;
-                } else if (f2 != 0.0f) {
-                    float w = j07.w(nanoTime - v0dVar.S, 1.0E9f, 0.033333335f, 0.008333334f);
-                    v0dVar.S = nanoTime;
-                    float f3 = f2 / w;
-                    float M = (-(f3 - v0dVar.R)) * bm.M(140.0f);
-                    v0dVar.R = f3;
-                    if (v0dVar.P == null) {
-                        fya fyaVar = new fya(v0dVar, fya.o);
-                        v0dVar.P = fyaVar;
-                        gya gyaVar = new gya(0.0f);
-                        gyaVar.a(0.32f);
-                        gyaVar.b(300.0f);
-                        fyaVar.m = gyaVar;
-                        v0dVar.P.b(new p0d(v0dVar, (byte) 1));
-                    }
-                    float f4 = kwb.f(v0dVar.Q, M, bm.M(1600.0f), -bm.M(1600.0f));
-                    v0dVar.Q = f4;
-                    fya fyaVar2 = v0dVar.P;
-                    fyaVar2.a = f4;
-                    fyaVar2.c(0.0f);
-                }
-                if (f2 != 0.0f) {
-                    v0dVar.V = Math.max(-720.0f, Math.min(720.0f, v0dVar.V - (f2 * 300.0f)));
-                    if (v0dVar.a0 || !v0dVar.n) {
-                        return;
-                    }
-                    v0dVar.a0 = true;
-                    v0dVar.W = 0L;
-                    Choreographer.getInstance().postFrameCallback(v0dVar.b0);
-                }
-            }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        myc mycVar = this.c;
+        if (mycVar != null) {
+            int i = this.d;
+            ru7.f(i).b(mycVar, ru7.e4);
+            ru7.f(i).b(mycVar, ru7.f4);
+        }
+        qkc qkcVar = this.e;
+        if (qkcVar != null) {
+            this.f[0].n(new nyc(qkcVar, this.h, this.n, (byte) 0));
         }
     }
 
-    public final void L() {
-        if (this.b >= this.b0.size() - 2) {
-            b bVar = this.c0;
-            if (bVar.l || bVar.i) {
-                return;
-            }
-            bVar.i();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        Rect rect = this.e0;
-        canvas.clipRect(rect.left, -getHeight(), getWidth() - rect.right, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.W = true;
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.W = false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // mrc
-    public final float getAvailableTranslationX() {
-        int measuredWidth = getMeasuredWidth();
-        Rect rect = this.e0;
-        return Math.max(1, (measuredWidth - rect.left) - rect.right);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dv7.f(this.d0).b(this.a0, dv7.f4);
-        L();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dv7.f(this.d0).n(this.a0, dv7.f4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = getViewPages()[0];
-        if (view != null) {
-            view.measure(i, 0);
-            int measuredHeight = view.getMeasuredHeight();
-            View view2 = getViewPages()[1];
-            if (view2 != null && view2.getVisibility() == 0 && getMeasuredWidth() > 0) {
-                view2.measure(i, 0);
-                measuredHeight = bm.X1(Utilities.i(Math.abs(view.getTranslationX()) / getAvailableTranslationX(), 1.0f, 0.0f), measuredHeight, view2.getMeasuredHeight());
-            }
-            i2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // mrc
-    public final void s(View view, View view2, int i, int i2) {
-        requestLayout();
-        View childAt = ((FrameLayout) view).getChildAt(0);
-        if (childAt != null && (childAt.getTag() instanceof Runnable)) {
-            ((Runnable) childAt.getTag()).run();
-        }
-        L();
-        e41 e41Var = e41.x;
-        if (e41Var != null) {
-            e41Var.c(0L, false);
-        }
-    }
-
-    @Override // mrc
-    public final void v(boolean z) {
-        requestLayout();
-        View view = this.f0[0];
-        if (view != null) {
-            view.invalidate();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        myc mycVar = this.c;
+        if (mycVar != null) {
+            int i = this.d;
+            ru7.f(i).n(mycVar, ru7.e4);
+            ru7.f(i).n(mycVar, ru7.f4);
         }
     }
 }

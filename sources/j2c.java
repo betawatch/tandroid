@@ -1,10 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class j2c extends l2c {
-    @Override // zz5
-    public final String toString() {
-        return "</" + z() + ">";
+public final class j2c extends c4 {
+    public static final Parcelable.Creator<j2c> CREATOR = new bnd(9);
+    public final h2c a;
+    public final String b;
+
+    static {
+        new j2c("supported", null);
+        new j2c("not-supported", null);
+    }
+
+    public j2c(String str, String str2) {
+        f5f.h(str);
+        try {
+            this.a = h2c.a(str);
+            this.b = str2;
+        } catch (i2c e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof j2c)) {
+            return false;
+        }
+        j2c j2cVar = (j2c) obj;
+        return eef.a(this.a, j2cVar.a) && eef.a(this.b, j2cVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

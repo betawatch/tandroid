@@ -4,14 +4,14 @@ import java.util.Collections;
 import java.util.List;
 import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public class RtcCertificatePem {
     private static final long DEFAULT_EXPIRY = 2592000;
     public final String certificate;
     public final String privateKey;
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     interface Natives {
         RtcCertificatePem generateCertificate(PeerConnection.KeyType keyType, long j);
 

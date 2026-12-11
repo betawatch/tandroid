@@ -1,36 +1,41 @@
 // default package
 
-import j$.util.function.BiConsumer$-CC;
-import java.util.List;
-import java.util.function.BiConsumer;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u03 implements BiConsumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wz0 b;
+public final class u03 extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ u03(wz0 wz0Var, byte b) {
-        this.a = b;
-        this.b = wz0Var;
+    static {
+        fgc.h(new u03());
     }
 
-    @Override // java.util.function.BiConsumer
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        wz0 wz0Var = this.b;
-        switch (b) {
-            case 0:
-                ((y03) wz0Var).S1.addAll((List) obj2);
-                break;
-            default:
-                ((raa) wz0Var).b2.addAll((List) obj2);
-                break;
-        }
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        laa laaVar = (laa) view;
+        laaVar.w = (TLRPC.TL_help_country) ggcVar.H;
+        laaVar.f();
+        laaVar.setDivider(z);
+        laaVar.c(ggcVar.e, false);
     }
 
-    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$-CC.$default$andThen(this, biConsumer);
+    @Override // fgc
+    public final boolean c(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.J(ggcVar2);
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        laa laaVar = new laa(context, ewbVar);
+        laaVar.setBackground(null);
+        return laaVar;
+    }
+
+    @Override // fgc
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.K(ggcVar2);
     }
 }

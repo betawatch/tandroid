@@ -1,10 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class cc4 extends fd4 {
-    public static final /* synthetic */ int S = 0;
-    public ArrayList R;
+public final /* synthetic */ class cc4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oc4 b;
+
+    public /* synthetic */ cc4(oc4 oc4Var, byte b) {
+        this.a = b;
+        this.b = oc4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oc4 oc4Var = this.b;
+        switch (b) {
+            case 0:
+                oc4Var.C();
+                break;
+            default:
+                oc4Var.requestLayout();
+                break;
+        }
+    }
 }

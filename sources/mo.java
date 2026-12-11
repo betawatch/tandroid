@@ -22,9 +22,9 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mo extends rr2 implements Animatable {
+public final class mo extends qr2 implements Animatable {
     public final Context d;
     public final jo e = new jo(this, (byte) 0);
     public final ko c = new ko();
@@ -33,7 +33,7 @@ public final class mo extends rr2 implements Animatable {
         this.d = context;
     }
 
-    @Override // rr2, android.graphics.drawable.Drawable
+    @Override // qr2, android.graphics.drawable.Drawable
     public final void applyTheme(Resources.Theme theme) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -107,7 +107,7 @@ public final class mo extends rr2 implements Animatable {
         return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
     }
 
-    @Override // rr2, android.graphics.drawable.Drawable
+    @Override // qr2, android.graphics.drawable.Drawable
     public final int getOpacity() {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
@@ -158,15 +158,15 @@ public final class mo extends rr2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = ibf.d(resources, theme, attributeSet, ze0.f);
+                    TypedArray d = abf.d(resources, theme, attributeSet, ze0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        imc c = imc.c(resources, resourceId, theme);
+                        zlc c = zlc.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        imc imcVar = koVar.a;
-                        if (imcVar != null) {
-                            imcVar.setCallback(null);
+                        zlc zlcVar = koVar.a;
+                        if (zlcVar != null) {
+                            zlcVar.setCallback(null);
                         }
                         koVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class mo extends rr2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            bqb.d("Context can't be null when inflating animators");
+                            xpb.d("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class mo extends rr2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = yzd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = rzd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;
@@ -275,7 +275,7 @@ public final class mo extends rr2 implements Animatable {
         }
     }
 
-    @Override // rr2, android.graphics.drawable.Drawable
+    @Override // qr2, android.graphics.drawable.Drawable
     public final boolean onLevelChange(int i) {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
@@ -287,7 +287,7 @@ public final class mo extends rr2 implements Animatable {
         return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
     }
 
-    @Override // rr2, android.graphics.drawable.Drawable
+    @Override // qr2, android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -307,7 +307,7 @@ public final class mo extends rr2 implements Animatable {
         }
     }
 
-    @Override // rr2, android.graphics.drawable.Drawable
+    @Override // qr2, android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {

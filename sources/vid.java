@@ -1,9 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface vid {
-    void f(Bitmap bitmap);
+public final class vid implements IInterface {
+    public final IBinder a;
+
+    public vid(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(d1e d1eVar, gz4 gz4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(d1eVar);
+            obtain.writeInt(1);
+            qdf.a(gz4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

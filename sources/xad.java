@@ -1,51 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xad implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ dbd a;
-    public final /* synthetic */ sbd b;
-    public final /* synthetic */ sbd c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ View e;
+public class xad extends abd {
+    public final WindowInsets.Builder c;
 
-    public xad(dbd dbdVar, sbd sbdVar, sbd sbdVar2, int i, View view) {
-        this.a = dbdVar;
-        this.b = sbdVar;
-        this.c = sbdVar2;
-        this.d = i;
-        this.e = view;
+    public xad(kbd kbdVar) {
+        super(kbdVar);
+        WindowInsets g = kbdVar.g();
+        this.c = g != null ? em1.i(g) : em1.h();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        dbd dbdVar = this.a;
-        cbd cbdVar = dbdVar.a;
-        cbdVar.d(animatedFraction);
-        float b = cbdVar.b();
-        PathInterpolator pathInterpolator = zad.e;
-        int i = Build.VERSION.SDK_INT;
-        sbd sbdVar = this.b;
-        ibd hbdVar = i >= 34 ? new hbd(sbdVar) : i >= 30 ? new gbd(sbdVar) : i >= 29 ? new fbd(sbdVar) : new ebd(sbdVar);
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            pbd pbdVar = sbdVar.a;
-            if (i3 == 0) {
-                hbdVar.c(i2, pbdVar.f(i2));
-            } else {
-                yv5 f = pbdVar.f(i2);
-                yv5 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                hbdVar.c(i2, sbd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
-        }
-        zad.g(this.e, hbdVar.b(), Collections.singletonList(dbdVar));
+    @Override // abd
+    public kbd b() {
+        a();
+        kbd h = kbd.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
+    }
+
+    @Override // abd
+    public void e(xv5 xv5Var) {
+        this.c.setMandatorySystemGestureInsets(xv5Var.d());
+    }
+
+    @Override // abd
+    public void f(xv5 xv5Var) {
+        this.c.setStableInsets(xv5Var.d());
+    }
+
+    @Override // abd
+    public void g(xv5 xv5Var) {
+        this.c.setSystemGestureInsets(xv5Var.d());
+    }
+
+    @Override // abd
+    public void h(xv5 xv5Var) {
+        this.c.setSystemWindowInsets(xv5Var.d());
+    }
+
+    @Override // abd
+    public void i(xv5 xv5Var) {
+        this.c.setTappableElementInsets(xv5Var.d());
+    }
+
+    public xad() {
+        this.c = em1.h();
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class fb0 {
     public final String a;
@@ -9,7 +9,7 @@ public final class fb0 {
 
     public fb0(String str, String str2, String str3) {
         if (str == null) {
-            c9d.i("Null crashlyticsInstallId");
+            t8d.i("Null crashlyticsInstallId");
             throw null;
         }
         this.a = str;
@@ -52,6 +52,6 @@ public final class fb0 {
         sb.append(", firebaseInstallationId=");
         sb.append(this.b);
         sb.append(", firebaseAuthenticationToken=");
-        return k10.k(sb, this.c, "}");
+        return j10.k(sb, this.c, "}");
     }
 }

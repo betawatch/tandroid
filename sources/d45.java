@@ -10,11 +10,11 @@ import android.graphics.RenderNode;
 import android.graphics.RuntimeShader;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class d45 extends fxe {
-    public final RenderNode a = hm1.q();
-    public final RuntimeShader b = gc.d();
+public final class d45 extends xwe {
+    public final RenderNode a = em1.q();
+    public final RuntimeShader b = fc.d();
     public int c = -1;
     public int d = -1;
     public int e;
@@ -27,7 +27,7 @@ public final class d45 extends fxe {
         this.i = e45Var;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void a(Rect rect, RectF rectF) {
         float f;
         float f2;
@@ -122,7 +122,7 @@ public final class d45 extends fxe {
         } else {
             beginRecording.save();
             beginRecording.translate(-rectF.left, -rectF.top);
-            e45Var.f.J(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            e45Var.f.P(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
             beginRecording.restore();
         }
         this.a.endRecording();
@@ -130,23 +130,23 @@ public final class d45 extends fxe {
         e45Var.w = false;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void b() {
         this.a.discardDisplayList();
         this.c = -1;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void c(Canvas canvas) {
         canvas.drawRenderNode(this.a);
     }
 
-    @Override // fxe
+    @Override // xwe
     public final boolean d() {
         return this.a.hasDisplayList();
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void e(float f) {
         this.a.setAlpha(f);
     }

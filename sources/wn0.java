@@ -1,35 +1,37 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn0 implements Runnable {
+public final /* synthetic */ class wn0 implements xkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SpannableStringBuilder b;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ u11 c;
 
-    public /* synthetic */ wn0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public /* synthetic */ wn0(AtomicBoolean atomicBoolean, u11 u11Var, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = atomicBoolean;
+        this.c = u11Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xkc
+    public final void a(Object obj) {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        u11 u11Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                m41 Y = m41.Y();
-                if (Y != null) {
-                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
+                if (!atomicBoolean.get()) {
+                    u11Var.b();
                     break;
                 }
                 break;
             default:
-                e41 I = o08.h().I(R.raw.contact_check, kh6.M0(2131749511, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
+                if (!atomicBoolean.get() && u11Var != null) {
+                    u11Var.b();
+                    break;
+                }
                 break;
         }
     }

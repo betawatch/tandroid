@@ -1,50 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fec extends hf9 {
-    public final /* synthetic */ mec g3;
-    public final /* synthetic */ pec h3;
+public final class fec implements ycb {
+    public final /* synthetic */ TLRPC.InputStickerSet a;
+    public final /* synthetic */ kec b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fec(pec pecVar, Context context, mec mecVar) {
-        super(context, null);
-        this.h3 = pecVar;
-        this.g3 = mecVar;
+    public fec(kec kecVar, TLRPC.InputStickerSet inputStickerSet) {
+        this.b = kecVar;
+        this.a = inputStickerSet;
     }
 
-    @Override // hf9
-    public final boolean J0(float f) {
-        return f >= ((float) (bm.M(58.0f) + this.h3.F));
-    }
-
-    @Override // hf9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.h3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
-    }
-
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.M != null) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3.I) {
+    @Override // ycb
+    public final void a() {
+        kec kecVar = this.b;
+        df9 adapter = kecVar.n.getAdapter();
+        jec jecVar = kecVar.s;
+        TLRPC.InputStickerSet inputStickerSet = this.a;
+        int i = 0;
+        if (adapter == jecVar) {
+            while (i < jecVar.e.size()) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) jecVar.e.get(i);
+                if (stickerSetCovered.set.id == inputStickerSet.id) {
+                    jecVar.F(stickerSetCovered, null);
+                    return;
+                }
+                i++;
+            }
             return;
         }
-        super.requestLayout();
+        hdb hdbVar = kecVar.w;
+        ArrayList arrayList = hdbVar.F;
+        while (i < arrayList.size()) {
+            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
+            if (stickerSetCovered2.set.id == inputStickerSet.id) {
+                hdbVar.F(stickerSetCovered2, null);
+                return;
+            }
+            i++;
+        }
     }
 }

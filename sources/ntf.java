@@ -1,13 +1,33 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ntf extends List {
-    Object b(int i);
+public final class ntf implements qtf {
+    public final qtf[] a;
 
-    ntf zzd();
+    public ntf(qtf... qtfVarArr) {
+        this.a = qtfVarArr;
+    }
 
-    List zzh();
+    @Override // qtf
+    public final fuf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            qtf qtfVar = this.a[i];
+            if (qtfVar.zzc(cls)) {
+                return qtfVar.zzb(cls);
+            }
+        }
+        odc.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
+
+    @Override // qtf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

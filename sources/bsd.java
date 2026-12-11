@@ -1,15 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class bsd {
-    public static final ib4 a;
-    public static final ib4[] b;
-
-    static {
-        ib4 ib4Var = new ib4("auth_api_credentials_begin_sign_in", 9L);
-        ib4 ib4Var2 = new ib4("auth_api_credentials_sign_out", 2L);
-        a = ib4Var2;
-        b = new ib4[]{ib4Var, ib4Var2, new ib4("auth_api_credentials_authorize", 1L), new ib4("auth_api_credentials_revoke_access", 1L), new ib4("auth_api_credentials_save_password", 4L), new ib4("auth_api_credentials_get_sign_in_intent", 6L), new ib4("auth_api_credentials_save_account_linking_token", 3L), new ib4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
-    }
+    public static final Object a = new Object();
+    public static volatile d50 b;
 }

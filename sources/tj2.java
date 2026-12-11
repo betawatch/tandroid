@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tj2 implements x0a {
+public final class tj2 implements o0a {
     public final uj2 a;
-    public final v0a b;
+    public final m0a b;
     public final int c;
     public boolean d;
     public final /* synthetic */ uj2 e;
 
-    public tj2(uj2 uj2Var, uj2 uj2Var2, v0a v0aVar, int i) {
+    public tj2(uj2 uj2Var, uj2 uj2Var2, m0a m0aVar, int i) {
         this.e = uj2Var;
         this.a = uj2Var2;
-        this.b = v0aVar;
+        this.b = m0aVar;
         this.c = i;
     }
 
-    @Override // x0a
+    @Override // o0a
     public final int a() {
         return 0;
     }
@@ -33,48 +33,48 @@ public final class tj2 implements x0a {
         this.d = true;
     }
 
-    @Override // x0a
+    @Override // o0a
     public final boolean j() {
         uj2 uj2Var = this.e;
         return !uj2Var.y() && this.b.A(uj2Var.S);
     }
 
-    @Override // x0a
+    @Override // o0a
     public final int n(long j) {
         uj2 uj2Var = this.e;
         if (uj2Var.y()) {
             return 0;
         }
         boolean z = uj2Var.S;
-        v0a v0aVar = this.b;
-        int x = v0aVar.x(j, z);
-        yh0 yh0Var = uj2Var.M;
-        if (yh0Var != null) {
-            x = Math.min(x, yh0Var.e(this.c + 1) - v0aVar.v());
+        m0a m0aVar = this.b;
+        int x = m0aVar.x(j, z);
+        zh0 zh0Var = uj2Var.M;
+        if (zh0Var != null) {
+            x = Math.min(x, zh0Var.e(this.c + 1) - m0aVar.v());
         }
-        v0aVar.L(x);
+        m0aVar.L(x);
         if (x > 0) {
             b();
         }
         return x;
     }
 
-    @Override // x0a
-    public final int o(dq4 dq4Var, bc3 bc3Var, int i) {
+    @Override // o0a
+    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
         uj2 uj2Var = this.e;
         if (uj2Var.y()) {
             return -3;
         }
-        yh0 yh0Var = uj2Var.M;
-        v0a v0aVar = this.b;
-        if (yh0Var != null && yh0Var.e(this.c + 1) <= v0aVar.v()) {
+        zh0 zh0Var = uj2Var.M;
+        m0a m0aVar = this.b;
+        if (zh0Var != null && zh0Var.e(this.c + 1) <= m0aVar.v()) {
             return -3;
         }
         b();
-        return v0aVar.F(dq4Var, bc3Var, i, uj2Var.S);
+        return m0aVar.F(bq4Var, zb3Var, i, uj2Var.S);
     }
 
-    @Override // x0a
+    @Override // o0a
     public final void f() {
     }
 }

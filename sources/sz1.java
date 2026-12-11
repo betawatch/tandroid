@@ -1,44 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class sz1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ ez1 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ChatActivityEnterView d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class sz1 extends hw1 {
+    public boolean Zd;
+    public final /* synthetic */ TLRPC.User ae;
+    public final /* synthetic */ TLRPC.User be;
+    public final /* synthetic */ long ce;
 
-    public sz1(ChatActivityEnterView chatActivityEnterView, ez1 ez1Var, float f, float f2) {
-        this.d = chatActivityEnterView;
-        this.a = ez1Var;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.ae = user;
+        this.be = user2;
+        this.ce = j;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        cga cgaVar;
-        ez1 ez1Var = this.a;
-        ez1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-        ChatActivityEnterView chatActivityEnterView = this.d;
-        fy1 fy1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == ez1Var && (cgaVar = chatActivityEnterView.q0) != null && cgaVar.getVisibility() != 0) {
-            float left = (this.b - ez1Var.getLeft()) - chatActivityEnterView.I;
-            float left2 = this.c - fy1Var.getLeft();
-            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-            duration.setInterpolator(t63.f);
-            duration.addUpdateListener(new rz1(this, left, left2, (byte) 0));
-            duration.addListener(new v5(this, duration, (byte) 12));
-            chatActivityEnterView.q0.setTag(duration);
-            chatActivityEnterView.H = left;
-            chatActivityEnterView.z2();
-            fy1Var.setTranslationX(left2);
-            duration.start();
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Zd) {
+            return;
         }
-        return true;
+        this.Zd = true;
+        m41.b0(this).I(R.raw.contact_check, jh6.a0(null, null, 2131751698, rjc.r(this.ae)), am.Q2(jh6.a0(null, null, 2131751699, rjc.r(this.be)), -1, 0, new gu(this, this.ce, (byte) 6), null)).j();
     }
 }

@@ -1,20 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class amd {
-    public static final amd a;
-    public static final /* synthetic */ amd[] b;
+public final class amd extends ir2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ kr2 h;
 
-    static {
-        amd amdVar = new amd("DEFAULT", 0);
-        a = amdVar;
-        b = new amd[]{amdVar, new amd("SIGNED", 1), new amd("FIXED", 2)};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ amd(kr2 kr2Var, byte b) {
+        super(kr2Var, (char) 0);
+        this.f = b;
+        this.h = kr2Var;
     }
 
-    public static amd[] values() {
-        return (amd[]) b.clone();
+    @Override // ir2
+    public final Object b(int i) {
+        byte b = this.f;
+        kr2 kr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = kr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new and(kr2Var, i);
+            default:
+                Object[] objArr2 = kr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

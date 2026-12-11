@@ -2,7 +2,7 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class l90 {
     public final k90 a;
@@ -12,7 +12,7 @@ public final class l90 {
     public l90(k90 k90Var, String str, File file) {
         this.a = k90Var;
         if (str == null) {
-            c9d.i("Null sessionId");
+            t8d.i("Null sessionId");
             throw null;
         }
         this.b = str;

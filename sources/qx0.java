@@ -3,9 +3,9 @@
 import android.animation.AnimatorSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qx0 implements bv3 {
+public final /* synthetic */ class qx0 implements zu3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,8 +14,8 @@ public final /* synthetic */ class qx0 implements bv3 {
         this.b = obj;
     }
 
-    @Override // bv3
-    public final void a(fya fyaVar, boolean z, float f, float f2) {
+    @Override // zu3
+    public final void a(zxa zxaVar, boolean z, float f, float f2) {
         AnimatorSet animatorSet;
         byte b = this.a;
         Object obj = this.b;
@@ -25,7 +25,7 @@ public final /* synthetic */ class qx0 implements bv3 {
                 break;
             case 1:
                 e41 e41Var = (e41) obj;
-                if (e41Var.d == fyaVar) {
+                if (e41Var.d == zxaVar) {
                     e41Var.d = null;
                     break;
                 }
@@ -39,94 +39,94 @@ public final /* synthetic */ class qx0 implements bv3 {
                 break;
             case 3:
                 wb1 wb1Var = (wb1) obj;
-                fya fyaVar2 = wb1Var.F;
-                if (fyaVar2 != null) {
-                    fyaVar2.d();
+                zxa zxaVar2 = wb1Var.F;
+                if (zxaVar2 != null) {
+                    zxaVar2.d();
                     wb1Var.F = null;
                     break;
                 }
                 break;
             case 4:
-                f32 f32Var = (f32) obj;
-                if (f32Var.R3 == fyaVar && (animatorSet = f32Var.y) != null && !animatorSet.isRunning()) {
-                    yo1 yo1Var = f32Var.T3;
-                    f32Var.T3 = null;
-                    if (yo1Var != null) {
-                        yo1Var.run();
+                b32 b32Var = (b32) obj;
+                if (b32Var.R3 == zxaVar && (animatorSet = b32Var.y) != null && !animatorSet.isRunning()) {
+                    wo1 wo1Var = b32Var.T3;
+                    b32Var.T3 = null;
+                    if (wo1Var != null) {
+                        wo1Var.run();
                         break;
                     }
                 }
                 break;
             case 5:
-                y52 y52Var = (y52) obj;
-                y52Var.x0 = null;
-                y52Var.y0 = 1.0f;
-                y52Var.A0();
+                u52 u52Var = (u52) obj;
+                u52Var.x0 = null;
+                u52Var.y0 = 1.0f;
+                u52Var.A0();
                 break;
             case 6:
-                ws7 ws7Var = (ws7) obj;
-                if (ws7Var.e) {
-                    f = ws7Var.b;
+                js7 js7Var = (js7) obj;
+                if (js7Var.e) {
+                    f = js7Var.b;
                 }
-                ws7Var.a = f;
-                ws7Var.e = false;
-                ws7Var.g.w1();
+                js7Var.a = f;
+                js7Var.e = false;
+                js7Var.g.y1();
                 break;
             case 7:
-                ra8 ra8Var = (ra8) obj;
-                if (fyaVar == ra8Var.c) {
-                    ra8Var.c = null;
+                ia8 ia8Var = (ia8) obj;
+                if (zxaVar == ia8Var.c) {
+                    ia8Var.c = null;
                     break;
                 }
                 break;
             case 8:
-                ((sk8) obj).E();
+                ((ik8) obj).E();
                 break;
             case 9:
-                aga agaVar = (aga) obj;
-                agaVar.r = false;
-                agaVar.dismiss();
+                sfa sfaVar = (sfa) obj;
+                sfaVar.r = false;
+                sfaVar.dismiss();
                 break;
             case 10:
-                cga cgaVar = (cga) obj;
-                cgaVar.s = false;
-                cgaVar.r = false;
+                ufa ufaVar = (ufa) obj;
+                ufaVar.s = false;
+                ufaVar.r = false;
                 if (!z) {
-                    fyaVar.d();
+                    zxaVar.d();
                 }
-                if (fyaVar == cgaVar.f) {
-                    cgaVar.f = null;
+                if (zxaVar == ufaVar.f) {
+                    ufaVar.f = null;
                     break;
                 }
                 break;
             case 11:
-                nma nmaVar = (nma) obj;
-                nmaVar.v1.setVisibility(8);
-                nmaVar.q2.setVisibility(8);
-                lma lmaVar = nmaVar.C1;
-                lmaVar.f = null;
-                lmaVar.f();
-                nmaVar.s2 = null;
-                nmaVar.D2 = false;
+                gma gmaVar = (gma) obj;
+                gmaVar.v1.setVisibility(8);
+                gmaVar.q2.setVisibility(8);
+                ema emaVar = gmaVar.C1;
+                emaVar.f = null;
+                emaVar.f();
+                gmaVar.s2 = null;
+                gmaVar.D2 = false;
                 break;
             case 12:
-                nma nmaVar2 = ((ula) obj).d;
-                nmaVar2.w1.setVisibility(8);
-                nmaVar2.x1.setVisibility(8);
-                nmaVar2.p2.setVisibility(8);
-                nmaVar2.s2 = null;
+                gma gmaVar2 = ((nla) obj).d;
+                gmaVar2.w1.setVisibility(8);
+                gmaVar2.x1.setVisibility(8);
+                gmaVar2.p2.setVisibility(8);
+                gmaVar2.s2 = null;
                 break;
             case 13:
-                ((qma) obj).c.setTag(R.id.spring_tag, null);
+                ((jma) obj).c.setTag(R.id.spring_tag, null);
                 break;
             case 14:
-                ((v0d) obj).f(z, f);
+                ((m0d) obj).f(z, f);
                 break;
             default:
-                a3d a3dVar = (a3d) obj;
-                a3dVar.b0 = null;
-                a3dVar.c0 = 1.0f;
-                a3dVar.G0();
+                p2d p2dVar = (p2d) obj;
+                p2dVar.b0 = null;
+                p2dVar.c0 = 1.0f;
+                p2dVar.H0();
                 break;
         }
     }

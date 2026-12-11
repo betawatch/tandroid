@@ -1,9 +1,82 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class w8b {
-    public final AtomicReference a = new AtomicReference(null);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w8b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cab b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ w8b(cab cabVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = cabVar;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        cab cabVar = this.b;
+        switch (b) {
+            case 0:
+                feb febVar = cabVar.D0;
+                febVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!febVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!febVar.q(0, arrayList, z)) {
+                    cabVar.n0();
+                    cabVar.s0();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = cabVar.w0;
+                ArrayList arrayList3 = cabVar.v0;
+                cabVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        ca7 ca7Var = (ca7) arrayList.get(i3);
+                        int i4 = cabVar.t0.get(ca7Var.f1(), -1);
+                        if (i4 >= 0 && ((z9b) arrayList3.get(i4)).b() == ca7Var.f1()) {
+                            ((z9b) arrayList3.get(i4)).b = ca7Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            z9b z9bVar = (z9b) arrayList3.get(i);
+                            if (z9bVar.b == null) {
+                                cabVar.s0 = z9bVar.b();
+                            } else {
+                                arrayList2.add(z9bVar);
+                                i++;
+                            }
+                        }
+                    }
+                    cabVar.s0();
+                    cabVar.T.setItemAnimator(null);
+                    cabVar.C0.e();
+                    break;
+                }
+                break;
+        }
+    }
 }

@@ -1,18 +1,27 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class sob {
-    public final HashMap a = new HashMap();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sob implements kx7, mx7 {
+    public final /* synthetic */ uob a;
 
-    public sob(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+    @Override // kx7
+    public final String d(int i) {
+        return this.a.n[i];
+    }
+
+    @Override // mx7
+    public final void i(ox7 ox7Var, int i) {
+        uob uobVar = this.a;
+        uobVar.b();
+        uma.m1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", uma.m1).apply();
+        uobVar.invalidate();
+        try {
+            ox7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
     }
 }

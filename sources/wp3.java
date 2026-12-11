@@ -1,34 +1,66 @@
 // default package
 
+import android.os.SystemClock;
+import java.io.File;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wp3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CountDownLatch b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class wp3 implements nu7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long[] b;
+    public final /* synthetic */ xp3 c;
+    public final /* synthetic */ File[] d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ CountDownLatch f;
 
-    public /* synthetic */ wp3(CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = countDownLatch;
+    public wp3(String str, long[] jArr, xp3 xp3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
+        this.a = str;
+        this.b = jArr;
+        this.c = xp3Var;
+        this.d = fileArr;
+        this.e = file;
+        this.f = countDownLatch;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
-                    break;
-                } catch (InterruptedException unused) {
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        File file;
+        if (objArr.length != 0) {
+            Object obj = objArr[0];
+            String str = this.a;
+            if (str.equals(obj)) {
+                this.b[0] = SystemClock.elapsedRealtime();
+                if (i == ru7.Z1) {
+                    xp3 xp3Var = this.c;
+                    if (xp3Var != null) {
+                        xp3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                        return;
+                    }
                     return;
                 }
-            default:
-                countDownLatch.countDown();
-                break;
+                if (i == ru7.a2) {
+                    if (objArr.length > 1) {
+                        Object obj2 = objArr[1];
+                        if (obj2 instanceof File) {
+                            file = (File) obj2;
+                            this.d[0] = file;
+                        }
+                    }
+                    file = this.e;
+                    this.d[0] = file;
+                } else {
+                    if (i != ru7.b2) {
+                        return;
+                    }
+                    StringBuilder p = zr8.p("Dictation: speech models: ", str, " download failed (");
+                    p.append(objArr.length > 1 ? objArr[1] : "");
+                    p.append(")");
+                    lf4.b(p.toString());
+                    li7.e1().edit().remove("speech_models_checked").apply();
+                }
+                this.f.countDown();
+            }
         }
     }
 }

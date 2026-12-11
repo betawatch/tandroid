@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class tx0 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -29,17 +29,17 @@ public final class tx0 extends AnimatorListenerAdapter {
         fy0Var.j0 = false;
         boolean z = this.a;
         if (z) {
-            wx0Var.setForceOffsetY(-bm.M(24.0f));
-            wx0Var.setTopActionBarOffsetY(-bm.M(24.0f));
+            wx0Var.setForceOffsetY(-am.M(24.0f));
+            wx0Var.setTopActionBarOffsetY(-am.M(24.0f));
             wx0Var.setSwipeOffsetY(0.0f);
             f = fy0Var.i0;
         } else {
             fy0Var.I();
             fy0Var.L();
-            float M = bm.M(24.0f);
+            float M = am.M(24.0f);
             float f2 = this.b;
             wx0Var.setForceOffsetY(f2 - M);
-            wx0Var.setTopActionBarOffsetY(f2 - bm.M(24.0f));
+            wx0Var.setTopActionBarOffsetY(f2 - am.M(24.0f));
             wx0Var.setSwipeOffsetY(0.0f);
             f = 1.0f - fy0Var.i0;
         }
@@ -51,7 +51,7 @@ public final class tx0 extends AnimatorListenerAdapter {
             cy0Var.setVisibility(8);
         }
         wx0Var.setSwipeOffsetAnimationDisallowed(false);
-        wx0Var.setTranslationX(bm.U1(this.c, 0.0f, fy0Var.i0));
+        wx0Var.setTranslationX(am.U1(this.c, 0.0f, fy0Var.i0));
         fy0Var.n0.setTranslationX(0.0f);
         fy0Var.f.invalidate();
         xx0Var.setViewPortHeightOffset(0.0f);

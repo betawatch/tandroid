@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class m10 {
-    public byte a;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 
-    public m10() {
-        this.a = (byte) 3;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class m10 implements AudioManager.OnAudioFocusChangeListener {
+    public final Handler a;
+    public final AudioManager.OnAudioFocusChangeListener b;
+
+    public m10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
+        this.b = onAudioFocusChangeListener;
+        Looper looper = handler.getLooper();
+        String str = nkc.a;
+        this.a = new Handler(looper, null);
+    }
+
+    @Override // android.media.AudioManager.OnAudioFocusChangeListener
+    public final void onAudioFocusChange(int i) {
+        nkc.X(this.a, new ae((Object) this, i, (byte) 4));
     }
 }

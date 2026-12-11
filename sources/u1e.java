@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.io.File;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class u1e implements sy7 {
-    public static final u1e a = new u1e();
-
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class u1e {
+    public static boolean a(File file) {
+        if (!file.isDirectory()) {
+            file.delete();
+            return true;
         }
-        throw null;
+        File[] listFiles = file.listFiles();
+        if (listFiles == null) {
+            return false;
+        }
+        boolean z = true;
+        for (File file2 : listFiles) {
+            z = a(file2) && z;
+        }
+        return z;
     }
 }

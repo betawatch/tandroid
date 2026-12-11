@@ -1,23 +1,30 @@
 // default package
 
-import android.util.Size;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class iv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lv9 b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class iv9 {
-    public final yw9 a;
-    public final zw9 b;
-    public final ax9 c;
-    public final Size d;
-    public final float e;
-    public final boolean f;
+    public /* synthetic */ iv9(lv9 lv9Var, byte b) {
+        this.a = b;
+        this.b = lv9Var;
+    }
 
-    public iv9(yw9 yw9Var, zw9 zw9Var, ax9 ax9Var, Size size, float f, boolean z) {
-        this.a = yw9Var;
-        this.b = zw9Var;
-        this.c = ax9Var;
-        this.d = size;
-        this.e = f;
-        this.f = z;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lv9 lv9Var = this.b;
+        switch (b) {
+            case 0:
+                if (lv9Var.W != 0) {
+                    lv9Var.V = true;
+                    break;
+                }
+                break;
+            default:
+                lv9Var.c();
+                break;
+        }
     }
 }

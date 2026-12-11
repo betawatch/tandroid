@@ -1,55 +1,145 @@
 // default package
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class i54 implements ListIterator {
+public final class i54 implements Map, Serializable, j$.util.Map {
     public static final i54 a = new i54();
 
-    @Override // java.util.ListIterator
-    public final /* bridge */ /* synthetic */ void add(Object obj) {
+    @Override // java.util.Map
+    public final void clear() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
         return false;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
+    @Override // java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
         return false;
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
+    @Override // java.util.Map
+    public final /* bridge */ Set entrySet() {
+        return k54.a;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
+        return Map.-CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
         return 0;
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        throw new NoSuchElementException();
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return true;
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return -1;
+    @Override // java.util.Map
+    public final /* bridge */ Set keySet() {
+        return k54.a;
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.ListIterator
-    public final /* bridge */ /* synthetic */ void set(Object obj) {
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Collection values() {
+        return h54.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final boolean remove(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

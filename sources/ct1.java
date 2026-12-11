@@ -1,21 +1,25 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ct1 extends qw1 {
-    public final /* synthetic */ kw1 N;
+public final class ct1 extends n17 {
+    public final /* synthetic */ hw1 l;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ct1(kw1 kw1Var, Context context, iwb iwbVar, wr1 wr1Var, sm0 sm0Var) {
-        super(context, iwbVar, wr1Var, sm0Var);
-        this.N = kw1Var;
+    public ct1(hw1 hw1Var, fs1 fs1Var, is1 is1Var) {
+        super(fs1Var, is1Var);
+        this.l = hw1Var;
     }
 
-    @Override // qw1, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.N.Gd.s(3, i == 0, getMeasuredWidth() > 0);
+    @Override // n17
+    public final void e(int i) {
+        if (this.l.tb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

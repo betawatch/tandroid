@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mq4 implements xp4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sg9 b;
+public final class mq4 extends ez2 {
+    public jg9 a;
+    public kq4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    public /* synthetic */ mq4(sg9 sg9Var, byte b) {
-        this.a = b;
-        this.b = sg9Var;
-    }
-
-    @Override // xp4
-    public final Object c(Object obj, gz2 gz2Var) {
-        byte b = this.a;
-        sg9 sg9Var = this.b;
-        switch (b) {
-            case 0:
-                sg9Var.a = obj;
-                throw new j1(this);
-            default:
-                sg9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return wve.b(null, this);
     }
 }

@@ -1,41 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import java.io.File;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class js3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class js3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ os3 b;
+    public final /* synthetic */ File c;
 
-    public js3(Context context, iwb iwbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        lu2.s(textView, 1, 15.0f);
-        lxb.X(textView, nwb.G6, iwbVar);
-        addView(textView, k1f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        lxb.X(textView2, nwb.y6, iwbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, k1f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, iwbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, k1f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public /* synthetic */ js3(os3 os3Var, File file, byte b) {
+        this.a = b;
+        this.b = os3Var;
+        this.c = file;
     }
 
-    public final void a(is3 is3Var) {
-        this.a.setText(is3Var.a);
-        this.b.setText(is3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(is3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(is3Var.c)));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        File file = this.c;
+        os3 os3Var = this.b;
+        switch (b) {
+            case 0:
+                if (os3Var.c && os3Var.r != null) {
+                    MediaController.c0(file.getAbsolutePath(), os3Var.getContext(), 1, null, null, new ks3(os3Var, (byte) 1));
+                    break;
+                }
+                break;
+            case 1:
+                os3Var.r.c(file);
+                if (os3Var.c && os3Var.r != null) {
+                    am.f3(new js3(os3Var, file, b2));
+                    break;
+                }
+                break;
+            default:
+                MediaController.c0(file.getAbsolutePath(), os3Var.getContext(), 0, null, null, new ks3(os3Var, (byte) 2));
+                break;
+        }
     }
 }

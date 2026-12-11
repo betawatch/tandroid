@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class sa0 extends d23 {
+public final class sa0 extends b23 {
     public final List a;
 
     public sa0(List list) {
@@ -15,10 +15,10 @@ public final class sa0 extends d23 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof d23)) {
+        if (!(obj instanceof b23)) {
             return false;
         }
-        return this.a.equals(((sa0) ((d23) obj)).a);
+        return this.a.equals(((sa0) ((b23) obj)).a);
     }
 
     public final int hashCode() {

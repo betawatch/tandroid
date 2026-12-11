@@ -1,23 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class z33 extends y43 {
-    public final Context e;
-    public p43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final y33 i;
+public final class z33 extends h33 {
+    public final String d;
 
-    public z33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new y33(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public z33(String str) {
+        super(r0, r7, r2);
+        str.getClass();
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
+            String string = jSONObject.getString("name");
+            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
+            string.getClass();
+            f33 f33Var = new f33(string, string2, (byte) 0);
+            Bundle bundle = new Bundle();
+            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            this.d = str;
+            if (str.length() != 0) {
+                try {
+                    new JSONObject(str);
+                    return;
+                } catch (Exception unused) {
+                }
+            }
+            ih6.i("requestJson must not be empty, and must be a valid JSON");
+            throw null;
+        } catch (Exception unused2) {
+            ih6.i("user.name must be defined in requestJson");
+            throw null;
+        }
     }
 }

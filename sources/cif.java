@@ -1,35 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class cif {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = yjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    t8d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                    return;
+                }
+                a = yjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
+            throw new IndexOutOfBoundsException(a);
         }
-        throw b3f.c();
     }
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
-            throw b3f.c();
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : yjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
     }
 
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b < -62 || d(b2)) {
-            throw b3f.c();
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return yjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
-    }
-
-    public static boolean d(byte b) {
-        return b > -65;
+        if (i2 >= 0) {
+            return yjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        t8d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

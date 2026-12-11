@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vef extends IllegalArgumentException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public vef(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("Unpaired surrogate at index ");
-        sb.append(i);
-        sb.append(" of ");
-        sb.append(i2);
+public abstract class vef {
+    public cxd a(i2e i2eVar) {
+        return (cxd) hxd.d.getAndSet(i2eVar, cxd.d);
+    }
+
+    public kxd b(i2e i2eVar) {
+        return (kxd) hxd.c.getAndSet(i2eVar, kxd.c);
+    }
+
+    public void c(kxd kxdVar, kxd kxdVar2) {
+        hxd.b.lazySet(kxdVar, kxdVar2);
+    }
+
+    public void d(kxd kxdVar, Thread thread) {
+        hxd.a.lazySet(kxdVar, thread);
+    }
+
+    public boolean e(i2e i2eVar, cxd cxdVar, cxd cxdVar2) {
+        return wef.a(hxd.d, i2eVar, cxdVar, cxdVar2);
+    }
+
+    public boolean f(qxd qxdVar, Object obj, Object obj2) {
+        return wef.a(hxd.e, qxdVar, obj, obj2);
+    }
+
+    public boolean g(qxd qxdVar, kxd kxdVar, kxd kxdVar2) {
+        return wef.a(hxd.c, qxdVar, kxdVar, kxdVar2);
     }
 }

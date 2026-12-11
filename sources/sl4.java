@@ -16,7 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class sl4 {
     public static final Object k = new Object();
@@ -24,11 +24,11 @@ public final class sl4 {
     public final Context a;
     public final String b;
     public final hm4 c;
-    public final xs2 d;
+    public final ws2 d;
     public final AtomicBoolean e;
     public final AtomicBoolean f;
-    public final b86 g;
-    public final g59 h;
+    public final z76 g;
+    public final v49 h;
     public final CopyOnWriteArrayList i;
     public final CopyOnWriteArrayList j;
 
@@ -40,34 +40,34 @@ public final class sl4 {
         this.i = copyOnWriteArrayList;
         this.j = new CopyOnWriteArrayList();
         this.a = context;
-        o5f.f(str);
+        f5f.f(str);
         this.b = str;
         this.c = hm4Var;
         vb0 vb0Var = FirebaseInitProvider.a;
         Trace.beginSection("Firebase");
         Trace.beginSection("ComponentDiscovery");
         byte b = 15;
-        ArrayList B = new i37(context, new fid(ComponentDiscoveryService.class, (byte) 23), false, b).B();
+        ArrayList x = new w27(context, new ou9((Object) ComponentDiscoveryService.class, (byte) 25), false, b).x();
         Trace.endSection();
         Trace.beginSection("Runtime");
-        chc chcVar = chc.a;
+        qgc qgcVar = qgc.a;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        arrayList.addAll(B);
-        arrayList.add(new ss2(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
-        arrayList.add(new ss2(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
-        arrayList2.add(fs2.c(context, Context.class, new Class[0]));
-        arrayList2.add(fs2.c(this, sl4.class, new Class[0]));
-        arrayList2.add(fs2.c(hm4Var, hm4.class, new Class[0]));
-        kjf kjfVar = new kjf(b);
-        if ((Build.VERSION.SDK_INT >= 24 ? ti0.k(context) : true) && FirebaseInitProvider.b.get()) {
-            arrayList2.add(fs2.c(vb0Var, vb0.class, new Class[0]));
+        arrayList.addAll(x);
+        arrayList.add(new rs2(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
+        arrayList.add(new rs2(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
+        arrayList2.add(es2.c(context, Context.class, new Class[0]));
+        arrayList2.add(es2.c(this, sl4.class, new Class[0]));
+        arrayList2.add(es2.c(hm4Var, hm4.class, new Class[0]));
+        cjf cjfVar = new cjf(b);
+        if ((Build.VERSION.SDK_INT >= 24 ? ui0.k(context) : true) && FirebaseInitProvider.b.get()) {
+            arrayList2.add(es2.c(vb0Var, vb0.class, new Class[0]));
         }
-        xs2 xs2Var = new xs2(chcVar, arrayList, arrayList2, kjfVar);
-        this.d = xs2Var;
+        ws2 ws2Var = new ws2(qgcVar, arrayList, arrayList2, cjfVar);
+        this.d = ws2Var;
         Trace.endSection();
-        this.g = new b86(new ws2(this, context, (byte) 2));
-        this.h = xs2Var.c(rd3.class);
+        this.g = new z76(new vs2(this, context, (byte) 2));
+        this.h = ws2Var.c(pd3.class);
         pl4 pl4Var = new pl4(this);
         a();
         if (atomicBoolean.get()) {
@@ -84,7 +84,7 @@ public final class sl4 {
             if (sl4Var == null) {
                 throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + fp.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
             }
-            ((rd3) sl4Var.h.get()).c();
+            ((pd3) sl4Var.h.get()).c();
         }
         return sl4Var;
     }
@@ -128,8 +128,8 @@ public final class sl4 {
         }
         synchronized (k) {
             ot otVar = l;
-            o5f.j("FirebaseApp name [DEFAULT] already exists!", !otVar.containsKey("[DEFAULT]"));
-            o5f.i(context, "Application context cannot be null.");
+            f5f.j("FirebaseApp name [DEFAULT] already exists!", !otVar.containsKey("[DEFAULT]"));
+            f5f.i(context, "Application context cannot be null.");
             sl4Var = new sl4(context, "[DEFAULT]", hm4Var);
             otVar.put("[DEFAULT]", sl4Var);
         }
@@ -138,7 +138,7 @@ public final class sl4 {
     }
 
     public final void a() {
-        o5f.j("FirebaseApp was deleted", !this.f.get());
+        f5f.j("FirebaseApp was deleted", !this.f.get());
     }
 
     public final Object b(Class cls) {
@@ -149,17 +149,17 @@ public final class sl4 {
     public final String d() {
         StringBuilder sb = new StringBuilder();
         a();
-        sb.append(x1e.b(this.b.getBytes(Charset.defaultCharset())));
+        sb.append(q1e.b(this.b.getBytes(Charset.defaultCharset())));
         sb.append("+");
         a();
-        sb.append(x1e.b(this.c.b.getBytes(Charset.defaultCharset())));
+        sb.append(q1e.b(this.c.b.getBytes(Charset.defaultCharset())));
         return sb.toString();
     }
 
     public final void e() {
         int i = Build.VERSION.SDK_INT;
         Context context = this.a;
-        boolean k2 = i >= 24 ? ti0.k(context) : true;
+        boolean k2 = i >= 24 ? ui0.k(context) : true;
         String str = this.b;
         if (k2) {
             StringBuilder sb = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
@@ -167,8 +167,8 @@ public final class sl4 {
             sb.append(str);
             Log.i("FirebaseApp", sb.toString());
             a();
-            this.d.n("[DEFAULT]".equals(str));
-            ((rd3) this.h.get()).c();
+            this.d.m("[DEFAULT]".equals(str));
+            ((pd3) this.h.get()).c();
             return;
         }
         StringBuilder sb2 = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
@@ -199,9 +199,9 @@ public final class sl4 {
     public final boolean h() {
         boolean z;
         a();
-        z83 z83Var = (z83) this.g.get();
-        synchronized (z83Var) {
-            z = z83Var.a;
+        x83 x83Var = (x83) this.g.get();
+        synchronized (x83Var) {
+            z = x83Var.a;
         }
         return z;
     }
@@ -211,9 +211,9 @@ public final class sl4 {
     }
 
     public final String toString() {
-        kt4 kt4Var = new kt4(this);
-        kt4Var.d(this.b, "name");
-        kt4Var.d(this.c, "options");
-        return kt4Var.toString();
+        it4 it4Var = new it4(this);
+        it4Var.d(this.b, "name");
+        it4Var.d(this.c, "options");
+        return it4Var.toString();
     }
 }

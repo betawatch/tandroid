@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class e84 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+    public final long a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public e84(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public e84(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+        } else {
+            this.a = j;
+            this.b = j2;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public e84(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

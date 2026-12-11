@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements o93 {
-    private final o93 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements m93 {
+    private final m93 baseDataSourceFactory;
     private final Context context;
-    private final hbc listener;
+    private final bbc listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, hbc hbcVar, o93 o93Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, bbc bbcVar, m93 m93Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = hbcVar;
-        this.baseDataSourceFactory = o93Var;
+        this.listener = bbcVar;
+        this.baseDataSourceFactory = m93Var;
     }
 
-    @Override // o93
+    @Override // m93
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements o93 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, hbc hbcVar) {
-        this(context, hbcVar, r0);
+    public ExtendedDefaultDataSourceFactory(Context context, String str, bbc bbcVar) {
+        this(context, bbcVar, r0);
         hl4 hl4Var = new hl4((byte) 5);
         hl4Var.d = str;
-        hl4Var.c = hbcVar;
+        hl4Var.c = bbcVar;
         hl4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (hbc) null);
+        this(context, str, (bbc) null);
     }
 }

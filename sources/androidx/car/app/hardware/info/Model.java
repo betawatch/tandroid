@@ -3,7 +3,7 @@ package androidx.car.app.hardware.info;
 import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class Model {
     private final CarValue<String> mManufacturer;
@@ -54,8 +54,8 @@ public final class Model {
         return "[ name: " + this.mName + ", year: " + this.mYear + ", manufacturer: " + this.mManufacturer + "]";
     }
 
-    public Model(tm7 tm7Var) {
-        tm7Var.getClass();
+    public Model(gm7 gm7Var) {
+        gm7Var.getClass();
         throw null;
     }
 }

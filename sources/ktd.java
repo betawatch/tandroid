@@ -1,39 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ktd extends hzd implements Serializable {
-    public final Comparator a;
+public final class ktd implements fy7 {
+    public static final ktd a = new ktd();
 
-    public ktd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj instanceof ktd) {
-            return this.a.equals(((ktd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        throw null;
     }
 }

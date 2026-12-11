@@ -1,53 +1,147 @@
 // default package
 
-import android.os.Bundle;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class av2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
+public final class av2 extends c4 {
     public final int a;
     public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final av2 f = new av2(0, null, null);
+    public static final Parcelable.Creator<av2> CREATOR = new jid(2);
 
-    static {
-        String str = wkc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
+    public av2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
     }
 
-    public av2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static av2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        p5f.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
+    public static String d(int i) {
+        if (i == 99) {
+            return "UNFINISHED";
         }
-        return new av2(i2, i3, string, i4, bundle2, i5);
+        if (i == 1500) {
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
+        }
+        switch (i) {
+            case -1:
+                return "UNKNOWN";
+            case 0:
+                return "SUCCESS";
+            case 1:
+                return "SERVICE_MISSING";
+            case 2:
+                return "SERVICE_VERSION_UPDATE_REQUIRED";
+            case 3:
+                return "SERVICE_DISABLED";
+            case 4:
+                return "SIGN_IN_REQUIRED";
+            case 5:
+                return "INVALID_ACCOUNT";
+            case 6:
+                return "RESOLUTION_REQUIRED";
+            case 7:
+                return "NETWORK_ERROR";
+            case 8:
+                return "INTERNAL_ERROR";
+            case 9:
+                return "SERVICE_INVALID";
+            case 10:
+                return "DEVELOPER_ERROR";
+            case 11:
+                return "LICENSE_CHECK_FAILED";
+            default:
+                switch (i) {
+                    case 13:
+                        return "CANCELED";
+                    case 14:
+                        return "TIMEOUT";
+                    case 15:
+                        return "INTERRUPTED";
+                    case 16:
+                        return "API_UNAVAILABLE";
+                    case 17:
+                        return "SIGN_IN_FAILED";
+                    case 18:
+                        return "SERVICE_UPDATING";
+                    case 19:
+                        return "SERVICE_MISSING_PERMISSION";
+                    case 20:
+                        return "RESTRICTED_PROFILE";
+                    case 21:
+                        return "API_VERSION_UPDATE_REQUIRED";
+                    case 22:
+                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                    case 23:
+                        return "API_DISABLED";
+                    case 24:
+                        return "API_DISABLED_FOR_CONNECTION";
+                    case 25:
+                        return "API_INSTALL_REQUIRED";
+                    default:
+                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                        sb.append("UNKNOWN_ERROR_CODE(");
+                        sb.append(i);
+                        sb.append(")");
+                        return sb.toString();
+                }
+        }
+    }
+
+    public final boolean b() {
+        return (this.b == 0 || this.c == null) ? false : true;
+    }
+
+    public final boolean c() {
+        return this.b == 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof av2)) {
+            return false;
+        }
+        av2 av2Var = (av2) obj;
+        return this.b == av2Var.b && d4f.a(this.c, av2Var.c) && d4f.a(this.d, av2Var.d) && d4f.a(this.e, av2Var.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    }
+
+    public final String toString() {
+        it4 it4Var = new it4(this);
+        it4Var.d(d(this.b), "statusCode");
+        it4Var.d(this.c, "resolution");
+        it4Var.d(this.d, "message");
+        it4Var.d(this.e, "clientMethodKey");
+        return it4Var.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        i7f.k(parcel, 3, this.c, i);
+        i7f.l(parcel, 4, this.d);
+        i7f.i(parcel, 5, this.e);
+        i7f.s(parcel, r);
+    }
+
+    public av2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

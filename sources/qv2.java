@@ -1,55 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qv2 extends pv2 implements b7a {
-    public final long i;
-    public final long j;
+public final class qv2 {
+    public final /* synthetic */ byte a;
+    public String b;
 
-    public qv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+    public /* synthetic */ qv2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // b7a
-    public final long a() {
-        return this.j;
-    }
-
-    @Override // b7a
-    public final long b() {
-        return this.b;
-    }
-
-    @Override // b7a
-    public final long e(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override // pv2, w6a
-    public final v6a f(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                y6a y6aVar = new y6a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new v6a(y6aVar, y6aVar);
+    public static qv2 a(o58 o58Var) {
+        String str;
+        o58Var.O(2);
+        int A = o58Var.A();
+        int i = A >> 1;
+        byte b = 1;
+        int A2 = ((A & 1) << 5) | ((o58Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
             }
+            str = "dav1";
         }
-        return super.f(j);
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new qv2(sb.toString(), b);
     }
 
-    @Override // b7a
-    public final int g() {
-        return this.e;
-    }
-
-    @Override // pv2, w6a
-    public final long h() {
-        long j = this.i;
-        return j != -9223372036854775807L ? j : this.f;
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
+        }
     }
 }

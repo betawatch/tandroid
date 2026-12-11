@@ -1,276 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class vvc extends View {
-    public ValueAnimator E;
-    public final bsc F;
-    public ValueAnimator G;
-    public float H;
-    public float I;
-    public float J;
-    public ia9 a;
-    public ia9 b;
-    public ia9 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path h;
-    public final int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public uvc y;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vvc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dwc b;
 
-    public vvc(Context context, bsc bscVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.h = new Path();
-        int M = bm.M(26.0f);
-        this.n = M;
-        this.r = M;
-        this.s = 0;
-        this.w = false;
-        this.x = 0;
-        this.H = 1.0f;
-        this.F = bscVar;
-        bscVar.a(this);
-        setLayerType(1, null);
-        paint2.setColor(-1);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint3.setColor(-16777216);
-        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
-        paint3.setAlpha(35);
+    public /* synthetic */ vvc(dwc dwcVar, byte b) {
+        this.a = b;
+        this.b = dwcVar;
     }
 
-    private void setPressedBtn(boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 0.8f : 1.0f);
-        this.G = ofFloat;
-        ofFloat.addUpdateListener(new svc(this, (byte) 0));
-        this.G.setDuration(150L);
-        this.G.start();
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            this.E.removeAllUpdateListeners();
-            this.E.cancel();
-            z2 = false;
-        }
-        int i2 = this.n;
-        if (z2) {
-            ia9 ia9Var = this.c;
-            ValueAnimator valueAnimator2 = this.E;
-            if (ia9Var != null) {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        dwc dwcVar = this.b;
+        switch (b) {
+            case 0:
+                if (dwcVar.c == 2) {
+                    if (dwcVar.y != 0) {
+                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
+                        sb.append(dwcVar.y);
+                        sb.append(" in=");
+                        sb.append(dwcVar.w);
+                        sb.append("B out=");
+                        sb.append(dwcVar.x);
+                        sb.append("B (ratio ");
+                        sb.append(dwcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(dwcVar.w / dwcVar.x)) : "-");
+                        sb.append(", expect 3.00 at 48 kHz) source=");
+                        gp9.s(dwcVar.F == 2 ? "AudioRecorderV2" : "none", sb);
+                        break;
+                    } else {
+                        lf4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                        break;
+                    }
                 }
-                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
-                this.E = ofInt;
-                ofInt.addUpdateListener(new svc(this, (byte) 1));
-                this.E.setDuration(200L);
-                this.E.start();
-                if (i == 2) {
-                    this.c.J(0, false, false);
-                    this.c.start();
+                break;
+            case 1:
+                if (dwcVar.c == 2) {
+                    dwcVar.u();
+                    break;
                 }
-            } else {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
+                break;
+            case 2:
+                dwcVar.t();
+                hw1 hw1Var = dwcVar.b.a.E3;
+                if (hw1Var != null) {
+                    hw1Var.presentFragment(new zwa());
+                    break;
                 }
-                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
-                this.E = ofInt2;
-                if (z) {
-                    this.r = i2;
-                    ofInt2.addUpdateListener(new svc(this, (byte) 2));
-                    this.E.addListener(new tvc(this, (byte) 0));
-                    this.E.setDuration(200L);
-                    this.E.start();
-                    this.b.J(0, false, false);
-                    this.b.start();
-                } else {
-                    this.s = i2;
-                    ofInt2.addUpdateListener(new svc(this, (byte) 3));
-                    this.E.setDuration(200L);
-                    this.E.addListener(new tvc(this, (byte) 1));
-                    this.E.start();
+                break;
+            default:
+                boolean z = dwcVar.c == 4;
+                dwcVar.i("field send preview", false);
+                uvc uvcVar = dwcVar.L;
+                if (uvcVar != null) {
+                    am.g3(new xvc(dwcVar, uvcVar, b2), z ? 470L : 60L);
+                    break;
                 }
-            }
-        } else if (z) {
-            this.s = i2;
-            this.r = 0;
-            this.x = 100;
-            if (i == 3 || i == 1) {
-                ia9 ia9Var2 = this.b;
-                ia9Var2.J(ia9Var2.e[0] - 1, false, false);
-            }
-        } else {
-            this.s = 0;
-            this.r = i2;
-            this.x = 20;
+                break;
         }
-        this.w = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        canvas.save();
-        float f = this.H;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
-        bsc bscVar = this.F;
-        int i2 = bscVar.g;
-        Paint paint = bscVar.j;
-        dq dqVar = bscVar.a;
-        float f2 = bscVar.g;
-        float f3 = 1.12f * f2;
-        float f4 = (f3 - bscVar.f) / 2.0f;
-        float f5 = (f3 - f2) / 2.0f;
-        float f6 = -x;
-        float f7 = f6 - f4;
-        float f8 = -y;
-        dqVar.l(f7, f8 - f5, (i2 * 1.12f) / ((Bitmap) dqVar.c).getHeight(), bscVar.h);
-        bscVar.c.j(f6, f8, bscVar.f - x, bscVar.g - y);
-        ia9 ia9Var = this.c;
-        Paint paint2 = this.e;
-        Paint paint3 = this.d;
-        int i3 = this.n;
-        if (ia9Var != null) {
-            if (this.x > 20) {
-                Paint paint4 = this.f;
-                paint4.setAlpha((int) ((r1 * 35) / 100.0f));
-                paint2.setAlpha((int) ((this.x * dv7.d4) / 100.0f));
-                canvas.drawCircle(width, height, i3, paint2);
-                this.c.m(canvas, paint3, false, 0L, 0);
-                this.c.m(canvas, paint4, false, 0L, 0);
-                return;
-            }
-            float f9 = i3;
-            if (!bscVar.i) {
-                paint = (Paint) dqVar.a;
-            }
-            canvas.drawCircle(width, height, f9, paint);
-            if (bscVar.e) {
-                canvas.drawCircle(width, height, f9, (Paint) bscVar.c.a);
-            }
-            this.c.draw(canvas);
-            return;
-        }
-        if (this.b == null || this.a == null) {
-            return;
-        }
-        int i4 = this.r;
-        boolean z = i4 == i3 && this.s == 0;
-        int i5 = this.s;
-        boolean z2 = i5 == i3 && i4 == 0;
-        if (i5 != i3 || i4 <= 0 || i4 == i3) {
-            i = i3;
-        } else {
-            canvas.drawCircle(width, height, i5, paint2);
-            canvas.drawCircle(width, height, this.r, paint3);
-            this.b.setAlpha(dv7.d4);
-            i = i3;
-            this.b.m(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-            this.h.reset();
-            this.h.addCircle(width, height, this.r, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.r, paint3);
-        }
-        if (z || this.r > 0) {
-            float f10 = this.r;
-            if (!bscVar.i) {
-                paint = (Paint) dqVar.a;
-            }
-            canvas.drawCircle(width, height, f10, paint);
-            if (bscVar.e) {
-                canvas.drawCircle(width, height, this.r, (Paint) bscVar.c.a);
-            }
-            this.a.draw(canvas);
-        }
-        if (z2 || (this.s > 0 && this.r == i)) {
-            this.h.reset();
-            this.h.addCircle(width, height, this.s, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.s, paint2);
-            this.b.setAlpha(dv7.d4);
-            this.b.m(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uvc uvcVar;
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            setPressedBtn(true);
-            this.I = motionEvent.getX();
-            this.J = motionEvent.getY();
-            return true;
-        }
-        boolean z = false;
-        if (action == 1) {
-            setPressedBtn(false);
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float f = this.I;
-            float f2 = this.J;
-            float abs = Math.abs(f - x);
-            float abs2 = Math.abs(f2 - y);
-            if (abs <= bm.M(48.0f) && abs2 <= bm.M(48.0f)) {
-                int i = this.r;
-                int i2 = this.n;
-                boolean z2 = i == i2 && this.s == 0;
-                if (this.s == i2 && i == 0) {
-                    z = true;
-                }
-                if ((z2 || z) && (uvcVar = this.y) != null) {
-                    uvcVar.c(this);
-                }
-            }
-        } else if (action == 3) {
-            setPressedBtn(false);
-            return true;
-        }
-        return true;
-    }
-
-    public void setOnBtnClickedListener(uvc uvcVar) {
-        this.y = uvcVar;
     }
 }

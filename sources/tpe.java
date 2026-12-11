@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tpe implements sy7 {
-    public static final tpe a = new tpe();
+public final class tpe {
+    public static final tpe d = new tpe(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public tpe c;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public tpe(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,67 +1,37 @@
 // default package
 
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ewc implements Runnable {
+public final class ewc extends View {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mwc b;
+    public final /* synthetic */ gwc b;
 
-    public /* synthetic */ ewc(mwc mwcVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ewc(gwc gwcVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = mwcVar;
+        this.b = gwcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        byte b2 = 0;
-        mwc mwcVar = this.b;
+        gwc gwcVar = this.b;
         switch (b) {
             case 0:
-                if (mwcVar.c == 2) {
-                    if (mwcVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(mwcVar.y);
-                        sb.append(" in=");
-                        sb.append(mwcVar.w);
-                        sb.append("B out=");
-                        sb.append(mwcVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(mwcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(mwcVar.w / mwcVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        byte b3 = mwcVar.F;
-                        op9.s(b3 == 1 ? "MediaController" : b3 == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        mf4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (mwcVar.c == 2) {
-                    mwcVar.u();
-                    break;
-                }
-                break;
-            case 2:
-                mwcVar.t();
-                kw1 kw1Var = mwcVar.b.a.E3;
-                if (kw1Var != null) {
-                    kw1Var.presentFragment(new fxa());
-                    break;
-                }
+                RectF rectF = am.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                gwcVar.j(canvas, rectF, gwcVar.j0 ? -1 : gwcVar.k0, 1.0f);
                 break;
             default:
-                boolean z = mwcVar.c == 4;
-                mwcVar.k("field send preview", false);
-                dwc dwcVar = mwcVar.L;
-                if (dwcVar != null) {
-                    bm.g3(new gwc(mwcVar, dwcVar, b2), z ? 470L : 60L);
-                    break;
-                }
+                RectF rectF2 = am.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                gwcVar.e(canvas, rectF2, gwcVar.j0 ? -1 : gwcVar.k0, 1.0f);
                 break;
         }
     }

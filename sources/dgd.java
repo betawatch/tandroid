@@ -1,20 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dgd {
-    public final td6 a;
-    public final ib4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ jh9 e;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dgd(jh9 jh9Var, td6 td6Var, ib4[] ib4VarArr, boolean z, int i) {
-        this.e = jh9Var;
-        this.a = td6Var;
-        this.b = ib4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dgd extends mgd {
+    public final th0 b;
+
+    public dgd(int i, th0 th0Var) {
+        super(i);
+        this.b = th0Var;
+    }
+
+    @Override // mgd
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // mgd
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, xz6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // mgd
+    public final void c(qec qecVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) qecVar.b;
+        th0 th0Var = this.b;
+        map.put(th0Var, valueOf);
+        th0Var.b(new bhd(qecVar, th0Var));
+    }
+
+    @Override // mgd
+    public final void d(jfd jfdVar) {
+        try {
+            th0 th0Var = this.b;
+            try {
+                try {
+                    th0Var.n(jfdVar.b);
+                } catch (DeadObjectException e) {
+                    th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

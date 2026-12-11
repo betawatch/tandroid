@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
         switch (b) {
             case 0:
                 final byte b2 = 1;
-                bm.f3(new Runnable() { // from class: lu0
+                am.f3(new Runnable() { // from class: lu0
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;
@@ -39,7 +39,7 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    xi7.s1(tu0Var2.a).k4(tu0Var2.j, false);
+                                    li7.s1(tu0Var2.a).k4(tu0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -49,10 +49,10 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
                                 tu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    xi7.s1(i2).d4(messages_chats.chats, false);
+                                    li7.s1(i2).d4(messages_chats.chats, false);
                                     tu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                dv7.f(i2).k(dv7.Q3, new Object[0]);
+                                ru7.f(i2).k(ru7.Q3, new Object[0]);
                                 break;
                         }
                     }
@@ -60,7 +60,7 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
                 break;
             default:
                 final byte b3 = 0;
-                bm.f3(new Runnable() { // from class: lu0
+                am.f3(new Runnable() { // from class: lu0
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b32 = b3;
@@ -75,7 +75,7 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    xi7.s1(tu0Var2.a).k4(tu0Var2.j, false);
+                                    li7.s1(tu0Var2.a).k4(tu0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -85,10 +85,10 @@ public final /* synthetic */ class nu0 implements RequestDelegate {
                                 tu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    xi7.s1(i2).d4(messages_chats.chats, false);
+                                    li7.s1(i2).d4(messages_chats.chats, false);
                                     tu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                dv7.f(i2).k(dv7.Q3, new Object[0]);
+                                ru7.f(i2).k(ru7.Q3, new Object[0]);
                                 break;
                         }
                     }

@@ -1,16 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class eq7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+import java.io.Serializable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public eq7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class eq7 extends l18 implements Serializable {
+    public static final eq7 b = new eq7(0);
+    public static final eq7 c = new eq7(1);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ eq7(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // l18
+    public final l18 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

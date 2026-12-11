@@ -1,34 +1,38 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class na2 extends v73 {
-    public final /* synthetic */ qa2 j2;
+public final class na2 extends an {
+    public final Bitmap a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na2(qa2 qa2Var, Context context, iwb iwbVar, int i) {
-        super(i, iwbVar, context);
-        this.j2 = qa2Var;
+    public na2(oa2 oa2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(am.M(24.0f), am.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = oa2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
+        mutate.setBounds(0, 0, am.M(24.0f), am.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
-    @Override // jw3
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.j2.F.A0(0, bm.M(30.0f), null);
-        }
+    @Override // an, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - am.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + am.M(12.0f), am.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
-    @Override // jw3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.j2.g0();
-        }
-        if (i == 16908322 || i == 16908321) {
-            return false;
-        }
-        return super.onTextContextMenuItem(i);
+    @Override // an, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return am.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

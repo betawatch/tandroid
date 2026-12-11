@@ -1,20 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class uw4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final xw4 d;
-    public final xw4[] e;
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uw4(int i, int i2, String str, xw4 xw4Var, xw4[] xw4VarArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = xw4Var;
-        this.e = xw4VarArr;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class uw4 extends LinearLayout {
+    public final l61 a;
+    public final l61 b;
+    public final l61 c;
+    public final long d;
+
+    public uw4(Context context, int i) {
+        super(context);
+        TLRPC.TL_emojiList a = yc0.a(i);
+        setOrientation(1);
+        lf0 lf0Var = new lf0(context);
+        lf0Var.setImageDrawable(new z99(R.raw.utyan_gallery, am.M(110.0f), am.M(110.0f)));
+        if (!am.R1()) {
+            addView(lf0Var, b1f.r(ru7.u1, ru7.u1, 49));
+        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        hxb.X(textView, jwb.G6, null);
+        textView.setGravity(1);
+        textView.setText(jh6.M0(2131750438, null));
+        textView.setTypeface(am.o());
+        addView(textView, b1f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        hxb.X(textView2, jwb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(jh6.M0(djc.h(i).p() ? 2131750433 : 2131750434, null));
+        textView2.setMaxWidth(am.M(260.0f));
+        textView2.setLineSpacing(am.M(2.0f), 1.0f);
+        addView(textView2, b1f.t(-2, -2, 49, 0, 0, 0, 14));
+        l61 l61Var = new l61(null, context, true);
+        this.a = l61Var;
+        l61Var.f();
+        l61Var.i(jh6.M0(2131750437, null), false, true);
+        addView(l61Var, b1f.r(-2, 44, 49));
+        l61 l61Var2 = new l61(null, context, false);
+        this.b = l61Var2;
+        l61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new wo2(R.drawable.outline_attach_camera_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) jh6.M0(2131750435, null));
+        l61Var2.i(spannableStringBuilder, false, true);
+        addView(l61Var2, b1f.t(-2, 44, 49, 0, 8, 0, 0));
+        l61 l61Var3 = new l61(null, context, false);
+        this.c = l61Var3;
+        l61Var3.f();
+        l61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d = 0L;
+        } else {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new an(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
+        }
+        spannableStringBuilder2.append((CharSequence) jh6.M0(2131743371, null));
+        l61Var3.i(spannableStringBuilder2, false, true);
+        addView(l61Var3, b1f.t(-2, 44, 49, 0, 1, 0, 0));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30);
+        l61 l61Var = this.a;
+        l61Var.setUseWrapContent(true);
+        l61 l61Var2 = this.b;
+        l61Var2.setUseWrapContent(true);
+        l61 l61Var3 = this.c;
+        l61Var3.setUseWrapContent(true);
+        l61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        l61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        l61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        l61Var.setUseWrapContent(false);
+        l61Var2.setUseWrapContent(false);
+        l61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(l61Var.getMeasuredWidth(), l61Var2.getMeasuredWidth()), l61Var3.getMeasuredWidth());
+        l61Var.getLayoutParams().width = am.M(80.0f) + max;
+        l61Var2.getLayoutParams().width = am.M(80.0f) + max;
+        l61Var3.getLayoutParams().width = am.M(80.0f) + max;
+        super.onMeasure(i, i2);
+    }
+
+    public void setUseAnEmojiVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
     }
 }

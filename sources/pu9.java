@@ -1,72 +1,39 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pu9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ qu9 e;
+public final class pu9 extends c4 {
+    public static final Parcelable.Creator<pu9> CREATOR = new jid(17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public pu9(qu9 qu9Var) {
-        this.e = qu9Var;
-        this.c = qu9Var.d;
-        this.d = qu9Var.c;
+    public pu9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        qu9 qu9Var = this.e;
-        Object[] objArr = qu9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % qu9Var.b;
-        this.c = i - 1;
-        return true;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b == 0) {
-            return a();
-        }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        jh6.j("hasNext called when the iterator is in the FAILED state.");
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        }
-        if (b == 2 || !a()) {
-            pb5.o();
-            return null;
-        }
-        this.a = (byte) 0;
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        i7f.s(parcel, r);
     }
 }

@@ -1,33 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nke implements sy7 {
-    public static final nke a = new nke();
-    public static final ce4 b = new ce4("durationMs", k10.n(kwb.q(hyd.class, new zwd(1))));
-    public static final ce4 c = new ce4("errorCode", k10.n(kwb.q(hyd.class, new zwd(2))));
-    public static final ce4 d = new ce4("isColdCall", k10.n(kwb.q(hyd.class, new zwd(3))));
-    public static final ce4 e = new ce4("autoManageModelOnBackground", k10.n(kwb.q(hyd.class, new zwd(4))));
-    public static final ce4 f = new ce4("autoManageModelOnLowMemory", k10.n(kwb.q(hyd.class, new zwd(5))));
-    public static final ce4 g = new ce4("isNnApiEnabled", k10.n(kwb.q(hyd.class, new zwd(6))));
-    public static final ce4 h = new ce4("eventsCount", k10.n(kwb.q(hyd.class, new zwd(7))));
-    public static final ce4 i = new ce4("otherErrors", k10.n(kwb.q(hyd.class, new zwd(8))));
-    public static final ce4 j = new ce4("remoteConfigValueForAcceleration", k10.n(kwb.q(hyd.class, new zwd(9))));
-    public static final ce4 k = new ce4("isAccelerated", k10.n(kwb.q(hyd.class, new zwd(10))));
+public final class nke extends vkd {
+    public static final nke n = new nke(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    @Override // x54
-    public final void a(Object obj, Object obj2) {
-        h5f h5fVar = (h5f) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, h5fVar.a);
-        ty7Var.a(c, h5fVar.b);
-        ty7Var.a(d, h5fVar.c);
-        ty7Var.a(e, h5fVar.d);
-        ty7Var.a(f, h5fVar.e);
-        ty7Var.a(g, null);
-        ty7Var.a(h, null);
-        ty7Var.a(i, null);
-        ty7Var.a(j, null);
-        ty7Var.a(k, null);
+    public nke(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // vkd, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                obj3.getClass();
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    obj2.getClass();
+                }
+            } else {
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = rff.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = rff.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = rff.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
+                    }
+                }
+            }
+            if (obj2 != null) {
+                return null;
+            }
+            return obj2;
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

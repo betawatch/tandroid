@@ -1,22 +1,61 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yu3 {
-    public final int a;
-    public final int b;
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public tu3 h;
-    public bl0 i;
+public final class yu3 extends co4 {
+    public final /* synthetic */ byte a;
 
-    public yu3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // co4
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
+            case 1:
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
+        }
+    }
+
+    @Override // co4
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setAlpha(f);
+                break;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                break;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                break;
+            case 3:
+                ((View) obj).setScaleX(f);
+                break;
+            case 4:
+                ((View) obj).setScaleY(f);
+                break;
+            case 5:
+                ((View) obj).setRotation(f);
+                break;
+            case 6:
+                ((View) obj).setRotationX(f);
+                break;
+            default:
+                ((View) obj).setRotationY(f);
+                break;
+        }
     }
 }

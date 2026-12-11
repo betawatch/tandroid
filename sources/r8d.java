@@ -1,75 +1,50 @@
 // default package
 
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class r8d {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final z58 a = new z58();
-    public final StringBuilder b = new StringBuilder();
+public abstract class r8d {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public static String a(z58 z58Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = z58Var.b;
-        int i2 = z58Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) z58Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        z58Var.O(i - z58Var.b);
-        return sb.toString();
+    public static boolean a(o58 o58Var) {
+        String n = o58Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    public static String b(z58 z58Var, StringBuilder sb) {
-        c(z58Var);
-        if (z58Var.a() == 0) {
-            return null;
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
-        String a = a(z58Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) z58Var.A());
+        throw new NumberFormatException("Percentages must end with %");
     }
 
-    public static void c(z58 z58Var) {
-        while (true) {
-            for (boolean z = true; z58Var.a() > 0 && z; z = false) {
-                int i = z58Var.b;
-                byte[] bArr = z58Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    z58Var.O(1);
-                } else {
-                    int i2 = z58Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            z58Var.O(i2 - z58Var.b);
-                        }
-                    }
-                }
+    public static long c(String str) {
+        String str2 = nkc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                ih6.i("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
             }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(o58 o58Var) {
+        int i = o58Var.b;
+        if (a(o58Var)) {
             return;
         }
+        o58Var.N(i);
+        throw r58.a("Expected WEBVTT. Got " + o58Var.n(StandardCharsets.UTF_8), null);
     }
 }

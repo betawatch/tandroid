@@ -1,29 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class yr3 implements t49 {
+    public static final Object c = new Object();
+    public volatile t49 a;
+    public volatile Object b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class yr3 extends ReplacementSpan {
-    public int b;
-    public final Paint a = new Paint(1);
-    public float c = 3.0f;
-    public float d = 3.0f;
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        if (color != 0) {
-            paint2.setColor(paint.getColor());
+    public static t49 a(t49 t49Var) {
+        if (t49Var instanceof yr3) {
+            return t49Var;
         }
-        canvas.drawCircle(f + (bm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, bm.O(this.d) / 2.0f, paint2);
+        yr3 yr3Var = new yr3();
+        yr3Var.b = c;
+        yr3Var.a = t49Var;
+        return yr3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.c);
+    @Override // u49
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
     }
 }

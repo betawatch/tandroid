@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ds3 extends am1 {
-    public float[] l;
+import java.math.RoundingMode;
 
-    @Override // am1
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((zl1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
-            }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class ds3 {
+    public static final /* synthetic */ int[] a;
+
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((zl1) this.d.get(i2)).e;
-            float[] fArr = this.l;
-            if (j == j3) {
-                fArr[i2] = 1.0f;
-            } else {
-                fArr[i2] = j / j3;
-            }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
         }
     }
 }

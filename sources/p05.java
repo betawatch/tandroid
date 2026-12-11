@@ -2,72 +2,72 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class p05 implements im0 {
+public final class p05 implements jm0 {
     public float a;
     public final Object b;
 
-    public p05(wm0 wm0Var) {
+    public p05(xm0 xm0Var) {
         this.a = 1.0f;
-        this.b = wm0Var;
+        this.b = xm0Var;
     }
 
-    @Override // im0
-    public final int C0() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.d);
+    @Override // jm0
+    public final int F0() {
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.d);
     }
 
-    @Override // im0
-    public final int E1() {
-        wm0 wm0Var = (wm0) this.b;
-        int a = wm0Var.a(wm0Var.b);
+    @Override // jm0
+    public final int F1() {
+        xm0 xm0Var = (xm0) this.b;
+        int a = xm0Var.a(xm0Var.b);
         if (this.a >= 1.0f) {
             return a;
         }
         return vo2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
     }
 
-    @Override // im0
-    public final float G0() {
-        return ((wm0) this.b).r;
+    @Override // jm0
+    public final float H0() {
+        return ((xm0) this.b).r;
     }
 
-    @Override // im0
-    public final float I0() {
-        return ((wm0) this.b).n;
+    @Override // jm0
+    public final float J0() {
+        return ((xm0) this.b).n;
     }
 
-    @Override // im0
+    @Override // jm0
     public final int U() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.c);
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.c);
     }
 
-    @Override // im0
-    public final int Z1() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.e);
+    @Override // jm0
+    public final int b2() {
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.e);
     }
 
-    @Override // im0
-    public final int p0() {
-        return 0;
-    }
-
-    @Override // im0
-    public final float q1() {
+    @Override // jm0
+    public final float r1() {
         return 0.0f;
     }
 
-    @Override // im0
-    public final int r1() {
+    @Override // jm0
+    public final int s1() {
         return 0;
     }
 
-    public p05(np5 np5Var, float f) {
-        this.b = np5Var;
+    @Override // jm0
+    public final int t0() {
+        return 0;
+    }
+
+    public p05(mp5 mp5Var, float f) {
+        this.b = mp5Var;
         this.a = f;
     }
 }

@@ -5,7 +5,7 @@ import android.content.pm.PackageInfo;
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class cs {
     public final String a;
@@ -28,9 +28,9 @@ public final class cs {
         this.h = jj2Var;
     }
 
-    public static cs a(Context context, mr5 mr5Var, String str, String str2, ArrayList arrayList, jj2 jj2Var) {
+    public static cs a(Context context, lr5 lr5Var, String str, String str2, ArrayList arrayList, jj2 jj2Var) {
         String packageName = context.getPackageName();
-        String d = mr5Var.d();
+        String d = lr5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
         String str3 = packageInfo.versionName;

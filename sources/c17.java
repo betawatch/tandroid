@@ -1,29 +1,39 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c17 extends ig9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final /* synthetic */ d17 z;
+public final class c17 implements SeekBar.OnSeekBarChangeListener {
+    public final /* synthetic */ d17 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c17(d17 d17Var, View view) {
-        super(view);
-        this.z = d17Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
-        y2f.i(d17Var.r.n, progressBar);
+    public c17(d17 d17Var) {
+        this.a = d17Var;
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            p17 p17Var = (p17) seekBar.getTag();
+            v07 v07Var = (v07) this.a.M.get(p17Var.c);
+            if (v07Var != null) {
+                v07Var.u(i == 0);
+            }
+            p17Var.j(i);
+        }
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        d17 d17Var = this.a;
+        if (d17Var.N != null) {
+            d17Var.I.removeMessages(2);
+        }
+        d17Var.N = (p17) seekBar.getTag();
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.I.sendEmptyMessageDelayed(2, 500L);
     }
 }

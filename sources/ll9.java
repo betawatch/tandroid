@@ -1,45 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum ll9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+public final class ll9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    public static final Parcelable.Creator<ll9> CREATOR = new ind((byte) 5);
-    public final String a;
-
-    ll9(String str) {
-        this.a = str;
+    public ll9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    public static ll9 a(String str) {
-        for (ll9 ll9Var : values()) {
-            if (str.equals(ll9Var.a)) {
-                return ll9Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ll9.class == obj.getClass()) {
+            ll9 ll9Var = (ll9) obj;
+            if (this.a.equals(ll9Var.a) && Objects.equals(this.b, ll9Var.b)) {
+                return true;
             }
         }
-        throw new kl9(bh4.y("Resident key requirement ", str, " not supported"));
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

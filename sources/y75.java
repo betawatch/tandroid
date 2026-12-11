@@ -1,57 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class y75 implements Runnable, zu7 {
-    public boolean a;
-    public final /* synthetic */ dv7 b;
-    public final /* synthetic */ qn6 c;
-    public final /* synthetic */ c d;
+public final class y75 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TL_wallet.nftItem d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ qkc f;
+    public final /* synthetic */ c h;
 
-    public y75(dv7 dv7Var, qn6 qn6Var, c cVar) {
-        this.b = dv7Var;
-        this.c = qn6Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        c cVar = this.d;
-        if (cVar.e != null) {
-            ArrayList arrayList = cVar.J;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((g85) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.e4) {
-            a();
-        }
+    public y75(c cVar, String str, TL_wallet.nftItem nftitem, String str2, qkc qkcVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = qkcVar;
     }
 
     @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
+    public final synchronized void run() {
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new wv0((Object) this, (Object) nftitem, (Object) str3, (Object) this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
         }
-        this.a = true;
-        bm.r(this);
-        this.b.n(this, dv7.e4);
-        this.c.run();
     }
 }

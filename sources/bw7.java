@@ -1,13 +1,21 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class bw7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class bw7 extends Switch {
+    public final /* synthetic */ cw7 b0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bw7(cw7 cw7Var, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.b0 = cw7Var;
+    }
+
+    @Override // org.telegram.ui.Components.Switch
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

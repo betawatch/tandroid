@@ -1,24 +1,16 @@
 // default package
 
-import android.R;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public final class snb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public snb(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
+    public snb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

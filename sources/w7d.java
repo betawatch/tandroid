@@ -1,18 +1,10 @@
 // default package
 
-import java.net.Socket;
+import android.net.Uri;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class w7d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
-
-    public w7d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public interface w7d {
+    void h(WebView webView, ny nyVar, Uri uri, boolean z, r06 r06Var);
 }

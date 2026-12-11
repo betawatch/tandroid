@@ -1,17 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class da4 {
-    public static final Class a;
+public final class da4 {
+    public static volatile da4 a;
+    public static final da4 b;
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+        da4 da4Var = new da4();
+        Map map = Collections.EMPTY_MAP;
+        b = da4Var;
+    }
+
+    public static da4 a() {
+        da4 da4Var;
+        o49 o49Var = o49.c;
+        da4 da4Var2 = a;
+        if (da4Var2 != null) {
+            return da4Var2;
         }
-        a = cls;
+        synchronized (da4.class) {
+            da4Var = a;
+            if (da4Var == null) {
+                Class cls = ca4.a;
+                da4 da4Var3 = null;
+                if (cls != null) {
+                    try {
+                        da4Var3 = (da4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                    } catch (Exception unused) {
+                    }
+                }
+                da4Var = da4Var3 != null ? da4Var3 : b;
+                a = da4Var;
+            }
+        }
+        return da4Var;
     }
 }

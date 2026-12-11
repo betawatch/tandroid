@@ -1,42 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tj0 implements w6a {
-    public final vj0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
+public final class tj0 extends jr5 {
+    public final byte[] b;
 
-    public tj0(vj0 vj0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = vj0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+    public tj0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    @Override // w6a
-    public final boolean c() {
-        return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || tj0.class != obj.getClass()) {
+            return false;
+        }
+        tj0 tj0Var = (tj0) obj;
+        return this.a.equals(tj0Var.a) && Arrays.equals(this.b, tj0Var.b);
     }
 
-    @Override // w6a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // w6a
-    public final v6a f(long j) {
-        y6a y6aVar = new y6a(j, uj0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
-        return new v6a(y6aVar, y6aVar);
-    }
-
-    @Override // w6a
-    public final long h() {
-        return this.b;
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + ku2.i(527, 31, this.a);
     }
 }

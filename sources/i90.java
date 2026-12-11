@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class i90 extends bs2 {
+public final class i90 extends as2 {
     public final db0 a;
 
     public i90(db0 db0Var) {
-        as2 as2Var = as2.a;
+        zr2 zr2Var = zr2.a;
         this.a = db0Var;
     }
 
@@ -14,21 +14,21 @@ public final class i90 extends bs2 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof bs2)) {
+        if (!(obj instanceof as2)) {
             return false;
         }
-        if (!this.a.equals(((i90) ((bs2) obj)).a)) {
+        if (!this.a.equals(((i90) ((as2) obj)).a)) {
             return false;
         }
-        Object obj2 = as2.a;
+        Object obj2 = zr2.a;
         return obj2.equals(obj2);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ as2.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ zr2.a.hashCode();
     }
 
     public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + as2.a + "}";
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + zr2.a + "}";
     }
 }

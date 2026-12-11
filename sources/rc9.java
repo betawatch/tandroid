@@ -1,80 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rc9 extends FrameLayout {
-    public final om a;
-    public final /* synthetic */ sc9 b;
+public final class rc9 extends qc9 {
+    public final /* synthetic */ tc9 g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc9(sc9 sc9Var, Context context) {
-        super(context);
-        this.b = sc9Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        lxb.X(textView, nwb.G6, sc9Var.getResourceProvider());
-        textView.setText(kh6.M0(2131751308, null));
-        addView(textView, k1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new om(bm.M(24.0f), this);
+    public rc9(tc9 tc9Var, qc9 qc9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(qc9Var, tc9Var.l, tc9Var.w, reactionCount, z, tc9Var.y);
+        this.g0 = tc9Var;
     }
 
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        sc9 sc9Var = this.b;
-        i = ((e) sc9Var).currentAccount;
-        String S = dy6.d0(i).S();
-        om omVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                omVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
-            }
+    @Override // qc9
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override // qc9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // qc9
+    public final boolean l() {
+        return this.g0.x.P3();
+    }
+
+    @Override // qc9
+    public final boolean m() {
+        tc9 tc9Var = this.g0;
+        int f1 = tc9Var.x.f1();
+        long d1 = tc9Var.x.d1();
+        oc9 oc9Var = oc9.B;
+        if (oc9Var == null) {
+            return false;
         }
-        i2 = ((e) sc9Var).currentAccount;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(i2).r.get(S);
-        if (tL_availableReaction != null) {
-            omVar.i(tL_availableReaction.static_icon, z);
+        int i = oc9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
         }
+        long j = oc9Var.o;
+        return ((j != 0 && d1 == j) || f1 == oc9Var.n) && oc9Var.p.equals(this.r);
     }
 
-    public final void b() {
-        int width = getWidth();
-        om omVar = this.a;
-        omVar.setBounds((width - omVar.s) - bm.M(21.0f), (getHeight() - omVar.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + omVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+    @Override // qc9
+    public final void n() {
+        this.g0.E.remove(this.r);
     }
 }

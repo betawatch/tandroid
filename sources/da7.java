@@ -1,28 +1,34 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class da7 extends TLRPC.TL_messageMediaStory {
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.via_mention = inputSerializedData.readBool(z);
-        this.peer = xi7.s1(njc.t0).y1(this.user_id);
+public final class da7 extends ca7 {
+    public final /* synthetic */ byte u3;
+    public final /* synthetic */ ga7 v3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public da7(ga7 ga7Var, int i, TLRPC.TL_message tL_message, int i2) {
+        super(i, tL_message, true, false);
+        this.v3 = ga7Var;
+        this.u3 = i2;
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147811);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.via_mention);
+    @Override // ca7
+    public final void n0(TLRPC.User user) {
+        super.n0(user);
+        if (this.u3 == 2) {
+            this.v3.b(this);
+        }
+    }
+
+    @Override // ca7
+    public final boolean p5() {
+        if (this.v3.k) {
+            return false;
+        }
+        return super.p5();
     }
 }

@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class anf extends zcd {
-    public final /* synthetic */ mee b;
+public final class anf {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public anf(mee meeVar) {
-        super((byte) 11, false);
-        this.b = meeVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+    public anf(blf blfVar) {
+        this.a = blfVar.a;
+        this.b = blfVar.b;
+        this.c = blfVar.c;
+        this.d = blfVar.d;
+        this.e = blfVar.e;
     }
 }

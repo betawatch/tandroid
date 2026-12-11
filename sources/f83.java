@@ -1,55 +1,35 @@
 // default package
 
-import android.util.SparseIntArray;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class f83 extends d98 {
+    public final /* synthetic */ byte c;
+    public final float d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class f83 extends g83 {
-    public final /* synthetic */ byte g;
-
-    public f83() {
-        this.g = (byte) 0;
-        this.b.put(nwb.d6, -14537933);
-        this.b.put(nwb.h5, -14537933);
-        this.b.put(nwb.a7, -13616313);
-        this.b.put(nwb.e7, -14142917);
-        this.b.put(nwb.f7, -8090220);
-        this.b.put(nwb.Ri, -14142917);
-        this.b.put(nwb.G8, -13616313);
-        this.b.put(nwb.H8, -14733761);
-        this.b.put(nwb.F8, -1);
-        this.b.put(nwb.E8, -1);
-        this.b.put(nwb.uj, -231982259);
-        this.b.put(nwb.v6, -11683585);
-        this.b.put(nwb.u6, -10637330);
-        this.b.put(nwb.W6, -12692893);
-        this.b.put(nwb.i7, -15033089);
-    }
-
-    @Override // g83
-    public final void a() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f83(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
         switch (b) {
             case 1:
-                sparseIntArray.put(nwb.d7, 352321535);
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
                 break;
-            case 2:
-                sparseIntArray.append(nwb.h5, -14671840);
-                break;
-            case 3:
-                int i = nwb.a7;
-                int i2 = nwb.h5;
-                sparseIntArray.put(i, j(i2));
-                sparseIntArray.put(nwb.d7, -15264235);
-                sparseIntArray.put(nwb.Oe, nwb.r1(0.45f, -1));
-                sparseIntArray.put(nwb.i5, 352321535);
-                sparseIntArray.put(nwb.zf, j(i2));
+            default:
+                this.d = Math.max(f, 0.0f);
                 break;
         }
     }
 
-    public /* synthetic */ f83(byte b) {
-        this.g = b;
+    @Override // d98
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

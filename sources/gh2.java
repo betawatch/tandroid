@@ -1,108 +1,33 @@
 // default package
 
-import java.util.Comparator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class gh2 implements lf2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ zh2 b;
 
-    public /* synthetic */ gh2(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public gh2(zh2 zh2Var, TLObject tLObject) {
+        this.b = zh2Var;
+        this.a = tLObject;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x007a, code lost:
-    
-        if (r6 <= 0) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x010d, code lost:
-    
-        if (r9 <= 0) goto L75;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        TLRPC.UserStatus userStatus;
-        TLRPC.UserStatus userStatus2;
-        TLRPC.UserStatus userStatus3;
-        TLRPC.UserStatus userStatus4;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                ai2 ai2Var = (ai2) obj3;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) ((TLObject) obj);
-                TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) ((TLObject) obj2);
-                long C1 = pa7.C1(channelParticipant.peer);
-                long C12 = pa7.C1(channelParticipant2.peer);
-                int i3 = -100;
-                if (C1 > 0) {
-                    TLRPC.User X1 = ai2Var.getMessagesController().X1(Long.valueOf(pa7.C1(channelParticipant.peer)));
-                    i = (X1 == null || (userStatus2 = X1.status) == null) ? 0 : X1.self ? i2 + 50000 : userStatus2.expires;
-                } else {
-                    i = -100;
-                }
-                if (C12 > 0) {
-                    TLRPC.User X12 = ai2Var.getMessagesController().X1(Long.valueOf(pa7.C1(channelParticipant2.peer)));
-                    i3 = (X12 == null || (userStatus = X12.status) == null) ? 0 : X12.self ? i2 + 50000 : userStatus.expires;
-                }
-                if (i <= 0 || i3 <= 0) {
-                    if (i < 0) {
-                        if (i3 < 0) {
-                            if (i <= i3) {
-                                if (i >= i3) {
-                                }
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    if (i != 0 || i3 == 0) {
-                        if ((i3 >= 0 || i <= 0) && (i3 != 0 || i == 0)) {
-                        }
-                    }
-                } else if (i <= i3) {
-                    if (i >= i3) {
-                    }
-                }
-                break;
-            default:
-                fj5 fj5Var = (fj5) obj3;
-                TLRPC.User X13 = xi7.s1(fj5Var.a).X1(Long.valueOf(pa7.C1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
-                TLRPC.User X14 = xi7.s1(fj5Var.a).X1(Long.valueOf(pa7.C1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
-                int i4 = (X13 == null || (userStatus4 = X13.status) == null) ? 0 : X13.self ? i2 + 50000 : userStatus4.expires;
-                int i5 = (X14 == null || (userStatus3 = X14.status) == null) ? 0 : X14.self ? i2 + 50000 : userStatus3.expires;
-                if (i4 <= 0 || i5 <= 0) {
-                    if (i4 < 0) {
-                        if (i5 < 0) {
-                            if (i4 <= i5) {
-                                if (i4 >= i5) {
-                                }
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    if (i4 != 0 || i5 == 0) {
-                        if ((i5 >= 0 || i4 <= 0) && (i5 != 0 || i4 == 0)) {
-                        }
-                    }
-                } else if (i4 <= i5) {
-                    if (i4 >= i5) {
-                    }
-                }
-                break;
+    @Override // lf2
+    public final void a(TLRPC.User user) {
+        this.b.x0(user);
+    }
+
+    @Override // lf2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-        return 1;
     }
 }

@@ -1,138 +1,35 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nnd extends lrd {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ yh9 s;
-    public final /* synthetic */ Object t;
+public final /* synthetic */ class nnd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jod b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nnd(yh9 yh9Var, int[] iArr) {
-        super(yh9Var, true);
-        this.r = (byte) 0;
-        this.s = yh9Var;
-        this.t = iArr;
+    public /* synthetic */ nnd(jod jodVar, byte b) {
+        this.a = b;
+        this.b = jodVar;
     }
 
-    @Override // lrd
-    public final void n() {
-        byte b = this.r;
-        Object obj = this.t;
-        yh9 yh9Var = this.s;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jod jodVar = this.b;
         switch (b) {
             case 0:
-                xmd xmdVar = yh9Var.c;
-                end o = o();
-                int[] iArr = (int[]) obj;
-                xmdVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = xmdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
-                    jSONObject.put("mediaSessionId", xmdVar.p());
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i : iArr) {
-                        jSONArray.put(i);
-                    }
-                    jSONObject.put("itemIds", jSONArray);
-                } catch (JSONException unused) {
+                sxa sxaVar = jodVar.e;
+                r17 r17Var = (r17) sxaVar.c;
+                if (r17Var == null) {
+                    r17Var = r17.d((Context) sxaVar.b);
+                    sxaVar.c = r17Var;
                 }
-                xmdVar.n(l, jSONObject.toString());
-                xmdVar.s.a(l, o);
+                r17Var.h(jodVar);
                 break;
-            case 1:
-                xmd xmdVar2 = yh9Var.c;
-                end o2 = o();
-                dz6 dz6Var = (dz6) obj;
-                xmdVar2.getClass();
-                MediaInfo mediaInfo = dz6Var.a;
-                wz6 wz6Var = dz6Var.b;
-                if (mediaInfo != null || wz6Var != null) {
-                    long[] jArr = dz6Var.f;
-                    JSONObject jSONObject2 = new JSONObject();
-                    try {
-                        MediaInfo mediaInfo2 = dz6Var.a;
-                        if (mediaInfo2 != null) {
-                            jSONObject2.put("media", mediaInfo2.b());
-                        }
-                        if (wz6Var != null) {
-                            jSONObject2.put("queueData", wz6Var.b());
-                        }
-                        jSONObject2.putOpt("autoplay", dz6Var.c);
-                        long j = dz6Var.d;
-                        if (j != -1) {
-                            Pattern pattern = bf1.a;
-                            jSONObject2.put("currentTime", j / 1000.0d);
-                        }
-                        jSONObject2.put("playbackRate", dz6Var.e);
-                        jSONObject2.putOpt("credentials", dz6Var.r);
-                        jSONObject2.putOpt("credentialsType", dz6Var.s);
-                        jSONObject2.putOpt("atvCredentials", dz6Var.w);
-                        jSONObject2.putOpt("atvCredentialsType", dz6Var.x);
-                        if (jArr != null) {
-                            JSONArray jSONArray2 = new JSONArray();
-                            for (int i2 = 0; i2 < jArr.length; i2++) {
-                                jSONArray2.put(i2, jArr[i2]);
-                            }
-                            jSONObject2.put("activeTrackIds", jSONArray2);
-                        }
-                        jSONObject2.putOpt("customData", dz6Var.n);
-                        jSONObject2.put("requestId", dz6Var.y);
-                    } catch (JSONException e) {
-                        ek6 ek6Var = dz6.E;
-                        Log.e(ek6Var.a, ek6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
-                        jSONObject2 = new JSONObject();
-                    }
-                    long l2 = xmdVar2.l();
-                    try {
-                        jSONObject2.put("requestId", l2);
-                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
-                    } catch (JSONException unused2) {
-                    }
-                    xmdVar2.n(l2, jSONObject2.toString());
-                    xmdVar2.j.a(l2, o2);
-                    break;
-                } else {
-                    jh6.j("MediaInfo and MediaQueueData should not be both null");
-                    break;
-                }
             default:
-                xmd xmdVar3 = yh9Var.c;
-                end o3 = o();
-                xmdVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = xmdVar3.l();
-                long j2 = ((k27) obj).a;
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
-                    jSONObject3.put("mediaSessionId", xmdVar3.p());
-                    Pattern pattern2 = bf1.a;
-                    jSONObject3.put("currentTime", j2 / 1000.0d);
-                } catch (JSONException unused3) {
-                }
-                xmdVar3.n(l3, jSONObject3.toString());
-                xmdVar3.g = Long.valueOf(j2);
-                xmdVar3.m.a(l3, new vec(xmdVar3, o3, (byte) 11));
+                jodVar.n();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nnd(yh9 yh9Var, Object obj, byte b) {
-        super(yh9Var, false);
-        this.r = b;
-        this.s = yh9Var;
-        this.t = obj;
     }
 }

@@ -1,15 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nz9 extends xs6 {
-    @Override // xs6
-    public final boolean V0(js6 js6Var) {
-        return false;
+public final class nz9 extends bh0 {
+    public int d;
+
+    @Override // bh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = cze.a(byteBuffer.get());
     }
 
-    @Override // xs6
-    public final boolean W0(js6 js6Var) {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && nz9.class == obj.getClass() && this.d == ((nz9) obj).d;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

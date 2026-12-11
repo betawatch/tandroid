@@ -1,55 +1,105 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ii0 extends bc3 {
-    public long r;
-    public int s;
-    public byte w;
+public abstract class ii0 implements ux2, Iterator, Closeable {
+    public static final hi0 c = new hi0("eof ");
+    public zz0 a;
+    public ArrayList b;
 
-    @Override // bc3, f21
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    static {
+        ck6.a(ii0.class);
     }
 
-    public final boolean d(bc3 bc3Var) {
-        ByteBuffer byteBuffer;
-        p5f.f(!bc3Var.getFlag(TLObject.FLAG_30));
-        p5f.f(!bc3Var.hasSupplementalData());
-        p5f.f(!bc3Var.isEndOfStream());
-        if (e()) {
-            if (this.s >= this.w) {
-                return false;
-            }
-            ByteBuffer byteBuffer2 = bc3Var.c;
-            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                    return false;
-                }
-            }
+    public final void a(zz0 zz0Var) {
+        if (zz0Var != null) {
+            this.b = new ArrayList(this.b);
+            zz0Var.setParent(this);
+            this.b.add(zz0Var);
         }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = bc3Var.e;
-            if (bc3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = bc3Var.c;
-        if (byteBuffer3 != null) {
-            b(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = bc3Var.e;
-        return true;
     }
 
-    public final boolean e() {
-        return this.s > 0;
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((zz0) this.b.get(i)).getSize();
+        }
+        return j;
+    }
+
+    public final void c(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zz0) obj).getBox(writableByteChannel);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw null;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        zz0 zz0Var = this.a;
+        hi0 hi0Var = c;
+        if (zz0Var == hi0Var) {
+            return false;
+        }
+        if (zz0Var != null) {
+            return true;
+        }
+        try {
+            if (zz0Var == null || zz0Var == hi0Var) {
+                this.a = hi0Var;
+                throw new NoSuchElementException();
+            }
+            this.a = zz0Var;
+            return true;
+        } catch (NoSuchElementException unused) {
+            this.a = hi0Var;
+            return false;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        zz0 zz0Var = this.a;
+        hi0 hi0Var = c;
+        if (zz0Var != null && zz0Var != hi0Var) {
+            this.a = null;
+            return zz0Var;
+        }
+        this.a = hi0Var;
+        pb5.n();
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((zz0) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

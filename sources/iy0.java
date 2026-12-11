@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iy0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class iy0 implements Runnable {
         switch (b) {
             case 0:
                 my0 my0Var = vy0Var.c;
-                bm.E2(my0Var);
+                am.E2(my0Var);
                 vy0Var.f1.getLayoutContainer().addView(my0Var);
                 break;
             case 1:
@@ -30,10 +30,10 @@ public final /* synthetic */ class iy0 implements Runnable {
                 break;
             case 2:
                 try {
-                    vy0Var.F();
+                    vy0Var.E();
                     break;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             case 3:
@@ -46,8 +46,8 @@ public final /* synthetic */ class iy0 implements Runnable {
                 break;
             case 4:
                 vy0Var.dismiss();
-                dv7.f(njc.t0).k(dv7.W2, new Object[0]);
-                bm.g3(new lm6((byte) 19), 220L);
+                ru7.f(djc.t0).k(ru7.W2, new Object[0]);
+                am.g3(new km6((byte) 19), 220L);
                 break;
             default:
                 vy0Var.b0 = true;

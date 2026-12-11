@@ -1,49 +1,36 @@
 // default package
 
-import android.content.SharedPreferences;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class u6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f7c b;
+public final class u6c implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ z6c c;
 
-    public /* synthetic */ u6c(f7c f7cVar, byte b) {
-        this.a = b;
-        this.b = f7cVar;
+    public u6c(z6c z6cVar, long j, int i) {
+        this.c = z6cVar;
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f7c f7cVar = this.b;
-        switch (b) {
-            case 0:
-                dv7 f = dv7.f(f7cVar.currentAccount);
-                int i = xi7.w5;
-                f.k(2, 512);
-                break;
-            default:
-                f7cVar.a.b();
-                f7cVar.b.b();
-                f7cVar.d.clear();
-                SharedPreferences.Editor edit = f7cVar.getUserConfig().j().edit();
-                for (String str : f7cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                break;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            z6c z6cVar = this.c;
+            li7 messagesController = z6cVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.W3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                z6cVar.c(this.b, i3, j);
+            }
         }
     }
 }

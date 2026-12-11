@@ -1,145 +1,93 @@
 // default package
 
-import j$.util.Map;
 import java.io.Serializable;
 import java.util.Collection;
-import java.util.Map;
+import java.util.Iterator;
 import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k54 implements Map, Serializable, j$.util.Map {
+public final class k54 implements Set, Serializable {
     public static final k54 a = new k54();
 
-    @Override // java.util.Map
+    @Override // java.util.Set, java.util.Collection
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
     public final void clear() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
+    @Override // java.util.Set, java.util.Collection
+    public final /* bridge */ boolean contains(Object obj) {
         return false;
     }
 
-    @Override // java.util.Map
-    public final /* bridge */ boolean containsValue(Object obj) {
-        return false;
+    @Override // java.util.Set, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
     }
 
-    @Override // java.util.Map
-    public final /* bridge */ Set entrySet() {
-        return m54.a;
-    }
-
-    @Override // java.util.Map
+    @Override // java.util.Set, java.util.Collection
     public final boolean equals(Object obj) {
-        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
+        return (obj instanceof Set) && ((Set) obj).isEmpty();
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override // java.util.Map
-    public final Object get(Object obj) {
-        return null;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
-        return Map.-CC.$default$getOrDefault(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
+    @Override // java.util.Set, java.util.Collection
     public final int hashCode() {
         return 0;
     }
 
-    @Override // java.util.Map
+    @Override // java.util.Set, java.util.Collection
     public final boolean isEmpty() {
         return true;
     }
 
-    @Override // java.util.Map
-    public final /* bridge */ Set keySet() {
-        return m54.a;
+    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return g54.a;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
+    @Override // java.util.Set, java.util.Collection
+    public final boolean remove(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
+    @Override // java.util.Set, java.util.Collection
+    public final boolean removeAll(Collection collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
+    @Override // java.util.Set, java.util.Collection
+    public final boolean retainAll(Collection collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
+    @Override // java.util.Set, java.util.Collection
     public final int size() {
         return 0;
     }
 
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return sb3.c(this, objArr);
+    }
+
     public final String toString() {
-        return "{}";
+        return "[]";
     }
 
-    @Override // java.util.Map
-    public final /* bridge */ Collection values() {
-        return j54.a;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final boolean remove(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray() {
+        return sb3.b(this);
     }
 }

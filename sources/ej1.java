@@ -1,32 +1,107 @@
 // default package
 
-import android.widget.Toast;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ej1 implements ResultCallback {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ fj1 b;
+public final class ej1 implements ewb {
+    public final /* synthetic */ fj1 a;
 
-    public ej1(fj1 fj1Var, int i) {
-        this.b = fj1Var;
-        this.a = i;
+    public ej1(fj1 fj1Var) {
+        this.a = fj1Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        dv7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
+    @Override // ewb
+    public final boolean b() {
+        return this.a.K;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    @Override // ewb
+    public final void c(float f, float f2, int i, int i2) {
+        jwb.q(f, f2, i, i2);
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // ewb
+    public final ColorFilter d() {
+        return jwb.v3;
+    }
+
+    @Override // ewb
+    public final Paint e(String str) {
+        return str.equals("paintDivider") ? this.a.z0 : jwb.U0(str);
+    }
+
+    @Override // ewb
+    public final boolean f() {
+        return uma.C0;
+    }
+
+    @Override // ewb
+    public final int g(int i) {
+        return j(i);
+    }
+
+    @Override // ewb
+    public final Drawable getDrawable(String str) {
+        fj1 fj1Var = this.a;
+        Drawable drawable = fj1Var.y0;
+        Drawable drawable2 = fj1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return fj1Var.t0;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            return fj1Var.u0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return fj1Var.v0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return fj1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        }
+        if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        }
+        ewb ewbVar = fj1Var.r0;
+        return ewbVar != null ? ewbVar.getDrawable(str) : jwb.Q0(str);
+    }
+
+    @Override // ewb
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // ewb
+    public final int j(int i) {
+        fj1 fj1Var = this.a;
+        SparseIntArray sparseIntArray = fj1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        ewb ewbVar = fj1Var.r0;
+        return ewbVar != null ? ewbVar.j(i) : jwb.x0(null, i, false);
+    }
+
+    @Override // ewb
+    public final int l(int i) {
+        return j(i);
+    }
+
+    @Override // ewb
+    public final ewb i() {
+        return this;
+    }
+
+    @Override // ewb
+    public final void k(int i, int i2) {
     }
 }

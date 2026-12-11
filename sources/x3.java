@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class x3 extends kzd {
+public final class x3 extends dzd {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class x3 extends kzd {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // kzd
+    @Override // dzd
     public final boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class x3 extends kzd {
         return false;
     }
 
-    @Override // kzd
+    @Override // dzd
     public final boolean b(b4 b4Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class x3 extends kzd {
         return false;
     }
 
-    @Override // kzd
+    @Override // dzd
     public final boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,12 +55,12 @@ public final class x3 extends kzd {
         return false;
     }
 
-    @Override // kzd
+    @Override // dzd
     public final void d(a4 a4Var, a4 a4Var2) {
         this.b.lazySet(a4Var, a4Var2);
     }
 
-    @Override // kzd
+    @Override // dzd
     public final void e(a4 a4Var, Thread thread) {
         this.a.lazySet(a4Var, thread);
     }

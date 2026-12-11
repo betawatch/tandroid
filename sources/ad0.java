@@ -15,9 +15,9 @@ import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class ad0 extends View implements k19 {
+public abstract class ad0 extends View implements a19 {
     public final GradientDrawable[] E;
     public final boolean[] F;
     public final float[] G;
@@ -30,7 +30,7 @@ public abstract class ad0 extends View implements k19 {
     public int N;
     public float O;
     public int P;
-    public p19 Q;
+    public e19 Q;
     public final TextPaint R;
     public float S;
     public int T;
@@ -91,15 +91,15 @@ public abstract class ad0 extends View implements k19 {
         paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(t63.j);
-        ofFloat.addUpdateListener(new g0(this, (byte) 13));
+        ofFloat.setInterpolator(r63.j);
+        ofFloat.addUpdateListener(new g0(this, (byte) 12));
         ofFloat.addListener(new h0(this, (byte) 18));
         TextPaint textPaint = new TextPaint(1);
         this.R = textPaint;
         textPaint.setColor(-1);
         textPaint.setTypeface(Typeface.SANS_SERIF);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(bm.O(15.0f));
+        textPaint.setTextSize(am.O(15.0f));
     }
 
     private String getCurrentTitle() {
@@ -110,24 +110,24 @@ public abstract class ad0 extends View implements k19 {
         return this.U;
     }
 
-    @Override // k19
+    @Override // a19
     public final void a() {
         Arrays.fill(this.F, false);
         postInvalidateOnAnimation();
     }
 
-    @Override // k19
+    @Override // a19
     public final void b(boolean z) {
         this.F[!z ? 1 : 0] = true;
         postInvalidateOnAnimation();
     }
 
-    @Override // k19
+    @Override // a19
     public final void d() {
         invalidate();
     }
 
-    public p19 getProfileGalleryView() {
+    public e19 getProfileGalleryView() {
         return this.Q;
     }
 
@@ -210,12 +210,12 @@ public abstract class ad0 extends View implements k19 {
                 paint5.setAlpha((int) (this.H * 255.0f));
             }
             z = true;
-            int E = js8.E((realCount - 1) << 1, getMeasuredWidth() - bm.M(10.0f), realCount);
-            int M = bm.M(8.0f);
+            int E = zr8.E((realCount - 1) << 1, getMeasuredWidth() - am.M(10.0f), realCount);
+            int M = am.M(8.0f);
             int i4 = 0;
             z2 = false;
             while (i4 < realCount) {
-                int M2 = (E * i4) + bm.M((i4 << 1) + 5);
+                int M2 = (E * i4) + am.M((i4 << 1) + 5);
                 int i5 = this.L;
                 float f8 = f;
                 RectF rectF = this.e;
@@ -245,9 +245,9 @@ public abstract class ad0 extends View implements k19 {
                                     this.P = i6 * (-1);
                                 }
                             }
-                            rectF.set(M2, M, M2 + E, bm.M(2.0f) + M);
+                            rectF.set(M2, M, M2 + E, am.M(2.0f) + M);
                             paint6.setAlpha((int) (((this.O * 48.0f) + 85.0f) * this.H));
-                            canvas.drawRoundRect(rectF, bm.M(1.0f), bm.M(1.0f), paint6);
+                            canvas.drawRoundRect(rectF, am.M(1.0f), am.M(1.0f), paint6);
                             f4 = f5;
                             z2 = true;
                             i2 = 80;
@@ -266,23 +266,23 @@ public abstract class ad0 extends View implements k19 {
                     paint3 = paint5;
                     float f16 = M2 + E;
                     paint2 = paint4;
-                    canvas.clipRect((E * f12) + f14, f15, f16, bm.M(2.0f) + M);
-                    rectF.set(f14, f15, f16, bm.M(2.0f) + M);
+                    canvas.clipRect((E * f12) + f14, f15, f16, am.M(2.0f) + M);
+                    rectF.set(f14, f15, f16, am.M(2.0f) + M);
                     paint6.setAlpha((int) (this.H * 85.0f));
-                    canvas.drawRoundRect(rectF, bm.M(f13), bm.M(f13), paint6);
+                    canvas.drawRoundRect(rectF, am.M(f13), am.M(f13), paint6);
                     canvas.restore();
                     f4 = f12;
                     i2 = 80;
                     z2 = true;
                 }
                 float f17 = M2;
-                rectF.set(f17, M, (E * f4) + f17, bm.M(2.0f) + M);
+                rectF.set(f17, M, (E * f4) + f17, am.M(2.0f) + M);
                 if (i4 == this.N) {
                     this.I[i4] = 0.75f;
                 } else if (this.b == 3) {
-                    paint6.setAlpha((int) (bm.X1(t63.j.getInterpolation(this.I[i4]), i2, dv7.d4) * this.H));
+                    paint6.setAlpha((int) (am.X1(r63.j.getInterpolation(this.I[i4]), i2, ru7.d4) * this.H));
                 }
-                canvas.drawRoundRect(rectF, bm.M(1.0f), bm.M(1.0f), i4 == this.N ? paint3 : paint6);
+                canvas.drawRoundRect(rectF, am.M(1.0f), am.M(1.0f), i4 == this.N ? paint3 : paint6);
                 i4++;
                 fArr = fArr3;
                 paint5 = paint3;
@@ -339,14 +339,14 @@ public abstract class ad0 extends View implements k19 {
             String currentTitle = getCurrentTitle();
             TextPaint textPaint = this.R;
             float measureText = textPaint.measureText(currentTitle);
-            float measuredWidth = getMeasuredWidth() - bm.M(f3);
+            float measuredWidth = getMeasuredWidth() - am.M(f3);
             RectF rectF2 = this.a;
             rectF2.right = measuredWidth;
-            rectF2.left = measuredWidth - (bm.O(16.0f) + measureText);
-            float M3 = bm.M(f3);
+            rectF2.left = measuredWidth - (am.O(16.0f) + measureText);
+            float M3 = am.M(f3);
             rectF2.top = M3;
-            rectF2.bottom = M3 + bm.M(26.0f);
-            float O = bm.O(12.0f);
+            rectF2.bottom = M3 + am.M(26.0f);
+            float O = am.O(12.0f);
             canvas.save();
             boolean z3 = realCount > 20 ? z : false;
             float f22 = this.S;
@@ -369,7 +369,7 @@ public abstract class ad0 extends View implements k19 {
             float f23 = this.S;
             canvas.scale(f23, f23, rectF2.centerX(), rectF2.centerY());
             canvas.drawRoundRect(rectF2, O, O, paint);
-            canvas.drawText(getCurrentTitle(), rectF2.centerX(), bm.O(18.5f) + rectF2.top, textPaint);
+            canvas.drawText(getCurrentTitle(), rectF2.centerX(), am.O(18.5f) + rectF2.top, textPaint);
             canvas.restore();
         }
         for (int i8 = 0; i8 < 2; i8++) {
@@ -408,7 +408,7 @@ public abstract class ad0 extends View implements k19 {
         float measuredWidth = getMeasuredWidth();
         RectF rectF = this.y;
         rectF.set(0.0f, 0.0f, measuredHeight, measuredWidth);
-        this.x.addRoundRect(rectF, new float[]{bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        this.x.addRoundRect(rectF, new float[]{am.M(13.0f), am.M(13.0f), am.M(13.0f), am.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
     }
 
     @Override // android.view.View
@@ -417,20 +417,20 @@ public abstract class ad0 extends View implements k19 {
         Rect rect = this.c;
         rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
         Rect rect2 = this.d;
-        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
-        this.f.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
-        this.h.setBounds(0, (i2 - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
+        rect2.set(0, (int) (i2 - (am.M(72.0f) * 0.5f)), i, i2);
+        this.f.setBounds(0, rect.bottom, i, am.M(16.0f) + currentActionBarHeight);
+        this.h.setBounds(0, (i2 - am.M(72.0f)) - am.M(24.0f), i, rect2.top);
         GradientDrawable[] gradientDrawableArr = this.E;
         int i5 = i / 5;
         gradientDrawableArr[0].setBounds(0, 0, i5, i2);
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(p19 p19Var) {
-        this.Q = p19Var;
+    public void setProfileGalleryView(e19 e19Var) {
+        this.Q = e19Var;
     }
 
-    @Override // k19
+    @Override // a19
     public void c() {
     }
 }

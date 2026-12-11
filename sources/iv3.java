@@ -1,32 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum iv3 implements ek {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(-260),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(-261),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF26(-8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF35(-7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(-25),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF55(-35),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF65(-36);
+public interface iv3 {
+    char charAt(int i);
 
-    public final short a;
+    int f(int i);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    iv3(int i) {
-        this.a = i;
-    }
+    int length();
 
-    @Override // ek
-    public final int a() {
-        return this.a;
-    }
+    boolean s(int i);
+
+    CharSequence subSequence(int i, int i2);
 }

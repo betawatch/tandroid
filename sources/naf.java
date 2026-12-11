@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class naf implements sy7 {
-    public static final naf a = new naf();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class naf {
+    public static int a(psf psfVar) {
+        psfVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * am.p)) + (((int) Math.ceil(1.9f * am.p)) << 1);
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

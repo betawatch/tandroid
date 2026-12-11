@@ -1,52 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mq3 b;
+public interface kq3 {
+    void a(String str, String str2);
 
-    public /* synthetic */ kq3(mq3 mq3Var, byte b) {
-        this.a = b;
-        this.b = mq3Var;
-    }
+    void d(String[] strArr, float[] fArr, int i);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                mq3 mq3Var = this.b;
-                if (!mq3Var.i && !mq3Var.h) {
-                    mq3Var.f.postDelayed(this, 700L);
-                    if (!mq3Var.v && DictationLid.c != 0) {
-                        int c = mq3Var.l.c();
-                        if (c - mq3Var.y >= 16000) {
-                            mq3Var.y = c;
-                            mq3Var.v = true;
-                            byte[] b = mq3Var.l.b(0, c);
-                            DictationLid.a.execute(new gg3(b, new xx1(this, b, (byte) 15), (byte) 20));
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                mq3 mq3Var2 = this.b;
-                if (!mq3Var2.i) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - mq3Var2.K;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < mq3Var2.I) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
-                    }
-                    mq3Var2.d.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    mq3Var2.f.postDelayed(this, 50L);
-                    break;
-                }
-                break;
-        }
-    }
+    void e(float f);
+
+    void g(String str);
+
+    void j(int i, String str);
+
+    void k(String str);
 }

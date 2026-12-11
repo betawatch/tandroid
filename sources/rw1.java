@@ -1,24 +1,27 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rw1 extends kw1 {
-    public final /* synthetic */ sw1 Vd;
+public final class rw1 extends LinearLayout {
+    public final sw1[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rw1(sw1 sw1Var, Bundle bundle) {
-        super(bundle);
-        this.Vd = sw1Var;
+    public rw1(Context context) {
+        super(context);
+        this.a = new sw1[2];
     }
 
-    @Override // kw1
-    public final void ka(boolean z) {
-        this.Vd.b(z);
+    public final void a(ys1 ys1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = ys1Var;
+            addView(ys1Var, layoutParams);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void setNavigationBarColor(int i) {
+    public sw1[] getButtons() {
+        return this.a;
     }
 }

@@ -1,30 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wtd extends mqd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class wtd extends vkd {
+    public final transient Object[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wtd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public wtd(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        qjf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // vkd, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.Map
     public final int size() {
-        return this.r ? 1 : 0;
+        return 1;
     }
 }

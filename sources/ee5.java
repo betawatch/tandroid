@@ -29,9 +29,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ee5 extends hva {
+public final class ee5 extends bva {
     public boolean T;
     public final RectF U;
     public int V;
@@ -91,21 +91,21 @@ public final class ee5 extends hva {
         tc5 tc5Var = xe5Var.P3;
         ge5 ge5Var = xe5Var.F1;
         boolean z3 = true;
-        if (xe5Var.g4 || xe5Var.r4 || Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated() || bm.n0) {
+        if (xe5Var.g4 || xe5Var.r4 || Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated() || am.n0) {
             f = 1.0f;
         } else {
             if (xe5Var.C4 == null) {
                 xe5Var.C4 = new RenderNode("CallActivity.Blur");
-                int o = bna.o();
+                int o = uma.o();
                 if (o == 1) {
-                    M = bm.M(12.0f);
+                    M = am.M(12.0f);
                 } else if (o != 2) {
-                    M = bm.M(15.0f);
+                    M = am.M(15.0f);
                 } else {
-                    f4 = bm.p;
+                    f4 = am.p;
                     xe5Var.D4 = f4;
                     ColorMatrix colorMatrix = new ColorMatrix(new float[]{0.5f, 0.0f, 0.0f, 0.0f, 8.5f, 0.0f, 0.5f, 0.0f, 0.0f, 8.5f, 0.0f, 0.0f, 0.5f, 0.0f, 8.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-                    int o2 = bna.o();
+                    int o2 = uma.o();
                     float f5 = o2 == 1 ? o2 != 2 ? 3.0f : 60.0f : 4.0f;
                     RenderNode renderNode = xe5Var.C4;
                     f = 1.0f;
@@ -116,15 +116,15 @@ public final class ee5 extends hva {
                     float f6 = xe5Var.D4;
                     rf5Var.V0 = renderNode2;
                     rf5Var.W0 = f6;
-                    re6 re6Var = xe5Var.g3;
-                    re6Var.d = this;
-                    re6Var.b = renderNode2;
-                    re6Var.c = f6;
+                    pe6 pe6Var = xe5Var.g3;
+                    pe6Var.d = this;
+                    pe6Var.b = renderNode2;
+                    pe6Var.c = f6;
                 }
                 f4 = M;
                 xe5Var.D4 = f4;
                 ColorMatrix colorMatrix2 = new ColorMatrix(new float[]{0.5f, 0.0f, 0.0f, 0.0f, 8.5f, 0.0f, 0.5f, 0.0f, 0.0f, 8.5f, 0.0f, 0.0f, 0.5f, 0.0f, 8.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-                int o22 = bna.o();
+                int o22 = uma.o();
                 if (o22 == 1) {
                 }
                 RenderNode renderNode3 = xe5Var.C4;
@@ -136,10 +136,10 @@ public final class ee5 extends hva {
                 float f62 = xe5Var.D4;
                 rf5Var.V0 = renderNode22;
                 rf5Var.W0 = f62;
-                re6 re6Var2 = xe5Var.g3;
-                re6Var2.d = this;
-                re6Var2.b = renderNode22;
-                re6Var2.c = f62;
+                pe6 pe6Var2 = xe5Var.g3;
+                pe6Var2.d = this;
+                pe6Var2.b = renderNode22;
+                pe6Var2.c = f62;
             } else {
                 f = 1.0f;
             }
@@ -258,7 +258,7 @@ public final class ee5 extends hva {
         int i5 = 0;
         while (i5 < arrayList2.size()) {
             yf5 yf5Var = (yf5) arrayList2.get(i5);
-            hf9 hf9Var = xe5Var.b4;
+            ye9 ye9Var = xe5Var.b4;
             uf5 uf5Var = yf5Var.a;
             if (!yf5Var.h && !yf5Var.f && !yf5Var.P) {
                 yf5Var.y0 = false;
@@ -274,16 +274,16 @@ public final class ee5 extends hva {
                         if (ef5Var4 != null) {
                             ef5Var3 = ef5Var4;
                         } else {
-                            hf9Var = ge5Var;
+                            ye9Var = ge5Var;
                         }
-                        float x3 = ((hf9Var.getX() + ef5Var3.getX()) - yf5Var.getLeft()) - tc5Var.getLeft();
-                        float y3 = ((hf9Var.getY() + (ef5Var3.getY() + bm.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop();
+                        float x3 = ((ye9Var.getX() + ef5Var3.getX()) - yf5Var.getLeft()) - tc5Var.getLeft();
+                        float y3 = ((ye9Var.getY() + (ef5Var3.getY() + am.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop();
                         float f11 = 1.0f - f10;
                         float f12 = f10 * 0.0f;
                         yf5Var.setTranslationX((x3 * f11) + f12);
                         yf5Var.setTranslationY((y3 * f11) + f12);
                     }
-                    uf5Var.setRoundCorners(bm.M(8.0f));
+                    uf5Var.setRoundCorners(am.M(8.0f));
                     cf5 cf5Var2 = yf5Var.d;
                     if (cf5Var2 != null) {
                         cf5Var2.setAlpha(f10);
@@ -313,24 +313,24 @@ public final class ee5 extends hva {
                         }
                         yf5Var.setTranslationX((pc5Var.getX() + yf5Var.d.getX()) - yf5Var.getLeft());
                         float f13 = 1.0f - f10;
-                        yf5Var.setTranslationY((pc5Var.getY() + (yf5Var.d.getY() + (bm.M(2.0f) * f13))) - yf5Var.getTop());
-                        uf5Var.setRoundCorners((bm.M(8.0f) * f13) + (bm.M(13.0f) * f10));
+                        yf5Var.setTranslationY((pc5Var.getY() + (yf5Var.d.getY() + (am.M(2.0f) * f13))) - yf5Var.getTop());
+                        uf5Var.setRoundCorners((am.M(8.0f) * f13) + (am.M(13.0f) * f10));
                     } else {
                         ef5 ef5Var5 = yf5Var.c;
                         if (ef5Var5 != null || yf5Var.e != null) {
                             ef5 ef5Var6 = yf5Var.e;
                             if (ef5Var6 == null) {
-                                hf9Var = ge5Var;
+                                ye9Var = ge5Var;
                             } else if (ef5Var5 != null) {
                                 arrayList = arrayList2;
                                 if (!xe5.r5 || yf5Var.y.b) {
-                                    hf9Var = ge5Var;
+                                    ye9Var = ge5Var;
                                 } else {
                                     ef5Var5 = ef5Var6;
                                 }
-                                yf5Var.setTranslationX(((hf9Var.getX() + ef5Var5.getX()) - yf5Var.getLeft()) - tc5Var.getLeft());
-                                yf5Var.setTranslationY(((hf9Var.getY() + (ef5Var5.getY() + bm.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop());
-                                uf5Var.setRoundCorners(bm.M(8.0f));
+                                yf5Var.setTranslationX(((ye9Var.getX() + ef5Var5.getX()) - yf5Var.getLeft()) - tc5Var.getLeft());
+                                yf5Var.setTranslationY(((ye9Var.getY() + (ef5Var5.getY() + am.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop());
+                                uf5Var.setRoundCorners(am.M(8.0f));
                                 if (yf5Var.w && !yf5Var.F) {
                                     if (xe5.r5) {
                                         yf5Var.y0 = z;
@@ -343,9 +343,9 @@ public final class ee5 extends hva {
                                 ef5Var5 = ef5Var6;
                             }
                             arrayList = arrayList2;
-                            yf5Var.setTranslationX(((hf9Var.getX() + ef5Var5.getX()) - yf5Var.getLeft()) - tc5Var.getLeft());
-                            yf5Var.setTranslationY(((hf9Var.getY() + (ef5Var5.getY() + bm.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop());
-                            uf5Var.setRoundCorners(bm.M(8.0f));
+                            yf5Var.setTranslationX(((ye9Var.getX() + ef5Var5.getX()) - yf5Var.getLeft()) - tc5Var.getLeft());
+                            yf5Var.setTranslationY(((ye9Var.getY() + (ef5Var5.getY() + am.M(2.0f))) - yf5Var.getTop()) - tc5Var.getTop());
+                            uf5Var.setRoundCorners(am.M(8.0f));
                             if (yf5Var.w) {
                                 if (xe5.r5) {
                                 }
@@ -433,17 +433,17 @@ public final class ee5 extends hva {
                             canvas2.clipRect(max, max2, min, getMeasuredHeight());
                             canvas2.translate(childAt3.getX() + ge5Var.getLeft(), childAt3.getY() + ge5Var.getY());
                             float alpha = xe5Var.H4.getAlpha() / 100.0f;
-                            rectF.set(0.0f, 0.0f, childAt3.getMeasuredWidth(), (int) (((xe5Var.I4.getClipHeight() - xe5Var.I4.getMeasuredHeight()) * (1.0f - t63.g.getInterpolation(1.0f - alpha))) + xe5Var.I4.getMeasuredHeight()));
+                            rectF.set(0.0f, 0.0f, childAt3.getMeasuredWidth(), (int) (((xe5Var.I4.getClipHeight() - xe5Var.I4.getMeasuredHeight()) * (1.0f - r63.g.getInterpolation(1.0f - alpha))) + xe5Var.I4.getMeasuredHeight()));
                             mh5 mh5Var5 = xe5Var.I4;
                             paint.getColor();
-                            qua[] quaVarArr = mh5Var5.d;
-                            if (TextUtils.isEmpty(quaVarArr[4].getText())) {
+                            kua[] kuaVarArr = mh5Var5.d;
+                            if (TextUtils.isEmpty(kuaVarArr[4].getText())) {
                                 alpha = 0.0f;
                             }
-                            quaVarArr[4].setFullAlpha(alpha);
-                            quaVarArr[4].h(0, 0);
+                            kuaVarArr[4].setFullAlpha(alpha);
+                            kuaVarArr[4].h(0, 0);
                             mh5Var5.invalidate();
-                            canvas2.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), paint);
+                            canvas2.drawRoundRect(rectF, am.M(13.0f), am.M(13.0f), paint);
                             childAt3.draw(canvas2);
                             canvas2.restore();
                         }
@@ -511,13 +511,13 @@ public final class ee5 extends hva {
                     path = path2;
                     canvas3.saveLayerAlpha(0.0f, 0.0f, mh5Var.getMeasuredWidth(), mh5Var.getClipHeight(), (int) (xe5Var.S3 * f3), 31);
                 }
-                float clipHeight = (int) (((mh5Var2.getClipHeight() - mh5Var2.getMeasuredHeight()) * (1.0f - t63.g.getInterpolation(1.0f - xe5Var.S3))) + mh5Var2.getMeasuredHeight());
+                float clipHeight = (int) (((mh5Var2.getClipHeight() - mh5Var2.getMeasuredHeight()) * (1.0f - r63.g.getInterpolation(1.0f - xe5Var.S3))) + mh5Var2.getMeasuredHeight());
                 rectF.set(0.0f, 0.0f, mh5Var2.getMeasuredWidth(), clipHeight);
                 mh5 mh5Var6 = mh5Var2;
                 mh5Var6.setProgressToAvatarPreview(xe5Var.M4 ? xe5Var.S3 : 1.0f);
                 for (int i8 = 0; i8 < 4; i8++) {
-                    fArr[i8] = (1.0f - xe5Var.S3) * bm.M(13.0f);
-                    fArr[i8 + 4] = bm.M(13.0f);
+                    fArr[i8] = (1.0f - xe5Var.S3) * am.M(13.0f);
+                    fArr[i8 + 4] = am.M(13.0f);
                 }
                 path.reset();
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);
@@ -528,7 +528,7 @@ public final class ee5 extends hva {
                 canvas3.restore();
                 if (xe5Var.T3 != null) {
                     float f15 = f14 + clipHeight;
-                    float measuredWidth2 = (getMeasuredWidth() - xe5Var.T3.getMeasuredWidth()) - bm.M(14.0f);
+                    float measuredWidth2 = (getMeasuredWidth() - xe5Var.T3.getMeasuredWidth()) - am.M(14.0f);
                     if (xe5Var.S3 != 1.0f) {
                         canvas3.saveLayerAlpha(measuredWidth2, f15, xe5Var.T3.getMeasuredWidth() + measuredWidth2, xe5Var.T3.getMeasuredHeight() + f15, (int) (xe5Var.S3 * f3), 31);
                     } else {
@@ -595,13 +595,13 @@ public final class ee5 extends hva {
         return true;
     }
 
-    @Override // hva, android.view.ViewGroup, android.view.View
+    @Override // bva, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.d0.O1.I();
     }
 
-    @Override // hva, android.view.ViewGroup, android.view.View
+    @Override // bva, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.d0.O1.K();
@@ -610,17 +610,17 @@ public final class ee5 extends hva {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         float f;
-        int M = bm.M(74.0f);
+        int M = am.M(74.0f);
         xe5 xe5Var = this.d0;
         ImageReceiver imageReceiver = xe5Var.O1;
         Drawable drawable = xe5Var.U1;
         tc5 tc5Var = xe5Var.P3;
         float f2 = xe5Var.o2 - M;
-        int M2 = bm.M(15.0f) + getMeasuredHeight();
+        int M2 = am.M(15.0f) + getMeasuredHeight();
         int i = xe5Var.r0;
         int i2 = M2 + i;
         if (i + f2 < a.getCurrentActionBarHeight()) {
-            float min = Math.min(1.0f, ((a.getCurrentActionBarHeight() - f2) - xe5Var.r0) / ((M - xe5Var.r0) - bm.M(14.0f)));
+            float min = Math.min(1.0f, ((a.getCurrentActionBarHeight() - f2) - xe5Var.r0) / ((M - xe5Var.r0) - am.M(14.0f)));
             int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - r2) * min);
             f2 -= currentActionBarHeight;
             i2 += currentActionBarHeight;
@@ -634,28 +634,28 @@ public final class ee5 extends hva {
             drawable.setBounds(0, (int) paddingTop, getMeasuredWidth(), i2);
             drawable.draw(canvas);
             if (f != 1.0f) {
-                nwb.s0.setColor(xe5Var.K3);
+                jwb.s0.setColor(xe5Var.K3);
                 float f3 = xe5Var.s0;
                 float f4 = xe5Var.r0 + paddingTop;
                 float measuredWidth = getMeasuredWidth() - xe5Var.s0;
-                float M3 = xe5Var.r0 + paddingTop + bm.M(24.0f);
+                float M3 = xe5Var.r0 + paddingTop + am.M(24.0f);
                 RectF rectF = this.U;
                 rectF.set(f3, f4, measuredWidth, M3);
-                canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, nwb.s0);
+                canvas.drawRoundRect(rectF, am.M(12.0f) * f, am.M(12.0f) * f, jwb.s0);
             }
-            nwb.s0.setColor(Color.argb((int) (xe5Var.D1.getAlpha() * 255.0f), (int) (Color.red(xe5Var.K3) * 0.8f), (int) (Color.green(xe5Var.K3) * 0.8f), (int) (Color.blue(xe5Var.K3) * 0.8f)));
-            canvas.drawRect(xe5Var.s0, 0.0f, getMeasuredWidth() - xe5Var.s0, (int) (xe5Var.f0 * 1.0f), nwb.s0);
+            jwb.s0.setColor(Color.argb((int) (xe5Var.D1.getAlpha() * 255.0f), (int) (Color.red(xe5Var.K3) * 0.8f), (int) (Color.green(xe5Var.K3) * 0.8f), (int) (Color.blue(xe5Var.K3) * 0.8f)));
+            canvas.drawRect(xe5Var.s0, 0.0f, getMeasuredWidth() - xe5Var.s0, (int) (xe5Var.f0 * 1.0f), jwb.s0);
             pd5 pd5Var = xe5Var.p2;
             if (pd5Var != null) {
-                nwb.s0.setColor(pd5Var.getBackgroundColor());
-                canvas.drawRect(xe5Var.s0, 0.0f, getMeasuredWidth() - xe5Var.s0, (int) (xe5Var.f0 * 1.0f), nwb.s0);
+                jwb.s0.setColor(pd5Var.getBackgroundColor());
+                canvas.drawRect(xe5Var.s0, 0.0f, getMeasuredWidth() - xe5Var.s0, (int) (xe5Var.f0 * 1.0f), jwb.s0);
             }
         }
         if (tc5Var.c != 0.0f) {
-            nwb.s0.setColor(vo2.o(nwb.x0(null, nwb.Vg, false), (int) (tc5Var.c * 255.0f)));
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), nwb.s0);
+            jwb.s0.setColor(vo2.o(jwb.x0(null, jwb.Vg, false), (int) (tc5Var.c * 255.0f)));
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), jwb.s0);
         }
-        imageReceiver.i0((getMeasuredWidth() / 2.0f) - bm.M(30.0f), (getMeasuredHeight() / 2.0f) - bm.M(30.0f), bm.M(60.0f), bm.M(60.0f));
+        imageReceiver.i0((getMeasuredWidth() / 2.0f) - am.M(30.0f), (getMeasuredHeight() / 2.0f) - am.M(30.0f), am.M(60.0f), am.M(60.0f));
         imageReceiver.h(canvas, null);
     }
 
@@ -682,7 +682,7 @@ public final class ee5 extends hva {
                 return true;
             }
         }
-        if (motionEvent.getAction() != 0 || xe5Var.o2 == 0.0f || motionEvent.getY() >= xe5Var.o2 - bm.M(37.0f) || xe5Var.D1.getAlpha() != 0.0f || xe5Var.U3 || xe5Var.p2 != null || xe5Var.P3.b) {
+        if (motionEvent.getAction() != 0 || xe5Var.o2 == 0.0f || motionEvent.getY() >= xe5Var.o2 - am.M(37.0f) || xe5Var.D1.getAlpha() != 0.0f || xe5Var.U3 || xe5Var.p2 != null || xe5Var.P3.b) {
             return super.onInterceptTouchEvent(motionEvent);
         }
         xe5Var.dismiss();
@@ -699,7 +699,7 @@ public final class ee5 extends hva {
         return true;
     }
 
-    @Override // hva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // bva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         boolean z2;
         float f;
@@ -731,11 +731,11 @@ public final class ee5 extends hva {
         view2.setTranslationX(left);
         view.setTranslationX(left);
         ViewPropertyAnimator duration = ge5Var.animate().translationX(0.0f).setDuration(350L);
-        t63 t63Var = t63.f;
-        duration.setInterpolator(t63Var).start();
-        view2.animate().translationX(0.0f).setDuration(350L).setInterpolator(t63Var).start();
-        view.animate().translationX(0.0f).setDuration(350L).setInterpolator(t63Var).start();
-        gc5Var.animate().translationX(0.0f).setDuration(350L).setInterpolator(t63Var).start();
+        r63 r63Var = r63.f;
+        duration.setInterpolator(r63Var).start();
+        view2.animate().translationX(0.0f).setDuration(350L).setInterpolator(r63Var).start();
+        view.animate().translationX(0.0f).setDuration(350L).setInterpolator(r63Var).start();
+        gc5Var.animate().translationX(0.0f).setDuration(350L).setInterpolator(r63Var).start();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -752,37 +752,37 @@ public final class ee5 extends hva {
         rd5 rd5Var = xe5Var.D1;
         fh5 fh5Var = xe5Var.c4;
         df5 df5Var = xe5Var.d4;
-        dh4 dh4Var = xe5Var.N1;
-        bvc bvcVar = xe5Var.r1;
-        qua quaVar = xe5Var.J1;
+        ch4 ch4Var = xe5Var.N1;
+        suc sucVar = xe5Var.r1;
+        kua kuaVar = xe5Var.J1;
         View view = xe5Var.V1;
         View view2 = xe5Var.w4;
         View view3 = xe5Var.v4;
         ArrayList arrayList = xe5Var.N3;
-        qua quaVar2 = xe5Var.L1;
+        kua kuaVar2 = xe5Var.L1;
         dd5 dd5Var = xe5Var.w1;
         ArrayList arrayList2 = xe5Var.O3;
-        hf9 hf9Var = xe5Var.b4;
+        ye9 ye9Var = xe5Var.b4;
         tc5 tc5Var = xe5Var.P3;
         ge5 ge5Var = xe5Var.F1;
         pc5 pc5Var = xe5Var.a4;
         int size = View.MeasureSpec.getSize(i2);
         this.T = true;
-        boolean z2 = View.MeasureSpec.getSize(i) > size && !bm.R1();
+        boolean z2 = View.MeasureSpec.getSize(i) > size && !am.R1();
         LaunchActivity launchActivity = xe5Var.X1;
-        if (launchActivity != null && bm.I1(launchActivity)) {
+        if (launchActivity != null && am.I1(launchActivity)) {
             z2 = xe5.q5;
         }
         View.MeasureSpec.getSize(i);
         tc5Var.getClass();
-        boolean z3 = bm.R1() && View.MeasureSpec.getSize(i) > size && !xe5Var.d1();
+        boolean z3 = am.R1() && View.MeasureSpec.getSize(i) > size && !xe5Var.d1();
         if (xe5.q5 != z2) {
             xe5.q5 = z2;
-            if (bvcVar.getMeasuredWidth() == 0) {
-                int i4 = bvcVar.getLayoutParams().width;
+            if (sucVar.getMeasuredWidth() == 0) {
+                int i4 = sucVar.getLayoutParams().width;
             }
             xe5Var.V = false;
-            dh4Var.x1(xe5.q5 ? 6 : 2);
+            ch4Var.x1(xe5.q5 ? 6 : 2);
             ge5Var.c0();
             pc5Var.c0();
             this.W = true;
@@ -793,7 +793,7 @@ public final class ee5 extends hva {
         }
         if (xe5.r5 != z3) {
             xe5.r5 = z3;
-            hf9Var.setVisibility(z3 ? 0 : 8);
+            ye9Var.setVisibility(z3 ? 0 : 8);
             ge5Var.c0();
             pc5Var.c0();
             z = true;
@@ -804,23 +804,23 @@ public final class ee5 extends hva {
         if (this.W) {
             xe5Var.y0(z);
             xe5Var.E1.f();
-            df5Var.G(hf9Var, false);
+            df5Var.G(ye9Var, false);
             if (xe5.r5) {
-                fh5Var.I(hf9Var, false);
+                fh5Var.I(ye9Var, false);
             }
-            hf9Var.setVisibility(xe5.r5 ? 0 : 8);
-            fh5Var.H(hf9Var, xe5.r5 && !tc5Var.b, true);
+            ye9Var.setVisibility(xe5.r5 ? 0 : 8);
+            fh5Var.H(ye9Var, xe5.r5 && !tc5Var.b, true);
             boolean z4 = xe5.r5;
             xe5Var.B4 = !z4 || tc5Var.b;
             boolean z5 = !z4 && tc5Var.b;
             df5Var.F(pc5Var, z5);
             pc5Var.setVisibility(z5 ? 0 : 8);
             ge5Var.setVisibility((xe5.r5 || !tc5Var.b) ? 0 : 8);
-            dh4Var.x1(xe5.q5 ? 6 : 2);
+            ch4Var.x1(xe5.q5 ? 6 : 2);
             xe5Var.G1(false, false);
             ge5Var.c0();
             pc5Var.c0();
-            bm.Y3(ge5Var);
+            am.Y3(ge5Var);
             this.W = false;
             arrayList2.clear();
             arrayList2.addAll(arrayList);
@@ -829,7 +829,7 @@ public final class ee5 extends hva {
                 ((yf5) arrayList2.get(i5)).j(true);
             }
         }
-        int paddingTop = (size - getPaddingTop()) - (xe5Var.d1() ? bm.M(72.0f) : bm.M(245.0f));
+        int paddingTop = (size - getPaddingTop()) - (xe5Var.d1() ? am.M(72.0f) : am.M(245.0f));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) tc5Var.getLayoutParams();
         if (xe5.r5) {
             layoutParams.topMargin = a.getCurrentActionBarHeight();
@@ -839,28 +839,28 @@ public final class ee5 extends hva {
         for (int i6 = 0; i6 < 2; i6++) {
             FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) xe5Var.Y1[i6].getLayoutParams();
             if (xe5.r5) {
-                layoutParams2.rightMargin = bm.M(328.0f);
+                layoutParams2.rightMargin = am.M(328.0f);
             } else {
-                layoutParams2.rightMargin = bm.M(8.0f);
+                layoutParams2.rightMargin = am.M(8.0f);
             }
         }
-        if (hf9Var != null) {
-            ((FrameLayout.LayoutParams) hf9Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+        if (ye9Var != null) {
+            ((FrameLayout.LayoutParams) ye9Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
         }
         if (dd5Var.getEmojiView() != null) {
             ((FrameLayout.LayoutParams) dd5Var.getEmojiView().getLayoutParams()).gravity = 80;
         }
-        int M2 = bm.M(xe5Var.d1() ? 40.0f : 90.0f);
+        int M2 = am.M(xe5Var.d1() ? 40.0f : 90.0f);
         FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) ge5Var.getLayoutParams();
         if (xe5.r5) {
             layoutParams3.gravity = xe5Var.u4 ? 5 : 1;
-            layoutParams3.width = bm.M(320.0f);
-            int M3 = bm.M(4.0f);
+            layoutParams3.width = am.M(320.0f);
+            int M3 = am.M(4.0f);
             layoutParams3.leftMargin = M3;
             layoutParams3.rightMargin = M3;
             layoutParams3.bottomMargin = M2;
             layoutParams3.topMargin = a.getCurrentActionBarHeight();
-            M = bm.M(60.0f);
+            M = am.M(60.0f);
             f = 90.0f;
         } else {
             f = 90.0f;
@@ -868,17 +868,17 @@ public final class ee5 extends hva {
                 layoutParams3.gravity = 51;
                 layoutParams3.width = -1;
                 layoutParams3.topMargin = a.getCurrentActionBarHeight();
-                layoutParams3.bottomMargin = bm.M(14.0f);
-                layoutParams3.rightMargin = bm.M(90.0f);
-                layoutParams3.leftMargin = bm.M(14.0f);
+                layoutParams3.bottomMargin = am.M(14.0f);
+                layoutParams3.rightMargin = am.M(90.0f);
+                layoutParams3.leftMargin = am.M(14.0f);
                 M = 0;
             } else {
                 layoutParams3.gravity = 51;
                 layoutParams3.width = -1;
-                M = bm.M(60.0f);
+                M = am.M(60.0f);
                 layoutParams3.bottomMargin = M2;
-                layoutParams3.topMargin = bm.M(14.0f) + a.getCurrentActionBarHeight();
-                int M4 = bm.M(14.0f);
+                layoutParams3.topMargin = am.M(14.0f) + a.getCurrentActionBarHeight();
+                int M4 = am.M(14.0f);
                 layoutParams3.leftMargin = M4;
                 layoutParams3.rightMargin = M4;
             }
@@ -889,7 +889,7 @@ public final class ee5 extends hva {
             layoutParams4.bottomMargin = M2;
             if (xe5.r5) {
                 layoutParams4.gravity = xe5Var.u4 ? 85 : 81;
-                layoutParams4.width = bm.M(328.0f);
+                layoutParams4.width = am.M(328.0f);
             } else {
                 layoutParams4.width = -1;
             }
@@ -898,7 +898,7 @@ public final class ee5 extends hva {
             layoutParams5.height = M2;
             if (xe5.r5) {
                 layoutParams5.gravity = xe5Var.u4 ? 85 : 81;
-                layoutParams5.width = bm.M(328.0f);
+                layoutParams5.width = am.M(328.0f);
             } else {
                 layoutParams5.width = -1;
             }
@@ -907,23 +907,23 @@ public final class ee5 extends hva {
             view2.setVisibility(8);
         }
         if (xe5.q5) {
-            pc5Var.setPadding(0, bm.M(9.0f), 0, bm.M(9.0f));
+            pc5Var.setPadding(0, am.M(9.0f), 0, am.M(9.0f));
         } else {
-            pc5Var.setPadding(bm.M(9.0f), 0, bm.M(9.0f), 0);
+            pc5Var.setPadding(am.M(9.0f), 0, am.M(9.0f), 0);
         }
         FrameLayout.LayoutParams layoutParams6 = (FrameLayout.LayoutParams) xe5Var.k1.getLayoutParams();
         if (xe5.r5) {
-            layoutParams6.width = bm.M(320.0f);
-            layoutParams6.height = bm.M(120.0f);
+            layoutParams6.width = am.M(320.0f);
+            layoutParams6.height = am.M(120.0f);
             layoutParams6.gravity = xe5Var.u4 ? 85 : 81;
             layoutParams6.rightMargin = 0;
         } else if (xe5.q5) {
-            layoutParams6.width = bm.M(f);
+            layoutParams6.width = am.M(f);
             layoutParams6.height = -1;
             layoutParams6.gravity = 53;
         } else {
             layoutParams6.width = -1;
-            layoutParams6.height = bm.M(120.0f);
+            layoutParams6.height = am.M(120.0f);
             layoutParams6.gravity = 81;
             layoutParams6.rightMargin = 0;
         }
@@ -933,30 +933,30 @@ public final class ee5 extends hva {
             ((FrameLayout.LayoutParams) mc5Var.getLayoutParams()).rightMargin = 0;
             ((FrameLayout.LayoutParams) view.getLayoutParams()).rightMargin = 0;
         } else {
-            ((FrameLayout.LayoutParams) rd5Var.getLayoutParams()).rightMargin = bm.M(f);
-            ((FrameLayout.LayoutParams) linearLayout.getLayoutParams()).rightMargin = bm.M(f);
-            ((FrameLayout.LayoutParams) mc5Var.getLayoutParams()).rightMargin = bm.M(f);
-            ((FrameLayout.LayoutParams) view.getLayoutParams()).rightMargin = bm.M(f);
+            ((FrameLayout.LayoutParams) rd5Var.getLayoutParams()).rightMargin = am.M(f);
+            ((FrameLayout.LayoutParams) linearLayout.getLayoutParams()).rightMargin = am.M(f);
+            ((FrameLayout.LayoutParams) mc5Var.getLayoutParams()).rightMargin = am.M(f);
+            ((FrameLayout.LayoutParams) view.getLayoutParams()).rightMargin = am.M(f);
         }
         FrameLayout.LayoutParams layoutParams7 = (FrameLayout.LayoutParams) pc5Var.getLayoutParams();
         if (xe5.q5) {
-            if (!((ra6) pc5Var.getLayoutManager()).o) {
-                ((ra6) pc5Var.getLayoutManager()).i1(1);
+            if (!((pa6) pc5Var.getLayoutManager()).o) {
+                ((pa6) pc5Var.getLayoutManager()).i1(1);
             }
             layoutParams7.height = -1;
-            layoutParams7.width = bm.M(80.0f);
+            layoutParams7.width = am.M(80.0f);
             layoutParams7.gravity = 53;
-            layoutParams7.rightMargin = bm.M(100.0f);
+            layoutParams7.rightMargin = am.M(100.0f);
             layoutParams7.bottomMargin = 0;
         } else {
-            if (((ra6) pc5Var.getLayoutManager()).o) {
-                ((ra6) pc5Var.getLayoutManager()).i1(0);
+            if (((pa6) pc5Var.getLayoutManager()).o) {
+                ((pa6) pc5Var.getLayoutManager()).i1(0);
             }
-            layoutParams7.height = bm.M(80.0f);
+            layoutParams7.height = am.M(80.0f);
             layoutParams7.width = -1;
             layoutParams7.gravity = 80;
             layoutParams7.rightMargin = 0;
-            layoutParams7.bottomMargin = bm.M(100.0f);
+            layoutParams7.bottomMargin = am.M(100.0f);
         }
         ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
         fd5Var.invalidate();
@@ -966,34 +966,34 @@ public final class ee5 extends hva {
         if (dd5Var.getEmojiView() != null) {
             ((FrameLayout.LayoutParams) dd5Var.getEmojiView().getLayoutParams()).bottomMargin = -getPaddingBottom();
         }
-        int max = Math.max(bm.M(259.0f), (paddingTop / 5) * 3);
+        int max = Math.max(am.M(259.0f), (paddingTop / 5) * 3);
         if (xe5.r5) {
             e = 0;
             i3 = 0;
         } else {
             i3 = 0;
-            e = j07.e(8.0f, paddingTop - max, 0);
+            e = xz6.e(8.0f, paddingTop - max, 0);
         }
         if (ge5Var.getPaddingTop() != e || ge5Var.getPaddingBottom() != M) {
             ge5Var.setPadding(i3, e, i3, M);
         }
-        if (quaVar2 != null) {
-            int M5 = ((bm.M(60.0f) + (paddingTop - e)) / 2) + e;
-            FrameLayout.LayoutParams layoutParams9 = (FrameLayout.LayoutParams) quaVar.getLayoutParams();
-            layoutParams9.topMargin = M5 - bm.M(30.0f);
-            FrameLayout.LayoutParams layoutParams10 = (FrameLayout.LayoutParams) quaVar2.getLayoutParams();
-            layoutParams10.topMargin = bm.M(80.0f) + M5;
+        if (kuaVar2 != null) {
+            int M5 = ((am.M(60.0f) + (paddingTop - e)) / 2) + e;
+            FrameLayout.LayoutParams layoutParams9 = (FrameLayout.LayoutParams) kuaVar.getLayoutParams();
+            layoutParams9.topMargin = M5 - am.M(30.0f);
+            FrameLayout.LayoutParams layoutParams10 = (FrameLayout.LayoutParams) kuaVar2.getLayoutParams();
+            layoutParams10.topMargin = am.M(80.0f) + M5;
             FrameLayout.LayoutParams layoutParams11 = (FrameLayout.LayoutParams) xe5Var.K1.getLayoutParams();
             if (layoutParams9.topMargin >= a.getCurrentActionBarHeight()) {
-                if (bm.M(20.0f) + layoutParams10.topMargin <= size - bm.M(231.0f)) {
-                    quaVar.setVisibility(0);
-                    quaVar2.setVisibility(0);
+                if (am.M(20.0f) + layoutParams10.topMargin <= size - am.M(231.0f)) {
+                    kuaVar.setVisibility(0);
+                    kuaVar2.setVisibility(0);
                     layoutParams11.topMargin = M5;
                 }
             }
-            quaVar.setVisibility(4);
-            quaVar2.setVisibility(4);
-            layoutParams11.topMargin = M5 - bm.M(20.0f);
+            kuaVar.setVisibility(4);
+            kuaVar2.setVisibility(4);
+            layoutParams11.topMargin = M5 - am.M(20.0f);
         }
         for (int i7 = 0; i7 < arrayList.size(); i7++) {
             ((yf5) arrayList.get(i7)).g(tc5Var.b, true);

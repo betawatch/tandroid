@@ -1,68 +1,39 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fp0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
+public final /* synthetic */ class fp0 implements xkc {
+    public final /* synthetic */ jp0 a;
+    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
 
-    public /* synthetic */ fp0(long j, kw1 kw1Var) {
-        this.a = (byte) 7;
+    public /* synthetic */ fp0(jp0 jp0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = jp0Var;
+        this.b = tL_prepaidStarsGiveaway;
         this.c = j;
-        this.b = kw1Var;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kw1 kw1Var = this.b;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                m41.b0(kw1Var).I(R.raw.stars_topup, kh6.M0(2131744682, null), bm.V2(kh6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
-                break;
-            case 1:
-                kw1Var.getMessagesController().e3(0, j, true);
-                break;
-            case 2:
-                kw1Var.e6.put(j, 0);
-                x9c x9cVar = kw1Var.g2;
-                if (x9cVar != null) {
-                    x9cVar.setAllTopicsHidden(false);
-                }
-                if (j == kw1Var.s4) {
-                    kw1Var.D0.J(false);
-                    break;
-                }
-                break;
-            case 3:
-                kw1 kw1Var2 = this.b;
-                e41 v = m41.v(kw1Var2.getParentActivity(), kw1Var2, null, 1, this.c, 1, kw1Var2.getThemedColor(nwb.uj), kw1Var2.getThemedColor(nwb.wj), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                break;
-            case 4:
-                kw1Var.presentFragment(kw1.ga(j));
-                break;
-            case 5:
-                kw1Var.presentFragment(ProfileActivity.a3(j));
-                break;
-            case 6:
-                kw1Var.g9(j);
-                break;
-            default:
-                kw1Var.presentFragment(new ProfileActivity(j07.k(j, "user_id"), null));
-                break;
+    @Override // xkc
+    public final void a(Object obj) {
+        jp0 jp0Var = this.a;
+        jp0Var.dismiss();
+        if (this.b == null) {
+            am.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
+            return;
         }
-    }
-
-    public /* synthetic */ fp0(kw1 kw1Var, long j, byte b) {
-        this.a = b;
-        this.b = kw1Var;
-        this.c = j;
+        e S = LaunchActivity.S();
+        if (S != null) {
+            hw1 ha = hw1.ha(this.c);
+            ha.whenFullyVisible(new gp0(ha, this.d, (byte) 0));
+            S.presentFragment(ha);
+        }
     }
 }

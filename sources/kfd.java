@@ -1,42 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kfd extends h55 {
-    @Override // qh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class kfd {
+    public final gp a;
+    public final hb4 b;
+
+    public /* synthetic */ kfd(gp gpVar, hb4 hb4Var) {
+        this.a = gpVar;
+        this.b = hb4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kfd)) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        return queryLocalInterface instanceof ugd ? (ugd) queryLocalInterface : new ugd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+        kfd kfdVar = (kfd) obj;
+        return d4f.a(this.a, kfdVar.a) && d4f.a(this.b, kfdVar.b);
     }
 
-    @Override // qh0
-    public final ib4[] f() {
-        return xrd.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // qh0
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override // qh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override // qh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override // qh0
-    public final boolean p() {
-        return true;
+    public final String toString() {
+        it4 it4Var = new it4(this);
+        it4Var.d(this.a, "key");
+        it4Var.d(this.b, "feature");
+        return it4Var.toString();
     }
 }

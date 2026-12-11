@@ -3,12 +3,12 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class za0 {
     public final String a;
     public final Integer b;
-    public final v54 c;
+    public final t54 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -17,10 +17,10 @@ public final class za0 {
     public final byte[] i;
     public final byte[] j;
 
-    public za0(String str, Integer num, v54 v54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public za0(String str, Integer num, t54 t54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = v54Var;
+        this.c = t54Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -47,7 +47,7 @@ public final class za0 {
         ya0 ya0Var = new ya0();
         String str = this.a;
         if (str == null) {
-            c9d.i("Null transportName");
+            t8d.i("Null transportName");
             return null;
         }
         ya0Var.a = str;
@@ -56,12 +56,12 @@ public final class za0 {
         ya0Var.b = this.h;
         ya0Var.i = this.i;
         ya0Var.j = this.j;
-        v54 v54Var = this.c;
-        if (v54Var == null) {
-            c9d.i("Null encodedPayload");
+        t54 t54Var = this.c;
+        if (t54Var == null) {
+            t8d.i("Null encodedPayload");
             return null;
         }
-        ya0Var.e = v54Var;
+        ya0Var.e = t54Var;
         ya0Var.f = Long.valueOf(this.d);
         ya0Var.g = Long.valueOf(this.e);
         ya0Var.h = new HashMap(this.f);

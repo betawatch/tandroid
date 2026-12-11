@@ -1,45 +1,50 @@
 // default package
 
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sza implements View.OnClickListener {
+public final /* synthetic */ class sza implements skc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h3b b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ d3b b;
 
-    public /* synthetic */ sza(h3b h3bVar, int i, byte b) {
+    public /* synthetic */ sza(d3b d3bVar, byte b) {
         this.a = b;
-        this.b = h3bVar;
-        this.c = i;
+        this.b = d3bVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.c;
-        h3b h3bVar = this.b;
-        switch (b) {
+    @Override // skc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
             case 0:
-                h3bVar.M2 = i;
-                q1b q1bVar = h3bVar.Q1;
-                q1bVar.E(q1bVar.getCurrentPosition() + (i > h3bVar.r1() ? 1 : -1));
-                break;
-            case 1:
-                h3bVar.M2 = i;
-                q1b q1bVar2 = h3bVar.Q1;
-                q1bVar2.E(q1bVar2.getCurrentPosition() + (i > h3bVar.r1() ? 1 : -1));
-                break;
-            case 2:
-                h3bVar.M2 = i;
-                q1b q1bVar3 = h3bVar.Q1;
-                q1bVar3.E(q1bVar3.getCurrentPosition() + (i > h3bVar.r1() ? 1 : -1));
+                boolean booleanValue = ((Boolean) obj3).booleanValue();
+                this.b.s2((View) obj2, (CharSequence) obj, booleanValue);
                 break;
             default:
-                h3bVar.M2 = i;
-                q1b q1bVar4 = h3bVar.Q1;
-                q1bVar4.E(q1bVar4.getCurrentPosition() + (i > h3bVar.r1() ? 1 : -1));
+                ArrayList arrayList = (ArrayList) obj;
+                qkc qkcVar = (qkc) obj2;
+                Runnable runnable = (Runnable) obj3;
+                d3b d3bVar = this.b;
+                zk9 zk9Var = d3bVar.R2;
+                if (zk9Var != null) {
+                    zk9Var.b();
+                    d3bVar.R2 = null;
+                }
+                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
+                int size = arrayList.size();
+                byte b = 0;
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
+                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
+                }
+                ConnectionsManager.getInstance(d3bVar.a).sendRequestTyped(craftstargift, new sc(b), new wv0((Object) d3bVar, (Object) qkcVar, (Object) arrayList, (Object) runnable, (byte) 15));
                 break;
         }
     }

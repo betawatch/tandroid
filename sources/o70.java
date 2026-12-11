@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class o70 implements sy7 {
+public final class o70 implements fy7 {
     public static final o70 a = new o70();
-    public static final ce4 b = ce4.c("name");
-    public static final ce4 c = ce4.c("code");
-    public static final ce4 d = ce4.c("address");
+    public static final be4 b = be4.c("name");
+    public static final be4 c = be4.c("code");
+    public static final be4 d = be4.c("address");
 
-    @Override // x54
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        t13 t13Var = (t13) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, ((ha0) t13Var).a);
-        ha0 ha0Var = (ha0) t13Var;
-        ty7Var.a(c, ha0Var.b);
-        ty7Var.g(d, ha0Var.c);
+        r13 r13Var = (r13) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ((ha0) r13Var).a);
+        ha0 ha0Var = (ha0) r13Var;
+        gy7Var.a(c, ha0Var.b);
+        gy7Var.g(d, ha0Var.c);
     }
 }

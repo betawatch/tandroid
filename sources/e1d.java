@@ -1,36 +1,22 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class e1d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ zkc c;
+public final class e1d extends View {
+    public final /* synthetic */ k1d a;
 
-    public /* synthetic */ e1d(AtomicBoolean atomicBoolean, zkc zkcVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = zkcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e1d(k1d k1dVar, Context context) {
+        super(context);
+        this.a = k1dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zkc zkcVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, zkcVar);
-                break;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, zkcVar);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, zkcVar);
-                break;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

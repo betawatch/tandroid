@@ -2,9 +2,9 @@ package androidx.car.app.model;
 
 import androidx.car.app.model.SearchCallbackDelegateImpl;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f implements gi9 {
+public final /* synthetic */ class f implements xh9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ SearchCallbackDelegateImpl.SearchCallbackStub b;
     public final /* synthetic */ String c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class f implements gi9 {
         this.c = str;
     }
 
-    @Override // gi9
+    @Override // xh9
     public final Object a() {
         Object lambda$onSearchSubmitted$1;
         Object lambda$onSearchTextChanged$0;

@@ -1,24 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public class d1c {
-    public final String c;
-    public int d;
-    public final /* synthetic */ e1c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+import java.math.RoundingMode;
 
-    public d1c(e1c e1cVar, String str) {
-        this.e = e1cVar;
-        this.c = str;
-        e1cVar.a++;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class d1c {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
+
+    public d1c(long j) {
+        g(j);
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : j07.p(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = nkc.a;
+            long b0 = nkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = nkc.a;
+        return a(nkc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = nkc.a;
+            long b0 = nkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = nkc.a;
+        return a(nkc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        g5f.p(this.a == 9223372036854775806L);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

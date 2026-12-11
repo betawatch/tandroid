@@ -1,139 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eu8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gu8 b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class eu8 extends View {
-    public final /* synthetic */ fu8 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eu8(fu8 fu8Var, Context context) {
-        super(context);
-        this.a = fu8Var;
+    public /* synthetic */ eu8(gu8 gu8Var, byte b) {
+        this.a = b;
+        this.b = gu8Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        fu8 fu8Var = this.a;
-        ss8 ss8Var = fu8Var.w;
-        ImageReceiver imageReceiver2 = fu8Var.c;
-        ImageReceiver imageReceiver3 = fu8Var.d;
-        if (fu8Var.s) {
-            imageReceiver2.d0(ws5.b(fu8Var.r), null, vr3.f(fu8Var.r, nwb.a7, 0.5f, null), "webp", null, 1);
-            if (pa7.X3(fu8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.b0(ws5.d(pa7.G1(fu8Var.r), fu8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!fu8Var.e) {
-                    if (fu8Var.h == 0.0f) {
-                        fu8Var.h = 1.0f;
-                        if (imageReceiver.y() != null) {
-                            imageReceiver.y().J(0, false, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        gu8 gu8Var = this.b;
+        switch (b) {
+            case 0:
+                gu8Var.r();
+                break;
+            case 1:
+                gu8Var.m(0L);
+                break;
+            case 2:
+                eu8 eu8Var = gu8Var.L;
+                tnc tncVar = gu8Var.e;
+                if (tncVar != null && gu8Var.G != null) {
+                    long S = tncVar.S();
+                    if (gu8Var.getDuration() > 1) {
+                        float duration = S / gu8Var.getDuration();
+                        if (!gu8Var.G.n1) {
+                            kgb kgbVar = gu8Var.d;
+                            if ((duration < kgbVar.Z || duration > kgbVar.a0) && System.currentTimeMillis() - gu8Var.K > 500) {
+                                gu8Var.K = System.currentTimeMillis();
+                                tnc tncVar2 = gu8Var.e;
+                                S = (long) (gu8Var.d.Z * gu8Var.getDuration());
+                                tncVar2.p0(S, false);
+                                gu8Var.w(true);
+                                gu8Var.y(true);
+                                gu8Var.G.setProgress(gu8Var.e.S());
+                            }
+                        }
+                        gu8Var.w(S < gu8Var.J);
+                        gu8Var.y(S < gu8Var.J);
+                        gu8Var.G.setProgress(gu8Var.e.S());
+                    } else {
+                        gu8Var.G.setProgress(gu8Var.e.S());
+                    }
+                    if (gu8Var.e.c0()) {
+                        am.r(eu8Var);
+                        am.g3(eu8Var, (long) (1000.0f / am.r));
+                    }
+                    gu8Var.J = S;
+                    break;
+                }
+                break;
+            case 3:
+                eu8 eu8Var2 = gu8Var.M;
+                if (gu8Var.E != null && gu8Var.e == null && gu8Var.y == null && gu8Var.G != null && !gu8Var.i()) {
+                    long S2 = gu8Var.E.S();
+                    kgb kgbVar2 = gu8Var.d;
+                    if (kgbVar2 != null) {
+                        float f = S2;
+                        float f2 = kgbVar2.E;
+                        float f3 = kgbVar2.C;
+                        if ((f < f2 * f3 || f > kgbVar2.F * f3) && System.currentTimeMillis() - gu8Var.K > 500) {
+                            gu8Var.K = System.currentTimeMillis();
+                            tnc tncVar3 = gu8Var.E;
+                            S2 = (long) (gu8Var.d.E * r3.C);
+                            tncVar3.p0(S2, false);
                         }
                     }
-                    if (imageReceiver.y() != null) {
-                        imageReceiver.y().start();
+                    gu8Var.G.setProgress(S2);
+                    if (gu8Var.E.c0()) {
+                        am.r(eu8Var2);
+                        am.g3(eu8Var2, (long) (1000.0f / am.r));
+                        break;
                     }
-                    if (imageReceiver.y() != null && imageReceiver.y().w() && ss8Var.w3) {
-                        bm.r(ss8Var.n3);
-                        bm.g3(ss8Var.n3, 0L);
+                }
+                break;
+            case 4:
+                eu8 eu8Var3 = gu8Var.N;
+                if (gu8Var.y != null && gu8Var.e == null && !gu8Var.i() && gu8Var.G != null) {
+                    long S3 = gu8Var.y.S();
+                    kgb kgbVar3 = gu8Var.d;
+                    if (kgbVar3 != null) {
+                        float f4 = S3;
+                        float f5 = kgbVar3.s0;
+                        float f6 = kgbVar3.q0;
+                        if ((f4 < f5 * f6 || f4 > kgbVar3.t0 * f6) && System.currentTimeMillis() - gu8Var.K > 500) {
+                            gu8Var.K = System.currentTimeMillis();
+                            tnc tncVar4 = gu8Var.y;
+                            S3 = (long) (gu8Var.d.s0 * r4.q0);
+                            tncVar4.p0(S3, false);
+                            gu8Var.w(true);
+                        }
                     }
-                } else if (imageReceiver.y() != null) {
-                    imageReceiver.y().stop();
-                }
-                if (fu8Var.f) {
-                    if (imageReceiver2.y() != null) {
-                        imageReceiver2.y().stop();
+                    gu8Var.G.setProgress(S3);
+                    if (gu8Var.y.c0()) {
+                        am.r(eu8Var3);
+                        am.g3(eu8Var3, (long) (1000.0f / am.r));
+                        break;
                     }
-                } else if (imageReceiver2.y() != null) {
-                    imageReceiver2.y().start();
                 }
-                z = fu8Var.f;
-                float f = fu8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        fu8Var.n = f - 0.10666667f;
-                        invalidate();
+                break;
+            default:
+                smc smcVar = gu8Var.n;
+                if (smcVar != null) {
+                    cj4 cj4Var = smcVar.b;
+                    if (cj4Var != null) {
+                        cj4Var.postRunnable(new aj4(cj4Var, b2));
                     }
-                } else if (f != 1.0f) {
-                    fu8Var.n = f + 0.10666667f;
-                    invalidate();
+                    smcVar.a = null;
+                    gu8Var.removeView(gu8Var.n);
+                    gu8Var.n = null;
+                    break;
                 }
-                fu8Var.n = Utilities.i(fu8Var.n, 1.0f, 0.0f);
-                z2 = fu8Var.e;
-                float f2 = fu8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        fu8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    fu8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                fu8Var.h = Utilities.i(fu8Var.h, 1.0f, 0.0f);
-                float f3 = ss8Var.t3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((fu8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.h(canvas, null);
-                if (fu8Var.h == 0.0f) {
-                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(fu8Var.h);
-                    imageReceiver.h(canvas, null);
-                    return;
-                }
-                return;
-            }
-        }
-        imageReceiver = imageReceiver3;
-        if (!fu8Var.e) {
-        }
-        if (fu8Var.f) {
-        }
-        z = fu8Var.f;
-        float f6 = fu8Var.n;
-        if (z) {
-        }
-        fu8Var.n = Utilities.i(fu8Var.n, 1.0f, 0.0f);
-        z2 = fu8Var.e;
-        float f22 = fu8Var.h;
-        if (z2) {
-        }
-        fu8Var.h = Utilities.i(fu8Var.h, 1.0f, 0.0f);
-        float f32 = ss8Var.t3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((fu8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.h(canvas, null);
-        if (fu8Var.h == 0.0f) {
+                break;
         }
     }
 }

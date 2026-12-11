@@ -1,38 +1,13 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class xt2 extends zt2 {
+    public boolean d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xt2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ xt2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
-        }
+    public final yt2 u(nu2 nu2Var) {
+        yt2 yt2Var = new yt2(this.a, s(), this.d);
+        q(nu2Var, yt2Var);
+        return yt2Var;
     }
 }

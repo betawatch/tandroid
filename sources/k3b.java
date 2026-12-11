@@ -1,172 +1,177 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.a;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class k3b extends View {
-    public final j3b a;
-    public final iwb b;
-    public float c;
-    public float d;
-    public Drawable e;
+public class k3b extends View implements bwb {
+    public j3b a;
+    public final osa b;
+    public int c;
+    public ox9 d;
+    public boolean e;
+    public Paint f;
+    public LinearGradient h;
+    public Matrix n;
 
-    public k3b(int i, iwb iwbVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k3b(Context context) {
         super(context);
-        this.b = iwbVar;
-        j3b j3bVar = new j3b(i, iwbVar, this);
-        this.a = j3bVar;
-        j3bVar.y.setCallback(this);
-        dv7.i(this);
+        int i = uma.o() == 2 ? ru7.d3 : uma.o() == 1 ? 100 : 50;
+        this.b = new osa((Object) this, (byte) 1);
+        this.e = true;
+        this.a = new j3b(i);
+        a();
     }
 
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+    public void a() {
         j3b j3bVar = this.a;
-        om omVar = j3bVar.e;
-        x25 x25Var = j3bVar.j;
-        ImageReceiver imageReceiver = j3bVar.d;
-        j3bVar.N = false;
-        j3bVar.Q = null;
-        j3bVar.R = null;
-        j3bVar.p = false;
-        j3bVar.k = (TL_stars.starGiftAttributeBackdrop) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        j3bVar.l = (TL_stars.starGiftAttributePattern) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeModel stargiftattributemodel = j3bVar.m;
-        j3bVar.m = (TL_stars.starGiftAttributeModel) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
-        Paint paint = j3bVar.f;
-        j3bVar.h = null;
-        paint.setShader(null);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = j3bVar.l;
-        if (stargiftattributepattern != null) {
-            omVar.i(stargiftattributepattern.document, false);
-        } else {
-            omVar.g(null, false);
-        }
-        TL_stars.starGiftAttributeModel stargiftattributemodel2 = j3bVar.m;
-        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
-            imageReceiver.N(0);
-            imageReceiver.e();
-            imageReceiver.M(0);
-            y7b.e1(imageReceiver, j3bVar.m.document, dv7.u1);
-        }
-        boolean z2 = tL_starGiftUnique.burned;
-        j3bVar.L = z2;
-        if (z2) {
-            x25Var.f(nwb.w0(nwb.q7, j3bVar.c));
-            j3bVar.M = lxb.b;
-            x25Var.h(11, kh6.M0(2131749833, null), true);
-        } else {
-            x25Var.e(j3bVar.k, true, false);
-            x25Var.h(11, kh6.M0(2131749834, null), true);
-        }
-        if (j3bVar.S) {
-            imageReceiver.I();
-            omVar.a();
-            j3bVar.y.d.I();
-        }
-        j3bVar.O = k10.y(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) (bm.R1() ? bm.R0() * 0.6f : (bm.q.x * 0.62f) - bm.M(34.0f)));
-        if (!bm.R1()) {
-            j3bVar.O = (int) (j3bVar.O * 1.2f);
-        }
-        j3bVar.O -= bm.M(8.0f);
-        j3bVar.h(tL_starGiftUnique, j, tL_textWithEntities, str);
-        bb4 bb4Var = j3bVar.T;
-        if (z) {
-            int round = Math.round(bb4Var.h ? bb4Var.g : bb4Var.f);
-            int i = j3bVar.O;
-            if (round != i) {
-                bb4Var.a(i);
-            }
-        } else {
-            bb4Var.c(j3bVar.O);
-        }
-        requestLayout();
-        invalidate();
+        j3bVar.N = 100;
+        j3bVar.L = true;
+        j3bVar.G = true;
+        j3bVar.J = true;
+        j3bVar.H = true;
+        j3bVar.r = (byte) 4;
+        j3bVar.w = 0.98f;
+        j3bVar.v = 0.98f;
+        j3bVar.u = 0.98f;
+        j3bVar.c();
     }
 
-    public j3b getLayout() {
-        return this.a;
+    public final void b(float f) {
+        float f2 = f < 60.0f ? 5.0f : f < 180.0f ? 9.0f : 15.0f;
+        AnimatorSet animatorSet = new AnimatorSet();
+        oaa oaaVar = new oaa(this, (byte) 15);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
+        ofFloat.addUpdateListener(oaaVar);
+        ofFloat.setDuration(600L);
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
+        ofFloat2.addUpdateListener(oaaVar);
+        ofFloat2.setDuration(2000L);
+        animatorSet.playTogether(ofFloat, ofFloat2);
+        animatorSet.start();
+    }
+
+    public final void c() {
+        Paint paint = new Paint(1);
+        this.f = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.h = linearGradient;
+        this.f.setShader(linearGradient);
+        this.n = new Matrix();
+    }
+
+    public int getStarsRectWidth() {
+        return am.M(140.0f);
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
+    public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.a.a();
+        ox9 ox9Var = new ox9(this, (byte) 9);
+        this.d = ox9Var;
+        ae6.a(ox9Var);
+        boolean e = ae6.e(131072);
+        if (this.e != e) {
+            this.e = e;
+            invalidate();
+        }
     }
 
     @Override // android.view.View
-    public final void onDetachedFromWindow() {
+    public void onDetachedFromWindow() {
+        HashSet hashSet;
         super.onDetachedFromWindow();
-        j3b j3bVar = this.a;
-        j3bVar.S = false;
-        j3bVar.d.K();
-        j3bVar.e.b();
-        k15 k15Var = j3bVar.y;
-        k15Var.d.K();
-        bn.release((View) null, k15Var.q);
-        k15Var.q = null;
+        ox9 ox9Var = this.d;
+        if (ox9Var == null || (hashSet = ae6.n) == null) {
+            return;
+        }
+        hashSet.remove(ox9Var);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        iwb iwbVar = this.b;
-        if (iwbVar != null) {
-            iwbVar.c(0.0f, getY(), getMeasuredWidth(), height);
-        } else {
-            nwb.q(0.0f, getY(), getMeasuredWidth(), height);
+        Canvas canvas2;
+        super.onDraw(canvas);
+        if (this.e) {
+            if (this.f != null) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ru7.d4, 31);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+            }
+            this.a.d(canvas2);
+            if (this.f != null) {
+                canvas2.save();
+                this.n.reset();
+                this.n.postTranslate(0.0f, (getHeight() + 1) - am.M(12.0f));
+                this.h.setLocalMatrix(this.n);
+                canvas2.drawRect(0.0f, getHeight() - am.M(12.0f), getWidth(), getHeight(), this.f);
+                this.n.reset();
+                this.n.postRotate(180.0f);
+                this.n.postTranslate(0.0f, am.M(12.0f));
+                this.h.setLocalMatrix(this.n);
+                canvas2.drawRect(0.0f, 0.0f, getWidth(), am.M(12.0f), this.f);
+                canvas2.restore();
+                canvas2.restore();
+            }
+            if (this.a.g) {
+                return;
+            }
+            invalidate();
         }
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
+        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), am.M(140.0f));
+        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
+        this.a.b.set(-am.M(15.0f), -am.M(15.0f), am.M(15.0f) + getMeasuredWidth(), am.M(15.0f) + getMeasuredHeight());
+        if (this.c != measuredHeight) {
+            this.c = measuredHeight;
+            this.a.f();
+        }
+    }
+
+    public void setPaused(boolean z) {
         j3b j3bVar = this.a;
-        this.c = (getWidth() - ((int) j3bVar.T.f)) / 2.0f;
-        float M = j3bVar.T.f + bm.M(8.0f);
-        float width = (getWidth() - M) / 2.0f;
-        float M2 = this.d - bm.M(4.0f);
-        RectF rectF = bm.P;
-        rectF.set(width, M2, M + width, j3bVar.P + M2 + bm.M(8.0f));
-        Rect rect = bm.Q;
-        rectF.round(rect);
-        this.e.setBounds(rect);
-        this.e.draw(canvas);
-        canvas.save();
-        canvas.translate(this.c, this.d);
-        j3bVar.b(canvas);
-        j3bVar.c(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = (int) this.a.T.f;
-        this.c = (size - i3) / 2.0f;
-        float paddingTop = getPaddingTop();
-        this.d = paddingTop;
-        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.e(this.c, this.d, motionEvent);
-    }
-
-    public void setLayoutBackground(Drawable drawable) {
-        this.e = drawable;
+        if (z == j3bVar.g) {
+            return;
+        }
+        j3bVar.g = z;
+        if (z) {
+            j3bVar.Q = System.currentTimeMillis();
+            return;
+        }
+        for (int i = 0; i < this.a.n.size(); i++) {
+            i3b i3bVar = (i3b) this.a.n.get(i);
+            i3bVar.a = (System.currentTimeMillis() - this.a.Q) + i3bVar.a;
+        }
         invalidate();
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a.y;
+    @Override // bwb
+    public final void updateColors() {
+        osa osaVar = this.b;
+        removeCallbacks(osaVar);
+        postDelayed(osaVar, 150L);
+    }
+
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

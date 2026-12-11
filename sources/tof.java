@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class tof {
-    public final ijf a;
-    public final jqf b;
+import android.os.Build;
 
-    public /* synthetic */ tof(yxa yxaVar) {
-        this.a = (ijf) yxaVar.b;
-        this.b = (jqf) yxaVar.c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class tof {
+    public static final int a;
+
+    static {
+        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
     }
 }

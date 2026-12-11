@@ -1,52 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g77 implements Runnable {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ wn6 e;
-    public final /* synthetic */ xi7 f;
-    public final /* synthetic */ k77 h;
+public final class g77 extends jf9 {
+    public final /* synthetic */ h77 a;
 
-    public g77(k77 k77Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, wn6 wn6Var, xi7 xi7Var) {
-        this.h = k77Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = wn6Var;
-        this.f = xi7Var;
+    public g77(h77 h77Var) {
+        this.a = h77Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        k77 k77Var = this.h;
-        if (k77Var.F != this) {
+    @Override // jf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        int S;
+        rect.left = 0;
+        rect.right = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        kf9 layoutManager = recyclerView.getLayoutManager();
+        i77 i77Var = this.a.k3;
+        if (layoutManager != i77Var.d || (S = RecyclerView.S(view)) == 0 || i77Var.f.N()) {
             return;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = xi7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
+        if (i77Var.f.I() == null && i77Var.f.V == null) {
+            rect.top = am.M(2.0f);
+        } else {
+            S--;
+            b77 b77Var = i77Var.d;
+            b77Var.z1();
+            if (S > b77Var.U) {
+                rect.top = am.M(2.0f);
+            }
         }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = k77Var.j0 + 1;
-        k77Var.j0 = i2;
-        k77Var.k0 = ConnectionsManager.getInstance(k77Var.f).sendRequest(tL_channels_getParticipants, new nv0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
+        rect.right = i77Var.d.C1(S) ? 0 : am.M(2.0f);
     }
 }

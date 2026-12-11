@@ -1,17 +1,42 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class eze {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, tv5 tv5Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new rv5(inputConnection, tv5Var) : gx3.a(editorInfo).length == 0 ? inputConnection : new sv5(inputConnection, tv5Var);
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
+    }
+
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
         }
-        c9d.i("editorInfo must be non-null");
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return kq1.o(1, list);
+        }
+        pb5.n();
         return null;
+    }
+
+    public static void c(List list, gr8 gr8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (gr8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

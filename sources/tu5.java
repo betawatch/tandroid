@@ -1,21 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tu5 implements uu5 {
-    public final ku7 a;
+public interface tu5 {
+    yt7 b();
 
-    public tu5(ku7 ku7Var) {
-        this.a = ku7Var;
-    }
-
-    @Override // uu5
-    public final ku7 b() {
-        return this.a;
-    }
-
-    @Override // uu5
-    public final boolean isActive() {
-        return false;
-    }
+    boolean isActive();
 }

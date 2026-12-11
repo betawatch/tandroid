@@ -1,148 +1,121 @@
 // default package
 
-import android.media.AudioDescriptor;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$-CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g10 implements ud6, vd, ixb, jxb, vm0, xx7 {
+public final /* synthetic */ class g10 implements Function {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ g10(byte b) {
         this.a = b;
     }
 
-    public static /* bridge */ /* synthetic */ AudioDescriptor a(Object obj) {
-        return (AudioDescriptor) obj;
+    public final /* synthetic */ Function andThen(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$andThen(this, function);
     }
 
-    @Override // jxb
-    public final void c(int i, View view) {
-        ((c8) view).d(i, i);
-    }
-
-    @Override // xx7
-    public final String d(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // ixb
-    public final int e(View view) {
-        c8 c8Var = (c8) view;
-        if (c8Var.getTextView() != null) {
-            return c8Var.getTextView().getCurrentTextColor();
-        }
-        return 0;
-    }
-
-    @Override // ud6
-    public final void invoke(Object obj) {
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
         long j;
-        c50 c50Var;
+        int[] array;
         switch (this.a) {
+            case 0:
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
+            case 1:
+                return Long.valueOf(fi3.n((TLRPC.Peer) obj));
             case 2:
-                qc3 qc3Var = (qc3) obj;
-                sc3 sc3Var = qc3Var.a;
-                if (qc3Var == sc3Var.j && sc3Var.n != null) {
-                    mj2 mj2Var = sc3Var.p;
-                    int i = mj2Var.b;
-                    if (i != -1) {
-                        long j2 = ((a20) mj2Var.e).f / i;
-                        s50 s50Var = sc3Var.t;
-                        s50Var.getClass();
-                        j = wkc.Z(s50Var.a.getSampleRate(), j2);
-                    } else {
-                        j = -9223372036854775807L;
-                    }
-                    sc3Var.n.J0(wkc.i0(j), ((a20) sc3Var.p.e).f, SystemClock.elapsedRealtime() - sc3Var.Z);
-                    break;
-                }
-                break;
+                return Long.valueOf(((ca7) obj).a1());
             case 3:
-                c50 c50Var2 = ((qc3) obj).a.n;
-                if (c50Var2 != null) {
-                    c50Var2.y(new dl5((byte) 14));
-                    break;
-                }
-                break;
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
             case 4:
-                qc3 qc3Var2 = (qc3) obj;
-                sc3 sc3Var2 = qc3Var2.a;
-                if (qc3Var2 == sc3Var2.j && (c50Var = sc3Var2.n) != null && sc3Var2.R) {
-                    c50Var.C0();
-                    break;
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (name.equals("trigger-type-anomaly")) {
+                    return 8;
                 }
-                break;
+                return !name.equals("trigger-type-oom") ? 0 : 7;
             case 5:
-                qc3 qc3Var3 = (qc3) obj;
-                sc3 sc3Var3 = qc3Var3.a;
-                if (qc3Var3 == sc3Var3.j && sc3Var3.P) {
-                    sc3Var3.Q = true;
-                    break;
+                File file = (File) obj;
+                try {
+                    i23 i23Var = k23.g;
+                    String f = k23.f(file);
+                    i23Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            s90 h = i23.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
                 }
-                break;
-            default:
-                c50 c50Var3 = ((pc3) obj).a.n;
-                if (c50Var3 != null) {
-                    c50Var3.f0();
-                    break;
+            case 6:
+                return Integer.valueOf(((ca7) obj).f1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
                 }
-                break;
-        }
-    }
-
-    @Override // vm0
-    public final int l(iwb iwbVar, boolean z) {
-        switch (this.a) {
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(fi3.n(((TLRPC.GroupCallParticipant) obj).peer));
+            case 9:
+                return Long.valueOf(fi3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 10:
-                return z ? nwb.r1(0.9f, -15658735) : v2e.m(be6.e(262144) ? 0.82f : 0.76f, nwb.w0(nwb.d6, iwbVar), -14145496);
+                return ((k03) obj).a;
             case 11:
-                return nwb.r1(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar));
-            case 12:
-                if (!be6.e(256)) {
-                    return nwb.x0(null, nwb.G8, false);
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
                 }
-                return nwb.r1(z ? 0.85f : 0.825f, nwb.x0(null, nwb.G8, false));
+                return Long.valueOf(j);
+            case 12:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new gn((byte) 8)).toArray();
+                return array;
             case 13:
-                return v2e.m(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar), nwb.w0(nwb.Je, iwbVar));
+                return String.valueOf((Long) obj);
             case 14:
-                return v2e.m(be6.e(262144) ? 0.85f : 0.8f, nwb.w0(nwb.a7, iwbVar), nwb.w0(nwb.d6, iwbVar));
+                return li7.V2((int[]) obj);
             case 15:
-                return v2e.m(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar), nwb.w0(nwb.Ol, iwbVar));
-            case 16:
-                return v2e.m(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar), nwb.w0(nwb.Ol, iwbVar));
-            case 17:
-                return 855638016;
-            case 18:
-                return TLObject.FLAG_30;
-            case 19:
-                return nwb.r1(0.88f, nwb.w0(nwb.d6, iwbVar));
-            case 20:
-                return nwb.r1(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.uj, iwbVar));
-            case 21:
-                return nwb.r1(z ? 0.82f : 0.78f, nwb.w0(nwb.h5, iwbVar));
-            case 22:
-                return nwb.r1(0.075f, -16777216);
-            case 23:
-                return nwb.r1(z ? 0.85f : 0.825f, nwb.w0(nwb.G8, iwbVar));
-            case 24:
-                return v2e.m(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar), nwb.w0(nwb.Nl, iwbVar));
-            case 25:
-                return nwb.r1(be6.e(262144) ? 0.85f : 0.76f, nwb.w0(nwb.d6, iwbVar));
-            case 26:
-                return nwb.r1(0.78f, nwb.w0(nwb.h5, iwbVar));
-            case 27:
-                return nwb.r1(0.7f, nwb.w0(nwb.d6, iwbVar));
+                return ((k03) obj).a;
             default:
-                be6.e(262144);
-                return 0;
+                return ((zcc) obj).b;
         }
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
-        deVar.dismiss();
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

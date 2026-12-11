@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class rf5 extends RecyclerView {
     public final of5 T0;
@@ -36,17 +36,17 @@ public final class rf5 extends RecyclerView {
         this.b1 = TLObject.FLAG_31;
         this.c1 = TLObject.FLAG_31;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, am.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
         byte b = 7;
         setLayoutManager(new xs(b, 1, 1 == true ? 1 : 0));
-        i(new ms1(b));
+        i(new ks1(b));
         of5 of5Var = new of5(this);
         this.T0 = of5Var;
         setAdapter(of5Var);
         pf5 pf5Var = new pf5(this);
         pf5Var.m = false;
         pf5Var.C = false;
-        pf5Var.o(t63.h);
+        pf5Var.o(r63.h);
         pf5Var.n(320L);
         setItemAnimator(pf5Var);
     }
@@ -81,7 +81,7 @@ public final class rf5 extends RecyclerView {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         int measuredHeight = getMeasuredHeight() - this.a1;
-        int M = bm.M(16.0f);
+        int M = am.M(16.0f);
         int i = measuredHeight + M;
         int measuredHeight2 = getMeasuredHeight();
         int measuredWidth = getMeasuredWidth();

@@ -1,28 +1,27 @@
 // default package
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
+import android.content.ContentResolver;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c10 extends AudioDeviceCallback {
-    public final /* synthetic */ e10 a;
+public final class c10 extends ContentObserver {
+    public final ContentResolver a;
+    public final Uri b;
+    public final /* synthetic */ d10 c;
 
-    public c10(e10 e10Var) {
-        this.a = e10Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c10(d10 d10Var, Handler handler, ContentResolver contentResolver, Uri uri) {
+        super(handler);
+        this.c = d10Var;
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.o();
-    }
-
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        e10 e10Var = this.a;
-        if (wkc.l(audioDeviceInfoArr, (AudioDeviceInfo) e10Var.s)) {
-            e10Var.s = null;
-        }
-        e10Var.o();
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        this.c.o();
     }
 }

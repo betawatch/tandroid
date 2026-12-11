@@ -1,38 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class pzb extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class pzb extends x06 {
+    public static final /* synthetic */ long h = ay.a.objectFieldOffset(pzb.class.getDeclaredField("_state$volatile"));
+    private volatile /* synthetic */ int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public nr3 f;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setVisibility(z ? 0 : 4);
-        this.c = z2;
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
+    @Override // x06
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // x06
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = ay.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
+                    return;
+                }
+                n(intVolatile);
+                throw null;
+            }
+            pzb pzbVar = this;
+            if (unsafe.compareAndSwapInt(pzbVar, h, intVolatile, 2)) {
+                pzbVar.e.interrupt();
+                unsafe.putIntVolatile(pzbVar, j, 3);
+                return;
+            }
+            this = pzbVar;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setTypeChecked(boolean z) {
-        this.b.setVisibility(z ? 0 : 4);
+    public final void m() {
+        pzb pzbVar;
+        while (true) {
+            Unsafe unsafe = ay.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == 0) {
+                pzbVar = this;
+                if (unsafe.compareAndSwapInt(pzbVar, j, intVolatile, 1)) {
+                    nr3 nr3Var = pzbVar.f;
+                    if (nr3Var != null) {
+                        nr3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                pzbVar = this;
+            }
+            this = pzbVar;
+        }
     }
 }

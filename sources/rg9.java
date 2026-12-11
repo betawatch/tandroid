@@ -1,13 +1,51 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rg9 implements Serializable {
-    public long a;
+public final class rg9 extends c4 {
+    public static final Parcelable.Creator<rg9> CREATOR = new ktf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public rg9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.l(parcel, 2, this.b);
+        i7f.l(parcel, 3, this.c);
+        i7f.l(parcel, 4, this.d);
+        i7f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        i7f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        i7f.l(parcel, 7, this.h);
+        i7f.s(parcel, r);
+    }
+
+    public rg9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

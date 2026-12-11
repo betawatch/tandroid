@@ -1,14 +1,9 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public interface xn4 {
+    void invalidate();
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class xn4 extends ImageView implements yn4 {
-    @Override // yn4
-    public void setInvert(float f) {
-        setColorFilter(new PorterDuffColorFilter(vo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-    }
+    void setInvert(float f);
 }

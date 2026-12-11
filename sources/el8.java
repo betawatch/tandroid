@@ -1,28 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class el8 {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public View d;
-    public zs5 e;
-    public long f;
-    public long g;
-    public int[] h;
-    public int i;
-    public int j;
-    public boolean l;
-    public xoa m;
-    public int n;
-    public boolean p;
-    public int q;
-    public boolean r;
-    public boolean s;
-    public float k = 1.0f;
-    public boolean o = true;
+public final class el8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fl8 b;
+
+    public /* synthetic */ el8(fl8 fl8Var, byte b) {
+        this.a = b;
+        this.b = fl8Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fl8 fl8Var = this.b;
+        switch (b) {
+            case 0:
+                fl8Var.a.n.setVisibility(8);
+                break;
+            default:
+                fl8Var.a.h.setVisibility(8);
+                break;
+        }
+    }
 }

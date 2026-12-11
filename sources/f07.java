@@ -1,108 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class f07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class f07 implements IBinder.DeathRecipient {
+    public final du6 a = new du6(this);
+    public yc3 b;
+    public eu6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ cq e;
 
-    public f07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = i0e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = i0e.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = i0e.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = i0e.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public f07(cq cqVar, byte b) {
+        this.d = b;
+        this.e = cqVar;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                i07 i07Var = (i07) cqVar;
+                i07Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                i07Var.r();
+                i07Var.q(false);
+                break;
+            default:
+                d17 d17Var = (d17) cqVar;
+                d17Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                d17Var.f();
+                d17Var.k();
+                break;
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                i07 i07Var = (i07) this.e;
+                i07Var.l0 = playbackStateCompat;
+                i07Var.q(false);
+                break;
         }
-        b27 b27Var = (b27) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(b27Var.d);
-        String str = b27Var.e;
-        int i2 = b27Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
-        } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(b27Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = b27Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                i07 i07Var = (i07) cqVar;
+                it4 it4Var = i07Var.j0;
+                if (it4Var != null) {
+                    it4Var.T(i07Var.k0);
+                    i07Var.j0 = null;
+                    break;
                 }
+                break;
+            default:
+                d17 d17Var = (d17) cqVar;
+                it4 it4Var2 = d17Var.a0;
+                if (it4Var2 != null) {
+                    it4Var2.T(d17Var.b0);
+                    d17Var.a0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        yc3 yc3Var = this.b;
+        if (yc3Var != null) {
+            Message obtainMessage = yc3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            yc3 yc3Var = new yc3(this, handler.getLooper());
+            this.b = yc3Var;
+            yc3Var.b = true;
+        } else {
+            yc3 yc3Var2 = this.b;
+            if (yc3Var2 != null) {
+                yc3Var2.b = false;
+                yc3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
             }
-            int i3 = b27Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? b27Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
         }
-        return view;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((b27) getItem(i)).g;
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        b27 b27Var = (b27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        b27Var.l();
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class d2f {
-    public final ete a;
-    public final hue b;
-    public final d1f c;
+public abstract class d2f {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+    }
 
-    public /* synthetic */ d2f(z0e z0eVar) {
-        this.a = (ete) z0eVar.b;
-        this.b = (hue) z0eVar.c;
-        this.c = (d1f) z0eVar.d;
+    public static void b(boolean z) {
+        if (!z) {
+            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        }
     }
 }

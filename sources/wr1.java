@@ -1,80 +1,45 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wr1 extends jm0 {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ kw1 w;
+public final /* synthetic */ class wr1 implements sk7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wr1(kw1 kw1Var, iwb iwbVar, int i, byte b) {
-        super(i, iwbVar);
-        this.s = b;
-        this.w = kw1Var;
+    public /* synthetic */ wr1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // jm0, im0
-    public final int C0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            default:
-                return super.C0();
-        }
-    }
-
-    @Override // jm0, im0
-    public final int U() {
-        iw1 iw1Var;
-        switch (this.s) {
-            case 0:
-                int U = super.U();
-                if (U == 0 || (iw1Var = this.w.Da) == null || !iw1Var.b()) {
-                    return U;
-                }
-                return 385875967;
-            case 1:
-                return 0;
-            default:
-                return super.U();
-        }
-    }
-
-    @Override // jm0, im0
-    public final int Z1() {
-        int i;
-        int i2;
-        byte b = this.s;
-        kw1 kw1Var = this.w;
+    @Override // sk7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                i = ((e) kw1Var).currentAccount;
-                if (!v2e.d(i, kw1Var.Da)) {
-                    return vo2.o(kw1Var.getThemedColor(nwb.Je), dv7.d4);
+                hw1 hw1Var = ((yr1) obj).b;
+                if (i > 0 && hw1Var.getParentActivity() != null) {
+                    m41.b0(hw1Var).m(this.b ? l41.H : l41.J, i, 0, 0, hw1Var.Ha).j();
+                    break;
                 }
-                iw1 iw1Var = kw1Var.Da;
-                if (iw1Var == null || iw1Var.b()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return vo2.o(this.d, dv7.s3);
-            case 1:
-                return kw1Var.x.Z1();
+                break;
             default:
-                i2 = ((e) kw1Var).currentAccount;
-                if (!v2e.d(i2, kw1Var.Da)) {
-                    return vo2.o(kw1Var.getThemedColor(nwb.d6), dv7.d4);
+                xr1 xr1Var = (xr1) obj;
+                hw1 hw1Var2 = xr1Var.b.b;
+                if (i < 50) {
+                    hw1Var2.Ia(hw1Var2.s4, true);
+                    break;
+                } else {
+                    TLRPC.Chat chat = hw1Var2.e;
+                    TLRPC.User user = hw1Var2.f;
+                    boolean z = this.b;
+                    ck.r(hw1Var2, true, chat, user, false, false, false, z, new bf1(xr1Var, z));
+                    break;
                 }
-                iw1 iw1Var2 = kw1Var.Da;
-                if (iw1Var2 == null || iw1Var2.b()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return vo2.o(this.d, dv7.s3);
         }
     }
 }

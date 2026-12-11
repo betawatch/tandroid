@@ -1,129 +1,174 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.util.Pair;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yc3 {
-    public final mg6 a;
-    public final uga b;
-    public final int[] c;
-    public final int d;
-    public final q93 e;
-    public final long f;
-    public final go8 g;
-    public final wc3[] h;
-    public n94 i;
-    public i83 j;
-    public int k;
-    public si0 l;
-    public boolean m;
+public final class yc3 extends Handler {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    public yc3(w41 w41Var, mg6 mg6Var, i83 i83Var, uga ugaVar, int i, int[] iArr, n94 n94Var, int i2, q93 q93Var, long j, boolean z, mh9 mh9Var, go8 go8Var) {
-        ak9 ak9Var;
-        wc3[] wc3VarArr;
-        ma4 ru4Var;
-        ur4 ur4Var;
-        x41 x41Var;
-        this.a = mg6Var;
-        this.j = i83Var;
-        this.b = ugaVar;
-        this.c = iArr;
-        this.i = n94Var;
-        this.d = i2;
-        this.e = q93Var;
-        this.k = i;
-        this.f = j;
-        go8 go8Var2 = go8Var;
-        this.g = go8Var2;
-        long d = i83Var.d(i);
-        ArrayList a = a();
-        this.h = new wc3[n94Var.length()];
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < this.h.length) {
-            ak9 ak9Var2 = (ak9) a.get(n94Var.j(i4));
-            fi0 a0 = ugaVar.a0(ak9Var2.b);
-            wc3[] wc3VarArr2 = this.h;
-            fi0 fi0Var = a0 == null ? (fi0) ak9Var2.b.get(i3) : a0;
-            ur4 ur4Var2 = ak9Var2.a;
-            String str = ur4Var2.s;
-            if (!gm7.l(str)) {
-                if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
-                    ak9Var = ak9Var2;
-                    ur4Var = ur4Var2;
-                    wc3VarArr = wc3VarArr2;
-                    ru4Var = new sr6((zrf) w41Var.c, !w41Var.b ? 3 : 1);
-                } else if (Objects.equals(str, "image/jpeg")) {
-                    ru4Var = new kl5(1, (byte) 1);
-                } else if (Objects.equals(str, "image/png")) {
-                    ru4Var = new hn0((byte) 1);
-                } else {
-                    int i5 = z ? 4 : 0;
-                    ak9Var = ak9Var2;
-                    wc3VarArr = wc3VarArr2;
-                    ru4Var = new ru4((zrf) w41Var.c, (w41Var.b ? i5 : i5 | 32) | ru4.g(3), null, mh9Var, go8Var2);
-                    ur4Var = ur4Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc3(f07 f07Var, Looper looper) {
+        super(looper);
+        this.c = f07Var;
+        this.b = false;
+    }
+
+    public final boolean a(Message message, wx6 wx6Var) {
+        long min;
+        zc3 zc3Var = (zc3) message.obj;
+        if (zc3Var.b) {
+            int i = zc3Var.e + 1;
+            zc3Var.e = i;
+            ((ad3) this.c).i.getClass();
+            if (i <= 3) {
+                cg6 cg6Var = new cg6(zc3Var.a, wx6Var.a, SystemClock.elapsedRealtime());
+                cg6Var.d = wx6Var.b;
+                cg6Var.e = wx6Var.c;
+                cg6Var.f = SystemClock.elapsedRealtime() - zc3Var.c;
+                cg6Var.g = wx6Var.d;
+                dg6 dg6Var = new dg6(cg6Var);
+                wff wffVar = ((ad3) this.c).i;
+                int i2 = zc3Var.e;
+                wffVar.getClass();
+                for (Throwable wm2Var = wx6Var.getCause() instanceof IOException ? (IOException) wx6Var.getCause() : new wm2(wx6Var.getCause()); wm2Var != null; wm2Var = wm2Var.getCause()) {
+                    if ((wm2Var instanceof r58) || (wm2Var instanceof FileNotFoundException) || (wm2Var instanceof wn5) || (wm2Var instanceof kg6) || ((wm2Var instanceof r93) && ((r93) wm2Var).a == 2008)) {
+                        min = -9223372036854775807L;
+                        break;
+                    }
                 }
-                x41Var = new x41(ru4Var, i2, ur4Var);
-                x41 x41Var2 = x41Var;
-                long j2 = d;
-                int i6 = i4;
-                wc3VarArr[i6] = new wc3(j2, ak9Var, fi0Var, x41Var2, 0L, ak9Var.b());
-                i4 = i6 + 1;
-                go8Var2 = go8Var;
-                d = j2;
-                i3 = 0;
-            } else if (w41Var.b) {
-                ru4Var = new anb(((zrf) w41Var.c).v(ur4Var2), ur4Var2);
-            } else {
-                x41Var = null;
-                ak9Var = ak9Var2;
-                wc3VarArr = wc3VarArr2;
-                x41 x41Var22 = x41Var;
-                long j22 = d;
-                int i62 = i4;
-                wc3VarArr[i62] = new wc3(j22, ak9Var, fi0Var, x41Var22, 0L, ak9Var.b());
-                i4 = i62 + 1;
-                go8Var2 = go8Var;
-                d = j22;
-                i3 = 0;
+                min = Math.min((i2 - 1) * 1000, 5000);
+                if (min != -9223372036854775807L) {
+                    synchronized (((ad3) this.c).o) {
+                        fj4 fj4Var = ((ad3) this.c).y;
+                        if (fj4Var != null) {
+                            ((yt5) fj4Var.b).c(dg6Var);
+                        }
+                    }
+                    synchronized (this) {
+                        if (this.b) {
+                            return false;
+                        }
+                        sendMessageDelayed(Message.obtain(message), min);
+                        return true;
+                    }
+                }
             }
-            ak9Var = ak9Var2;
-            ur4Var = ur4Var2;
-            wc3VarArr = wc3VarArr2;
-            x41Var = new x41(ru4Var, i2, ur4Var);
-            x41 x41Var222 = x41Var;
-            long j222 = d;
-            int i622 = i4;
-            wc3VarArr[i622] = new wc3(j222, ak9Var, fi0Var, x41Var222, 0L, ak9Var.b());
-            i4 = i622 + 1;
-            go8Var2 = go8Var;
-            d = j222;
-            i3 = 0;
+        }
+        return false;
+    }
+
+    public final synchronized void b() {
+        removeCallbacksAndMessages(null);
+        this.b = true;
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        Object obj;
+        dg6 dg6Var;
+        switch (this.a) {
+            case 0:
+                zc3 zc3Var = (zc3) message.obj;
+                try {
+                    int i = message.what;
+                    if (i == 1) {
+                        obj = ((ad3) this.c).k.r((k84) zc3Var.d);
+                    } else {
+                        if (i != 2) {
+                            throw new RuntimeException();
+                        }
+                        ad3 ad3Var = (ad3) this.c;
+                        vx6 o = ad3Var.k.o(ad3Var.l, (j84) zc3Var.d);
+                        synchronized (((ad3) this.c).o) {
+                            try {
+                                fj4 fj4Var = ((ad3) this.c).y;
+                                if (fj4Var != null && (dg6Var = o.b) != null) {
+                                    cg6 a = dg6Var.a();
+                                    a.a = zc3Var.a;
+                                    a.f = SystemClock.elapsedRealtime() - zc3Var.c;
+                                    ((yt5) fj4Var.b).c(new dg6(a));
+                                }
+                            } finally {
+                            }
+                        }
+                    }
+                } catch (wx6 e) {
+                    boolean a2 = a(message, e);
+                    obj = e;
+                    if (a2) {
+                        return;
+                    }
+                } catch (Exception e2) {
+                    hod.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    obj = e2;
+                }
+                wff wffVar = ((ad3) this.c).i;
+                long j = zc3Var.a;
+                wffVar.getClass();
+                synchronized (this) {
+                    if (!this.b) {
+                        ((ad3) this.c).n.obtainMessage(message.what, Pair.create(zc3Var.d, obj)).sendToTarget();
+                    }
+                }
+                return;
+            default:
+                f07 f07Var = (f07) this.c;
+                if (this.b) {
+                    switch (message.what) {
+                        case 1:
+                            x27.E(message.getData());
+                            return;
+                        case 2:
+                            f07Var.b((PlaybackStateCompat) message.obj);
+                            return;
+                        case 3:
+                            f07Var.a((MediaMetadataCompat) message.obj);
+                            return;
+                        case 4:
+                            return;
+                        case 5:
+                            return;
+                        case 6:
+                            return;
+                        case 7:
+                            x27.E((Bundle) message.obj);
+                            return;
+                        case 8:
+                            f07Var.d();
+                            return;
+                        case 9:
+                            ((Integer) message.obj).getClass();
+                            return;
+                        case 10:
+                        default:
+                            return;
+                        case 11:
+                            ((Boolean) message.obj).getClass();
+                            return;
+                        case 12:
+                            ((Integer) message.obj).getClass();
+                            return;
+                    }
+                }
+                return;
         }
     }
 
-    public final ArrayList a() {
-        List list = this.j.b(this.k).c;
-        ArrayList arrayList = new ArrayList();
-        for (int i : this.c) {
-            arrayList.addAll(((ha) list.get(i)).c);
-        }
-        return arrayList;
-    }
-
-    public final wc3 b(int i) {
-        wc3[] wc3VarArr = this.h;
-        wc3 wc3Var = wc3VarArr[i];
-        fi0 a0 = this.b.a0(wc3Var.b.b);
-        if (a0 == null || a0.equals(wc3Var.c)) {
-            return wc3Var;
-        }
-        wc3 wc3Var2 = new wc3(wc3Var.e, wc3Var.b, a0, wc3Var.a, wc3Var.f, wc3Var.d);
-        wc3VarArr[i] = wc3Var2;
-        return wc3Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc3(ad3 ad3Var, Looper looper) {
+        super(looper);
+        this.c = ad3Var;
     }
 }

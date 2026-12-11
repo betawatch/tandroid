@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nf3 extends tf3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class nf3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-    public nf3(int i, fac facVar, int i2, qf3 qf3Var, int i3) {
-        super(i, facVar, i2);
-        int i4;
-        this.e = j07.c(i3, qf3Var.B0) ? 1 : 0;
-        ur4 ur4Var = this.d;
-        int i5 = ur4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = ur4Var.B) != -1) {
-            i6 = i5 * i4;
-        }
-        this.f = i6;
-    }
-
-    @Override // tf3
-    public final int a() {
-        return this.e;
+    public nf3(sr4 sr4Var, int i) {
+        this.a = (sr4Var.e & 1) != 0;
+        this.b = xz6.c(i, false);
     }
 
     @Override // java.lang.Comparable
     public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((nf3) obj).f);
+        nf3 nf3Var = (nf3) obj;
+        return or2.a.c(this.b, nf3Var.b).c(this.a, nf3Var.a).e();
     }
 }

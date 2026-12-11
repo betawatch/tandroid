@@ -5,7 +5,7 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class j5 {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class j5 {
             this.b = "Unity";
             String string = context.getResources().getString(e);
             this.c = string;
-            String i = k10.i("Unity Editor version is: ", string);
+            String i = j10.i("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                 Log.v("FirebaseCrashlytics", i, null);
                 return;

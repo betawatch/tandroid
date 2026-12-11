@@ -1,35 +1,68 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ux6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ zg0 d;
+public final class ux6 implements Parcelable {
+    public static final Parcelable.Creator<ux6> CREATOR = new p41((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
 
-    public /* synthetic */ ux6(zg0 zg0Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = zg0Var;
-        this.b = z;
-        this.c = j;
+    public ux6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        zg0 zg0Var = this.d;
-        switch (b) {
-            case 0:
-                bm.f3(new s71(zg0Var, (Object) tLObject, this.b, this.c, (byte) 4));
-                break;
-            default:
-                bm.f3(new s71(zg0Var, (Object) tLObject, this.b, this.c, (byte) 6));
-                break;
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
         }
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
     }
 }

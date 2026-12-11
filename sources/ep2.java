@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class ep2 {
     public static final Map a;
@@ -12,7 +12,7 @@ public abstract class ep2 {
     static {
         Map map;
         try {
-            Field declaredField = qn5.class.getDeclaredField("a");
+            Field declaredField = pn5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

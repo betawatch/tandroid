@@ -3,7 +3,7 @@ package androidx.car.app.hardware.info;
 import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class Speed {
     private final CarValue<Float> mDisplaySpeedMetersPerSecond;
@@ -54,8 +54,8 @@ public final class Speed {
         return "[ raw speed: " + getRawSpeedMetersPerSecond() + ", display speed: " + getDisplaySpeedMetersPerSecond() + ", speed display unit: " + this.mSpeedDisplayUnit + "]";
     }
 
-    public Speed(gxa gxaVar) {
-        gxaVar.getClass();
+    public Speed(axa axaVar) {
+        axaVar.getClass();
         throw null;
     }
 }

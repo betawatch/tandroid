@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n39 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r39 b;
-    public final /* synthetic */ int c;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ n39(r39 r39Var, int i, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n39 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s39 b;
+
+    public /* synthetic */ n39(s39 s39Var, byte b) {
         this.a = b;
-        this.b = r39Var;
-        this.c = i;
+        this.b = s39Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        int i = this.c;
-        r39 r39Var = this.b;
+        s39 s39Var = this.b;
         switch (b) {
             case 0:
-                r39Var.b.e(i, r39Var.d.i(i));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s39Var.R = floatValue;
+                s39Var.r.setUseGyroscope(floatValue);
                 break;
             default:
-                r39Var.b.e(i, r39Var.d.i(i));
+                s39Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s39Var.e();
                 break;
         }
     }

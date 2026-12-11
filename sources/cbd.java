@@ -1,37 +1,46 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class cbd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+public class cbd extends bbd {
+    public xv5 n;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public cbd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public cbd(kbd kbdVar, WindowInsets windowInsets) {
+        super(kbdVar, windowInsets);
+        this.n = null;
     }
 
-    public long a() {
-        return this.d;
+    @Override // hbd
+    public kbd b() {
+        return kbd.h(null, this.c.consumeStableInsets());
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    @Override // hbd
+    public kbd c() {
+        return kbd.h(null, this.c.consumeSystemWindowInsets());
     }
 
-    public int c() {
-        return this.a;
+    @Override // hbd
+    public final xv5 i() {
+        xv5 xv5Var = this.n;
+        if (xv5Var != null) {
+            return xv5Var;
+        }
+        WindowInsets windowInsets = this.c;
+        xv5 b = xv5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    public void d(float f) {
-        this.b = f;
+    @Override // hbd
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override // hbd
+    public void s(xv5 xv5Var) {
+        this.n = xv5Var;
     }
 }

@@ -1,35 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class cn5 {
-    public final ur4 a;
-    public final String b;
-    public final String c;
+    public final bn5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public cn5(ur4 ur4Var, String str, String str2) {
-        tr4 a = ur4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new ur4(a);
-        this.b = str;
-        this.c = str2;
+    public cn5(bn5 bn5Var, String str, Uri uri, int i) {
+        this.a = bn5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cn5)) {
-            return false;
-        }
-        cn5 cn5Var = (cn5) obj;
-        return this.a.equals(cn5Var.a) && Objects.equals(this.b, cn5Var.b) && Objects.equals(this.c, cn5Var.c);
+    public final nu5 a() {
+        return nu5.q(this.b.keySet());
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

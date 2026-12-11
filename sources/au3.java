@@ -1,21 +1,34 @@
 // default package
 
-import android.os.Looper;
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface au3 {
-    public static final zrf u = new zrf(18);
+public abstract class au3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    void a();
-
-    ut3 c(xt3 xt3Var, ur4 ur4Var);
-
-    zt3 e(xt3 xt3Var, ur4 ur4Var);
-
-    void h(Looper looper, jo8 jo8Var);
-
-    void release();
-
-    int x(ur4 ur4Var);
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
+    }
 }

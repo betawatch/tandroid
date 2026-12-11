@@ -1,32 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum n3c extends g5c {
+public enum n3c extends a5c {
     public n3c() {
-        super("ScriptDataDoubleEscapedDash", 29);
+        super("AfterAttributeName", 35);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        l3c l3cVar = g5c.S;
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        m3c m3cVar = a5c.Y;
         if (d == 0) {
-            q2cVar.m(this);
-            q2cVar.f((char) 65533);
-            q2cVar.c = l3cVar;
-        } else if (d == '-') {
-            q2cVar.f(d);
-            q2cVar.c = g5c.U;
-        } else if (d == '<') {
-            q2cVar.f(d);
-            q2cVar.c = g5c.V;
-        } else if (d != 65535) {
-            q2cVar.f(d);
-            q2cVar.c = l3cVar;
-        } else {
-            q2cVar.l(this);
-            q2cVar.c = g5c.a;
+            k2cVar.m(this);
+            k2cVar.i.u((char) 65533);
+            k2cVar.c = m3cVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    k2cVar.c = a5c.f0;
+                    return;
+                }
+                v2c v2cVar = a5c.a;
+                if (d == 65535) {
+                    k2cVar.l(this);
+                    k2cVar.c = v2cVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case ru7.w0 /* 60 */:
+                        break;
+                    case ru7.x0 /* 61 */:
+                        k2cVar.c = a5c.a0;
+                        break;
+                    case ru7.y0 /* 62 */:
+                        k2cVar.k();
+                        k2cVar.c = v2cVar;
+                        break;
+                    default:
+                        k2cVar.i.A();
+                        rl1Var.q();
+                        k2cVar.c = m3cVar;
+                        break;
+                }
+                return;
+            }
+            k2cVar.m(this);
+            k2cVar.i.A();
+            k2cVar.i.u(d);
+            k2cVar.c = m3cVar;
         }
     }
 }

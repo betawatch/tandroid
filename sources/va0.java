@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class va0 extends g23 {
+public final class va0 extends e23 {
     public final String a;
 
     public va0(String str) {
@@ -13,10 +13,10 @@ public final class va0 extends g23 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof g23)) {
+        if (!(obj instanceof e23)) {
             return false;
         }
-        return this.a.equals(((va0) ((g23) obj)).a);
+        return this.a.equals(((va0) ((e23) obj)).a);
     }
 
     public final int hashCode() {
@@ -24,6 +24,6 @@ public final class va0 extends g23 {
     }
 
     public final String toString() {
-        return k10.k(new StringBuilder("User{identifier="), this.a, "}");
+        return j10.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

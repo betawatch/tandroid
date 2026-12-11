@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wi8 implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bj8 b;
-    public final /* synthetic */ boolean c;
+public final class wi8 extends uub {
+    public final /* synthetic */ byte q0;
 
-    public /* synthetic */ wi8(bj8 bj8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = bj8Var;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wi8(ofb ofbVar, e83 e83Var, byte b) {
+        super(ofbVar, e83Var);
+        this.q0 = b;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        bj8 bj8Var = this.b;
-        switch (b) {
-            case 0:
-                m41.F(bj8Var.b.f0, z).j();
-                break;
-            default:
-                m41.F(bj8Var.b.f0, z).j();
-                break;
-        }
+    @Override // xub
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

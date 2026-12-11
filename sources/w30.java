@@ -1,13 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class w30 extends Exception {
-    public w30(String str, t30 t30Var) {
-        super(str + " " + t30Var);
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public w30(t30 t30Var) {
-        this("Unhandled input format:", t30Var);
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface w30 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+
+    boolean a();
+
+    ByteBuffer b();
+
+    void c(u30 u30Var);
+
+    void d(ByteBuffer byteBuffer);
+
+    s30 e(s30 s30Var);
+
+    void f();
+
+    long g(long j);
+
+    boolean isActive();
+
+    void reset();
 }

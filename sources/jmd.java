@@ -1,56 +1,31 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jmd extends pld {
-    public final transient dld r;
-    public final transient Object[] s;
+public final class jmd extends hkd {
+    public final transient Object[] r;
+    public final transient boolean s;
     public final transient int w;
 
-    public jmd(dld dldVar, Object[] objArr, int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public jmd(int i, int i2, Object[] objArr) {
         super((byte) 2);
-        this.r = dldVar;
-        this.s = objArr;
-        this.w = i;
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    @Override // java.util.List
+    public final Object get(int i) {
+        kjf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        pkd pkdVar = this.n;
-        if (pkdVar == null) {
-            pkdVar = new fmd(this);
-            this.n = pkdVar;
-        }
-        return pkdVar.listIterator(0);
-    }
-
-    @Override // gdd
-    public final int p(Object[] objArr) {
-        pkd pkdVar = this.n;
-        if (pkdVar == null) {
-            pkdVar = new fmd(this);
-            this.n = pkdVar;
-        }
-        return pkdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
         return this.w;
     }

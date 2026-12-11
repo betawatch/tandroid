@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rg1 {
-    public final /* synthetic */ hh1 a;
+public final class rg1 extends o8 {
+    public final /* synthetic */ fh1 p;
 
-    public rg1(hh1 hh1Var) {
-        this.a = hh1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rg1(fh1 fh1Var, qg1 qg1Var) {
+        super(qg1Var, -2, -2);
+        this.p = fh1Var;
+    }
+
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        fh1 fh1Var = this.p;
+        if (fh1Var.H0 != this) {
+            return;
+        }
+        e41.e();
+        fh1Var.H0 = null;
     }
 }

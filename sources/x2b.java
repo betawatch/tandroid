@@ -1,31 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class x2b extends h61 {
-    public final iwb Q;
-    public String R;
-    public int S;
+public final class x2b extends AnimatorListenerAdapter {
+    public final /* synthetic */ z2b a;
 
-    public x2b(Context context, iwb iwbVar) {
-        super(context);
-        this.Q = iwbVar;
-        lxb.X(this, nwb.G6, iwbVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
+    public x2b(z2b z2bVar) {
+        this.a = z2bVar;
     }
 
-    public final void e(String str, int i, a0b a0bVar) {
-        if (str == this.R && this.S == i) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        z2b z2bVar = this.a;
+        jia jiaVar = z2bVar.q0;
+        z2bVar.A0 = z2bVar.z0;
+        z2bVar.d(z2bVar.c0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = z2bVar.e;
+        int i = 2 - z2bVar.z0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) z2bVar.e0.f;
+        t7b.f1(z2bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - z2bVar.z0].document, ru7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) z2bVar.f0.f;
+        if (stargiftattributepattern != null) {
+            pm l = pm.l(djc.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(dy3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) i61.b(fc.J0(i), a0bVar != null ? new qz8(this, a0bVar, i, (byte) 16) : null, this.Q, null));
-        setText(spannableStringBuilder);
-        this.R = str;
-        this.S = i;
+        am.r(jiaVar);
+        am.g3(jiaVar, 2500L);
     }
 }

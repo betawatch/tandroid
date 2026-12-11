@@ -1,16 +1,65 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class ujb extends kn2 {
-    public final /* synthetic */ gkb y0;
+public final class ujb extends wjb {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ujb(gkb gkbVar, Activity activity, bn0 bn0Var, FrameLayout frameLayout, g83 g83Var) {
-        super(activity, bn0Var, frameLayout, g83Var);
-        this.y0 = gkbVar;
+    public /* synthetic */ ujb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
+    }
+
+    @Override // wjb
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                dy8 dy8Var = (dy8) obj;
+                dy8Var.R = false;
+                dy8Var.invalidate();
+                break;
+            case 1:
+                zd8 w = ((ukb) obj).w();
+                if (w != null) {
+                    w.W(true);
+                    break;
+                }
+                break;
+            default:
+                lf0 lf0Var = (lf0) obj;
+                lf0Var.post(new lab((Object) lf0Var, (byte) 20));
+                break;
+        }
+    }
+
+    @Override // wjb
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                dy8 dy8Var = (dy8) obj;
+                dy8Var.R = true;
+                dy8Var.invalidate();
+                break;
+            case 1:
+                zd8 w = ((ukb) obj).w();
+                if (w != null) {
+                    w.W(false);
+                }
+                fd8 fd8Var = this.f;
+                if (fd8Var != null) {
+                    fd8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                ((lf0) obj).setVisibility(0);
+                break;
+        }
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class e90 extends wk {
+public final class e90 extends vk {
     public final Integer a;
     public final String b;
     public final String c;
@@ -35,42 +35,42 @@ public final class e90 extends wk {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof wk)) {
+        if (!(obj instanceof vk)) {
             return false;
         }
-        wk wkVar = (wk) obj;
-        if (!this.a.equals(((e90) wkVar).a)) {
+        vk vkVar = (vk) obj;
+        if (!this.a.equals(((e90) vkVar).a)) {
             return false;
         }
-        if (!this.b.equals(((e90) wkVar).b)) {
+        if (!this.b.equals(((e90) vkVar).b)) {
             return false;
         }
-        if (!this.c.equals(((e90) wkVar).c)) {
+        if (!this.c.equals(((e90) vkVar).c)) {
             return false;
         }
-        if (!this.d.equals(((e90) wkVar).d)) {
+        if (!this.d.equals(((e90) vkVar).d)) {
             return false;
         }
-        if (!this.e.equals(((e90) wkVar).e)) {
+        if (!this.e.equals(((e90) vkVar).e)) {
             return false;
         }
-        if (!this.f.equals(((e90) wkVar).f)) {
+        if (!this.f.equals(((e90) vkVar).f)) {
             return false;
         }
-        if (!this.g.equals(((e90) wkVar).g)) {
+        if (!this.g.equals(((e90) vkVar).g)) {
             return false;
         }
-        if (!this.h.equals(((e90) wkVar).h)) {
+        if (!this.h.equals(((e90) vkVar).h)) {
             return false;
         }
-        if (!this.i.equals(((e90) wkVar).i)) {
+        if (!this.i.equals(((e90) vkVar).i)) {
             return false;
         }
-        if (!this.j.equals(((e90) wkVar).j)) {
+        if (!this.j.equals(((e90) vkVar).j)) {
             return false;
         }
-        if (this.k.equals(((e90) wkVar).k)) {
-            return this.l.equals(((e90) wkVar).l);
+        if (this.k.equals(((e90) vkVar).k)) {
+            return this.l.equals(((e90) vkVar).l);
         }
         return false;
     }
@@ -103,6 +103,6 @@ public final class e90 extends wk {
         sb.append(", mccMnc=");
         sb.append(this.k);
         sb.append(", applicationBuild=");
-        return k10.k(sb, this.l, "}");
+        return j10.k(sb, this.l, "}");
     }
 }

@@ -16,7 +16,7 @@ import org.telegram.messenger.voip.VoipAudioManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jb5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -51,12 +51,12 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                 break;
             case 1:
                 xe5Var.X2.p();
-                xe5Var.X1.t0(new fxa());
+                xe5Var.X1.t0(new zwa());
                 xe5Var.dismiss();
                 break;
             case 2:
-                ue2 ue2Var = xe5Var.P2;
-                if (ue2Var != null && ue2Var.w) {
+                te2 te2Var = xe5Var.P2;
+                if (te2Var != null && te2Var.w) {
                     xe5Var.w1(xe5Var.D1.getTitleTextView());
                     break;
                 }
@@ -74,7 +74,7 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                 Editable text = xe5Var.w1.getText();
                 TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
                 tL_textWithEntities.text = text.toString();
-                tL_textWithEntities.entities = dy6.d0(xe5Var.a).Y(new CharSequence[]{text}, true, true);
+                tL_textWithEntities.entities = rx6.d0(xe5Var.a).Y(new CharSequence[]{text}, true, true);
                 xe5Var.o1(tL_textWithEntities);
                 break;
             case 5:
@@ -83,20 +83,20 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                     xe5Var.F1.A0(0, A0, null);
                 }
                 dd5 dd5Var2 = xe5Var.w1;
-                rw3 rw3Var = dd5Var2.a;
-                rw3Var.requestFocus();
-                ww3 ww3Var = dd5Var2.Q;
-                if (ww3Var != null) {
-                    ((f32) ((oo6) ww3Var).a).w(rw3Var);
+                pw3 pw3Var = dd5Var2.a;
+                pw3Var.requestFocus();
+                uw3 uw3Var = dd5Var2.Q;
+                if (uw3Var != null) {
+                    ((b32) ((xhd) uw3Var).a).w(pw3Var);
                     break;
                 } else {
-                    bm.H3(rw3Var);
+                    am.H3(pw3Var);
                     break;
                 }
                 break;
             case 6:
-                ue2 ue2Var2 = xe5Var.P2;
-                if (ue2Var2 != null && !ue2Var2.k()) {
+                te2 te2Var2 = xe5Var.P2;
+                if (te2Var2 != null && !te2Var2.k()) {
                     if (VoIPService.getSharedInstance() != null) {
                         VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(xe5Var.getContext(), false);
                         break;
@@ -107,46 +107,46 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                 }
                 break;
             case 7:
-                ue2 ue2Var3 = xe5Var.P2;
-                if (ue2Var3 != null && ue2Var3.w) {
+                te2 te2Var3 = xe5Var.P2;
+                if (te2Var3 != null && te2Var3.w) {
                     xe5Var.w1(xe5Var.D1.getTitleTextView());
                     break;
                 }
                 break;
             case 8:
-                ue2 ue2Var4 = xe5Var.P2;
-                if (ue2Var4 != null && ue2Var4.w) {
+                te2 te2Var4 = xe5Var.P2;
+                if (te2Var4 != null && te2Var4.w) {
                     xe5Var.w1(xe5Var.D1.getTitleTextView());
                     break;
                 }
                 break;
             case 9:
                 ArrayList arrayList = xe5Var.N3;
-                ia9 ia9Var = xe5Var.s4;
+                z99 z99Var = xe5Var.s4;
                 tc5 tc5Var = xe5Var.P3;
-                qw3 qw3Var = tc5Var.i0;
+                ow3 ow3Var = tc5Var.i0;
                 if (tc5Var.h0) {
-                    bm.r(qw3Var);
+                    am.r(ow3Var);
                 }
-                bm.g3(qw3Var, 3000L);
+                am.g3(ow3Var, 3000L);
                 tc5Var.h0 = true;
                 VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                 if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
                     sharedInstance2.switchCamera();
                     if (xe5Var.t4 == 18) {
                         xe5Var.t4 = (byte) 39;
-                        ia9Var.L(39);
-                        ia9Var.start();
+                        z99Var.L(39);
+                        z99Var.start();
                     } else {
-                        ia9Var.J(0, false, false);
+                        z99Var.J(0, false, false);
                         xe5Var.t4 = (byte) 18;
-                        ia9Var.L(18);
-                        ia9Var.start();
+                        z99Var.L(18);
+                        z99Var.start();
                     }
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         yf5 yf5Var = (yf5) arrayList.get(i2);
-                        ve2 ve2Var = yf5Var.x;
-                        if (ve2Var.a.self && !ve2Var.b) {
+                        ue2 ue2Var = yf5Var.x;
+                        if (ue2Var.a.self && !ue2Var.b) {
                             uf5 uf5Var = yf5Var.a;
                             if (yf5Var.H0 == null) {
                                 yf5Var.I0 = false;
@@ -175,7 +175,7 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                                 ofFloat.addUpdateListener(new sf5(yf5Var, (byte) 1));
                                 yf5Var.H0.addListener(new wf5(yf5Var, (byte) 2));
                                 yf5Var.H0.setDuration(400L);
-                                yf5Var.H0.setInterpolator(t63.f);
+                                yf5Var.H0.setInterpolator(r63.f);
                                 yf5Var.H0.start();
                             }
                         }
@@ -195,28 +195,28 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                 xe5Var.j5 = Integer.valueOf(i);
                 xe5Var.G1(true, true);
                 xe5Var.j5 = null;
-                bm.f3(new rx1(xe5Var, i, b2));
+                am.f3(new nx1(xe5Var, i, b2));
                 break;
             case 11:
                 t7 t7Var = xe5Var.X2;
                 c8 c8Var = xe5Var.l3;
                 c8 c8Var2 = xe5Var.m3;
                 c8 c8Var3 = xe5Var.c3;
-                ue2 ue2Var5 = xe5Var.P2;
-                if (ue2Var5 != null && !xe5Var.P3.b) {
-                    if (ue2Var5.b.join_muted) {
-                        int i3 = nwb.Wg;
-                        c8Var.d(nwb.x0(null, i3, false), nwb.x0(null, i3, false));
+                te2 te2Var5 = xe5Var.P2;
+                if (te2Var5 != null && !xe5Var.P3.b) {
+                    if (te2Var5.b.join_muted) {
+                        int i3 = jwb.Wg;
+                        c8Var.d(jwb.x0(null, i3, false), jwb.x0(null, i3, false));
                         c8Var.setChecked(false);
-                        int i4 = nwb.lh;
-                        c8Var2.d(nwb.x0(null, i4, false), nwb.x0(null, i4, false));
+                        int i4 = jwb.lh;
+                        c8Var2.d(jwb.x0(null, i4, false), jwb.x0(null, i4, false));
                         c8Var2.setChecked(true);
                     } else {
-                        int i5 = nwb.lh;
-                        c8Var.d(nwb.x0(null, i5, false), nwb.x0(null, i5, false));
+                        int i5 = jwb.lh;
+                        c8Var.d(jwb.x0(null, i5, false), jwb.x0(null, i5, false));
                         c8Var.setChecked(true);
-                        int i6 = nwb.Wg;
-                        c8Var2.d(nwb.x0(null, i6, false), nwb.x0(null, i6, false));
+                        int i6 = jwb.Wg;
+                        c8Var2.d(jwb.x0(null, i6, false), jwb.x0(null, i6, false));
                         c8Var2.setChecked(false);
                     }
                     xe5Var.a2 = false;
@@ -226,7 +226,7 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                         int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
                         if (currentAudioRoute == 2) {
                             c8Var3.setIcon(R.drawable.msg_voice_bluetooth);
-                            c8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : kh6.M0(2131743088, null));
+                            c8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : jh6.M0(2131743074, null));
                         } else {
                             int i7 = R.drawable.msg_voice_phone;
                             if (currentAudioRoute == 0) {
@@ -234,14 +234,14 @@ public final /* synthetic */ class jb5 implements View.OnClickListener {
                                     i7 = R.drawable.msg_voice_headphones;
                                 }
                                 c8Var3.setIcon(i7);
-                                c8Var3.setSubtext(kh6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743086 : 2131743085, null));
+                                c8Var3.setSubtext(jh6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743072 : 2131743071, null));
                             } else if (currentAudioRoute == 1) {
                                 if (VoipAudioManager.get().isSpeakerphoneOn()) {
                                     c8Var3.setIcon(R.drawable.msg_voice_speaker);
-                                    c8Var3.setSubtext(kh6.M0(2131743084, null));
+                                    c8Var3.setSubtext(jh6.M0(2131743070, null));
                                 } else {
                                     c8Var3.setIcon(R.drawable.msg_voice_phone);
-                                    c8Var3.setSubtext(kh6.M0(2131743085, null));
+                                    c8Var3.setSubtext(jh6.M0(2131743071, null));
                                 }
                             }
                         }

@@ -1,80 +1,139 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class mtb extends FrameLayout {
-    public static Paint d;
-    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
-    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+public class mtb extends FrameLayout {
     public final TextView a;
-    public boolean b;
-    public int c;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public boolean e;
 
-    public mtb(Context context, iwb iwbVar) {
+    public mtb(Context context) {
         super(context);
-        if (d == null) {
-            d = new Paint(1);
-        }
         TextView textView = new TextView(context);
         this.a = textView;
-        lxb.X(textView, nwb.G6, iwbVar);
-        js8.w(textView, 1, 16.0f, 1, 1);
+        hxb.X(textView, jwb.G6, null);
+        zr8.w(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
-        textView.setGravity((kh6.a0 ? 5 : 3) | 16);
-        addView(textView, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((jh6.a0 ? 5 : 3) | 16);
+        addView(textView, b1f.d(-2, -2.0f, (jh6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        hxb.X(textView2, jwb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(jh6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        addView(textView2, b1f.d(-2, -2.0f, (jh6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        hxb.s(imageView, jwb.m6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setVisibility(8);
+        addView(imageView, b1f.d(52, 52.0f, (jh6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        setEnabled(z);
-        TextView textView = this.a;
-        if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            setAlpha(z ? 1.0f : 0.5f);
-        } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(this, (Property<mtb, Float>) property, z ? 1.0f : 0.5f));
-        }
-    }
-
-    public final void b(int i, String str, boolean z) {
+    public final void a(String str, String str2, boolean z) {
         this.a.setText(str);
-        this.b = z;
-        this.c = i;
-        setWillNotDraw(!z && i == 0);
-        invalidate();
+        this.b.setText(str2);
+        this.d = z;
+        this.c.setVisibility(8);
+        setWillNotDraw(!z);
+    }
+
+    public final void b(int i, String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        textView.setPadding(jh6.a0 ? 0 : am.M(50.0f), 0, jh6.a0 ? am.M(50.0f) : 0, 0);
+        textView2.setPadding(jh6.a0 ? 0 : am.M(50.0f), 0, jh6.a0 ? am.M(50.0f) : 0, this.e ? am.M(12.0f) : 0);
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    public TextView getTextView() {
+        return this.a;
+    }
+
+    public TextView getValueTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.b) {
-            canvas2 = canvas;
-            canvas2.drawLine(kh6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
+        float M;
+        int i;
+        if (!this.d || jwb.j0 == null) {
+            return;
+        }
+        boolean z = jh6.a0;
+        ImageView imageView = this.c;
+        if (z) {
+            M = 0.0f;
         } else {
-            canvas2 = canvas;
+            M = am.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
         }
-        int i = this.c;
-        if (i != 0) {
-            d.setColor(i);
-            canvas2.drawCircle(kh6.a0 ? bm.M(33.0f) : getMeasuredWidth() - bm.M(33.0f), getMeasuredHeight() / 2, bm.M(10.0f), d);
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (jh6.a0) {
+            i = am.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
+        } else {
+            i = 0;
         }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
+        if (this.e) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        }
+    }
+
+    public void setMultilineDetail(boolean z) {
+        this.e = z;
+        TextView textView = this.b;
+        if (z) {
+            textView.setLines(0);
+            textView.setMaxLines(0);
+            textView.setSingleLine(false);
+            textView.setPadding(0, 0, 0, am.M(12.0f));
+            return;
+        }
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setPadding(0, 0, 0, 0);
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

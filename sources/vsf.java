@@ -1,28 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class vsf {
-    public static tcf a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public static synchronized nsf a(bsf bsfVar) {
-        nsf nsfVar;
-        synchronized (vsf.class) {
-            tcf tcfVar = a;
-            if (tcfVar == null) {
-                tcfVar = new tcf((byte) 4);
-                a = tcfVar;
-            }
-            nsfVar = (nsf) tcfVar.c(bsfVar);
-        }
-        return nsfVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class vsf extends c4 {
+    public static final Parcelable.Creator<vsf> CREATOR = new ktf((byte) 5);
+    public final boolean a;
+
+    public vsf(boolean z) {
+        this.a = z;
     }
 
-    public static synchronized nsf b() {
-        nsf a2;
-        synchronized (vsf.class) {
-            a2 = a(new bsf());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return a2;
+        return (obj instanceof vsf) && this.a == ((vsf) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a ? 1 : 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

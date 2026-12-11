@@ -1,9 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public interface mxb {
-    void a(float f);
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-    void b();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class mxb {
+    public final String a;
+    public final String b;
+
+    public mxb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static boolean a(mxb mxbVar, mxb mxbVar2) {
+        if (mxbVar == mxbVar2) {
+            return true;
+        }
+        if (mxbVar == null || mxbVar2 == null) {
+            return false;
+        }
+        return mxbVar.equals(mxbVar2);
+    }
+
+    public static mxb c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new mxb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+        }
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            return new mxb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+        }
+        return null;
+    }
+
+    public static mxb d(String str) {
+        return new mxb(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mxb)) {
+            return false;
+        }
+        mxb mxbVar = (mxb) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = mxbVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, mxbVar.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
+    }
 }

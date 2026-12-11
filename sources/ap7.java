@@ -1,478 +1,296 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.view.KeyEvent;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicPlayerService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ap7 implements ax5 {
-    public static final yje j = new yje();
-    public final tz2 a;
-    public final File b;
-    public final uj1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final xp7 g;
-    public final gpb h;
-    public final gpb i;
+public final class ap7 extends j27 {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    public ap7(tz2 tz2Var, File file) {
-        tz2Var.getClass();
-        this.a = tz2Var;
-        this.b = file;
-        Object obj = dp7.b;
-        this.c = new uj1(new ja3(file, null, (byte) 1), g54.a, -2, g21.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new xp7();
-        this.h = new gpb(new xo7(this, (byte) 1));
-        this.i = new gpb(new xo7(this, (byte) 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ap7(Object obj, byte b) {
+        super((byte) 1);
+        this.g = b;
+        this.h = obj;
     }
 
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                vg.f(file, "Unable to create parent directories of ");
-                return;
-            }
-        }
-        if (file.exists()) {
-            return;
-        }
-        file.createNewFile();
-    }
-
-    @Override // ax5
-    public final Object a(wa3 wa3Var) {
-        if (this.i.b == dl5.d) {
-            return x3e.c(this.a, new wo7(this, null, (byte) 1), wa3Var);
-        }
-        return new Integer(cna.b.nativeIncrementAndGetCounterValue(((cna) this.i.getValue()).a));
-    }
-
-    @Override // ax5
-    public final Object b(gz2 gz2Var) {
-        if (this.i.b == dl5.d) {
-            return x3e.c(this.a, new wo7(this, null, (byte) 0), gz2Var);
-        }
-        return new Integer(cna.b.nativeGetCounterValue(((cna) this.i.getValue()).a));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
-    
-        if (r10.d(r0) != r6) goto L26;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r8v21, types: [vp7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [fv4, java.io.Closeable, java.lang.Object] */
-    @Override // ax5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(fv4 fv4Var, gz2 gz2Var) {
-        yo7 yo7Var;
-        Object obj;
-        int i;
-        c03 c03Var;
-        xp7 xp7Var;
-        fv4 fv4Var2;
-        Throwable th;
-        Object h;
-        vp7 vp7Var;
-        fv4 fv4Var3;
-        Closeable closeable;
-        FileLock fileLock;
-        FileLock fileLock2;
-        Object invoke;
-        vp7 vp7Var2;
-        try {
-            try {
-                try {
-                    if (gz2Var instanceof yo7) {
-                        yo7Var = (yo7) gz2Var;
-                        int i2 = yo7Var.f;
-                        if ((i2 & TLObject.FLAG_31) != 0) {
-                            yo7Var.f = i2 - TLObject.FLAG_31;
-                            obj = yo7Var.d;
-                            i = yo7Var.f;
-                            c03Var = c03.a;
-                            if (i != 0) {
-                                f7f.b(obj);
-                                yo7Var.a = this;
-                                yo7Var.b = fv4Var;
-                                xp7Var = this.g;
-                                yo7Var.c = xp7Var;
-                                yo7Var.f = 1;
-                                fv4Var2 = fv4Var;
-                            } else {
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        if (i != 3) {
-                                            bqb.d("call to 'resume' before 'invoke' with coroutine");
-                                            return null;
-                                        }
-                                        fileLock = (FileLock) yo7Var.c;
-                                        closeable = (Closeable) yo7Var.b;
-                                        vp7Var2 = (vp7) yo7Var.a;
-                                        try {
-                                            f7f.b(obj);
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            try {
-                                                m5e.a(closeable, null);
-                                                ((xp7) vp7Var2).f(null);
-                                                return obj;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                obj = vp7Var2;
-                                                ((xp7) obj).f(null);
-                                                throw th;
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            if (fileLock != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    }
-                                    closeable = (Closeable) yo7Var.c;
-                                    vp7Var = (vp7) yo7Var.b;
-                                    fv4Var3 = (fv4) yo7Var.a;
-                                    try {
-                                        f7f.b(obj);
-                                        fileLock2 = (FileLock) obj;
-                                        try {
-                                            yo7Var.a = vp7Var;
-                                            yo7Var.b = closeable;
-                                            yo7Var.c = fileLock2;
-                                            yo7Var.f = 3;
-                                            invoke = fv4Var3.invoke(yo7Var);
-                                            if (invoke != c03Var) {
-                                                vp7Var2 = vp7Var;
-                                                fileLock = fileLock2;
-                                                obj = invoke;
-                                                if (fileLock != null) {
-                                                }
-                                                m5e.a(closeable, null);
-                                                ((xp7) vp7Var2).f(null);
-                                                return obj;
-                                            }
-                                            return c03Var;
-                                        } catch (Throwable th4) {
-                                            fileLock = fileLock2;
-                                            th = th4;
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        fileLock = null;
-                                        if (fileLock != null) {
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                ?? r8 = (vp7) yo7Var.c;
-                                fv4 fv4Var4 = (fv4) yo7Var.b;
-                                ap7 ap7Var = (ap7) yo7Var.a;
-                                f7f.b(obj);
-                                xp7Var = r8;
-                                this = ap7Var;
-                                fv4Var2 = fv4Var4;
-                            }
-                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            yje yjeVar = j;
-                            yo7Var.a = fv4Var2;
-                            yo7Var.b = xp7Var;
-                            yo7Var.c = fileOutputStream;
-                            yo7Var.f = 2;
-                            h = yjeVar.h(fileOutputStream, yo7Var);
-                            if (h != c03Var) {
-                                xp7 xp7Var2 = xp7Var;
-                                obj = h;
-                                vp7Var = xp7Var2;
-                                fv4Var3 = fv4Var2;
-                                closeable = fileOutputStream;
-                                fileLock2 = (FileLock) obj;
-                                yo7Var.a = vp7Var;
-                                yo7Var.b = closeable;
-                                yo7Var.c = fileLock2;
-                                yo7Var.f = 3;
-                                invoke = fv4Var3.invoke(yo7Var);
-                                if (invoke != c03Var) {
-                                }
-                            }
-                            return c03Var;
-                        }
-                    }
-                    yje yjeVar2 = j;
-                    yo7Var.a = fv4Var2;
-                    yo7Var.b = xp7Var;
-                    yo7Var.c = fileOutputStream;
-                    yo7Var.f = 2;
-                    h = yjeVar2.h(fileOutputStream, yo7Var);
-                    if (h != c03Var) {
-                    }
-                    return c03Var;
-                } catch (Throwable th6) {
-                    th = th6;
-                    fileLock = null;
-                    if (fileLock != null) {
-                    }
-                    throw th;
+    @Override // j27
+    public final void G(long j) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null) {
+                    MediaController.y().g0(ca7Var, (j / 1000) / ((float) ca7Var.M0()));
+                    boolean z = MusicPlayerService.s;
+                    ((MusicPlayerService) obj).f(j);
+                    break;
                 }
-                if (i != 0) {
+                break;
+            default:
+                xtf.v.b("onSeekTo %d", Long.valueOf(j));
+                ph9 ph9Var = ((xtf) obj).n;
+                if (ph9Var != null) {
+                    ph9Var.q(new y17(j));
+                    break;
                 }
-                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
-            } catch (Throwable th7) {
-                th = th7;
-            }
-        } catch (Throwable th8) {
-            obj = yo7Var;
-            try {
-                throw th8;
-            } catch (Throwable th9) {
-                m5e.a(fv4Var, th8);
-                throw th9;
-            }
+                break;
         }
-        yo7Var = new yo7(this, gz2Var);
-        obj = yo7Var.d;
-        i = yo7Var.f;
-        c03Var = c03.a;
     }
 
-    @Override // ax5
-    public final wp4 d() {
-        return this.c;
+    @Override // j27
+    public final void M(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                uma.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+                MusicPlayerService.g();
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null) {
+                    musicPlayerService.a(ca7Var, false);
+                    break;
+                }
+                break;
+            default:
+                super.M(i);
+                break;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [tv4] */
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, zo7] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [xp7] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // ax5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(tv4 tv4Var, gz2 gz2Var) {
-        ?? r3;
-        ?? r4;
-        ?? r1;
-        xp7 xp7Var;
-        FileLock fileLock;
-        FileLock fileLock2;
-        FileInputStream fileInputStream;
-        boolean z;
-        try {
-            if (gz2Var instanceof zo7) {
-                zo7 zo7Var = (zo7) gz2Var;
-                int i = zo7Var.h;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    zo7Var.h = i - TLObject.FLAG_31;
-                    r3 = zo7Var;
-                    Object obj = r3.e;
-                    r4 = r3.h;
-                    if (r4 == 0) {
-                        if (r4 == 1) {
-                            r1 = r3.d;
-                            xp7Var = r3.a;
-                            try {
-                                f7f.b(obj);
-                                z = r1;
-                                if (z) {
-                                    xp7Var.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (r1 != 0) {
-                                }
-                                throw th;
-                            }
-                        }
-                        if (r4 != 2) {
-                            bqb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z2 = r3.d;
-                        fileLock2 = r3.c;
-                        fileInputStream = r3.b;
-                        xp7 xp7Var2 = r3.a;
-                        try {
-                            f7f.b(obj);
-                            r1 = z2;
-                            r3 = xp7Var2;
-                            if (fileLock2 != null) {
-                                fileLock2.release();
-                            }
-                            try {
-                                m5e.a(fileInputStream, null);
-                                if (r1 != 0) {
-                                    r3.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                xp7Var = r3;
-                                if (r1 != 0) {
-                                    xp7Var.f(null);
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (fileLock2 != null) {
-                            }
-                            throw th;
-                        }
+    @Override // j27
+    public final void P(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                if (i == 1 || i == 2) {
+                    if (!uma.I0) {
+                        MediaController.y().k0(2);
                     }
-                    f7f.b(obj);
-                    xp7 xp7Var3 = this.g;
-                    boolean e = xp7Var3.e();
-                    c03 c03Var = c03.a;
-                    try {
-                        if (e) {
-                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
-                            try {
-                                try {
-                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    fileLock2 = null;
-                                    if (fileLock2 != null) {
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e2) {
-                                String message = e2.getMessage();
-                                if (message != null) {
-                                    String str = this.f;
-                                    str.getClass();
-                                    if (message.startsWith(str)) {
-                                        fileLock = null;
-                                    }
-                                }
-                                String message2 = e2.getMessage();
-                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
-                                    throw e2;
-                                }
-                                fileLock = null;
-                            }
-                            try {
-                                Boolean valueOf = Boolean.valueOf(fileLock != null);
-                                r3.a = xp7Var3;
-                                r3.b = fileInputStream2;
-                                r3.c = fileLock;
-                                r3.d = e;
-                                r3.h = 2;
-                                obj = tv4Var.invoke(valueOf, r3);
-                                if (obj != c03Var) {
-                                    fileLock2 = fileLock;
-                                    r3 = xp7Var3;
-                                    r1 = e;
-                                    fileInputStream = fileInputStream2;
-                                    if (fileLock2 != null) {
-                                    }
-                                    m5e.a(fileInputStream, null);
-                                    if (r1 != 0) {
-                                    }
-                                    return obj;
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                fileLock2 = fileLock;
-                                if (fileLock2 != null) {
-                                    fileLock2.release();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            Boolean bool = Boolean.FALSE;
-                            r3.a = xp7Var3;
-                            r3.d = e;
-                            r3.h = 1;
-                            obj = tv4Var.invoke(bool, r3);
-                            if (obj != c03Var) {
-                                xp7Var = xp7Var3;
-                                z = e;
-                                if (z) {
-                                }
-                                return obj;
-                            }
-                        }
-                        return c03Var;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        xp7Var = xp7Var3;
-                        r1 = e;
-                        if (r1 != 0) {
-                        }
-                        throw th;
+                } else if (uma.I0) {
+                    MediaController.y().k0(0);
+                }
+                x27 x27Var = MusicPlayerService.w;
+                if (x27Var != null) {
+                    x27Var.u0(uma.I0 ? 1 : 0);
+                }
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null) {
+                    musicPlayerService.a(ca7Var, false);
+                    break;
+                }
+                break;
+            default:
+                super.P(i);
+                break;
+        }
+    }
+
+    @Override // j27
+    public final void S() {
+        switch (this.g) {
+            case 0:
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null && ca7Var.J3()) {
+                    MediaController.y().T(false);
+                    break;
+                }
+                break;
+            default:
+                xtf.v.b("onSkipToNext", new Object[0]);
+                ph9 ph9Var = ((xtf) this.h).n;
+                if (ph9Var != null) {
+                    f5f.e("Must be called from the main thread.");
+                    if (!ph9Var.w()) {
+                        ph9.t();
+                        break;
+                    } else {
+                        ph9.x(new njd(ph9Var, (byte) 2));
+                        break;
                     }
                 }
-            }
-            if (r4 == 0) {
-            }
-        } catch (Throwable th7) {
-            try {
-                throw th7;
-            } catch (Throwable th8) {
-                try {
-                    m5e.a(r4, th7);
-                    throw th8;
-                } catch (Throwable th9) {
-                    th = th9;
-                    r1 = this;
-                    xp7Var = r3;
-                    if (r1 != 0) {
-                    }
-                    throw th;
-                }
-            }
+                break;
         }
-        r3 = new zo7(this, gz2Var);
-        Object obj2 = r3.e;
-        r4 = r3.h;
+    }
+
+    @Override // j27
+    public final void V() {
+        switch (this.g) {
+            case 0:
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null && ca7Var.J3()) {
+                    MediaController.y().U();
+                    break;
+                }
+                break;
+            default:
+                xtf.v.b("onSkipToPrevious", new Object[0]);
+                ph9 ph9Var = ((xtf) this.h).n;
+                if (ph9Var != null) {
+                    f5f.e("Must be called from the main thread.");
+                    if (!ph9Var.w()) {
+                        ph9.t();
+                        break;
+                    } else {
+                        ph9.x(new njd(ph9Var, (byte) 1));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // j27
+    public final void f(String str) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
+                    uma.D((uma.N0 + 1) % 3);
+                    MusicPlayerService.g();
+                    p30 p30Var = p30.O2;
+                    if (p30Var != null) {
+                        p30Var.S0();
+                    }
+                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+                    if (uma.I0) {
+                        MediaController.y().k0(0);
+                    } else {
+                        MediaController.y().k0(2);
+                    }
+                    x27 x27Var = MusicPlayerService.w;
+                    if (x27Var != null) {
+                        x27Var.u0(uma.I0 ? 1 : 0);
+                    }
+                    p30 p30Var2 = p30.O2;
+                    if (p30Var2 != null) {
+                        p30Var2.S0();
+                    }
+                }
+                ca7 ca7Var = MediaController.y().v0;
+                if (ca7Var != null) {
+                    boolean z = MusicPlayerService.s;
+                    musicPlayerService.a(ca7Var, false);
+                    break;
+                }
+                break;
+            default:
+                xtf xtfVar = (xtf) obj;
+                xtf.v.b("onCustomAction with action = %s", str);
+                switch (str.hashCode()) {
+                    case -1699820260:
+                        if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
+                            long j = -xtfVar.e.c;
+                            ph9 ph9Var = xtfVar.n;
+                            if (ph9Var != null) {
+                                long min = Math.min(ph9Var.g(), Math.max(0L, ph9Var.a() + j));
+                                ph9 ph9Var2 = xtfVar.n;
+                                if (ph9Var2 != null) {
+                                    ph9Var2.q(new y17(min));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    case -668151673:
+                        if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
+                            tha thaVar = xtfVar.d;
+                            if (thaVar != null) {
+                                thaVar.b(true);
+                                break;
+                            }
+                        }
+                        break;
+                    case -124479363:
+                        if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
+                            tha thaVar2 = xtfVar.d;
+                            if (thaVar2 != null) {
+                                thaVar2.b(false);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1362116196:
+                        if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
+                            long j2 = xtfVar.e.c;
+                            ph9 ph9Var3 = xtfVar.n;
+                            if (ph9Var3 != null) {
+                                long min2 = Math.min(ph9Var3.g(), Math.max(0L, ph9Var3.a() + j2));
+                                ph9 ph9Var4 = xtfVar.n;
+                                if (ph9Var4 != null) {
+                                    ph9Var4.q(new y17(min2));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                }
+                Intent intent = new Intent(str);
+                intent.setComponent(xtfVar.g);
+                xtfVar.a.sendBroadcast(intent);
+                break;
+        }
+    }
+
+    @Override // j27
+    public final boolean i(Intent intent) {
+        ph9 ph9Var;
+        switch (this.g) {
+            case 1:
+                xtf.v.b("onMediaButtonEvent", new Object[0]);
+                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
+                if (keyEvent == null) {
+                    return true;
+                }
+                if ((keyEvent.getKeyCode() != 127 && keyEvent.getKeyCode() != 126) || (ph9Var = ((xtf) this.h).n) == null) {
+                    return true;
+                }
+                ph9Var.r();
+                return true;
+            default:
+                return super.i(intent);
+        }
+    }
+
+    @Override // j27
+    public final void k() {
+        switch (this.g) {
+            case 0:
+                MediaController.y().Q(MediaController.y().v0, true);
+                break;
+            default:
+                xtf.v.b("onPause", new Object[0]);
+                ph9 ph9Var = ((xtf) this.h).n;
+                if (ph9Var != null) {
+                    ph9Var.r();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // j27
+    public final void n() {
+        switch (this.g) {
+            case 0:
+                MediaController.y().R(MediaController.y().v0);
+                break;
+            default:
+                xtf.v.b("onPlay", new Object[0]);
+                ph9 ph9Var = ((xtf) this.h).n;
+                if (ph9Var != null) {
+                    ph9Var.r();
+                    break;
+                }
+                break;
+        }
     }
 }

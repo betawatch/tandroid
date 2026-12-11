@@ -1,23 +1,19 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class b2e {
-    public static boolean a(File file) {
-        if (!file.isDirectory()) {
-            file.delete();
-            return true;
+public final class b2e implements fy7 {
+    public static final b2e a = new b2e();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        File[] listFiles = file.listFiles();
-        if (listFiles == null) {
-            return false;
-        }
-        boolean z = true;
-        for (File file2 : listFiles) {
-            z = a(file2) && z;
-        }
-        return z;
+        throw null;
     }
 }

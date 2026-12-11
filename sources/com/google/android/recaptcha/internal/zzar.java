@@ -1,19 +1,19 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public interface zzar {
     int zza();
 
-    Object zzc(String str, gz2 gz2Var);
+    Object zzc(String str, dz2 dz2Var);
 
-    Object zzd(zzxp zzxpVar, gz2 gz2Var);
+    Object zzd(zzxp zzxpVar, dz2 dz2Var);
 
-    Object zze(String str, gz2 gz2Var);
+    Object zze(String str, dz2 dz2Var);
 
-    Object zzf(zzxp zzxpVar, gz2 gz2Var);
+    Object zzf(zzxp zzxpVar, dz2 dz2Var);
 
-    Object zzg(Exception exc, gz2 gz2Var);
+    Object zzg(Exception exc, dz2 dz2Var);
 
     void zzh(zzyg zzygVar);
 

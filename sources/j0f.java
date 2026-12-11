@@ -1,116 +1,66 @@
 // default package
 
-import android.app.ActionBar;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class j0f {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+public abstract class j0f extends scd implements IInterface {
+    public final int b;
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:62:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(f36 f36Var, View view, Window.Callback callback, KeyEvent keyEvent) {
-        DialogInterface.OnKeyListener onKeyListener;
-        Window window;
-        boolean z = false;
-        if (f36Var != null) {
-            if (Build.VERSION.SDK_INT >= 28) {
-                return f36Var.i(keyEvent);
-            }
-            if (callback instanceof Activity) {
-                Activity activity = (Activity) callback;
-                activity.onUserInteraction();
-                Window window2 = activity.getWindow();
-                if (window2.hasFeature(8)) {
-                    ActionBar actionBar = activity.getActionBar();
-                    if (keyEvent.getKeyCode() == 82 && actionBar != null) {
-                        if (!a) {
-                            try {
-                                b = actionBar.getClass().getMethod("onMenuKeyEvent", KeyEvent.class);
-                            } catch (NoSuchMethodException unused) {
-                            }
-                            a = true;
-                        }
-                        Method method = b;
-                        if (method != null) {
-                            try {
-                                Object invoke = method.invoke(actionBar, keyEvent);
-                                if (invoke != null) {
-                                    z = ((Boolean) invoke).booleanValue();
-                                }
-                            } catch (IllegalAccessException | InvocationTargetException unused2) {
-                            }
-                        }
-                        if (z) {
-                            return true;
-                        }
-                    }
+    public j0f(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        f5f.b(bArr.length == 25);
+        this.b = Arrays.hashCode(bArr);
+    }
+
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            k47.b(e);
+            return null;
+        }
+    }
+
+    public abstract byte[] T();
+
+    @Override // scd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            hy7 hy7Var = new hy7(T());
+            parcel2.writeNoException();
+            cud.b(parcel2, hy7Var);
+            return true;
+        }
+        if (i != 2) {
+            return false;
+        }
+        parcel2.writeNoException();
+        parcel2.writeInt(this.b);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof j0f) {
+            try {
+                j0f j0fVar = (j0f) obj;
+                if (j0fVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) hy7.U(new hy7(j0fVar.T())));
                 }
-                if (window2.superDispatchKeyEvent(keyEvent)) {
-                    return true;
-                }
-                View decorView = window2.getDecorView();
-                if (aqc.c(decorView, keyEvent)) {
-                    return true;
-                }
-                return keyEvent.dispatch(activity, decorView != null ? decorView.getKeyDispatcherState() : null, activity);
-            }
-            if (callback instanceof Dialog) {
-                Dialog dialog = (Dialog) callback;
-                if (!c) {
-                    try {
-                        Field declaredField = Dialog.class.getDeclaredField("mOnKeyListener");
-                        d = declaredField;
-                        declaredField.setAccessible(true);
-                    } catch (NoSuchFieldException unused3) {
-                    }
-                    c = true;
-                }
-                Field field = d;
-                if (field != null) {
-                    try {
-                        onKeyListener = (DialogInterface.OnKeyListener) field.get(dialog);
-                    } catch (IllegalAccessException unused4) {
-                    }
-                    if (onKeyListener == null && onKeyListener.onKey(dialog, keyEvent.getKeyCode(), keyEvent)) {
-                        return true;
-                    }
-                    window = dialog.getWindow();
-                    if (!window.superDispatchKeyEvent(keyEvent)) {
-                        return true;
-                    }
-                    View decorView2 = window.getDecorView();
-                    if (aqc.c(decorView2, keyEvent)) {
-                        return true;
-                    }
-                    return keyEvent.dispatch(dialog, decorView2 != null ? decorView2.getKeyDispatcherState() : null, dialog);
-                }
-                onKeyListener = null;
-                if (onKeyListener == null) {
-                }
-                window = dialog.getWindow();
-                if (!window.superDispatchKeyEvent(keyEvent)) {
-                }
-            } else if ((view != null && aqc.c(view, keyEvent)) || f36Var.i(keyEvent)) {
-                return true;
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
             }
         }
         return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dif extends qsf {
+public final class dif extends isf {
     private static final dif zzb;
     private int zzd;
     private int zze;
     private int zzf;
     private int zzg;
-    private boolean zzh;
+    private int zzh;
 
     static {
         dif difVar = new dif();
         zzb = difVar;
-        qsf.e(dif.class, difVar);
+        isf.e(dif.class, difVar);
     }
 
     public static bif l() {
@@ -30,9 +30,9 @@ public final class dif extends qsf {
         difVar.zzg = i;
     }
 
-    public static /* synthetic */ void o(dif difVar, boolean z) {
+    public static /* synthetic */ void o(dif difVar, int i) {
         difVar.zzd |= 8;
-        difVar.zzh = z;
+        difVar.zzh = i;
     }
 
     public static /* synthetic */ void p(dif difVar, int i) {
@@ -40,14 +40,14 @@ public final class dif extends qsf {
         difVar.zzd |= 1;
     }
 
-    @Override // qsf
-    public final Object h(int i, qsf qsfVar) {
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new nuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", pl2.x, "zzf", "zzg", "zzh"});
+            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", cl5.x, "zzf", "zzg", "zzh"});
         }
         if (i2 == 3) {
             return new dif();

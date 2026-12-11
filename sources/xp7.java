@@ -1,107 +1,208 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-import sun.misc.Unsafe;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xp7 extends ica implements vp7 {
-    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(xp7.class, Object.class, "owner$volatile");
-    public static final /* synthetic */ long i = cy.a.objectFieldOffset(xp7.class.getDeclaredField("owner$volatile"));
-    private volatile /* synthetic */ Object owner$volatile = xod.a;
+public final class xp7 implements v63 {
+    public final /* synthetic */ byte a;
+    public final ArrayList b;
 
-    public final boolean c() {
-        return Math.max(cy.a.getIntVolatile(this, ica.e), 0) == 0;
-    }
-
-    public final Object d(gz2 gz2Var) {
-        boolean e = e();
-        whc whcVar = whc.a;
-        if (!e) {
-            gc1 a = o4e.a(ize.a(gz2Var));
-            try {
-                a(new wp7(this, a));
-                Object q = a.q();
-                c03 c03Var = c03.a;
-                if (q != c03Var) {
-                    q = whcVar;
+    public xp7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new ArrayList();
+                break;
+            case 3:
+                this.b = new ArrayList();
+                break;
+            default:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
                 }
-                if (q == c03Var) {
-                    return q;
-                }
-            } catch (Throwable th) {
-                a.z();
-                throw th;
-            }
-        }
-        return whcVar;
-    }
-
-    public final boolean e() {
-        xp7 xp7Var;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = ica.e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile > 1) {
-                while (true) {
-                    Unsafe unsafe2 = cy.a;
-                    long j2 = ica.e;
-                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
-                    if (intVolatile2 <= 1) {
-                        xp7Var = this;
-                        break;
-                    }
-                    xp7 xp7Var2 = this;
-                    xp7Var = xp7Var2;
-                    if (!unsafe2.compareAndSwapInt(xp7Var2, j2, intVolatile2, 1)) {
-                        this = xp7Var;
-                    }
-                }
-            } else {
-                xp7Var = this;
-                if (intVolatile <= 0) {
-                    return false;
-                }
-                if (unsafe.compareAndSwapInt(xp7Var, j, intVolatile, intVolatile - 1)) {
-                    unsafe.putObjectVolatile(xp7Var, i, (Object) null);
-                    return true;
-                }
-            }
-            this = xp7Var;
+                this.b = new ArrayList();
+                break;
         }
     }
 
-    public final void f(Object obj) {
-        while (this.c()) {
-            Unsafe unsafe = cy.a;
-            long j = i;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            sv2 sv2Var = xod.a;
-            if (objectVolatile != sv2Var) {
-                if (objectVolatile != obj && obj != null) {
-                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
+    @Override // v63
+    public final long a(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((w63) arrayList.get(0)).b) {
+            return ((w63) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((w63) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((w63) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((w63) eze.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // v63
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(w63 w63Var, long j) {
+        boolean z;
+        int size;
+        long j2 = w63Var.b;
+        g5f.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = w63Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                ArrayList arrayList = this.b;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((w63) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, w63Var);
+                        return z;
+                    }
+                    if (((w63) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
                 }
-                while (true) {
-                    Unsafe unsafe2 = cy.a;
-                    xp7 xp7Var = this;
-                    if (unsafe2.compareAndSwapObject(xp7Var, i, objectVolatile, sv2Var)) {
-                        xp7Var.b();
+                arrayList.add(0, w63Var);
+                return z;
+            }
+        }
+        z = false;
+        ArrayList arrayList2 = this.b;
+        while (size >= 0) {
+        }
+        arrayList2.add(0, w63Var);
+        return z;
+    }
+
+    @Override // v63
+    public final bu5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            zt5 zt5Var = bu5.b;
+            return dh9.e;
+        }
+        w63 w63Var = (w63) this.b.get(f - 1);
+        long j2 = w63Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return w63Var.a;
+        }
+        zt5 zt5Var2 = bu5.b;
+        return dh9.e;
+    }
+
+    @Override // v63
+    public final void clear() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (obj != null) {
+                        odc.d();
                         return;
-                    } else {
-                        if (unsafe2.getObjectVolatile(xp7Var, j) != objectVolatile) {
-                            this = xp7Var;
-                            break;
-                        }
-                        this = xp7Var;
                     }
+                    try {
+                        throw null;
+                        break;
+                    } catch (Exception e) {
+                        cq7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                    }
+                }
+                arrayList.clear();
+                return;
+            default:
+                arrayList.clear();
+                return;
+        }
+    }
+
+    @Override // v63
+    public final long d(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty() || j < ((w63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((w63) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                w63 w63Var = (w63) arrayList.get(i - 1);
+                long j3 = w63Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? w63Var.b : j3;
+            }
+        }
+        w63 w63Var2 = (w63) eze.b(arrayList);
+        long j4 = w63Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? w63Var2.b : j4;
+    }
+
+    @Override // v63
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        long j2 = ((w63) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return arrayList.size();
+            }
+            if (j < ((w63) arrayList.get(i)).b) {
+                return i;
+            }
+            i++;
+        }
+    }
+
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
+    }
+
+    public xp7(JSONArray jSONArray) {
+        this.a = (byte) 1;
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new mw8(optJSONObject));
                 }
             }
         }
-        bqb.d("This mutex is not locked");
-    }
-
-    public final String toString() {
-        return "Mutex@" + ub3.a(this) + "[isLocked=" + c() + ",owner=" + cy.a.getObjectVolatile(this, i) + ']';
+        this.b = arrayList;
     }
 }

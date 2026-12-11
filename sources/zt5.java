@@ -1,16 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zt5 extends ut5 {
-    @Override // vt5
-    public final vt5 a(Object obj) {
-        c(obj);
-        return this;
+public final class zt5 extends v2 {
+    public final bu5 d;
+
+    public zt5(bu5 bu5Var, int i) {
+        super(bu5Var.size(), i);
+        this.d = bu5Var;
     }
 
-    public final mh9 f() {
-        this.c = true;
-        return cu5.o(this.b, this.a);
+    @Override // v2
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

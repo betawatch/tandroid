@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public interface yt3 {
-    void I(int i, n57 n57Var);
+    public static final rrf u = new rrf(18);
 
-    void N(int i, n57 n57Var, pl2 pl2Var);
+    void a();
 
-    void a(int i, n57 n57Var, Exception exc);
+    st3 c(vt3 vt3Var, sr4 sr4Var);
 
-    void n(int i, n57 n57Var, int i2);
+    xt3 e(vt3 vt3Var, sr4 sr4Var);
 
-    void y(int i, n57 n57Var);
+    void h(Looper looper, zn8 zn8Var);
+
+    void release();
+
+    int x(sr4 sr4Var);
 }

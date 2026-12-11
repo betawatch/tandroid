@@ -1,88 +1,83 @@
 // default package
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class n22 implements b52 {
-    public final /* synthetic */ f32 a;
+public final class n22 implements tg8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ b32 d;
 
-    public n22(f32 f32Var) {
-        this.a = f32Var;
+    public n22(b32 b32Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = b32Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // b52
-    public final void A() {
-        f32 f32Var = this.a;
-        b52 b52Var = f32Var.Y0;
-        if (b52Var != null) {
-            b52Var.A();
+    @Override // tg8
+    public final boolean e() {
+        return true;
+    }
+
+    @Override // tg8
+    public final void q(int i, boolean z, boolean z2) {
+        if (z) {
             return;
         }
-        Object obj = f32Var.k1;
-        if (obj instanceof b52) {
-            ((b52) obj).A();
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
             return;
         }
-        if (obj instanceof w88) {
-            w88 w88Var = (w88) obj;
-            try {
-                Intent intent = new Intent("android.intent.action.GET_CONTENT");
-                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-                intent.setType("*/*");
-                w88Var.startActivityForResult(intent, 21);
-            } catch (Exception e) {
-                mf4.g(e, true);
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((hw1) this.d.k1).w6(i, arrayList, z2);
+                return;
             }
-        }
-    }
-
-    @Override // b52
-    public final void T() {
-        this.a.J0(true);
-    }
-
-    @Override // b52
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        f32 f32Var = this.a;
-        b52 b52Var = f32Var.Y0;
-        if (b52Var != null) {
-            b52Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        Object obj = f32Var.k1;
-        if (obj instanceof b52) {
-            ((b52) obj).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        if (obj instanceof w88) {
-            w88 w88Var = (w88) obj;
-            ArrayList arrayList4 = new ArrayList();
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                pfa pfaVar = new pfa();
-                pfaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(pfaVar);
+            Object obj = hashMap.get(arrayList2.get(i2));
+            hfa hfaVar = new hfa();
+            arrayList.add(hfaVar);
+            zt6 zt6Var = (zt6) obj;
+            String str = zt6Var.h;
+            if (str != null) {
+                hfaVar.c = str;
+            } else {
+                hfaVar.l = zt6Var;
             }
-            w88Var.J1(arrayList4);
+            hfaVar.e = zt6Var.c;
+            hfaVar.k = zt6Var.s;
+            CharSequence charSequence = zt6Var.I;
+            hfaVar.d = charSequence != null ? charSequence.toString() : null;
+            hfaVar.i = zt6Var.n;
+            hfaVar.j = zt6Var.r;
+            hfaVar.h = zt6Var.x;
+            TLRPC.BotInlineResult botInlineResult = zt6Var.N;
+            if (botInlineResult != null && zt6Var.H) {
+                hfaVar.m = botInlineResult;
+                hfaVar.n = zt6Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
         }
     }
 
-    @Override // b52
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        f32 f32Var = this.a;
-        b52 b52Var = f32Var.Y0;
-        if (b52Var != null) {
-            b52Var.n(arrayList, z, i, j);
-            return;
-        }
-        e eVar = f32Var.k1;
-        if (eVar instanceof kw1) {
-            ((kw1) eVar).n(arrayList, z, i, j);
-        } else if (eVar instanceof w88) {
-            ((w88) eVar).J1(arrayList);
-        }
+    @Override // tg8
+    public final void g() {
+    }
+
+    @Override // tg8
+    public final void k(Editable editable) {
+    }
+
+    @Override // tg8
+    public final void p() {
     }
 }

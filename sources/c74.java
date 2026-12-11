@@ -1,42 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class c74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class c74 implements st3 {
+    public final rt3 a;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public c74(rt3 rt3Var) {
+        this.a = rt3Var;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        o5f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    @Override // st3
+    public final UUID a() {
+        return x61.b;
+    }
+
+    @Override // st3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // st3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // st3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // st3
+    public final rt3 g() {
+        return this.a;
+    }
+
+    @Override // st3
+    public final wu4 h() {
+        return null;
+    }
+
+    @Override // st3
+    public final void c(vt3 vt3Var) {
+    }
+
+    @Override // st3
+    public final void d(vt3 vt3Var) {
     }
 }

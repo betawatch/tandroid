@@ -1,34 +1,86 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b48 implements m8, clc {
-    public final /* synthetic */ y48 a;
+public final class b48 extends hw1 {
+    public final /* synthetic */ qkc Zd;
+    public final /* synthetic */ m48 ae;
 
-    public /* synthetic */ b48(y48 y48Var) {
-        this.a = y48Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b48(m48 m48Var, qkc qkcVar) {
+        super(null);
+        this.ae = m48Var;
+        this.Zd = qkcVar;
     }
 
-    @Override // m8
-    public final void h(KeyEvent keyEvent) {
-        y48 y48Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (y48Var = this.a).h1) != null && o8Var.isShowing()) {
-            y48Var.h1.d(true);
-        }
+    @Override // hw1
+    public final boolean Y7() {
+        return false;
     }
 
-    @Override // clc
-    public final void j(Object obj, TLRPC.Document document, Boolean bool) {
-        y48 y48Var = this.a;
-        y48Var.P1 = true;
-        p48 e0 = y48Var.e0(obj, document);
-        if (bool.booleanValue()) {
-            e0.setScale(1.5f);
+    @Override // hw1, r02
+    public final long a() {
+        return 0L;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // hw1, li6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else {
+            if (!(messageMedia instanceof TLRPC.TL_messageMediaVenue)) {
+                return;
+            }
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 == -1 || j2 == -2) {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                byte b = 1;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
+                }
+                Utilities.e.b(new m38(messageMedia, tL_mediaAreaGeoPoint3, b));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
+            } else {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
+            }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
         }
-        y48Var.U(e0);
+        this.Zd.a(messageMedia, tL_mediaAreaGeoPoint2);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, jw5
+    public final Activity getParentActivity() {
+        return am.X(this.ae.getContext());
+    }
+
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final ewb getResourceProvider() {
+        return this.ae.g1;
+    }
+
+    @Override // hw1, r02
+    public final TLRPC.User i() {
+        return djc.h(this.currentAccount).f();
+    }
+
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

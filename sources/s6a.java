@@ -1,13 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class s6a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
+    public static final s6a c = new s6a(0, 0);
+    public final long a;
+    public final long b;
+
+    public s6a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && s6a.class == obj.getClass()) {
+            s6a s6aVar = (s6a) obj;
+            if (this.a == s6aVar.a && this.b == s6aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return xz6.p(sb, this.b, "]");
+    }
 }

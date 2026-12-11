@@ -1,87 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import j$.util.Collection;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lu5 extends ou5 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ mu5 e;
+public abstract class lu5 extends vt5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient dh9 b;
+    public transient nu5 c;
 
-    public /* synthetic */ lu5(mu5 mu5Var, byte b) {
-        this.d = b;
-        this.e = mu5Var;
-    }
-
-    @Override // wt5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        mu5 mu5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof oy7) {
-                    oy7 oy7Var = (oy7) obj;
-                    if (oy7Var.a() > 0) {
-                        if (((sh9) mu5Var).e.b(oy7Var.a) == oy7Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((sh9) mu5Var).contains(obj);
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof lu5)) {
+            return false;
+        }
+        lu5 lu5Var = (lu5) obj;
+        jh9 jh9Var = (jh9) this;
+        if (jh9Var.size() != lu5Var.size() || o().size() != lu5Var.o().size()) {
+            return false;
+        }
+        for (by7 by7Var : lu5Var.o()) {
+            if (jh9Var.e.b(by7Var.a) != by7Var.a()) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // ou5, java.util.Collection, java.util.Set
+    @Override // vt5
+    public final bu5 h() {
+        dh9 dh9Var = this.b;
+        if (dh9Var != null) {
+            return dh9Var;
+        }
+        bu5 h = super.h();
+        this.b = (dh9) h;
+        return h;
+    }
+
+    @Override // java.util.Collection
     public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
+        return v7f.c(o());
     }
 
-    @Override // wt5
+    @Override // vt5
     public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // wt5
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
+        bic it = o().iterator();
+        while (it.hasNext()) {
+            by7 by7Var = (by7) it.next();
+            Arrays.fill(objArr, i, by7Var.a() + i, by7Var.a);
+            i += by7Var.a();
         }
+        return i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final lic iterator() {
-        return h().listIterator(0);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final bic iterator() {
+        return new iu5(o().iterator());
     }
 
-    @Override // ou5
-    public final cu5 r() {
-        return new av5(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        mu5 mu5Var = this.e;
-        switch (b) {
-            case 0:
-                sh9 sh9Var = (sh9) mu5Var;
-                lu5 lu5Var = sh9Var.h;
-                if (lu5Var == null) {
-                    lu5Var = new lu5(sh9Var, (byte) 1);
-                    sh9Var.h = lu5Var;
-                }
-                return lu5Var.size();
-            default:
-                return ((sh9) mu5Var).e.c;
+    public final nu5 o() {
+        nu5 nu5Var = this.c;
+        if (nu5Var == null) {
+            nu5Var = isEmpty() ? kh9.s : new ku5(this, (byte) 0);
+            this.c = nu5Var;
         }
+        return nu5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return o().toString();
     }
 }

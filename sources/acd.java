@@ -1,51 +1,32 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class acd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bcd b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class acd extends Binder {
+    public final no6 a;
 
-    public /* synthetic */ acd(bcd bcdVar, byte b) {
-        this.a = b;
-        this.b = bcdVar;
+    public acd(no6 no6Var) {
+        this.a = no6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        sbd a;
-        byte b = this.a;
-        bcd bcdVar = this.b;
-        switch (b) {
-            case 0:
-                if (bcdVar.w != 0) {
-                    bcdVar.i(false);
-                    break;
-                }
-                break;
-            default:
-                int i = bcdVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    bcdVar.H = i2;
-                    if (i2 == 0) {
-                        if (bcdVar.I) {
-                            a = bcdVar.r;
-                        } else {
-                            View view = bcdVar.F;
-                            RectF rectF = qad.e;
-                            WeakHashMap weakHashMap = aqc.a;
-                            a = qad.a(tpc.a(view), view, view.getRootView());
-                        }
-                        bcdVar.k(a, false);
-                        break;
-                    }
-                }
-                break;
+    public final void a(bcd bcdVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
         }
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+        }
+        Intent intent = bcdVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new d13(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
+        taskCompletionSource.getTask().addOnCompleteListener(new sc((byte) 1), new cyb(bcdVar, (byte) 27));
     }
 }

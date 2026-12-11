@@ -1,39 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class s93 implements hl0 {
-    public static final znb d = b9f.a(new t50((byte) 1));
-    public final cn7 a;
-    public final i37 b;
-    public final int c;
+public final class s93 extends InputStream {
+    public final o93 a;
+    public final u93 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    public s93(qd qdVar) {
-        this.b = new i37((Context) qdVar.c, (byte) 19);
-        cn7 cn7Var = (cn7) d.get();
-        cn7Var.getClass();
-        this.a = cn7Var;
-        this.c = qdVar.b;
+    public s93(o93 o93Var, u93 u93Var) {
+        this.a = o93Var;
+        this.b = u93Var;
     }
 
-    @Override // hl0
-    public final qd6 F(gz6 gz6Var) {
-        byte[] bArr = gz6Var.k;
-        if (bArr != null) {
-            return Q(bArr);
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
         }
-        Uri uri = gz6Var.n;
-        if (uri == null) {
-            return null;
-        }
-        return this.a.a(new r93(this, uri, (byte) 1));
+        this.a.close();
+        this.e = true;
     }
 
-    @Override // hl0
-    public final qd6 Q(byte[] bArr) {
-        return this.a.a(new r93(this, bArr, (byte) 0));
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        g5f.p(!this.e);
+        boolean z = this.d;
+        o93 o93Var = this.a;
+        if (!z) {
+            o93Var.open(this.b);
+            this.d = true;
+        }
+        int read = o93Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

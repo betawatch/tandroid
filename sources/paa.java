@@ -1,45 +1,38 @@
 // default package
 
-import android.util.Pair;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class paa implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ raa b;
-    public final /* synthetic */ boolean c;
+public final class paa implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ saa d;
 
-    public /* synthetic */ paa(raa raaVar, boolean z, byte b) {
-        this.a = b;
-        this.b = raaVar;
-        this.c = z;
+    public paa(saa saaVar, HashSet hashSet, Runnable runnable) {
+        this.d = saaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        raa raaVar = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj;
-                ArrayList arrayList = raaVar.X1;
-                if (z) {
-                    raaVar.Y1.addAll(list);
-                }
-                if (raaVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    raaVar.d1(true, true);
-                    raaVar.Z0(true);
-                    break;
-                }
-                break;
-            default:
-                raaVar.U0(z, (Pair) obj);
-                break;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        saa saaVar = this.d;
+        ArrayList arrayList = saaVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = saaVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                saaVar.a((li5) j10.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
+        return false;
     }
 }

@@ -1,17 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class vi5 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
-    public final /* synthetic */ aj5 c;
+public final class vi5 implements TextWatcher {
+    public final /* synthetic */ wi5 a;
 
-    public vi5(aj5 aj5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.c = aj5Var;
-        this.a = z;
-        this.b = tL_messages_stickerSet;
+    public vi5(wi5 wi5Var) {
+        this.a = wi5Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        wi5 wi5Var = this.a;
+        zi5 zi5Var = wi5Var.h;
+        if (wi5Var.c != 0) {
+            zi5Var.getConnectionsManager().cancelRequest(wi5Var.c, true);
+            wi5Var.c = 0;
+        }
+        ti5 ti5Var = wi5Var.d;
+        if (ti5Var != null) {
+            am.r(ti5Var);
+        }
+        wi5Var.e = null;
+        if (trim.isEmpty()) {
+            zi5Var.j0(null);
+            return;
+        }
+        ti5 ti5Var2 = new ti5(this, trim, (byte) 2);
+        wi5Var.d = ti5Var2;
+        am.g3(ti5Var2, 300L);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

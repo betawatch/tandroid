@@ -1,34 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ Runnable c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ o6b(Runnable runnable, Runnable runnable2, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o6b implements usa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o65 b;
+
+    public /* synthetic */ o6b(o65 o65Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+        this.b = o65Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // usa
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
+        o65 o65Var = this.b;
         switch (b) {
             case 0:
-                runnable2.run();
-                runnable.run();
+                ye9 ye9Var = (ye9) recyclerView;
+                em0.a(ye9Var, canvas, rectF, ye9Var, o65Var);
                 break;
             default:
-                vvb.b(runnable2);
-                if (runnable != null) {
-                    bm.f3(runnable);
-                    break;
-                }
+                ye9 ye9Var2 = (ye9) recyclerView;
+                em0.a(ye9Var2, canvas, rectF, ye9Var2, o65Var);
                 break;
         }
     }

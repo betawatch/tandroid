@@ -2,27 +2,27 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pn6 implements we9, vd {
-    public final /* synthetic */ rn6 a;
+public final /* synthetic */ class pn6 implements ne9, ud {
+    public final /* synthetic */ qn6 a;
 
-    @Override // we9
+    @Override // ne9
     public final void c(float f, float f2, int i, View view) {
-        this.a.Z(i);
+        this.a.a0(i);
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
-        this.a.b0();
-    }
-
-    @Override // we9
-    public final boolean p0(View view) {
+    @Override // ne9
+    public final boolean o0(View view) {
         return false;
     }
 
-    @Override // we9
-    public final void Q(View view, float f, float f2) {
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        this.a.c0();
+    }
+
+    @Override // ne9
+    public final void O(View view, float f, float f2) {
     }
 }

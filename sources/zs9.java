@@ -1,65 +1,111 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zs9 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ at9 b;
-    public final /* synthetic */ bt9 c;
-    public final /* synthetic */ View d;
+public final class zs9 implements vub {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ zs9(at9 at9Var, bt9 bt9Var, View view) {
-        this.b = at9Var;
-        this.c = bt9Var;
-        this.d = view;
+    public /* synthetic */ zs9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vub
+    public final Layout a() {
         byte b = this.a;
-        View view = this.d;
-        bt9 bt9Var = this.c;
-        at9 at9Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                at9Var.getClass();
-                if (view != null) {
-                    view.post(new zs9(at9Var, bt9Var, view));
-                    break;
-                }
-                break;
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
             default:
-                if (bt9Var != null) {
-                    at9Var.getClass();
-                    pa7 pa7Var = bt9Var.b;
-                    if (pa7Var != null) {
-                        pa7Var.N0 = true;
-                    }
-                    ArrayList arrayList = bt9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        zub zubVar = (zub) obj;
-                        if (zubVar instanceof at9) {
-                            ((at9) zubVar).x.clear();
-                        }
-                    }
-                } else {
-                    at9Var.x.clear();
-                }
-                view.invalidate();
-                break;
+                return ((vub) obj).a();
         }
     }
 
-    public /* synthetic */ zs9(at9 at9Var, View view, bt9 bt9Var) {
-        this.b = at9Var;
-        this.d = view;
-        this.c = bt9Var;
+    @Override // vub
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // vub
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((vub) this.b).getPrefix();
+        }
+    }
+
+    @Override // vub
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((vub) this.b).getRow();
+        }
+    }
+
+    @Override // vub
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((vub) obj).getText();
+        }
+    }
+
+    @Override // vub
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((vub) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // vub
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((vub) this.b).getY() + this.d;
+        }
     }
 }

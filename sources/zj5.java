@@ -1,37 +1,39 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
 import android.os.Looper;
-import android.view.Choreographer;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class zj5 {
-    private static volatile Choreographer choreographer;
+public final class zj5 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    static {
-        Object cm9Var;
-        try {
-            cm9Var = new yj5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            cm9Var = new cm9(th);
-        }
-        if (cm9Var instanceof cm9) {
-            cm9Var = null;
+    public zj5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new vg9(looper, (byte) 4);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((vg9) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new d0a(runnable, (byte) 0));
+                break;
+            default:
+                ((vg9) obj).post(runnable);
+                break;
         }
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    public /* synthetic */ zj5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

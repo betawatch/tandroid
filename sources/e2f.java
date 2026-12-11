@@ -1,30 +1,17 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class e2f {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+    public static float a(float f, float f2, float f3, float f4) {
+        double d = f - f3;
+        double d2 = f2 - f4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
-        }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return "TRuntime.".concat(str);
-        }
-        String concat = "TRuntime.".concat(str);
-        return concat.length() > 23 ? concat.substring(0, 23) : concat;
+    public static float b(int i, int i2, int i3, int i4) {
+        double d = i - i3;
+        double d2 = i2 - i4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 }

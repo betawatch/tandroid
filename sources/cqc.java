@@ -1,11 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class cqc {
-    public static final /* synthetic */ int a = 0;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-    static {
-        sbd.b.g();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class cqc implements View.OnAttachStateChangeListener {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        bqc a;
+        dqc dqcVar = (dqc) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (dqcVar == null || (a = ubf.a(view, dqcVar)) == null) {
+            return;
+        }
+        ArrayList arrayList = dqcVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lg9) a.a.b).add((p35) obj);
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        bqc bqcVar;
+        dqc dqcVar = (dqc) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (dqcVar == null || (bqcVar = dqcVar.b) == null) {
+            return;
+        }
+        ArrayList arrayList = dqcVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lg9) bqcVar.a.b).remove((p35) obj);
+        }
+        dqcVar.b = null;
     }
 }

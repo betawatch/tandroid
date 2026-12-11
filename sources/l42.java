@@ -1,37 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l42 implements q42 {
+public final /* synthetic */ class l42 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ n42 b;
 
-    public /* synthetic */ l42(TLRPC.User user, byte b) {
+    public /* synthetic */ l42(n42 n42Var, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = n42Var;
     }
 
-    @Override // q42
-    public final String run() {
-        ze8 g;
-        StringBuilder sb;
-        String str;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        n42 n42Var = this.b;
         switch (b) {
             case 0:
-                g = ze8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                if (n42Var.f != null) {
+                    n42Var.w = gwb.k(new StringBuilder("+"), n42Var.f.phone, qe8.g());
+                    n42Var.s = n42Var.f;
+                    am.f3(new l42(n42Var, (byte) 1));
+                    break;
+                }
                 break;
             default:
-                g = ze8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                n42Var.c.l(n42Var.w, false);
                 break;
         }
-        return kwb.k(sb, str, g);
     }
 }

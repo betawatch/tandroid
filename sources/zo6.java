@@ -1,8 +1,59 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class zo6 extends View implements uz5 {
+public final class zo6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final /* synthetic */ bp6 f;
+
+    public zo6(bp6 bp6Var, int i, boolean z) {
+        this.f = bp6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(am.O(11.0f));
+        textPaint.setTypeface(am.o());
+        this.e = Math.max(am.M(7.333f), textPaint.measureText(valueOf)) + am.M(10.0f);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + am.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + am.M(1.0f);
+        float M3 = am.M(17.333f) / 2.0f;
+        int i6 = this.b ? jwb.Di : jwb.U9;
+        bp6 bp6Var = this.f;
+        int themedColor = bp6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = bp6Var.getThemedColor(jwb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = am.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float A = ku2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(am.M(5.0f) + this.e);
+    }
 }

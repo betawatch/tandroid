@@ -4,7 +4,7 @@ import android.graphics.RenderNode;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class of5 extends kf5 {
     public final /* synthetic */ rf5 h;
@@ -14,10 +14,10 @@ public final class of5 extends kf5 {
         this.e = -1;
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
         jf5 jf5Var = new jf5(viewGroup.getContext());
-        jf5Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+        jf5Var.setPadding(am.M(22.0f), 0, am.M(22.0f), 0);
         if5 if5Var = new if5(jf5Var);
         rf5 rf5Var = this.h;
         View view = rf5Var.X0;

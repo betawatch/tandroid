@@ -1,21 +1,64 @@
 // default package
 
-import android.app.Activity;
+import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class iu1 extends yl5 {
-    public final /* synthetic */ kw1 l1;
+public final class iu1 extends u11 {
+    public final /* synthetic */ byte d = 1;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iu1(kw1 kw1Var, Activity activity) {
-        super(activity, 3);
-        this.l1 = kw1Var;
+    public iu1(lu1 lu1Var, mm1 mm1Var) {
+        this.f = lu1Var;
+        this.e = mm1Var;
     }
 
-    @Override // yl5, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        setTranslationY(((-getTop()) - bm.M(120.0f)) + this.l1.R1);
+    @Override // u11
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    am.g3(new ek1(this, (mm1) view, (byte) 22), 250L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    am.g3(new qa7((hc6) view, (byte) 18), 240L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // u11
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                qu1 qu1Var = ((lu1) obj).a;
+                mm1 mm1Var = (mm1) view;
+                qu1Var.R.yc = mm1Var.getMessageObject().f1();
+                hw1 hw1Var = qu1Var.R;
+                hw1Var.zc = 4;
+                hw1Var.Ac = null;
+                mm1Var.getMessageObject().r = true;
+                mm1Var.invalidate();
+                break;
+            default:
+                ((hc6) view).setLoading((CharacterStyle) obj);
+                break;
+        }
+    }
+
+    public iu1(hc6 hc6Var, CharacterStyle characterStyle) {
+        this.e = hc6Var;
+        this.f = characterStyle;
     }
 }

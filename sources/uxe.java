@@ -1,20 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class uxe {
-    public static int a(ByteBuffer byteBuffer, int i, int i2) {
-        int i3 = 0;
-        while (i < i2) {
-            int i4 = byteBuffer.get(i) & 255;
-            if (i3 >= 2 && i4 == 1) {
-                return i - 2;
-            }
-            i3 = i4 == 0 ? i3 + 1 : 0;
-            i++;
+public final class uxe implements fy7 {
+    public static final uxe a = new uxe();
+
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return i2;
+        throw null;
     }
 }

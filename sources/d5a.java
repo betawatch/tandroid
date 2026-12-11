@@ -1,35 +1,58 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class d5a extends zn3 {
-    public final /* synthetic */ bm3 J0;
-    public final /* synthetic */ Activity K0;
-    public final /* synthetic */ il3 L0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l5a b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d5a(il3 il3Var, Activity activity, bm3 bm3Var, int i, int i2, je3 je3Var, boolean z, bm3 bm3Var2, Activity activity2) {
-        super(activity, bm3Var, i, i2, je3Var, z);
-        this.L0 = il3Var;
-        this.J0 = bm3Var2;
-        this.K0 = activity2;
+    public /* synthetic */ d5a(l5a l5aVar, long j, byte b) {
+        this.a = b;
+        this.b = l5aVar;
+        this.c = j;
     }
 
-    @Override // mf9
-    public final void f() {
-        t3a t3aVar;
-        int i = this.C0;
-        super.f();
-        il3 il3Var = this.L0;
-        if (!il3Var.L0 && (t3aVar = il3Var.b0) != null) {
-            t3aVar.z0(0);
-            il3Var.L0 = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        l5a l5aVar = this.b;
+        switch (b) {
+            case 0:
+                vn6 vn6Var = l5aVar.getMessagesController().T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) vn6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    l5aVar.getMessagesController().U.l(dialog.id);
+                }
+                l5aVar.getMessagesStorage().a.b(new d5a(l5aVar, j2, b3));
+                zk7 messagesStorage = l5aVar.getMessagesStorage();
+                messagesStorage.a.b(new bj7(messagesStorage, 1, j2, (byte) 0));
+                l5aVar.getNotificationCenter().k(3, new Object[0]);
+                l5aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                break;
+            case 1:
+                am.f3(new d5a(l5aVar, j, b2));
+                break;
+            case 2:
+                pw7 notificationsController = l5aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                l5aVar.getNotificationsController().J(longSparseIntArray);
+                break;
+            default:
+                l5aVar.getMessagesController().V(0, j, false);
+                break;
         }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        il3Var.c0.e(false, false);
     }
 }

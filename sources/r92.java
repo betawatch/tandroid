@@ -1,184 +1,114 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class r92 implements b44 {
-    public final /* synthetic */ s92 a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class r92 extends p22 {
+    public final l54 J;
+    public final ye9 K;
+    public final byte L;
+    public final is M;
+    public int N;
 
-    public r92(s92 s92Var) {
-        this.a = s92Var;
-    }
-
-    @Override // b44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // b44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // b44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // b44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // b44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // b44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // b44
-    public final void j(int i) {
-        yn9 focusedEditTextOrNull;
-        s92 s92Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = s92Var.K.getFocusedEditTextOrNull()) != null) {
-            s92Var.R = focusedEditTextOrNull;
-            s92Var.S = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+    /* JADX WARN: Multi-variable type inference failed */
+    public r92(int i, b32 b32Var, ewb ewbVar, Context context) {
+        super(b32Var, ewbVar, context);
+        this.L = i;
+        l54 l54Var = new l54(context, ewbVar);
+        this.J = l54Var;
+        l54Var.setText(jh6.M0(2131747842, null));
+        l54Var.setOnTouchListener(null);
+        l54Var.setTextSize(16);
+        addView(l54Var, b1f.c(-2.0f, -1));
+        l54Var.a(R.raw.media_forbidden, ru7.f2, ru7.f2);
+        TLRPC.Chat h0 = this.d.h0();
+        byte b = 4;
+        if (i == 1) {
+            l54Var.setText(ve2.L(7, h0));
+        } else if (i == 3) {
+            l54Var.setText(ve2.L(18, h0));
+        } else if (i == 4) {
+            l54Var.setText(ve2.L(19, h0));
+        } else {
+            l54Var.setText(ve2.L(22, h0));
         }
-        s92Var.P = i != 0;
-        s92Var.j0();
+        l54Var.c();
+        ye9 ye9Var = new ye9(context, ewbVar);
+        this.K = ye9Var;
+        ye9Var.setSectionsType(2);
+        ye9Var.setVerticalScrollBarEnabled(false);
+        ye9Var.setLayoutManager(new pa6());
+        ye9Var.setClipToPadding(false);
+        is isVar = new is(this, b);
+        this.M = isVar;
+        ye9Var.setAdapter(isVar);
+        ye9Var.setPadding(0, 0, 0, am.M(48.0f));
+        ye9Var.setOnScrollListener(new y(this, (byte) 24));
+        addView(ye9Var, b1f.c(-1.0f, -1));
+        a(ye9Var);
     }
 
-    @Override // b44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // b44
-    public final boolean l() {
-        yn9 m0 = this.a.m0();
-        if (m0 == null || m0.length() == 0) {
-            return false;
+    @Override // p22
+    public final void N(int i, int i2) {
+        b32 b32Var = this.d;
+        int max = Math.max(0, i2 - b32Var.N0());
+        if (this.N != max) {
+            this.N = max;
+            this.M.f();
         }
-        m0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // b44
-    public final void m(String str) {
-        s92 s92Var = this.a;
-        yn9 m0 = s92Var.m0();
-        if (m0 != null) {
-            int n0 = s92Var.n0(m0);
-            try {
-                CharSequence m = dy3.m(str, m0.getPaint().getFontMetricsInt(), false, null, 0);
-                m0.setText(m0.getText().insert(n0, m));
-                int length = n0 + m.length();
-                m0.setSelection(length, length);
-                if (m0 == s92Var.R) {
-                    s92Var.S = length;
-                }
-            } catch (Exception unused) {
-            }
+        int M = (b32Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - am.M(52.0f);
+        int i3 = M >= 0 ? M : 0;
+        ye9 ye9Var = this.K;
+        if (ye9Var.getPaddingTop() != i3) {
+            ye9Var.setPadding(am.M(6.0f), i3, am.M(6.0f), am.M(48.0f));
         }
     }
 
-    @Override // b44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // b44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        s92 s92Var = this.a;
-        yn9 m0 = s92Var.m0();
-        if (m0 != null) {
-            int n0 = s92Var.n0(m0);
-            try {
-                if (str == null) {
-                    str = "😀";
-                }
-                SpannableString spannableString = new SpannableString(str);
-                bn bnVar = document != null ? new bn(document, m0.getPaint().getFontMetricsInt()) : new bn(j, m0.getPaint().getFontMetricsInt());
-                bnVar.cacheType = qm.f();
-                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-                m0.setText(m0.getText().insert(n0, spannableString));
-                int length = n0 + spannableString.length();
-                m0.setSelection(length, length);
-                if (m0 == s92Var.R) {
-                    s92Var.S = length;
-                }
-            } catch (Exception unused) {
-            }
+    @Override // p22
+    public int getCurrentItemTop() {
+        ye9 ye9Var = this.K;
+        if (ye9Var.getChildCount() <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
+        int i = 0;
+        View childAt = ye9Var.getChildAt(0);
+        ie9 ie9Var = (ie9) ye9Var.H(childAt);
+        int top = childAt.getTop() - am.M(8.0f);
+        if (top > 0 && ie9Var != null && ie9Var.b() == 0) {
+            i = top;
+        }
+        if (top < 0 || ie9Var == null || ie9Var.b() != 0) {
+            top = i;
+        }
+        int measuredHeight = (getMeasuredHeight() - top) - am.M(50.0f);
+        this.J.setTranslationY(((measuredHeight - r4.getMeasuredHeight()) / 2) + top);
+        return am.M(12.0f) + top;
     }
 
-    @Override // b44
-    public final boolean z() {
-        return this.a.P;
+    @Override // p22
+    public int getFirstOffset() {
+        return am.M(4.0f) + getListTopPadding();
     }
 
-    @Override // b44
-    public final void n() {
+    @Override // p22
+    public int getListTopPadding() {
+        return this.K.getPaddingTop();
     }
 
-    @Override // b44
-    public final void p() {
+    @Override // p22
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.J);
     }
 
-    @Override // b44
-    public final void t() {
-    }
-
-    @Override // b44
-    public final void v() {
-    }
-
-    @Override // b44
-    public final void g(pec pecVar) {
-    }
-
-    @Override // b44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b44
-    public final void r(int i) {
-    }
-
-    @Override // b44
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // b44
-    public final void y(long j) {
-    }
-
-    @Override // b44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // b44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // b44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // b44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z, int i) {
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
     }
 }

@@ -1,36 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xgf extends qsf {
+public final class xgf extends isf {
     private static final xgf zzb;
     private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
+    private String zze = "";
+    private String zzf = "";
 
     static {
         xgf xgfVar = new xgf();
         zzb = xgfVar;
-        qsf.e(xgf.class, xgfVar);
+        isf.e(xgf.class, xgfVar);
     }
 
-    @Override // qsf
-    public final Object h(int i, qsf qsfVar) {
+    public static ugf l() {
+        return (ugf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(xgf xgfVar, String str) {
+        str.getClass();
+        xgfVar.zzd |= 1;
+        xgfVar.zze = str;
+    }
+
+    public static /* synthetic */ void n(xgf xgfVar, String str) {
+        str.getClass();
+        xgfVar.zzd |= 2;
+        xgfVar.zzf = str;
+    }
+
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new nuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         if (i2 == 3) {
             return new xgf();
         }
         if (i2 == 4) {
-            return new qme(zzb);
+            return new ugf(zzb);
         }
         if (i2 != 5) {
             return null;

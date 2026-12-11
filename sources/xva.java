@@ -1,63 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xva implements vl7 {
-    public final ArrayList a;
+public final class xva extends qa6 {
+    public final /* synthetic */ dzc r;
 
-    public xva(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((wva) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((wva) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((wva) arrayList.get(i)).b;
-                    i++;
-                }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xva(dzc dzcVar, Context context) {
+        super(context);
+        this.r = dzcVar;
+    }
+
+    @Override // qa6, vf9
+    public final void g(View view, uf9 uf9Var) {
+        ya yaVar = this.r.a;
+        if (yaVar != null) {
+            kf9 layoutManager = yaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, kf9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                uf9Var.b(i, i2, m, this.j);
             }
         }
-        p5f.f(!z);
     }
 
-    @Override // vl7
-    public final ur4 a() {
-        return null;
-    }
-
-    @Override // vl7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xva.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((xva) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // vl7
-    public final void b(ez6 ez6Var) {
+    @Override // qa6
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

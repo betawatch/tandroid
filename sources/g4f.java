@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class g4f implements sy7 {
-    public static final g4f a = new g4f();
+import java.util.Arrays;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class g4f {
+    public final w3f a;
+    public final Integer b;
+
+    public /* synthetic */ g4f(sxa sxaVar) {
+        this.a = (w3f) sxaVar.b;
+        this.b = (Integer) sxaVar.c;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof g4f)) {
+            return false;
+        }
+        g4f g4fVar = (g4f) obj;
+        return d4f.a(this.a, g4fVar.a) && d4f.a(this.b, g4fVar.b) && d4f.a(null, null) && d4f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

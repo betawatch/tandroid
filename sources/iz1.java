@@ -1,217 +1,70 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class iz1 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public String c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final /* synthetic */ class iz1 implements v05 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ FrameLayout c;
 
-    public iz1(ChatActivityEnterView chatActivityEnterView) {
-        this.f = chatActivityEnterView;
+    public /* synthetic */ iz1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0170  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x017d  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x01a0  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        cz1 cz1Var;
-        ny1 ny1Var;
-        int i = ChatActivityEnterView.W7;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        chatActivityEnterView.L();
-        if (this.d) {
-            return;
-        }
-        if (this.c != null) {
-            this.d = true;
-            editable.replace(0, editable.length(), this.c);
-            this.c = null;
-            this.d = false;
-            return;
-        }
-        if (chatActivityEnterView.H3 == 0) {
-            if (this.b) {
-                chatActivityEnterView.D1();
-                this.b = false;
-            }
-            if (this.a) {
-                for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                    editable.removeSpan(imageSpan);
+    @Override // v05
+    public final void b(Canvas canvas) {
+        fs1 fs1Var;
+        byte b = this.a;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                bva bvaVar = chatActivityEnterView.b2;
+                bvaVar.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage = bvaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
                 }
-                dy3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
-                this.a = false;
-            }
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        chatActivityEnterView.e0 = codePointCount;
-        int i2 = chatActivityEnterView.d0;
-        if (i2 > 0) {
-            int i3 = i2 - codePointCount;
-            if (i3 <= (chatActivityEnterView.S7 ? 5 : 100)) {
-                if (i3 < -9999) {
-                    i3 = -9999;
+                hw1 hw1Var = chatActivityEnterView.E3;
+                fs1Var = hw1Var != null ? hw1Var.A0 : null;
+                if (fs1Var != null && fs1Var.getWidth() > 0) {
+                    canvas.translate(fs1Var.getX(), fs1Var.getY());
+                    fs1Var.draw(canvas);
                 }
-                chatActivityEnterView.Y();
-                NumberTextView numberTextView = chatActivityEnterView.c0;
-                numberTextView.a(i3, numberTextView.getVisibility() == 0);
-                if (chatActivityEnterView.c0.getVisibility() != 0) {
-                    chatActivityEnterView.c0.setVisibility(0);
-                    chatActivityEnterView.c0.setAlpha(0.0f);
-                    chatActivityEnterView.c0.setScaleX(0.5f);
-                    chatActivityEnterView.c0.setScaleY(0.5f);
+                canvas.restore();
+                break;
+            default:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                bva bvaVar2 = chatActivityEnterView2.b2;
+                bvaVar2.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage2 = bvaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
                 }
-                chatActivityEnterView.c0.animate().setListener(null).cancel();
-                chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-                NumberTextView numberTextView2 = chatActivityEnterView.c0;
-                if (i3 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.I0(nwb.y6));
-                    z = true;
-                    if (chatActivityEnterView.f4 != z) {
-                        chatActivityEnterView.f4 = z;
-                        ny1Var.invalidate();
-                    }
-                    cz1Var = chatActivityEnterView.n0;
-                    if (cz1Var != null) {
-                    }
-                    chatActivityEnterView.J();
-                    if (chatActivityEnterView.P2) {
-                        chatActivityEnterView.p0 = true;
-                        if (this.e) {
-                        }
-                    }
-                    chatActivityEnterView.c2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-                    chatActivityEnterView.N(true);
-                    chatActivityEnterView.j2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                hw1 hw1Var2 = chatActivityEnterView2.E3;
+                fs1Var = hw1Var2 != null ? hw1Var2.A0 : null;
+                if (fs1Var != null && fs1Var.getWidth() > 0) {
+                    canvas.translate(fs1Var.getX(), fs1Var.getY());
+                    fs1Var.draw(canvas);
                 }
-                numberTextView2.setTextColor(chatActivityEnterView.I0(nwb.p7));
-                z = false;
-                if (chatActivityEnterView.f4 != z && (ny1Var = chatActivityEnterView.u2) != null) {
-                    chatActivityEnterView.f4 = z;
-                    ny1Var.invalidate();
-                }
-                cz1Var = chatActivityEnterView.n0;
-                if (cz1Var != null) {
-                    cz1Var.c();
-                }
-                chatActivityEnterView.J();
-                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !xi7.s1(chatActivityEnterView.R).N3() && !njc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > xi7.s1(chatActivityEnterView.R).n4.r1.f() && chatActivityEnterView.e0 < xi7.s1(chatActivityEnterView.R).n4.s1.f()) {
-                    chatActivityEnterView.p0 = true;
-                    if (this.e) {
-                        chatActivityEnterView.e2();
-                    } else {
-                        bm.g3(new wj1(this, (byte) 18), 300L);
-                    }
-                }
-                chatActivityEnterView.c2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-                chatActivityEnterView.N(true);
-                chatActivityEnterView.j2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-            }
+                canvas.restore();
+                break;
         }
-        NumberTextView numberTextView3 = chatActivityEnterView.c0;
-        if (numberTextView3 != null) {
-            numberTextView3.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new l91(this, (byte) 11));
-        }
-        z = true;
-        if (chatActivityEnterView.f4 != z) {
-        }
-        cz1Var = chatActivityEnterView.n0;
-        if (cz1Var != null) {
-        }
-        chatActivityEnterView.J();
-        if (chatActivityEnterView.P2) {
-        }
-        chatActivityEnterView.c2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-        chatActivityEnterView.N(true);
-        chatActivityEnterView.j2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        lp3 lp3Var;
-        if (this.d) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (chatActivityEnterView.u3) {
-            if (chatActivityEnterView.l1 && (lp3Var = chatActivityEnterView.j1) != null && lp3Var.r()) {
-                return;
-            }
-            this.c = charSequence.toString();
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (this.d) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        xz1 xz1Var = chatActivityEnterView.V0;
-        boolean z = (xz1Var == null ? xi7.d1().getInt("selected_page", 0) : xz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        if (i2 != 0 ? isEmpty : !isEmpty) {
-            if (z) {
-                chatActivityEnterView.N1(false, true);
-            }
-        }
-        if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
-            this.e = (chatActivityEnterView.F0.getLineCount() >= 4) != (chatActivityEnterView.U >= 4);
-            if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
-                chatActivityEnterView.g1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
-            }
-            int lineCount = chatActivityEnterView.F0.getLineCount();
-            chatActivityEnterView.U = lineCount;
-            chatActivityEnterView.c2((lineCount <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
-            chatActivityEnterView.j2((chatActivityEnterView.U <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
-        } else {
-            this.e = false;
-        }
-        if (chatActivityEnterView.H3 == 1) {
-            return;
-        }
-        if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
-            this.b = true;
-        }
-        chatActivityEnterView.M2 = false;
-        chatActivityEnterView.Q(true);
-        CharSequence p1 = bm.p1(charSequence.toString());
-        if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
-            int i4 = i3 + 1;
-            if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
-                chatActivityEnterView.N3 = true;
-            }
-            chatActivityEnterView.O3.T0(charSequence, i2 > i4 || i3 - i2 > 2, false);
-        }
-        if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
-            this.a = true;
-        }
-        if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && p1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
-            chatActivityEnterView.r3 = System.currentTimeMillis();
-            i02 i02Var = chatActivityEnterView.O3;
-            if (i02Var != null) {
-                i02Var.s1();
-            }
-        }
-        chatActivityEnterView.H2();
     }
 }

@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sgb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xgb b;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
 
-    public /* synthetic */ sgb(xgb xgbVar, byte b) {
-        this.a = b;
-        this.b = xgbVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class sgb implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ tgb a;
+
+    public sgb(tgb tgbVar) {
+        this.a = tgbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xgb xgbVar = this.b;
-        switch (b) {
-            case 0:
-                xgbVar.b();
-                break;
-            case 1:
-                bm.f3(new sgb(xgbVar, (byte) 0));
-                break;
-            case 2:
-                xgbVar.dismiss();
-                break;
-            default:
-                xx9 xx9Var = xgbVar.I;
-                if (xx9Var != null) {
-                    xx9Var.a(null);
-                    xgbVar.I = null;
-                }
-                xgbVar.dismiss();
-                break;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        tgb tgbVar = this.a;
+        pgb pgbVar = tgbVar.b;
+        Rect rect = tgbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
+        pgbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        pgbVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wse implements sy7 {
-    public static final wse a = new wse();
+public final class wse {
+    public final Long a;
+    public final oue b;
+    public final Boolean c;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ wse(r0e r0eVar) {
+        this.a = (Long) r0eVar.b;
+        this.b = (oue) r0eVar.c;
+        this.c = (Boolean) r0eVar.d;
     }
 }

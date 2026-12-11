@@ -1,24 +1,20 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wdd {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
-        }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+public final class wdd implements im4 {
+    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final rcd a;
+
+    public wdd(Context context, rcd rcdVar, ok0 ok0Var, pdd pddVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = rcdVar;
+        unb unbVar = new unb();
+        ye3 ye3Var = kr3.a;
+        pme.c(unbVar, vo6.a);
     }
 }

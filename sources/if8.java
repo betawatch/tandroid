@@ -1,30 +1,19 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class if8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lf8 b;
+public final class if8 extends View {
+    public int a;
 
-    public /* synthetic */ if8(lf8 lf8Var, byte b) {
-        this.a = b;
-        this.b = lf8Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(zr8.B(2.0f, this.a, TLObject.FLAG_30), zr8.B(2.0f, this.a, TLObject.FLAG_30));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lf8 lf8Var = this.b;
-        switch (b) {
-            case 0:
-                lf8Var.s1 = null;
-                break;
-            default:
-                lf8Var.t1 = null;
-                break;
-        }
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

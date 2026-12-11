@@ -1,304 +1,80 @@
 // default package
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class la9 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public int d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public class la9 extends ImageView {
-    public HashMap a;
-    public ia9 b;
-    public ja9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
-
-    public final void a() {
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.stop();
-        }
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.K();
-            this.c = null;
-        }
-        this.b = null;
-        setImageDrawable(null);
+    public la9(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
     }
 
-    public final boolean b() {
-        ia9 ia9Var = this.b;
-        return ia9Var != null && ia9Var.l0;
-    }
-
-    public final void d() {
-        ia9 ia9Var = this.b;
-        if (ia9Var == null && this.c == null) {
-            return;
+    public final la9 a(la9 la9Var, String str) {
+        la9 la9Var2;
+        long j;
+        String c = lbf.c(str, this.c);
+        if (la9Var == null) {
+            return null;
         }
-        this.f = true;
-        if (this.e) {
-            if (ia9Var != null) {
-                ia9Var.start();
+        long j2 = la9Var.b;
+        if (!c.equals(lbf.c(str, la9Var.c))) {
+            return null;
+        }
+        long j3 = this.b;
+        if (j3 != -1) {
+            j = j2;
+            long j4 = this.a;
+            la9Var2 = null;
+            if (j4 + j3 == la9Var.a) {
+                return new la9(j4, j != -1 ? j3 + j : -1L, c);
             }
-            ja9 ja9Var = this.c;
-            if (ja9Var != null) {
-                ja9Var.w0(false);
-            }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new ia9(i, bm.M(i2), bm.M(i3), false, iArr));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0121  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0113  */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r1v6 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(int i, int i2, TLRPC.Document document) {
-        ws5 ws5Var;
-        String str;
-        ?? r1;
-        boolean z;
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.K();
-            this.c = null;
-        }
-        if (document == null) {
-            return;
-        }
-        ja9 ja9Var2 = new ja9(this);
-        this.c = ja9Var2;
-        ja9Var2.A1 = true;
-        String str2 = document.localThumbPath;
-        if (str2 != null) {
-            ws5Var = ws5.g(str2);
-            str = bh4.m(i, i2, "_");
         } else {
-            ws5Var = null;
-            str = null;
+            la9Var2 = null;
+            j = j2;
         }
-        TLRPC.PhotoSize x = hf4.x(document.thumbs, 90, false, null, false);
-        if (this.n) {
-            this.c.Y(ws5.b(document), i + "_" + i2 + "_lastframe", ws5.c(x, document), bh4.m(i, i2, "_"), ws5Var, str, null, 0L, null, document, 1);
-        } else {
-            if (!"video/webm".equals(document.mime_type)) {
-                tob d = vr3.d(document.thumbs, nwb.m6, 0.2f, false);
-                if (d != null) {
-                    d.e = 512;
-                    d.f = 512;
-                }
-                r1 = 0;
-                this.c.Y(ws5.b(document), i + "_" + i2 + "", ws5.c(x, document), bh4.m(i, i2, "_"), ws5Var, str, d, 0L, null, document, 1);
-                ja9 ja9Var3 = this.c;
-                ja9Var3.S0 = true;
-                ja9Var3.p0(this);
-                z = this.d;
-                ja9 ja9Var4 = this.c;
-                if (z) {
-                    ja9Var4.M(r1);
-                } else {
-                    ja9Var4.M(1);
-                    ja9 ja9Var5 = this.c;
-                    ja9Var5.v0 = true;
-                    ja9Var5.u0 = true;
-                }
-                ja9 ja9Var6 = this.c;
-                Integer num = this.h;
-                ja9Var6.m0(num == null ? num.intValue() : 7);
-                this.c.C1 = r1;
-                setImageDrawable(new ka9(this, i, i2));
-                if (this.e) {
-                    return;
-                }
-                this.c.I();
-                return;
-            }
-            ja9 ja9Var7 = this.c;
-            ws5 b = ws5.b(document);
-            String str3 = i + "_" + i2 + "_g";
-            if (ws5Var == null) {
-                ws5Var = ws5.c(x, document);
-            }
-            ja9Var7.Z(b, str3, ws5Var, str, null, document.size, null, document, 1);
-        }
-        r1 = 0;
-        ja9 ja9Var32 = this.c;
-        ja9Var32.S0 = true;
-        ja9Var32.p0(this);
-        z = this.d;
-        ja9 ja9Var42 = this.c;
-        if (z) {
-        }
-        ja9 ja9Var62 = this.c;
-        Integer num2 = this.h;
-        ja9Var62.m0(num2 == null ? num2.intValue() : 7);
-        this.c.C1 = r1;
-        setImageDrawable(new ka9(this, i, i2));
-        if (this.e) {
-        }
-    }
-
-    public ia9 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        ia9 ia9Var = this.b;
-        if (ia9Var == null && this.c == null) {
-            return;
-        }
-        this.f = false;
-        if (this.e) {
-            if (ia9Var != null) {
-                ia9Var.stop();
-            }
-            ja9 ja9Var = this.c;
-            if (ja9Var != null) {
-                ja9Var.x0();
+        if (j != -1) {
+            long j5 = la9Var.a;
+            if (j5 + j == this.a) {
+                return new la9(j5, j3 != -1 ? j + j3 : -1L, c);
             }
         }
+        return la9Var2;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.I();
-            if (this.f) {
-                this.c.w0(false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && la9.class == obj.getClass()) {
+            la9 la9Var = (la9) obj;
+            if (this.a == la9Var.a && this.b == la9Var.b && this.c.equals(la9Var.c)) {
+                return true;
             }
         }
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
-        }
+        return false;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.stop();
+    public final int hashCode() {
+        int i = this.d;
+        if (i != 0) {
+            return i;
         }
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.K();
-        }
+        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+        this.d = hashCode;
+        return hashCode;
     }
 
-    public void setAnimation(ia9 ia9Var) {
-        if (this.b == ia9Var) {
-            return;
-        }
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.K();
-            this.c = null;
-        }
-        this.b = ia9Var;
-        ia9Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.a0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                ia9 ia9Var2 = this.b;
-                String str = (String) entry.getKey();
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                ia9Var2.s.put(str, num);
-                ia9Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
-    }
-
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        ja9 ja9Var = this.c;
-        if (ja9Var != null) {
-            ja9Var.m0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.u0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        ia9 ia9Var = this.b;
-        if (ia9Var != null) {
-            ia9Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return xz6.p(sb, this.b, ")");
     }
 }

@@ -3,16 +3,16 @@
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hj4 implements we9, xe9 {
+public final /* synthetic */ class hj4 implements ne9, oe9 {
     public final /* synthetic */ rj4 a;
 
     public /* synthetic */ hj4(rj4 rj4Var) {
         this.a = rj4Var;
     }
 
-    @Override // we9
+    @Override // ne9
     public final void c(float f, float f2, int i, View view) {
         mj4 mj4Var;
         rj4 rj4Var = this.a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class hj4 implements we9, xe9 {
                 }
             }
             if (i != 0) {
-                int M = bm.M(6.0f);
+                int M = am.M(6.0f);
                 RectF rectF = pj4Var.f;
                 float f3 = M;
                 if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
@@ -39,7 +39,7 @@ public final /* synthetic */ class hj4 implements we9, xe9 {
         }
     }
 
-    @Override // xe9
+    @Override // oe9
     public final boolean d(int i, View view) {
         rj4 rj4Var = this.a;
         if (!rj4Var.K.b() || rj4Var.n || !rj4Var.K.f((pj4) view)) {
@@ -49,12 +49,12 @@ public final /* synthetic */ class hj4 implements we9, xe9 {
         return true;
     }
 
-    @Override // we9
-    public final boolean p0(View view) {
+    @Override // ne9
+    public final boolean o0(View view) {
         return false;
     }
 
-    @Override // we9
-    public final void Q(View view, float f, float f2) {
+    @Override // ne9
+    public final void O(View view, float f, float f2) {
     }
 }

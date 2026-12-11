@@ -1,66 +1,43 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class o83 implements gg6 {
-    public final /* synthetic */ r83 a;
+public final class o83 implements s58 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    public /* synthetic */ o83(r83 r83Var) {
-        this.a = r83Var;
-    }
-
-    public final void a() {
-        long j;
-        r83 r83Var = this.a;
-        synchronized (crd.b) {
-            j = crd.c ? crd.d : -9223372036854775807L;
+    @Override // s58
+    public final Object w(Uri uri, s93 s93Var) {
+        String readLine = new BufferedReader(new InputStreamReader(s93Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (!matcher.matches()) {
+                throw r58.b("Couldn't parse timestamp: " + readLine, null);
+            }
+            String group = matcher.group(1);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+            long time = simpleDateFormat.parse(group).getTime();
+            if (!"Z".equals(matcher.group(2))) {
+                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
+                long parseLong = Long.parseLong(matcher.group(5));
+                String group2 = matcher.group(7);
+                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
+            }
+            return Long.valueOf(time);
+        } catch (ParseException e) {
+            throw r58.b(null, e);
         }
-        r83Var.N = j;
-        r83Var.z(true);
-    }
-
-    @Override // gg6
-    public final hg6 d2(jg6 jg6Var, long j, long j2, IOException iOException, int i) {
-        e68 e68Var = (e68) jg6Var;
-        r83 r83Var = this.a;
-        jq jqVar = r83Var.r;
-        dg6 dg6Var = new dg6(e68Var.a, e68Var.b, j);
-        mab mabVar = e68Var.d;
-        dg6Var.d = mabVar.c;
-        dg6Var.e = mabVar.d;
-        dg6Var.f = j2;
-        dg6Var.g = mabVar.b;
-        jqVar.t(new eg6(dg6Var), e68Var.c, iOException, true);
-        r83Var.n.getClass();
-        r83Var.y(iOException);
-        return j37.y;
-    }
-
-    @Override // gg6
-    public final void f0(jg6 jg6Var, long j, long j2) {
-        e68 e68Var = (e68) jg6Var;
-        r83 r83Var = this.a;
-        dg6 dg6Var = new dg6(e68Var.a, e68Var.b, j);
-        mab mabVar = e68Var.d;
-        dg6Var.d = mabVar.c;
-        dg6Var.e = mabVar.d;
-        dg6Var.f = j2;
-        dg6Var.g = mabVar.b;
-        eg6 eg6Var = new eg6(dg6Var);
-        r83Var.n.getClass();
-        r83Var.r.p(eg6Var, e68Var.c);
-        r83Var.N = ((Long) e68Var.f).longValue() - j;
-        r83Var.z(true);
-    }
-
-    @Override // gg6
-    public final void h(jg6 jg6Var, long j, long j2, boolean z) {
-        this.a.x((e68) jg6Var, j, j2);
-    }
-
-    @Override // gg6
-    public final void Q0(jg6 jg6Var, long j, long j2, int i) {
     }
 }

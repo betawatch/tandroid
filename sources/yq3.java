@@ -1,36 +1,50 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yq3 implements Executor {
-    public static final yq3 a;
-    public static final /* synthetic */ yq3[] b;
+public final class yq3 implements dac {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    static {
-        yq3 yq3Var = new yq3("INSTANCE", 0);
-        a = yq3Var;
-        b = new yq3[]{yq3Var};
+    @Override // dac
+    public final void b(o58 o58Var, int i, int i2) {
+        o58Var.O(i);
     }
 
-    public static yq3 valueOf(String str) {
-        return (yq3) Enum.valueOf(yq3.class, str);
+    @Override // dac
+    public final int c(g93 g93Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = g93Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
     }
 
-    public static yq3[] values() {
-        return (yq3[]) b.clone();
+    @Override // dac
+    public final /* synthetic */ void e(int i, o58 o58Var) {
+        gwb.b(this, o58Var, i);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // dac
+    public final int f(g93 g93Var, int i, boolean z) {
+        return c(g93Var, i, z);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+    @Override // dac
+    public final void d(long j) {
+    }
+
+    @Override // dac
+    public final void g(sr4 sr4Var) {
+    }
+
+    @Override // dac
+    public final void a(long j, int i, int i2, int i3, cac cacVar) {
     }
 }

@@ -1,46 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class d1a extends na {
-    public final f1a c;
-    public final String d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class d1a implements w86, Closeable {
+    public final String a;
+    public final c1a b;
+    public boolean c;
 
-    public d1a(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    public d1a(String str, c1a c1aVar) {
+        this.a = str;
+        this.b = c1aVar;
     }
 
-    public final boolean equals(Object obj) {
-        f1a f1aVar;
-        if (this == obj) {
-            return true;
+    public final void a(np npVar, r86 r86Var) {
+        npVar.getClass();
+        r86Var.getClass();
+        if (this.c) {
+            xpb.d("Already attached to lifecycleOwner");
+            return;
         }
-        if (obj == null || d1a.class != obj.getClass()) {
-            return false;
-        }
-        d1a d1aVar = (d1a) obj;
-        if (this.a != d1aVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, d1aVar.d);
-        }
-        f1a f1aVar2 = this.c;
-        return f1aVar2 == null || (f1aVar = d1aVar.c) == null || f1aVar2.d == f1aVar.d;
+        this.c = true;
+        r86Var.a(this);
+        npVar.f(this.a, this.b.e);
     }
 
-    public d1a(f1a f1aVar) {
-        super(2, false);
-        this.c = f1aVar;
+    @Override // w86
+    public final void b(z86 z86Var, p86 p86Var) {
+        if (p86Var == p86.ON_DESTROY) {
+            this.c = false;
+            z86Var.m().b(this);
+        }
     }
 
-    public d1a(int i) {
-        super(i, false);
-        this.c = null;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

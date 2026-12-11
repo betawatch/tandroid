@@ -1,26 +1,13 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bd2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final /* synthetic */ cd2 b;
+public final class bd2 extends abc {
+    public final /* synthetic */ cd2 X;
 
-    public bd2(cd2 cd2Var, TLRPC.User user) {
-        this.b = cd2Var;
-        this.a = user;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        vd2 vd2Var = this.b.a;
-        pd2 pd2Var = vd2Var.hb;
-        if (pd2Var != null) {
-            pd2Var.V(vd2Var, this.a, 0.0f, 0.0f);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bd2(cd2 cd2Var, td2 td2Var, o6a o6aVar) {
+        super(td2Var, o6aVar);
+        this.X = cd2Var;
     }
 }

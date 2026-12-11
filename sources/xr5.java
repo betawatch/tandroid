@@ -1,19 +1,34 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xr5 extends rm7 implements wr5 {
-    public final ib4 f;
+public final class xr5 {
+    public static final xr5 b;
+    public final float a;
 
-    public xr5(no6 no6Var, Executor executor, ib4 ib4Var) {
-        super(no6Var, executor);
-        this.f = ib4Var;
+    static {
+        eo4 eo4Var = new eo4();
+        eo4Var.a = 0.5f;
+        b = new xr5(eo4Var);
     }
 
-    @Override // q18
-    public final ib4[] a() {
-        return new ib4[]{this.f};
+    public xr5(eo4 eo4Var) {
+        this.a = eo4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xr5) {
+            return xr5.class.equals(xr5.class) && Float.compare(this.a, ((xr5) obj).a) == 0 && d4f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{xr5.class, Float.valueOf(this.a), null});
     }
 }

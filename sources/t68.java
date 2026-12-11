@@ -1,47 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class t68 extends AnimatorListenerAdapter {
+public final /* synthetic */ class t68 implements qkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u68 b;
+    public final /* synthetic */ PasskeysActivity b;
 
-    public /* synthetic */ t68(u68 u68Var, byte b) {
+    public /* synthetic */ t68(PasskeysActivity passkeysActivity, byte b) {
         this.a = b;
-        this.b = u68Var;
+        this.b = passkeysActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        u68 u68Var = this.b;
+        PasskeysActivity passkeysActivity = this.b;
         switch (b) {
             case 0:
-                b78 b78Var = u68Var.d;
-                if (!b78Var.Q) {
-                    b78Var.b0 = 1.0f;
-                    b78Var.h(1.0f);
-                    break;
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = jh6.M0(2131747287, null);
+                ggc ggcVar = new ggc(2);
+                ggcVar.m = M0;
+                ggcVar.k = R.raw.passkey;
+                arrayList.add(ggcVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    TL_account.Passkey passkey = (TL_account.Passkey) arrayList2.get(i);
+                    fb7 fb7Var = new fb7(passkeysActivity, (byte) 10);
+                    int i2 = u68.b;
+                    ggc L = ggc.L(u68.class);
+                    L.H = passkey;
+                    L.E = fb7Var;
+                    arrayList.add(L);
                 }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().n4.H.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    ggc c = ggc.c(-1, R.drawable.menu_passkey_add, jh6.M0(2131747308, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(ggc.D(am.G2(am.Q2(jh6.M0(2131747293, null), -1, 0, new w48(passkeysActivity, (byte) 3), null), true)));
                 break;
             default:
-                b78 b78Var2 = u68Var.d;
-                if (!b78Var2.Q) {
-                    ui5 ui5Var = u68Var.c;
-                    if (ui5Var != null) {
-                        ui5Var.run();
-                    }
-                    if (bna.q == 1 && b78Var2.y.getVisibility() != 0 && (editTextBoldCursor = b78Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        bm.H3(b78Var2.r);
-                        break;
-                    }
-                }
+                passkeysActivity.c0((TL_account.Passkey) obj, (String) obj2);
                 break;
         }
     }

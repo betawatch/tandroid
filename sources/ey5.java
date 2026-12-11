@@ -1,35 +1,28 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ey5 extends ClickableSpan {
-    public final /* synthetic */ vy0[] a;
-    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
+public final class ey5 extends bb6 {
+    public final /* synthetic */ iy5 N;
 
-    public ey5(vy0[] vy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = vy0VarArr;
-        this.b = tL_chatInviteImporter;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ey5(iy5 iy5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = iy5Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ProfileActivity.a3(this.b.user_id));
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // bb6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        ny5 ny5Var = this.N.c;
+        my0 my0Var = ny5Var.c;
+        int i = ny5.d2;
+        e41 Q = new m41(my0Var, ny5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

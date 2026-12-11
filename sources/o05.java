@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class o05 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -53,7 +53,7 @@ public final class o05 extends FrameLayout {
         switch (this.a) {
             case 1:
                 super.onAttachedToWindow();
-                e41.a(((qab) this.c).c, new ez(this, (byte) 19));
+                e41.a(((mab) this.c).c, new cz(this, (byte) 20));
                 break;
             default:
                 super.onAttachedToWindow();
@@ -66,7 +66,7 @@ public final class o05 extends FrameLayout {
         switch (this.a) {
             case 1:
                 super.onDetachedFromWindow();
-                e41.h(((qab) this.c).c);
+                e41.h(((mab) this.c).c);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -78,7 +78,7 @@ public final class o05 extends FrameLayout {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         switch (this.a) {
             case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
+                int round = Math.round(am.M(4.0f) * this.b);
                 LinearLayout linearLayout = (LinearLayout) this.c;
                 linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
                 break;
@@ -93,7 +93,7 @@ public final class o05 extends FrameLayout {
         switch (this.a) {
             case 0:
                 ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                setMeasuredDimension(Math.round((am.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -102,9 +102,9 @@ public final class o05 extends FrameLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o05(qab qabVar, Context context, float f) {
+    public o05(mab mabVar, Context context, float f) {
         super(context);
-        this.c = qabVar;
+        this.c = mabVar;
         this.b = f;
     }
 }

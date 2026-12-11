@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h2e implements sy7 {
-    public static final h2e a = new h2e();
-
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
+public abstract class h2e {
+    public static boolean a(int i, int i2) {
+        return (i & i2) != 0;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(int i, int i2, boolean z) {
+        return z ? i | i2 : i & (~i2);
     }
 }

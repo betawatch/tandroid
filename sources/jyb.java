@@ -1,20 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jyb extends AnimatorListenerAdapter {
-    public final /* synthetic */ dzb a;
+public final class jyb extends zyb {
+    public final /* synthetic */ hw1 m2;
+    public final /* synthetic */ boolean n2;
 
-    public jyb(dzb dzbVar) {
-        this.a = dzbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jyb(Object obj, hw1 hw1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = hw1Var;
+        this.n2 = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        dzb dzbVar = this.a;
-        dzbVar.L0[dzbVar.Y0 != null ? (char) 0 : (char) 2].setVisibility(4);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        fw1 fw1Var = this.m2.Ha;
+        fw1Var.r(fw1Var.f, fw1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

@@ -1,42 +1,27 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import java.util.Comparator;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kn implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Spanned b;
+public final class kn {
+    public final RectF a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final long f;
+    public final short g;
 
-    public /* synthetic */ kn(Spanned spanned, byte b) {
-        this.a = b;
-        this.b = spanned;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
-        byte b = this.a;
-        Spanned spanned = this.b;
-        switch (b) {
-            case 0:
-                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
-            case 1:
-                spanStart = spanned.getSpanStart((im2) obj2);
-                spanStart2 = spanned.getSpanStart((im2) obj);
-                break;
-            case 2:
-                spanStart = spanned.getSpanStart((uub) obj2);
-                spanStart2 = spanned.getSpanStart((uub) obj);
-                break;
-            default:
-                spanStart = spanned.getSpanStart((as9) obj2);
-                spanStart2 = spanned.getSpanStart((as9) obj);
-                break;
-        }
-        return spanStart - spanStart2;
+    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
+    public kn(RectF rectF, float f, float f2, long j, long j2) {
+        this.a = rectF;
+        this.b = 0.0f + rectF.left;
+        float f3 = rectF.top;
+        this.c = f3;
+        this.d = f3 + f;
+        this.e = 1.0f - f2;
+        this.f = j;
+        this.g = (int) j2;
     }
 }

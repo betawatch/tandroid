@@ -1,40 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class q86 {
-    public static final /* synthetic */ int[] a;
+public final class q86 {
+    public static final q86 a;
+    public static final q86 b;
+    public static final q86 c;
+    public static final q86 d;
+    public static final q86 e;
+    public static final /* synthetic */ q86[] f;
 
     static {
-        int[] iArr = new int[r86.values().length];
-        try {
-            iArr[r86.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            iArr[r86.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[r86.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[r86.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[r86.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[r86.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[r86.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        q86 q86Var = new q86("DESTROYED", 0);
+        a = q86Var;
+        q86 q86Var2 = new q86("INITIALIZED", 1);
+        b = q86Var2;
+        q86 q86Var3 = new q86("CREATED", 2);
+        c = q86Var3;
+        q86 q86Var4 = new q86("STARTED", 3);
+        d = q86Var4;
+        q86 q86Var5 = new q86("RESUMED", 4);
+        e = q86Var5;
+        f = new q86[]{q86Var, q86Var2, q86Var3, q86Var4, q86Var5};
+    }
+
+    public static q86 valueOf(String str) {
+        return (q86) Enum.valueOf(q86.class, str);
+    }
+
+    public static q86[] values() {
+        return (q86[]) f.clone();
     }
 }

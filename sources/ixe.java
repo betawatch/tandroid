@@ -1,37 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum ixe implements ukd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class ixe extends rfe {
+    private static final ixe zzb;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ixe(int i) {
-        this.a = i;
+    static {
+        ixe ixeVar = new ixe();
+        zzb = ixeVar;
+        rfe.k(ixe.class, ixeVar);
     }
 
-    @Override // ukd
-    public final int zza() {
-        return this.a;
+    public static ixe n() {
+        return zzb;
+    }
+
+    @Override // rfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new ioe(zzb, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new ixe();
+        }
+        if (i2 == 4) {
+            return new t2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

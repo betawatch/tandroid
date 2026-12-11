@@ -1,114 +1,35 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i1b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3b b;
+public final class i1b extends TextView {
+    public final /* synthetic */ float a;
 
-    public /* synthetic */ i1b(h3b h3bVar, byte b) {
-        this.a = b;
-        this.b = h3bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i1b(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final h3b h3bVar = this.b;
-        switch (b) {
-            case 0:
-                h3bVar.getClass();
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: zza
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        h3b h3bVar2 = h3bVar;
-                        switch (b3) {
-                            case 0:
-                                h3bVar2.m3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z = h3bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    xi7.s1(h3bVar2.a).k4(paymentForm.users, false);
-                                    h3bVar2.n3 = paymentForm;
-                                    h3bVar2.Z1();
-                                    break;
-                                }
-                            default:
-                                tza tzaVar = h3bVar2.p3;
-                                h3bVar2.m3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z2 = h3bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    xi7.s1(h3bVar2.a).k4(paymentForm2.users, false);
-                                    h3bVar2.n3 = paymentForm2;
-                                    bm.r(tzaVar);
-                                    bm.f3(tzaVar);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: zza
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        h3b h3bVar2 = h3bVar;
-                        switch (b32) {
-                            case 0:
-                                h3bVar2.m3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z = h3bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    xi7.s1(h3bVar2.a).k4(paymentForm.users, false);
-                                    h3bVar2.n3 = paymentForm;
-                                    h3bVar2.Z1();
-                                    break;
-                                }
-                            default:
-                                tza tzaVar = h3bVar2.p3;
-                                h3bVar2.m3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z2 = h3bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    xi7.s1(h3bVar2.a).k4(paymentForm2.users, false);
-                                    h3bVar2.n3 = paymentForm2;
-                                    bm.r(tzaVar);
-                                    bm.f3(tzaVar);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
         }
+        super.onMeasure(i, i2);
     }
 }

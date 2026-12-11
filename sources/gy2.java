@@ -1,39 +1,37 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gy2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vy2 b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class gy2 implements hy2 {
-    public final ContentInfo a;
-
-    public gy2(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public /* synthetic */ gy2(vy2 vy2Var, byte b) {
+        this.a = b;
+        this.b = vy2Var;
     }
 
-    @Override // hy2
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override // hy2
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override // hy2
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override // hy2
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vy2 vy2Var = this.b;
+        switch (b) {
+            case 0:
+                vy2Var.c0 = null;
+                break;
+            case 1:
+                vy2Var.A.g0(null);
+                a58 a58Var = vy2Var.C;
+                if (a58Var != null) {
+                    a58Var.a();
+                    vy2Var.z.removeView(vy2Var.C);
+                    vy2Var.C = null;
+                    break;
+                }
+                break;
+            default:
+                vy2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(r63.h).start();
+                break;
+        }
     }
 }

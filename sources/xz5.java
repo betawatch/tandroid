@@ -1,291 +1,187 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.TransitionDrawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class xz5 implements xf9 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class xz5 {
+    public static final rh3 c = new rh3(1);
+    public static final rh3 d = new rh3(2);
+    public final /* synthetic */ byte a;
+    public int b;
 
-    public xz5(hf9 hf9Var, Context context) {
-        this.b = hf9Var;
-        so4 so4Var = new so4(context, new af9(this));
-        hf9Var.L1 = so4Var;
-        ((uy4) so4Var.b).t = false;
+    public xz5() {
+        this.a = (byte) 0;
+        this.b = -1;
     }
 
-    @Override // xf9
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+    public static int c(int i, int i2) {
+        int i3 = i & 789516;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 << 1;
+            i4 |= (-789517) & i5;
+            i3 = i5 & 789516;
+        }
+        return i4 | (i3 << 2);
+    }
+
+    public static String e(int i) {
+        return "" + ((char) ((i >> 24) & ru7.d4)) + ((char) ((i >> 16) & ru7.d4)) + ((char) ((i >> 8) & ru7.d4)) + ((char) (i & ru7.d4));
+    }
+
+    public static int m(int i, int i2) {
+        return i2 | i | (i2 << 8) | (i << 16);
+    }
+
+    public static void t(StringBuilder sb) {
+        sb.delete(0, sb.length());
+    }
+
+    public void a(RecyclerView recyclerView, zf9 zf9Var) {
+        View view = zf9Var.a;
+        Object tag = view.getTag();
+        if (tag instanceof Float) {
+            float floatValue = ((Float) tag).floatValue();
+            WeakHashMap weakHashMap = qpc.a;
+            ipc.h(view, floatValue);
+        }
+        view.setTag(null);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
+
+    public int b(int i, int i2) {
+        int i3 = i & 3158064;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 >> 1;
+            i4 |= (-3158065) & i5;
+            i3 = i5 & 3158064;
+        }
+        return i4 | (i3 >> 2);
+    }
+
+    public long d(RecyclerView recyclerView, int i, float f, float f2) {
+        if9 itemAnimator = recyclerView.getItemAnimator();
+        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
+    }
+
+    public int f(RecyclerView recyclerView, zf9 zf9Var) {
+        return zf9Var.f != 3 ? m(0, 0) : m(3, 0);
+    }
+
+    public float h() {
+        return 0.5f;
+    }
+
+    public final int j(int i, int i2, long j) {
+        int i3 = this.b;
+        if (i3 == -1) {
+            i3 = am.M(20.0f);
+            this.b = i3;
+        }
+        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
+        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public boolean l() {
+        return !(this instanceof bx3);
+    }
+
+    public void n(Canvas canvas, RecyclerView recyclerView, zf9 zf9Var, float f, float f2, int i, boolean z) {
+        View view = zf9Var.a;
+        if (z && view.getTag() == null) {
+            WeakHashMap weakHashMap = qpc.a;
+            Float valueOf = Float.valueOf(ipc.e(view));
+            int childCount = recyclerView.getChildCount();
+            float f3 = 0.0f;
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = recyclerView.getChildAt(i2);
+                if (childAt != view) {
+                    WeakHashMap weakHashMap2 = qpc.a;
+                    float e = ipc.e(childAt);
+                    if (e > f3) {
+                        f3 = e;
+                    }
+                }
+            }
+            ipc.h(view, f3 + 1.0f);
+            view.setTag(valueOf);
+        }
+        view.setTranslationX(f);
+        view.setTranslationY(f2);
+    }
+
+    public abstract boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2);
+
+    public void p(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2, int i, int i2, int i3) {
+        View view = zf9Var2.a;
+        kf9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof pa6) {
+            ((pa6) layoutManager).a1(zf9Var.a, view, i2, i3);
+            return;
+        }
+        if (layoutManager.d()) {
+            if (kf9.w(view) <= recyclerView.getPaddingLeft()) {
+                recyclerView.z0(i);
+            }
+            if (kf9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
+                recyclerView.z0(i);
+            }
+        }
+        if (layoutManager.e()) {
+            if (kf9.y(view) <= recyclerView.getPaddingTop()) {
+                recyclerView.z0(i);
+            }
+            if (kf9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+                recyclerView.z0(i);
+            }
+        }
+    }
+
+    public String toString() {
         switch (this.a) {
-            case 0:
-                c06 c06Var = (c06) this.b;
-                qw3 qw3Var = c06Var.J;
-                ((GestureDetector) c06Var.O.b).onTouchEvent(motionEvent);
-                VelocityTracker velocityTracker = c06Var.K;
-                if (velocityTracker != null) {
-                    velocityTracker.addMovement(motionEvent);
-                }
-                if (c06Var.x != -1) {
-                    int actionMasked = motionEvent.getActionMasked();
-                    int findPointerIndex = motionEvent.findPointerIndex(c06Var.x);
-                    if (findPointerIndex >= 0) {
-                        c06Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                    ig9 ig9Var = c06Var.c;
-                    if (ig9Var != null) {
-                        if (actionMasked != 1) {
-                            if (actionMasked == 2) {
-                                if (findPointerIndex >= 0) {
-                                    c06Var.t(c06Var.F, findPointerIndex, motionEvent);
-                                    c06Var.p(ig9Var);
-                                    c06Var.I.removeCallbacks(qw3Var);
-                                    qw3Var.run();
-                                    c06Var.I.invalidate();
-                                    break;
-                                }
-                            } else if (actionMasked == 3) {
-                                VelocityTracker velocityTracker2 = c06Var.K;
-                                if (velocityTracker2 != null) {
-                                    velocityTracker2.clear();
-                                }
-                            } else if (actionMasked == 6) {
-                                int actionIndex = motionEvent.getActionIndex();
-                                if (motionEvent.getPointerId(actionIndex) == c06Var.x) {
-                                    c06Var.x = motionEvent.getPointerId(actionIndex == 0 ? 1 : 0);
-                                    c06Var.t(c06Var.F, actionIndex, motionEvent);
-                                    break;
-                                }
-                            }
-                        }
-                        c06Var.q(null, 0);
-                        c06Var.x = -1;
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:138:0x027c  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x0283  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0285  */
-    @Override // xf9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z;
-        int findPointerIndex;
-        VelocityTracker velocityTracker;
-        View F;
-        ye9 ye9Var;
-        byte b = this.a;
-        Object obj = this.b;
-        yz5 yz5Var = null;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                c06 c06Var = (c06) obj;
-                ((GestureDetector) c06Var.O.b).onTouchEvent(motionEvent);
-                int actionMasked = motionEvent.getActionMasked();
-                if (actionMasked == 0) {
-                    c06Var.x = motionEvent.getPointerId(0);
-                    c06Var.d = motionEvent.getX();
-                    c06Var.e = motionEvent.getY();
-                    VelocityTracker velocityTracker2 = c06Var.K;
-                    if (velocityTracker2 != null) {
-                        velocityTracker2.recycle();
-                    }
-                    c06Var.K = VelocityTracker.obtain();
-                    if (c06Var.c == null) {
-                        ArrayList arrayList = c06Var.G;
-                        if (!arrayList.isEmpty()) {
-                            View m = c06Var.m(motionEvent);
-                            int size = arrayList.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    yz5 yz5Var2 = (yz5) arrayList.get(size);
-                                    if (yz5Var2.e.a == m) {
-                                        yz5Var = yz5Var2;
-                                    } else {
-                                        size--;
-                                    }
-                                }
-                            }
-                        }
-                        if (yz5Var != null) {
-                            ig9 ig9Var = yz5Var.e;
-                            c06Var.d -= yz5Var.r;
-                            c06Var.e -= yz5Var.s;
-                            c06Var.l(ig9Var, true);
-                            if (c06Var.a.remove(ig9Var.a)) {
-                                c06Var.y.a(c06Var.I, ig9Var);
-                            }
-                            c06Var.q(ig9Var, yz5Var.f);
-                            c06Var.t(c06Var.F, 0, motionEvent);
-                        }
-                    }
-                } else {
-                    if (actionMasked == 3 || actionMasked == 1) {
-                        c06Var.x = -1;
-                        z = false;
-                        c06Var.q(null, 0);
-                        velocityTracker = c06Var.K;
-                        if (velocityTracker != null) {
-                            velocityTracker.addMovement(motionEvent);
-                        }
-                        if (c06Var.c == null) {
-                            return true;
-                        }
-                        return z;
-                    }
-                    int i = c06Var.x;
-                    if (i != -1 && (findPointerIndex = motionEvent.findPointerIndex(i)) >= 0) {
-                        c06Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                }
-                z = false;
-                velocityTracker = c06Var.K;
-                if (velocityTracker != null) {
-                }
-                if (c06Var.c == null) {
-                }
-                break;
+            case 1:
+                return e(this.b);
             default:
-                int actionMasked2 = motionEvent.getActionMasked();
-                hf9 hf9Var = (hf9) obj;
-                Rect rect = hf9Var.F1;
-                boolean z2 = hf9Var.getScrollState() == 0;
-                if ((actionMasked2 == 0 || actionMasked2 == 5) && hf9Var.M1 == null && z2) {
-                    float x = motionEvent.getX();
-                    float y = motionEvent.getY();
-                    hf9Var.Y0 = false;
-                    rf9 itemAnimator = hf9Var.getItemAnimator();
-                    if ((hf9Var.j1 || itemAnimator == null || !itemAnimator.k()) && hf9Var.J0(y) && (F = hf9Var.F(x, y)) != null && hf9Var.K0(F)) {
-                        hf9Var.M1 = F;
-                    }
-                    if (hf9Var.M1 instanceof ViewGroup) {
-                        float x2 = motionEvent.getX() - hf9Var.M1.getLeft();
-                        float y2 = motionEvent.getY() - hf9Var.M1.getTop();
-                        ViewGroup viewGroup = (ViewGroup) hf9Var.M1;
-                        int childCount = viewGroup.getChildCount() - 1;
-                        while (true) {
-                            if (childCount >= 0) {
-                                View childAt = viewGroup.getChildAt(childCount);
-                                if (x2 < childAt.getLeft() || x2 > childAt.getRight() || y2 < childAt.getTop() || y2 > childAt.getBottom() || !childAt.isClickable()) {
-                                    childCount--;
-                                } else {
-                                    hf9Var.M1 = null;
-                                }
-                            }
-                        }
-                    }
-                    hf9Var.N1 = -1;
-                    View view = hf9Var.M1;
-                    if (view != null) {
-                        if (hf9Var.g1) {
-                            hf9Var.N1 = RecyclerView.T(view);
-                        } else {
-                            hf9Var.N1 = RecyclerView.S(view);
-                        }
-                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, motionEvent.getActionMasked(), motionEvent.getX() - hf9Var.M1.getLeft(), motionEvent.getY() - hf9Var.M1.getTop(), 0);
-                        if (hf9Var.M1.onTouchEvent(obtain)) {
-                            hf9Var.O1 = true;
-                        }
-                        obtain.recycle();
-                    }
-                }
-                if (hf9Var.M1 != null && !hf9Var.O1) {
-                    try {
-                        hf9Var.L1.I(motionEvent);
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                    }
-                }
-                if (actionMasked2 == 0 || actionMasked2 == 5) {
-                    if (hf9Var.O1 || hf9Var.M1 == null) {
-                        rect.setEmpty();
-                    } else {
-                        float x3 = motionEvent.getX();
-                        float y3 = motionEvent.getY();
-                        nw4 nw4Var = new nw4(this, x3, y3, b2);
-                        hf9Var.d1 = nw4Var;
-                        bm.g3(nw4Var, ViewConfiguration.getTapTimeout());
-                        if (hf9Var.M1.isEnabled()) {
-                            View view2 = hf9Var.M1;
-                            if (hf9Var.M0(view2, x3 - view2.getX(), y3 - hf9Var.M1.getY())) {
-                                hf9Var.s1(hf9Var.N1, hf9Var.M1);
-                                pg0 pg0Var = hf9Var.C1;
-                                if (pg0Var != null) {
-                                    Drawable current = pg0Var.getCurrent();
-                                    if (current instanceof TransitionDrawable) {
-                                        if (hf9Var.W0 == null && hf9Var.V0 == null) {
-                                            ((TransitionDrawable) current).resetTransition();
-                                        } else {
-                                            ((TransitionDrawable) current).startTransition(ViewConfiguration.getLongPressTimeout());
-                                        }
-                                    }
-                                    hf9Var.C1.setHotspot(motionEvent.getX(), motionEvent.getY());
-                                }
-                                hf9Var.F1();
-                            }
-                        }
-                        rect.setEmpty();
-                    }
-                } else if ((actionMasked2 == 1 || actionMasked2 == 6 || actionMasked2 == 3 || !z2) && hf9Var.M1 != null) {
-                    nw4 nw4Var2 = hf9Var.d1;
-                    if (nw4Var2 != null) {
-                        bm.r(nw4Var2);
-                        hf9Var.d1 = null;
-                    }
-                    View view3 = hf9Var.M1;
-                    hf9Var.r1(view3, 0.0f, 0.0f, false);
-                    hf9Var.M1 = null;
-                    hf9Var.O1 = false;
-                    hf9Var.u1(view3, motionEvent);
-                    if ((actionMasked2 == 1 || actionMasked2 == 6 || actionMasked2 == 3) && (ye9Var = hf9Var.X0) != null && hf9Var.Y0) {
-                        ye9Var.j();
-                        hf9Var.Y0 = false;
-                        return false;
-                    }
-                }
-                return false;
+                return super.toString();
         }
     }
 
-    @Override // xf9
-    public final void c(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    ((c06) obj).q(null, 0);
-                    break;
-                }
-                break;
-            default:
-                ((hf9) obj).N0(true);
-                break;
-        }
+    public /* synthetic */ xz5(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public xz5(c06 c06Var) {
-        this.b = c06Var;
+    public xz5 s() {
+        return this;
     }
 
-    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
+    public float g(float f) {
+        return f;
+    }
+
+    public float i(float f) {
+        return f;
+    }
+
+    public void r(zf9 zf9Var) {
+    }
+
+    public void q(zf9 zf9Var, int i) {
     }
 }

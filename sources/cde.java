@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cde implements sy7 {
+public final class cde implements fy7 {
     public static final cde a = new cde();
-    public static final ce4 b = new ce4("identifiedLanguage", k10.n(kwb.o(gmd.class, new zkd(1))));
 
-    @Override // x54
-    public final void a(Object obj, Object obj2) {
-        ((ty7) obj2).a(b, ((d1f) obj).a);
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kof extends qsf {
+public final class kof extends isf {
     private static final kof zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private xgf zzg;
+    private long zzf;
+    private long zzg;
 
     static {
         kof kofVar = new kof();
         zzb = kofVar;
-        qsf.e(kof.class, kofVar);
+        isf.e(kof.class, kofVar);
     }
 
-    @Override // qsf
-    public final Object h(int i, qsf qsfVar) {
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", zrf.w, "zzf", "zzg"});
+            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", rje.x, "zzf", "zzg"});
         }
         if (i2 == 3) {
             return new kof();
         }
         if (i2 == 4) {
-            return new rmf(zzb);
+            return new jmf(zzb);
         }
         if (i2 != 5) {
             return null;

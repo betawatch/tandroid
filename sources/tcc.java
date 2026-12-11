@@ -1,47 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tcc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ndc b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ pa7 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ tcc(ndc ndcVar, String str, pa7 pa7Var, long j, int i, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tcc implements qkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdc b;
+    public final /* synthetic */ ukc c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
+
+    public /* synthetic */ tcc(hdc hdcVar, ukc ukcVar, boolean z, int i, String str, long j, byte b) {
         this.a = b;
-        this.b = ndcVar;
-        this.c = str;
-        this.d = pa7Var;
-        this.e = j;
-        this.f = i;
+        this.b = hdcVar;
+        this.c = ukcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        String str = this.c;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        ukc ukcVar = this.c;
+        hdc hdcVar = this.b;
         switch (b) {
             case 0:
-                ndc ndcVar = this.b;
-                pa7 pa7Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                z0f.b(str, new xcc(ndcVar, pa7Var, j, i), new xcc(ndcVar, pa7Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    hdcVar.L(j, false);
+                    ru7.e().k(ru7.U4, 1, jh6.M0(bool.booleanValue() ? 2131743521 : 2131743520, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    ukcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
+                    break;
                 }
-                pa7 pa7Var2 = this.d;
-                pa7Var2.k.originalLanguage = str;
-                ndc ndcVar2 = this.b;
-                ndcVar2.getMessagesStorage().a2(this.e, pa7Var2.k);
-                ndcVar2.x.remove(Integer.valueOf(this.f));
-                ndcVar2.f(pa7Var2);
-                break;
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    hdcVar.L(j, false);
+                    ru7.e().k(ru7.U4, 1, jh6.M0(bool2.booleanValue() ? 2131743521 : 2131743520, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    ukcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
+                    break;
+                }
         }
     }
 }

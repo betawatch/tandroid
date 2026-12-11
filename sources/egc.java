@@ -1,101 +1,154 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class egc extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final /* synthetic */ fgc d;
+public final class egc extends jab {
+    public final int a = djc.t0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public egc(fgc fgcVar, Context context) {
-        super(context);
-        this.d = fgcVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+    public egc(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
+        }
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
+    @Override // jab
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
+        }
     }
 
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        fgc fgcVar = this.d;
-        TextView textView = fgcVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = fgcVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) fgcVar).actionBar;
-            boolean z = measuredHeight < aVar.getBottom();
-            if (z != (fgcVar.c.getTag() == null)) {
-                fgcVar.c.setTag(z ? null : 1);
-                AnimatorSet animatorSet = fgcVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    fgcVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                fgcVar.L = animatorSet2;
-                k91 k91Var = fgcVar.E;
-                float[] fArr = {z ? 1.0f : 0.0f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property, fArr);
-                aVar2 = ((e) fgcVar).actionBar;
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(aVar2.getTitleTextView(), (Property<qua, Float>) property, z ? 1.0f : 0.0f));
-                fgcVar.L.setDuration(150L);
-                fgcVar.L.addListener(new tcb(this, (byte) 18));
-                fgcVar.L.start();
+    @Override // jab
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // jab
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = am.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = am.M(9.3f);
+            i = getBounds().top;
+        }
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = jwb.c2;
+            paint.setAlpha(ru7.d4);
+        }
+        float M2 = am.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * am.p, paint);
+        canvas.drawCircle(am.M(9.0f) + i2, f, fArr[1] * am.p, paint);
+        canvas.drawCircle(am.M(15.0f) + i2, f, fArr[2] * am.p, paint);
+        f();
+    }
+
+    @Override // jab
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (ru7.f(this.a).g() && !this.i) {
+                am.g3(new hub(this, (byte) 21), 100L);
+                return;
             }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
         }
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
-        }
-        super.requestChildFocus(view, view2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return am.M(18.0f);
     }
 
-    @Override // android.widget.ScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return am.M(18.0f);
     }
 
-    @Override // android.widget.ScrollView
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = bm.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
         }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
-        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

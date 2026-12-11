@@ -1,96 +1,178 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class xja {
-    public final g0c a;
-    public final x93 b;
-    public final AtomicReference c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class xja extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public byte e;
 
-    public xja(tz2 tz2Var, g0c g0cVar, x93 x93Var) {
-        tz2Var.getClass();
-        g0cVar.getClass();
-        x93Var.getClass();
-        this.a = g0cVar;
-        this.b = x93Var;
-        this.c = new AtomicReference();
-        x3e.b(vne.a(tz2Var), new vja(this, null, (byte) 0));
-    }
-
-    public final lha a() {
-        AtomicReference atomicReference = this.c;
-        if (atomicReference.get() == null) {
-            Object a = s3e.a(new vja(this, null, (byte) 1));
-            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
-            }
-        }
-        Object obj = atomicReference.get();
-        obj.getClass();
-        return (lha) obj;
-    }
-
-    public final boolean b() {
-        Long l = a().e;
-        Integer num = a().d;
-        if (l == null || num == null) {
-            return true;
-        }
-        this.a.getClass();
-        return g0c.a().c - l.longValue() >= ((long) num.intValue());
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
-    
-        r4 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
-    
-        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(lha lhaVar, hz2 hz2Var) {
-        wja wjaVar;
+    public xja(Context context) {
+        super(context);
         int i;
-        if (hz2Var instanceof wja) {
-            wjaVar = (wja) hz2Var;
-            int i2 = wjaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                wjaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = wjaVar.a;
-                i = wjaVar.c;
+        float f;
+        int i2;
+        float f2;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        hxb.X(textView, jwb.G6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(jh6.a0 ? 5 : 3);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = jh6.a0;
+        if (z) {
+            f = 16.0f;
+            i = 5;
+        } else {
+            i = 3;
+            f = 71.0f;
+        }
+        addView(textView, b1f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        hxb.X(textView2, jwb.z6, null);
+        zr8.w(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(jh6.a0 ? 5 : 3);
+        boolean z2 = jh6.a0;
+        if (z2) {
+            f2 = 16.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f2 = 71.0f;
+        }
+        addView(textView2, b1f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        hxb.s(imageView, jwb.m6, null, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, b1f.d(48, 48.0f, jh6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
+    }
+
+    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
+        TextView textView = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        TextView textView2 = this.b;
+        if (z) {
+            textView2.setText(charSequence);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i = 0; i < strArr.length; i++) {
                 if (i != 0) {
-                    f7f.b(obj);
-                    x93 x93Var = this.b;
-                    ea3 ea3Var = new ea3(lhaVar, null);
-                    wjaVar.c = 1;
-                    Object a = x93Var.a(ea3Var, wjaVar);
-                    c03 c03Var = c03.a;
-                    if (a == c03Var) {
-                        return c03Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        bqb.d("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    f7f.b(obj);
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    hxb.x(this, mutate, jwb.G6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new wja(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
                 }
-                return whc.a;
+                spannableStringBuilder.append((CharSequence) strArr[i]);
+            }
+            textView.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = am.M(10.0f);
+        } else {
+            textView.setText(charSequence);
+            if (strArr != null) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                for (int i2 = 0; i2 < strArr.length; i2++) {
+                    if (i2 != 0) {
+                        spannableStringBuilder2.append((CharSequence) " > ");
+                        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
+                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                        hxb.x(this, mutate2, jwb.z6, null, PorterDuff.Mode.MULTIPLY);
+                        spannableStringBuilder2.setSpan(new wja(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
+                    }
+                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
+                }
+                textView2.setText(spannableStringBuilder2);
+                textView2.setVisibility(0);
+                layoutParams.topMargin = am.M(10.0f);
+            } else {
+                layoutParams.topMargin = am.M(21.0f);
+                textView2.setVisibility(8);
             }
         }
-        wjaVar = new wja(this, hz2Var);
-        Object obj2 = wjaVar.a;
-        i = wjaVar.c;
-        if (i != 0) {
+        int M = am.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M2 = am.M(16.0f);
+        layoutParams2.rightMargin = M2;
+        layoutParams2.leftMargin = M2;
+        this.c.setVisibility(8);
+        this.d = z2;
+        setWillNotDraw(!z2);
+        this.e = (byte) 16;
+    }
+
+    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.leftMargin = am.M(jh6.a0 ? 16.0f : 71.0f);
+        layoutParams.rightMargin = am.M(jh6.a0 ? 71.0f : 16.0f);
+        TextView textView2 = this.b;
+        if (strArr != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < strArr.length; i2++) {
+                if (i2 != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    hxb.x(this, mutate, jwb.z6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new wja(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i2]);
+            }
+            textView2.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = am.M(10.0f);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            layoutParams2.leftMargin = am.M(jh6.a0 ? 16.0f : 71.0f);
+            layoutParams2.rightMargin = am.M(jh6.a0 ? 71.0f : 16.0f);
+        } else {
+            layoutParams.topMargin = am.M(21.0f);
+            textView2.setVisibility(8);
         }
-        return whc.a;
+        ImageView imageView = this.c;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e = (byte) 69;
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(jh6.a0 ? 0.0f : am.M(this.e), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(this.e) : 0), getMeasuredHeight() - 1, jwb.j0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

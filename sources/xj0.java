@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface xj0 {
-    wj0 b(md3 md3Var, long j);
+public final class xj0 {
+    public static final xj0 d = new xj0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-    void c();
+    public xj0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
 }

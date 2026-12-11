@@ -1,23 +1,32 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class b24 extends o44 {
-    public final /* synthetic */ a54 I;
+public final class b24 extends FrameLayout {
+    public final /* synthetic */ y44 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b24(a54 a54Var, Context context) {
-        super(a54Var, context, 1);
-        this.I = a54Var;
+    public b24(y44 y44Var, Context context) {
+        super(context);
+        this.a = y44Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.K.invalidate();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        y44 y44Var = this.a;
+        e24 e24Var = y44Var.p0;
+        if (view != y44Var.i0) {
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        canvas.clipRect(0.0f, e24Var.getY() + e24Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

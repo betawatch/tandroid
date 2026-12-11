@@ -1,20 +1,12 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.text.PrecomputedText;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cic implements elc, flc {
-    public final /* synthetic */ dic a;
-
-    @Override // elc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((sgc) obj, (View) obj2);
-    }
-
-    @Override // flc
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(sgcVar, view));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class cic extends hm7 {
+    @Override // hm7
+    public final boolean c(CharSequence charSequence) {
+        return charSequence instanceof PrecomputedText;
     }
 }

@@ -1,29 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class jn4 extends hr {
-    public static final jn4 e;
+import java.util.List;
 
-    static {
-        int[] iArr = new int[dv7.K4];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
-        }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
-        }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new jn4(iArr);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class jn4 extends fi0 {
+    @Override // m94
+    public final int d() {
+        return 0;
+    }
+
+    @Override // m94
+    public final int o() {
+        return 0;
+    }
+
+    @Override // m94
+    public final Object r() {
+        return null;
+    }
+
+    @Override // m94
+    public final void b(long j, long j2, long j3, List list, bs6[] bs6VarArr) {
     }
 }

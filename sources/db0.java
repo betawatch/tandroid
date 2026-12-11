@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class db0 extends la4 {
+public final class db0 extends ka4 {
     public final cb0 a;
 
     public db0(cb0 cb0Var) {
@@ -13,10 +13,10 @@ public final class db0 extends la4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof la4)) {
+        if (!(obj instanceof ka4)) {
             return false;
         }
-        return this.a.equals(((db0) ((la4) obj)).a);
+        return this.a.equals(((db0) ((ka4) obj)).a);
     }
 
     public final int hashCode() {

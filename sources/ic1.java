@@ -2,10 +2,10 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ic1 extends yr2 {
-    public static final /* synthetic */ long c = cy.a.objectFieldOffset(ic1.class.getDeclaredField("_resumed$volatile"));
+public final class ic1 extends xr2 {
+    public static final /* synthetic */ long c = ay.a.objectFieldOffset(ic1.class.getDeclaredField("_resumed$volatile"));
     private volatile /* synthetic */ int _resumed$volatile;
 
     /* JADX WARN: Illegal instructions before constructor call */

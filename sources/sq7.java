@@ -1,102 +1,157 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class sq7 extends FrameLayout {
-    public final gn a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final /* synthetic */ uq7 e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class sq7 extends bva implements qq7, View.OnLayoutChangeListener {
+    public final k89 T;
+    public View U;
+    public rq7 V;
+    public ty0 W;
+    public int a0;
+    public boolean b0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sq7(uq7 uq7Var, Context context) {
-        super(context);
-        this.e = uq7Var;
-        this.a = new gn(250L, this, t63.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(nwb.w0(nwb.h5, uq7Var.H0));
+    public sq7(Context context) {
+        super(context, null);
+        this.T = new k89((byte) 3);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        uq7 uq7Var = this.e;
-        Integer num = uq7Var.l1;
-        int intValue = num != null ? num.intValue() : nwb.w0(nwb.h5, uq7Var.H0);
-        Paint paint = this.b;
-        paint.setColor(intValue);
-        View[] viewPages = uq7Var.h1.getViewPages();
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f2 = this.d;
-                if (view instanceof tq7) {
-                    tq7 tq7Var = (tq7) view;
-                    f = Math.max(0.0f, tq7Var.getHeight() - tq7Var.a.getMeasuredHeight());
-                } else {
-                    f = 0.0f;
-                }
-                this.d = (f * i) + f2;
-                view.getVisibility();
-            }
+    public final void R() {
+        View view = this.U;
+        if (view == null || this.V == null) {
+            return;
         }
-        float e = this.a.e(false, this.d <= ((float) bm.m) ? 1.0f : 0.0f);
-        float max = Math.max(bm.m, this.d) - (bm.m * e);
-        this.d = max;
-        RectF rectF = bm.P;
-        rectF.set(uq7Var.s0, max, getWidth() - uq7Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        if (uq7Var.E != null) {
-            uq7Var.E.setTranslationY(Math.max((uq7Var.b.getY() + this.d) + uq7Var.r0, uq7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - uq7Var.E.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        this.a0 = (view.getMeasuredHeight() - this.U.getPaddingBottom()) - this.V.getMeasuredHeight();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.d) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // pq7
+    public final void k(int i, View view) {
+        this.T.b = 0;
+        ty0 ty0Var = this.W;
+        if (ty0Var != null) {
+            ty0Var.onStopNestedScroll(view);
         }
-        this.e.dismiss();
-        return true;
+    }
+
+    @Override // qq7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        rq7 rq7Var;
+        if (view != this.U || (rq7Var = this.V) == null || ((g91) rq7Var).getListView() == null) {
+            return;
+        }
+        ye9 listView = ((g91) this.V).getListView();
+        if (this.V.getTop() == this.a0) {
+            iArr[1] = i4;
+            listView.scrollBy(0, i4);
+        }
+    }
+
+    @Override // pq7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return view.isAttachedToWindow() && i == 2;
+    }
+
+    @Override // bva, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b0 = true;
+        rq7 rq7Var = this.V;
+        if (rq7Var != null) {
+            rq7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // bva, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b0 = false;
+        rq7 rq7Var = this.V;
+        if (rq7Var != null) {
+            rq7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        R();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        uq7 uq7Var = this.e;
-        FrameLayout frameLayout = uq7Var.k1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
-            i3 = uq7Var.k1.getMeasuredHeight();
-        } else {
-            i3 = 0;
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        R();
+    }
+
+    @Override // pq7
+    public final void q(View view, View view2, int i, int i2) {
+        this.T.b = i;
+    }
+
+    @Override // pq7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        rq7 rq7Var;
+        if (view != this.U || (rq7Var = this.V) == null || ((g91) rq7Var).getListView() == null) {
+            return;
         }
-        uq7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), TLObject.FLAG_30));
-        setMeasuredDimension(size, size2);
+        int top = this.V.getTop();
+        if (i2 >= 0) {
+            ty0 ty0Var = this.W;
+            if (ty0Var != null) {
+                ty0Var.onNestedPreScroll(view, i, i2, iArr);
+                return;
+            }
+            return;
+        }
+        if (top > this.a0) {
+            if (this.W == null || this.U.canScrollVertically(i2)) {
+                return;
+            }
+            this.W.onNestedScroll(view, 0, 0, i, i2);
+            return;
+        }
+        ye9 listView = ((g91) this.V).getListView();
+        int K0 = ((pa6) listView.getLayoutManager()).K0();
+        if (K0 != -1) {
+            zf9 L = listView.L(K0);
+            int top2 = L != null ? L.a.getTop() : -1;
+            int paddingTop = listView.getPaddingTop();
+            if (top2 == paddingTop && K0 == 0) {
+                return;
+            }
+            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+            listView.scrollBy(0, i2);
+        }
+    }
+
+    public void setBottomSheetContainerView(ty0 ty0Var) {
+        this.W = ty0Var;
+    }
+
+    public void setChildLayout(rq7 rq7Var) {
+        if (this.V != rq7Var) {
+            this.V = rq7Var;
+            if (this.b0 && rq7Var != null) {
+                g91 g91Var = (g91) rq7Var;
+                if (g91Var.getListView() != null) {
+                    g91Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        R();
+    }
+
+    public void setTargetListView(View view) {
+        this.U = view;
+        R();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override // pq7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

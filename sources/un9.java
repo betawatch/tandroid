@@ -1,70 +1,34 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class un9 implements TextWatcher {
-    public final /* synthetic */ yn9 a;
+public final /* synthetic */ class un9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ko9 b;
 
-    public un9(yn9 yn9Var) {
-        this.a = yn9Var;
+    public /* synthetic */ un9(ko9 ko9Var, byte b) {
+        this.a = b;
+        this.b = ko9Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        yn9 yn9Var = this.a;
-        if (yn9Var.j2 || yn9Var.f2 == null) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ko9 ko9Var = this.b;
+        switch (b) {
+            case 0:
+                ko9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ko9Var.B0();
+                ko9Var.Q.setTranslationX(am.X1(ko9Var.J, ko9Var.H[0] - ko9Var.I[0], 0));
+                ko9Var.Q.setTranslationY(am.X1(ko9Var.J, ko9Var.H[1] - ko9Var.I[1], 0));
+                ko9Var.P.invalidate();
+                break;
+            default:
+                ko9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ko9Var.d0();
+                break;
         }
-        if (!yn9Var.r2 || editable.length() <= 0) {
-            editable2 = editable;
-        } else {
-            editable2 = editable;
-            hu9.o(editable2, 0, editable.length(), 1, true, yn9Var.y2);
-        }
-        if (yn9Var.o2 || yn9Var.k2 || yn9Var.l2) {
-            yn9Var.f2.Q(editable2);
-            return;
-        }
-        yn9Var.j2 = true;
-        boolean z = false;
-        for (int length = editable2.length() - 1; length >= 0; length--) {
-            if (editable2.charAt(length) == '\n') {
-                editable2.delete(length, length + 1);
-                z = true;
-            }
-        }
-        yn9Var.j2 = false;
-        xn9 xn9Var = yn9Var.f2;
-        if (z) {
-            xn9Var.T(yn9Var);
-        } else {
-            xn9Var.Q(editable2);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        xn9 xn9Var;
-        yn9 yn9Var = this.a;
-        if (yn9Var.j2 || (xn9Var = yn9Var.f2) == null) {
-            return;
-        }
-        xn9Var.k(i2, i3);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        yn9 yn9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            yn9Var.z2 = SystemClock.uptimeMillis();
-        }
-        yn9Var.w2 = true;
-        yn9Var.O();
-        yn9Var.setLongClickable(yn9Var.length() == 0);
     }
 }

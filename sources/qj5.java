@@ -1,22 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class qj5 {
-    public boolean a;
-    public boolean b;
-    public gq7 c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
+    public final dac a;
+    public final boolean b;
+    public final boolean c;
+    public final tw4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
+    public long l;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public pj5 m = new pj5();
+    public pj5 n = new pj5();
+    public boolean k = false;
+    public boolean o = false;
+
+    public qj5(dac dacVar, boolean z, boolean z2) {
+        this.a = dacVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new tw4(bArr, 0, 0);
+        pj5 pj5Var = this.n;
+        pj5Var.b = false;
+        pj5Var.a = false;
+    }
 }

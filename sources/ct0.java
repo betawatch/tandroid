@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ct0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,70 +27,67 @@ public final /* synthetic */ class ct0 implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((bt0) obj).c();
-                break;
-            case 1:
                 ((dt0) obj).a();
                 break;
-            case 2:
+            case 1:
                 ((et0) obj).a();
                 break;
-            case 3:
+            case 2:
                 iu0 iu0Var = (iu0) obj;
                 if (iu0Var.isAttachedToWindow() && !iu0Var.c.canScrollVertically(1)) {
                     iu0Var.a();
                     break;
                 }
                 break;
+            case 3:
+                ((hw3) obj).requestFocus();
+                break;
             case 4:
-                ((jw3) obj).requestFocus();
+                v11.u(((qw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
                 break;
             case 5:
-                v11.u(((rw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-            case 6:
                 ((ey0) obj).invalidate();
                 break;
-            case 7:
+            case 6:
                 ((po) obj).e();
                 break;
-            case 8:
+            case 7:
                 vy0 vy0Var = (vy0) ((co) obj).c;
                 DialogInterface.OnDismissListener onDismissListener = vy0Var.G0;
                 if (onDismissListener != null) {
                     onDismissListener.onDismiss(vy0Var);
                 }
                 try {
-                    vy0Var.F();
+                    vy0Var.E();
                     break;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
+                    return;
+                }
+            case 8:
+                try {
+                    ((oy0) obj).b.E();
+                    break;
+                } catch (Exception e2) {
+                    lf4.g(e2, true);
                     return;
                 }
             case 9:
-                try {
-                    ((oy0) obj).b.F();
-                    break;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
-            case 10:
                 mz0 mz0Var = (mz0) obj;
                 if (mz0Var.d() != null) {
                     mz0Var.d().setDrawingFromOverlay(true);
                     break;
                 }
                 break;
-            case 11:
+            case 10:
                 ((pz0) obj).f();
                 break;
-            case 12:
+            case 11:
                 p11 p11Var = (p11) obj;
                 p11Var.d.C();
                 p11Var.a.quitSafely();
                 break;
-            case 13:
+            case 12:
                 e41 e41Var = ((v21) obj).b;
                 i31 i31Var = e41Var.e;
                 i31Var.transitionRunningEnter = false;
@@ -100,50 +97,50 @@ public final /* synthetic */ class ct0 implements Runnable {
                     break;
                 }
                 break;
-            case 14:
-                bm.g(((TL_account.TL_businessChatLink) obj).link);
+            case 13:
+                am.g(((TL_account.TL_businessChatLink) obj).link);
                 m41.b0(LaunchActivity.Q()).k(false).j();
                 break;
-            case 15:
+            case 14:
                 m71 m71Var = (m71) obj;
                 m71Var.d.clear();
                 m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
-                m71Var.Z();
+                m71Var.a0();
                 m71Var.finishFragment();
                 break;
-            case 16:
-                ka2 ka2Var = (ka2) obj;
-                ArrayList f1 = bm.f1();
+            case 15:
+                ia2 ia2Var = (ia2) obj;
+                ArrayList f1 = am.f1();
                 File file = (File) f1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(bna.d0)) {
+                if (!TextUtils.isEmpty(uma.d0)) {
                     int size = f1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(bna.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(uma.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
                 }
                 try {
                     StatFs statFs = new StatFs(file.getPath());
-                    bm.f3(new hr0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ka2Var));
+                    am.f3(new ir0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ia2Var));
                     break;
                 } catch (Exception e3) {
-                    mf4.g(e3, true);
+                    lf4.g(e3, true);
                     return;
                 }
                 break;
-            case 17:
+            case 16:
                 ((z71) obj).dismiss();
                 break;
-            case 18:
-                ((ta1) ((t8) obj).b).l0(true);
+            case 17:
+                ((ta1) ((t8) obj).b).m0(true);
                 break;
-            case 19:
+            case 18:
                 ((CameraController) obj).lambda$initCamera$1();
                 break;
-            case 20:
+            case 19:
                 wb1 wb1Var = (wb1) ((p1) obj).b;
                 try {
                     CameraView cameraView = wb1Var.d;
@@ -152,69 +149,72 @@ public final /* synthetic */ class ct0 implements Runnable {
                 }
                 CameraView cameraView2 = wb1Var.d;
                 if (cameraView2 != null) {
-                    wb1Var.h0(cameraView2.getTextureView().getBitmap());
+                    wb1Var.i0(cameraView2.getTextureView().getBitmap());
                     break;
                 }
                 break;
-            case 21:
+            case 20:
                 nc1 nc1Var = (nc1) obj;
-                if (be6.e(512)) {
+                if (ae6.e(512)) {
                     nc1Var.invalidateSelf();
                     break;
                 }
                 break;
-            case 22:
+            case 21:
                 ((vc1) obj).c.a0 = false;
                 break;
-            case 23:
+            case 22:
                 ((zc1) obj).invalidateSelf();
                 break;
-            case 24:
+            case 23:
                 Runnable runnable = ((qd1) obj).d;
                 if (runnable != null) {
                     runnable.run();
                     break;
                 }
                 break;
-            case 25:
+            case 24:
                 rd1 rd1Var = (rd1) obj;
                 rd1Var.h = null;
                 rd1Var.g = null;
                 ((Runnable) rd1Var.f).run();
                 break;
+            case 25:
+                eg1 eg1Var = (eg1) obj;
+                String str = eg1Var.r;
+                if (str == null || str.length() > 0) {
+                    eg1Var.n = true;
+                    eg1Var.e0(eg1Var.w.size() <= 0);
+                    eg1Var.n = false;
+                    break;
+                }
+                break;
             case 26:
-                tf1 tf1Var = (tf1) obj;
-                sf1 sf1Var = tf1Var.a;
-                if (sf1Var != null) {
-                    sf1Var.requestFocus();
-                    bm.H3(tf1Var.a);
+                wg1 wg1Var = (wg1) obj;
+                if (wg1Var.W != -1) {
+                    wg1Var.Y.getNotificationCenter().j(wg1Var.W);
+                    wg1Var.W = -1;
+                }
+                if (o21.a) {
+                    lf4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;
             case 27:
-                gg1 gg1Var = (gg1) obj;
-                String str = gg1Var.r;
-                if (str == null || str.length() > 0) {
-                    gg1Var.n = true;
-                    gg1Var.d0(gg1Var.w.size() <= 0);
-                    gg1Var.n = false;
-                    break;
-                }
+                fh1 fh1Var = ((eh1) obj).f;
+                fh1Var.getNotificationCenter().j(fh1Var.L0);
                 break;
             case 28:
-                yg1 yg1Var = (yg1) obj;
-                if (yg1Var.W != -1) {
-                    yg1Var.Y.getNotificationCenter().j(yg1Var.W);
-                    yg1Var.W = -1;
-                }
-                if (o21.a) {
-                    mf4.b("admin logs chatItemAnimator enable notifications");
+                d10 d10Var = (d10) obj;
+                Runnable runnable2 = (Runnable) d10Var.w;
+                d10Var.w = null;
+                if (runnable2 != null) {
+                    runnable2.run();
                     break;
                 }
                 break;
             default:
-                hh1 hh1Var = ((gh1) obj).f;
-                hh1Var.getNotificationCenter().j(hh1Var.L0);
+                ((qd) obj).a(Boolean.FALSE);
                 break;
         }
     }

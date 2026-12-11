@@ -1,27 +1,22 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class eq5 {
-    public static final eq5 a;
-    public static final eq5 b;
-    public static final /* synthetic */ eq5[] c;
+public interface eq5 {
+    void a(float f);
 
-    static {
-        eq5 eq5Var = new eq5("BACK", 0);
-        a = eq5Var;
-        eq5 eq5Var2 = new eq5("MENU", 1);
-        b = eq5Var2;
-        c = new eq5[]{eq5Var, eq5Var2};
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    public static eq5 valueOf(String str) {
-        return (eq5) Enum.valueOf(eq5.class, str);
-    }
+    void e(int[] iArr);
 
-    public static eq5[] values() {
-        return (eq5[]) c.clone();
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, fq5 fq5Var);
 }

@@ -1,42 +1,34 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.util.Log;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class ard {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class ard implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ prd b;
 
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+    public /* synthetic */ ard(prd prdVar, byte b) {
+        this.a = b;
+        this.b = prdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        prd prdVar = this.b;
+        switch (b) {
+            case 0:
+                dk6 dk6Var = prd.i;
+                Log.i(dk6Var.a, dk6Var.d("transfer with type = %d has timed out", Integer.valueOf(prdVar.e)));
+                prdVar.b(101);
+                break;
+            default:
+                lrd lrdVar = new lrd(prdVar);
+                tha thaVar = prdVar.f;
+                f5f.h(thaVar);
+                thaVar.a(lrdVar);
+                break;
         }
     }
 }

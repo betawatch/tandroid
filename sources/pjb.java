@@ -1,32 +1,16 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class pjb extends ImageSpan {
-    public final /* synthetic */ Drawable a;
+public final class pjb extends kn2 {
+    public final /* synthetic */ bkb y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pjb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    public pjb(bkb bkbVar, Activity activity, cn0 cn0Var, FrameLayout frameLayout, e83 e83Var) {
+        super(activity, cn0Var, frameLayout, e83Var);
+        this.y0 = bkbVar;
     }
 }

@@ -1,230 +1,177 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcelable;
+import android.util.Size;
+import android.util.SizeF;
+import android.util.SparseArray;
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class c1a extends oa {
-    public final /* synthetic */ SaveToGallerySettingsActivity d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class c1a {
+    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
+    public final LinkedHashMap a;
+    public final LinkedHashMap b;
+    public final LinkedHashMap c;
+    public final LinkedHashMap d;
+    public final i1a e;
 
-    public c1a(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.d = saveToGallerySettingsActivity;
+    public c1a(HashMap hashMap) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        this.a = linkedHashMap;
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new gs2(this, (byte) 3);
+        linkedHashMap.putAll(hashMap);
     }
 
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        return i == 1 || i == 2 || i == 4 || i == 6;
-    }
-
-    @Override // mf9
-    public final int b() {
-        return this.d.s.size();
-    }
-
-    @Override // mf9
-    public final int d(int i) {
-        return ((d1a) this.d.s.get(i)).a;
-    }
-
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        String str;
-        View view = ig9Var.a;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((d1a) arrayList.get(i)).a == 1) {
-            ((gtb) view).setNeedDivider(saveToGallerySettingsActivity.w.size() > 0);
-            return;
+    public static final Bundle a(c1a c1aVar) {
+        Map map;
+        LinkedHashMap linkedHashMap = c1aVar.a;
+        LinkedHashMap linkedHashMap2 = c1aVar.b;
+        linkedHashMap2.getClass();
+        int size = linkedHashMap2.size();
+        if (size == 0) {
+            map = i54.a;
+        } else if (size != 1) {
+            map = new LinkedHashMap(linkedHashMap2);
+        } else {
+            Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+            map = Collections.singletonMap(entry.getKey(), entry.getValue());
+            map.getClass();
         }
-        if (((d1a) arrayList.get(i)).a == 6) {
-            ktb ktbVar = (ktb) view;
-            g1a c0 = saveToGallerySettingsActivity.c0();
-            if (i == saveToGallerySettingsActivity.e) {
-                ktbVar.f(kh6.M0(2131745584, null), c0.a, true);
-                int i2 = nwb.ak;
-                ktbVar.c(saveToGallerySettingsActivity.getThemedColor(i2), R.drawable.msg_filled_data_photos);
-                saveToGallerySettingsActivity.b0(ktbVar, i2);
-                return;
-            }
-            ktbVar.f(kh6.M0(2131745577, null), c0.b, false);
-            int i3 = nwb.Xj;
-            ktbVar.c(saveToGallerySettingsActivity.getThemedColor(i3), R.drawable.msg_filled_data_videos);
-            saveToGallerySettingsActivity.b0(ktbVar, i3);
-            return;
-        }
-        if (((d1a) arrayList.get(i)).a == 7) {
-            wtb wtbVar = (wtb) view;
-            if (i != saveToGallerySettingsActivity.h) {
-                wtbVar.setText(((d1a) arrayList.get(i)).d);
-                return;
-            }
-            long j = saveToGallerySettingsActivity.c0().c;
-            if (saveToGallerySettingsActivity.c != null) {
-                wtbVar.setText(kh6.a0("SaveToGalleryVideoHintCurrent", null, 2131745580, new Object[0]));
-                return;
-            }
-            int i4 = saveToGallerySettingsActivity.a;
-            if (i4 == 1) {
-                wtbVar.setText(kh6.a0("SaveToGalleryVideoHintUser", null, 2131745578, new Object[0]));
-                return;
-            } else if (i4 == 4) {
-                wtbVar.setText(kh6.a0("SaveToGalleryVideoHintChannels", null, 2131745581, new Object[0]));
-                return;
-            } else {
-                if (i4 == 2) {
-                    wtbVar.setText(kh6.a0("SaveToGalleryVideoHintGroup", null, 2131745579, new Object[0]));
-                    return;
+        Iterator it = map.entrySet().iterator();
+        while (true) {
+            int i = 0;
+            if (!it.hasNext()) {
+                Set<String> keySet = linkedHashMap.keySet();
+                ArrayList arrayList = new ArrayList(keySet.size());
+                ArrayList arrayList2 = new ArrayList(arrayList.size());
+                for (String str : keySet) {
+                    arrayList.add(str);
+                    arrayList2.add(linkedHashMap.get(str));
                 }
-                return;
-            }
-        }
-        if (((d1a) arrayList.get(i)).a == 5) {
-            ((zk5) view).setText(((d1a) arrayList.get(i)).d);
-            return;
-        }
-        if (((d1a) arrayList.get(i)).a == 2) {
-            kjc kjcVar = (kjc) view;
-            f1a f1aVar = ((d1a) arrayList.get(i)).c;
-            TLObject b2 = saveToGallerySettingsActivity.getMessagesController().b2(f1aVar.d);
-            if (b2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) b2;
-                str = user.self ? kh6.M0(2131745565, null) : sx2.m(0, user.first_name, user.last_name);
-            } else {
-                str = b2 instanceof TLRPC.Chat ? ((TLRPC.Chat) b2).title : null;
-            }
-            kjcVar.setSelfAsSavedMessages(true);
-            StringBuilder sb = new StringBuilder();
-            if (f1aVar.a()) {
-                if (f1aVar.a) {
-                    sb.append(kh6.M0(2131745584, null));
-                }
-                if (f1aVar.b) {
-                    if (sb.length() != 0) {
-                        sb.append(", ");
-                    }
-                    long j2 = f1aVar.c;
-                    if (j2 <= 0 || j2 >= 4194304000L) {
-                        sb.append(kh6.a0("SaveToGalleryVideos", null, 2131745577, new Object[0]));
+                b58[] b58VarArr = {new b58("keys", arrayList), new b58("values", arrayList2)};
+                Bundle bundle = new Bundle(2);
+                while (i < 2) {
+                    b58 b58Var = b58VarArr[i];
+                    String str2 = (String) b58Var.a;
+                    Object obj = b58Var.b;
+                    if (obj == null) {
+                        bundle.putString(str2, null);
+                    } else if (obj instanceof Boolean) {
+                        bundle.putBoolean(str2, ((Boolean) obj).booleanValue());
+                    } else if (obj instanceof Byte) {
+                        bundle.putByte(str2, ((Number) obj).byteValue());
+                    } else if (obj instanceof Character) {
+                        bundle.putChar(str2, ((Character) obj).charValue());
+                    } else if (obj instanceof Double) {
+                        bundle.putDouble(str2, ((Number) obj).doubleValue());
+                    } else if (obj instanceof Float) {
+                        bundle.putFloat(str2, ((Number) obj).floatValue());
+                    } else if (obj instanceof Integer) {
+                        bundle.putInt(str2, ((Number) obj).intValue());
+                    } else if (obj instanceof Long) {
+                        bundle.putLong(str2, ((Number) obj).longValue());
+                    } else if (obj instanceof Short) {
+                        bundle.putShort(str2, ((Number) obj).shortValue());
+                    } else if (obj instanceof Bundle) {
+                        bundle.putBundle(str2, (Bundle) obj);
+                    } else if (obj instanceof CharSequence) {
+                        bundle.putCharSequence(str2, (CharSequence) obj);
+                    } else if (obj instanceof Parcelable) {
+                        bundle.putParcelable(str2, (Parcelable) obj);
+                    } else if (obj instanceof boolean[]) {
+                        bundle.putBooleanArray(str2, (boolean[]) obj);
+                    } else if (obj instanceof byte[]) {
+                        bundle.putByteArray(str2, (byte[]) obj);
+                    } else if (obj instanceof char[]) {
+                        bundle.putCharArray(str2, (char[]) obj);
+                    } else if (obj instanceof double[]) {
+                        bundle.putDoubleArray(str2, (double[]) obj);
+                    } else if (obj instanceof float[]) {
+                        bundle.putFloatArray(str2, (float[]) obj);
+                    } else if (obj instanceof int[]) {
+                        bundle.putIntArray(str2, (int[]) obj);
+                    } else if (obj instanceof long[]) {
+                        bundle.putLongArray(str2, (long[]) obj);
+                    } else if (obj instanceof short[]) {
+                        bundle.putShortArray(str2, (short[]) obj);
+                    } else if (obj instanceof Object[]) {
+                        Class<?> componentType = obj.getClass().getComponentType();
+                        componentType.getClass();
+                        if (Parcelable.class.isAssignableFrom(componentType)) {
+                            bundle.putParcelableArray(str2, (Parcelable[]) obj);
+                        } else if (String.class.isAssignableFrom(componentType)) {
+                            bundle.putStringArray(str2, (String[]) obj);
+                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
+                            bundle.putCharSequenceArray(str2, (CharSequence[]) obj);
+                        } else {
+                            if (!Serializable.class.isAssignableFrom(componentType)) {
+                                throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str2 + '\"');
+                            }
+                            bundle.putSerializable(str2, (Serializable) obj);
+                        }
+                    } else if (obj instanceof Serializable) {
+                        bundle.putSerializable(str2, (Serializable) obj);
+                    } else if (obj instanceof IBinder) {
+                        bundle.putBinder(str2, (IBinder) obj);
+                    } else if (obj instanceof Size) {
+                        bundle.putSize(str2, (Size) obj);
                     } else {
-                        sb.append(kh6.a0("SaveToGalleryVideosUpTo", null, 2131745576, bm.j0(j2, true, false)));
+                        if (!(obj instanceof SizeF)) {
+                            throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str2 + '\"');
+                        }
+                        bundle.putSizeF(str2, (SizeF) obj);
+                    }
+                    i++;
+                }
+                return bundle;
+            }
+            Map.Entry entry2 = (Map.Entry) it.next();
+            String str3 = (String) entry2.getKey();
+            Bundle c = ((i1a) entry2.getValue()).c();
+            str3.getClass();
+            if (c != null) {
+                while (i < 29) {
+                    Class cls = f[i];
+                    cls.getClass();
+                    if (!cls.isInstance(c)) {
+                        i++;
                     }
                 }
-            } else {
-                sb.append(kh6.M0(2131745585, null));
+                throw new IllegalArgumentException("Can't put value with type " + c.getClass() + " into saved state");
             }
-            kjcVar.d(b2, str, sb, i == arrayList.size() - 1 || ((d1a) arrayList.get(i + 1)).a == 2);
+            Object obj2 = c1aVar.c.get(str3);
+            dp7 dp7Var = obj2 instanceof dp7 ? (dp7) obj2 : null;
+            if (dp7Var != null) {
+                dp7Var.i(c);
+            } else {
+                linkedHashMap.put(str3, c);
+            }
+            q8b q8bVar = (q8b) c1aVar.d.get(str3);
+            if (q8bVar != null) {
+                q8bVar.b(c);
+            }
         }
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int i2;
-        TLObject M0;
-        int i3;
-        View view2;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        View view3 = null;
-        switch (i) {
-            case 1:
-                gtb gtbVar = new gtb(viewGroup.getContext());
-                gtbVar.o(R.drawable.msg_contact_add, kh6.M0(2131747589, null), true);
-                gtbVar.g(nwb.v6, nwb.u6);
-                lxb.h(nwb.d6, null, gtbVar);
-                view3 = gtbVar;
-                break;
-            case 2:
-                View kjcVar = new kjc(4, 0, null, viewGroup.getContext(), false, false);
-                lxb.h(nwb.d6, null, kjcVar);
-                view = kjcVar;
-                view3 = view;
-                break;
-            case 3:
-                view2 = new ska(viewGroup.getContext(), (op9) null);
-                view3 = view2;
-                break;
-            case 4:
-                gtb gtbVar2 = new gtb(viewGroup.getContext());
-                gtbVar2.k(kh6.M0(2131747581, null), false);
-                gtbVar2.g(-1, nwb.p7);
-                lxb.h(nwb.d6, null, gtbVar2);
-                view2 = gtbVar2;
-                view3 = view2;
-                break;
-            case 5:
-                View zk5Var = new zk5(viewGroup.getContext());
-                lxb.h(nwb.d6, null, zk5Var);
-                view2 = zk5Var;
-                view3 = view2;
-                break;
-            case 6:
-                View ktbVar = new ktb(viewGroup.getContext());
-                lxb.h(nwb.d6, null, ktbVar);
-                view2 = ktbVar;
-                view3 = view2;
-                break;
-            case 7:
-                view3 = new wtb(viewGroup.getContext());
-                break;
-            case 8:
-                LinearLayout linearLayout = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
-                linearLayout.setOrientation(1);
-                r6a r6aVar = new r6a(saveToGallerySettingsActivity.getParentActivity());
-                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
-                e1a e1aVar = new e1a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                e1aVar.setTextSize(bm.M(13.0f));
-                e1aVar.setText(bm.j0(524288L, true, false));
-                frameLayout.addView(e1aVar, k1f.e(-2, -2, 83));
-                e1a e1aVar2 = new e1a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                e1aVar2.setTextSize(bm.M(13.0f));
-                frameLayout.addView(e1aVar2, k1f.e(-2, -2, 81));
-                e1a e1aVar3 = new e1a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                e1aVar3.setTextSize(bm.M(13.0f));
-                e1aVar3.setText(bm.j0(4194304000L, true, false));
-                frameLayout.addView(e1aVar3, k1f.e(-2, -2, 85));
-                linearLayout.addView(frameLayout, k1f.t(-1, 20, 0, 21, 10, 21, 0));
-                linearLayout.addView(r6aVar, k1f.t(-1, 38, 0, 5, 0, 5, 4));
-                long j = saveToGallerySettingsActivity.c0().c;
-                if (j < 0 || j > 4194304000L) {
-                    j = 4194304000L;
-                }
-                r6aVar.setReportChanges(true);
-                r6aVar.setDelegate(new ao2(this, r6aVar, e1aVar, e1aVar2, e1aVar3));
-                r6aVar.setProgress(((float) j) > 7.340032E7f ? k10.B(j - 104857600, 4.0894464E9f, 0.3f, 0.7f) : ((j - 524288) / 1.0433331E8f) * 0.7f);
-                r6aVar.y.n(false, r6aVar.getProgress());
-                lxb.h(nwb.d6, null, linearLayout);
-                view = linearLayout;
-                view3 = view;
-                break;
-            case 9:
-                jjc jjcVar = new jjc(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
-                if (gi3.D(saveToGallerySettingsActivity.b)) {
-                    i3 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    M0 = xi7.s1(i3).X1(Long.valueOf(saveToGallerySettingsActivity.b));
-                } else {
-                    i2 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    M0 = xi7.s1(i2).M0(Long.valueOf(-saveToGallerySettingsActivity.b));
-                }
-                jjcVar.a(null, M0);
-                lxb.h(nwb.d6, saveToGallerySettingsActivity.getResourceProvider(), jjcVar);
-                view2 = jjcVar;
-                view3 = view2;
-                break;
-            case 10:
-                view2 = new ska(viewGroup.getContext(), (op9) null);
-                view3 = view2;
-                break;
-        }
-        return j07.h(view3, view3, -1, -2);
+    public c1a() {
+        this.a = new LinkedHashMap();
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new gs2(this, (byte) 3);
     }
 }

@@ -2,56 +2,76 @@
 
 import android.graphics.SurfaceTexture;
 import android.view.Surface;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xf6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class xf6 implements fz9, TextureView.SurfaceTextureListener {
+    public final em8 a;
+    public volatile Surface b;
+    public boolean c;
 
-    public /* synthetic */ xf6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public xf6(em8 em8Var) {
+        this.a = em8Var;
+        em8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = em8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                bm.f3(new xf6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+    @Override // fz9
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                ay9.I(this, new s76(surfaceTexture, (byte) 7));
+            }
+        } else {
+            this.c = true;
+            Surface surface = this.b;
+            this.b = null;
+            ay9.I(this, new wf6(surface, surfaceTexture, (byte) 1));
         }
+    }
+
+    @Override // fz9
+    public final Surface getSurface() {
+        return this.b;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        this.b = new Surface(surfaceTexture);
+        ay9.I(this, null);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
+        Surface surface = this.b;
+        this.b = null;
+        ay9.I(this, new wf6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // fz9
+    public final void a(int i, int i2) {
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

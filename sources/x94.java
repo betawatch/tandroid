@@ -1,13 +1,17 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class x94 extends ByteArrayOutputStream {
-    public final byte[] a() {
-        byte[] bArr = ((ByteArrayOutputStream) this).buf;
-        bArr.getClass();
-        return bArr;
+public final class x94 extends BitmapDrawable {
+    public final int a;
+    public final int b;
+
+    public x94(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

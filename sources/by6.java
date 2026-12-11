@@ -1,32 +1,63 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class by6 {
+    public static final by6 i = new by6(new ay6());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class by6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+    public by6(ay6 ay6Var) {
+        this.a = nkc.i0(ay6Var.a);
+        this.c = nkc.i0(ay6Var.b);
+        this.b = ay6Var.a;
+        this.d = ay6Var.b;
+        this.e = ay6Var.c;
+        this.f = ay6Var.d;
+        this.g = ay6Var.e;
+        this.h = ay6Var.f;
+    }
 
-    public by6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public final ay6 a() {
+        ay6 ay6Var = new ay6();
+        ay6Var.a = this.b;
+        ay6Var.b = this.d;
+        ay6Var.c = this.e;
+        ay6Var.d = this.f;
+        ay6Var.e = this.g;
+        ay6Var.f = this.h;
+        return ay6Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || by6.class != obj.getClass()) {
+        if (!(obj instanceof by6)) {
             return false;
         }
         by6 by6Var = (by6) obj;
-        return this.a == by6Var.a && Objects.equals(this.b, by6Var.b) && Objects.equals(this.c, by6Var.c);
+        return this.b == by6Var.b && this.d == by6Var.d && this.e == by6Var.e && this.f == by6Var.f && this.g == by6Var.g && this.h == by6Var.h;
     }
 
     public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+        long j2 = this.b;
+        int i2 = ((int) (j2 ^ (j2 >>> 32))) * 31;
+        long j3 = this.d;
+        return ((((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

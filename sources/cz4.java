@@ -1,39 +1,30 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cz4 {
-    public final List a;
-    public final boolean b;
+public final class cz4 extends p43 {
+    public final String e;
 
-    public cz4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            jh6.j("credentialOptions should not be empty");
-            throw null;
-        }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((r43) it.next()) instanceof ez4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                jh6.j("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (r43 r43Var : this.a) {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public cz4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, k54.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
             }
         }
+        ih6.i("credentialJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

@@ -1,46 +1,26 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class n0f extends jff {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public n0f(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+public abstract class n0f extends scd implements t5f {
+    public n0f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    @Override // jff
-    public final void a(udf udfVar, udf udfVar2) {
-        this.b.lazySet(udfVar, udfVar2);
-    }
-
-    @Override // jff
-    public final void b(udf udfVar, Thread thread) {
-        this.a.lazySet(udfVar, thread);
-    }
-
-    @Override // jff
-    public final boolean c(uif uifVar, bqe bqeVar, bqe bqeVar2) {
-        return bhf.a(this.d, uifVar, bqeVar, bqeVar2);
-    }
-
-    @Override // jff
-    public final boolean d(uif uifVar, Object obj, Object obj2) {
-        return bhf.a(this.e, uifVar, obj, obj2);
-    }
-
-    @Override // jff
-    public final boolean e(uif uifVar, udf udfVar, udf udfVar2) {
-        return bhf.a(this.c, uifVar, udfVar, udfVar2);
+    @Override // scd
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
+        }
+        lje ljeVar = (lje) hud.a(parcel, lje.CREATOR);
+        hud.b(parcel);
+        t(ljeVar);
+        return true;
     }
 }

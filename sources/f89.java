@@ -1,76 +1,10178 @@
 // default package
 
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import java.nio.ByteBuffer;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.SweepGradient;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.widget.OverScroller;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f89 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o89 b;
-    public final /* synthetic */ int c;
+public final class f89 extends View {
+    public static int[] D9;
+    public static int[] E9;
+    public static int[] F9;
+    public static String J9;
+    public static q69 K9;
+    public static volatile byte[] N9;
+    public static int O9;
+    public static int P9;
+    public static int Q9;
+    public long A0;
+    public final Paint A1;
+    public final TextPaint A2;
+    public boolean A3;
+    public final Paint A4;
+    public final float[] A5;
+    public boolean A6;
+    public final RectF A7;
+    public long A8;
+    public final float[] A9;
+    public boolean B0;
+    public final Paint B1;
+    public String B2;
+    public Bitmap B3;
+    public final float B4;
+    public final boolean[] B5;
+    public boolean B6;
+    public final LinearGradient B7;
+    public long B8;
+    public final Rect[] B9;
+    public float C0;
+    public final Paint C1;
+    public int C2;
+    public int[] C3;
+    public final Paint C4;
+    public int C5;
+    public int C6;
+    public final Paint C7;
+    public float C8;
+    public float D0;
+    public final TextPaint D1;
+    public boolean D2;
+    public final Paint D3;
+    public final Paint D4;
+    public final LinearGradient D5;
+    public final SweepGradient[] D6;
+    public final Matrix D7;
+    public float D8;
+    public final long E;
+    public float E0;
+    public final TextPaint E1;
+    public float E2;
+    public final RectF E3;
+    public final RectF E4;
+    public final Paint E5;
+    public float E6;
+    public final RectF[] E7;
+    public float E8;
+    public final Matrix F;
+    public long F0;
+    private final Path F1;
+    public float F2;
+    public boolean F3;
+    public final float[] F4;
+    private final Path F5;
+    public float F6;
+    public float F7;
+    public float F8;
+    public c89 G;
+    public boolean G0;
+    private final Path G1;
+    public float G2;
+    public float G3;
+    public final float[] G4;
+    public final TextPaint G5;
+    public float G6;
+    public float G7;
+    public float G8;
+    public c89 H;
+    public float H0;
+    public final RectF H1;
+    public long H2;
+    public float H3;
+    public final float[] H4;
+    public Drawable H5;
+    public float H6;
+    public boolean H7;
+    public float H8;
+    public long I;
+    public final TextPaint I0;
+    public Object I1;
+    public long I2;
+    public float I3;
+    public final float[] I4;
+    public StaticLayout I5;
+    public float I6;
+    public int I7;
+    public float I8;
+    public final ArrayList J;
+    public String J0;
+    public Object J1;
+    public boolean J2;
+    public float J3;
+    public final float[] J4;
+    public int J5;
+    public float J6;
+    public final RectF J7;
+    private final Path J8;
+    public final HashMap K;
+    public String K0;
+    public int K1;
+    public long K2;
+    public float K3;
+    public final long[] K4;
+    public final RectF K5;
+    public float K6;
+    public final HashMap K7;
+    public final RectF K8;
+    public float L;
+    public boolean L0;
+    public final Drawable L1;
+    public float L2;
+    public float L3;
+    public int L4;
+    public final RectF L5;
+    public float L6;
+    public final HashMap L7;
+    public final RectF L8;
+    public float M;
+    public final ho M0;
+    public final Drawable M1;
+    public float M2;
+    public float M3;
+    public float M4;
+    private final Path M5;
+    public boolean M6;
+    public int M7;
+    public final RectF M8;
+    public float N;
+    public final float[] N0;
+    public final Drawable N1;
+    public float N2;
+    public final b89 N3;
+    public float N4;
+    public final float[] N5;
+    public long N6;
+    public int N7;
+    public long N8;
+    public float O;
+    public final float[] O0;
+    public final Drawable O1;
+    public long O2;
+    public float O3;
+    public final Paint O4;
+    public float O5;
+    public SensorManager O6;
+    public float O7;
+    public boolean O8;
+    public float P;
+    public final float[] P0;
+    public final Drawable P1;
+    public long P2;
+    public float P3;
+    public final Paint P4;
+    public final Matrix P5;
+    public final a89 P6;
+    public float P7;
+    public Bitmap P8;
+    public float Q;
+    public final float[] Q0;
+    public final Drawable Q1;
+    public String Q2;
+    public float Q3;
+    public final RectF Q4;
+    public final Matrix Q5;
+    public float Q6;
+    public int Q7;
+    public Bitmap Q8;
+    public float R;
+    public final float[] R0;
+    public final Drawable R1;
+    public float R2;
+    public float R3;
+    public float R4;
+    public final LinearGradient R5;
+    public float R6;
+    public int R7;
+    public final Paint R8;
+    public boolean S;
+    public final float[] S0;
+    public final Drawable S1;
+    public long S2;
+    private final Path S3;
+    public float S4;
+    public final LongSparseArray S5;
+    public float S6;
+    public long S7;
+    public final Paint S8;
+    public boolean T;
+    public final float[] T0;
+    public final Drawable T1;
+    public Bitmap T2;
+    public Bitmap T3;
+    public boolean T4;
+    private final Path T5;
+    public float T6;
+    public long T7;
+    public final RectF T8;
+    public boolean U;
+    public final float[] U0;
+    public final Drawable U1;
+    public final Paint U2;
+    public Bitmap U3;
+    public boolean U4;
+    public boolean U5;
+    public long U6;
+    public long U7;
+    public int U8;
+    public boolean V;
+    public final float[] V0;
+    public final g89 V1;
+    public boolean V2;
+    public float V3;
+    public float V4;
+    public final RectF V5;
+    public long V6;
+    public final float V7;
+    public String V8;
+    public long W;
+    public final float[] W0;
+    public final Paint W1;
+    public int W2;
+    public float W3;
+    public boolean W4;
+    public final RectF W5;
+    public boolean W6;
+    public int W7;
+    public boolean W8;
+    public final float[] X0;
+    public final String X1;
+    public boolean X2;
+    public float X3;
+    public Bitmap X4;
+    public final RectF X5;
+    public final Matrix X6;
+    public long X7;
+    public int X8;
+    public final float[] Y0;
+    public final oe0 Y1;
+    public long Y2;
+    public final Paint Y3;
+    public int[] Y4;
+    public final LinearGradient Y5;
+    private final Path Y6;
+    public long Y7;
+    public long Y8;
+    public final float[] Z0;
+    public final z99 Z1;
+    public float Z2;
+    public final int[] Z3;
+    public int Z4;
+    public final LinearGradient Z5;
+    public final RectF Z6;
+    public float Z7;
+    public z99 Z8;
+    public boolean a;
+    public long a0;
+    public final float[] a1;
+    public final Paint a2;
+    public Bitmap a3;
+    public final int[] a4;
+    public final Paint a5;
+    public final Matrix a6;
+    private final Path a7;
+    public final RectF a8;
+    public z99 a9;
+    public final int b;
+    public float b0;
+    public final byte[] b1;
+    public boolean b2;
+    public Bitmap b3;
+    public final float[] b4;
+    public final Rect b5;
+    public final Paint b6;
+    private final Path b7;
+    public final TextPaint b8;
+    public z99 b9;
+    public final fu8 c;
+    public float c0;
+    public final boolean[] c1;
+    public int c2;
+    public BitmapShader c3;
+    public final float[] c4;
+    public final RectF c5;
+    public float c6;
+    public int c7;
+    public final TextPaint c8;
+    public Object c9;
+    public String d;
+    public float d0;
+    public int d1;
+    public int d2;
+    public final Paint d3;
+    public final float[] d4;
+    public final int[] d5;
+    public long d6;
+    public final RectF d7;
+    public final TextPaint d8;
+    public float d9;
+    public String e;
+    public float e0;
+    public boolean e1;
+    public final HashMap e2;
+    public final Paint e3;
+    public final float[] e4;
+    public final float[] e5;
+    public long e6;
+    public final Matrix e7;
+    public TextPaint e8;
+    public String e9;
+    public String f;
+    public float f0;
+    public final Random f1;
+    public Runnable f2;
+    public final Matrix f3;
+    public int f4;
+    public final float[] f5;
+    public boolean f6;
+    public final SparseArray f7;
+    public final TextPaint f8;
+    public long f9;
+    public float g0;
+    public float g1;
+    public boolean g2;
+    public final RectF g3;
+    public float[] g4;
+    public final float[] g5;
+    public boolean g6;
+    public final Drawable[] g7;
+    public StaticLayout g8;
+    public float g9;
+    public boolean h;
+    public float h0;
+    public float h1;
+    public boolean h2;
+    public float h3;
+    public float[] h4;
+    public final float[] h5;
+    public int h6;
+    public final RectF h7;
+    public int h8;
+    public boolean h9;
+    public float i0;
+    public int i1;
+    public Bitmap i2;
+    public boolean i3;
+    public float[] i4;
+    public final float[] i5;
+    public int i6;
+    public final RectF i7;
+    public boolean i8;
+    public float i9;
+    public float j0;
+    public float j1;
+    public final int[] j2;
+    public boolean j3;
+    public int j4;
+    public final boolean[] j5;
+    public int j6;
+    public final RectF j7;
+    public final String j8;
+    public float j9;
+    public float k0;
+    public float k1;
+    public f5b k2;
+    public byte k3;
+    public int k4;
+    public int k5;
+    public float k6;
+    public final RectF k7;
+    public final String k8;
+    public float k9;
+    public VelocityTracker l0;
+    public float l1;
+    public final rx2 l2;
+    public final float[] l3;
+    public PorterDuffColorFilter l4;
+    public float l5;
+    public float l6;
+    public final RectF l7;
+    public pm l8;
+    public final OverScroller l9;
+    public float m0;
+    public float m1;
+    public final y79 m2;
+    public final float[] m3;
+    public int m4;
+    public float m5;
+    public float m6;
+    public boolean m7;
+    public z99 m8;
+    public final ViewConfiguration m9;
+    public d89 n;
+    public float n0;
+    public String n1;
+    public boolean n2;
+    public final int[] n3;
+    public float n4;
+    public StaticLayout n5;
+    public float n6;
+    public boolean n7;
+    public long n8;
+    public VelocityTracker n9;
+    public float o0;
+    public int o1;
+    public long o2;
+    public final int[] o3;
+    public float o4;
+    public boolean o5;
+    public final float[] o6;
+    public float o7;
+    public boolean o8;
+    public boolean o9;
+    public float p0;
+    public String p1;
+    public long p2;
+    public final float[] p3;
+    public float p4;
+    public final float[] p5;
+    public final Paint p6;
+    public float p7;
+    public TLRPC.TL_inputStickerSetShortName p8;
+    public boolean p9;
+    public float q0;
+    public String q1;
+    public long q2;
+    public final float[] q3;
+    public float q4;
+    public final float[] q5;
+    public float q6;
+    public long q7;
+    public TLRPC.Document q8;
+    public final y79 q9;
+    public d89 r;
+    public int r0;
+    public final RectF r1;
+    public float r2;
+    public float r3;
+    public float r4;
+    public final float[] r5;
+    public boolean r6;
+    public boolean r7;
+    public long r8;
+    public final RippleDrawable[] r9;
+    public float s;
+    public long s0;
+    public boolean s1;
+    public long s2;
+    public final double[] s3;
+    public float s4;
+    public final float[] s5;
+    public float s6;
+    public float s7;
+    public LinearGradient[] s8;
+    public int s9;
+    public final r69 t0;
+    public float t1;
+    public final RectF t2;
+    public final double[] t3;
+    public final long[] t4;
+    public final float[] t5;
+    public boolean t6;
+    public float t7;
+    public int[] t8;
+    public final Paint t9;
+    public q69 u0;
+    public float u1;
+    public boolean u2;
+    public final double[] u3;
+    public final float[] u4;
+    public final float[] u5;
+    public Object u6;
+    public long u7;
+    public final fu9 u8;
+    private final Path u9;
+    public q69 v0;
+    public long v1;
+    public float v2;
+    public int v3;
+    public final float[] v4;
+    public final float[] v5;
+    public float v6;
+    public final RectF v7;
+    public int v8;
+    public final float[] v9;
+    public long w;
+    public boolean w0;
+    public final ArrayList w1;
+    public String w2;
+    public int w3;
+    public final float[] w4;
+    public final float[] w5;
+    public int w6;
+    public long w7;
+    public int w8;
+    public final float[] w9;
+    public float x;
+    public boolean x0;
+    public long x1;
+    public String x2;
+    public float x3;
+    public final float[] x4;
+    public final float[] x5;
+    public int x6;
+    public float x7;
+    public float x8;
+    public final long[] x9;
+    public float y;
+    public boolean y0;
+    public boolean y1;
+    public String y2;
+    public float y3;
+    public final long[] y4;
+    public final float[] y5;
+    public final SparseIntArray y6;
+    public float y7;
+    public float y8;
+    public final long[] y9;
+    public boolean z0;
+    public final HashMap z1;
+    public String z2;
+    public float z3;
+    public final boolean[] z4;
+    public final float[] z5;
+    public int z6;
+    public float z7;
+    public final RectF[] z8;
+    public final float[] z9;
+    public static final String[] C9 = {"❤️", "🔥", "🎉", "😎", "🚀", "💎", "💙", "✨", "⭐", "🍀", "🐸", "🦄", "🌈", "🍕", "👻", "🍒", "🌸", "⚡", "🏆", "🎁", "👀", "😍", "🥳", "🤩", "🐱", "🐶", "🦋", "🌙", "☀️", "🍓", "🍩", "🎈", "🎮", "🎧", "💜", "🌊"};
+    public static int G9 = ve0.b("Black");
+    public static int H9 = ve0.b("Neon Blue");
+    public static final int I9 = am.M(70.0f);
+    public static final float L9 = 0.309017f;
+    public static final float M9 = 0.95105654f;
+    public static final r63 R9 = new r63(0.16d, 1.0d, 0.3d, 1.0d);
 
-    public /* synthetic */ f89(o89 o89Var, int i, byte b) {
-        this.a = b;
-        this.b = o89Var;
-        this.c = i;
+    /* JADX WARN: Type inference failed for: r11v18, types: [y79] */
+    /* JADX WARN: Type inference failed for: r3v26, types: [y79] */
+    public f89(Context context, int i, String str, String str2, boolean z, fu8 fu8Var) {
+        super(context);
+        q69 c;
+        final byte b = 1;
+        this.a = true;
+        this.s = 1.0f;
+        this.E = AnimationUtils.currentAnimationTimeMillis();
+        this.F = new Matrix();
+        this.G = new c89();
+        this.J = new ArrayList();
+        this.K = new HashMap();
+        Paint paint = new Paint(3);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        paint.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        this.N = -1.0f;
+        this.t0 = new r69();
+        this.x0 = true;
+        this.y0 = true;
+        this.E0 = 0.0f;
+        this.H0 = 1.0f;
+        this.I0 = new TextPaint(1);
+        this.J0 = "";
+        this.K0 = "";
+        this.N0 = new float[ru7.q5];
+        this.O0 = new float[ru7.q5];
+        this.P0 = new float[ru7.q5];
+        this.Q0 = new float[ru7.q5];
+        this.R0 = new float[ru7.q5];
+        this.S0 = new float[ru7.q5];
+        this.T0 = new float[ru7.q5];
+        this.U0 = new float[ru7.q5];
+        this.V0 = new float[ru7.q5];
+        this.W0 = new float[ru7.q5];
+        this.X0 = new float[ru7.q5];
+        this.Y0 = new float[ru7.q5];
+        this.Z0 = new float[ru7.q5];
+        this.a1 = new float[ru7.q5];
+        this.b1 = new byte[ru7.q5];
+        this.c1 = new boolean[ru7.q5];
+        this.f1 = new Random();
+        final byte b2 = 0;
+        this.i1 = 0;
+        this.r1 = new RectF();
+        this.w1 = new ArrayList();
+        this.z1 = new HashMap();
+        this.A1 = new Paint(1);
+        this.B1 = new Paint(1);
+        this.C1 = new Paint(1);
+        this.D1 = new TextPaint(1);
+        this.E1 = new TextPaint(1);
+        this.F1 = new Path();
+        this.G1 = new Path();
+        this.H1 = new RectF();
+        this.K1 = -1;
+        this.W1 = new Paint(1);
+        this.X1 = jh6.M0(2131746128, null);
+        this.a2 = new Paint(1);
+        this.c2 = 1;
+        this.e2 = new HashMap();
+        this.j2 = new int[3];
+        this.l2 = new rx2(this, (byte) 3);
+        this.m2 = new Runnable(this) { // from class: y79
+            public final /* synthetic */ f89 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                TLRPC.Document document;
+                int lastIndexOf;
+                int M;
+                byte b3 = b2;
+                f89 f89Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ArrayList arrayList = f89Var.w1;
+                        for (int i2 = 0; i2 < Math.min(arrayList.size(), 9); i2++) {
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(i2);
+                            ArrayList<TL_stars.StarGiftAttribute> arrayList2 = tL_starGiftUnique.attributes;
+                            int size = arrayList2.size();
+                            int i3 = 0;
+                            while (i3 < size) {
+                                TL_stars.StarGiftAttribute starGiftAttribute = arrayList2.get(i3);
+                                i3++;
+                                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+                                if ((starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) && (document = ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document) != null) {
+                                    f89Var.g0(tL_starGiftUnique.id, document);
+                                }
+                            }
+                            f89Var.l1(tL_starGiftUnique);
+                        }
+                        break;
+                    default:
+                        ArrayList arrayList3 = f89Var.J;
+                        if (f89Var.g1 >= 0.5f && f89Var.i1 == 1 && !f89Var.p9) {
+                            float f = f89Var.i9;
+                            float f2 = f89Var.j9;
+                            float width = (f89Var.getWidth() - am.M(28.0f)) / 6.0f;
+                            float f3 = f89Var.k1 + f2;
+                            RectF rectF = f89Var.v7;
+                            float M2 = f3 - (rectF.top + am.M(16.0f));
+                            int i4 = -1;
+                            if (M2 >= 0.0f && f >= am.M(14.0f) && f2 >= rectF.top + am.M(8.0f) && (M = (((int) (M2 / width)) * 6) + ((int) ((f - am.M(14.0f)) / width))) >= 0 && M < 36) {
+                                i4 = M;
+                            }
+                            if (i4 >= 0) {
+                                String[] strArr = f89.C9;
+                                if (arrayList3.contains(strArr[i4]) && (lastIndexOf = arrayList3.lastIndexOf(strArr[i4])) >= 0) {
+                                    arrayList3.remove(lastIndexOf);
+                                    f89Var.c();
+                                    f89Var.i0();
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.r2 = 1.0f;
+        this.t2 = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(am.o());
+        this.C2 = -1;
+        this.G2 = -1.0f;
+        this.N2 = -1.0f;
+        this.P2 = -1L;
+        this.Q2 = "";
+        this.R2 = -1.0f;
+        this.U2 = new Paint(3);
+        this.Z2 = 1.0f;
+        this.d3 = new Paint(2);
+        this.e3 = new Paint(3);
+        this.f3 = new Matrix();
+        this.g3 = new RectF();
+        this.l3 = new float[14];
+        this.m3 = new float[14];
+        this.n3 = new int[7];
+        this.o3 = new int[7];
+        this.p3 = new float[15];
+        this.q3 = new float[15];
+        this.r3 = -1.0f;
+        this.s3 = new double[3];
+        this.t3 = new double[3];
+        this.u3 = new double[3];
+        this.v3 = am.m;
+        this.w3 = am.n;
+        this.D3 = new Paint(2);
+        this.E3 = new RectF();
+        this.I3 = 5.0f;
+        this.J3 = -0.7071f;
+        this.K3 = 0.7071f;
+        this.N3 = new b89();
+        this.P3 = 1.0f;
+        this.Q3 = -1.0f;
+        this.S3 = new Path();
+        this.V3 = -1.0f;
+        this.W3 = -1.0f;
+        this.X3 = -1.0f;
+        Paint paint2 = new Paint(2);
+        this.Y3 = paint2;
+        PorterDuff.Mode mode2 = PorterDuff.Mode.DST_OUT;
+        paint2.setXfermode(new PorterDuffXfermode(mode2));
+        this.Z3 = new int[1024];
+        this.a4 = new int[1024];
+        this.b4 = new float[1024];
+        this.c4 = new float[1024];
+        this.d4 = new float[1024];
+        this.e4 = new float[1024];
+        this.k4 = -1;
+        this.m4 = -1;
+        this.t4 = new long[2048];
+        this.u4 = new float[2048];
+        this.v4 = new float[2048];
+        this.w4 = new float[2048];
+        this.x4 = new float[2048];
+        this.y4 = new long[2048];
+        this.z4 = new boolean[2048];
+        Paint paint3 = new Paint(2);
+        this.A4 = paint3;
+        paint3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        this.B4 = (float) Math.random();
+        this.C4 = new Paint(2);
+        this.D4 = new Paint(2);
+        this.E4 = new RectF();
+        this.F4 = new float[96];
+        this.G4 = new float[96];
+        this.H4 = new float[96];
+        this.I4 = new float[96];
+        this.J4 = new float[96];
+        this.K4 = new long[96];
+        this.O4 = new Paint(2);
+        Paint paint4 = new Paint(2);
+        this.P4 = paint4;
+        paint4.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        this.Q4 = new RectF();
+        this.R4 = 1.0f;
+        this.S4 = 1.0f;
+        this.U4 = true;
+        this.V4 = 1.0f;
+        this.a5 = new Paint(2);
+        this.b5 = new Rect();
+        this.c5 = new RectF();
+        this.d5 = new int[4];
+        this.e5 = new float[4];
+        this.f5 = new float[4];
+        this.g5 = new float[ru7.O3];
+        this.h5 = new float[ru7.O3];
+        this.i5 = new float[ru7.O3];
+        this.j5 = new boolean[ru7.O3];
+        this.p5 = new float[ru7.O3];
+        this.q5 = new float[ru7.O3];
+        this.r5 = new float[ru7.O3];
+        this.s5 = new float[ru7.O3];
+        this.t5 = new float[ru7.O3];
+        this.u5 = new float[ru7.O3];
+        this.v5 = new float[ru7.O3];
+        this.w5 = new float[ru7.O3];
+        this.x5 = new float[ru7.O3];
+        this.y5 = new float[ru7.O3];
+        this.z5 = new float[ru7.O3];
+        this.A5 = new float[ru7.O3];
+        this.B5 = new boolean[ru7.O3];
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -16777216, 0, tileMode);
+        this.D5 = linearGradient;
+        Paint paint5 = new Paint(1);
+        this.E5 = paint5;
+        paint5.setShader(linearGradient);
+        paint5.setXfermode(new PorterDuffXfermode(mode2));
+        this.F5 = new Path();
+        this.G5 = new TextPaint(65);
+        this.K5 = new RectF();
+        this.L5 = new RectF();
+        this.M5 = new Path();
+        this.N5 = new float[7];
+        this.P5 = new Matrix();
+        this.Q5 = new Matrix();
+        this.R5 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{16777215, -1, 16777215}, new float[]{0.0f, 0.88f, 1.0f}, tileMode);
+        this.S5 = new LongSparseArray();
+        this.T5 = new Path();
+        this.V5 = new RectF();
+        this.W5 = new RectF();
+        this.X5 = new RectF();
+        this.Y5 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 16777215, -1, tileMode);
+        this.Z5 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -1, 16777215, tileMode);
+        this.a6 = new Matrix();
+        this.b6 = new Paint();
+        this.m6 = 0.85f;
+        this.o6 = new float[ru7.q5];
+        Paint paint6 = new Paint();
+        this.p6 = paint6;
+        PorterDuff.Mode mode3 = PorterDuff.Mode.DST_IN;
+        paint6.setXfermode(new PorterDuffXfermode(mode3));
+        this.q6 = 1.0f;
+        this.r6 = true;
+        this.v6 = -1.0f;
+        this.w6 = -1;
+        this.y6 = new SparseIntArray();
+        this.z6 = -1;
+        this.C6 = -1;
+        this.D6 = new SweepGradient[4];
+        this.P6 = new a89(this);
+        this.X6 = new Matrix();
+        this.Y6 = new Path();
+        this.Z6 = new RectF();
+        this.a7 = new Path();
+        this.b7 = new Path();
+        this.c7 = -1;
+        this.d7 = new RectF();
+        this.e7 = new Matrix();
+        this.f7 = new SparseArray();
+        this.h7 = new RectF();
+        this.i7 = new RectF();
+        this.j7 = new RectF();
+        this.k7 = new RectF();
+        this.l7 = new RectF();
+        this.o7 = 1.0f;
+        this.p7 = 1.0f;
+        this.s7 = 1.0f;
+        this.t7 = 1.0f;
+        this.v7 = new RectF();
+        this.A7 = new RectF();
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{0, 805306368, -1627389952, -285212672, -16777216}, new float[]{0.0f, 0.25f, 0.5f, 0.75f, 1.0f}, tileMode);
+        this.B7 = linearGradient2;
+        Paint paint7 = new Paint();
+        this.C7 = paint7;
+        paint7.setXfermode(new PorterDuffXfermode(mode3));
+        paint7.setShader(linearGradient2);
+        this.D7 = new Matrix();
+        this.E7 = new RectF[]{new RectF(), new RectF(), new RectF(), new RectF(), new RectF(), new RectF()};
+        this.F7 = -1.0f;
+        this.G7 = -1.0f;
+        this.J7 = new RectF();
+        this.K7 = new HashMap();
+        this.L7 = new HashMap();
+        this.M7 = -1;
+        this.N7 = G9;
+        this.Q7 = -1;
+        this.R7 = -1;
+        this.V7 = am.M(20.17f);
+        this.W7 = -1;
+        this.Y7 = -1L;
+        this.Z7 = 1.0f;
+        this.a8 = new RectF();
+        this.b8 = new TextPaint(1);
+        this.c8 = new TextPaint(1);
+        this.d8 = new TextPaint(1);
+        TextPaint textPaint2 = new TextPaint(ru7.M1);
+        this.f8 = textPaint2;
+        textPaint2.setXfermode(new PorterDuffXfermode(mode2));
+        this.j8 = jh6.M0(2131746150, null);
+        this.k8 = jh6.M0(2131746160, null);
+        int[] iArr = ve0.b;
+        this.s8 = new LinearGradient[iArr.length];
+        this.t8 = new int[iArr.length];
+        this.u8 = new fu9();
+        this.v8 = -100;
+        this.w8 = -100;
+        this.z8 = new RectF[]{new RectF(), new RectF(), new RectF()};
+        this.J8 = new Path();
+        this.K8 = new RectF();
+        this.L8 = new RectF();
+        this.M8 = new RectF();
+        this.R8 = new Paint(3);
+        this.S8 = new Paint(1);
+        this.T8 = new RectF();
+        this.d9 = -1.0f;
+        this.l9 = new OverScroller(getContext());
+        this.m9 = ViewConfiguration.get(getContext());
+        this.q9 = new Runnable(this) { // from class: y79
+            public final /* synthetic */ f89 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                TLRPC.Document document;
+                int lastIndexOf;
+                int M;
+                byte b3 = b;
+                f89 f89Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ArrayList arrayList = f89Var.w1;
+                        for (int i2 = 0; i2 < Math.min(arrayList.size(), 9); i2++) {
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(i2);
+                            ArrayList<TL_stars.StarGiftAttribute> arrayList2 = tL_starGiftUnique.attributes;
+                            int size = arrayList2.size();
+                            int i3 = 0;
+                            while (i3 < size) {
+                                TL_stars.StarGiftAttribute starGiftAttribute = arrayList2.get(i3);
+                                i3++;
+                                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+                                if ((starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) && (document = ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document) != null) {
+                                    f89Var.g0(tL_starGiftUnique.id, document);
+                                }
+                            }
+                            f89Var.l1(tL_starGiftUnique);
+                        }
+                        break;
+                    default:
+                        ArrayList arrayList3 = f89Var.J;
+                        if (f89Var.g1 >= 0.5f && f89Var.i1 == 1 && !f89Var.p9) {
+                            float f = f89Var.i9;
+                            float f2 = f89Var.j9;
+                            float width = (f89Var.getWidth() - am.M(28.0f)) / 6.0f;
+                            float f3 = f89Var.k1 + f2;
+                            RectF rectF = f89Var.v7;
+                            float M2 = f3 - (rectF.top + am.M(16.0f));
+                            int i4 = -1;
+                            if (M2 >= 0.0f && f >= am.M(14.0f) && f2 >= rectF.top + am.M(8.0f) && (M = (((int) (M2 / width)) * 6) + ((int) ((f - am.M(14.0f)) / width))) >= 0 && M < 36) {
+                                i4 = M;
+                            }
+                            if (i4 >= 0) {
+                                String[] strArr = f89.C9;
+                                if (arrayList3.contains(strArr[i4]) && (lastIndexOf = arrayList3.lastIndexOf(strArr[i4])) >= 0) {
+                                    arrayList3.remove(lastIndexOf);
+                                    f89Var.c();
+                                    f89Var.i0();
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.r9 = new RippleDrawable[12];
+        ColorStateList.valueOf(738197503);
+        ColorStateList.valueOf(335544320);
+        this.s9 = -1;
+        this.t9 = new Paint(1);
+        this.u9 = new Path();
+        this.v9 = new float[12];
+        this.w9 = new float[12];
+        this.x9 = new long[12];
+        this.y9 = new long[12];
+        this.z9 = new float[12];
+        this.A9 = new float[12];
+        this.B9 = new Rect[12];
+        for (int i2 = 0; i2 < 12; i2++) {
+            this.B9[i2] = new Rect();
+        }
+        this.b = i;
+        this.d = str;
+        this.f = str2;
+        this.h = z;
+        this.c = fu8Var;
+        this.N1 = w(R.drawable.msg_share);
+        this.O1 = w(R.drawable.msg_download);
+        this.P1 = w(R.drawable.msg_qr_scan);
+        this.W1.setTypeface(am.o());
+        Drawable w = w(R.drawable.msg_colors);
+        this.Q1 = w;
+        Drawable w2 = w(R.drawable.input_smile);
+        this.R1 = w2;
+        Drawable w3 = w(R.drawable.menu_gift);
+        this.S1 = w3;
+        this.Y1 = new oe0(true);
+        this.T1 = w(R.drawable.msg_retry);
+        this.U1 = w(R.drawable.msg_recent);
+        this.V1 = new g89();
+        this.L1 = w(R.drawable.msg_copy);
+        this.M1 = w(R.drawable.menu_premium_main);
+        this.g7 = new Drawable[]{w, w2, w3};
+        z99 z99Var = new z99(R.raw.plane_logo_plain, am.M(60.0f), am.M(60.0f), false, null);
+        this.Z1 = z99Var;
+        z99Var.N(this);
+        z99Var.G(1);
+        z99Var.setCallback(this);
+        z99Var.start();
+        Paint paint8 = this.a2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint8.setStyle(style);
+        this.a2.setStrokeCap(Paint.Cap.ROUND);
+        this.a2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.D1.setTextSize(am.M(11.0f));
+        this.E1.setTypeface(am.o());
+        this.B1.setStyle(style);
+        ho hoVar = new ho(false, true, true);
+        this.M0 = hoVar;
+        hoVar.w(am.M(11.0f));
+        hoVar.n(0.35f, 280L, r63.h);
+        hoVar.setCallback(this);
+        hoVar.b = 3;
+        d89 t = t(G9);
+        this.n = t;
+        this.c7 = W0(t.c);
+        if (str != null) {
+            String str3 = this.d;
+            if (!str3.equals(J9) || (c = K9) == null) {
+                c = r69.c(str3, am.M(240.0f), a74.c, 0.75f, null);
+                this.u0 = c;
+                K9 = c;
+                J9 = str3;
+            } else {
+                this.u0 = c;
+            }
+            this.t0.a(c);
+        }
+        t1(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte[] bArr;
-        switch (this.a) {
-            case 0:
-                o89 o89Var = this.b;
-                int i = this.c;
-                synchronized (o89.class) {
-                    if (o89.N9 != null) {
-                        bArr = o89.N9;
+    public static void C0(double d, double d2, double d3, double[] dArr) {
+        double d4 = (0.2158037573d * d3) + (0.3963377774d * d2) + d;
+        double d5 = (d - (0.1055613458d * d2)) - (0.0638541728d * d3);
+        double d6 = (d - (d2 * 0.0894841775d)) - (d3 * 1.291485548d);
+        double d7 = d4 * d4 * d4;
+        double d8 = d5 * d5 * d5;
+        double d9 = d6 * d6 * d6;
+        dArr[0] = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
+        dArr[1] = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
+        dArr[2] = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
+    }
+
+    public static int D0(float f, float f2, float f3, int i) {
+        float h1 = h1(Color.red(i));
+        float h12 = h1(Color.green(i));
+        float h13 = h1(Color.blue(i));
+        float cbrt = (float) Math.cbrt((0.051445995f * h13) + (0.53633255f * h12) + (0.41222146f * h1));
+        float cbrt2 = (float) Math.cbrt((0.10739696f * h13) + (0.6806995f * h12) + (0.2119035f * h1));
+        float cbrt3 = (float) Math.cbrt((h13 * 0.6299787f) + (h12 * 0.28171885f) + (h1 * 0.08830246f));
+        float f4 = (0.4505937f * cbrt3) + ((1.9779985f * cbrt) - (2.4285922f * cbrt2));
+        float f5 = ((cbrt2 * 0.78277177f) + (cbrt * 0.025904037f)) - (cbrt3 * 0.80867577f);
+        float hypot = (float) Math.hypot(f4, f5);
+        float min = hypot > 1.0E-5f ? Math.min(f3, f2 * hypot) / hypot : 0.0f;
+        float f6 = f4 * min;
+        float f7 = f5 * min;
+        float f8 = (0.21580376f * f7) + (0.39633778f * f6) + f;
+        float f9 = (f - (0.105561346f * f6)) - (0.06385417f * f7);
+        float f10 = (f - (f6 * 0.08948418f)) - (f7 * 1.2914855f);
+        float f11 = f8 * f8 * f8;
+        float f12 = f9 * f9 * f9;
+        float f13 = f10 * f10 * f10;
+        return Color.rgb(w0((0.23096994f * f13) + ((4.0767417f * f11) - (3.3077116f * f12))), w0(((2.6097574f * f12) + ((-1.268438f) * f11)) - (0.34131938f * f13)), w0((f13 * 1.7076147f) + ((f11 * (-0.0041960864f)) - (f12 * 0.7034186f))));
+    }
+
+    public static float S(float f, float f2) {
+        float f3 = f - 1.0f;
+        return j10.x(f2, f3, f3, ((f2 + 1.0f) * f3 * f3 * f3) + 1.0f);
+    }
+
+    public static int W0(int i) {
+        double[] dArr = new double[3];
+        double[] dArr2 = new double[3];
+        n1(i, dArr);
+        double hypot = Math.hypot(dArr[1], dArr[2]);
+        if (hypot < 0.03d) {
+            return -1;
+        }
+        b0(0.96d, Math.min(0.06d, hypot * 0.7d), Math.atan2(dArr[2], dArr[1]), dArr2);
+        return Color.rgb((int) Math.round(r(d0(r(dArr2[0]))) * 255.0d), (int) Math.round(r(d0(r(dArr2[1]))) * 255.0d), (int) Math.round(r(d0(r(dArr2[2]))) * 255.0d));
+    }
+
+    public static int Z0(int i) {
+        double[] dArr = new double[3];
+        vo2.j(i, dArr);
+        return vo2.o(vo2.b(Math.min(96.0d, dArr[0] + 24.0d), dArr[1] * 0.75d, dArr[2] * 0.75d), 26);
+    }
+
+    public static int a(float f, int i) {
+        return vo2.o(i, (int) (Utilities.l(f) * Color.alpha(i)));
+    }
+
+    public static void b0(double d, double d2, double d3, double[] dArr) {
+        double cos = Math.cos(d3);
+        double sin = Math.sin(d3);
+        C0(d, d2 * cos, d2 * sin, dArr);
+        if (p0(dArr)) {
+            return;
+        }
+        double d4 = 0.0d;
+        double d5 = d2;
+        for (int i = 0; i < 14; i++) {
+            double d6 = (d4 + d5) / 2.0d;
+            C0(d, d6 * cos, d6 * sin, dArr);
+            if (p0(dArr)) {
+                d4 = d6;
+            } else {
+                d5 = d6;
+            }
+        }
+        C0(d, d4 * cos, d4 * sin, dArr);
+    }
+
+    public static float c0(double d) {
+        return (float) (d - Math.floor(d));
+    }
+
+    public static double d0(double d) {
+        return d <= 0.0031308d ? d * 12.92d : (Math.pow(d, 0.4166666666666667d) * 1.055d) - 0.055d;
+    }
+
+    public static float e1(boolean z, boolean z2, float f) {
+        if (!z) {
+            if (!z2) {
+                f -= 0.135f;
+            }
+            if (f <= 0.0f) {
+                return 0.0f;
+            }
+            if (f < 0.315f) {
+                return h(f / 0.315f);
+            }
+        } else if (f > 0.0f) {
+            return kq1.w(f, 0.18f, 1.0f, 0.0f);
+        }
+        return 1.0f;
+    }
+
+    public static float f1(float f, float f2, float f3) {
+        float l = Utilities.l((f3 - f) / (f2 - f));
+        return gwb.B(l, 2.0f, 3.0f, l * l);
+    }
+
+    public static int g(float f, int i) {
+        return (((int) (Math.max(0.0f, Math.min(1.0f, f)) * 255.0f)) << 24) | (i & 16777215);
+    }
+
+    public static double g1(double d, double d2, double d3) {
+        if (d <= 0.0d) {
+            return 0.0d;
+        }
+        double d4 = 6.283185307179586d / d3;
+        double d5 = 1.0d - (d2 * d2);
+        double sqrt = Math.sqrt(d5) * d4;
+        double d6 = sqrt * d;
+        return 1.0d - (((Math.sin(d6) * (d2 / Math.sqrt(d5))) + Math.cos(d6)) * Math.exp(((-d2) * d4) * d));
+    }
+
+    public static float h(float f) {
+        float f2 = f - 1.0f;
+        return j10.x(f2, 1.70158f, f2, (2.70158f * f2 * f2 * f2) + 1.0f);
+    }
+
+    public static float h1(int i) {
+        float f = i / 255.0f;
+        return f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d);
+    }
+
+    public static boolean i() {
+        return ez.q() && ae6.e(256);
+    }
+
+    public static float j(long j, float f, float f2) {
+        if (j == 0) {
+            return 1.0f;
+        }
+        float currentAnimationTimeMillis = (AnimationUtils.currentAnimationTimeMillis() - j) / 320.0f;
+        if (currentAnimationTimeMillis <= 0.0f || currentAnimationTimeMillis >= 1.0f) {
+            return 1.0f;
+        }
+        if (currentAnimationTimeMillis < 0.25f) {
+            return (f * ((float) Math.sin((currentAnimationTimeMillis * 1.5707963267948966d) / 0.25d))) + 1.0f;
+        }
+        if (currentAnimationTimeMillis < 0.6f) {
+            float f3 = (currentAnimationTimeMillis - 0.25f) / 0.35f;
+            return am.U1(f + 1.0f, 1.0f - f2, gwb.B(f3, 2.0f, 3.0f, f3 * f3));
+        }
+        float f4 = (currentAnimationTimeMillis - 0.6f) / 0.4f;
+        return am.U1(1.0f - f2, 1.0f, gwb.B(f4, 2.0f, 3.0f, f4 * f4));
+    }
+
+    public static void k() {
+        if (D9 == null) {
+            int length = ve0.b.length;
+            D9 = new int[length];
+            E9 = new int[length];
+            F9 = new int[length];
+            for (int i = 0; i < length; i++) {
+                D9[i] = x(ve0.b[i], false);
+                E9[i] = x(ve0.c[i], true);
+                F9[i] = v(D9[i], E9[i]);
+            }
+        }
+    }
+
+    public static float k0(int i, int i2, int i3) {
+        int i4 = (i3 * 1442695041) + (i2 * 668265263) + (i * 374761393);
+        int i5 = (i4 ^ (i4 >>> 13)) * 1274126177;
+        return ((i5 ^ (i5 >>> 16)) & 65535) / 65535.0f;
+    }
+
+    public static int k1(int i, int i2) {
+        int i3 = i | (-16777216);
+        int i4 = i2 | (-16777216);
+        if (vo2.g(i3, i4) < 1.15d) {
+            double[] dArr = new double[3];
+            vo2.j(i3, dArr);
+            for (int i5 = 0; i5 < 40 && vo2.g(i3, i4) < 1.15d; i5++) {
+                double max = Math.max(0.0d, dArr[0] - 2.0d);
+                dArr[0] = max;
+                i3 = vo2.b(max, dArr[1], dArr[2]);
+            }
+        }
+        return vo2.o(i3, 95);
+    }
+
+    public static boolean m0(float f, float f2, RectF rectF) {
+        float M = am.M(8.0f);
+        return !rectF.isEmpty() && f >= rectF.left - M && f <= rectF.right + M && f2 >= rectF.top - M && f2 <= rectF.bottom + M;
+    }
+
+    public static void n1(int i, double[] dArr) {
+        double v0 = v0(Color.red(i) / 255.0d);
+        double v02 = v0(Color.green(i) / 255.0d);
+        double v03 = v0(Color.blue(i) / 255.0d);
+        double cbrt = Math.cbrt((0.0514459929d * v03) + (0.5363325363d * v02) + (0.4122214708d * v0));
+        double cbrt2 = Math.cbrt((0.1073969566d * v03) + (0.6806995451d * v02) + (0.2119034982d * v0));
+        double cbrt3 = Math.cbrt((v03 * 0.6299787005d) + (v02 * 0.2817188376d) + (v0 * 0.0883024619d));
+        dArr[0] = ((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3);
+        dArr[1] = (0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2));
+        dArr[2] = ((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d);
+    }
+
+    public static boolean p0(double[] dArr) {
+        double d = dArr[0];
+        if (d >= -1.0E-4d && d <= 1.0001d) {
+            double d2 = dArr[1];
+            if (d2 >= -1.0E-4d && d2 <= 1.0001d) {
+                double d3 = dArr[2];
+                if (d3 >= -1.0E-4d && d3 <= 1.0001d) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static Bitmap q0(Bitmap bitmap, Bitmap bitmap2, int i) {
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        int i2 = width * height;
+        int[] iArr = new int[i2];
+        bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        int i3 = 16777215 & i;
+        int i4 = i >>> 24;
+        for (int i5 = 0; i5 < i2; i5++) {
+            iArr[i5] = ((((iArr[i5] >>> 24) * i4) / ru7.d4) << 24) | i3;
+        }
+        if (bitmap2 == null || !bitmap2.isMutable() || bitmap2.getWidth() != width || bitmap2.getHeight() != height) {
+            bitmap2 = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        }
+        Bitmap bitmap3 = bitmap2;
+        bitmap3.setPixels(iArr, 0, width, 0, 0, width, height);
+        bitmap3.setHasMipMap(bitmap.hasMipMap());
+        return bitmap3;
+    }
+
+    public static double r(double d) {
+        if (d < 0.0d) {
+            return 0.0d;
+        }
+        if (d > 1.0d) {
+            return 1.0d;
+        }
+        return d;
+    }
+
+    public static Bitmap r0(c89 c89Var, Bitmap bitmap, boolean z) {
+        if (z) {
+            Bitmap bitmap2 = c89Var.m;
+            if (bitmap2 != null && c89Var.n == bitmap && c89Var.p == c89Var.j) {
+                return bitmap2;
+            }
+            Bitmap q0 = q0(bitmap, bitmap2, c89Var.j);
+            c89Var.m = q0;
+            c89Var.n = bitmap;
+            c89Var.p = c89Var.j;
+            return q0;
+        }
+        Bitmap bitmap3 = c89Var.k;
+        if (bitmap3 != null && c89Var.l == bitmap && c89Var.o == c89Var.j) {
+            return bitmap3;
+        }
+        Bitmap q02 = q0(bitmap, bitmap3, c89Var.j);
+        c89Var.k = q02;
+        c89Var.l = bitmap;
+        c89Var.o = c89Var.j;
+        return q02;
+    }
+
+    public static void s(int[] iArr, byte[] bArr, int i) {
+        int i2 = 16777215 & i;
+        int i3 = i >>> 24;
+        for (int i4 = 0; i4 < iArr.length; i4++) {
+            iArr[i4] = ((((bArr[i4] & ru7.d4) * i3) / ru7.d4) << 24) | i2;
+        }
+    }
+
+    public static float s1(float f, float f2, float f3) {
+        float O = (f - f3) / am.O(1.7f);
+        float O2 = f2 / am.O(3.2f);
+        return am.O(3.6f) * (((v1(O * 2.6f, O2 * 1.7f, 91) * 0.32f) + (v1(O, O2, 17) * 0.68f)) - 0.5f);
+    }
+
+    private void setPattern(c89 c89Var) {
+        if (!this.h2) {
+            c89Var.h = this.s < 1.0f && this.r != null;
+            if (c89Var.a == 2) {
+                Z(c89Var);
+                if (c89Var.e == null) {
+                    c89Var.f = this.i2;
+                }
+            }
+            c89 c89Var2 = this.H;
+            if (c89Var2 != null && c89Var2 != this.G) {
+                P0(c89Var2);
+            }
+            this.H = this.G;
+            this.G = c89Var;
+            this.I = AnimationUtils.currentAnimationTimeMillis();
+            invalidate();
+            return;
+        }
+        c89 c89Var3 = this.H;
+        if (c89Var3 != null && c89Var3 != this.G) {
+            P0(c89Var3);
+        }
+        c89 c89Var4 = this.G;
+        if (c89Var4 != c89Var) {
+            P0(c89Var4);
+        }
+        this.H = null;
+        this.G = c89Var;
+        if (c89Var.a == 2) {
+            Z(c89Var);
+            if (c89Var.e == null) {
+                c89Var.f = this.i2;
+            }
+        }
+        this.I = AnimationUtils.currentAnimationTimeMillis() - 10000;
+        invalidate();
+    }
+
+    private void setSceneFromCard(d89 d89Var) {
+        Y0(d89Var, getWidth() / 2.0f, (l() / 2.0f) + m());
+        if (this.h2) {
+            return;
+        }
+        this.r2 = j(this.p2, 0.03f, 0.005f);
+        this.p2 = AnimationUtils.currentAnimationTimeMillis();
+    }
+
+    public static d89 t(int i) {
+        d89 d89Var = new d89();
+        d89Var.a = (byte) 0;
+        d89Var.f = i;
+        if (i == H9) {
+            d89Var.b = -12602881;
+            d89Var.c = -15308082;
+            d89Var.d = ve0.d[i];
+        } else {
+            d89Var.b = x(ve0.b[i], false);
+            d89Var.c = x(ve0.c[i], true);
+            d89Var.d = ve0.d[i];
+        }
+        if (i == H9) {
+            d89Var.e = -16747023;
+        } else {
+            k();
+            d89Var.e = F9[i];
+        }
+        d89Var.h = Z0(d89Var.b);
+        d89Var.g = r69.k(0.5f, d89Var.b, d89Var.c);
+        return d89Var;
+    }
+
+    public static int u(d89 d89Var) {
+        int i;
+        double d;
+        if (d89Var != null) {
+            i = vo2.f(0.5f, d89Var.b, d89Var.c);
+            d = vo2.h(d89Var.b);
+        } else {
+            i = -16777216;
+            d = 0.3d;
+        }
+        float[] fArr = jqd.b;
+        float max = (fArr[10] / 100.0f) * ((float) Math.max(0.0d, Math.min(1.0d, (0.85d - d) / 0.45d)));
+        float f = (fArr[11] / 100.0f) + 1.0f;
+        float f2 = ((0.5f - (f * 0.5f)) + max) * 255.0f;
+        return vo2.k(d89Var != null ? d89Var.h : TLObject.FLAG_30, vo2.k(g((fArr[3] + fArr[9]) / 100.0f, 16777215), Color.rgb(Math.max(0, Math.min(ru7.d4, Math.round((Color.red(i) * f) + f2))), Math.max(0, Math.min(ru7.d4, Math.round((Color.green(i) * f) + f2))), Math.max(0, Math.min(ru7.d4, Math.round((f * Color.blue(i)) + f2))))));
+    }
+
+    public static double u0(int i, int i2) {
+        long j = (i * (-7046029254386353131L)) ^ (i2 * (-4417276706812531889L));
+        long j2 = (j ^ (j >>> 31)) * (-4658895280553007687L);
+        long j3 = (j2 ^ (j2 >>> 27)) * (-7723592293110705685L);
+        return ((j3 ^ (j3 >>> 31)) >>> 11) / 9.007199254740992E15d;
+    }
+
+    public static float u1(float f) {
+        int floor = (int) Math.floor(f);
+        float f2 = f - floor;
+        float B = gwb.B(f2, 2.0f, 3.0f, f2 * f2);
+        float c0 = c0(Math.sin(floor * 127.1d) * 43758.5453d);
+        return ((c0(Math.sin((floor + 1) * 127.1d) * 43758.5453d) - c0) * B) + c0;
+    }
+
+    public static int v(int i, int i2) {
+        double d;
+        double atan2;
+        double min;
+        double[] dArr = new double[3];
+        double[] dArr2 = new double[3];
+        double[] dArr3 = new double[3];
+        n1(i2, dArr);
+        n1(i, dArr2);
+        double d2 = dArr[0];
+        double d3 = d2 < 0.45d ? d2 - 0.03d : 2.0d;
+        double hypot = Math.hypot(dArr[1], dArr[2]);
+        if (hypot < 0.03d) {
+            double d4 = (dArr[1] * 0.6d) + (dArr2[1] * 0.4d);
+            double d5 = (dArr[2] * 0.6d) + (dArr2[2] * 0.4d);
+            atan2 = Math.atan2(d5, d4);
+            d = 2.0d;
+            min = Math.min(0.012d, Math.hypot(d4, d5));
+        } else {
+            d = 2.0d;
+            atan2 = Math.atan2(dArr[2], dArr[1]);
+            min = Math.min((hypot * 1.25d) + 0.02d, 0.2d);
+        }
+        double d6 = 0.9d;
+        double d7 = 0.2d;
+        int i3 = 0;
+        while (i3 < 12) {
+            double d8 = (d7 + d6) / d;
+            double d9 = atan2;
+            double d10 = min;
+            b0(d8, d10, d9, dArr3);
+            if (1.05d / (((r(dArr3[2]) * 0.0722d) + ((r(dArr3[1]) * 0.7152d) + (r(dArr3[0]) * 0.2126d))) + 0.05d) > 4.4d) {
+                d7 = d8;
+            } else {
+                d6 = d8;
+            }
+            i3++;
+            min = d10;
+            atan2 = d9;
+        }
+        double d11 = atan2;
+        double d12 = min;
+        double d13 = (d7 + d6) / d;
+        if (d13 > d3) {
+            d13 = Math.max(0.05d, d3);
+        }
+        b0(d13, d12, d11, dArr3);
+        return Color.rgb((int) Math.round(r(d0(r(dArr3[0]))) * 255.0d), (int) Math.round(r(d0(r(dArr3[1]))) * 255.0d), (int) Math.round(r(d0(r(dArr3[2]))) * 255.0d));
+    }
+
+    public static double v0(double d) {
+        return d <= 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
+    }
+
+    public static float v1(float f, float f2, int i) {
+        int floor = (int) Math.floor(f);
+        int floor2 = (int) Math.floor(f2);
+        float f3 = f - floor;
+        float f4 = f2 - floor2;
+        float B = gwb.B(f3, 2.0f, 3.0f, f3 * f3);
+        float B2 = gwb.B(f4, 2.0f, 3.0f, f4 * f4);
+        float k0 = k0(floor, floor2, i);
+        int i2 = floor + 1;
+        float k02 = k0(i2, floor2, i);
+        int i3 = floor2 + 1;
+        float k03 = k0(floor, i3, i);
+        float k04 = k0(i2, i3, i);
+        float A = ah4.A(k02, k0, B, k0);
+        return (((((k04 - k03) * B) + k03) - A) * B2) + A;
+    }
+
+    public static int w0(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        return Math.round(Math.max(0.0f, Math.min(1.0f, max <= 0.0031308f ? max * 12.92f : (((float) Math.pow(max, 0.4166666567325592d)) * 1.055f) - 0.055f)) * 255.0f);
+    }
+
+    public static int x(int i, boolean z) {
+        double[] dArr = new double[3];
+        vo2.j(i, dArr);
+        if (!z) {
+            return i;
+        }
+        double max = Math.max(0.0d, dArr[0] - 3.0d);
+        dArr[0] = max;
+        double d = dArr[1] * 1.03d;
+        dArr[1] = d;
+        double d2 = dArr[2] * 1.03d;
+        dArr[2] = d2;
+        return vo2.b(max, d, d2);
+    }
+
+    public static PorterDuffColorFilter x0(c89 c89Var) {
+        float[] fArr = jqd.b;
+        int i = ((int) (fArr[14] * 10.0f)) ^ c89Var.s;
+        PorterDuffColorFilter porterDuffColorFilter = c89Var.u;
+        if (porterDuffColorFilter != null && c89Var.t == i) {
+            return porterDuffColorFilter;
+        }
+        c89Var.t = i;
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(vo2.f(fArr[14] / 100.0f, c89Var.s, -1), PorterDuff.Mode.SRC_IN);
+        c89Var.u = porterDuffColorFilter2;
+        return porterDuffColorFilter2;
+    }
+
+    public static float x1(float f) {
+        return 1.0f - ((float) Math.pow(1.0f - f, 2.4000000953674316d));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:255:0x024b, code lost:
+    
+        if (r7 <= 1500) goto L53;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x06d1  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x0834  */
+    /* JADX WARN: Removed duplicated region for block: B:160:0x0a32  */
+    /* JADX WARN: Removed duplicated region for block: B:171:0x06cb  */
+    /* JADX WARN: Removed duplicated region for block: B:198:0x07f2  */
+    /* JADX WARN: Removed duplicated region for block: B:201:0x0327  */
+    /* JADX WARN: Removed duplicated region for block: B:205:0x0347  */
+    /* JADX WARN: Removed duplicated region for block: B:247:0x030c  */
+    /* JADX WARN: Removed duplicated region for block: B:248:0x026d  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0296  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0442  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x05f4  */
+    /* JADX WARN: Type inference failed for: r5v70 */
+    /* JADX WARN: Type inference failed for: r5v71, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v88 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void A(Canvas canvas, int i) {
+        float U1;
+        float f;
+        int i2;
+        Bitmap bitmap;
+        int i3;
+        int i4;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        long currentTimeMillis;
+        float l;
+        float f5;
+        float f6;
+        float x;
+        float f7;
+        int i6;
+        TextPaint textPaint;
+        StaticLayout staticLayout;
+        String str;
+        int i7;
+        float f8;
+        int i8;
+        StaticLayout staticLayout2;
+        int i9;
+        float f9;
+        float f10;
+        int i10;
+        int i11;
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        float f11;
+        float pow;
+        float f12;
+        float[] fArr5;
+        float[] fArr6;
+        RectF rectF;
+        float f13;
+        int i12;
+        boolean z;
+        float f14;
+        boolean z2;
+        int i13;
+        boolean[] zArr;
+        int i14;
+        float O;
+        float nextFloat;
+        float f15;
+        int i15;
+        float f16;
+        float f17;
+        Canvas canvas2 = canvas;
+        canvas2.save();
+        if (this.R4 >= 1.0f) {
+            U1 = 1.0f;
+        } else {
+            boolean z3 = this.U4;
+            float f18 = this.V4;
+            U1 = z3 ? am.U1(0.9f, 1.0f, f18) : am.U1(0.92f, 1.0f, f18);
+        }
+        float l2 = 1.0f - (this.p2 == 0 ? 1.0f : Utilities.l((AnimationUtils.currentAnimationTimeMillis() - this.p2) / 320.0f));
+        float j = (((this.r2 - 1.0f) * l2 * l2) + j(this.p2, 0.03f, 0.005f)) * U1;
+        if (this.s0 != 0) {
+            float currentAnimationTimeMillis = (AnimationUtils.currentAnimationTimeMillis() - this.s0) / 360.0f;
+            if (currentAnimationTimeMillis >= 1.0f) {
+                this.s0 = 0L;
+            } else if (currentAnimationTimeMillis > 0.0f) {
+                j *= 1.0f - ((1.0f - (currentAnimationTimeMillis * 0.3f)) * (((float) Math.sin(currentAnimationTimeMillis * 3.141592653589793d)) * 0.03f));
+            }
+        }
+        float f19 = i;
+        canvas2.scale(j, j, f19 / 2.0f, (l() / 2.0f) + m());
+        float width = getWidth() * 0.745f;
+        float l3 = l();
+        float f20 = (f19 - width) / 2.0f;
+        float m = m();
+        float f21 = f20 + width;
+        float f22 = l3 + m;
+        this.H1.set(f20, m, f21, f22);
+        this.C1.setColor(-1);
+        RectF rectF2 = this.H1;
+        int o = vo2.o(vo2.f(0.4f, N0(), -16777216), 16);
+        Bitmap bitmap2 = this.X4;
+        int i16 = 3;
+        if (bitmap2 == null) {
+            K0();
+            i4 = 2;
+            f = 2.0f;
+            i3 = 1;
+            i2 = 0;
+        } else {
+            f = 2.0f;
+            byte[] bArr = N9;
+            int i17 = O9;
+            i2 = 0;
+            if (o != this.Z4) {
+                this.Z4 = o;
+                s(this.Y4, bArr, o);
+                bitmap2.setPixels(this.Y4, 0, i17, 0, 0, i17, i17);
+                bitmap = bitmap2;
+            } else {
+                bitmap = bitmap2;
+            }
+            float f23 = P9 * 4.0f;
+            float f24 = Q9 * 4.0f;
+            float M = am.M(4.0f);
+            i3 = 1;
+            int[] iArr = this.d5;
+            iArr[0] = 0;
+            int i18 = Q9;
+            iArr[1] = i18;
+            iArr[2] = i17 - i18;
+            iArr[3] = i17;
+            float[] fArr7 = this.e5;
+            i4 = 2;
+            float f25 = rectF2.left - f23;
+            fArr7[0] = f25;
+            fArr7[1] = f25 + f24;
+            float f26 = rectF2.right + f23;
+            fArr7[3] = f26;
+            fArr7[2] = f26 - f24;
+            float[] fArr8 = this.f5;
+            float f27 = (rectF2.top - f23) + M;
+            fArr8[0] = f27;
+            fArr8[1] = f27 + f24;
+            float f28 = rectF2.bottom + f23 + M;
+            fArr8[3] = f28;
+            fArr8[2] = f28 - f24;
+            for (int i19 = 0; i19 < i16; i19++) {
+                int i20 = 0;
+                while (i20 < i16) {
+                    Rect rect = this.b5;
+                    int[] iArr2 = this.d5;
+                    int i21 = i20 + 1;
+                    int i22 = i16;
+                    int i23 = i19 + 1;
+                    rect.set(iArr2[i20], iArr2[i19], iArr2[i21], iArr2[i23]);
+                    RectF rectF3 = this.c5;
+                    float[] fArr9 = this.e5;
+                    float f29 = fArr9[i20];
+                    float[] fArr10 = this.f5;
+                    rectF3.set(f29, fArr10[i19], fArr9[i21], fArr10[i23]);
+                    canvas2.drawBitmap(bitmap, this.b5, this.c5, this.a5);
+                    i20 = i21;
+                    i16 = i22;
+                }
+            }
+        }
+        int i24 = i16;
+        canvas2.drawRoundRect(this.H1, am.M(30.0f), am.M(30.0f), this.C1);
+        this.t0.r.set(f20, m, f21, f22);
+        int N0 = N0();
+        float f30 = 0.7f * width;
+        float f31 = (width - f30) / f;
+        float f32 = f20 + f31;
+        float U12 = am.U1(width * 0.12f, f31, this.E2) + m;
+        r69 r69Var = this.t0;
+        if (r69Var.y != N0 || r69Var.z == null) {
+            r69Var.y = N0;
+            r69Var.z = new PorterDuffColorFilter(N0, PorterDuff.Mode.SRC_IN);
+        }
+        this.t0.e(canvas2, f32, U12, f30);
+        float f33 = (this.t0.m == null ? 0.0f : (r11.k * f30) / r11.b) / f;
+        float f34 = f30 / f;
+        float f35 = f32 + f34;
+        float f36 = f34 + U12;
+        float T = T(1.0f);
+        canvas2.save();
+        canvas2.scale(T, T, f35, f36);
+        this.A1.setColor(N0);
+        canvas2.drawCircle(f35, f36, f33, this.A1);
+        r69 r69Var2 = this.t0;
+        if (r69Var2.q == i4) {
+            f2 = 1.0f;
+            i5 = N0;
+            if (r69Var2.p == 0) {
+                currentTimeMillis = -1;
+                f3 = 0.12f;
+                f4 = f33;
+            } else {
+                f3 = 0.12f;
+                f4 = f33;
+                currentTimeMillis = System.currentTimeMillis() - r69Var2.p;
+            }
+            l = (!this.V2 || currentTimeMillis == Long.MAX_VALUE) ? f2 : currentTimeMillis < 0 ? 0.0f : Utilities.l(currentTimeMillis / 500.0f);
+            if (l < f2) {
+                f5 = f30;
+                f6 = f4;
+                x = f2;
+            } else {
+                f5 = f30;
+                f6 = f4;
+                x = j10.x((float) Math.sin(l * 3.141592653589793d), 0.015f, l, f2 - ((float) Math.pow(f2 - l, 3.0d)));
+            }
+            if (x <= 0.004f) {
+                canvas2.save();
+                this.F5.rewind();
+                f7 = 0.004f;
+                this.F5.addCircle(f35, f36, f6, Path.Direction.CW);
+                canvas2.clipPath(this.F5);
+                float min = (f2 - Math.min(f2, x)) * f6 * 0.55f;
+                float f37 = (x * 0.5f) + 0.5f;
+                canvas2.translate(-min, min);
+                canvas2.scale(f37, f37, f35, f36);
+                if (!this.V2 || this.T2 == null) {
+                    this.Z1.setAlpha((int) (Utilities.l(l * f) * 255.0f));
+                    this.Z1.setBounds((int) (f35 - f6), (int) (f36 - f6), (int) (f35 + f6), (int) (f36 + f6));
+                    this.Z1.draw(canvas2);
+                    this.Z1.setAlpha(ru7.d4);
+                } else {
+                    this.d7.set(f35 - f6, f36 - f6, f35 + f6, f36 + f6);
+                    canvas2.drawBitmap(this.T2, (Rect) null, this.d7, this.U2);
+                }
+                canvas2.restore();
+            } else {
+                f7 = 0.004f;
+            }
+            canvas2.restore();
+            i6 = (int) width;
+            textPaint = this.G5;
+            staticLayout = this.I5;
+            if (staticLayout == null && this.J5 == i6) {
+                f8 = U12;
+            } else {
+                this.J5 = i6;
+                str = this.f;
+                if (str == null) {
+                    str = "";
+                }
+                String upperCase = str.toUpperCase();
+                textPaint.setTypeface(am.q1("fonts/rcondensedbold.ttf"));
+                int M2 = i6 - (am.M(20.0f) << 1);
+                this.I5 = null;
+                i7 = i2;
+                while (i7 <= 2) {
+                    if (i7 == 0) {
+                        this.H5 = w(R.drawable.qr_at_large);
+                        textPaint.setTextSize(am.M(30.0f));
+                    } else if (i7 == i3) {
+                        this.H5 = w(R.drawable.qr_at_medium);
+                        textPaint.setTextSize(am.M(25.0f));
                     } else {
-                        float M = bm.M(30.0f) / 4.0f;
-                        int ceil = (int) Math.ceil(3.0f * r0);
-                        int ceil2 = ((int) Math.ceil(M)) + ceil + 1;
-                        int i2 = (ceil2 << 1) + 2;
-                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
-                        Paint paint = new Paint(1);
-                        paint.setMaskFilter(new BlurMaskFilter(lu2.B(((bm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
-                        float f = ceil;
-                        float f2 = i2 - ceil;
-                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M, M, paint);
-                        Bitmap extractAlpha = createBitmap.extractAlpha();
-                        createBitmap.recycle();
-                        int rowBytes = extractAlpha.getRowBytes();
-                        byte[] bArr2 = new byte[rowBytes * i2];
-                        byte[] bArr3 = new byte[i2 * i2];
-                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
-                        extractAlpha.recycle();
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
+                        this.H5 = w(R.drawable.qr_at_small);
+                        textPaint.setTextSize(am.M(19.0f));
+                    }
+                    Drawable drawable = this.H5;
+                    int i25 = i2;
+                    drawable.setBounds(i25, i25, drawable.getIntrinsicWidth(), this.H5.getIntrinsicHeight());
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.h ? j10.i(" ", upperCase) : upperCase);
+                    if (this.h) {
+                        f8 = U12;
+                        spannableStringBuilder.setSpan(new wja(this.H5), 0, 1, 33);
+                    } else {
+                        f8 = U12;
+                    }
+                    float width2 = this.h ? this.H5.getBounds().width() : 0;
+                    float measureText = textPaint.measureText(spannableStringBuilder, this.h ? 1 : 0, spannableStringBuilder.length()) + width2;
+                    if (i7 > 1 || measureText <= M2) {
+                        int i26 = measureText > ((float) M2) ? 2 : 1;
+                        int M3 = i26 > 1 ? am.M(f) + (((int) (measureText + width2)) / 2) : M2;
+                        if (M3 > M2) {
+                            M3 = am.M(4.0f) + (((int) (measureText + width2)) / 3);
+                            i8 = i24;
+                        } else {
+                            i8 = i26;
                         }
-                        o89.O9 = i2;
-                        o89.P9 = ceil;
-                        o89.Q9 = ceil2;
-                        o89.N9 = bArr3;
-                        bArr = bArr3;
+                        int i27 = M3;
+                        this.I5 = u8b.c(spannableStringBuilder, textPaint, i27, Layout.Alignment.ALIGN_CENTER, 0.0f, null, Math.min(am.M(10.0f) + i27, i6), i8, true);
+                        staticLayout = this.I5;
+                    } else {
+                        i7++;
+                        U12 = f8;
+                        i3 = 1;
+                        i2 = 0;
                     }
                 }
-                int i4 = o89.O9;
-                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
-                int[] iArr = new int[i4 * i4];
-                o89.s(iArr, bArr, i);
-                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
-                createBitmap2.prepareToDraw();
-                bm.f3(new r96((Object) o89Var, (Object) createBitmap2, (Object) iArr, i, (byte) 25));
-                return;
-            case 1:
-                this.b.F0(this.c);
-                return;
-            default:
-                this.b.F0(this.c);
-                return;
+                f8 = U12;
+                staticLayout = this.I5;
+            }
+            staticLayout2 = staticLayout;
+            if (staticLayout2 == null) {
+                int i28 = i5;
+                this.G5.setColor(i28);
+                this.H5.setColorFilter(m1(i28));
+                float descent = (this.G5.descent() - this.G5.ascent()) * staticLayout2.getLineCount();
+                float f38 = f8 + f5;
+                boolean z4 = this.o5 && !this.V2;
+                float f39 = this.E2;
+                float f40 = z4 ? f39 < 0.999f ? 1.0f : 0.0f : 1.0f - f39;
+                f9 = 36.0f;
+                float f41 = f;
+                float y = kq1.y(width, staticLayout2.getWidth(), f41, f20);
+                float M4 = ((((f22 - f38) - descent) / f41) + f38) - am.M(4.0f);
+                if (!z4 || this.n5 == staticLayout2) {
+                    f13 = descent;
+                    i12 = i28;
+                    z = z4;
+                    f14 = 0.82f;
+                    f10 = 1.6f;
+                } else {
+                    Random random = this.f1;
+                    this.n5 = staticLayout2;
+                    this.k5 = 0;
+                    f10 = 1.6f;
+                    int max = Math.max(1, staticLayout2.getWidth());
+                    int max2 = Math.max(1, staticLayout2.getHeight());
+                    Bitmap createBitmap = Bitmap.createBitmap(max, max2, Bitmap.Config.ALPHA_8);
+                    staticLayout2.draw(new Canvas(createBitmap));
+                    int[] iArr3 = new int[max];
+                    int max3 = Math.max(2, am.M(2.0f));
+                    int i29 = max3 / 2;
+                    f13 = descent;
+                    i12 = i28;
+                    z = z4;
+                    int i30 = i29;
+                    int i31 = max;
+                    int i32 = 0;
+                    int i33 = 0;
+                    while (true) {
+                        i15 = 96;
+                        if (i30 >= max2) {
+                            break;
+                        }
+                        int i34 = i30;
+                        int[] iArr4 = iArr3;
+                        Bitmap bitmap3 = createBitmap;
+                        int i35 = max;
+                        bitmap3.getPixels(iArr4, 0, i35, 0, i34, max, 1);
+                        int i36 = i33;
+                        for (int i37 = i29; i37 < i35; i37 += max3) {
+                            if ((iArr4[i37] >>> 24) >= 96) {
+                                i32++;
+                                if (i37 < i31) {
+                                    i31 = i37;
+                                }
+                                if (i37 > i36) {
+                                    i36 = i37;
+                                }
+                            }
+                        }
+                        max = i35;
+                        i30 = i34 + max3;
+                        i33 = i36;
+                        createBitmap = bitmap3;
+                        iArr3 = iArr4;
+                    }
+                    int[] iArr5 = iArr3;
+                    Bitmap bitmap4 = createBitmap;
+                    int i38 = max;
+                    if (i32 == 0) {
+                        bitmap4.recycle();
+                        this.l5 = 0.0f;
+                        this.m5 = i38;
+                        f14 = 0.82f;
+                    } else {
+                        this.l5 = i31;
+                        this.m5 = Math.max(1, i33 - i31);
+                        float min2 = Math.min(1.0f, Math.max(80, Math.min(ru7.d3, (int) (r4 / am.O(1.3f)))) / i32);
+                        float f42 = 0.82f;
+                        int i39 = i29;
+                        while (i39 < max2) {
+                            bitmap4.getPixels(iArr5, 0, i38, 0, i39, i38, 1);
+                            int i40 = i29;
+                            while (true) {
+                                if (i40 >= i38) {
+                                    f16 = f42;
+                                    break;
+                                }
+                                f16 = f42;
+                                if (this.k5 >= 240) {
+                                    break;
+                                }
+                                if ((iArr5[i40] >>> 24) < i15 || random.nextFloat() > min2) {
+                                    f17 = min2;
+                                } else {
+                                    int i41 = this.k5;
+                                    this.k5 = i41 + 1;
+                                    float f43 = i40;
+                                    this.g5[i41] = f43;
+                                    f17 = min2;
+                                    this.h5[i41] = i39;
+                                    this.i5[i41] = zr8.e(random, 0.18f, ((f43 - this.l5) * f16) / this.m5);
+                                    this.j5[i41] = false;
+                                }
+                                i40 += max3;
+                                f42 = f16;
+                                min2 = f17;
+                                i15 = 96;
+                            }
+                            i39 += max3;
+                            f42 = f16;
+                            min2 = min2;
+                            i15 = 96;
+                        }
+                        f14 = f42;
+                        z2 = false;
+                        bitmap4.recycle();
+                        if (f40 <= f7) {
+                            canvas2.save();
+                            canvas2.translate(y, M4);
+                            float T2 = T(f40);
+                            canvas2.scale(T2, T2, staticLayout2.getWidth() / 2.0f, f13 / 2.0f);
+                            if (z) {
+                                float f44 = -am.M(8.0f);
+                                float f45 = -am.M(4.0f);
+                                float M5 = am.M(8.0f) + staticLayout2.getWidth();
+                                float M6 = am.M(4.0f) + staticLayout2.getHeight();
+                                i9 = i12;
+                                i13 = ru7.O3;
+                                canvas2.saveLayer(f44, f45, M5, M6, null);
+                                staticLayout2.draw(canvas2);
+                                float f46 = this.E2 * 1.12f;
+                                float f47 = this.l5;
+                                float f48 = this.m5;
+                                float f49 = (((f46 - 0.18f) * f48) / f14) + f47;
+                                this.F.setScale(Math.max(1.0f, xz6.d(f48, f46, f14, f47) - f49), 1.0f);
+                                this.F.postTranslate(f49, 0.0f);
+                                this.D5.setLocalMatrix(this.F);
+                                canvas2.drawRect(-am.M(8.0f), -am.M(4.0f), am.M(8.0f) + staticLayout2.getWidth(), am.M(4.0f) + staticLayout2.getHeight(), this.E5);
+                                canvas.restore();
+                                canvas2 = canvas;
+                            } else {
+                                i9 = i12;
+                                i13 = ru7.O3;
+                                if (f40 < 1.0f) {
+                                    canvas2 = canvas;
+                                    canvas2.saveLayerAlpha(0.0f, -am.M(4.0f), staticLayout2.getWidth(), f13 + am.M(4.0f), (int) (f40 * 255.0f));
+                                } else {
+                                    canvas2 = canvas;
+                                }
+                                staticLayout2.draw(canvas2);
+                                if (f40 < 1.0f) {
+                                    canvas2.restore();
+                                }
+                            }
+                            canvas2.restore();
+                        } else {
+                            i9 = i12;
+                            i13 = ru7.O3;
+                        }
+                        if (z) {
+                            boolean[] zArr2 = this.j5;
+                            Random random2 = this.f1;
+                            float f50 = this.E2 * 1.12f;
+                            for (?? r5 = z2; r5 < this.k5; r5++) {
+                                boolean z5 = this.i5[r5] < f50 ? true : z2;
+                                if (!z5 || zArr2[r5] || this.G2 != 1.0f || (i14 = this.C5) >= i13) {
+                                    zArr = zArr2;
+                                } else {
+                                    this.C5 = i14 + 1;
+                                    boolean z6 = random2.nextFloat() < f3 ? true : z2;
+                                    float[] fArr11 = this.p5;
+                                    float[] fArr12 = this.u5;
+                                    float nextFloat2 = ((random2.nextFloat() - 0.5f) * am.M(2.0f)) + this.g5[r5] + y;
+                                    fArr12[i14] = nextFloat2;
+                                    fArr11[i14] = nextFloat2;
+                                    float[] fArr13 = this.q5;
+                                    float[] fArr14 = this.v5;
+                                    zArr = zArr2;
+                                    float nextFloat3 = ((random2.nextFloat() - 0.5f) * am.M(2.0f)) + this.h5[r5] + M4;
+                                    fArr14[i14] = nextFloat3;
+                                    fArr13[i14] = nextFloat3;
+                                    this.r5[i14] = ((random2.nextFloat() - 0.5f) * am.M(36.0f)) + am.M(6.0f);
+                                    this.s5[i14] = -((random2.nextFloat() * am.M(36.0f)) + am.M(18.0f));
+                                    this.t5[i14] = -((random2.nextFloat() * am.M(70.0f)) + am.M(60.0f));
+                                    float[] fArr15 = this.w5;
+                                    if (z6) {
+                                        O = am.O(f10);
+                                        nextFloat = random2.nextFloat();
+                                        f15 = 0.8f;
+                                    } else {
+                                        O = am.O(1.2f);
+                                        nextFloat = random2.nextFloat();
+                                        f15 = 1.3f;
+                                    }
+                                    fArr15[i14] = kq1.g(f15, nextFloat, O);
+                                    this.x5[i14] = zr8.e(random2, 0.4f, 0.6f);
+                                    this.y5[i14] = 0.0f;
+                                    this.z5[i14] = zr8.e(random2, 3.0f, 4.0f);
+                                    this.A5[i14] = random2.nextFloat() * 6.2832f;
+                                    this.B5[i14] = z6;
+                                }
+                                zArr[r5] = z5;
+                                zArr2 = zArr;
+                                i13 = ru7.O3;
+                            }
+                        }
+                    }
+                }
+                z2 = false;
+                if (f40 <= f7) {
+                }
+                if (z) {
+                }
+            } else {
+                i9 = i5;
+                f9 = 36.0f;
+                f10 = 1.6f;
+            }
+            if (!this.V2 && (i10 = this.C5) > 0) {
+                RectF rectF4 = this.H1;
+                boolean[] zArr3 = this.B5;
+                float[] fArr16 = this.A5;
+                float[] fArr17 = this.z5;
+                float[] fArr18 = this.w5;
+                float[] fArr19 = this.v5;
+                float[] fArr20 = this.u5;
+                float[] fArr21 = this.t5;
+                float[] fArr22 = this.x5;
+                float[] fArr23 = this.q5;
+                float[] fArr24 = this.p5;
+                float[] fArr25 = this.y5;
+                Paint paint = this.A1;
+                float[] fArr26 = this.s5;
+                float[] fArr27 = this.r5;
+                float f51 = this.Z2 * 0.016667f;
+                i11 = i10 - 1;
+                while (i11 >= 0) {
+                    float f52 = fArr25[i11] + f51;
+                    fArr25[i11] = f52;
+                    if (f52 >= fArr22[i11]) {
+                        fArr = fArr16;
+                        int i42 = this.C5 - 1;
+                        this.C5 = i42;
+                        fArr24[i11] = fArr24[i42];
+                        fArr23[i11] = fArr23[i42];
+                        fArr27[i11] = fArr27[i42];
+                        fArr26[i11] = fArr26[i42];
+                        fArr21[i11] = fArr21[i42];
+                        fArr20[i11] = fArr20[i42];
+                        fArr19[i11] = fArr19[i42];
+                        fArr18[i11] = fArr18[i42];
+                        fArr22[i11] = fArr22[i42];
+                        fArr25[i11] = fArr25[i42];
+                        fArr17[i11] = fArr17[i42];
+                        fArr[i11] = fArr[i42];
+                        zArr3[i11] = zArr3[i42];
+                        rectF = rectF4;
+                        f11 = f51;
+                        fArr2 = fArr17;
+                        fArr4 = fArr18;
+                        fArr5 = fArr19;
+                        fArr6 = fArr20;
+                        fArr3 = fArr25;
+                    } else {
+                        fArr = fArr16;
+                        fArr26[i11] = (fArr21[i11] * f51) + fArr26[i11];
+                        fArr2 = fArr17;
+                        fArr3 = fArr25;
+                        fArr27[i11] = gwb.B(f51, f10, 1.0f, fArr27[i11]);
+                        fArr26[i11] = gwb.B(f51, 0.8f, 1.0f, fArr26[i11]);
+                        fArr24[i11] = (fArr27[i11] * f51) + fArr24[i11];
+                        float f53 = (fArr26[i11] * f51) + fArr23[i11];
+                        fArr23[i11] = f53;
+                        float f54 = fArr24[i11] - fArr20[i11];
+                        float f55 = f53 - fArr19[i11];
+                        float f56 = (f55 * f55) + (f54 * f54);
+                        fArr4 = fArr18;
+                        float sqrt = (float) Math.sqrt(f56);
+                        float f57 = fArr3[i11] / fArr22[i11];
+                        if (f57 < 0.08f) {
+                            pow = f57 / 0.08f;
+                            f11 = f51;
+                            f12 = sqrt;
+                        } else {
+                            f11 = f51;
+                            pow = (float) Math.pow(ah4.x(f57, 0.08f, 0.92f, 1.0f), 0.550000011920929d);
+                            f12 = sqrt;
+                        }
+                        float exp = pow * ((float) Math.exp((-f12) / am.M(90.0f)));
+                        float min3 = (1.0f - (Math.min(1.0f, f12 / am.M(90.0f)) * 0.4f)) * (fArr4[i11] / 2.0f);
+                        float hypot = (float) Math.hypot(fArr27[i11], fArr26[i11]);
+                        float f58 = fArr24[i11];
+                        float f59 = fArr23[i11];
+                        if (hypot > 1.0f) {
+                            fArr5 = fArr19;
+                            float sin = ((float) Math.sin((fArr3[i11] * fArr2[i11]) + fArr[i11])) * am.M(3.0f);
+                            f58 = j10.B(-fArr26[i11], hypot, sin, f58);
+                            f59 = j10.B(fArr27[i11], hypot, sin, f59);
+                        } else {
+                            fArr5 = fArr19;
+                        }
+                        float min4 = Math.min(1.0f, Math.max(Math.max(rectF4.left - f58, Math.max(0.0f, f58 - rectF4.right)), Math.max(rectF4.top - f59, Math.max(0.0f, f59 - rectF4.bottom))) / am.M(f9));
+                        paint.setColor(min4 > 0.0f ? r69.k(min4, i9, -1) : i9);
+                        paint.setAlpha((int) (exp * 255.0f));
+                        float min5 = Math.min(1.8f, (hypot / am.M(220.0f)) + 1.0f);
+                        canvas2.save();
+                        fArr6 = fArr20;
+                        rectF = rectF4;
+                        canvas2.rotate((float) Math.toDegrees(Math.atan2(fArr26[i11], fArr27[i11])), f58, f59);
+                        float f60 = min3 * min5;
+                        this.V5.set(f58 - f60, f59 - min3, f60 + f58, f59 + min3);
+                        canvas2.drawOval(this.V5, paint);
+                        canvas2.restore();
+                        if (zArr3[i11]) {
+                            paint.setAlpha((int) (exp * f9));
+                            canvas2.drawCircle(f58, f59, min3 * 2.2f, paint);
+                        }
+                    }
+                    i11--;
+                    f51 = f11;
+                    fArr16 = fArr;
+                    fArr25 = fArr3;
+                    fArr17 = fArr2;
+                    fArr18 = fArr4;
+                    fArr19 = fArr5;
+                    fArr20 = fArr6;
+                    rectF4 = rectF;
+                    f10 = 1.6f;
+                }
+                if (this.C5 > 0) {
+                    invalidate();
+                }
+            }
+            canvas2.restore();
         }
+        f2 = 1.0f;
+        i5 = N0;
+        f3 = 0.12f;
+        f4 = f33;
+        currentTimeMillis = Long.MAX_VALUE;
+        if (this.V2) {
+        }
+        if (l < f2) {
+        }
+        if (x <= 0.004f) {
+        }
+        canvas2.restore();
+        i6 = (int) width;
+        textPaint = this.G5;
+        staticLayout = this.I5;
+        if (staticLayout == null) {
+        }
+        this.J5 = i6;
+        str = this.f;
+        if (str == null) {
+        }
+        String upperCase2 = str.toUpperCase();
+        textPaint.setTypeface(am.q1("fonts/rcondensedbold.ttf"));
+        int M22 = i6 - (am.M(20.0f) << 1);
+        this.I5 = null;
+        i7 = i2;
+        while (i7 <= 2) {
+        }
+        f8 = U12;
+        staticLayout = this.I5;
+        staticLayout2 = staticLayout;
+        if (staticLayout2 == null) {
+        }
+        if (!this.V2) {
+            RectF rectF42 = this.H1;
+            boolean[] zArr32 = this.B5;
+            float[] fArr162 = this.A5;
+            float[] fArr172 = this.z5;
+            float[] fArr182 = this.w5;
+            float[] fArr192 = this.v5;
+            float[] fArr202 = this.u5;
+            float[] fArr212 = this.t5;
+            float[] fArr222 = this.x5;
+            float[] fArr232 = this.q5;
+            float[] fArr242 = this.p5;
+            float[] fArr252 = this.y5;
+            Paint paint2 = this.A1;
+            float[] fArr262 = this.s5;
+            float[] fArr272 = this.r5;
+            float f512 = this.Z2 * 0.016667f;
+            i11 = i10 - 1;
+            while (i11 >= 0) {
+            }
+            if (this.C5 > 0) {
+            }
+        }
+        canvas2.restore();
+    }
+
+    public final PorterDuffColorFilter A0(c89 c89Var) {
+        float[] fArr = jqd.b;
+        int i = ((int) (fArr[30] * 10.0f)) ^ (c89Var.s * 31);
+        PorterDuffColorFilter porterDuffColorFilter = this.l4;
+        if (porterDuffColorFilter != null && this.m4 == i) {
+            return porterDuffColorFilter;
+        }
+        this.m4 = i;
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(vo2.f(fArr[30] / 100.0f, c89Var.s, -1), PorterDuff.Mode.SRC_IN);
+        this.l4 = porterDuffColorFilter2;
+        return porterDuffColorFilter2;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0094, code lost:
+    
+        if (r0.C0 > 0.001f) goto L20;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:206:0x0a17  */
+    /* JADX WARN: Removed duplicated region for block: B:209:0x0a42  */
+    /* JADX WARN: Removed duplicated region for block: B:212:0x0a7c  */
+    /* JADX WARN: Removed duplicated region for block: B:220:0x0b22  */
+    /* JADX WARN: Removed duplicated region for block: B:250:0x0a57  */
+    /* JADX WARN: Removed duplicated region for block: B:251:0x0a1a  */
+    /* JADX WARN: Type inference failed for: r57v1 */
+    /* JADX WARN: Type inference failed for: r57v2 */
+    /* JADX WARN: Type inference failed for: r57v3 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void B(Canvas canvas, int i) {
+        TextPaint textPaint;
+        RectF rectF;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        TextPaint textPaint2;
+        float[] fArr;
+        float f7;
+        float f8;
+        boolean z;
+        float[] fArr2;
+        boolean z2;
+        Random random;
+        float[] fArr3;
+        Paint paint;
+        RectF rectF2;
+        RectF rectF3;
+        Random random2;
+        TextPaint textPaint3;
+        float f9;
+        float f10;
+        int i2;
+        float f11;
+        float f12;
+        RectF rectF4;
+        float f13;
+        float f14;
+        Paint paint2;
+        byte b;
+        float f15;
+        RectF rectF5;
+        float f16;
+        float f17;
+        RectF rectF6;
+        Paint paint3;
+        float O;
+        float nextFloat;
+        float f18;
+        int i3;
+        int i4;
+        int i5;
+        float f19;
+        float f20;
+        float[] fArr4;
+        boolean z3;
+        float f21;
+        float g;
+        f89 f89Var = this;
+        Canvas canvas2 = canvas;
+        float f22 = f89Var.E2;
+        float f23 = f89Var.L2;
+        float f24 = (1.0f - f23) * f22;
+        RectF rectF7 = f89Var.K5;
+        TextPaint textPaint4 = f89Var.I0;
+        RectF rectF8 = f89Var.H1;
+        if (f23 > 0.001f) {
+            boolean z4 = f23 < 0.999f;
+            if (z4) {
+                canvas2.save();
+                float f25 = f89Var.L2;
+                f3 = 0.999f;
+                f4 = 2.0f;
+                canvas2.scale(f25, f25, i / 2.0f, f89Var.o());
+            } else {
+                f3 = 0.999f;
+                f4 = 2.0f;
+            }
+            float o = f89Var.o();
+            textPaint4.setTextSize(am.M(11.0f));
+            float measureText = textPaint4.measureText(f89Var.K0) + textPaint4.measureText(f89Var.J0) + am.M(11.0f) + am.M(12.0f) + am.M(1.0f) + am.M(11.0f);
+            if (!f89Var.w0) {
+                f6 = f89Var.v2;
+                if (f6 > 0.0f) {
+                    f5 = 8.0f;
+                }
+            }
+            f5 = 8.0f;
+            f6 = am.M(11.0f) + f89Var.M0.c() + am.M(f4) + am.M(12.0f) + am.M(f5);
+            boolean z5 = f89Var.w0;
+            if (!z5 && f89Var.C0 <= 0.001f) {
+                f89Var.v2 = 0.0f;
+            }
+            float f26 = f89Var.C0;
+            if (z5) {
+                f26 = Math.max(f26, f89Var.G0 ? 1.0f : 0.0f);
+            }
+            float U1 = am.U1(measureText, f6, f26);
+            float M = am.M(22.0f);
+            float f27 = (i - U1) / f4;
+            float f28 = M / f4;
+            rectF8.set(f27, o - f28, U1 + f27, o + f28);
+            rectF7.set(rectF8);
+            if (!f89Var.U5) {
+                f89Var.A6 = true;
+                f89Var.J(canvas2, rectF8, f28, 1.0f);
+                f89Var.A6 = false;
+            }
+            f89Var.M(canvas2, 9, rectF8, false);
+            RectF rectF9 = f89Var.L5;
+            rectF9.set(rectF8);
+            float min = Math.min(0.0f, am.O(jqd.a[1][8]));
+            rectF9.inset(min, min);
+            float f29 = f28 - min;
+            f2 = f24;
+            boolean z6 = f89Var.s2 > 0 && !f89Var.w0;
+            boolean z7 = f89Var.u2;
+            float[] fArr5 = f89Var.a1;
+            float[] fArr6 = f89Var.Z0;
+            float[] fArr7 = f89Var.Y0;
+            float[] fArr8 = f89Var.V0;
+            float[] fArr9 = f89Var.U0;
+            float[] fArr10 = f89Var.S0;
+            float[] fArr11 = f89Var.R0;
+            float[] fArr12 = f89Var.T0;
+            float[] fArr13 = f89Var.Q0;
+            float[] fArr14 = f89Var.P0;
+            float[] fArr15 = f89Var.X0;
+            float[] fArr16 = f89Var.W0;
+            float[] fArr17 = f89Var.O0;
+            float[] fArr18 = f89Var.N0;
+            boolean[] zArr = f89Var.c1;
+            byte[] bArr = f89Var.b1;
+            float f30 = 0.8f;
+            RectF rectF10 = f89Var.t2;
+            Random random3 = f89Var.f1;
+            if (z7) {
+                f89Var.u2 = false;
+                float f31 = rectF9.left;
+                z2 = 0;
+                textPaint2 = textPaint4;
+                fArr = fArr6;
+                rectF10.set(f31, rectF9.top, (rectF9.width() * f89Var.C0 * f89Var.H0) + f31, rectF9.bottom);
+                float M2 = am.M(3.0f);
+                float centerX = rectF8.centerX();
+                float centerY = rectF8.centerY();
+                int max = Math.max(1, (int) (rectF10.width() / M2));
+                int max2 = Math.max(1, (int) (rectF10.height() / M2));
+                float min2 = Math.min(1.0f, 260.0f / (max * max2));
+                int i6 = 0;
+                while (i6 < max2) {
+                    float f32 = min2;
+                    int i7 = 0;
+                    while (i7 < max) {
+                        if (random3.nextFloat() <= f32) {
+                            i4 = max2;
+                            f20 = f28;
+                            if (f89Var.d1 >= 320) {
+                                i3 = i7;
+                                i5 = i6;
+                                f19 = M;
+                            } else {
+                                float nextFloat2 = ((((random3.nextFloat() - 0.5f) * f30) + i7 + 0.5f) * M2) + rectF10.left;
+                                float nextFloat3 = ((((random3.nextFloat() - 0.5f) * f30) + i6 + 0.5f) * M2) + rectF10.top;
+                                float height = rectF8.height() / f4;
+                                if (nextFloat2 < rectF8.left + height) {
+                                    z3 = z6;
+                                    fArr4 = fArr5;
+                                    i5 = i6;
+                                    f19 = M;
+                                    if (Math.hypot(nextFloat2 - r8, nextFloat3 - centerY) > height) {
+                                        i3 = i7;
+                                        i7 = i3 + 1;
+                                        max2 = i4;
+                                        f28 = f20;
+                                        z6 = z3;
+                                        fArr5 = fArr4;
+                                        M = f19;
+                                        i6 = i5;
+                                        f30 = 0.8f;
+                                    }
+                                } else {
+                                    i5 = i6;
+                                    f19 = M;
+                                    z3 = z6;
+                                    fArr4 = fArr5;
+                                }
+                                float f33 = nextFloat2 - centerX;
+                                float f34 = nextFloat3 - centerY;
+                                float max3 = Math.max(1.0f, (float) Math.hypot(f33, f34));
+                                float f35 = f33 / max3;
+                                float f36 = f34 / max3;
+                                float nextFloat4 = (random3.nextFloat() * am.M(140.0f)) + am.M(60.0f);
+                                boolean z8 = random3.nextFloat() < 0.15f;
+                                int i8 = f89Var.d1;
+                                f89Var.d1 = i8 + 1;
+                                bArr[i8] = (byte) (z8 ? 4 : 3);
+                                zArr[i8] = false;
+                                fArr18[i8] = nextFloat2;
+                                fArr17[i8] = nextFloat3;
+                                fArr16[i8] = nextFloat2;
+                                fArr15[i8] = nextFloat3;
+                                i3 = i7;
+                                fArr14[i8] = ((random3.nextFloat() - 0.5f) * am.M(60.0f)) + (f35 * nextFloat4);
+                                fArr13[i8] = ((random3.nextFloat() - 0.5f) * am.M(60.0f)) + ((f36 * nextFloat4) - ((random3.nextFloat() * am.M(80.0f)) + am.M(40.0f)));
+                                if (z8) {
+                                    g = kq1.g(f30, random3.nextFloat(), am.O(1.4f));
+                                    f21 = 1.0f;
+                                } else {
+                                    f21 = 1.0f;
+                                    g = kq1.g(1.2f, random3.nextFloat(), am.O(1.0f));
+                                }
+                                fArr12[i8] = g;
+                                fArr11[i8] = zr8.e(random3, 0.3f, 0.35f);
+                                fArr10[i8] = 0.0f;
+                                fArr9[i8] = f21;
+                                fArr8[i8] = 0.0f;
+                                fArr7[i8] = 0.0f;
+                                fArr[i8] = 0.0f;
+                                fArr4[i8] = 0.0f;
+                                i7 = i3 + 1;
+                                max2 = i4;
+                                f28 = f20;
+                                z6 = z3;
+                                fArr5 = fArr4;
+                                M = f19;
+                                i6 = i5;
+                                f30 = 0.8f;
+                            }
+                        } else {
+                            i3 = i7;
+                            i4 = max2;
+                            i5 = i6;
+                            f19 = M;
+                            f20 = f28;
+                        }
+                        z3 = z6;
+                        fArr4 = fArr5;
+                        i7 = i3 + 1;
+                        max2 = i4;
+                        f28 = f20;
+                        z6 = z3;
+                        fArr5 = fArr4;
+                        M = f19;
+                        i6 = i5;
+                        f30 = 0.8f;
+                    }
+                    i6++;
+                    min2 = f32;
+                    M = M;
+                    f30 = 0.8f;
+                }
+                f7 = M;
+                f8 = f28;
+                z = z6;
+                fArr2 = fArr5;
+                f89Var.invalidate();
+            } else {
+                textPaint2 = textPaint4;
+                fArr = fArr6;
+                f7 = M;
+                f8 = f28;
+                z = z6;
+                fArr2 = fArr5;
+                z2 = 0;
+            }
+            float f37 = z ? 0.0f : f89Var.C0 * f89Var.H0;
+            float width = (rectF9.width() * f37) + rectF9.left;
+            float l = z ? Utilities.l((AnimationUtils.currentAnimationTimeMillis() - f89Var.s2) / 80.0f) : 1.0f;
+            Paint paint4 = f89Var.A1;
+            if (!z || l >= 1.0f) {
+                random = random3;
+            } else {
+                random = random3;
+                float l2 = 1.0f - Utilities.l((AnimationUtils.currentAnimationTimeMillis() - f89Var.s2) / 60.0f);
+                canvas2.save();
+                f89Var.F1.rewind();
+                f89Var.F1.addRoundRect(rectF9, f29, f29, Path.Direction.CW);
+                canvas2.clipPath(f89Var.F1);
+                canvas2.clipRect(rectF10);
+                if (l2 > 0.0f) {
+                    paint4.setColor(-134217729);
+                    paint4.setAlpha((int) (l2 * 247.0f));
+                    canvas2.drawRect(rectF10, paint4);
+                }
+                f89Var.G(canvas2, rectF8, a(1.0f - l, f89Var.n != null ? f89Var.N0() : -16777216));
+                canvas2.restore();
+                f89Var.invalidate();
+            }
+            boolean z9 = f89Var.w0;
+            boolean z10 = (z9 && f89Var.G0 && f89Var.x0 && f37 < f3) ? true : z2;
+            float elapsedRealtime = (SystemClock.elapsedRealtime() % 100000) / 1000.0f;
+            float f38 = 6.0f;
+            f89Var.O5 = am.O((!z9 || f89Var.G0) ? z2 : true ? 5.0f : 2.2f) * Utilities.l((rectF9.right - width) / am.M(6.0f)) * Utilities.l((width - rectF9.left) / am.M(6.0f));
+            float M3 = rectF8.top - am.M(4.0f);
+            float M4 = rectF8.bottom + am.M(4.0f);
+            float f39 = M4 - M3;
+            float f40 = f37;
+            int i9 = z2;
+            while (true) {
+                float f41 = elapsedRealtime;
+                fArr3 = f89Var.N5;
+                if (i9 >= 7) {
+                    break;
+                }
+                float f42 = i9;
+                fArr3[i9] = (((float) ((Math.sin((f42 * 2.9f) + (8.3f * f41)) * 0.4000000059604645d) + (Math.sin((1.7f * f42) + (5.1f * f41)) * 0.6000000238418579d))) * f89Var.O5) + width;
+                i9++;
+                elapsedRealtime = f41;
+            }
+            Path path = f89Var.M5;
+            path.rewind();
+            path.moveTo(rectF8.left - am.M(f5), M3);
+            path.lineTo(fArr3[z2], M3);
+            int i10 = 1;
+            while (i10 < 7) {
+                int i11 = i10 - 1;
+                float f43 = l;
+                boolean z11 = z10;
+                float f44 = f38;
+                float d = xz6.d(f39, i11, f44, M3);
+                float d2 = xz6.d(f39, i10, f44, M3);
+                float f45 = fArr3[i11];
+                path.quadTo(f45, d, (f45 + fArr3[i10]) / f4, (d2 + d) / f4);
+                i10++;
+                l = f43;
+                z10 = z11;
+                f38 = 6.0f;
+            }
+            float f46 = l;
+            boolean z12 = z10;
+            path.lineTo(fArr3[6], M4);
+            path.lineTo(rectF8.left - am.M(f5), M4);
+            path.close();
+            if (f89Var.O5 > 0.01f) {
+                f89Var.invalidate();
+            }
+            int i12 = (f40 > 0.001f ? 1 : (f40 == 0.001f ? 0 : -1));
+            if (i12 > 0) {
+                canvas2.save();
+                f89Var.F1.rewind();
+                f89Var.F1.addRoundRect(rectF9, f29, f29, Path.Direction.CW);
+                canvas2.clipPath(f89Var.F1);
+                canvas2.clipPath(f89Var.M5);
+                paint4.setColor(-134217729);
+                if (z12) {
+                    f89Var.T5.rewind();
+                    float M5 = rectF9.top - am.M(f4);
+                    float M6 = rectF9.bottom + am.M(f4);
+                    float O2 = am.O(0.75f);
+                    f89Var.T5.moveTo(rectF9.left - am.M(4.0f), M5);
+                    while (true) {
+                        float min3 = Math.min(M5, M6);
+                        f89Var.T5.lineTo(s1(min3, width, rectF9.top) + width, min3);
+                        if (min3 >= M6) {
+                            break;
+                        } else {
+                            M5 += O2;
+                        }
+                    }
+                    f89Var.T5.lineTo(rectF9.left - am.M(4.0f), M6);
+                    f89Var.T5.close();
+                    canvas2.drawPath(f89Var.T5, paint4);
+                    rectF6 = rectF8;
+                } else {
+                    rectF6 = rectF8;
+                    canvas2.drawRect(rectF9.left, rectF9.top, f89Var.O5 + width, rectF9.bottom, paint4);
+                }
+                if (z12 || (f89Var.w0 && !f89Var.G0)) {
+                    float M7 = am.M(23.0f);
+                    Matrix matrix = f89Var.Q5;
+                    matrix.setScale(M7, 1.0f);
+                    matrix.postTranslate(width - am.M(22.0f), 0.0f);
+                    LinearGradient linearGradient = f89Var.R5;
+                    linearGradient.setLocalMatrix(matrix);
+                    paint4.setShader(linearGradient);
+                    canvas.drawRect(width - am.M(22.0f), rectF9.top, width + am.M(1.0f), rectF9.bottom, paint4);
+                    paint3 = paint4;
+                    paint3.setShader(null);
+                } else {
+                    paint3 = paint4;
+                }
+                canvas.restore();
+                float f47 = f89Var.Z2 * 0.016667f;
+                float currentTimeMillis = z12 ? 1.2f : ((f89Var.q2 + 250) - System.currentTimeMillis()) / 1000.0f;
+                if (z12) {
+                    int floor = (int) Math.floor(random.nextFloat() + (110.0f * f47));
+                    int i13 = z2;
+                    while (i13 < floor) {
+                        Random random4 = random;
+                        float f48 = f7;
+                        float e = zr8.e(random4, f48, rectF6.top);
+                        q((random4.nextFloat() * am.M(3.0f)) + s1(e, width, rectF9.top) + width, e, (random4.nextFloat() * am.M(20.0f)) + am.M(10.0f), -((random4.nextFloat() * am.M(10.0f)) + am.M(4.0f)), 0.0f, kq1.g(0.7f, random4.nextFloat(), am.O(0.8f)), zr8.e(random4, 0.25f, 0.25f), zr8.e(random4, 0.1f, 0.9f), false, false);
+                        i13++;
+                        rectF9 = rectF9;
+                        f7 = f48;
+                        rectF6 = rectF6;
+                        random = random4;
+                        i12 = i12;
+                        floor = floor;
+                        f4 = f4;
+                        paint3 = paint3;
+                    }
+                    paint = paint3;
+                    rectF2 = rectF6;
+                    RectF rectF11 = rectF9;
+                    f = f4;
+                    rectF3 = rectF7;
+                    random2 = random;
+                    textPaint3 = textPaint2;
+                    f9 = 20.0f;
+                    f10 = 0.12f;
+                    i2 = i12;
+                    float f49 = f7;
+                    int i14 = z2;
+                    for (int floor2 = (int) Math.floor(random2.nextFloat() + (f47 * 70.0f)); i14 < floor2; floor2 = floor2) {
+                        boolean z13 = random2.nextFloat() < 0.12f ? true : z2;
+                        float e2 = zr8.e(random2, f49, rectF2.top);
+                        float nextFloat5 = (random2.nextFloat() * am.M(10.0f)) + s1(e2, width, rectF11.top) + width + am.M(f);
+                        float M8 = am.M(40.0f) + (random2.nextFloat() * am.M(70.0f));
+                        float f50 = -((random2.nextFloat() * am.M(30.0f)) + am.M(10.0f));
+                        float f51 = -((random2.nextFloat() * am.M(34.0f)) + am.M(26.0f));
+                        if (z13) {
+                            O = am.O(1.4f);
+                            nextFloat = random2.nextFloat();
+                            f18 = 0.8f;
+                        } else {
+                            O = am.O(0.9f);
+                            nextFloat = random2.nextFloat();
+                            f18 = 1.1f;
+                        }
+                        q(nextFloat5, e2, M8, f50, f51, kq1.g(f18, nextFloat, O), zr8.e(random2, 0.7f, 0.6f), 1.0f, z13, true);
+                        i14++;
+                    }
+                    f89Var = this;
+                } else {
+                    paint = paint3;
+                    rectF2 = rectF6;
+                    f = f4;
+                    rectF3 = rectF7;
+                    random2 = random;
+                    textPaint3 = textPaint2;
+                    f9 = 20.0f;
+                    f10 = 0.12f;
+                    i2 = i12;
+                    float f52 = f7;
+                    int floor3 = (int) Math.floor(random2.nextFloat() + (((!f89Var.w0 || f89Var.G0) ? 0.0f : 260.0f) * f47));
+                    for (int i15 = z2; i15 < floor3; i15++) {
+                        f89Var.p(width, zr8.e(random2, f52, rectF2.top), currentTimeMillis);
+                    }
+                }
+            } else {
+                paint = paint4;
+                rectF2 = rectF8;
+                f = f4;
+                rectF3 = rectF7;
+                random2 = random;
+                textPaint3 = textPaint2;
+                f9 = 20.0f;
+                f10 = 0.12f;
+                i2 = i12;
+            }
+            int N0 = f89Var.n != null ? f89Var.N0() : -16777216;
+            canvas.save();
+            f89Var.F1.rewind();
+            float f53 = f8;
+            f89Var.F1.addRoundRect(rectF2, f53, f53, Path.Direction.CW);
+            canvas.clipPath(f89Var.F1);
+            if (i2 > 0) {
+                ez.f(canvas, z12 ? f89Var.T5 : f89Var.M5);
+            }
+            if (f89Var.w0 && f89Var.G0) {
+                f89Var.G(canvas, rectF2, -218103809);
+                canvas2 = canvas;
+                textPaint = textPaint3;
+            } else {
+                int a = a(z ? f46 : 1.0f - Utilities.l(f89Var.C0 * 1.25f), -218103809);
+                float centerY2 = rectF2.centerY();
+                float M10 = am.M(12.0f);
+                float M11 = rectF2.left + am.M(11.0f);
+                textPaint = textPaint3;
+                textPaint.setColor(a);
+                canvas.drawText(f89Var.J0, M11, am.M(4.0f) + centerY2, textPaint);
+                float measureText2 = M11 + textPaint.measureText(f89Var.J0);
+                f89Var.O(measureText2, centerY2, M10, a, canvas, false);
+                canvas2 = canvas;
+                textPaint.setColor(a);
+                canvas2.drawText(f89Var.K0, M10 + measureText2 + am.M(1.0f), centerY2 + am.M(4.0f), textPaint);
+            }
+            canvas2.restore();
+            if (i2 > 0) {
+                canvas2.save();
+                canvas2.clipPath(z12 ? f89Var.T5 : f89Var.M5);
+                f89Var.G(canvas2, rectF2, N0);
+                canvas2.restore();
+            }
+            float f54 = 0.4f;
+            if (f89Var.e1) {
+                f89Var.e1 = z2;
+                for (int i16 = 0; i16 < 24; i16++) {
+                    f89Var.p((rectF2.width() * random2.nextFloat() * 0.4f) + rectF2.left, (rectF2.height() * random2.nextFloat()) + rectF2.top, 0.5f);
+                }
+            }
+            float f55 = 0.5f;
+            float f56 = f89Var.Z2 * 0.016667f;
+            RectF rectF12 = rectF3;
+            float M12 = rectF12.top - am.M(40.0f);
+            float M13 = rectF12.top - am.M(48.0f);
+            int i17 = f89Var.d1 - 1;
+            while (i17 >= 0) {
+                float f57 = fArr10[i17] + f56;
+                fArr10[i17] = f57;
+                if (f57 >= fArr11[i17]) {
+                    int i18 = f89Var.d1 - 1;
+                    f89Var.d1 = i18;
+                    fArr18[i17] = fArr18[i18];
+                    fArr17[i17] = fArr17[i18];
+                    fArr14[i17] = fArr14[i18];
+                    fArr13[i17] = fArr13[i18];
+                    fArr11[i17] = fArr11[i18];
+                    fArr10[i17] = fArr10[i18];
+                    fArr12[i17] = fArr12[i18];
+                    fArr9[i17] = fArr9[i18];
+                    fArr8[i17] = fArr8[i18];
+                    bArr[i17] = bArr[i18];
+                    zArr[i17] = zArr[i18];
+                    fArr16[i17] = fArr16[i18];
+                    fArr15[i17] = fArr15[i18];
+                    fArr7[i17] = fArr7[i18];
+                    fArr[i17] = fArr[i18];
+                    fArr2[i17] = fArr2[i18];
+                    f15 = f56;
+                    f11 = f54;
+                    f12 = f55;
+                    rectF5 = rectF12;
+                    f16 = M12;
+                    rectF4 = rectF2;
+                    paint2 = paint;
+                } else {
+                    if (bArr[i17] >= 3) {
+                        float f58 = 1.0f - (2.4f * f56);
+                        fArr14[i17] = fArr14[i17] * f58;
+                        float f59 = fArr13[i17] * f58;
+                        fArr13[i17] = f59;
+                        if (fArr10[i17] > f10) {
+                            fArr13[i17] = (am.M(120.0f) * f56) + f59;
+                        }
+                        if (fArr17[i17] < rectF12.top - am.M(70.0f)) {
+                            fArr13[i17] = fArr13[i17] * 0.85f;
+                        }
+                    } else {
+                        if (zArr[i17]) {
+                            fArr13[i17] = (fArr7[i17] * f56) + fArr13[i17];
+                            fArr14[i17] = gwb.B(f56, 1.6f, 1.0f, fArr14[i17]);
+                            float B = gwb.B(f56, 0.8f, 1.0f, fArr13[i17]);
+                            fArr13[i17] = B;
+                            if (fArr17[i17] < M13) {
+                                f12 = f55;
+                                f11 = f54;
+                                rectF4 = rectF2;
+                                fArr13[i17] = B * ((float) Math.pow(0.8999999761581421d, f89Var.Z2));
+                            }
+                        } else {
+                            f11 = f54;
+                            f12 = f55;
+                            rectF4 = rectF2;
+                            fArr13[i17] = fArr13[i17] - (am.M(f9) * f56);
+                            float f60 = 1.0f - (f56 * 3.0f);
+                            fArr14[i17] = fArr14[i17] * f60;
+                            float f61 = fArr13[i17] * f60;
+                            fArr13[i17] = f61;
+                            if (fArr17[i17] < M12) {
+                                fArr13[i17] = f61 * 0.85f;
+                            }
+                        }
+                        fArr18[i17] = (fArr14[i17] * f56) + fArr18[i17];
+                        fArr17[i17] = (fArr13[i17] * f56) + fArr17[i17];
+                        float f62 = fArr10[i17] / fArr11[i17];
+                        float pow = f62 >= f10 ? f62 / f10 : (float) Math.pow(ah4.x(f62, f10, 0.88f, 1.0f), zArr[i17] ? 0.550000011920929d : 0.699999988079071d);
+                        f13 = fArr17[i17];
+                        if (f13 >= M12) {
+                            f14 = 1.0f;
+                            pow *= Math.max(0.0f, 1.0f - ((M12 - f13) / am.M(24.0f)));
+                        } else {
+                            f14 = 1.0f;
+                        }
+                        float f63 = ((f14 - (f62 * f12)) * fArr12[i17]) / f;
+                        paint2 = paint;
+                        paint2.setColor(-1);
+                        paint2.setAlpha((int) (pow * 255.0f));
+                        b = bArr[i17];
+                        RectF rectF13 = f89Var.V5;
+                        if (b < 3) {
+                            f15 = f56;
+                            float f64 = f;
+                            float z14 = xz6.z((float) Math.hypot(fArr14[i17], fArr13[i17]), am.M(200.0f), 1.0f, f64);
+                            float f65 = ((1.0f - (f62 * f11)) * fArr12[i17]) / f64;
+                            if (fArr17[i17] < rectF12.top - am.M(70.0f)) {
+                                pow *= Math.max(0.0f, 1.0f - (((rectF12.top - am.M(70.0f)) - fArr17[i17]) / am.M(16.0f)));
+                            }
+                            paint2.setAlpha((int) (pow * 255.0f));
+                            canvas2.save();
+                            f = f64;
+                            canvas2.rotate((float) Math.toDegrees(Math.atan2(fArr13[i17], fArr14[i17])), fArr18[i17], fArr17[i17]);
+                            float f66 = fArr18[i17];
+                            float f67 = f65 * z14;
+                            float f68 = fArr17[i17];
+                            rectF13.set(f66 - f67, f68 - f65, f66 + f67, f68 + f65);
+                            paint2 = paint2;
+                            canvas2.drawOval(rectF13, paint2);
+                            canvas2.restore();
+                            if (bArr[i17] == 4) {
+                                paint2.setAlpha((int) (pow * 36.0f));
+                                canvas2.drawCircle(fArr18[i17], fArr17[i17], f65 * 2.2f, paint2);
+                            }
+                            rectF5 = rectF12;
+                            f16 = M12;
+                        } else {
+                            f15 = f56;
+                            if (zArr[i17]) {
+                                float f69 = fArr18[i17] - fArr16[i17];
+                                float f70 = fArr17[i17] - fArr15[i17];
+                                float sqrt = (float) Math.sqrt((f70 * f70) + (f69 * f69));
+                                float f71 = fArr10[i17] / fArr11[i17];
+                                float exp = fArr9[i17] * ((float) Math.exp((-sqrt) / am.M(44.0f))) * (f71 < 0.08f ? f71 / 0.08f : (float) Math.pow(ah4.x(f71, 0.08f, 0.92f, 1.0f), 0.550000011920929d));
+                                float f72 = fArr17[i17];
+                                if (f72 < M13) {
+                                    f17 = 1.0f;
+                                    exp *= Math.max(0.0f, 1.0f - ((M13 - f72) / am.M(16.0f)));
+                                } else {
+                                    f17 = 1.0f;
+                                }
+                                float min4 = (f17 - (Math.min(f17, sqrt / am.M(70.0f)) * f11)) * (fArr12[i17] / f);
+                                float f73 = exp;
+                                rectF5 = rectF12;
+                                float hypot = (float) Math.hypot(fArr14[i17], fArr13[i17]);
+                                float f74 = fArr18[i17];
+                                float f75 = fArr17[i17];
+                                if (fArr[i17] <= 0.0f || hypot <= 1.0f) {
+                                    f16 = M12;
+                                } else {
+                                    f16 = M12;
+                                    float sin = ((float) Math.sin((fArr10[i17] * fArr[i17]) + fArr2[i17])) * am.M(3.0f);
+                                    f74 = j10.B(-fArr13[i17], hypot, sin, f74);
+                                    f75 = j10.B(fArr14[i17], hypot, sin, f75);
+                                }
+                                paint2.setAlpha((int) (f73 * 255.0f));
+                                float min5 = Math.min(1.8f, (hypot / am.M(220.0f)) + 1.0f);
+                                canvas2.save();
+                                canvas2.rotate((float) Math.toDegrees(Math.atan2(fArr13[i17], fArr14[i17])), f74, f75);
+                                float f76 = min4 * min5;
+                                rectF13.set(f74 - f76, f75 - min4, f76 + f74, f75 + min4);
+                                canvas2.drawOval(rectF13, paint2);
+                                canvas2.restore();
+                                if (bArr[i17] == 1) {
+                                    paint2.setAlpha((int) (f73 * 36.0f));
+                                    canvas2.drawCircle(f74, f75, min4 * 2.2f, paint2);
+                                }
+                            } else {
+                                rectF5 = rectF12;
+                                f16 = M12;
+                                canvas2.drawCircle(fArr18[i17], fArr17[i17], b == 1 ? f63 * f : f63, paint2);
+                                if (bArr[i17] == 1) {
+                                    paint2.setAlpha((int) (pow * 36.0f));
+                                    canvas2.drawCircle(fArr18[i17], fArr17[i17], f63 * 4.4f, paint2);
+                                }
+                            }
+                        }
+                    }
+                    f11 = f54;
+                    f12 = f55;
+                    rectF4 = rectF2;
+                    fArr18[i17] = (fArr14[i17] * f56) + fArr18[i17];
+                    fArr17[i17] = (fArr13[i17] * f56) + fArr17[i17];
+                    float f622 = fArr10[i17] / fArr11[i17];
+                    if (f622 >= f10) {
+                    }
+                    f13 = fArr17[i17];
+                    if (f13 >= M12) {
+                    }
+                    float f632 = ((f14 - (f622 * f12)) * fArr12[i17]) / f;
+                    paint2 = paint;
+                    paint2.setColor(-1);
+                    paint2.setAlpha((int) (pow * 255.0f));
+                    b = bArr[i17];
+                    RectF rectF132 = f89Var.V5;
+                    if (b < 3) {
+                    }
+                }
+                i17--;
+                paint = paint2;
+                rectF2 = rectF4;
+                f54 = f11;
+                M12 = f16;
+                f56 = f15;
+                f55 = f12;
+                rectF12 = rectF5;
+                f10 = 0.12f;
+            }
+            rectF = rectF2;
+            if (z4) {
+                canvas2.restore();
+            }
+        } else {
+            textPaint = textPaint4;
+            rectF = rectF8;
+            f = 2.0f;
+            f2 = f24;
+            rectF7.setEmpty();
+        }
+        if (f2 > 0.001f) {
+            long currentTimeMillis2 = System.currentTimeMillis();
+            long j = f89Var.I2;
+            long max4 = j > 0 ? Math.max(0L, (j - (currentTimeMillis2 / 1000)) - 1) : -1L;
+            if (max4 != f89Var.P2) {
+                f89Var.P2 = max4;
+                f89Var.Q2 = max4 >= 0 ? jh6.a0(null, null, 2131746149, String.format(Locale.US, "%d:%02d", Long.valueOf(max4 / 60), Long.valueOf(max4 % 60))) : jh6.M0(2131746156, null);
+            }
+            String str = f89Var.Q2;
+            textPaint.setTextSize(am.M(11.0f));
+            float measureText3 = textPaint.measureText(str) + am.M(11.0f) + am.M(11.0f);
+            float M14 = am.M(22.0f);
+            float o2 = f89Var.o();
+            float f77 = i;
+            float f78 = M14 / f;
+            RectF rectF14 = rectF;
+            rectF14.set((f77 - measureText3) / f, o2 - f78, (f77 + measureText3) / f, o2 + f78);
+            f89Var.A6 = true;
+            float f79 = f2;
+            f89Var.J(canvas2, rectF14, f78, f79);
+            f89Var.A6 = false;
+            textPaint.setColor(a(f79, -218103809));
+            canvas2.drawText(str, rectF14.left + am.M(11.0f), o2 + am.M(4.0f), textPaint);
+            if (f89Var.I2 > 0) {
+                f89Var.postInvalidateDelayed(1005 - (currentTimeMillis2 % 1000));
+            }
+        }
+    }
+
+    public final void B0() {
+        fu8 fu8Var;
+        v79 v79Var;
+        if (this.g2 || (fu8Var = this.c) == null || (v79Var = ((r79) fu8Var.b).e) == null) {
+            return;
+        }
+        v79Var.j();
+    }
+
+    public final void C(Canvas canvas, Path path, RectF rectF, float f, float f2) {
+        int i;
+        RectF rectF2;
+        float f3;
+        float[][] fArr;
+        float f4;
+        float f5;
+        float f6;
+        Path path2;
+        float f7;
+        float f8;
+        float f9;
+        int i2;
+        f89 f89Var = this;
+        Path path3 = path;
+        int i3 = 1;
+        if (path3 == null) {
+            if (e79.a(f, f2, f89Var.A6 ? 1 : f89Var.B6 ? 2 : 0, canvas, rectF)) {
+                return;
+            }
+        }
+        int i4 = f89Var.C6;
+        SweepGradient[] sweepGradientArr = f89Var.D6;
+        int i5 = 4;
+        float[][] fArr2 = jqd.a;
+        if (i4 != 1) {
+            f89Var.C6 = 1;
+            int i6 = 0;
+            while (i6 < i5) {
+                float[] fArr3 = fArr2[i6];
+                int i7 = i5;
+                int[] iArr = new int[73];
+                int i8 = i3;
+                float[] fArr4 = new float[73];
+                int i9 = 0;
+                for (int i10 = 73; i9 < i10; i10 = 73) {
+                    int i11 = i6;
+                    double radians = Math.toRadians(i9 * 5);
+                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr3[6]);
+                    float f10 = (((float) Math.sin(radians)) < 0.0f ? fArr3[11] : fArr3[12]) / 100.0f;
+                    iArr[i9] = g(Math.min(1.0f, (((fArr3[5] / 100.0f) - f10) * pow) + f10), 0);
+                    fArr4[i9] = i9 / 72.0f;
+                    i9++;
+                    i6 = i11;
+                }
+                int i12 = i6;
+                sweepGradientArr[i12] = new SweepGradient(0.0f, 0.0f, iArr, fArr4);
+                i6 = i12 + 1;
+                i5 = i7;
+                i3 = i8;
+            }
+        }
+        int i13 = i3;
+        int i14 = i5;
+        int i15 = f89Var.A6 ? i13 : f89Var.B6 ? 2 : 0;
+        float[] fArr5 = fArr2[i15];
+        float f11 = f89Var.E6;
+        float[] fArr6 = jqd.b;
+        float f12 = f11 * fArr6[0];
+        float f13 = (f89Var.F6 * fArr6[i13]) / 100.0f;
+        float O = am.O(fArr5[8]);
+        if (O != 0.0f) {
+            rectF2 = f89Var.d7;
+            rectF2.set(rectF);
+            rectF2.inset(O, O);
+            if (path3 != null) {
+                float width = rectF2.width() / Math.max(1.0f, rectF.width());
+                float height = rectF2.height() / Math.max(1.0f, rectF.height());
+                float centerX = rectF.centerX();
+                float centerY = rectF.centerY();
+                i = i15;
+                Matrix matrix = f89Var.X6;
+                matrix.setScale(width, height, centerX, centerY);
+                path3.transform(matrix, f89Var.Y6);
+                path3 = f89Var.Y6;
+            } else {
+                i = i15;
+            }
+            f3 = Math.max(0.0f, f - O);
+        } else {
+            i = i15;
+            rectF2 = rectF;
+            f3 = f;
+        }
+        Matrix matrix2 = f89Var.e7;
+        matrix2.setRotate(f12);
+        matrix2.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+        matrix2.postTranslate(rectF2.centerX(), rectF2.centerY());
+        float O2 = am.O(fArr5[i14]);
+        if (O2 > 0.05f) {
+            SweepGradient sweepGradient = sweepGradientArr[i];
+            sweepGradient.setLocalMatrix(matrix2);
+            Paint paint = f89Var.B1;
+            paint.setShader(sweepGradient);
+            paint.setColor(-1);
+            paint.setAlpha((int) (f2 * 255.0f));
+            if (path3 == null) {
+                paint.setStrokeWidth(O2);
+                RectF rectF3 = f89Var.W5;
+                rectF3.set(rectF2);
+                float f14 = (-O2) / 2.0f;
+                rectF3.inset(f14, f14);
+                float f15 = (O2 / 2.0f) + f3;
+                canvas.drawRoundRect(rectF3, f15, f15, paint);
+            } else {
+                canvas.save();
+                ez.f(canvas, path3);
+                paint.setStrokeWidth(O2 * 2.0f);
+                canvas.drawPath(path3, paint);
+                canvas.restore();
+            }
+            paint.setShader(null);
+            paint.setAlpha(ru7.d4);
+        }
+        double radians2 = Math.toRadians(f12);
+        float f16 = (float) (-Math.sin(radians2));
+        float cos = (float) Math.cos(radians2);
+        float O3 = am.O(fArr5[0]);
+        float O4 = am.O(fArr5[2]);
+        float f17 = f89Var.B6 ? 0.0f : f89Var.c6 * ((fArr6[21] * 1.25f) / 100.0f);
+        if (f17 <= 0.0f || !f89Var.A3) {
+            fArr = fArr2;
+            f4 = 0.0f;
+        } else {
+            fArr = fArr2;
+            f4 = f89Var.c1(rectF2.centerX(), rectF2.top, f89Var.getWidth(), f89Var.getHeight());
+        }
+        float c1 = (f17 <= 0.0f || !f89Var.A3) ? 0.0f : f89Var.c1(rectF2.centerX(), rectF2.bottom, f89Var.getWidth(), f89Var.getHeight());
+        float min = Math.min(1.0f, ((f4 * f17) + 1.0f) * (f13 + 1.0f) * (fArr5[i13] / 100.0f));
+        float min2 = Math.min(1.0f, ((f17 * c1) + 1.0f) * (1.0f - f13) * (fArr5[3] / 100.0f));
+        int i16 = Build.VERSION.SDK_INT >= 29 ? i13 : 0;
+        int i17 = 2;
+        int i18 = 0;
+        while (i18 < i17) {
+            if (i18 == 0) {
+                f6 = min;
+                f5 = O3;
+            } else {
+                f5 = -O4;
+                f6 = min2;
+            }
+            if (f6 <= 0.004f || Math.abs(f5) < 0.1f) {
+                path2 = path3;
+                f7 = f3;
+                f8 = min;
+                f9 = min2;
+                i2 = i13;
+            } else {
+                canvas.save();
+                if (path3 == null) {
+                    f8 = min;
+                    float min3 = Math.min(f3, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+                    f89Var.a7.rewind();
+                    Path path4 = f89Var.a7;
+                    f7 = f3;
+                    Path.Direction direction = Path.Direction.CW;
+                    path4.addRoundRect(rectF2, min3, min3, direction);
+                    RectF rectF4 = f89Var.Z6;
+                    rectF4.set(rectF2);
+                    f9 = min2;
+                    rectF4.offset(f16 * f5, f5 * cos);
+                    f89Var.b7.rewind();
+                    f89Var.b7.addRoundRect(rectF4, min3, min3, direction);
+                } else {
+                    f7 = f3;
+                    f8 = min;
+                    f9 = min2;
+                    f89Var.a7.set(path3);
+                    f89Var.b7.set(path3);
+                    f89Var.b7.offset(f16 * f5, f5 * cos);
+                }
+                ez.f(canvas, f89Var.b7);
+                Path path5 = f89Var.a7;
+                Paint paint2 = f89Var.A1;
+                if (i16 == 0) {
+                    float f18 = fArr[i][10];
+                    int i19 = f89Var.c7;
+                    path2 = path3;
+                    paint2.setColor(Color.rgb(Math.max(0, Math.min(ru7.d4, Math.round(((Color.red(i19) - ru7.d4) * f18) + 255.0f))), Math.max(0, Math.min(ru7.d4, Math.round(((Color.green(i19) - ru7.d4) * f18) + 255.0f))), Math.max(0, Math.min(ru7.d4, Math.round(((Color.blue(i19) - ru7.d4) * f18) + 255.0f)))));
+                    paint2.setAlpha((int) (f6 * 255.0f * f2));
+                    i2 = i13;
+                } else {
+                    path2 = path3;
+                    int round = Math.round(Math.max(0.0f, Math.min(1.0f, f6)) * 255.0f);
+                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                    paint2.setAlpha((int) (f2 * 255.0f));
+                    i2 = i13;
+                    ez.w(i2, paint2);
+                }
+                canvas.drawPath(path5, paint2);
+                if (i16 != 0) {
+                    ez.w(0, paint2);
+                }
+                canvas.restore();
+            }
+            i18++;
+            i13 = i2;
+            min = f8;
+            f3 = f7;
+            min2 = f9;
+            path3 = path2;
+            i17 = 2;
+            f89Var = this;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x004e, code lost:
+    
+        if (r8 != false) goto L27;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:51:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void D(Canvas canvas, c89 c89Var, int i, float f, float f2, float f3, float f4, float f5) {
+        float f6;
+        Drawable drawable = c89Var.b[i];
+        if (drawable == null || f4 <= 0.01f) {
+            return;
+        }
+        boolean z = drawable instanceof pm;
+        Bitmap V = z ? V((pm) drawable) : null;
+        boolean z2 = false;
+        if (!z ? !(drawable instanceof wx3) || ((wx3) drawable).a() : V != null) {
+            z2 = true;
+        }
+        long[] jArr = c89Var.y;
+        if (!this.V2) {
+            if (jArr != null && i < jArr.length) {
+                if (jArr[i] != 1) {
+                    if (this.T4) {
+                        if (z2) {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (jArr[i] == 0) {
+                                jArr[i] = elapsedRealtime;
+                            }
+                            f6 = Utilities.l(((elapsedRealtime - jArr[i]) - b(f5)) / 380.0f);
+                        }
+                    } else if (this.X2 && z2) {
+                        jArr[i] = 1;
+                    }
+                }
+                if (f6 > 0.0f) {
+                    float z3 = gwb.z((float) Math.sin((this.O3 * 1.3f) + f3), 0.03f, 1.0f, (this.p0 + 1.0f) * (f6 < 1.0f ? h(f6) : 1.0f) * f4 * this.m0);
+                    int round = Math.round(f / 2.0f);
+                    if (V == null) {
+                        canvas.save();
+                        canvas.translate(this.L3, this.M3);
+                        canvas.rotate(f2 + this.o0);
+                        canvas.scale(z3, z3);
+                        int i2 = -round;
+                        drawable.setBounds(i2, i2, round, round);
+                        drawable.setAlpha((int) (this.n0 * 255.0f));
+                        if (c79.d(drawable)) {
+                            c79.b(canvas, drawable);
+                        } else {
+                            drawable.draw(canvas);
+                        }
+                        drawable.setAlpha(ru7.d4);
+                        canvas.restore();
+                        return;
+                    }
+                    float f7 = round * z3;
+                    canvas.save();
+                    canvas.translate(this.L3, this.M3);
+                    canvas.rotate(f2 + this.o0);
+                    float f8 = -f7;
+                    RectF rectF = this.Q4;
+                    rectF.set(f8, f8, f7, f7);
+                    boolean d = c79.d(drawable);
+                    float f9 = this.n0 * 255.0f;
+                    if (d) {
+                        Paint paint = this.P4;
+                        paint.setAlpha((int) f9);
+                        canvas.drawBitmap(V, (Rect) null, rectF, paint);
+                    } else {
+                        Paint paint2 = this.O4;
+                        paint2.setAlpha((int) f9);
+                        canvas.drawBitmap(V, (Rect) null, rectF, paint2);
+                    }
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            f6 = 0.0f;
+            if (f6 > 0.0f) {
+            }
+        }
+        f6 = 1.0f;
+        if (f6 > 0.0f) {
+        }
+    }
+
+    public final void E(Canvas canvas, int i, int i2, c89 c89Var, c89 c89Var2, float f, boolean z, boolean z2) {
+        float f2;
+        int i3;
+        float f3;
+        boolean z3;
+        float f4;
+        float f5;
+        int i4;
+        int i5;
+        f89 f89Var = this;
+        c89 c89Var3 = c89Var;
+        c89 c89Var4 = c89Var2;
+        f89Var.X(c89Var3);
+        f89Var.X(c89Var4);
+        float M = am.M(86.0f);
+        float M2 = am.M(70.0f);
+        float M3 = am.M(90.0f) * 1.3f;
+        float f6 = f89Var.L + f89Var.O;
+        float f7 = f89Var.M + f89Var.P;
+        float f8 = -M3;
+        boolean z4 = true;
+        int floor = ((int) Math.floor((f8 - f7) / M2)) - 1;
+        int ceil = ((int) Math.ceil(((i2 + M3) - f7) / M2)) + 1;
+        int i6 = floor;
+        while (i6 <= ceil) {
+            int i7 = i6 & 1;
+            float f9 = i7 == 0 ? 0.0f : M / 2.0f;
+            boolean z5 = z4;
+            int floor2 = ((int) Math.floor(((f8 - f6) - f9) / M)) - 1;
+            int i8 = i;
+            float f10 = M3;
+            int ceil2 = ((int) Math.ceil((((i8 + M3) - f6) - f9) / M)) + 1;
+            while (floor2 <= ceil2) {
+                float f11 = M2;
+                int i9 = ceil2;
+                double u0 = u0(i6, floor2);
+                if (c0(53.1d * u0) < 0.2f) {
+                    f2 = f6;
+                    i5 = floor2;
+                    i3 = ceil;
+                    i4 = i6;
+                    f4 = f9;
+                    f3 = M;
+                    z3 = z5;
+                    f5 = f8;
+                } else {
+                    f89Var.G0(u0, 3.0f, 10.0f);
+                    float f12 = f8;
+                    float f13 = (float) (2.0d * u0 * 3.141592653589793d);
+                    f2 = f6;
+                    float g = f89Var.M4 + ku2.g(floor2, M, f9, f6);
+                    float sin = (((float) Math.sin((f89Var.O3 * 0.45f) + f13)) * am.M(3.0f)) + (i6 * f11) + f7 + f89Var.N4;
+                    boolean z6 = i7 == 0 ? z5 : false;
+                    i3 = ceil;
+                    float f14 = (float) u0;
+                    float z7 = gwb.z(f14, 0.16f, 0.92f, am.M(38.0f) * (z6 ? 1.3f : 0.9f));
+                    f3 = M;
+                    z3 = z5;
+                    f4 = f9;
+                    f5 = f12;
+                    int i10 = floor2;
+                    i4 = i6;
+                    i5 = i10;
+                    if (J0(g, sin, z7, i8, i2, 0, i6, i10, (Math.max(0.0f, (z7 / am.M(24.0f)) - 1.0f) * 0.8f) + 1.0f)) {
+                        if (z6) {
+                            z7 *= 0.9f;
+                        }
+                        float f15 = z7;
+                        float sin2 = (((float) Math.sin((this.O3 * 0.3f) + f13)) * 4.0f) + ((f14 - 0.5f) * 26.0f);
+                        float c0 = c0(59.3d * u0) * 0.3f;
+                        int i11 = (i5 - ((i4 - i7) / 2)) - i4;
+                        int length = c89Var4.b.length;
+                        int i12 = ((i11 % length) + length) % length;
+                        float c02 = c0(71.9d * u0);
+                        if (c89Var3 == null) {
+                            D(canvas, c89Var4, i12, f15, sin2, f13 * 2.0f, e1(z, z2, f - c0), c02);
+                        } else {
+                            c89 c89Var5 = c89Var4;
+                            Drawable[] drawableArr = c89Var3.b;
+                            int length2 = drawableArr.length;
+                            int i13 = ((i11 % length2) + length2) % length2;
+                            if (drawableArr[i13] == c89Var5.b[i12]) {
+                                D(canvas, c89Var5, i12, f15, sin2, f13 * 2.0f, 1.0f, c02);
+                            } else {
+                                float f16 = f13 * 2.0f;
+                                float f17 = f - c0;
+                                D(canvas, c89Var3, i13, f15, sin2, f16, e1(z3, false, f17), c02);
+                                D(canvas, c89Var2, i12, f15, sin2, f16, e1(false, false, f17), c02);
+                            }
+                        }
+                    }
+                }
+                floor2 = i5 + 1;
+                f89Var = this;
+                i8 = i;
+                c89Var3 = c89Var;
+                c89Var4 = c89Var2;
+                i6 = i4;
+                f8 = f5;
+                ceil2 = i9;
+                f9 = f4;
+                f6 = f2;
+                ceil = i3;
+                M = f3;
+                z5 = z3;
+                M2 = f11;
+            }
+            i6++;
+            f89Var = this;
+            c89Var3 = c89Var;
+            c89Var4 = c89Var2;
+            z4 = z5;
+            M2 = M2;
+            M3 = f10;
+        }
+    }
+
+    public final void E0(c89 c89Var, Bitmap bitmap) {
+        c89Var.e = bitmap;
+        if (bitmap != null) {
+            if (jqd.b[35] > 0.5f) {
+                Y(bitmap);
+            }
+            x0(c89Var);
+        }
+        c89Var.g = AnimationUtils.currentAnimationTimeMillis();
+        this.i2 = bitmap;
+        invalidate();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:131:0x0702  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x078c  */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x07c3  */
+    /* JADX WARN: Removed duplicated region for block: B:149:0x0849  */
+    /* JADX WARN: Removed duplicated region for block: B:150:0x07a7  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x070e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void F(Canvas canvas, int i, int i2, c89 c89Var, boolean z, boolean z2, float f) {
+        long[] jArr;
+        float[] fArr;
+        float f2;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        float[] fArr5;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float l;
+        long j;
+        Bitmap bitmap;
+        float f7;
+        Rect rect;
+        float f8;
+        float f9;
+        float f10;
+        int i3;
+        float f11;
+        float[] fArr6;
+        float[] fArr7;
+        float[] fArr8;
+        float[] fArr9;
+        int[] iArr;
+        int[] iArr2;
+        c89 c89Var2;
+        Paint paint;
+        Paint paint2;
+        Bitmap bitmap2;
+        float f12;
+        float f13;
+        float f14;
+        boolean[] zArr;
+        long[] jArr2;
+        float f15;
+        float f16;
+        float f17;
+        int i4;
+        float f18;
+        f89 f89Var = this;
+        if (c89Var != null) {
+            Paint paint3 = c89Var.i;
+            Paint paint4 = c89Var.v;
+            byte b = c89Var.a;
+            if (b != 0) {
+                float f19 = f89Var.x3;
+                if (b == 1) {
+                    f89Var.E(canvas, i, i2, null, c89Var, f, z, z2);
+                    return;
+                }
+                c89 c89Var3 = c89Var;
+                float f20 = f89Var.L + f89Var.O;
+                float f21 = f89Var.M + f89Var.P;
+                float M = am.M(90.0f) * 1.3f;
+                float M2 = am.M(170.0f);
+                float M3 = am.M(150.0f);
+                f89Var.L4 = 0;
+                float f22 = -(am.M(60.0f) + M);
+                boolean z3 = true;
+                Paint paint5 = paint3;
+                int floor = ((int) Math.floor((f22 - f21) / M3)) - 1;
+                float f23 = i2;
+                int ceil = ((int) Math.ceil(((f23 + r8) - f21) / M3)) + 1;
+                while (true) {
+                    jArr = f89Var.K4;
+                    fArr = f89Var.I4;
+                    f2 = f23;
+                    fArr2 = f89Var.H4;
+                    fArr3 = f89Var.G4;
+                    fArr4 = f89Var.F4;
+                    float f24 = f22;
+                    fArr5 = f89Var.J4;
+                    f3 = 0.5f;
+                    f4 = 2.0f;
+                    if (floor > ceil) {
+                        f5 = 0.0f;
+                        break;
+                    }
+                    f5 = 0.0f;
+                    if (f89Var.L4 >= 96) {
+                        break;
+                    }
+                    float f25 = (floor & 1) == 0 ? 0.0f : M2 / 2.0f;
+                    int i5 = ceil;
+                    int floor2 = ((int) Math.floor(((f24 - f20) - f25) / M2)) - 1;
+                    int ceil2 = ((int) Math.ceil((((i + r8) - f20) - f25) / M2)) + 1;
+                    while (floor2 <= ceil2 && f89Var.L4 < 96) {
+                        float f26 = M2;
+                        double u0 = u0(floor, floor2);
+                        f89Var.G0(u0, 5.0f, 12.0f);
+                        float f27 = f20;
+                        fArr4[f89Var.L4] = (am.M(76.0f) * (c0(u0 * 3.7d) - 0.5f)) + ku2.g(floor2, f26, f25, f20) + f89Var.M4;
+                        fArr3[f89Var.L4] = (am.M(64.0f) * (c0(u0 * 5.3d) - 0.5f)) + (floor * M3) + f21 + f89Var.N4;
+                        fArr2[f89Var.L4] = (c0(u0 * 11.9d) * am.M(32.0f)) + am.M(62.0f);
+                        fArr[f89Var.L4] = (c0(17.3d * u0) - 0.5f) * 22.0f;
+                        int i6 = f89Var.L4;
+                        fArr5[i6] = (float) u0;
+                        jArr[i6] = (floor << 32) ^ (floor2 & 4294967295L);
+                        f89Var.L4 = i6 + 1;
+                        floor2++;
+                        M2 = f26;
+                        ceil2 = ceil2;
+                        f20 = f27;
+                    }
+                    floor++;
+                    M2 = M2;
+                    f23 = f2;
+                    f22 = f24;
+                    ceil = i5;
+                    f20 = f20;
+                }
+                float f28 = f20;
+                f89Var.X(c89Var3);
+                f89Var.Z(c89Var3);
+                long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+                Bitmap bitmap3 = c89Var3.e;
+                Bitmap bitmap4 = bitmap3 != null ? bitmap3 : c89Var3.f;
+                float l2 = (bitmap3 == null || c89Var3.f == null) ? 1.0f : Utilities.l((currentAnimationTimeMillis - c89Var3.g) / 150.0f);
+                if (bitmap4 != null) {
+                    Typeface typeface = am.a;
+                    int i7 = c89Var3.r;
+                    f89Var.f4 = 0;
+                    float width = bitmap4.getWidth() / 2.0f;
+                    float f29 = 7.0f;
+                    if (f89Var.k4 != i7 || f89Var.g4 == null) {
+                        f89Var.k4 = i7;
+                        f8 = 0.55f;
+                        Random random = new Random((i7 * 7919) + 20973);
+                        float M4 = am.M(300.0f);
+                        int i8 = 33;
+                        f89Var.g4 = new float[33];
+                        f89Var.h4 = new float[33];
+                        f89Var.i4 = new float[33];
+                        int i9 = 0;
+                        f89Var.j4 = 0;
+                        int i10 = 0;
+                        f9 = 0.35f;
+                        while (i10 < i8) {
+                            float nextFloat = random.nextFloat();
+                            f10 = 1.0f;
+                            float M5 = ((((((nextFloat * 0.75f) * nextFloat) + 0.55f) * (am.M(21.0f) * 1.1f)) / 2.0f) * 1.25f) + am.M(7.0f);
+                            int i11 = i10 + 12;
+                            int i12 = i9;
+                            float f30 = f5;
+                            float f31 = -3.4028235E38f;
+                            float f32 = f30;
+                            while (i12 < i11) {
+                                float nextFloat2 = random.nextFloat() * M4;
+                                float nextFloat3 = random.nextFloat() * M4;
+                                int i13 = i10;
+                                float f33 = Float.MAX_VALUE;
+                                while (i9 < f89Var.j4) {
+                                    float abs = Math.abs(nextFloat2 - f89Var.g4[i9]);
+                                    float abs2 = Math.abs(nextFloat3 - f89Var.h4[i9]);
+                                    float f34 = M4 / 2.0f;
+                                    if (abs > f34) {
+                                        abs = M4 - abs;
+                                    }
+                                    float f35 = abs;
+                                    if (abs2 > f34) {
+                                        i3 = i11;
+                                        f11 = M4 - abs2;
+                                    } else {
+                                        i3 = i11;
+                                        f11 = abs2;
+                                    }
+                                    float f36 = M4;
+                                    float f37 = f89Var.i4[i9];
+                                    int i14 = i12;
+                                    f33 = Math.min(f33, ((((float) Math.hypot(f35, f11)) - M5) - (((((((f37 * 0.75f) * f37) + 0.55f) * (am.M(21.0f) * 1.1f)) / 2.0f) * 1.25f) + am.M(7.0f))) - ((nextFloat <= 0.7f || f37 <= 0.7f) ? f5 : am.M(10.0f)));
+                                    i9++;
+                                    random = random;
+                                    i11 = i3;
+                                    M4 = f36;
+                                    i12 = i14;
+                                }
+                                int i15 = i11;
+                                float f38 = M4;
+                                int i16 = i12;
+                                Random random2 = random;
+                                if (f33 > f31) {
+                                    f31 = f33;
+                                    f32 = nextFloat2;
+                                    f30 = nextFloat3;
+                                }
+                                i12 = i16 + 1;
+                                random = random2;
+                                i10 = i13;
+                                i11 = i15;
+                                M4 = f38;
+                                i9 = 0;
+                            }
+                            int i17 = i10;
+                            float f39 = M4;
+                            Random random3 = random;
+                            if (f89Var.j4 > 0 && f31 < am.M(3.5f)) {
+                                break;
+                            }
+                            float[] fArr10 = f89Var.g4;
+                            int i18 = f89Var.j4;
+                            fArr10[i18] = f32;
+                            f89Var.h4[i18] = f30;
+                            f89Var.i4[i18] = nextFloat;
+                            f89Var.j4 = i18 + 1;
+                            random = random3;
+                            i10 = i17 + 1;
+                            M4 = f39;
+                            i8 = 33;
+                            i9 = 0;
+                        }
+                    } else {
+                        f9 = 0.35f;
+                        f8 = 0.55f;
+                    }
+                    f10 = 1.0f;
+                    float M6 = am.M(300.0f);
+                    float f40 = -M;
+                    int floor3 = ((int) Math.floor((f40 - f21) / M6)) - 1;
+                    float f41 = f2 + M;
+                    int ceil3 = (int) Math.ceil((f41 - f21) / M6);
+                    int floor4 = ((int) Math.floor((f40 - f28) / M6)) - 1;
+                    float f42 = i + M;
+                    int ceil4 = (int) Math.ceil((f42 - f28) / M6);
+                    while (true) {
+                        fArr6 = f89Var.e4;
+                        float f43 = f41;
+                        fArr7 = f89Var.d4;
+                        fArr8 = f89Var.c4;
+                        fArr9 = f89Var.b4;
+                        iArr = f89Var.a4;
+                        iArr2 = f89Var.Z3;
+                        if (floor3 > ceil3) {
+                            break;
+                        }
+                        int i19 = floor4;
+                        while (true) {
+                            int i20 = ceil4;
+                            float f44 = f40;
+                            if (i19 <= ceil4) {
+                                int i21 = 0;
+                                while (i21 < f89Var.j4) {
+                                    int i22 = i21;
+                                    if (f89Var.f4 < 1024) {
+                                        float f45 = (i19 * M6) + f89Var.g4[i22];
+                                        float f46 = (floor3 * M6) + f89Var.h4[i22];
+                                        float f47 = f45 + f28;
+                                        float f48 = f46 + f21;
+                                        if (f47 < f44 - am.M(20.0f) || f47 > am.M(20.0f) + f42 || f48 < f44 - am.M(20.0f) || f48 > f43 + am.M(20.0f)) {
+                                            i4 = i19;
+                                        } else {
+                                            float f49 = f89Var.i4[i22];
+                                            float M7 = ((((((f49 * 0.75f) * f49) + f8) * (am.M(21.0f) * 1.1f)) / 2.0f) * 1.25f) + am.M(7.0f);
+                                            float M8 = am.M(170.0f);
+                                            float M10 = am.M(150.0f);
+                                            int round = Math.round(f46 / M10);
+                                            int i23 = round - 1;
+                                            while (true) {
+                                                i4 = i19;
+                                                if (i23 > round + 1) {
+                                                    int i24 = f89Var.f4;
+                                                    iArr2[i24] = (floor3 << 12) + i22;
+                                                    iArr[i24] = i4;
+                                                    fArr9[i24] = f45;
+                                                    fArr8[i24] = f46;
+                                                    fArr7[i24] = f10;
+                                                    fArr6[i24] = f49;
+                                                    f89Var.f4 = i24 + 1;
+                                                    break;
+                                                }
+                                                float f50 = (i23 & 1) == 0 ? f5 : M8 / 2.0f;
+                                                int round2 = Math.round((f45 - f50) / M8);
+                                                float f51 = f50;
+                                                int i25 = round2 - 1;
+                                                while (true) {
+                                                    f18 = f46;
+                                                    if (i25 <= round2 + 1) {
+                                                        double u02 = u0(i23, i25);
+                                                        int i26 = i25;
+                                                        float c0 = ((c0(u02 * 3.7d) - 0.5f) * am.M(76.0f)) + (i25 * M8) + f51;
+                                                        int i27 = i23;
+                                                        float c02 = ((c0(u02 * 5.3d) - 0.5f) * am.M(64.0f)) + (i23 * M10);
+                                                        float c03 = (c0(u02 * 11.9d) * am.M(32.0f)) + am.M(62.0f);
+                                                        float c04 = M7 < f5 ? c03 * 0.66f : (((c0(u02 * 31.7d) * 7.0f) + 5.0f) * am.M(f10)) + (c03 * f9) + M7 + am.M(3.5f);
+                                                        float f52 = c0 - f45;
+                                                        float f53 = c02 - f18;
+                                                        if ((f53 * f53) + (f52 * f52) >= c04 * c04) {
+                                                            i25 = i26 + 1;
+                                                            f46 = f18;
+                                                            i23 = i27;
+                                                        }
+                                                    }
+                                                }
+                                                i23++;
+                                                i19 = i4;
+                                                f46 = f18;
+                                            }
+                                        }
+                                        i21 = i22 + 1;
+                                        i19 = i4;
+                                    }
+                                }
+                                i19++;
+                                ceil4 = i20;
+                                f40 = f44;
+                            }
+                        }
+                        floor3++;
+                        f41 = f43;
+                    }
+                    int i28 = 0;
+                    while (i28 < f89Var.f4) {
+                        int i29 = iArr2[i28];
+                        int i30 = iArr[i28];
+                        double u03 = u0(i29, i30);
+                        float f54 = fArr9[i28];
+                        float f55 = fArr8[i28];
+                        float f56 = fArr7[i28];
+                        float f57 = fArr6[i28];
+                        int i31 = i28;
+                        f89Var.G0(u03, f4, f29);
+                        float f58 = f54 + f28 + f89Var.M4;
+                        float f59 = f55 + f21 + f89Var.N4;
+                        float c05 = c0(7.31d * u03);
+                        float M11 = ((f57 * 0.75f * f57) + f8) * am.M(21.0f) * 1.1f * f56;
+                        int[] iArr3 = iArr2;
+                        Bitmap bitmap5 = bitmap4;
+                        Paint paint6 = paint4;
+                        long[] jArr3 = jArr;
+                        f29 = 7.0f;
+                        f89Var = this;
+                        if (f89Var.J0(f58, f59, M11, i, i2, 1, i29, i30, (Math.max(f5, (M11 / am.M(15.0f)) - f10) * 0.8f) + f10)) {
+                            float e1 = e1(z, z2, f - ((c89Var3.h || (z && f89Var.G.h)) ? f89Var.w1(f89Var.L3, f89Var.M3, i, i2) : c0(u03 * 53.1d) * 0.3f));
+                            if (e1 > 0.01f) {
+                                float L0 = f89Var.L0(1.0f);
+                                float f60 = f89Var.q0;
+                                long j2 = (i29 << 32) ^ (i30 & 4294967295L);
+                                int i32 = ((int) (((-7046029254386353131L) * j2) >>> 53)) & 2047;
+                                int i33 = 0;
+                                while (true) {
+                                    f14 = e1;
+                                    zArr = f89Var.z4;
+                                    jArr2 = f89Var.t4;
+                                    if (i33 >= 2048 || !zArr[i32] || jArr2[i32] == j2) {
+                                        break;
+                                    }
+                                    i33++;
+                                    i32 = (i32 + 1) & 2047;
+                                    e1 = f14;
+                                }
+                                long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
+                                boolean z4 = zArr[i32];
+                                float[] fArr11 = jqd.b;
+                                float[] fArr12 = f89Var.w4;
+                                float[] fArr13 = f89Var.u4;
+                                long[] jArr4 = f89Var.y4;
+                                float[] fArr14 = f89Var.x4;
+                                float[] fArr15 = f89Var.v4;
+                                if (z4 && jArr2[i32] == j2) {
+                                    f15 = M11;
+                                    if (currentAnimationTimeMillis2 - jArr4[i32] <= 1000) {
+                                        float exp = 1.0f - ((float) Math.exp((-Math.min(64.0f, r3)) / Math.max(10.0f, (((Math.abs(L0) > Math.abs(fArr15[i32]) || f60 > fArr14[i32]) ? fArr11[48] : fArr11[49]) / 3.4f) / 2.0f)));
+                                        float f61 = fArr13[i32];
+                                        float A = ah4.A(L0, f61, exp, f61);
+                                        fArr13[i32] = A;
+                                        float f62 = fArr15[i32];
+                                        fArr15[i32] = ah4.A(A, f62, exp, f62);
+                                        float f63 = fArr12[i32];
+                                        float A2 = ah4.A(f60, f63, exp, f63);
+                                        fArr12[i32] = A2;
+                                        float f64 = fArr14[i32];
+                                        fArr14[i32] = ah4.A(A2, f64, exp, f64);
+                                        jArr4[i32] = currentAnimationTimeMillis2;
+                                        f16 = fArr15[i32];
+                                        float f65 = fArr14[i32];
+                                        if (Math.abs(f16) <= 0.05f || f65 > 0.002f) {
+                                            f89Var.invalidate();
+                                        }
+                                        float f66 = (f89Var.J3 * f16) + f89Var.L3;
+                                        float f67 = (f89Var.K3 * f16) + f89Var.M3;
+                                        f17 = f89Var.q0;
+                                        float f68 = c0(61.37d * u03) * 100.0f >= fArr11[17] ? fArr11[18] / 100.0f : 1.0f;
+                                        float pow = (float) Math.pow((Math.sin((u03 * 6.283d) + gwb.z(c05, 0.55f, 0.35f, f19)) * 0.5d) + 0.5d, 2.0d);
+                                        float z5 = (((((fArr11[43] / 100.0f) * f65) + 1.0f) * gwb.z(pow, 0.1f, (0.06f * f17) + 1.0f, (f89Var.p0 + 1.0f) * (f89Var.m0 * f14))) * f15) / bitmap5.getWidth();
+                                        float f69 = fArr11[44] * f65;
+                                        canvas.save();
+                                        canvas.translate(f66, f67);
+                                        canvas.rotate(((c05 - 0.5f) * 70.0f) + f89Var.o0 + f69);
+                                        canvas.scale(z5, z5);
+                                        int i34 = (int) (((pow * 0.15f) + 0.85f) * f89Var.n0 * 255.0f * f68);
+                                        if (l2 >= 1.0f) {
+                                            paint = paint5;
+                                            paint.setAlpha((int) ((1.0f - l2) * i34));
+                                            c89Var2 = c89Var;
+                                            f12 = width;
+                                            float f70 = -f12;
+                                            canvas.drawBitmap(r0(c89Var2, c89Var2.f, z3), f70, f70, paint);
+                                        } else {
+                                            c89Var2 = c89Var;
+                                            paint = paint5;
+                                            f12 = width;
+                                        }
+                                        paint.setAlpha((int) (i34 * l2));
+                                        bitmap2 = bitmap5;
+                                        float f71 = -f12;
+                                        canvas.drawBitmap(r0(c89Var2, bitmap2, false), f71, f71, paint);
+                                        if (f17 <= 0.01f) {
+                                            ColorFilter colorFilter = paint6.getColorFilter();
+                                            f13 = 0.35f;
+                                            paint2 = paint6;
+                                            paint2.setColorFilter(x0(c89Var2));
+                                            paint2.setAlpha((int) (Math.min(1.0f, (fArr11[13] * f17) / 100.0f) * 255.0f * f89Var.n0 * l2));
+                                            canvas.drawBitmap(bitmap2, f71, f71, paint2);
+                                            paint2.setColorFilter(colorFilter);
+                                            float f72 = fArr11[35];
+                                            Paint paint7 = f89Var.A4;
+                                            if (f72 > 0.5f && f89Var.Y(bitmap2)) {
+                                                paint7.setColorFilter(f89Var.A0(c89Var2));
+                                                paint7.setAlpha((int) (Math.min(255.0f, ((f17 * 255.0f) * fArr11[37]) / 100.0f) * f89Var.n0 * l2));
+                                                canvas.drawBitmap(f89Var.T3, f71, f71, paint7);
+                                            }
+                                            float f73 = (f89Var.o4 * fArr11[22]) / 100.0f;
+                                            if (f73 > 0.01f) {
+                                                paint7.setColorFilter(f89Var.A0(c89Var2));
+                                                paint7.setAlpha((int) (Math.min(1.0f, f73) * 255.0f * f89Var.n0 * l2));
+                                                canvas.drawBitmap(bitmap2, f71, f71, paint7);
+                                            }
+                                        } else {
+                                            f13 = 0.35f;
+                                            paint2 = paint6;
+                                        }
+                                        canvas.restore();
+                                        i28 = i31 + 1;
+                                        bitmap4 = bitmap2;
+                                        c89Var3 = c89Var2;
+                                        paint5 = paint;
+                                        width = f12;
+                                        paint4 = paint2;
+                                        jArr = jArr3;
+                                        iArr2 = iArr3;
+                                        f9 = f13;
+                                        z3 = true;
+                                        f4 = 2.0f;
+                                        f5 = 0.0f;
+                                        f8 = 0.55f;
+                                        f10 = 1.0f;
+                                    }
+                                } else {
+                                    f15 = M11;
+                                }
+                                zArr[i32] = z3;
+                                jArr2[i32] = j2;
+                                fArr15[i32] = L0;
+                                fArr13[i32] = L0;
+                                fArr14[i32] = f60;
+                                fArr12[i32] = f60;
+                                jArr4[i32] = currentAnimationTimeMillis2;
+                                f16 = fArr15[i32];
+                                float f652 = fArr14[i32];
+                                if (Math.abs(f16) <= 0.05f) {
+                                }
+                                f89Var.invalidate();
+                                float f662 = (f89Var.J3 * f16) + f89Var.L3;
+                                float f672 = (f89Var.K3 * f16) + f89Var.M3;
+                                f17 = f89Var.q0;
+                                if (c0(61.37d * u03) * 100.0f >= fArr11[17]) {
+                                }
+                                float pow2 = (float) Math.pow((Math.sin((u03 * 6.283d) + gwb.z(c05, 0.55f, 0.35f, f19)) * 0.5d) + 0.5d, 2.0d);
+                                float z52 = (((((fArr11[43] / 100.0f) * f652) + 1.0f) * gwb.z(pow2, 0.1f, (0.06f * f17) + 1.0f, (f89Var.p0 + 1.0f) * (f89Var.m0 * f14))) * f15) / bitmap5.getWidth();
+                                float f692 = fArr11[44] * f652;
+                                canvas.save();
+                                canvas.translate(f662, f672);
+                                canvas.rotate(((c05 - 0.5f) * 70.0f) + f89Var.o0 + f692);
+                                canvas.scale(z52, z52);
+                                int i342 = (int) (((pow2 * 0.15f) + 0.85f) * f89Var.n0 * 255.0f * f68);
+                                if (l2 >= 1.0f) {
+                                }
+                                paint.setAlpha((int) (i342 * l2));
+                                bitmap2 = bitmap5;
+                                float f712 = -f12;
+                                canvas.drawBitmap(r0(c89Var2, bitmap2, false), f712, f712, paint);
+                                if (f17 <= 0.01f) {
+                                }
+                                canvas.restore();
+                                i28 = i31 + 1;
+                                bitmap4 = bitmap2;
+                                c89Var3 = c89Var2;
+                                paint5 = paint;
+                                width = f12;
+                                paint4 = paint2;
+                                jArr = jArr3;
+                                iArr2 = iArr3;
+                                f9 = f13;
+                                z3 = true;
+                                f4 = 2.0f;
+                                f5 = 0.0f;
+                                f8 = 0.55f;
+                                f10 = 1.0f;
+                            }
+                        }
+                        c89Var2 = c89Var3;
+                        paint = paint5;
+                        paint2 = paint6;
+                        bitmap2 = bitmap5;
+                        f12 = width;
+                        f13 = 0.35f;
+                        i28 = i31 + 1;
+                        bitmap4 = bitmap2;
+                        c89Var3 = c89Var2;
+                        paint5 = paint;
+                        width = f12;
+                        paint4 = paint2;
+                        jArr = jArr3;
+                        iArr2 = iArr3;
+                        f9 = f13;
+                        z3 = true;
+                        f4 = 2.0f;
+                        f5 = 0.0f;
+                        f8 = 0.55f;
+                        f10 = 1.0f;
+                    }
+                    f6 = f9;
+                } else {
+                    f6 = 0.35f;
+                }
+                Canvas canvas2 = canvas;
+                long[] jArr5 = jArr;
+                c89 c89Var4 = c89Var3;
+                float f74 = 255.0f;
+                pm pmVar = c89Var4.d;
+                Bitmap V = pmVar != null ? f89Var.V(pmVar) : null;
+                Bitmap bitmap6 = (V == null || V.isRecycled()) ? null : V;
+                Bitmap bitmap7 = c89Var4.D;
+                if (bitmap6 == null && bitmap7 == null) {
+                    return;
+                }
+                long j3 = c89Var4.C;
+                if (j3 == 0 && f89Var.X2) {
+                    c89Var4.C = 1L;
+                    j3 = 1;
+                }
+                if (j3 == 0 && f89Var.T4) {
+                    c89Var4.C = SystemClock.elapsedRealtime();
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (bitmap6 != null && c89Var4.E == 0) {
+                    c89Var4.E = (bitmap7 == null || c89Var4.C == 0) ? 1L : elapsedRealtime;
+                }
+                if (bitmap6 == null) {
+                    l = 0.0f;
+                } else {
+                    l = c89Var4.E == 1 ? 1.0f : Utilities.l((elapsedRealtime - r7) / 150.0f);
+                }
+                if (l > 0.0f && l < 1.0f) {
+                    f89Var.invalidate();
+                }
+                if (f89Var.V2) {
+                    j = Long.MAX_VALUE;
+                } else {
+                    long j4 = c89Var4.C;
+                    j = j4 == 0 ? -1L : elapsedRealtime - j4;
+                }
+                Typeface typeface2 = am.a;
+                int i35 = 0;
+                while (i35 < f89Var.L4) {
+                    float f75 = fArr2[i35];
+                    float f76 = f74;
+                    float sin = (((float) Math.sin((fArr5[i35] * 2.0f * 3.141592653589793d) + (f89Var.O3 * f6))) * am.M(3.0f)) + fArr3[i35];
+                    int i36 = i35;
+                    float f77 = fArr4[i36];
+                    long j5 = jArr5[i36];
+                    long j6 = j;
+                    Canvas canvas3 = canvas2;
+                    Bitmap bitmap8 = bitmap6;
+                    c89 c89Var5 = c89Var4;
+                    if (f89Var.J0(f77, sin, f75, i, i2, 2, (int) (j5 >> 32), (int) j5, (Math.max(0.0f, (f75 / am.M(40.0f)) - 1.0f) * 0.8f) + 1.0f)) {
+                        float e12 = e1(z, z2, f - ((c89Var5.h || (z && f89Var.G.h)) ? f89Var.w1(f89Var.L3, f89Var.M3, i, i2) : c0(fArr5[i36] * 53.1d) * 0.3f));
+                        if (e12 > 0.01f) {
+                            float l3 = Utilities.l((j6 - f89Var.b(fArr5[i36])) / 380.0f);
+                            if (l3 > 0.0f) {
+                                float z6 = (f75 / 2.0f) * gwb.z((float) Math.sin((fArr5[i36] * 12.6f) + (f89Var.O3 * 1.3f)), 0.03f, 1.0f, (f89Var.p0 + 1.0f) * e12 * (l3 < 1.0f ? h(l3) : 1.0f) * f89Var.m0);
+                                f7 = f3;
+                                float L02 = f89Var.L0(f7);
+                                canvas3.save();
+                                canvas3.translate((f89Var.J3 * L02) + f89Var.L3, (f89Var.K3 * L02) + f89Var.M3);
+                                canvas3.rotate(fArr[i36] + f89Var.o0);
+                                float f78 = -z6;
+                                RectF rectF = f89Var.E4;
+                                rectF.set(f78, f78, z6, z6);
+                                if (bitmap7 == null) {
+                                    rect = null;
+                                } else if (l < 1.0f) {
+                                    int i37 = (int) ((1.0f - l) * f89Var.n0 * 38.25f);
+                                    Paint paint8 = f89Var.D4;
+                                    paint8.setAlpha(i37);
+                                    rect = null;
+                                    canvas3.drawBitmap(bitmap7, (Rect) null, rectF, paint8);
+                                } else {
+                                    rect = null;
+                                }
+                                if (bitmap8 != null) {
+                                    int i38 = (int) (f89Var.n0 * f76 * l);
+                                    Paint paint9 = f89Var.C4;
+                                    paint9.setAlpha(i38);
+                                    bitmap = bitmap8;
+                                    canvas3.drawBitmap(bitmap, rect, rectF, paint9);
+                                } else {
+                                    bitmap = bitmap8;
+                                }
+                                canvas3.restore();
+                                f3 = f7;
+                                i35 = i36 + 1;
+                                canvas2 = canvas3;
+                                c89Var4 = c89Var5;
+                                j = j6;
+                                f74 = f76;
+                                bitmap6 = bitmap;
+                            }
+                        }
+                    }
+                    bitmap = bitmap8;
+                    f7 = f3;
+                    f3 = f7;
+                    i35 = i36 + 1;
+                    canvas2 = canvas3;
+                    c89Var4 = c89Var5;
+                    j = j6;
+                    f74 = f76;
+                    bitmap6 = bitmap;
+                }
+            }
+        }
+    }
+
+    public final void F0(int i) {
+        if (this.a) {
+            if (i == 2) {
+                if (!djc.h(this.b).p()) {
+                    d1(0, jh6.M0(2131746132, null), jh6.M0(2131746131, null));
+                    i0();
+                    return;
+                } else if (this.i1 != i || this.g1 < 0.5f) {
+                    AnimationUtils.currentAnimationTimeMillis();
+                }
+            }
+            this.i1 = i;
+            this.j1 = i;
+            this.k1 = 0.0f;
+            this.l9.forceFinished(true);
+            if (this.g1 > 0.5f) {
+                this.d6 = AnimationUtils.currentAnimationTimeMillis();
+            }
+            if (this.h1 < 0.5f) {
+                this.K2 = AnimationUtils.currentAnimationTimeMillis();
+            }
+            this.h1 = 1.0f;
+            l0();
+            if (this.i1 == 2) {
+                y0();
+            }
+            i0();
+        }
+    }
+
+    public final void G(Canvas canvas, RectF rectF, int i) {
+        float centerY = rectF.centerY();
+        float M = am.M(12.0f);
+        ho hoVar = this.M0;
+        float c = hoVar.c() + am.M(2.0f) + M;
+        float M2 = rectF.left + am.M(8.0f);
+        O(M2, centerY, M, i, canvas, true);
+        hoVar.u(i);
+        hoVar.setBounds((int) (M2 + M + am.M(2.0f)), (int) (centerY - am.M(8.0f)), (int) (M2 + c + am.M(40.0f)), (int) (centerY + am.M(8.0f)));
+        hoVar.draw(canvas);
+    }
+
+    public final void G0(double d, float f, float f2) {
+        float c0 = ((c0(31.7d * d) * (f2 - f)) + f) * am.M(1.0f);
+        double c02 = (d * 6.283d) + (((((c0(43.3d * d) < 0.5f ? -1.0d : 1.0d) * 2.0d) * 3.141592653589793d) * this.O3) / ((c0(37.1d * d) * 11.0f) + 9.0f));
+        this.M4 = ((float) Math.cos(c02)) * c0;
+        this.N4 = c0 * ((float) Math.sin(c02));
+    }
+
+    public final void H(Canvas canvas, RectF rectF, float f) {
+        d89 d89Var = this.n;
+        int f2 = d89Var != null ? vo2.f(0.5f, d89Var.b, d89Var.c) : -12947803;
+        Paint paint = this.A1;
+        paint.setColor(f2 | (-16777216));
+        paint.setAlpha((int) (Utilities.l(f) * 224.4f));
+        canvas.drawRect(rectF, paint);
+    }
+
+    public final float H0() {
+        return (a1() - b1()) + am.M(8.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x016a, code lost:
+    
+        if (r4.e != r3) goto L48;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:105:0x019e  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0160  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void I(Canvas canvas, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, float f, float f2, float f3, float f4) {
+        float f5;
+        float f6;
+        float f7;
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        float f8;
+        float f9;
+        float f10;
+        Bitmap bitmap;
+        Paint a;
+        Canvas canvas2 = canvas;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        if (i == this.Q7) {
+            if (this.T7 < this.S7) {
+                float l = 1.0f - Utilities.l((currentAnimationTimeMillis - r12) / 120.0f);
+                f5 = 1.0f - ((1.0f - (l * l)) * 0.06f);
+            } else {
+                f5 = xz6.B(1.0f, (float) g1((currentAnimationTimeMillis - r6) / 1000.0f, 0.6d, 0.3d), 0.06f, 1.0f);
+            }
+        } else {
+            f5 = 1.0f;
+        }
+        if (f5 != 1.0f) {
+            canvas2.save();
+            canvas2.scale(f5, f5, (f3 / 2.0f) + f, (f4 / 2.0f) + f2);
+        }
+        int[] iArr = this.j2;
+        e0(iArr, i);
+        int i2 = iArr[0];
+        int i3 = iArr[1];
+        ArrayList<TL_stars.StarGiftAttribute> arrayList = tL_starGiftUnique.attributes;
+        int size = arrayList.size();
+        int i4 = 0;
+        TLRPC.Document document3 = null;
+        while (i4 < size) {
+            TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i4);
+            i4++;
+            TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+            if (starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) {
+                document3 = ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document;
+            }
+        }
+        RectF rectF = this.H1;
+        rectF.set(f, f2, f + f3, f2 + f4);
+        Paint paint = this.A1;
+        paint.setColor(-1);
+        long j = tL_starGiftUnique.id;
+        LongSparseArray longSparseArray = this.S5;
+        RadialGradient radialGradient = (RadialGradient) longSparseArray.get(j);
+        if (radialGradient == null) {
+            radialGradient = new RadialGradient(0.0f, 0.0f, 1.0f, new int[]{i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
+            longSparseArray.put(tL_starGiftUnique.id, radialGradient);
+        }
+        float f11 = f4 * 0.7f;
+        float max = Math.max(1.0f, f3 / f4) * f11;
+        Matrix matrix = this.P5;
+        matrix.setScale(max, f11);
+        matrix.postTranslate(rectF.centerX(), rectF.centerY());
+        radialGradient.setLocalMatrix(matrix);
+        paint.setShader(radialGradient);
+        float f12 = this.V7;
+        canvas2.drawRoundRect(rectF, f12, f12, paint);
+        paint.setShader(null);
+        canvas2.save();
+        this.F1.rewind();
+        this.F1.addRoundRect(rectF, f12, f12, Path.Direction.CW);
+        canvas2.clipPath(this.F1);
+        int i5 = iArr[2] | (-16777216);
+        e89 l1 = l1(tL_starGiftUnique);
+        nm nmVar = l1.a;
+        if (nmVar == null || nmVar.f[0] == null) {
+            f6 = f12;
+            f7 = 0.7f;
+            document = document3;
+        } else {
+            canvas2.save();
+            canvas2.translate(rectF.centerX(), rectF.centerY());
+            int i6 = Build.VERSION.SDK_INT;
+            if (i6 >= 29) {
+                nm nmVar2 = l1.a;
+                f7 = 0.7f;
+                Drawable drawable = nmVar2.f[0];
+                if (drawable != null && nmVar2.d.c == 1.0f && (drawable instanceof pm)) {
+                    pm pmVar = (pm) drawable;
+                    gm gmVar = pmVar.k;
+                    if (gmVar != null) {
+                        long h = pmVar.h();
+                        document = document3;
+                        if (h == l1.b) {
+                            bitmap = gmVar.n();
+                            if (bitmap == null) {
+                                if (l1.c != bitmap || (a = l1.d) == null) {
+                                    l1.c = bitmap;
+                                    a = t4.a(bitmap);
+                                    l1.d = a;
+                                }
+                                l1.e = i5;
+                                a.setColorFilter(i6 >= 29 ? ez.C(i5) : new PorterDuffColorFilter(i5, PorterDuff.Mode.SRC_IN));
+                                f6 = f12;
+                                bza.b(canvas2, 2, l1.d, bitmap, rectF.width(), rectF.height(), 1.0f);
+                                canvas2 = canvas;
+                                canvas2.restore();
+                            } else {
+                                f6 = f12;
+                                l1.a.k(Integer.valueOf(i5));
+                                canvas2 = canvas;
+                                bza.a(canvas2, 2, l1.a, rectF.width(), rectF.height(), 1.0f, 1.0f);
+                                canvas2.restore();
+                            }
+                        }
+                    } else {
+                        document = document3;
+                    }
+                    bitmap = null;
+                    if (bitmap == null) {
+                    }
+                } else {
+                    f6 = f12;
+                }
+            } else {
+                f6 = f12;
+                f7 = 0.7f;
+            }
+            document = document3;
+            l1.a.k(Integer.valueOf(i5));
+            canvas2 = canvas;
+            bza.a(canvas2, 2, l1.a, rectF.width(), rectF.height(), 1.0f, 1.0f);
+            canvas2.restore();
+        }
+        canvas2.restore();
+        paint.setColor(318767103);
+        canvas2.drawRoundRect(rectF, f6, f6, paint);
+        Paint paint2 = this.B1;
+        paint2.setColor(1308622847);
+        paint2.setStrokeWidth(Math.max(1.0f, am.O(0.4f)));
+        RectF rectF2 = this.W5;
+        rectF2.set(rectF);
+        rectF2.inset(0.5f, 0.5f);
+        float f13 = f6 - 0.5f;
+        canvas2.drawRoundRect(rectF2, f13, f13, paint2);
+        long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
+        int i7 = this.M7;
+        if (i != i7 || this.P7 <= 0.5f) {
+            document2 = document;
+            if (i == this.R7 || (i == i7 && this.P7 < 0.5f)) {
+                float l2 = Utilities.l((currentAnimationTimeMillis2 - this.U7) / 180.0f);
+                f8 = 1.0f - (l2 * l2);
+            } else {
+                f8 = 0.0f;
+            }
+        } else {
+            document2 = document;
+            float l3 = 1.0f - Utilities.l((currentAnimationTimeMillis2 - this.T7) / 260.0f);
+            f8 = kq1.h(l3, l3, l3, 1.0f);
+        }
+        if (f8 > 0.002f) {
+            boolean z = i == this.M7 && this.P7 > 0.5f;
+            f9 = 3.0f;
+            float U1 = am.U1(am.O(1.0f), am.M(4.0f), f8);
+            float M = am.M(2.0f) * f8;
+            float min = Math.min(1.0f, z ? f8 * 4.0f : f8 * 3.0f);
+            rectF2.set(rectF);
+            rectF2.inset(U1, U1);
+            paint2.setColor(-1);
+            paint2.setAlpha((int) (min * 255.0f * (i == this.M7 ? (f8 * 0.3f) + f7 : 1.0f)));
+            paint2.setStrokeWidth(M);
+            float f14 = f6 - U1;
+            canvas2.drawRoundRect(rectF2, Math.max(0.0f, f14), Math.max(0.0f, f14), paint2);
+        } else {
+            f9 = 3.0f;
+        }
+        if (document2 != null) {
+            pm g0 = g0(tL_starGiftUnique.id, document2);
+            float f15 = 0.82f * f4;
+            long currentAnimationTimeMillis3 = AnimationUtils.currentAnimationTimeMillis();
+            int i8 = this.M7;
+            if (i == i8 && this.P7 > 0.5f) {
+                f10 = 1.0f - (((float) g1((currentAnimationTimeMillis3 - this.T7) / 1000.0f, 0.6d, 0.3d)) * 0.14f);
+            } else if (i == this.R7 || (i == i8 && this.P7 < 0.5f)) {
+                float l4 = Utilities.l((currentAnimationTimeMillis3 - this.U7) / 180.0f);
+                f10 = ((f9 - (l4 * 2.0f)) * 0.14f * l4 * l4) + 0.86f;
+            } else {
+                f10 = 1.0f;
+            }
+            float f16 = (f15 * f10) / 2.0f;
+            g0.setBounds((int) (rectF.centerX() - f16), (int) (rectF.centerY() - f16), (int) (rectF.centerX() + f16), (int) (rectF.centerY() + f16));
+            g0.setAlpha(ru7.d4);
+            g0.setColorFilter(null);
+            g0.draw(canvas2);
+        }
+        if (f5 != 1.0f) {
+            canvas2.restore();
+        }
+    }
+
+    public final void I0(float f, float f2, int i) {
+        Path path;
+        int i2;
+        int i3;
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.w1.get(i);
+        d89 d89Var = new d89();
+        d89Var.a = (byte) 2;
+        d89Var.f = i;
+        final c89 c89Var = new c89();
+        c89Var.a = (byte) 2;
+        c89Var.q = i;
+        long j = tL_starGiftUnique.id;
+        c89Var.r = (int) (j ^ (j >>> 32));
+        ArrayList<TL_stars.StarGiftAttribute> arrayList = tL_starGiftUnique.attributes;
+        int size = arrayList.size();
+        int i4 = 0;
+        int i5 = 0;
+        while (i5 < size) {
+            TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i5);
+            i5++;
+            TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+            if ((starGiftAttribute2 instanceof TL_stars.starGiftAttributePattern) && (document2 = ((TL_stars.starGiftAttributePattern) starGiftAttribute2).document) != null) {
+                c89Var.A = document2;
+                c89Var.c = pm.l(this.b, 9, document2);
+            } else if ((starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) && (document = ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document) != null) {
+                c89Var.z = document;
+                c89Var.d = pm.l(this.b, 24, document);
+            }
+        }
+        e0(this.j2, i);
+        d89Var.b = x(this.j2[0], false);
+        int x = x(this.j2[1], true);
+        d89Var.c = x;
+        d89Var.d = this.j2[2];
+        d89Var.e = v(d89Var.b, x);
+        d89Var.h = Z0(d89Var.b);
+        d89Var.g = r69.k(0.5f, d89Var.b, d89Var.c);
+        c89Var.j = k1(d89Var.d, d89Var.b);
+        double[] dArr = {r15, 0.0d, 0.0d};
+        vo2.j(k1(d89Var.d, d89Var.b) | (-16777216), dArr);
+        double min = Math.min(97.0d, dArr[0] + 20.0d);
+        float[] fArr = new float[3];
+        Color.colorToHSV(vo2.b(min, dArr[1], dArr[2]), fArr);
+        fArr[1] = Math.min(1.0f, fArr[1] * 1.15f);
+        c89Var.s = Color.HSVToColor(fArr) | (-16777216);
+        c89Var.v.setColorFilter(new PorterDuffColorFilter(c89Var.s, PorterDuff.Mode.SRC_IN));
+        c89Var.t = -1;
+        c89Var.B = tL_starGiftUnique;
+        pm pmVar = c89Var.c;
+        if (pmVar != null) {
+            pmVar.b(this);
+        }
+        pm pmVar2 = c89Var.d;
+        if (pmVar2 != null) {
+            pmVar2.b(this);
+        }
+        TLRPC.Document document3 = c89Var.z;
+        if (document3 != null) {
+            int i6 = 0;
+            while (true) {
+                if (i6 >= document3.thumbs.size()) {
+                    path = null;
+                    break;
+                } else {
+                    if (document3.thumbs.get(i6) instanceof TLRPC.TL_photoPathSize) {
+                        path = ((TLRPC.TL_photoPathSize) document3.thumbs.get(i6)).svgPath;
+                        break;
+                    }
+                    i6++;
+                }
+            }
+            if (path != null) {
+                while (true) {
+                    if (i4 >= document3.attributes.size()) {
+                        i2 = 512;
+                        i3 = 512;
+                        break;
+                    }
+                    TLRPC.DocumentAttribute documentAttribute = document3.attributes.get(i4);
+                    if (((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) && (i2 = documentAttribute.w) > 0 && (i3 = documentAttribute.h) > 0) {
+                        break;
+                    } else {
+                        i4++;
+                    }
+                }
+                final Path path2 = new Path(path);
+                float f3 = I9;
+                final float f4 = f3 / i2;
+                final float f5 = f3 / i3;
+                final int i7 = c89Var.j;
+                Utilities.e.b(new Runnable() { // from class: z79
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        Bitmap bitmap;
+                        float f6 = f4;
+                        float f7 = f5;
+                        int i8 = i7;
+                        Path path3 = path2;
+                        try {
+                            int i9 = f89.I9;
+                            bitmap = Bitmap.createBitmap(i9, i9, Bitmap.Config.ARGB_8888);
+                            Canvas canvas = new Canvas(bitmap);
+                            canvas.scale(f6, f7);
+                            Paint paint = new Paint(1);
+                            paint.setColor(i8);
+                            canvas.drawPath(path3, paint);
+                            bitmap.prepareToDraw();
+                        } catch (Throwable th) {
+                            lf4.g(th, true);
+                            bitmap = null;
+                        }
+                        am.f3(new p98((Object) f89.this, (Object) c89Var, (Object) bitmap, (byte) 22));
+                    }
+                });
+            }
+        }
+        this.J.clear();
+        Y0(d89Var, f, f2);
+        if (!this.h2) {
+            this.r2 = j(this.p2, 0.03f, 0.005f);
+            this.p2 = AnimationUtils.currentAnimationTimeMillis();
+        }
+        setPattern(c89Var);
+    }
+
+    public final void J(Canvas canvas, RectF rectF, float f, float f2) {
+        RectF rectF2;
+        float f3;
+        RectF rectF3;
+        float f4;
+        char c;
+        char c2;
+        if (f2 <= 0.0f) {
+            return;
+        }
+        if (this.B6) {
+            float min = Math.min(0.0f, am.O(jqd.a[2][8]));
+            rectF3 = this.X5;
+            rectF2 = rectF;
+            rectF3.set(rectF2);
+            rectF3.inset(min, min);
+            f3 = f - min;
+        } else {
+            rectF2 = rectF;
+            f3 = f;
+            rectF3 = rectF2;
+        }
+        boolean z = (j0(canvas) || this.a3 == null) ? false : true;
+        if (z && this.a3 != null && this.c3 != null) {
+            float f5 = this.h3;
+            Matrix matrix = this.f3;
+            matrix.setScale(f5, f5);
+            float f6 = (-f5) / 2.0f;
+            matrix.postTranslate(f6, f6);
+            this.c3.setLocalMatrix(matrix);
+            int l = (int) (Utilities.l(f2) * 255.0f);
+            Paint paint = this.e3;
+            paint.setAlpha(l);
+            canvas.drawRoundRect(rectF3, f3, f3, paint);
+            paint.setAlpha(ru7.d4);
+        }
+        this.F1.rewind();
+        this.F1.addRoundRect(rectF3, f3, f3, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.F1);
+        float[] fArr = jqd.b;
+        if (z) {
+            f4 = 0.0f;
+            c = '\t';
+            c2 = 3;
+        } else if (ez.q() && j0(canvas)) {
+            f4 = 0.0f;
+            if (f2 < 1.0f) {
+                canvas.saveLayerAlpha(rectF3, (int) (f2 * 255.0f));
+            }
+            if (!this.t6 || this.s6 <= 0.004f) {
+                c = '\t';
+                c2 = 3;
+                Object obj = this.J1;
+                canvas.save();
+                canvas.scale(9.0f, 9.0f);
+                ez.j(canvas, obj);
+                canvas.restore();
+            } else {
+                canvas.save();
+                canvas.scale(8.0f, 8.0f);
+                if (this.u6 == null) {
+                    this.u6 = em1.d("qrSheetLift");
+                }
+                float round = Math.round(this.s6 * 50.0f) / 50.0f;
+                c = '\t';
+                d89 d89Var = this.n;
+                int i = d89Var != null ? d89Var.b : 0;
+                if (round == this.v6 && this.w6 == 1 && this.x6 == i) {
+                    c2 = 3;
+                } else {
+                    this.v6 = round;
+                    this.w6 = 1;
+                    this.x6 = i;
+                    Object obj2 = this.u6;
+                    c2 = 3;
+                    float max = (fArr[10] / 100.0f) * round * ((float) Math.max(0.0d, Math.min(1.0d, (0.85d - (d89Var != null ? vo2.h(d89Var.b) : 0.3d)) / 0.45d)));
+                    float B = j10.B(fArr[11], 100.0f, round, 1.0f);
+                    float f7 = ((0.5f - (B * 0.5f)) + max) * 255.0f;
+                    ez.y(obj2, Math.max(0.5f, am.O(am.U1(fArr[2], fArr[12], round)) / 8.0f), new float[]{B, 0.0f, 0.0f, 0.0f, f7, 0.0f, B, 0.0f, 0.0f, f7, 0.0f, 0.0f, B, 0.0f, f7, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+                }
+                Canvas c3 = ez.c((getWidth() + 7) / 8, (getHeight() + 7) / 8, this.u6);
+                c3.scale(0.125f, 0.125f);
+                ez.j(c3, this.I1);
+                ez.m(this.u6);
+                ez.j(canvas, this.u6);
+                canvas.restore();
+            }
+            if (f2 < 1.0f) {
+                canvas.restore();
+            }
+        } else {
+            f4 = 0.0f;
+            c = '\t';
+            c2 = 3;
+            H(canvas, rectF3, f2);
+        }
+        int i2 = this.U8;
+        if (i2 == 0) {
+            i2 = g((fArr[c2] + (this.t6 ? fArr[c] * this.s6 : f4)) / 100.0f, 16777215);
+        }
+        Paint paint2 = this.A1;
+        paint2.setColor(i2);
+        paint2.setAlpha((int) (Color.alpha(paint2.getColor()) * f2));
+        canvas.drawRect(rectF3, paint2);
+        e79.b(canvas, rectF3, f2);
+        boolean z2 = this.t6;
+        if ((((z2 || this.B6) ? f4 : (fArr[21] / 100.0f) * this.c6) > f4 || fArr[39] > f4) && this.A3 && !z2 && !this.B6) {
+            int width = getWidth();
+            int height = getHeight();
+            float c1 = c1(rectF3.left, rectF3.centerY(), width, height);
+            float c12 = c1(rectF3.centerX(), rectF3.centerY(), width, height);
+            float c13 = c1(rectF3.right, rectF3.centerY(), width, height);
+            if (c1 + c12 + c13 > 0.01f) {
+                float f8 = ((fArr[39] * 1.25f) / 100.0f) * this.c6 * 0.1f;
+                float f9 = c12 * f8 * f2;
+                float f10 = f8 * c13 * f2;
+                float centerX = rectF3.centerX();
+                L(rectF3.left, centerX, c1 * f8 * f2, f9, canvas, rectF3);
+                L(centerX, rectF3.right, f9, f10, canvas, rectF3);
+            }
+        }
+        canvas.restore();
+        C(canvas, null, rectF2, f, f2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x01ad  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x01e2  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x020b  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x02c3  */
+    /* JADX WARN: Removed duplicated region for block: B:56:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x029b  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0264  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0275  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0217  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x01f4  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01be  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean J0(float f, float f2, float f3, int i, int i2, int i3, int i4, int i5, float f4) {
+        float f5;
+        float f6;
+        int i6;
+        int i7;
+        float f7;
+        int i8;
+        float f8;
+        float f9;
+        float f10;
+        float f11;
+        float f12;
+        float f13;
+        float f14;
+        float f15;
+        float exp;
+        float f16;
+        float f17;
+        float f1;
+        float f18;
+        float f19;
+        float f20;
+        float f21;
+        float M = am.M(90.0f);
+        float f22 = 1.3f * M;
+        float f23 = -f22;
+        if (f < f23) {
+            return false;
+        }
+        float f24 = i;
+        if (f > f24 + f22 || f2 < f23) {
+            return false;
+        }
+        float f25 = i2;
+        if (f2 > f22 + f25) {
+            return false;
+        }
+        long j = ((i3 << 60) ^ ((i4 & 1073741823) << 30)) ^ (i5 & 1073741823);
+        b89 b89Var = this.N3;
+        int i9 = b89Var.m;
+        float[] fArr = b89Var.j;
+        float[] fArr2 = b89Var.i;
+        float[] fArr3 = b89Var.h;
+        float[] fArr4 = b89Var.g;
+        float[] fArr5 = b89Var.f;
+        float[] fArr6 = b89Var.e;
+        float[] fArr7 = b89Var.d;
+        float[] fArr8 = b89Var.c;
+        long[] jArr = b89Var.a;
+        boolean[] zArr = b89Var.b;
+        int[] iArr = b89Var.k;
+        int i10 = -1;
+        if (i9 != 0) {
+            long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+            f5 = f25;
+            f6 = f24;
+            i6 = (int) ((j2 ^ (j2 >>> 33)) & 4095);
+            while (zArr[i6]) {
+                if (jArr[i6] == j) {
+                    break;
+                }
+                i6 = (i6 + 1) & 4095;
+            }
+        } else {
+            f5 = f25;
+            f6 = f24;
+        }
+        i6 = -1;
+        if (this.s >= 1.0f || this.r == null) {
+            i7 = i6;
+            f7 = 0.0f;
+        } else {
+            if (i6 >= 0) {
+                f7 = 0.0f;
+                if (iArr[i6] == this.r0) {
+                    i7 = i6;
+                }
+            } else {
+                f7 = 0.0f;
+            }
+            float f26 = this.x;
+            i7 = i6;
+            double max = Math.max(f26, f6 - f26);
+            float f27 = this.y;
+            float hypot = ((float) Math.hypot(max, Math.max(f27, f5 - f27))) + am.M(60.0f);
+            float f28 = f - this.x;
+            float f29 = f2 - this.y;
+            float sqrt = (float) Math.sqrt((f29 * f29) + (f28 * f28));
+            if (sqrt <= x1(this.s) * hypot) {
+                if (i7 < 0) {
+                    if (b89Var.m >= 3072) {
+                        f18 = f28;
+                        f19 = f29;
+                    } else {
+                        long j3 = (j ^ (j >>> 33)) * (-49064778989728563L);
+                        f19 = f29;
+                        int i11 = (int) ((j3 ^ (j3 >>> 33)) & 4095);
+                        while (true) {
+                            if (!zArr[i11]) {
+                                zArr[i11] = true;
+                                jArr[i11] = j;
+                                iArr[i11] = -1;
+                                fArr[i11] = f7;
+                                fArr2[i11] = f7;
+                                fArr3[i11] = f7;
+                                fArr4[i11] = f7;
+                                fArr5[i11] = f7;
+                                fArr6[i11] = f7;
+                                fArr7[i11] = f7;
+                                fArr8[i11] = f7;
+                                int[] iArr2 = b89Var.l;
+                                f18 = f28;
+                                int i12 = b89Var.m;
+                                b89Var.m = i12 + 1;
+                                iArr2[i12] = i11;
+                                break;
+                            }
+                            if (jArr[i11] == j) {
+                                f18 = f28;
+                                break;
+                            }
+                            i11 = (i11 + 1) & 4095;
+                        }
+                        i10 = i11;
+                    }
+                    i8 = i10;
+                } else {
+                    f18 = f28;
+                    f19 = f29;
+                    i8 = i7;
+                }
+                if (i8 >= 0) {
+                    iArr[i8] = this.r0;
+                    float f30 = 1.0f / f4;
+                    if (sqrt > 1.0f) {
+                        f20 = f18 / sqrt;
+                        f21 = f19 / sqrt;
+                    } else {
+                        f20 = f7;
+                        f21 = -1.0f;
+                    }
+                    fArr6[i8] = j10.x(f20, am.M(360.0f), f30, fArr6[i8]);
+                    fArr5[i8] = j10.x(f21, am.M(360.0f), f30, fArr5[i8]);
+                    fArr3[i8] = j10.x(f20 >= f7 ? 1.0f : -1.0f, 180.0f, f30, fArr3[i8]);
+                    fArr[i8] = fArr[i8] + 1.8f;
+                }
+                if (i8 < 0) {
+                    f8 = f + fArr8[i8];
+                    f9 = f2 + fArr7[i8];
+                    this.o0 = fArr4[i8];
+                    this.p0 = fArr2[i8];
+                } else {
+                    float f31 = f7;
+                    this.o0 = f31;
+                    this.p0 = f31;
+                    f8 = f;
+                    f9 = f2;
+                }
+                float f32 = f6 / 2.0f;
+                float l = (l() / 2.0f) + m();
+                f10 = f8 - f32;
+                f11 = f9 - l;
+                if (f10 <= 0.5f) {
+                    f13 = 1.0f;
+                    f12 = 2.0f;
+                    f14 = Math.max(0.0f, f10 / Math.max(1.0f, f6 - f32));
+                } else {
+                    f12 = 2.0f;
+                    f13 = 1.0f;
+                    f14 = 0.0f;
+                    if (f10 < -0.5f) {
+                        f14 = Math.max(0.0f, (-f10) / Math.max(1.0f, f32));
+                    }
+                }
+                if (f11 <= 0.5f) {
+                    f14 = Math.max(f14, f11 / Math.max(f13, f5 - l));
+                } else if (f11 < -0.5f) {
+                    f14 = Math.max(f14, (-f11) / Math.max(f13, l));
+                }
+                float min = Math.min(f13, f14);
+                float f110 = f13 - (f1(0.55f, f13, min) * 0.22f);
+                float f111 = f13 - (f1(0.8f, f13, min) * 0.2f);
+                if (f8 < M || f8 > f6 - f8) {
+                    if (f6 - f8 >= M) {
+                        exp = (float) Math.exp((r9 / M) - 1.0f);
+                        f16 = f6 - (M * exp);
+                    } else {
+                        f15 = 1.0f;
+                        if (f9 < M || f9 > f5 - f9) {
+                            if (f5 - f9 < M) {
+                                float exp2 = (float) Math.exp((r10 / M) - 1.0f);
+                                f17 = f5 - (M * exp2);
+                                f15 = Math.min(f15, exp2);
+                            }
+                            f1 = f1(0.08f, 0.25f, f15) * f111;
+                            this.n0 = f1;
+                            if (f1 <= 0.004f) {
+                                return false;
+                            }
+                            if (f3 * f110 < am.M(10.0f)) {
+                                f110 = am.M(10.0f) / Math.max(1.0f, f3);
+                            }
+                            float f33 = f15 * f110;
+                            if (i3 != 1) {
+                                f33 = Math.max(f33, Math.min(f3, am.M(9.0f)) / Math.max(1.0f, f3));
+                            }
+                            this.m0 = f33;
+                            float f34 = (f3 * f33) / f12;
+                            float l2 = Utilities.l(Math.min(Math.min(f8 - f34, (f6 - f8) - f34), Math.min(f9 - f34, (f5 - f9) - f34)) / am.M(12.0f));
+                            float f35 = (3.0f - (l2 * f12)) * l2 * l2 * this.n0;
+                            this.n0 = f35;
+                            if (f35 <= 0.004f) {
+                                return false;
+                            }
+                            this.L3 = f8;
+                            this.M3 = f9;
+                            this.q0 = c1(f8, f9, i, i2);
+                            this.o4 = this.n4;
+                            this.r4 = this.p4;
+                            this.s4 = this.q4;
+                            return true;
+                        }
+                        float exp3 = (float) Math.exp((f9 / M) - 1.0f);
+                        f17 = M * exp3;
+                        f15 = Math.min(f15, exp3);
+                        f9 = f17;
+                        f1 = f1(0.08f, 0.25f, f15) * f111;
+                        this.n0 = f1;
+                        if (f1 <= 0.004f) {
+                        }
+                    }
+                } else {
+                    exp = (float) Math.exp((f8 / M) - f13);
+                    f16 = M * exp;
+                }
+                float f36 = f16;
+                f15 = exp;
+                f8 = f36;
+                if (f9 < M) {
+                }
+                if (f5 - f9 < M) {
+                }
+                f1 = f1(0.08f, 0.25f, f15) * f111;
+                this.n0 = f1;
+                if (f1 <= 0.004f) {
+                }
+            }
+        }
+        i8 = i7;
+        if (i8 < 0) {
+        }
+        float f322 = f6 / 2.0f;
+        float l3 = (l() / 2.0f) + m();
+        f10 = f8 - f322;
+        f11 = f9 - l3;
+        if (f10 <= 0.5f) {
+        }
+        if (f11 <= 0.5f) {
+        }
+        float min2 = Math.min(f13, f14);
+        float f1102 = f13 - (f1(0.55f, f13, min2) * 0.22f);
+        float f1112 = f13 - (f1(0.8f, f13, min2) * 0.2f);
+        if (f8 < M) {
+        }
+        if (f6 - f8 >= M) {
+        }
+    }
+
+    public final void K(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        Canvas canvas2 = canvas;
+        if (this.l1 <= 0.001f) {
+            return;
+        }
+        float M = am.M(222.0f);
+        float M2 = am.M(46.0f);
+        float M3 = am.M(54.0f);
+        float f4 = this.z0 ? M2 + M2 : M2 + M3 + M2;
+        float f5 = this.g1;
+        RectF rectF = this.K5;
+        float M4 = f5 > 0.5f ? (rectF.bottom + am.M(6.0f)) - f4 : rectF.top - am.M(6.0f);
+        float width = (getWidth() - M) / 2.0f;
+        RectF rectF2 = this.L8;
+        rectF2.set(width, M4, M + width, f4 + M4);
+        float f6 = this.F8;
+        float f7 = this.G8;
+        float l = Utilities.l(this.l1);
+        float U1 = am.U1(rectF.left, rectF2.left, f6);
+        float U12 = am.U1(rectF.top, rectF2.top, f7);
+        float U13 = am.U1(rectF.right, rectF2.right, f6);
+        float U14 = am.U1(rectF.bottom, rectF2.bottom, f7);
+        RectF rectF3 = this.K8;
+        rectF3.set(U1, U12, U13, U14);
+        float min = Math.min(rectF3.height() / 2.0f, Math.min(rectF3.width() / 2.0f, am.U1(rectF.height() / 2.0f, am.M(22.0f), Utilities.l(f7))));
+        float w = xz6.w(this.H8, 9.0f, 1.0f, -0.25f) * am.M(5.0f);
+        float f8 = rectF3.left;
+        float f9 = rectF3.top;
+        float f10 = rectF3.right;
+        float f11 = 1.0f;
+        float f12 = rectF3.bottom;
+        float centerX = rectF3.centerX();
+        this.J8.rewind();
+        float f13 = f8 + min;
+        this.J8.moveTo(f13, f9);
+        float f14 = f10 - min;
+        this.J8.lineTo(f14, f9);
+        float f15 = f9 + min;
+        this.J8.quadTo(f10, f9, f10, f15);
+        float f16 = f12 - min;
+        this.J8.lineTo(f10, f16);
+        this.J8.quadTo(f10, f12, f14, f12);
+        float f17 = f12 + w;
+        this.J8.cubicTo(am.U1(f14, centerX, 0.55f), f17, am.U1(f13, centerX, 0.55f), f17, f13, f12);
+        this.J8.quadTo(f8, f12, f8, f16);
+        this.J8.lineTo(f8, f15);
+        this.J8.quadTo(f8, f9, f13, f9);
+        this.J8.close();
+        float max = Math.max(0.0f, w) + f12;
+        RectF rectF4 = this.H1;
+        rectF4.set(f8, f9, f10, max);
+        Path path = this.J8;
+        canvas2.save();
+        canvas2.clipPath(path);
+        float f18 = 255.0f;
+        if (ez.q() && j0(canvas)) {
+            Object obj = this.J1;
+            canvas2.save();
+            canvas2.scale(9.0f, 9.0f);
+            ez.j(canvas2, obj);
+            canvas2.restore();
+        } else if (this.a3 != null) {
+            int l2 = (int) (Utilities.l(1.0f) * 255.0f);
+            Paint paint = this.d3;
+            paint.setAlpha(l2);
+            Bitmap bitmap = this.a3;
+            if (bitmap != null) {
+                y(canvas2, bitmap);
+            }
+            paint.setAlpha(ru7.d4);
+        } else {
+            H(canvas2, rectF4, 1.0f);
+        }
+        Paint paint2 = this.A1;
+        paint2.setColor(352321535);
+        paint2.setAlpha((int) (Color.alpha(paint2.getColor()) * 1.0f));
+        canvas2.drawRect(rectF4, paint2);
+        e79.b(canvas2, rectF4, 1.0f);
+        canvas2.restore();
+        C(canvas2, path, rectF4, 0.0f, 1.0f);
+        canvas2.save();
+        canvas2.clipPath(this.J8);
+        float f19 = l / 0.3f;
+        float l3 = 1.0f - Utilities.l(f19);
+        float f20 = 0.004f;
+        float f21 = 0.15f;
+        boolean z = false;
+        int i2 = 1;
+        if (l3 > 0.004f) {
+            canvas2.saveLayerAlpha(rectF4, (int) (l3 * 255.0f));
+            float l4 = 1.0f - (Utilities.l(f19) * 0.15f);
+            canvas2.scale(l4, l4, rectF.centerX(), rectF.centerY());
+            this.U5 = true;
+            int width2 = getWidth();
+            System.currentTimeMillis();
+            B(canvas2, width2);
+            this.U5 = false;
+            canvas2.restore();
+        }
+        float centerX2 = rectF3.centerX() - rectF2.centerX();
+        float f22 = rectF3.top - rectF2.top;
+        float f23 = 0.6f;
+        if (Math.abs(this.H8) < 0.6f) {
+            centerX2 = Math.round(centerX2);
+            f22 = Math.round(f22);
+        }
+        canvas2.save();
+        canvas2.translate(centerX2, f22);
+        TextPaint textPaint = this.D1;
+        textPaint.setSubpixelText(true);
+        textPaint.setLinearText(false);
+        String[] strArr = {jh6.M0(2131746143, null), jh6.M0(this.y0 ? 2131746147 : 2131746145, null), jh6.M0(2131746142, null)};
+        String[] strArr2 = {null, jh6.M0(this.y0 ? 2131746146 : 2131746144, null), null};
+        int i3 = 0;
+        float f24 = M4;
+        while (i3 < 3) {
+            RectF[] rectFArr = this.z8;
+            if (i3 == i2 && this.z0) {
+                rectFArr[i3].setEmpty();
+                i = i3;
+                f = f18;
+                f2 = f20;
+            } else {
+                float f25 = strArr2[i3] != null ? M3 : M2;
+                f = f18;
+                f2 = f20;
+                float f26 = f24 + f25;
+                rectFArr[i3].set(rectF2.left, f24, rectF2.right, f26);
+                float f1 = this.m1 > 0.5f ? f1(f21, f23, l) : f1(f23, f11, l);
+                if (f1 <= f2) {
+                    i = i3;
+                } else {
+                    M(canvas2, i3, rectFArr[i3], z);
+                    canvas2.save();
+                    float f27 = (f25 / 2.0f) + f24;
+                    if (i3 == 2) {
+                        i = i3;
+                        o0(canvas2, this.M1, rectF2.left + am.M(26.0f), f27, am.M(20.0f), f1);
+                        canvas2 = canvas;
+                    } else {
+                        i = i3;
+                        if (i == 0) {
+                            canvas2 = canvas;
+                            o0(canvas2, this.T1, rectF2.left + am.M(26.0f), f27, am.M(20.0f), f1);
+                        } else {
+                            canvas2 = canvas;
+                            boolean z2 = this.y0;
+                            Bitmap bitmap2 = z2 ? this.P8 : this.Q8;
+                            if (bitmap2 != null) {
+                                f3 = 26.0f;
+                            } else {
+                                int round = Math.round(am.M(22.4f));
+                                Bitmap createBitmap = Bitmap.createBitmap(round, round, Bitmap.Config.ALPHA_8);
+                                f3 = 26.0f;
+                                Canvas canvas3 = new Canvas(createBitmap);
+                                float f28 = round / 24.0f;
+                                canvas3.scale(f28, f28);
+                                Paint paint3 = new Paint(1);
+                                Paint.Style style = Paint.Style.STROKE;
+                                paint3.setStyle(style);
+                                paint3.setStrokeWidth(1.66f);
+                                Paint.Cap cap = Paint.Cap.ROUND;
+                                paint3.setStrokeCap(cap);
+                                paint3.setStrokeJoin(Paint.Join.ROUND);
+                                paint3.setColor(-16777216);
+                                canvas3.drawCircle(11.0f, 11.0f, 8.0f, paint3);
+                                canvas3.drawLine(11.0f, 11.0f, 11.0f, 6.6f, paint3);
+                                canvas3.drawLine(11.0f, 11.0f, 7.8f, 11.0f, paint3);
+                                if (z2) {
+                                    Paint paint4 = new Paint(1);
+                                    paint4.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                                    canvas3.drawCircle(18.2f, 18.2f, 5.7f, paint4);
+                                    Paint paint5 = new Paint(1);
+                                    paint5.setColor(-16777216);
+                                    canvas3.drawCircle(18.2f, 18.2f, 4.4f, paint5);
+                                    paint4.setStyle(style);
+                                    paint4.setStrokeWidth(1.4f);
+                                    paint4.setStrokeCap(cap);
+                                    canvas3.drawLine(16.6f, 16.6f, 19.8f, 19.8f, paint4);
+                                    canvas3.drawLine(19.8f, 16.6f, 16.6f, 19.8f, paint4);
+                                    this.P8 = createBitmap;
+                                } else {
+                                    this.Q8 = createBitmap;
+                                }
+                                bitmap2 = createBitmap;
+                            }
+                            float M5 = rectF2.left + am.M(f3);
+                            Paint paint6 = this.R8;
+                            paint6.setColor(-1);
+                            paint6.setAlpha((int) (f * f1));
+                            canvas2.drawBitmap(bitmap2, M5 - (bitmap2.getWidth() / 2.0f), f27 - (bitmap2.getHeight() / 2.0f), paint6);
+                        }
+                    }
+                    textPaint.setTextSize(am.M(15.0f));
+                    textPaint.setColor(-1);
+                    textPaint.setAlpha((int) (f1 * f));
+                    canvas2.drawText(strArr[i], rectF2.left + am.M(52.0f), strArr2[i] != null ? f27 - am.M(2.0f) : am.M(5.0f) + f27, textPaint);
+                    if (strArr2[i] != null) {
+                        textPaint.setTextSize(am.M(12.0f));
+                        textPaint.setColor(-1493172225);
+                        textPaint.setAlpha((int) (166.0f * f1));
+                        canvas2.drawText(strArr2[i], rectF2.left + am.M(52.0f), f27 + am.M(14.0f), textPaint);
+                    }
+                    canvas2.restore();
+                }
+                f24 = f26;
+            }
+            i3 = i + 1;
+            f18 = f;
+            f20 = f2;
+            f21 = 0.15f;
+            z = false;
+            i2 = 1;
+            f23 = 0.6f;
+            f11 = 1.0f;
+        }
+        canvas2.restore();
+        canvas2.restore();
+    }
+
+    public final void K0() {
+        if (this.X4 != null || this.W4) {
+            return;
+        }
+        this.W4 = true;
+        Utilities.e.b(new w79(this, vo2.o(vo2.f(0.4f, N0(), -16777216), 16), (byte) 0));
+    }
+
+    public final void L(float f, float f2, float f3, float f4, Canvas canvas, RectF rectF) {
+        float min = Math.min(f3, f4);
+        float max = Math.max(f3, f4);
+        Paint paint = this.b6;
+        if (min > 0.002f) {
+            paint.setShader(null);
+            paint.setColor(g(min, 16777215));
+            canvas.drawRect(f, rectF.top, f2, rectF.bottom, paint);
+        }
+        float f5 = max - min;
+        if (f5 > 0.002f) {
+            LinearGradient linearGradient = f4 >= f3 ? this.Y5 : this.Z5;
+            Matrix matrix = this.a6;
+            matrix.setScale(f2 - f, 1.0f);
+            matrix.postTranslate(f, 0.0f);
+            linearGradient.setLocalMatrix(matrix);
+            paint.setShader(linearGradient);
+            paint.setColor(-1);
+            paint.setAlpha((int) (f5 * 255.0f));
+            canvas.drawRect(f, rectF.top, f2, rectF.bottom, paint);
+            paint.setShader(null);
+        }
+    }
+
+    public final float L0(float f) {
+        if (!this.A3 || this.s4 <= 0.001f) {
+            return 0.0f;
+        }
+        float f2 = this.r4;
+        float[] fArr = jqd.b;
+        float max = f2 / Math.max(0.3f, fArr[50]);
+        if (max > 4.0f || max < -4.0f) {
+            return 0.0f;
+        }
+        return Math.min(am.O(fArr[42]), (am.M(3.5f) / 2.0f) / 0.607f) * f * max * ((float) Math.exp((-0.5f) * max * max)) * this.s4;
+    }
+
+    public final void M(Canvas canvas, int i, RectF rectF, boolean z) {
+        float X0;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        boolean z2 = this.s9 == i;
+        long[] jArr = this.y9;
+        if (z2) {
+            X0 = X0(i, currentAnimationTimeMillis);
+        } else {
+            if (jArr[i] == 0) {
+                return;
+            } else {
+                X0 = this.z9[i] * ((float) Math.exp((-(currentAnimationTimeMillis - r10)) / 180.0f));
+            }
+        }
+        if (!z2 && X0 < 0.004f) {
+            jArr[i] = 0;
+            return;
+        }
+        float B = gwb.B(X0, 2.0f, 3.0f, X0 * X0);
+        float min = Math.min(1.0f, (currentAnimationTimeMillis - this.x9[i]) / 320.0f);
+        float f = 1.0f - min;
+        float h = kq1.h(f, f, f, 1.0f);
+        if (!z2 || X0 < 0.996f || min < 1.0f) {
+            invalidate();
+        }
+        float max = Math.max(rectF.left, Math.min(rectF.right, this.v9[i]));
+        float max2 = Math.max(rectF.top, Math.min(rectF.bottom, this.w9[i]));
+        float max3 = (float) Math.max(Math.hypot(max - rectF.left, max2 - rectF.top), Math.max(Math.hypot(max - rectF.right, max2 - rectF.top), Math.max(Math.hypot(max - rectF.left, max2 - rectF.bottom), Math.hypot(max - rectF.right, max2 - rectF.bottom))));
+        int i2 = (16777215 & (z ? 335544320 : 738197503)) | (((int) ((r7 >>> 24) * B)) << 24);
+        Paint paint = this.t9;
+        paint.setColor(i2);
+        this.u9.rewind();
+        if (i == 3 || i == 4 || i == 11) {
+            this.u9.addOval(rectF, Path.Direction.CW);
+        } else if (i >= 6 || i == 5) {
+            float min2 = Math.min(am.M(20.0f), rectF.height() / 2.0f);
+            this.u9.addRoundRect(rectF, min2, min2, Path.Direction.CW);
+        } else {
+            this.u9.addRect(rectF, Path.Direction.CW);
+        }
+        canvas.save();
+        canvas.clipPath(this.u9);
+        canvas.drawCircle(max, max2, Math.max(am.M(6.0f), max3 * h), paint);
+        canvas.restore();
+    }
+
+    public final void M0(int i, d89 d89Var, int i2, int i3) {
+        int i4 = i * 7;
+        byte b = d89Var.a;
+        float[] fArr = this.l3;
+        if (b == 0 && d89Var.f == H9) {
+            fArr[i4] = 0.0f;
+            fArr[i4 + 1] = 0.0f;
+            fArr[i4 + 2] = 0.0f;
+            float f = L9;
+            fArr[i4 + 3] = f;
+            float f2 = M9;
+            fArr[i4 + 4] = f2;
+            fArr[i4 + 5] = 1.0f / ((i3 * f2) + (i2 * f));
+            fArr[i4 + 6] = 0.5f;
+        } else {
+            fArr[i4] = 1.0f;
+            fArr[i4 + 1] = i2 / 2.0f;
+            fArr[i4 + 2] = (l() / 2.0f) + m();
+            fArr[i4 + 3] = 0.0f;
+            fArr[i4 + 4] = 0.0f;
+            fArr[i4 + 5] = 1.0f / (((float) Math.hypot(i2, i3)) * 0.62f);
+            fArr[i4 + 6] = 0.55f;
+        }
+        int i5 = i * 3;
+        int i6 = d89Var.b;
+        int[] iArr = this.n3;
+        iArr[i5] = i6;
+        iArr[i5 + 1] = d89Var.g;
+        iArr[i5 + 2] = d89Var.c;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:101:0x03b9  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x0459  */
+    /* JADX WARN: Removed duplicated region for block: B:126:0x04cf  */
+    /* JADX WARN: Removed duplicated region for block: B:129:0x04dc A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x03c5  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x0c85  */
+    /* JADX WARN: Removed duplicated region for block: B:149:0x0cd3  */
+    /* JADX WARN: Removed duplicated region for block: B:152:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:243:0x0a9e  */
+    /* JADX WARN: Removed duplicated region for block: B:247:0x0aa7  */
+    /* JADX WARN: Removed duplicated region for block: B:261:0x0b72  */
+    /* JADX WARN: Removed duplicated region for block: B:267:0x0bbf  */
+    /* JADX WARN: Removed duplicated region for block: B:270:0x0bf4  */
+    /* JADX WARN: Removed duplicated region for block: B:273:0x0c3f  */
+    /* JADX WARN: Removed duplicated region for block: B:275:0x0c44  */
+    /* JADX WARN: Removed duplicated region for block: B:278:0x0c47 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:279:0x0bec  */
+    /* JADX WARN: Removed duplicated region for block: B:293:0x0c4d A[EDGE_INSN: B:293:0x0c4d->B:294:0x0c4d BREAK  A[LOOP:2: B:245:0x0aa3->B:277:0x0c47], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:297:0x0c54 A[LOOP:3: B:295:0x0c50->B:297:0x0c54, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:301:0x0c7d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void N(Canvas canvas, int i, int i2) {
+        RectF rectF;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i3;
+        float f5;
+        int i4;
+        f89 f89Var;
+        Canvas canvas2;
+        float f6;
+        float f7;
+        RectF rectF2;
+        int i5;
+        int i6;
+        ArrayList arrayList;
+        boolean z;
+        float f8;
+        float f9;
+        RectF rectF3;
+        float f10;
+        int i7;
+        float[] fArr;
+        int i8;
+        float f11;
+        float f12;
+        float h;
+        float f13;
+        boolean z2;
+        float f14;
+        float f15;
+        float f16;
+        TLRPC.Document document;
+        ArrayList<TLRPC.Document> arrayList2;
+        float f17;
+        long j;
+        float f18;
+        float f19;
+        float f20;
+        float U1;
+        float f21;
+        float f22;
+        float y;
+        float f23;
+        int i9;
+        int i10;
+        float l;
+        float f24;
+        int i11;
+        int i12;
+        int i13;
+        float f25;
+        float f26;
+        int length;
+        int[] iArr;
+        LinearGradient[] linearGradientArr;
+        LinearGradient linearGradient;
+        LinearGradient linearGradient2;
+        float U12;
+        float M;
+        float min;
+        f89 f89Var2 = this;
+        float f27 = f89Var2.g1;
+        if (f27 <= 0.001f) {
+            return;
+        }
+        float l2 = Utilities.l(f27);
+        float b1 = f89Var2.b1();
+        float a1 = f89Var2.a1();
+        float f28 = a1 - b1;
+        float M2 = am.M(10.0f);
+        float M3 = i - am.M(10.0f);
+        RectF rectF4 = f89Var2.v7;
+        rectF4.set(M2, f28, M3, a1);
+        float height = (f89Var2.getHeight() - f89Var2.w3) - am.M(40.0f);
+        float M4 = am.M(10.0f) - am.M(3.0f);
+        float f29 = i;
+        float f30 = f29 / 2.0f;
+        float max = Math.max(M4, am.U1(f30 - am.M(72.0f), rectF4.left, f27));
+        float U13 = am.U1(height - am.M(20.0f), f28, f27);
+        float min2 = Math.min(f29 - M4, am.U1(f30 + am.M(72.0f), rectF4.right, f27));
+        float U14 = am.U1(am.M(20.0f) + height, a1, l2);
+        RectF rectF5 = f89Var2.A7;
+        rectF5.set(max, U13, min2, U14);
+        float min3 = Math.min(rectF5.height() / 2.0f, am.X1(l2, am.M(20.0f), am.M(28.17f)));
+        float f31 = 0.5f;
+        int i14 = 1;
+        f89Var2.B6 = l2 > 0.5f;
+        if (l2 >= 0.35f) {
+            f = 0.35f;
+            if (f89Var2.f6 || f89Var2.h1 <= 0.5f) {
+                f2 = 10.0f;
+                rectF = rectF4;
+            } else {
+                f89Var2.f6 = true;
+                f2 = 10.0f;
+                rectF = rectF4;
+                f89Var2.d6 = AnimationUtils.currentAnimationTimeMillis();
+            }
+        } else {
+            rectF = rectF4;
+            f = 0.35f;
+            f2 = 10.0f;
+        }
+        if (l2 < 0.05f) {
+            f89Var2.f6 = false;
+        }
+        f89Var2.s6 = l2;
+        f89Var2.t6 = true;
+        f89Var2.J(canvas, rectF5, min3, 1.0f);
+        f89Var2.t6 = false;
+        f89Var2.B6 = false;
+        d89 d89Var = f89Var2.n;
+        int i15 = d89Var != null ? d89Var.h : TLObject.FLAG_30;
+        float f32 = f2;
+        Paint paint = f89Var2.A1;
+        paint.setColor(i15);
+        paint.setAlpha((int) (Color.alpha(i15) * l2));
+        float[][] fArr2 = jqd.a;
+        if (l2 > 0.5f) {
+            float min4 = Math.min(0.0f, am.O(fArr2[2][8]));
+            RectF rectF6 = f89Var2.W5;
+            rectF6.set(rectF5);
+            rectF6.inset(min4, min4);
+            float f33 = min3 - min4;
+            canvas.drawRoundRect(rectF6, f33, f33, paint);
+        } else {
+            canvas.drawRoundRect(rectF5, min3, min3, paint);
+        }
+        float l3 = 1.0f - Utilities.l(l2 / f);
+        int i16 = 3;
+        if (l3 > 0.0f) {
+            canvas.save();
+            f89Var2.F1.rewind();
+            f89Var2.F1.addRoundRect(rectF5, min3, min3, Path.Direction.CW);
+            canvas.clipPath(f89Var2.F1);
+            float M5 = am.M(144.0f) / 3.0f;
+            int i17 = 0;
+            while (i17 < i16) {
+                int i18 = i16;
+                float f34 = min3;
+                float f35 = l3;
+                o0(canvas, f89Var2.g7[i17], gp9.v(i17, f31, M5, f30 - am.M(72.0f)), am.U1(height, height - am.M(f32), l2), gwb.z(l2 * 0.15f, i17 == f89Var2.i1 ? 1 : 0, 1.0f, am.M(i17 == 1 ? 24.5f : 22.0f)), f35);
+                i17++;
+                f31 = 0.5f;
+                l3 = f35;
+                f89Var2 = this;
+                i14 = 1;
+                min3 = f34;
+                i16 = i18;
+                l2 = l2;
+            }
+            f3 = f31;
+            f4 = l2;
+            i3 = i16;
+            f5 = min3;
+            i4 = i14;
+            f89Var = f89Var2;
+            canvas.restore();
+        } else {
+            f3 = 0.5f;
+            f4 = l2;
+            i3 = 3;
+            f5 = min3;
+            i4 = 1;
+            f89Var = f89Var2;
+        }
+        float f36 = f89Var.z7;
+        if (f36 <= 0.004f) {
+            return;
+        }
+        int i19 = f36 < 0.999f ? i4 : 0;
+        if (i19 != 0) {
+            RectF rectF7 = rectF;
+            int i20 = (int) (f36 * 255.0f);
+            canvas2 = canvas;
+            rectF2 = rectF7;
+            canvas2.saveLayerAlpha(rectF7.left, f28, rectF7.right, a1, i20);
+            f6 = f28;
+            f7 = a1;
+        } else {
+            canvas2 = canvas;
+            f6 = f28;
+            f7 = a1;
+            rectF2 = rectF;
+        }
+        canvas2.save();
+        f89Var.F1.rewind();
+        f89Var.F1.addRoundRect(rectF5, f5, f5, Path.Direction.CW);
+        canvas2.clipPath(f89Var.F1);
+        int i21 = f89Var.i1 != i4 ? i4 : 0;
+        if (i21 != 0) {
+            canvas2.saveLayer(rectF5, null);
+        }
+        canvas2.save();
+        canvas2.translate(0.0f, (1.0f - f89Var.z7) * am.M(14.0f));
+        canvas2.translate(0.0f, -f89Var.k1);
+        float M6 = am.M(4.0f) + f6;
+        int i22 = f89Var.i1;
+        if (i22 == 0) {
+            float width = (rectF2.width() - am.M(8.0f)) / 6.0f;
+            float min5 = Math.min(width - am.M(f32), am.M(44.0f));
+            int i23 = f89Var.h1 > f3 ? i4 : 0;
+            if (i23 != 0) {
+                float V0 = f89Var.V0();
+                f20 = 1.0f;
+                float f37 = 1.0f - V0;
+                U1 = am.U1(0.8f, 1.0f, kq1.h(f37, f37, f37, 1.0f));
+                f21 = V0;
+            } else {
+                f20 = 1.0f;
+                U1 = am.U1(0.96f, 1.0f, f89Var.z7);
+                f21 = 1.0f;
+            }
+            if (i23 != 0 && f21 < f20) {
+                f89Var.invalidate();
+            }
+            canvas2.save();
+            float centerX = rectF2.centerX();
+            float f38 = f89Var.k1;
+            if (i23 != 0) {
+                y = f38 + f7;
+                f22 = 0.8f;
+            } else {
+                f22 = 0.8f;
+                y = kq1.y(f7, f6, 2.0f, f38 + f6);
+            }
+            canvas2.scale(U1, U1, centerX, y);
+            int i24 = 0;
+            while (i24 < ve0.b.length) {
+                int c = ve0.c(i24);
+                float f39 = f3;
+                float v = gp9.v(i24 % 6, f39, width, rectF2.left + am.M(4.0f));
+                float v2 = gp9.v(i24 / 6, f39, width, M6);
+                float f40 = v2 - f89Var.k1;
+                float f41 = M6;
+                if (f40 > i2 + width || f40 < f6 - width) {
+                    f23 = f6;
+                    i9 = i19;
+                    i10 = i21;
+                } else {
+                    float h2 = ku2.h(f40, f6, width, f32, 0.0f);
+                    if (i23 != 0) {
+                        l = Utilities.l(((f21 * 420.0f) - (h2 * 12.0f)) / 300.0f);
+                        f24 = 0.82f;
+                    } else {
+                        l = Utilities.l((f89Var.z7 - (h2 * 0.02f)) / f22);
+                        f24 = 0.85f;
+                    }
+                    float f42 = 1.0f - l;
+                    float j1 = (((1.0f - ((f42 * f42) * f42)) * (1.0f - f24)) + f24) * f89Var.j1(i24);
+                    if (j1 != 1.0f) {
+                        canvas2.save();
+                        canvas2.scale(j1, j1, v, v2);
+                    }
+                    float f43 = min5 / 2.0f;
+                    if (c == H9) {
+                        i11 = -12602881;
+                    } else {
+                        k();
+                        i11 = D9[c];
+                    }
+                    int i25 = i11;
+                    if (c == H9) {
+                        i12 = -15308082;
+                    } else {
+                        k();
+                        i12 = E9[c];
+                    }
+                    int i26 = i12;
+                    d89 d89Var2 = f89Var.n;
+                    if (d89Var2 != null && d89Var2.a == 0) {
+                        int i27 = d89Var2.f;
+                    }
+                    if (i24 == f89Var.v8) {
+                        f26 = f89Var.x8;
+                    } else if (i24 == f89Var.w8) {
+                        f26 = f89Var.y8;
+                    } else {
+                        i13 = -1;
+                        f25 = 0.0f;
+                        paint.setColor(i13);
+                        LinearGradient[] linearGradientArr2 = f89Var.s8;
+                        f23 = f6;
+                        length = linearGradientArr2.length;
+                        iArr = ve0.b;
+                        if (length == iArr.length) {
+                            LinearGradient[] linearGradientArr3 = new LinearGradient[iArr.length];
+                            f89Var.s8 = linearGradientArr3;
+                            f89Var.t8 = new int[iArr.length];
+                            linearGradientArr = linearGradientArr3;
+                        } else {
+                            linearGradientArr = linearGradientArr2;
+                        }
+                        linearGradient = linearGradientArr[i24];
+                        if (linearGradient == null && f89Var.t8[i24] == (i25 * 31) + i26) {
+                            linearGradient2 = linearGradient;
+                        } else {
+                            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 1.0f, 1.0f, i25, i26, Shader.TileMode.CLAMP);
+                            linearGradientArr[i24] = linearGradient3;
+                            f89Var.t8[i24] = (i25 * 31) + i26;
+                            linearGradient2 = linearGradient3;
+                        }
+                        float f44 = f43 * 2.0f;
+                        Matrix matrix = f89Var.e7;
+                        matrix.setScale(f44, f44);
+                        float f45 = v - f43;
+                        i9 = i19;
+                        float f46 = v2 - f43;
+                        matrix.postTranslate(f45, f46);
+                        linearGradient2.setLocalMatrix(matrix);
+                        paint.setShader(linearGradient2);
+                        canvas2.drawCircle(v, v2, f43, paint);
+                        paint.setShader(null);
+                        float max2 = Math.max(0.0f, -am.O(fArr2[i3][8])) + 1.0f;
+                        float f47 = (v2 + f43) - max2;
+                        RectF rectF8 = f89Var.d7;
+                        rectF8.set(f45 + max2, f46 + max2, (v + f43) - max2, f47);
+                        i10 = i21;
+                        float f48 = f22;
+                        f89Var.u8.a(f43 - max2, 1.0f, 3, canvas, rectF8);
+                        canvas2 = canvas;
+                        if (f25 > 0.01f) {
+                            boolean z3 = i24 == f89Var.v8;
+                            float M7 = (f43 - am.M(4.0f)) - am.M(1.0f);
+                            if (z3) {
+                                U12 = am.U1(f48, 1.0f, f25) * M7;
+                                M = am.M(2.0f);
+                                min = f25;
+                            } else {
+                                U12 = am.U1(f43 - am.O(1.0f), M7, f25);
+                                M = am.M(2.0f) * f25;
+                                min = Math.min(1.0f, f25 * 3.0f);
+                            }
+                            double h3 = vo2.h(i25);
+                            Paint paint2 = f89Var.B1;
+                            if (h3 > 0.62d) {
+                                paint2.setColor(a(min, 939524096));
+                                float O = am.O(1.2f);
+                                if (z3) {
+                                    f25 = 1.0f;
+                                }
+                                paint2.setStrokeWidth((O * f25) + M);
+                                canvas2.drawCircle(v, v2, U12, paint2);
+                            }
+                            paint2.setColor(a(min, -1));
+                            paint2.setStrokeWidth(M);
+                            canvas2.drawCircle(v, v2, U12, paint2);
+                        }
+                        if (j1 == 1.0f) {
+                            canvas2.restore();
+                            f89Var.invalidate();
+                        }
+                    }
+                    f25 = f26;
+                    i13 = -1;
+                    paint.setColor(i13);
+                    LinearGradient[] linearGradientArr22 = f89Var.s8;
+                    f23 = f6;
+                    length = linearGradientArr22.length;
+                    iArr = ve0.b;
+                    if (length == iArr.length) {
+                    }
+                    linearGradient = linearGradientArr[i24];
+                    if (linearGradient == null) {
+                    }
+                    LinearGradient linearGradient32 = new LinearGradient(0.0f, 0.0f, 1.0f, 1.0f, i25, i26, Shader.TileMode.CLAMP);
+                    linearGradientArr[i24] = linearGradient32;
+                    f89Var.t8[i24] = (i25 * 31) + i26;
+                    linearGradient2 = linearGradient32;
+                    float f442 = f43 * 2.0f;
+                    Matrix matrix2 = f89Var.e7;
+                    matrix2.setScale(f442, f442);
+                    float f452 = v - f43;
+                    i9 = i19;
+                    float f462 = v2 - f43;
+                    matrix2.postTranslate(f452, f462);
+                    linearGradient2.setLocalMatrix(matrix2);
+                    paint.setShader(linearGradient2);
+                    canvas2.drawCircle(v, v2, f43, paint);
+                    paint.setShader(null);
+                    float max22 = Math.max(0.0f, -am.O(fArr2[i3][8])) + 1.0f;
+                    float f472 = (v2 + f43) - max22;
+                    RectF rectF82 = f89Var.d7;
+                    rectF82.set(f452 + max22, f462 + max22, (v + f43) - max22, f472);
+                    i10 = i21;
+                    float f482 = f22;
+                    f89Var.u8.a(f43 - max22, 1.0f, 3, canvas, rectF82);
+                    canvas2 = canvas;
+                    if (f25 > 0.01f) {
+                    }
+                    if (j1 == 1.0f) {
+                    }
+                }
+                i24++;
+                M6 = f41;
+                i19 = i9;
+                i21 = i10;
+                f6 = f23;
+                f3 = 0.5f;
+                f22 = 0.8f;
+                f32 = 10.0f;
+            }
+            i5 = i19;
+            i6 = i21;
+            canvas2.restore();
+        } else {
+            i5 = i19;
+            i6 = i21;
+            float f49 = 1.2f;
+            float f50 = f6;
+            if (i22 != i4) {
+                boolean z4 = f89Var.h1 > 0.5f;
+                float V02 = z4 ? f89Var.V0() : 1.0f;
+                boolean z5 = z4 && V02 < 1.0f;
+                if (z5) {
+                    float f51 = 1.0f - V02;
+                    float U15 = am.U1(0.75f, 1.0f, kq1.h(f51, f51, f51, 1.0f));
+                    canvas2.save();
+                    canvas2.scale(U15, U15, rectF2.centerX(), f89Var.k1 + f7);
+                    f89Var.invalidate();
+                }
+                boolean h0 = f89Var.h0();
+                ArrayList arrayList3 = f89Var.w1;
+                if (h0) {
+                    float centerX2 = rectF2.centerX();
+                    float M8 = am.M(99.0f);
+                    Typeface o = am.o();
+                    TextPaint textPaint = f89Var.b8;
+                    textPaint.setTypeface(o);
+                    textPaint.setTextSize(am.M(16.0f));
+                    Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                    int width2 = (int) (rectF2.width() - am.M(32.0f));
+                    f9 = V02;
+                    rectF3 = rectF5;
+                    boolean z6 = f89Var.x1 > 0;
+                    boolean z7 = !z6;
+                    StaticLayout staticLayout = f89Var.g8;
+                    TextPaint textPaint2 = f89Var.c8;
+                    z = z4;
+                    if (staticLayout == null || f89Var.h8 != width2 || f89Var.i8 != z7) {
+                        f89Var.h8 = width2;
+                        f89Var.i8 = z7;
+                        textPaint2.setTextSize(am.M(14.0f));
+                        Paint.FontMetrics fontMetrics2 = textPaint2.getFontMetrics();
+                        f89Var.g8 = new StaticLayout(jh6.M0(!z6 ? 2131746159 : 2131746151, null), textPaint2, width2, Layout.Alignment.ALIGN_CENTER, 1.0f, am.M(18.5f) - (fontMetrics2.descent - fontMetrics2.ascent), false);
+                    }
+                    float y2 = kq1.y(am.M(300.0f), ((((fontMetrics.descent - fontMetrics.ascent) + (am.M(22.0f) + M8)) + am.M(7.0f)) + f89Var.g8.getHeight()) + (f89Var.x1 > 0 ? am.M(20.0f) + am.M(36.0f) : 0), 2.0f, f50) - am.M(8.0f);
+                    TLRPC.Document document2 = f89Var.q8;
+                    int i28 = f89Var.b;
+                    if (document2 != null) {
+                        f16 = 36.0f;
+                        document = document2;
+                    } else {
+                        if (f89Var.p8 == null) {
+                            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+                            f89Var.p8 = tL_inputStickerSetShortName;
+                            tL_inputStickerSetShortName.short_name = "Redo_edc21keMa";
+                        }
+                        if (f89Var.o8) {
+                            f16 = 36.0f;
+                            document = null;
+                        } else {
+                            f89Var.o8 = true;
+                            f16 = 36.0f;
+                            TLRPC.TL_messages_stickerSet m0 = rx6.d0(i28).m0(f89Var.p8, null, false, false, new vn7(f89Var, (byte) 22));
+                            if (m0 != null && (arrayList2 = m0.documents) != null && !arrayList2.isEmpty()) {
+                                f89Var.q8 = m0.documents.get(0);
+                            }
+                            document = f89Var.q8;
+                        }
+                    }
+                    if (document != null) {
+                        pm pmVar = f89Var.l8;
+                        f10 = f7;
+                        f8 = f50;
+                        if (pmVar != null) {
+                            if (f89Var.n8 != document.id) {
+                                pmVar.o(f89Var);
+                            }
+                        }
+                        pm l4 = pm.l(i28, 14, document);
+                        f89Var.l8 = l4;
+                        l4.b(f89Var);
+                        f89Var.n8 = document.id;
+                        f89Var.r8 = 0L;
+                    } else {
+                        f10 = f7;
+                        f8 = f50;
+                    }
+                    pm pmVar2 = f89Var.l8;
+                    gm gmVar = pmVar2 != null ? pmVar2.k : null;
+                    long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+                    if (gmVar == null || !gmVar.B()) {
+                        f17 = y2;
+                        j = 0;
+                    } else {
+                        f17 = y2;
+                        j = 0;
+                        if (f89Var.r8 == 0) {
+                            f89Var.r8 = currentAnimationTimeMillis;
+                        }
+                    }
+                    float min6 = f89Var.r8 == j ? 0.0f : Math.min(1.0f, (currentAnimationTimeMillis - r3) / 250.0f);
+                    float B = gwb.B(min6, 2.0f, 3.0f, min6 * min6);
+                    float l5 = f89Var.h1 > 0.5f ? Utilities.l(f89Var.V0() / 0.7f) : 1.0f;
+                    float f52 = 1.0f - l5;
+                    float h4 = kq1.h(f52, f52, f52, 1.0f);
+                    float U16 = am.U1(0.95f, 1.0f, h4);
+                    if (l5 < 1.0f) {
+                        f89Var.invalidate();
+                    }
+                    canvas2.save();
+                    canvas2.translate(0.0f, (1.0f - h4) * am.M(6.0f));
+                    float f53 = M8 / 2.0f;
+                    canvas2.scale(U16, U16, centerX2, (f17 - am.M(2.0f)) + f53);
+                    z99 z99Var = f89Var.m8;
+                    if (B < 1.0f) {
+                        if (z99Var == null) {
+                            int i29 = (int) M8;
+                            z99 z99Var2 = new z99(R.raw.qr_resistance_dog, i29, i29, true, null);
+                            f89Var.m8 = z99Var2;
+                            z99Var2.G(1);
+                            f89Var.m8.F(true);
+                            f89Var.m8.N(f89Var);
+                            f89Var.m8.setCallback(f89Var);
+                            f89Var.m8.start();
+                        }
+                        if (f89Var.m8.q()) {
+                            f18 = M8;
+                            f19 = B;
+                            f89Var.m8.setBounds((int) (centerX2 - f53), (int) (f17 - am.M(2.0f)), (int) (centerX2 + f53), (int) ((f17 - am.M(2.0f)) + f18));
+                            f89Var.m8.setAlpha((int) ((1.0f - f19) * f4 * 255.0f));
+                            f89Var.m8.draw(canvas2);
+                        } else {
+                            f18 = M8;
+                            f19 = B;
+                        }
+                        f89Var.invalidate();
+                    } else {
+                        f18 = M8;
+                        f19 = B;
+                        if (z99Var != null) {
+                            z99Var.y(false);
+                            f89Var.m8 = null;
+                        }
+                    }
+                    pm pmVar3 = f89Var.l8;
+                    if (pmVar3 != null && f19 > 0.0f) {
+                        pmVar3.setBounds((int) (centerX2 - f53), (int) (f17 - am.M(2.0f)), (int) (f53 + centerX2), (int) ((f17 - am.M(2.0f)) + f18));
+                        f89Var.l8.setAlpha((int) (f4 * 255.0f * f19));
+                        f89Var.l8.draw(canvas2);
+                    }
+                    canvas2.restore();
+                    textPaint.setColor(-1);
+                    int i30 = (int) (f4 * 255.0f);
+                    textPaint.setAlpha(i30);
+                    Paint.FontMetrics fontMetrics3 = textPaint.getFontMetrics();
+                    float M10 = ((f17 + f18) + am.M(18.0f)) - fontMetrics3.ascent;
+                    String str = f89Var.j8;
+                    canvas2.drawText(str, centerX2 - (textPaint.measureText(str) / 2.0f), M10, textPaint);
+                    textPaint2.setColor(-1);
+                    textPaint2.setAlpha((int) (f4 * 191.0f));
+                    float M11 = M10 + fontMetrics3.descent + am.M(7.0f);
+                    canvas2.save();
+                    canvas2.translate(centerX2 - (f89Var.g8.getWidth() / 2.0f), M11);
+                    f89Var.g8.draw(canvas2);
+                    canvas2.restore();
+                    long j2 = f89Var.x1;
+                    RectF rectF9 = f89Var.a8;
+                    if (j2 > 0) {
+                        float height2 = M11 + f89Var.g8.getHeight() + am.M(20.0f);
+                        Typeface o2 = am.o();
+                        TextPaint textPaint3 = f89Var.d8;
+                        textPaint3.setTypeface(o2);
+                        textPaint3.setTextSize(am.M(14.0f));
+                        String str2 = f89Var.k8;
+                        float measureText = textPaint3.measureText(str2) + (am.M(19.0f) << 1);
+                        float M12 = am.M(f16);
+                        float f54 = measureText / 2.0f;
+                        rectF9.set(centerX2 - f54, height2, f54 + centerX2, height2 + M12);
+                        arrayList = arrayList3;
+                        int saveLayer = canvas2.saveLayer(rectF9.left - 1.0f, rectF9.top - 1.0f, rectF9.right + 1.0f, rectF9.bottom + 1.0f, null);
+                        paint.setColor(-1);
+                        paint.setAlpha(i30);
+                        float f55 = M12 / 2.0f;
+                        canvas2.drawRoundRect(rectF9, f55, f55, paint);
+                        f89Var.M(canvas2, 10, rectF9, true);
+                        Typeface o3 = am.o();
+                        TextPaint textPaint4 = f89Var.f8;
+                        textPaint4.setTypeface(o3);
+                        textPaint4.setTextSize(am.M(14.0f));
+                        Paint.FontMetrics fontMetrics4 = textPaint4.getFontMetrics();
+                        canvas2.drawText(str2, centerX2 - (textPaint4.measureText(str2) / 2.0f), ku2.A(fontMetrics4.ascent, fontMetrics4.descent, 2.0f, rectF9.centerY()), textPaint4);
+                        canvas2.restoreToCount(saveLayer);
+                        if (f89Var.e8 == null) {
+                            TextPaint textPaint5 = new TextPaint(1);
+                            f89Var.e8 = textPaint5;
+                            textPaint5.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
+                        }
+                        f89Var.e8.setTypeface(am.o());
+                        f89Var.e8.setTextSize(am.M(14.0f));
+                        d89 d89Var3 = f89Var.n;
+                        f89Var.e8.setColor(D0(0.9f, 1.4f, 0.1f, d89Var3 != null ? vo2.f(0.5f, d89Var3.b, d89Var3.c) : -8355712));
+                        f89Var.e8.setAlpha(i30);
+                        canvas2.drawText(str2, centerX2 - (f89Var.e8.measureText(str2) / 2.0f), ku2.A(fontMetrics4.ascent, fontMetrics4.descent, 2.0f, rectF9.centerY()), f89Var.e8);
+                    } else {
+                        arrayList = arrayList3;
+                        rectF9.setEmpty();
+                    }
+                } else {
+                    arrayList = arrayList3;
+                    z = z4;
+                    f8 = f50;
+                    f9 = V02;
+                    rectF3 = rectF5;
+                    f10 = f7;
+                    if (arrayList.isEmpty()) {
+                        TextPaint textPaint6 = f89Var.D1;
+                        textPaint6.setColor(-1275068417);
+                        textPaint6.setTextSize(am.M(14.0f));
+                        String M0 = jh6.M0(!f89Var.y1 ? 2131746153 : f89Var.x1 < 0 ? 2131746159 : 2131746152, null);
+                        canvas2.drawText(M0, (f29 - textPaint6.measureText(M0)) / 2.0f, M6 + am.M(40.0f), textPaint6);
+                    }
+                }
+                int f0 = f89Var.f0();
+                int size = arrayList.size();
+                float width3 = (rectF2.width() - am.M(8.0f)) / 3.0f;
+                float f56 = f0;
+                float width4 = (rectF2.width() - am.M(8.0f)) / f56;
+                float f57 = M6 + 0.0f;
+                f89Var.r6 = false;
+                f89Var.j6 = 0;
+                int max3 = (int) Math.max(0.0d, Math.floor(((f8 + f89Var.k1) - f57) / width3));
+                f89Var.h6 = max3;
+                int max4 = (int) Math.max(max3, Math.floor(((f89Var.k1 + f10) - f57) / width3));
+                f89Var.i6 = max4;
+                int i31 = (max4 - f89Var.h6) + 1;
+                boolean z8 = f89Var.h1 < 0.5f;
+                f89Var.g6 = z8;
+                if (z8) {
+                    f89Var.l6 = AnimationUtils.currentAnimationTimeMillis() - f89Var.e6;
+                    f89Var.k6 = Math.min(25.0f, 60.0f / Math.max(1, r1));
+                    f89Var.m6 = 0.6f;
+                    f89Var.n6 = am.M(4.0f);
+                } else {
+                    float currentAnimationTimeMillis2 = !f89Var.f6 ? 0.0f : AnimationUtils.currentAnimationTimeMillis() - f89Var.d6;
+                    f89Var.l6 = currentAnimationTimeMillis2;
+                    if (currentAnimationTimeMillis2 > 470.0f) {
+                        f89Var.l6 = -1.0f;
+                        if (z) {
+                            f89Var.l6 = -1.0f;
+                        }
+                        i7 = 0;
+                        while (true) {
+                            fArr = f89Var.o6;
+                            if (i7 < size) {
+                                break;
+                            }
+                            float f58 = i7 % f0;
+                            float M13 = (width4 * f58) + rectF2.left + am.M(4.0f);
+                            float f59 = ((i7 / f0) * width3) + f57;
+                            float f60 = f89Var.k1;
+                            if (f59 - f60 <= f10) {
+                                float f61 = f59 + width3;
+                                if (f61 - f60 >= f8) {
+                                    f89Var.q6 = 1.0f;
+                                    if (f89Var.l6 < 0.0f) {
+                                        f11 = M13;
+                                        f12 = 1.0f;
+                                    } else {
+                                        if (f89Var.g6) {
+                                            float l6 = Utilities.l((f89Var.l6 - ((f58 * 3.0f) + (Math.max(0, r3 - f89Var.h6) * f89Var.k6))) / 90.0f);
+                                            f11 = M13;
+                                            f12 = 1.0f;
+                                            f89Var.q6 = am.U1(1.0f, f89Var.m6, l6 * l6);
+                                            if (l6 >= 0.7f) {
+                                                f13 = ah4.x(l6, 0.7f, 0.3f, 1.0f);
+                                            }
+                                        } else {
+                                            f11 = M13;
+                                            float l7 = Utilities.l((f89Var.l6 - ((f58 * 4.0f) + (Math.max(0, f89Var.i6 - r3) * f89Var.k6))) / 220.0f);
+                                            float f62 = f89Var.m6;
+                                            if (f89Var.r6) {
+                                                h = S(l7, f49);
+                                                f12 = 1.0f;
+                                            } else {
+                                                f12 = 1.0f;
+                                                float f63 = 1.0f - l7;
+                                                h = kq1.h(f63, f63, f63, 1.0f);
+                                            }
+                                            f89Var.q6 = am.U1(f62, f12, h);
+                                            float l8 = f12 - Utilities.l(l7 / f);
+                                            f13 = f12 - (l8 * l8);
+                                        }
+                                        z2 = f13 >= f12 || f89Var.q6 != f12;
+                                        if (z2) {
+                                            canvas2.save();
+                                            float f64 = f12;
+                                            float f65 = f13;
+                                            canvas2.translate(0.0f, Utilities.l((f64 - f89Var.q6) / (f64 - f89Var.m6)) * f89Var.n6);
+                                            float f66 = f89Var.q6;
+                                            canvas2.scale(f66, f66, (width4 / 2.0f) + f11, (width3 / 2.0f) + f59);
+                                            if (f13 < f12) {
+                                                float f67 = f11 + width4;
+                                                int i32 = f89Var.j6;
+                                                if (i32 < 64) {
+                                                    f89Var.j6 = i32 + 1;
+                                                    int i33 = i32 * 5;
+                                                    fArr[i33] = f11;
+                                                    fArr[i33 + 1] = f59;
+                                                    fArr[i33 + 2] = f67;
+                                                    fArr[i33 + 3] = f61;
+                                                    fArr[i33 + 4] = f65;
+                                                }
+                                            }
+                                        }
+                                        if (z5) {
+                                            f14 = 1.0f;
+                                            f15 = 1.0f;
+                                        } else {
+                                            f14 = 1.0f;
+                                            float l9 = 1.0f - Utilities.l(((f9 * 420.0f) - (Math.max(0.0f, Math.min(10.0f, ((f59 - f89Var.k1) - f8) / width3)) * 12.0f)) / 300.0f);
+                                            f15 = ((1.0f - ((l9 * l9) * l9)) * 0.18f) + 0.82f;
+                                        }
+                                        if (f15 != f14) {
+                                            canvas2.save();
+                                            canvas2.scale(f15, f15, (width4 / 2.0f) + f11, (width3 / 2.0f) + f59);
+                                        }
+                                        ArrayList arrayList4 = arrayList;
+                                        byte b = f89Var.G.a;
+                                        arrayList = arrayList4;
+                                        f89 f89Var3 = f89Var;
+                                        f49 = 1.2f;
+                                        f89Var3.I(canvas, i7, (TL_stars.TL_starGiftUnique) arrayList4.get(i7), f11 + am.M(4.0f), f59 + am.M(4.0f), width4 - am.M(8.0f), width3 - am.M(8.0f));
+                                        f89Var = f89Var3;
+                                        if (f15 != f14) {
+                                            canvas.restore();
+                                        }
+                                        if (!z2) {
+                                            canvas.restore();
+                                        }
+                                    }
+                                    f13 = f12;
+                                    if (f13 >= f12) {
+                                    }
+                                    if (z2) {
+                                    }
+                                    if (z5) {
+                                    }
+                                    if (f15 != f14) {
+                                    }
+                                    ArrayList arrayList42 = arrayList;
+                                    byte b2 = f89Var.G.a;
+                                    arrayList = arrayList42;
+                                    f89 f89Var32 = f89Var;
+                                    f49 = 1.2f;
+                                    f89Var32.I(canvas, i7, (TL_stars.TL_starGiftUnique) arrayList42.get(i7), f11 + am.M(4.0f), f59 + am.M(4.0f), width4 - am.M(8.0f), width3 - am.M(8.0f));
+                                    f89Var = f89Var32;
+                                    if (f15 != f14) {
+                                    }
+                                    if (!z2) {
+                                    }
+                                }
+                            }
+                            i7++;
+                            canvas2 = canvas;
+                        }
+                        for (i8 = 0; i8 < f89Var.j6; i8++) {
+                            int i34 = i8 * 5;
+                            int i35 = (int) (fArr[i34 + 4] * 255.0f);
+                            Paint paint3 = f89Var.p6;
+                            paint3.setAlpha(i35);
+                            canvas.drawRect(fArr[i34], fArr[i34 + 1], fArr[i34 + 2], fArr[i34 + 3], paint3);
+                        }
+                        f89Var.j6 = 0;
+                        if (z5) {
+                            canvas.restore();
+                        }
+                        canvas.restore();
+                        if (i6 != 0) {
+                            float M14 = am.M(12.0f);
+                            Matrix matrix3 = f89Var.D7;
+                            matrix3.setScale(1.0f, M14);
+                            RectF rectF10 = rectF3;
+                            matrix3.postTranslate(0.0f, rectF10.top);
+                            LinearGradient linearGradient4 = f89Var.B7;
+                            linearGradient4.setLocalMatrix(matrix3);
+                            float f68 = rectF10.left;
+                            float f69 = rectF10.top;
+                            canvas.drawRect(f68, f69, rectF10.right, f69 + M14, f89Var.C7);
+                            matrix3.setScale(1.0f, -M14);
+                            matrix3.postTranslate(0.0f, rectF10.bottom);
+                            linearGradient4.setLocalMatrix(matrix3);
+                            float f70 = rectF10.left;
+                            float f71 = rectF10.bottom;
+                            canvas.drawRect(f70, f71 - M14, rectF10.right, f71, f89Var.C7);
+                            canvas.restore();
+                        }
+                        canvas.restore();
+                        if (i5 != 0) {
+                            canvas.restore();
+                            return;
+                        }
+                        return;
+                    }
+                    f89Var.k6 = Math.min(45.0f, (250.0f - (f56 * 4.0f)) / Math.max(1, i31));
+                    f89Var.m6 = 0.7f;
+                    f89Var.n6 = am.M(7.0f);
+                }
+                f89Var.invalidate();
+                if (z) {
+                }
+                i7 = 0;
+                while (true) {
+                    fArr = f89Var.o6;
+                    if (i7 < size) {
+                    }
+                    i7++;
+                    canvas2 = canvas;
+                }
+                while (i8 < f89Var.j6) {
+                }
+                f89Var.j6 = 0;
+                if (z5) {
+                }
+                canvas.restore();
+                if (i6 != 0) {
+                }
+                canvas.restore();
+                if (i5 != 0) {
+                }
+            }
+        }
+        rectF3 = rectF5;
+        canvas.restore();
+        if (i6 != 0) {
+        }
+        canvas.restore();
+        if (i5 != 0) {
+        }
+    }
+
+    public final int N0() {
+        d89 d89Var = this.n;
+        if (d89Var == null) {
+            return -16777216;
+        }
+        if (this.s >= 1.0f || this.r == null) {
+            return d89Var.e;
+        }
+        float l = (l() / 2.0f) + m();
+        float l2 = Utilities.l(((((((float) Math.hypot(Math.max(this.x, getWidth() - this.x), Math.max(this.y, getHeight() - this.y))) + am.M(60.0f)) * x1(this.s)) - ((float) Math.hypot((getWidth() / 2.0f) - this.x, l - this.y))) + am.M(80.0f)) / am.M(160.0f));
+        int i = this.r.e;
+        int i2 = this.n.e;
+        float B = gwb.B(l2, 2.0f, 3.0f, l2 * l2);
+        double[] dArr = this.s3;
+        vo2.j(i, dArr);
+        double[] dArr2 = this.t3;
+        vo2.j(i2, dArr2);
+        double d = B;
+        double[] dArr3 = this.u3;
+        if (dArr3.length != 3) {
+            ih6.i("outResult must have a length of 3.");
+            return 0;
+        }
+        double d2 = 1.0d - d;
+        double d3 = (dArr2[0] * d) + (dArr[0] * d2);
+        dArr3[0] = d3;
+        double d4 = (dArr2[1] * d) + (dArr[1] * d2);
+        dArr3[1] = d4;
+        double d5 = (dArr2[2] * d) + (dArr[2] * d2);
+        dArr3[2] = d5;
+        return vo2.b(d3, d4, d5);
+    }
+
+    public final void O(float f, float f2, float f3, int i, Canvas canvas, boolean z) {
+        PorterDuffColorFilter m1 = m1(i);
+        g89 g89Var = this.V1;
+        g89Var.setColorFilter(m1);
+        g89Var.setAlpha(ru7.d4);
+        float f4 = f3 / 2.0f;
+        float f5 = f2 - f4;
+        float f6 = f + f3;
+        float f7 = f2 + f4;
+        g89Var.setBounds((int) f, (int) f5, (int) f6, (int) f7);
+        if (!z) {
+            g89Var.draw(canvas);
+            return;
+        }
+        float f8 = f3 * 0.095f;
+        float f9 = (0.28f * f3) + f;
+        float f10 = f2 - (0.21f * f3);
+        float f11 = (0.74f * f3) + f;
+        float f12 = (0.25f * f3) + f2;
+        RectF rectF = this.W5;
+        rectF.set(f - am.M(2.0f), f5 - am.M(2.0f), f6 + am.M(2.0f), f7 + am.M(2.0f));
+        canvas.saveLayer(rectF, null);
+        g89Var.draw(canvas);
+        Paint paint = this.a2;
+        paint.setStrokeWidth((0.065f * f3 * 2.0f) + f8);
+        canvas.drawLine(f9, f10, f11, f12, paint);
+        canvas.restore();
+        Paint paint2 = this.B1;
+        paint2.setColor(i);
+        paint2.setStrokeWidth(f8);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        canvas.drawLine(f9, f10, f11, f12, paint2);
+        paint2.setStrokeCap(Paint.Cap.BUTT);
+    }
+
+    public final void O0() {
+        this.Z1.y(false);
+        Bitmap bitmap = this.T2;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.T2 = null;
+        }
+        z99 z99Var = this.b9;
+        if (z99Var != null) {
+            z99Var.y(false);
+            this.b9 = null;
+        }
+        z99 z99Var2 = this.m8;
+        if (z99Var2 != null) {
+            z99Var2.y(false);
+            this.m8 = null;
+        }
+        pm pmVar = this.l8;
+        if (pmVar != null) {
+            pmVar.o(this);
+            this.l8 = null;
+            this.n8 = 0L;
+        }
+        P0(this.G);
+        P0(this.H);
+        removeCallbacks(this.q9);
+        f5b f5bVar = this.k2;
+        if (f5bVar != null) {
+            f5bVar.f();
+        }
+        VelocityTracker velocityTracker = this.l0;
+        if (velocityTracker != null) {
+            velocityTracker.recycle();
+            this.l0 = null;
+        }
+        VelocityTracker velocityTracker2 = this.n9;
+        if (velocityTracker2 != null) {
+            velocityTracker2.recycle();
+            this.n9 = null;
+        }
+        HashMap hashMap = this.K7;
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            ((pm) it.next()).o(this);
+        }
+        for (Drawable drawable : this.K.values()) {
+            if (drawable instanceof pm) {
+                ((pm) drawable).o(this);
+            }
+        }
+        hashMap.clear();
+        HashMap hashMap2 = this.L7;
+        Iterator it2 = hashMap2.values().iterator();
+        while (it2.hasNext()) {
+            nm nmVar = ((e89) it2.next()).a;
+            if (nmVar != null) {
+                nmVar.b();
+            }
+        }
+        hashMap2.clear();
+    }
+
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (this.q1 == null || f4 <= 0.004f) {
+            return;
+        }
+        float M = am.M(15.0f);
+        TextPaint textPaint = this.A2;
+        textPaint.setTextSize(M);
+        textPaint.setColor(-1);
+        textPaint.setAlpha((int) (f4 * 255.0f));
+        canvas.drawText(this.q1, ((f + f3) - am.M(16.0f)) - textPaint.measureText(this.q1), f2 + am.M(5.0f), textPaint);
+        textPaint.setAlpha(ru7.d4);
+    }
+
+    public final void P0(c89 c89Var) {
+        if (c89Var != null) {
+            pm pmVar = c89Var.c;
+            if (pmVar != null) {
+                pmVar.o(this);
+            }
+            pm pmVar2 = c89Var.d;
+            if (pmVar2 != null && !this.K7.containsValue(pmVar2)) {
+                c89Var.d.o(this);
+            }
+            c89Var.G = true;
+            d79 d79Var = c89Var.F;
+            if (d79Var != null) {
+                d79Var.e = true;
+                ru7.f(d79Var.a).n(d79Var, ru7.a2);
+                c89Var.F = null;
+            }
+        }
+    }
+
+    public final void Q(float f, float f2, float f3, Canvas canvas, boolean z) {
+        Canvas canvas2;
+        Canvas canvas3;
+        float f4;
+        float f5;
+        if (this.X8 != 0) {
+            if (z) {
+                float M = f2 - am.M(10.0f);
+                Paint.Style style = Paint.Style.STROKE;
+                Paint paint = this.S8;
+                paint.setStyle(style);
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeWidth(am.M(2.0f));
+                paint.setColor(-1);
+                paint.setAlpha(ru7.d4);
+                float M2 = ((am.M(26.0f) + f) - am.M(10.0f)) + am.M(10.0f);
+                float M3 = M + am.M(11.0f);
+                float M4 = am.M(7.25f);
+                float f6 = 1.0f;
+                if (f3 >= 0.0f) {
+                    float l = 1.0f - Utilities.l(f3 / 0.42f);
+                    float h = kq1.h(l, l, l, 1.0f);
+                    if (f3 < 0.6f) {
+                        float f7 = 1.0f - (f3 / 0.6f);
+                        f5 = (1.0f - ((f7 * f7) * f7)) * 364.0f;
+                    } else {
+                        float l2 = Utilities.l((f3 - 0.6f) / 0.12f);
+                        f5 = 364.0f - ((3.0f - (l2 * 2.0f)) * ((4.0f * l2) * l2));
+                    }
+                    f4 = f5;
+                    f6 = h;
+                } else {
+                    f4 = 0.0f;
+                }
+                float f8 = M3 - M4;
+                RectF rectF = this.T8;
+                rectF.set(M2 - M4, f8, M2 + M4, M4 + M3);
+                canvas.drawArc(rectF, -82.0f, f6 * 344.0f, false, paint);
+                canvas.drawLine(M2, f8, M2, M + am.M(2.2f), paint);
+                double radians = Math.toRadians(f4 - 90.0f);
+                canvas3 = canvas;
+                canvas3.drawLine(M2, M3, kq1.g(3.8f, (float) Math.cos(radians), M2), kq1.g(3.8f, (float) Math.sin(radians), M3), paint);
+                paint.setStyle(Paint.Style.FILL);
+                canvas3.drawCircle(M2, M3, am.O(1.2f), paint);
+            } else {
+                canvas3 = canvas;
+                if (n()) {
+                    z99 o1 = o1();
+                    int M5 = am.M(28.0f);
+                    float f9 = M5 / 2.0f;
+                    int i = (int) (f2 - f9);
+                    o1.setBounds((int) ((am.M(26.0f) + f) - f9), i, ((int) ((am.M(26.0f) + f) - f9)) + M5, M5 + i);
+                    o1.draw(canvas3);
+                } else {
+                    int i2 = this.X8;
+                    if (i2 == R.drawable.msg_download) {
+                        z99 p1 = p1();
+                        int M6 = am.M(28.0f);
+                        float f10 = M6 / 2.0f;
+                        int i3 = (int) (f2 - f10);
+                        p1.setBounds((int) ((am.M(26.0f) + f) - f10), i3, ((int) ((am.M(26.0f) + f) - f10)) + M6, M6 + i3);
+                        p1.draw(canvas3);
+                    } else {
+                        o0(canvas3, i2 == R.drawable.msg_retry ? this.T1 : i2 == R.drawable.msg_copy ? this.L1 : this.U1, f + am.M(26.0f), f2, am.M(20.0f), 1.0f);
+                        canvas2 = canvas3;
+                    }
+                }
+            }
+            canvas2 = canvas3;
+        } else {
+            canvas2 = canvas;
+            z99 q1 = q1();
+            int M7 = am.M(27.0f);
+            float f11 = M7 / 2.0f;
+            int i4 = (int) (f2 - f11);
+            q1.setBounds((int) ((am.M(26.0f) + f) - f11), i4, ((int) ((am.M(26.0f) + f) - f11)) + M7, M7 + i4);
+            q1.draw(canvas2);
+        }
+        TextPaint textPaint = this.D1;
+        textPaint.setColor(-1);
+        float f12 = this.t1;
+        if (f12 <= 0.0f) {
+            f12 = am.M(15.0f);
+        }
+        textPaint.setTextSize(f12);
+        String str = this.V8;
+        float M8 = f + am.M(48.0f);
+        float M10 = am.M(5.0f) + f2;
+        int indexOf = str.indexOf(10);
+        if (indexOf >= 0) {
+            canvas.drawText(str, 0, indexOf, M8, M10 - am.M(9.0f), (Paint) textPaint);
+            canvas.drawText(str, indexOf + 1, str.length(), M8, M10 + am.M(9.0f), (Paint) textPaint);
+            return;
+        }
+        Canvas canvas4 = canvas2;
+        if (!s0(str)) {
+            canvas4.drawText(str, M8, M10, textPaint);
+            return;
+        }
+        float textSize = textPaint.getTextSize();
+        TextPaint textPaint2 = this.A2;
+        textPaint2.setTextSize(textSize);
+        textPaint2.setColor(textPaint.getColor());
+        canvas4.drawText(this.x2, M8, M10, textPaint);
+        float measureText = textPaint.measureText(this.x2) + M8;
+        canvas4.drawText(this.y2, measureText, M10, textPaint2);
+        canvas4.drawText(this.z2, textPaint2.measureText(this.y2) + measureText, M10, textPaint);
+    }
+
+    public final void Q0() {
+        int i = this.s9;
+        if (i >= 0) {
+            long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+            this.z9[i] = X0(i, currentAnimationTimeMillis);
+            this.y9[i] = currentAnimationTimeMillis;
+            invalidate();
+        }
+        this.s9 = -1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:173:0x03e4, code lost:
+    
+        if (r1.b0 < (r1.e[0] - 1)) goto L197;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:141:0x0401  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x0468  */
+    /* JADX WARN: Removed duplicated region for block: B:184:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:185:0x024c  */
+    /* JADX WARN: Removed duplicated region for block: B:186:0x0239  */
+    /* JADX WARN: Removed duplicated region for block: B:190:0x021a  */
+    /* JADX WARN: Removed duplicated region for block: B:191:0x020d  */
+    /* JADX WARN: Removed duplicated region for block: B:192:0x0201  */
+    /* JADX WARN: Removed duplicated region for block: B:194:0x01d1  */
+    /* JADX WARN: Removed duplicated region for block: B:195:0x01b6  */
+    /* JADX WARN: Removed duplicated region for block: B:196:0x0188  */
+    /* JADX WARN: Removed duplicated region for block: B:197:0x0180  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x017e  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x0185  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x019d  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x01ce  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x01ff  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0204  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0216  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0232  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0247  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0251  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void R(Canvas canvas, int i, long j) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        boolean z;
+        float f6;
+        float f7;
+        float f8;
+        float max;
+        float f9;
+        float f10;
+        float height;
+        int M;
+        float f1;
+        float f11;
+        float f12;
+        float f13;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        z99 z99Var;
+        String sb;
+        float f14;
+        float M2;
+        z99 z99Var2;
+        float f15;
+        String str;
+        boolean z5 = this.h9 || (this.n1 != null && j < this.v1);
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        if (!this.h9 && z5 && this.O8 && (str = this.V8) != null && !str.equals(this.n1)) {
+            this.O8 = false;
+            this.N8 = currentAnimationTimeMillis;
+        }
+        boolean z6 = this.O8;
+        if (z5) {
+            if (!z6 && (this.V8 == null || currentAnimationTimeMillis - this.N8 >= 360)) {
+                this.O8 = true;
+                this.N8 = currentAnimationTimeMillis;
+                this.V8 = this.n1;
+                int i2 = this.o1;
+                this.X8 = i2;
+                this.q1 = this.p1;
+                this.W8 = false;
+                this.Y8 = currentAnimationTimeMillis;
+                if (i2 == 0) {
+                    z99 q1 = q1();
+                    q1.J(0, false, false);
+                    q1.start();
+                } else if (n()) {
+                    z99 o1 = o1();
+                    o1.J(0, false, false);
+                    o1.start();
+                } else if (this.X8 == R.drawable.msg_download) {
+                    z99 p1 = p1();
+                    p1.J(0, false, false);
+                    p1.start();
+                }
+            }
+        } else if (z6) {
+            this.O8 = false;
+            this.N8 = currentAnimationTimeMillis;
+        }
+        String str2 = this.V8;
+        if (str2 == null) {
+            return;
+        }
+        float f16 = (currentAnimationTimeMillis - this.N8) / 1000.0f;
+        if (this.O8) {
+            boolean z7 = str2.indexOf(10) >= 0 || r1(this.V8) + ((float) am.M(66.0f)) >= ((float) (i - am.M(32.0f)));
+            if (f16 >= 0.5f) {
+                f4 = 1.0f;
+                f15 = 2.0f;
+                f = 0.0f;
+            } else {
+                f15 = 2.0f;
+                f = 0.0f;
+                f4 = (float) g1(f16, z7 ? 0.75d : 0.6d, 0.42d);
+            }
+            f2 = f15;
+        } else {
+            f = 0.0f;
+            if (!this.W8) {
+                if (f16 >= 0.36f) {
+                    this.V8 = null;
+                    return;
+                }
+                float f17 = f16 / 0.36f;
+                float f18 = f17;
+                int i3 = 0;
+                float f19 = 1.0f;
+                f2 = 2.0f;
+                float f20 = 0.0f;
+                while (i3 < 12) {
+                    float f21 = (f20 + f19) / 2.0f;
+                    float f22 = 1.0f - f21;
+                    float f23 = f22 * 3.0f;
+                    if (j10.x(f21, f21, f21, (f23 * f21 * f21 * 0.9f) + gwb.C(f23, f22, f21, 0.5f)) < f17) {
+                        f20 = f21;
+                    } else {
+                        f19 = f21;
+                    }
+                    i3++;
+                    f18 = f21;
+                }
+                f3 = 3.0f;
+                f4 = 1.0f - (((f18 * f18) * f18) + (((((1.0f - f18) * 3.0f) * f18) * f18) * 0.5f));
+                if (!this.O8 || f4 > f) {
+                    invalidate();
+                }
+                boolean z8 = this.V8.indexOf(10) < 0;
+                float M3 = am.M(!z8 ? 14.0f : 15.0f);
+                TextPaint textPaint = this.D1;
+                textPaint.setTextSize(M3);
+                float r1 = r1(this.V8);
+                if (this.q1 == null) {
+                    float M4 = am.M(15.0f);
+                    TextPaint textPaint2 = this.A2;
+                    textPaint2.setTextSize(M4);
+                    f5 = textPaint2.measureText(this.q1) + am.M(16.0f);
+                } else {
+                    f5 = f;
+                }
+                float min = Math.min(i - am.M(32.0f), am.M(66.0f) + r1 + f5);
+                float M5 = am.M(!z8 ? 56.0f : 44.0f);
+                float M6 = (min - am.M(66.0f)) - f5;
+                this.t1 = textPaint.getTextSize() * ((r1 > M6 || r1 <= f) ? 1.0f : Math.max(0.8f, M6 / r1));
+                z = f4 >= f;
+                if (z) {
+                    f6 = f;
+                    f7 = f6;
+                } else {
+                    f6 = Utilities.l(f16 / 0.14f);
+                    f7 = f;
+                }
+                float max2 = Math.max(f4, f7);
+                if (z) {
+                    f8 = 0.8f;
+                    max = (Math.max(f7, max2 - 1.0f) + Math.min(1.0f, max2 / 0.55f)) * M5;
+                } else {
+                    max = M5;
+                    f8 = 0.8f;
+                }
+                if (z) {
+                    float f24 = min - max;
+                    if (max2 <= 1.0f) {
+                        max2 = f1(0.15f, 1.0f, max2);
+                    }
+                    f9 = (f24 * max2) + max;
+                } else {
+                    f9 = am.U1(min, M5, f6 * f6);
+                }
+                float h = !z ? kq1.h(f6, f6, f6, 1.0f) : 1.0f;
+                if (max < 0.5f) {
+                    float f25 = i / f2;
+                    if (this.g1 > 0.001f) {
+                        f10 = 0.15f;
+                        height = a1() - (Utilities.l(this.g1) * b1());
+                        M = am.M(12.0f);
+                    } else {
+                        f10 = 0.15f;
+                        height = ((getHeight() - this.w3) - am.M(40.0f)) - am.M(20.0f);
+                        M = am.M(14.0f);
+                    }
+                    float f26 = this.h9 ? this.g9 : (height - M) - (M5 / f2);
+                    float f27 = f9 / f2;
+                    float f28 = max / f2;
+                    RectF rectF = this.M8;
+                    rectF.set(f25 - f27, f26 - f28, f25 + f27, f26 + f28);
+                    float min2 = Math.min(f28, am.M(24.0f));
+                    this.F1.rewind();
+                    this.F1.addRoundRect(rectF, min2, min2, Path.Direction.CW);
+                    this.U8 = 352321535;
+                    this.B6 = true;
+                    J(canvas, rectF, min2, h);
+                    this.U8 = 0;
+                    this.B6 = false;
+                    if (z) {
+                        f1 = 1.0f - Utilities.l(f16 / 0.05f);
+                        f11 = 1.0f;
+                    } else {
+                        float f110 = f1(0.2f, 0.95f, f4);
+                        f1 = f1(0.08f, 0.5f, f4);
+                        f11 = f110;
+                    }
+                    if (f1 <= 0.004f) {
+                        return;
+                    }
+                    if (this.O8) {
+                        f13 = (currentAnimationTimeMillis - this.Y8) / 1000.0f;
+                        f12 = Utilities.l((f16 - f10) / 0.23f);
+                    } else {
+                        f12 = 1.0f;
+                        f13 = -1.0f;
+                    }
+                    float B = gwb.B(f12, f2, f3, f1 * f12 * f12);
+                    if (this.O8 && f12 < 1.0f) {
+                        invalidate();
+                    }
+                    int i4 = this.X8;
+                    boolean z9 = i4 == R.drawable.msg_recent || (i4 == R.drawable.msg_retry && s0(this.V8));
+                    float A = this.O8 ? ah4.A(1.0f, f11, 0.35f, 1.0f) : xz6.w(f9, min, 1.0f, 0.05f);
+                    canvas.save();
+                    canvas.clipPath(this.F1);
+                    canvas.scale(A, A, f25, f26);
+                    if (i() && ((this.T4 || this.b2) && canvas.isHardwareAccelerated())) {
+                        if (this.c9 == null) {
+                            this.c9 = em1.d("toastContent");
+                        }
+                        if ((this.X8 != 0 || (z99Var2 = this.Z8) == null || z99Var2.b0 >= z99Var2.e[0] - 1) && (!n() || (z99Var = this.a9) == null || z99Var.b0 >= z99Var.e[0] - 1)) {
+                            z99 z99Var3 = this.b9;
+                            if (z99Var3 == null || this.X8 != R.drawable.msg_download) {
+                                z2 = true;
+                                z3 = false;
+                            } else {
+                                z3 = false;
+                                z2 = true;
+                            }
+                            z4 = z3;
+                            if ((z9 || f13 < 0.0f || f13 >= f8) && !z4) {
+                                z2 = z3;
+                            }
+                            if (z4) {
+                                invalidate();
+                            }
+                            StringBuilder sb2 = new StringBuilder();
+                            sb2.append(this.V8);
+                            sb2.append(this.X8);
+                            int i5 = (int) min;
+                            sb2.append(i5);
+                            sb2.append((int) this.t1);
+                            sb = sb2.toString();
+                            if (z2 && sb.equals(this.e9) && ez.p(this.c9)) {
+                                f14 = M5;
+                            } else {
+                                this.e9 = sb;
+                                f14 = M5;
+                                Q(0.0f, f14 / 2.0f, f13, ez.c(i5, (int) M5, this.c9), z9);
+                                ez.m(this.c9);
+                            }
+                            M2 = (1.0f - f11) * am.M(5.0f);
+                            if (Math.abs(M2 - this.d9) > 0.25f) {
+                                this.d9 = M2;
+                                Object obj = this.c9;
+                                if (M2 <= 0.3f) {
+                                    M2 = 0.0f;
+                                }
+                                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                                ez.x(obj, M2);
+                            }
+                            ez.u(this.c9, f1);
+                            float f29 = f14 / 2.0f;
+                            canvas.translate(f25 - (min / 2.0f), f26 - f29);
+                            ez.j(canvas, this.c9);
+                            P(0.0f, f29, min, B, canvas);
+                        } else {
+                            z2 = true;
+                            z3 = false;
+                        }
+                        z4 = z2;
+                        if (z9) {
+                        }
+                        z2 = z3;
+                        if (z4) {
+                        }
+                        StringBuilder sb22 = new StringBuilder();
+                        sb22.append(this.V8);
+                        sb22.append(this.X8);
+                        int i52 = (int) min;
+                        sb22.append(i52);
+                        sb22.append((int) this.t1);
+                        sb = sb22.toString();
+                        if (z2) {
+                        }
+                        this.e9 = sb;
+                        f14 = M5;
+                        Q(0.0f, f14 / 2.0f, f13, ez.c(i52, (int) M5, this.c9), z9);
+                        ez.m(this.c9);
+                        M2 = (1.0f - f11) * am.M(5.0f);
+                        if (Math.abs(M2 - this.d9) > 0.25f) {
+                        }
+                        ez.u(this.c9, f1);
+                        float f292 = f14 / 2.0f;
+                        canvas.translate(f25 - (min / 2.0f), f26 - f292);
+                        ez.j(canvas, this.c9);
+                        P(0.0f, f292, min, B, canvas);
+                    } else {
+                        canvas.saveLayerAlpha(rectF, (int) (f1 * 255.0f));
+                        float f30 = f25 - (min / 2.0f);
+                        Q(f30, f26, f13, canvas, z9);
+                        canvas.restore();
+                        P(f30, f26, min, B, canvas);
+                    }
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            if (f16 >= 0.14f) {
+                this.V8 = null;
+                this.W8 = false;
+                return;
+            } else {
+                f2 = 2.0f;
+                f4 = -1.0f;
+            }
+        }
+        f3 = 3.0f;
+        if (!this.O8) {
+        }
+        invalidate();
+        if (this.V8.indexOf(10) < 0) {
+        }
+        float M32 = am.M(!z8 ? 14.0f : 15.0f);
+        TextPaint textPaint3 = this.D1;
+        textPaint3.setTextSize(M32);
+        float r12 = r1(this.V8);
+        if (this.q1 == null) {
+        }
+        float min3 = Math.min(i - am.M(32.0f), am.M(66.0f) + r12 + f5);
+        float M52 = am.M(!z8 ? 56.0f : 44.0f);
+        float M62 = (min3 - am.M(66.0f)) - f5;
+        this.t1 = textPaint3.getTextSize() * ((r12 > M62 || r12 <= f) ? 1.0f : Math.max(0.8f, M62 / r12));
+        if (f4 >= f) {
+        }
+        if (z) {
+        }
+        float max22 = Math.max(f4, f7);
+        if (z) {
+        }
+        if (z) {
+        }
+        if (!z) {
+        }
+        if (max < 0.5f) {
+        }
+    }
+
+    public final void R0() {
+        float f = this.f0;
+        if (f == 0.0f && this.g0 == 0.0f) {
+            return;
+        }
+        this.j0 = f;
+        this.k0 = this.g0;
+        this.a0 = AnimationUtils.currentAnimationTimeMillis();
+        this.V = true;
+    }
+
+    public final void S0() {
+        int i = this.W7;
+        if (i < 0 || this.Y7 >= this.X7) {
+            return;
+        }
+        this.Z7 = j1(i);
+        this.Y7 = AnimationUtils.currentAnimationTimeMillis();
+        invalidate();
+    }
+
+    public final float T(float f) {
+        if (this.R4 >= 1.0f) {
+            return 1.0f;
+        }
+        return am.U1(this.U4 ? 0.85f : 0.92f, 1.0f, f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0056, code lost:
+    
+        if (r11 != null) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap T0() {
+        RLottieNative rLottieNative;
+        int width = getWidth();
+        int height = getHeight();
+        if (width > 0 && height > 0) {
+            float f = this.g1;
+            this.g1 = 0.0f;
+            int min = Math.min(height, (int) (width * 1.92f));
+            int max = (int) Math.max(0.0f, Math.min(height - min, ((l() / 2.0f) + m()) - (min / 2.0f)));
+            try {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                Bitmap createBitmap = Bitmap.createBitmap(width, min, config);
+                if (this.T2 == null) {
+                    z99 z99Var = this.Z1;
+                    if (z99Var.b > 0) {
+                        try {
+                            rLottieNative = RLottieNative.b(am.y2(null, R.raw.plane_logo_plain), null, null, null);
+                            if (rLottieNative != null) {
+                                try {
+                                    Bitmap createBitmap2 = Bitmap.createBitmap(z99Var.b, z99Var.c, config);
+                                    rLottieNative.c(Math.min(33, rLottieNative.a[0] - 1), createBitmap2, true);
+                                    this.T2 = createBitmap2;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    try {
+                                        lf4.g(th, true);
+                                    } finally {
+                                        if (rLottieNative != null) {
+                                            rLottieNative.d();
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Throwable th2) {
+                            th = th2;
+                            rLottieNative = null;
+                        }
+                    }
+                }
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.translate(0.0f, -max);
+                System.currentTimeMillis();
+                z(canvas, width, height);
+                this.V2 = true;
+                A(canvas, width);
+                this.V2 = false;
+                canvas.setBitmap(null);
+                this.g1 = f;
+                return createBitmap;
+            } catch (OutOfMemoryError unused) {
+                this.g1 = f;
+            }
+        }
+        return null;
+    }
+
+    public final Drawable U(String str) {
+        HashMap hashMap = this.K;
+        Drawable drawable = (Drawable) hashMap.get(str);
+        if (drawable == null) {
+            drawable = ay3.g(str);
+            if (drawable == null) {
+                drawable = ay3.g(str.replace("️", ""));
+            }
+            if (drawable != null) {
+                hashMap.put(str, drawable);
+            }
+        }
+        return drawable;
+    }
+
+    public final void U0(String str) {
+        if (this.w0) {
+            this.v2 = this.M0.c() + am.M(2.0f) + am.M(12.0f) + am.M(8.0f) + am.M(11.0f);
+            this.w0 = false;
+            this.B0 = false;
+            this.u2 = this.C0 * this.H0 > 0.001f;
+            this.s2 = AnimationUtils.currentAnimationTimeMillis();
+            this.D0 = this.C0;
+            this.E0 = 0.0f;
+            this.F0 = System.currentTimeMillis();
+            q69 q69Var = this.u0;
+            if (q69Var != null) {
+                i1(q69Var);
+            }
+            t1(true);
+            if (str != null) {
+                d1(0, str, null);
+            }
+            i0();
+            this.e = null;
+            this.v0 = null;
+            fu8 fu8Var = this.c;
+            if (fu8Var != null) {
+                fu8Var.t2(0);
+            }
+        }
+    }
+
+    public final Bitmap V(pm pmVar) {
+        Bitmap n;
+        gm gmVar = pmVar.k;
+        if (gmVar != null) {
+            z99 y = gmVar.y();
+            if (y != null) {
+                if (!this.V2) {
+                    y.R(0L);
+                }
+                if (y.q()) {
+                    if (y.R != null) {
+                        return y.R;
+                    }
+                    if (y.S != null) {
+                        return y.S;
+                    }
+                    return null;
+                }
+            } else {
+                en m = gmVar.m();
+                if (m != null) {
+                    if (!this.V2) {
+                        m.D(System.currentTimeMillis());
+                    }
+                    if (m.s()) {
+                        return m.m();
+                    }
+                } else if (gmVar.C() && gmVar.E() && (n = gmVar.n()) != null && !n.isRecycled()) {
+                    return n;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final float V0() {
+        if (this.h1 < 0.5f) {
+            return 1.0f;
+        }
+        return Utilities.l((AnimationUtils.currentAnimationTimeMillis() - this.K2) / 420.0f);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0076 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final c89 W() {
+        long j;
+        c89 c89Var = new c89();
+        ArrayList arrayList = this.J;
+        if (!arrayList.isEmpty()) {
+            c89Var.a = (byte) 1;
+            c89Var.b = new Drawable[arrayList.size()];
+            c89Var.w = new long[arrayList.size()];
+            c89Var.x = new boolean[arrayList.size()];
+            long[] jArr = new long[arrayList.size()];
+            c89Var.y = jArr;
+            if (this.T4) {
+                Arrays.fill(jArr, 1L);
+            }
+            for (int i = 0; i < c89Var.b.length; i++) {
+                String str = (String) arrayList.get(i);
+                c89Var.b[i] = U(str);
+                if (str.startsWith("c:")) {
+                    try {
+                        j = Long.parseLong(str.substring(2));
+                    } catch (NumberFormatException unused) {
+                    }
+                    long[] jArr2 = c89Var.w;
+                    if (j > 0) {
+                        j = (-1) - (str.hashCode() & 4294967295L);
+                    }
+                    jArr2[i] = j;
+                    c89Var.x[i] = c79.d(c89Var.b[i]);
+                }
+                j = 0;
+                long[] jArr22 = c89Var.w;
+                if (j > 0) {
+                }
+                jArr22[i] = j;
+                c89Var.x[i] = c79.d(c89Var.b[i]);
+            }
+        }
+        return c89Var;
+    }
+
+    public final void X(c89 c89Var) {
+        TLRPC.Document document;
+        if (c89Var == null || c89Var.G || c89Var.a != 2 || c89Var.F != null || (document = c89Var.A) == null) {
+            return;
+        }
+        c89Var.F = new d79(this.b, document, c89Var.B, am.M(48.0f), new t75(this, c89Var, (byte) 27));
+    }
+
+    public final float X0(int i, long j) {
+        return 1.0f - ((1.0f - this.A9[i]) * ((float) Math.exp((-(j - this.x9[i])) / 90.0f)));
+    }
+
+    public final boolean Y(Bitmap bitmap) {
+        float[] fArr = jqd.b;
+        float f = fArr[36];
+        float f2 = fArr[38];
+        float f3 = fArr[24];
+        if (this.T3 != null && this.U3 == bitmap && f == this.V3 && f2 == this.W3 && f3 == this.X3) {
+            return true;
+        }
+        if (bitmap == null || bitmap.isRecycled()) {
+            return false;
+        }
+        this.U3 = bitmap;
+        this.V3 = f;
+        this.W3 = f2;
+        this.X3 = f3;
+        Bitmap bitmap2 = this.T3;
+        if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || this.T3.getHeight() != bitmap.getHeight()) {
+            this.T3 = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        }
+        this.T3.eraseColor(0);
+        Canvas canvas = new Canvas(this.T3);
+        double radians = Math.toRadians(f3);
+        float f4 = (float) (-Math.cos(radians));
+        float f5 = (float) (-Math.sin(radians));
+        float O = am.O(f);
+        float O2 = am.O(f2);
+        float f6 = f4 * O2;
+        float f7 = O2 * f5;
+        canvas.drawBitmap(bitmap, f6, f7, (Paint) null);
+        canvas.drawBitmap(bitmap, f6 - (f4 * O), f7 - (f5 * O), this.Y3);
+        return true;
+    }
+
+    public final void Y0(d89 d89Var, float f, float f2) {
+        if (d89Var != null) {
+            this.c7 = W0(d89Var.c);
+        }
+        if (this.h2) {
+            if (this.r != null) {
+                this.r = null;
+            }
+            this.n = d89Var;
+            this.s = 1.0f;
+            invalidate();
+            return;
+        }
+        this.r = this.n;
+        this.n = d89Var;
+        this.s = 0.0f;
+        this.w = System.currentTimeMillis();
+        this.x = f;
+        this.y = f2;
+        this.r0++;
+        i0();
+        invalidate();
+    }
+
+    public final void Z(c89 c89Var) {
+        pm pmVar;
+        gm gmVar;
+        if (c89Var == null || c89Var.e != null || (pmVar = c89Var.c) == null) {
+            return;
+        }
+        d79 d79Var = c89Var.F;
+        if ((d79Var == null || d79Var.h) && (gmVar = pmVar.k) != null && gmVar.C() && gmVar.E()) {
+            int M = am.M(48.0f);
+            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            c89Var.c.setBounds(0, 0, M, M);
+            c89Var.c.setColorFilter(null);
+            c89Var.c.setAlpha(ru7.d4);
+            gmVar.i1 = 1.0f;
+            c89Var.c.draw(canvas);
+            E0(c89Var, createBitmap);
+        }
+    }
+
+    public final String a0() {
+        String M0 = jh6.M0(2131746137, null);
+        if (!M0.equals(this.w2)) {
+            this.w2 = M0;
+            Matcher matcher = Pattern.compile("\\d+").matcher(M0);
+            if (matcher.find()) {
+                this.x2 = M0.substring(0, matcher.start());
+                this.y2 = matcher.group();
+                this.z2 = M0.substring(matcher.end());
+            } else {
+                this.x2 = M0;
+                this.z2 = "";
+                this.y2 = "";
+            }
+        }
+        return this.w2;
+    }
+
+    public final float a1() {
+        return (getHeight() - this.w3) - am.M(10.0f);
+    }
+
+    public final float b(double d) {
+        float f = this.B4;
+        double sin = Math.sin((f * 78.233d) + (((f * 17.31d) + d) * 12.9898d)) * 43758.5453d;
+        return ((float) (sin - Math.floor(sin))) * 300.0f;
+    }
+
+    public final float b1() {
+        float max = Math.max(am.M(160.0f), a1() - ((((l() + (am.M(51.0f) + this.v3)) + am.M(24.0f)) + am.M(11.0f)) + am.M(13.0f)));
+        if (this.i1 == 2 && this.y1) {
+            ArrayList arrayList = this.w1;
+            if (arrayList.size() <= 3) {
+                max = Math.min(max, arrayList.isEmpty() ? am.M(286.0f) : am.M(8.0f) + (((getWidth() - (am.M(10.0f) << 1)) - am.M(8.0f)) / 3.0f));
+            }
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        float f = this.R2;
+        if (f < 0.0f || this.g1 < 0.01f) {
+            this.R2 = max;
+        } else if (f != max) {
+            long min = Math.min(64L, Math.max(0L, currentAnimationTimeMillis - this.S2));
+            float f2 = this.R2;
+            float A = ah4.A(1.0f, (float) Math.exp((-min) / 140.0f), max - f2, f2);
+            this.R2 = A;
+            if (Math.abs(max - A) < 0.5f) {
+                this.R2 = max;
+            } else {
+                invalidate();
+            }
+        }
+        this.S2 = currentAnimationTimeMillis;
+        return this.R2;
+    }
+
+    public final void c() {
+        d89 d89Var;
+        Runnable runnable = this.f2;
+        if (runnable != null) {
+            runnable.run();
+        }
+        if (!this.g2 && !this.J.isEmpty() && (d89Var = this.n) != null && (d89Var.a != 0 || this.G.a == 2)) {
+            this.U7 = AnimationUtils.currentAnimationTimeMillis();
+            this.R7 = -1;
+            this.P7 = 0.0f;
+            setSceneFromCard(t(this.N7));
+        }
+        setPattern(W());
+        if (!this.h2) {
+            this.s0 = AnimationUtils.currentAnimationTimeMillis();
+        }
+        B0();
+    }
+
+    public final float c1(float f, float f2, int i, int i2) {
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        int i3;
+        float f7;
+        if (!this.A3) {
+            return 0.0f;
+        }
+        float f8 = i;
+        float f9 = f - (f8 / 2.0f);
+        float f10 = this.J3;
+        float f11 = i2;
+        float f12 = f2 - (f11 / 2.0f);
+        float f13 = (this.K3 * f12) + (f9 * f10);
+        float abs = ((Math.abs(this.K3) * f11) + (Math.abs(f10) * f8)) / 2.0f;
+        float f14 = 1.0f;
+        float max = Math.max(1.0f, abs);
+        float[] fArr = jqd.b;
+        float f15 = fArr[19] / 100.0f;
+        if (f15 > 0.0f) {
+            float f16 = this.K3;
+            float max2 = ((f12 * this.J3) + (f9 * (-f16))) / Math.max(1.0f, ((Math.abs(this.J3) * f11) + (Math.abs(f16) * f8)) / 2.0f);
+            f13 -= ((f15 * f8) * max2) * max2;
+        }
+        float f17 = (f13 - this.y3) / this.z3;
+        float f18 = fArr[20] / 100.0f;
+        if (f18 > 0.0f) {
+            f17 += (((((float) Math.asin(xz6.w(f13, max, 1.0f, -1.0f))) - Math.max(-2.1991148f, Math.min(2.1991148f, (this.y3 / max) * 1.5707964f))) / ((this.z3 / max) * 1.5707964f)) - f17) * f18;
+            f3 = xz6.B(1.0f, (float) Math.cos(Math.max(-1.5707964f, Math.min(1.5707964f, r4))), (f18 * fArr[31]) / 100.0f, 1.0f);
+        } else {
+            f3 = 1.0f;
+        }
+        this.p4 = f17;
+        float f19 = this.G3;
+        this.q4 = f19 * f3;
+        float f20 = fArr[34] / 100.0f;
+        int i4 = (f17 > 4.0f ? 1 : (f17 == 4.0f ? 0 : -1));
+        if ((i4 > 0 || f17 < -4.0f) && f20 <= 0.0f) {
+            this.n4 = 0.0f;
+            return 0.0f;
+        }
+        float f21 = fArr[32];
+        float f22 = f17 / fArr[29];
+        c89 c89Var = this.G;
+        if (c89Var != null && c89Var.a == 1) {
+            f14 = 0.7f;
+        }
+        float f23 = f3 * f14;
+        if (f22 > 4.0f || f22 < -4.0f) {
+            f4 = 0.0f;
+            f5 = f23;
+            f6 = 4.0f;
+            i3 = i4;
+            f7 = 0.0f;
+        } else {
+            float abs2 = Math.abs(f22);
+            f4 = 0.0f;
+            f5 = f23;
+            f6 = 4.0f;
+            i3 = i4;
+            f7 = f19 * f23 * ((float) Math.exp(Math.pow(abs2, f21) * (-0.5d)));
+        }
+        this.n4 = f7;
+        float exp = (fArr[28] / 100.0f) * ((i3 > 0 || f17 < -4.0f) ? f4 : (float) Math.exp(Math.pow(Math.abs(f17), f21) * (-0.5d)));
+        if (f20 > f4) {
+            float f24 = f17 - fArr[33];
+            if (f24 < f6 && f24 > -4.0f) {
+                exp += f20 * ((float) Math.exp(Math.pow(Math.abs(f24), f21) * (-0.5d)));
+            }
+        }
+        return this.G3 * f5 * exp;
+    }
+
+    public final void d(int i) {
+        this.g2 = true;
+        boolean z = this.G.a != 0;
+        this.J.clear();
+        this.P7 = 0.0f;
+        this.N7 = i;
+        d89 d89Var = this.n;
+        if (d89Var == null || d89Var.a != 0 || d89Var.f != i) {
+            setSceneFromCard(t(i));
+        }
+        if (z) {
+            setPattern(new c89());
+        }
+        Runnable runnable = this.f2;
+        if (runnable != null) {
+            runnable.run();
+        }
+        this.g2 = false;
+    }
+
+    public final void d1(int i, String str, String str2) {
+        long currentTimeMillis = 0 - System.currentTimeMillis();
+        if (currentTimeMillis > 0) {
+            postDelayed(new p96((Object) this, i, (Object) str, (Object) str2, (byte) 24), currentTimeMillis);
+            return;
+        }
+        this.o1 = i;
+        this.n1 = str;
+        this.p1 = str2;
+        this.v1 = System.currentTimeMillis() + (str2 != null ? 4000 : 2800);
+        invalidate();
+    }
+
+    public final void e(int i, ArrayList arrayList, boolean z) {
+        int i2 = -1;
+        if (z && ve0.h != null) {
+            int i3 = 0;
+            while (true) {
+                int[] iArr = ve0.h;
+                if (i3 >= iArr.length) {
+                    break;
+                }
+                if (iArr[i3] == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (i2 < 0) {
+            i2 = G9;
+        }
+        if (arrayList == null || arrayList.isEmpty()) {
+            d(i2);
+            return;
+        }
+        this.g2 = true;
+        this.N7 = i2;
+        d89 d89Var = this.n;
+        if (d89Var == null || d89Var.a != 0 || d89Var.f != i2) {
+            setSceneFromCard(t(i2));
+        }
+        this.P7 = 0.0f;
+        ArrayList arrayList2 = this.J;
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
+            if (arrayList2.size() >= 6) {
+                break;
+            }
+            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+                String n = xz6.n(j, "c:");
+                HashMap hashMap = this.K;
+                if (!hashMap.containsKey(n)) {
+                    pm m = pm.m(this.b, j, null, 2);
+                    m.b(this);
+                    hashMap.put(n, m);
+                }
+                if (!arrayList2.contains(n)) {
+                    arrayList2.add(n);
+                }
+            } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
+                TLRPC.TL_reactionEmoji tL_reactionEmoji = (TLRPC.TL_reactionEmoji) reaction;
+                if (!TextUtils.isEmpty(tL_reactionEmoji.emoticon)) {
+                    String str = tL_reactionEmoji.emoticon;
+                    String replace = (str == null || str.startsWith("c:")) ? str : str.replace("️", "");
+                    this.e2.put(replace, str);
+                    if (!arrayList2.contains(replace)) {
+                        arrayList2.add(replace);
+                    }
+                }
+            }
+        }
+        c();
+        this.g2 = false;
+    }
+
+    public final void e0(int[] iArr, int i) {
+        iArr[0] = -7829368;
+        iArr[1] = -11184811;
+        iArr[2] = -13421773;
+        ArrayList<TL_stars.StarGiftAttribute> arrayList = ((TL_stars.TL_starGiftUnique) this.w1.get(i)).attributes;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i2);
+            i2++;
+            TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+            if (starGiftAttribute2 instanceof TL_stars.starGiftAttributeBackdrop) {
+                TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) starGiftAttribute2;
+                iArr[0] = stargiftattributebackdrop.center_color | (-16777216);
+                iArr[1] = stargiftattributebackdrop.edge_color | (-16777216);
+                iArr[2] = stargiftattributebackdrop.pattern_color | (-16777216);
+            }
+        }
+    }
+
+    public final float f(float f, float f2, float f3) {
+        float A = ah4.A(f2, f, 1.0f - ((float) Math.pow(1.0f - f3, this.Z2)), f);
+        return Math.abs(f2 - A) < 0.002f ? f2 : A;
+    }
+
+    public final int f0() {
+        int size = this.w1.size();
+        if (!this.y1 || size <= 0 || size >= 3) {
+            return 3;
+        }
+        return size;
+    }
+
+    public final pm g0(long j, TLRPC.Document document) {
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.K7;
+        pm pmVar = (pm) hashMap.get(valueOf);
+        if (pmVar != null) {
+            return pmVar;
+        }
+        pm l = pm.l(this.b, 24, document);
+        l.b(this);
+        hashMap.put(Long.valueOf(j), l);
+        return l;
+    }
+
+    public String getCurrentLink() {
+        String str;
+        if (this.w0 && (str = this.e) != null && this.v0 != null) {
+            return str;
+        }
+        if (this.u0 != null) {
+            return this.d;
+        }
+        return null;
+    }
+
+    public ArrayList<TLRPC.Reaction> getPickedEmoji() {
+        ArrayList<TLRPC.Reaction> arrayList = new ArrayList<>();
+        ArrayList arrayList2 = this.J;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            String str = (String) obj;
+            if (str.startsWith("c:")) {
+                try {
+                    TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+                    tL_reactionCustomEmoji.document_id = Long.parseLong(str.substring(2));
+                    arrayList.add(tL_reactionCustomEmoji);
+                } catch (NumberFormatException unused) {
+                }
+            } else {
+                TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+                String str2 = (String) this.e2.get(str);
+                if (str2 != null) {
+                    str = str2;
+                }
+                tL_reactionEmoji.emoticon = str;
+                arrayList.add(tL_reactionEmoji);
+            }
+        }
+        return arrayList;
+    }
+
+    public int getThemeBackdropIndex() {
+        d89 d89Var = this.n;
+        if (d89Var == null || d89Var.a != 0) {
+            return -1;
+        }
+        return d89Var.f;
+    }
+
+    public TL_stars.TL_starGiftUnique getThemeGift() {
+        int i;
+        c89 c89Var = this.G;
+        if (c89Var.a != 2 || (i = c89Var.q) < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.w1;
+        if (i < arrayList.size()) {
+            return (TL_stars.TL_starGiftUnique) arrayList.get(this.G.q);
+        }
+        return null;
+    }
+
+    public long getThemeGiftSavedId() {
+        Long l;
+        TL_stars.TL_starGiftUnique themeGift = getThemeGift();
+        if (themeGift != null) {
+            l = (Long) this.z1.get(Long.valueOf(themeGift.id));
+        } else {
+            l = null;
+        }
+        if (l != null) {
+            return l.longValue();
+        }
+        return 0L;
+    }
+
+    public final boolean h0() {
+        return this.y1 && this.w1.isEmpty();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    public final void i0() {
+        try {
+            performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+    }
+
+    public final void i1(q69 q69Var) {
+        r69 r69Var = this.t0;
+        if (r69Var.q != 2 || r69Var.o >= 1.0f) {
+            postDelayed(new iz8(this, q69Var, (byte) 18), 40L);
+        } else {
+            r69Var.m = q69Var;
+            invalidate();
+        }
+    }
+
+    public final boolean j0(Canvas canvas) {
+        if (i()) {
+            return (this.T4 || this.b2) && canvas.isHardwareAccelerated() && ez.p(this.J1);
+        }
+        return false;
+    }
+
+    public final float j1(int i) {
+        if (i != this.W7) {
+            return 1.0f;
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        if (this.Y7 < this.X7) {
+            float l = 1.0f - Utilities.l((currentAnimationTimeMillis - r6) / 110.0f);
+            return 1.0f - ((1.0f - (l * l)) * 0.08f);
+        }
+        double g1 = g1((currentAnimationTimeMillis - r4) / 1000.0f, 0.6d, 0.28d);
+        if (currentAnimationTimeMillis - this.Y7 > 900) {
+            this.W7 = -1;
+            return 1.0f;
+        }
+        float f = this.Z7;
+        return ((1.0f - f) * ((float) g1)) + f;
+    }
+
+    public final float l() {
+        return am.U1(1.07f, 1.0f, this.E2) * getWidth() * 0.745f;
+    }
+
+    public final void l0() {
+        if (this.V8 == null) {
+            this.v1 = 0L;
+            return;
+        }
+        this.v1 = 0L;
+        if (this.O8) {
+            this.O8 = false;
+            this.N8 = AnimationUtils.currentAnimationTimeMillis();
+        }
+        this.W8 = true;
+        invalidate();
+    }
+
+    public final e89 l1(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        Long valueOf = Long.valueOf(tL_starGiftUnique.id);
+        HashMap hashMap = this.L7;
+        e89 e89Var = (e89) hashMap.get(valueOf);
+        if (e89Var == null) {
+            e89Var = new e89();
+            ArrayList<TL_stars.StarGiftAttribute> arrayList = tL_starGiftUnique.attributes;
+            int size = arrayList.size();
+            TLRPC.Document document = null;
+            int i = 0;
+            while (i < size) {
+                TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i);
+                i++;
+                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+                if (starGiftAttribute2 instanceof TL_stars.starGiftAttributePattern) {
+                    document = ((TL_stars.starGiftAttributePattern) starGiftAttribute2).document;
+                }
+            }
+            if (document != null) {
+                nm nmVar = new nm(am.M(28.0f), this);
+                e89Var.a = nmVar;
+                nmVar.i(document, false);
+                e89Var.a.a();
+                e89Var.b = document.id;
+            }
+            hashMap.put(Long.valueOf(tL_starGiftUnique.id), e89Var);
+        }
+        return e89Var;
+    }
+
+    public final float m() {
+        float max = ((1.0f - Math.max(this.L2, this.E2)) * am.M(16.0f)) + (((getHeight() * 0.468f) - (l() / 2.0f)) - am.M(15.0f));
+        return am.U1(max, Math.max(am.M(51.0f) + this.v3, Math.min(max, (((a1() - b1()) - am.M(13.0f)) - (am.M(35.0f) * Math.max(this.L2, this.E2))) - l())), this.g1);
+    }
+
+    public final PorterDuffColorFilter m1(int i) {
+        SparseArray sparseArray = this.f7;
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) sparseArray.get(i);
+        if (porterDuffColorFilter != null) {
+            return porterDuffColorFilter;
+        }
+        if (sparseArray.size() > 96) {
+            sparseArray.clear();
+        }
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        sparseArray.put(i, porterDuffColorFilter2);
+        return porterDuffColorFilter2;
+    }
+
+    public final boolean n() {
+        String str;
+        return (this.X8 != R.drawable.msg_retry || (str = this.V8) == null || s0(str)) ? false : true;
+    }
+
+    public final boolean n0(float f, float f2) {
+        if (this.q1 == null || !this.O8) {
+            return false;
+        }
+        RectF rectF = this.M8;
+        if (rectF.isEmpty()) {
+            return false;
+        }
+        float f3 = rectF.right;
+        float M = am.M(15.0f);
+        TextPaint textPaint = this.A2;
+        textPaint.setTextSize(M);
+        float measureText = (f3 - textPaint.measureText(this.q1)) - am.M(28.0f);
+        float M2 = rectF.top - am.M(6.0f);
+        float M3 = rectF.right + am.M(6.0f);
+        float M4 = rectF.bottom + am.M(6.0f);
+        RectF rectF2 = this.r1;
+        rectF2.set(measureText, M2, M3, M4);
+        return rectF2.contains(f, f2);
+    }
+
+    public final float o() {
+        return l() + m() + am.M(24.0f);
+    }
+
+    public final void o0(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
+        drawable.setColorFilter(m1(-1));
+        drawable.setAlpha((int) (f4 * 255.0f));
+        float f5 = f3 / 2.0f;
+        drawable.setBounds((int) (f - f5), (int) (f2 - f5), (int) (f + f5), (int) (f2 + f5));
+        drawable.draw(canvas);
+    }
+
+    public final z99 o1() {
+        if (this.a9 == null) {
+            z99 z99Var = new z99(R.raw.contact_check, am.M(28.0f), am.M(28.0f));
+            this.a9 = z99Var;
+            z99Var.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.2126f, 0.7152f, 0.0722f, 1.0f, -255.0f}));
+            this.a9.G(0);
+            this.a9.N(this);
+            this.a9.F(true);
+        }
+        return this.a9;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        K0();
+        int i = this.z6;
+        SparseIntArray sparseIntArray = this.y6;
+        if (i != 1) {
+            sparseIntArray.clear();
+            this.z6 = 1;
+        }
+        int i2 = 0;
+        while (true) {
+            int[] iArr = ve0.b;
+            if (i2 >= iArr.length) {
+                break;
+            }
+            d89 d89Var = new d89();
+            int i3 = iArr[i2] | (-16777216);
+            d89Var.b = i3;
+            d89Var.c = ve0.c[i2] | (-16777216);
+            d89Var.h = Z0(i3);
+            if (sparseIntArray.indexOfKey(d89Var.b) < 0) {
+                sparseIntArray.put(d89Var.b, u(d89Var));
+            }
+            i2++;
+        }
+        ru7.f(this.b).b(this.l2, ru7.J3);
+        y0();
+        SensorManager sensorManager = (SensorManager) getContext().getSystemService("sensor");
+        this.O6 = sensorManager;
+        Sensor defaultSensor = sensorManager != null ? sensorManager.getDefaultSensor(9) : null;
+        if (defaultSensor != null) {
+            this.O6.registerListener(this.P6, defaultSensor, 1);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ru7.f(this.b).n(this.l2, ru7.J3);
+        removeCallbacks(this.m2);
+        SensorManager sensorManager = this.O6;
+        if (sensorManager != null) {
+            sensorManager.unregisterListener(this.P6);
+        }
+        this.M6 = false;
+        this.s9 = -1;
+        Arrays.fill(this.y9, 0L);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:244:0x0a82  */
+    /* JADX WARN: Removed duplicated region for block: B:251:0x0ad3  */
+    /* JADX WARN: Removed duplicated region for block: B:300:0x0beb  */
+    /* JADX WARN: Removed duplicated region for block: B:303:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:306:0x0ace  */
+    /* JADX WARN: Removed duplicated region for block: B:315:0x09c5  */
+    /* JADX WARN: Removed duplicated region for block: B:330:0x0a19  */
+    /* JADX WARN: Removed duplicated region for block: B:333:0x0a3a  */
+    /* JADX WARN: Removed duplicated region for block: B:336:0x09cc  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float f5;
+        long j;
+        float f6;
+        float f7;
+        float f8;
+        int i2;
+        int i3;
+        fu8 fu8Var;
+        float f9;
+        float f10;
+        float U1;
+        float f11;
+        float f12;
+        float U12;
+        fu8 fu8Var2;
+        float f13;
+        f89 f89Var;
+        float f14;
+        float f15;
+        boolean z;
+        int i4;
+        long j2;
+        boolean z2;
+        long j3;
+        float f16;
+        float g1;
+        f89 f89Var2 = this;
+        f89Var2.J2 = true;
+        float f17 = 1.0f;
+        float f18 = f89Var2.D2 ? 1.0f : 0.0f;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        float f19 = f89Var2.G2;
+        if (f18 != f19) {
+            if (f18 == 1.0f && f19 == 0.0f && f89Var2.E2 <= 0.001f) {
+                f89Var2.o5 = true;
+                f89Var2.n5 = null;
+            } else if (f18 == 0.0f && f89Var2.E2 >= 0.999f) {
+                f89Var2.o5 = false;
+            }
+            f89Var2.G2 = f18;
+            f89Var2.F2 = f89Var2.E2;
+            f89Var2.H2 = currentAnimationTimeMillis;
+        }
+        if (f89Var2.E2 != f18) {
+            float l = Utilities.l((currentAnimationTimeMillis - f89Var2.H2) / 300.0f);
+            float C = l < 0.5f ? gwb.C(l, 4.0f, l, l) : 1.0f - (((float) Math.pow((l * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+            if (l < 1.0f) {
+                f18 = am.U1(f89Var2.F2, f18, C);
+            }
+            f89Var2.E2 = f18;
+            if (f18 <= 0.0f) {
+                f89Var2.o5 = false;
+            }
+            f89Var2.invalidate();
+        }
+        float f20 = f89Var2.L0 ? 1.0f : 0.0f;
+        long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
+        float f21 = f89Var2.N2;
+        if (f21 < 0.0f) {
+            f89Var2.N2 = f20;
+            f89Var2.L2 = f20;
+        } else {
+            if (f20 != f21) {
+                f89Var2.N2 = f20;
+                f89Var2.M2 = f89Var2.L2;
+                f89Var2.O2 = currentAnimationTimeMillis2;
+            }
+            if (f89Var2.L2 != f20) {
+                float l2 = Utilities.l((currentAnimationTimeMillis2 - f89Var2.O2) / 320.0f);
+                float C2 = l2 < 0.5f ? gwb.C(l2, 4.0f, l2, l2) : 1.0f - (((float) Math.pow((l2 * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+                if (l2 < 1.0f) {
+                    f20 = am.U1(f89Var2.M2, f20, C2);
+                }
+                f89Var2.L2 = f20;
+                f89Var2.invalidate();
+            }
+        }
+        f89Var2.X2 = !f89Var2.T4 && f89Var2.W2 == 0 && !f89Var2.V2 && f89Var2.b2;
+        long currentTimeMillis = System.currentTimeMillis();
+        int width = f89Var2.getWidth();
+        int height = f89Var2.getHeight();
+        float min = f89Var2.Y2 == 0 ? 1.0f : Math.min(3.0f, (currentTimeMillis - r4) / 16.667f);
+        f89Var2.Y2 = currentTimeMillis;
+        f89Var2.Z2 = min;
+        float f22 = f89Var2.s;
+        fu8 fu8Var3 = f89Var2.c;
+        if (f22 < 1.0f) {
+            float min2 = Math.min(1.0f, (currentTimeMillis - f89Var2.w) / 600.0f);
+            f89Var2.s = min2;
+            if (f22 < 0.3f && min2 >= 0.3f && fu8Var3 != null) {
+                f89Var2.n.getClass();
+                ((r79) fu8Var3.b).a0();
+            }
+            if (f89Var2.s >= 1.0f) {
+                f89Var2.r = null;
+            }
+        }
+        long currentAnimationTimeMillis3 = AnimationUtils.currentAnimationTimeMillis();
+        OverScroller overScroller = f89Var2.l9;
+        if (!overScroller.isFinished() && overScroller.computeScrollOffset()) {
+            f89Var2.k1 = Math.max(0.0f, Math.min(f89Var2.z0(), overScroller.getCurrY()));
+        }
+        float f23 = f89Var2.h1;
+        if (f23 != f89Var2.y7) {
+            if (f23 < 0.5f) {
+                f89Var2.e6 = currentAnimationTimeMillis3;
+            } else if (f89Var2.g1 < 0.35f) {
+                f89Var2.f6 = false;
+            }
+            if (f23 > 0.5f) {
+                f89Var2.K2 = currentAnimationTimeMillis3;
+            }
+            f89Var2.y7 = f23;
+            f89Var2.x7 = f89Var2.g1;
+            f89Var2.w7 = currentAnimationTimeMillis3;
+        }
+        float f24 = (currentAnimationTimeMillis3 - f89Var2.w7) / 1000.0f;
+        r63 r63Var = R9;
+        if (f23 > 0.5f) {
+            float U13 = am.U1(f89Var2.x7, 1.0f, r63Var.getInterpolation(Utilities.l(f24 / 0.42f)));
+            f89Var2.g1 = U13;
+            f89Var2.z7 = Utilities.l(Utilities.l(U13) / 0.8f);
+            f2 = 0.5f;
+            f = 1000.0f;
+            f3 = 0.17f;
+        } else {
+            f = 1000.0f;
+            f2 = 0.5f;
+            f3 = 0.17f;
+            f89Var2.z7 = Math.min(f89Var2.z7, (float) Math.pow(1.0f - Utilities.l(f24 / 0.17f), 1.7000000476837158d));
+            f89Var2.g1 = am.U1(f89Var2.x7, 0.0f, r63Var.getInterpolation(Utilities.l(f24 / 0.36f)));
+        }
+        f89Var2.O7 = f89Var2.f(f89Var2.O7, f89Var2.P7, 0.25f);
+        d89 d89Var = f89Var2.n;
+        if (d89Var != null && d89Var.a == 0) {
+            i = 0;
+            while (i < ve0.b.length) {
+                if (ve0.c(i) == f89Var2.n.f) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+        }
+        i = -100;
+        int i5 = f89Var2.v8;
+        if (i != i5) {
+            float f25 = i == f89Var2.w8 ? f89Var2.y8 : 0.0f;
+            f89Var2.w8 = i5;
+            f89Var2.y8 = f89Var2.x8;
+            f89Var2.v8 = i;
+            f89Var2.x8 = f25;
+        }
+        f89Var2.x8 = f89Var2.f(f89Var2.x8, 1.0f, 0.2f);
+        f89Var2.y8 = f89Var2.f(f89Var2.y8, 0.0f, 0.2f);
+        long currentAnimationTimeMillis4 = AnimationUtils.currentAnimationTimeMillis();
+        float f26 = f89Var2.m1;
+        if (f26 != f89Var2.D8) {
+            f89Var2.D8 = f26;
+            f89Var2.C8 = Math.max(f89Var2.F8, f89Var2.G8);
+            f89Var2.A8 = currentAnimationTimeMillis4;
+        }
+        float f27 = f3;
+        float f28 = (currentAnimationTimeMillis4 - f89Var2.A8) / f;
+        if (f89Var2.m1 > f2) {
+            float f29 = f89Var2.C8;
+            if (f28 > 0.7f) {
+                f4 = 1.0f;
+                f5 = 0.2f;
+            } else {
+                f4 = 1.0f;
+                f5 = 0.2f;
+                f17 = ((1.0f - f29) * ((float) g1(f28, 0.78d, 0.3d))) + f29;
+            }
+            f89Var2.F8 = f17;
+            if (f28 > 0.7f) {
+                j = currentAnimationTimeMillis4;
+                g1 = f4;
+            } else {
+                j = currentAnimationTimeMillis4;
+                g1 = ((f4 - f29) * ((float) g1(f28 - 0.02d, 0.8d, 0.34d))) + f29;
+            }
+            f89Var2.G8 = g1;
+        } else {
+            f4 = 1.0f;
+            f5 = 0.2f;
+            j = currentAnimationTimeMillis4;
+            float l3 = Utilities.l(f28 / 0.2f);
+            float l4 = Utilities.l(f28 / f27);
+            float f30 = f89Var2.C8;
+            f89Var2.F8 = (1.0f - ((3.0f - (l4 * 2.0f)) * (l4 * l4))) * f30;
+            f89Var2.G8 = (1.0f - ((3.0f - (l3 * 2.0f)) * (l3 * l3))) * f30;
+        }
+        float max = Math.max(0.004f, f89Var2.Z2 * 0.016667f);
+        float f31 = f89Var2.G8;
+        f89Var2.H8 = (f31 - f89Var2.I8) / max;
+        f89Var2.I8 = f31;
+        float max2 = Math.max(0.0f, Math.max(f89Var2.F8, f31));
+        f89Var2.l1 = max2;
+        if (f89Var2.E8 > 0.001f && max2 <= 0.001f) {
+            f89Var2.B8 = j;
+        }
+        f89Var2.E8 = max2;
+        f89Var2.j1 = f89Var2.f(f89Var2.j1, f89Var2.i1, 0.25f);
+        boolean z3 = f89Var2.n1 != null && currentTimeMillis < f89Var2.v1;
+        f89Var2.u1 = f89Var2.f(f89Var2.u1, z3 ? f4 : 0.0f, z3 ? f5 : f89Var2.m1 > f2 ? 0.4f : 0.16f);
+        float U14 = am.U1(f89Var2.D0, f89Var2.E0, f4 - ((float) Math.pow(r5 - Math.min(r5, (currentTimeMillis - f89Var2.F0) / (f89Var2.E0 > f89Var2.D0 ? 340L : 380L)), 3.0d)));
+        f89Var2.C0 = U14;
+        boolean z4 = f89Var2.w0;
+        if (z4 && U14 >= 0.999f) {
+            f89Var2.G0 = true;
+        }
+        if (z4) {
+            if (f89Var2.x0) {
+                f16 = Utilities.l((f89Var2.B0 ? 60000L : Math.max(0L, f89Var2.A0 - currentTimeMillis)) / 60000.0f);
+            } else {
+                f16 = 1.0f;
+            }
+            f89Var2.H0 = f16;
+            if (f89Var2.x0 && !f89Var2.B0 && currentTimeMillis >= f89Var2.A0) {
+                f89Var2.U0(jh6.M0(2131746138, null));
+            }
+        }
+        f89Var2.t1(true);
+        long nanoTime = System.nanoTime();
+        float min3 = f89Var2.N6 == 0 ? 0.016f : Math.min(0.1f, (nanoTime - r10) / 1.0E9f);
+        f89Var2.N6 = nanoTime;
+        if (f89Var2.M6) {
+            float exp = 1.0f - ((float) Math.exp((-min3) / 4.0f));
+            float f32 = f89Var2.K6;
+            float f33 = f89Var2.I6;
+            float A = ah4.A(f33, f32, exp, f32);
+            f89Var2.K6 = A;
+            float f34 = f89Var2.L6;
+            f89Var2.L6 = ah4.A(f89Var2.J6, f34, exp, f34);
+            f6 = 1.0f;
+            f7 = xz6.w(-(f33 - A), 4.9f, 1.0f, -1.0f);
+            f8 = ku2.h(f89Var2.J6, f89Var2.L6, 4.9f, 1.0f, -1.0f);
+        } else {
+            f6 = 1.0f;
+            f7 = 0.0f;
+            f8 = 0.0f;
+        }
+        float exp2 = f6 - ((float) Math.exp((-min3) / 0.08f));
+        float f35 = f89Var2.G6;
+        f89Var2.G6 = ah4.A(f7, f35, exp2, f35);
+        float f36 = f89Var2.H6;
+        f89Var2.H6 = ah4.A(f8, f36, exp2, f36);
+        float[] fArr = jqd.b;
+        float f37 = fArr[0];
+        f89Var2.E6 = Math.round(r5 / r10) * (f37 > 0.0f ? f2 / f37 : 1.0f);
+        float round = Math.round(f89Var2.H6 * 40.0f) / 40.0f;
+        f89Var2.F6 = round;
+        fu9.i = f89Var2.E6 * fArr[0];
+        fu9.j = (round * fArr[1]) / 100.0f;
+        float f38 = f89Var2.c6;
+        c89 c89Var = f89Var2.G;
+        f89Var2.c6 = f89Var2.f(f38, (c89Var == null || c89Var.a == 0) ? 0.0f : 1.0f, 0.12f);
+        if (ez.q()) {
+            canvas.isHardwareAccelerated();
+        }
+        if (i() && ((f89Var2.T4 || f89Var2.b2) && canvas.isHardwareAccelerated())) {
+            if (f89Var2.I1 == null) {
+                f89Var2.I1 = em1.d("qrBg");
+                RenderNode d = em1.d("qrBlur");
+                f89Var2.J1 = d;
+                float O = am.O(17.6f) / 9.0f;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                ez.x(d, O);
+            }
+            f89Var2.z(ez.c(width, height, f89Var2.I1), width, height);
+            ez.m(f89Var2.I1);
+            if (f89Var2.K1 != 1) {
+                f89Var2.K1 = 1;
+                Object obj = f89Var2.J1;
+                float max3 = Math.max(f2, am.O(fArr[2]) / 9.0f);
+                Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
+                ez.x(obj, max3);
+            }
+            Canvas c = ez.c((width + 8) / 9, (height + 8) / 9, f89Var2.J1);
+            c.scale(0.11111111f, 0.11111111f);
+            ez.j(c, f89Var2.I1);
+            ez.m(f89Var2.J1);
+            ez.j(canvas, f89Var2.I1);
+        } else {
+            f89Var2.z(canvas, width, height);
+        }
+        f89Var2.A(canvas, width);
+        f89Var2.S4 = f89Var2.R4 < 1.0f ? Utilities.l(f89Var2.V4) : 1.0f;
+        float currentActionBarHeight = (a.getCurrentActionBarHeight() / 2.0f) + f89Var2.v3;
+        RectF rectF = f89Var2.h7;
+        rectF.set(am.M(29.0f) - am.M(20.0f), currentActionBarHeight - am.M(20.0f), am.M(20.0f) + am.M(29.0f), am.M(20.0f) + currentActionBarHeight);
+        float T = f89Var2.T(f89Var2.S4);
+        canvas.save();
+        canvas.scale(T, T, rectF.centerX(), rectF.centerY());
+        f89Var2.J(canvas, rectF, am.M(20.0f), 1.0f);
+        f89Var2.M(canvas, 3, rectF, false);
+        oe0 oe0Var = f89Var2.Y1;
+        oe0Var.a(-1);
+        canvas.save();
+        gp9.n(am.M(24.0f), 2.0f, currentActionBarHeight, rectF.centerX() - (am.M(24.0f) / 2.0f), canvas);
+        oe0Var.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+        if (f89Var2.m7) {
+            i2 = width;
+            i3 = height;
+            fu8Var = fu8Var3;
+            f9 = 14.0f;
+        } else {
+            float M = am.M(14.0f);
+            Paint paint = f89Var2.W1;
+            paint.setTextSize(M);
+            float M2 = am.M(6.0f) + am.M(20.0f) + am.M(12.0f);
+            f9 = 14.0f;
+            String str = f89Var2.X1;
+            RectF rectF2 = f89Var2.k7;
+            rectF2.set((f89Var2.getWidth() - am.M(9.0f)) - ((paint.measureText(str) + M2) + am.M(14.0f)), currentActionBarHeight - am.M(20.0f), f89Var2.getWidth() - am.M(9.0f), am.M(20.0f) + currentActionBarHeight);
+            canvas.save();
+            canvas.scale(T, T, rectF2.centerX(), rectF2.centerY());
+            f89Var2.J(canvas, rectF2, am.M(20.0f), 1.0f);
+            f89Var2.M(canvas, 5, rectF2, false);
+            fu8Var = fu8Var3;
+            i2 = width;
+            i3 = height;
+            f89Var2.o0(canvas, f89Var2.P1, rectF2.left + am.M(12.0f) + am.M(10.0f), currentActionBarHeight, am.M(20.0f), 1.0f);
+            paint.setColor(-1);
+            Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+            canvas.drawText(str, rectF2.left + am.M(12.0f) + am.M(20.0f) + am.M(6.0f), ku2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, currentActionBarHeight), paint);
+            canvas.restore();
+        }
+        float l5 = 1.0f - Utilities.l(f89Var2.g1 * 2.2f);
+        long currentAnimationTimeMillis5 = AnimationUtils.currentAnimationTimeMillis();
+        boolean z5 = f89Var2.m1 > 0.5f;
+        if (z5 != f89Var2.n7) {
+            f89Var2.n7 = z5;
+            f89Var2.p7 = f89Var2.o7;
+            f89Var2.q7 = currentAnimationTimeMillis5;
+        }
+        float l6 = Utilities.l((currentAnimationTimeMillis5 - f89Var2.q7) / 220.0f);
+        float f39 = f89Var2.p7;
+        if (z5) {
+            U1 = am.U1(f39, 0.0f, l6 * l6);
+            f10 = 1.0f;
+        } else {
+            f10 = 1.0f;
+            U1 = am.U1(f39, 1.0f, Math.min(1.0f, S(l6, 0.6f)));
+        }
+        f89Var2.o7 = U1;
+        if (l6 < f10) {
+            f89Var2.invalidate();
+        }
+        float l7 = Utilities.l(Utilities.l(f89Var2.o7) * 2.0f);
+        float U15 = am.U1(0.6f, f10, f89Var2.o7);
+        boolean z6 = z5 || (f89Var2.w0 && f89Var2.x0);
+        if (z6 != f89Var2.r7) {
+            f89Var2.r7 = z6;
+            f89Var2.t7 = f89Var2.s7;
+            f89Var2.u7 = currentAnimationTimeMillis5;
+        }
+        int i6 = i2;
+        float l8 = Utilities.l((currentAnimationTimeMillis5 - f89Var2.u7) / 220.0f);
+        float f40 = f89Var2.t7;
+        if (z6) {
+            U12 = am.U1(f40, 0.0f, l8 * l8);
+            f11 = 0.6f;
+            f12 = 1.0f;
+        } else {
+            f11 = 0.6f;
+            f12 = 1.0f;
+            U12 = am.U1(f40, 1.0f, Math.min(1.0f, S(l8, 0.6f)));
+        }
+        f89Var2.s7 = U12;
+        if (l8 < f12) {
+            f89Var2.invalidate();
+        }
+        float U16 = am.U1(f11, f12, f89Var2.s7);
+        float min4 = Math.min(l5, Utilities.l(Utilities.l(f89Var2.s7) * 2.0f));
+        boolean z7 = f89Var2.g1 <= 0.001f;
+        if (min4 > 0.0f || l5 > 0.0f || z7) {
+            float height2 = (f89Var2.getHeight() - f89Var2.w3) - am.M(40.0f);
+            int width2 = f89Var2.getWidth();
+            int M3 = am.M(20.0f);
+            float M4 = am.M(42.0f) - M3;
+            float f41 = M3;
+            float f42 = height2 - f41;
+            float M5 = am.M(42.0f) + M3;
+            boolean z8 = z7;
+            float f43 = height2 + f41;
+            fu8Var2 = fu8Var;
+            RectF rectF3 = f89Var2.i7;
+            rectF3.set(M4, f42, M5, f43);
+            float x = xz6.x(42.0f, width2, M3);
+            float A2 = j10.A(42.0f, width2, M3);
+            RectF rectF4 = f89Var2.j7;
+            rectF4.set(x, f42, A2, f43);
+            float f44 = width2 / 2.0f;
+            RectF rectF5 = f89Var2.l7;
+            rectF5.set(f44 - am.M(72.0f), height2 - am.M(20.0f), f44 + am.M(72.0f), am.M(20.0f) + height2);
+            float T2 = f89Var2.T(f89Var2.S4) * am.U1(0.6f, 1.0f, l5);
+            if (min4 > 0.0f) {
+                canvas.save();
+                float f45 = T2 * U16;
+                canvas.scale(f45, f45, rectF3.centerX(), height2);
+                f89Var2.J(canvas, rectF3, am.M(20.0f), min4);
+                f89Var2.M(canvas, 4, rectF3, false);
+                f13 = height2;
+                f89Var2.o0(canvas, f89Var2.N1, rectF3.centerX(), f13, am.M(22.0f), min4);
+                canvas.restore();
+                canvas.save();
+                float f46 = T2 * U15;
+                canvas.scale(f46, f46, rectF4.centerX(), f13);
+                f89Var2.J(canvas, rectF4, am.M(20.0f), min4);
+                f89Var2.M(canvas, 11, rectF4, false);
+                f89Var2.o0(canvas, f89Var2.O1, rectF4.centerX(), f13, am.M(24.0f), min4);
+                canvas.restore();
+            } else {
+                f13 = height2;
+            }
+            if (z8 && l7 > 0.0f && f89Var2.a) {
+                float T3 = f89Var2.T(f89Var2.S4) * U15;
+                canvas.save();
+                canvas.scale(T3, T3, rectF5.centerX(), rectF5.centerY());
+                f89Var2.J(canvas, rectF5, am.M(20.0f), l7);
+                float width3 = rectF5.width() / 3.0f;
+                canvas.save();
+                f89Var2.F1.rewind();
+                f89Var2.F1.addRoundRect(rectF5, am.M(20.0f), am.M(20.0f), Path.Direction.CW);
+                canvas.clipPath(f89Var2.F1);
+                int i7 = 0;
+                while (i7 < 3) {
+                    float f47 = rectF5.left;
+                    float f48 = (i7 * width3) + f47;
+                    float f49 = rectF5.top;
+                    int i8 = i7 + 1;
+                    float f50 = (i8 * width3) + f47;
+                    float f51 = rectF5.bottom;
+                    RectF rectF6 = f89Var2.d7;
+                    rectF6.set(f48, f49, f50, f51);
+                    f89Var2.M(canvas, i7 + 6, rectF6, false);
+                    i7 = i8;
+                }
+                canvas.restore();
+                int i9 = 0;
+                while (i9 < 3) {
+                    float f52 = l7;
+                    f89Var2.o0(canvas, f89Var2.g7[i9], gp9.v(i9, 0.5f, width3, rectF5.left), f13, am.M(i9 == 1 ? 24.5f : 22.0f), f52);
+                    i9++;
+                    l7 = f52;
+                    f89Var2 = f89Var2;
+                }
+                f89Var = f89Var2;
+                canvas.restore();
+            } else {
+                f89Var = f89Var2;
+            }
+        } else {
+            f89Var = f89Var2;
+            fu8Var2 = fu8Var;
+        }
+        if (f89Var.l1 > 0.001f) {
+            K(canvas);
+            i4 = i6;
+        } else {
+            if (f89Var.B8 != 0) {
+                float currentAnimationTimeMillis6 = (AnimationUtils.currentAnimationTimeMillis() - f89Var.B8) / f;
+                if (currentAnimationTimeMillis6 <= 0.45f) {
+                    f14 = ((float) Math.sin((currentAnimationTimeMillis6 * 6.283185307179586d) / 0.17000000178813934d)) * ((float) Math.exp((-currentAnimationTimeMillis6) / 0.11f)) * 0.07f;
+                    float T4 = f89Var.T(f89Var.R4 >= 1.0f ? Utilities.l(f89Var.V4) : 1.0f) * j(f89Var.o2, 0.06f, 0.02f);
+                    if (f89Var.s2 > 0 || f89Var.w0) {
+                        f15 = 1.0f;
+                    } else {
+                        float currentAnimationTimeMillis7 = (AnimationUtils.currentAnimationTimeMillis() - f89Var.s2) / 180.0f;
+                        f15 = 1.0f;
+                        if (currentAnimationTimeMillis7 < 1.0f) {
+                            T4 *= (((float) Math.sin(currentAnimationTimeMillis7 * 3.141592653589793d)) * 0.04f) + 1.0f;
+                            f89Var.invalidate();
+                        }
+                    }
+                    z = f14 == 0.0f || T4 != f15;
+                    if (z) {
+                        canvas.save();
+                        float f53 = ((f14 * 0.5f) + f15) * T4;
+                        float f54 = (f15 - f14) * T4;
+                        RectF rectF7 = f89Var.K5;
+                        canvas.scale(f53, f54, rectF7.centerX(), rectF7.centerY());
+                    }
+                    i4 = i6;
+                    f89Var.B(canvas, i4);
+                    if (z) {
+                        canvas.restore();
+                    }
+                }
+            }
+            f14 = 0.0f;
+            float T42 = f89Var.T(f89Var.R4 >= 1.0f ? Utilities.l(f89Var.V4) : 1.0f) * j(f89Var.o2, 0.06f, 0.02f);
+            if (f89Var.s2 > 0) {
+            }
+            f15 = 1.0f;
+            if (f14 == 0.0f) {
+            }
+            if (z) {
+            }
+            i4 = i6;
+            f89Var.B(canvas, i4);
+            if (z) {
+            }
+        }
+        f89Var.N(canvas, i4, i3);
+        long currentAnimationTimeMillis8 = AnimationUtils.currentAnimationTimeMillis();
+        if (f89Var.f9 == 0 && f89Var.O8 && f89Var.V8 != null && f89Var.h1 == 0.0f && f89Var.g1 > 0.001f) {
+            RectF rectF8 = f89Var.M8;
+            if (!rectF8.isEmpty()) {
+                f89Var.f9 = currentAnimationTimeMillis8;
+                f89Var.g9 = rectF8.centerY();
+                f89Var.n1 = null;
+                j2 = 0;
+                f89Var.v1 = 0L;
+                if (f89Var.f9 == j2) {
+                    float f55 = (currentAnimationTimeMillis8 - r4) / 140.0f;
+                    if (f55 >= 1.0f) {
+                        z2 = false;
+                        j3 = 0;
+                    } else if (f89Var.V8 == null) {
+                        j3 = 0;
+                        z2 = false;
+                    } else {
+                        f89Var.invalidate();
+                        float f56 = i4;
+                        canvas.saveLayerAlpha(0.0f, 0.0f, f56, i3, (int) ((1.0f - f55) * 255.0f));
+                        float f57 = 1.0f - (f55 * 0.08f);
+                        canvas.scale(f57, f57, f56 / 2.0f, f89Var.g9);
+                        f89Var.h9 = true;
+                        f89Var.R(canvas, i4, currentTimeMillis);
+                        f89Var.h9 = false;
+                        canvas.restore();
+                    }
+                    f89Var.f9 = j3;
+                    f89Var.O8 = z2;
+                    f89Var.V8 = null;
+                } else {
+                    f89Var.R(canvas, i4, currentTimeMillis);
+                }
+                if (fu8Var2 != null) {
+                    r79 r79Var = (r79) fu8Var2.b;
+                    boolean z9 = f89Var.g1 > 0.01f && f89Var.z7 > 0.004f && f89Var.i1 == 1;
+                    float M6 = ((1.0f - f89Var.z7) * am.M(f9)) + (f89Var.a1() - f89Var.b1()) + am.M(8.0f);
+                    float f58 = f89Var.z7;
+                    RectF rectF9 = f89Var.J7;
+                    RectF rectF10 = f89Var.A7;
+                    boolean z10 = z9 && !rectF10.equals(rectF9);
+                    d89 d89Var2 = f89Var.n;
+                    int i10 = d89Var2 != null ? d89Var2.b : 0;
+                    boolean z11 = z9 && i10 != f89Var.I7;
+                    if (z9 != f89Var.H7 || z10 || z11 || (z9 && (Math.abs(M6 - f89Var.F7) > 0.5f || Math.abs(f58 - f89Var.G7) > 0.01f))) {
+                        f89Var.I7 = i10;
+                        rectF9.set(rectF10);
+                        f89Var.H7 = z9;
+                        f89Var.F7 = M6;
+                        f89Var.G7 = f58;
+                        r79Var.h0(M6, f58, z9);
+                        f89Var.getWidth();
+                        f89Var.a1();
+                        float f59 = rectF10.left;
+                        float f60 = rectF10.top;
+                        float f61 = rectF10.right;
+                        float f62 = rectF10.bottom;
+                        float min5 = Math.min(rectF10.height() / 2.0f, am.X1(Utilities.l(f89Var.g1), am.M(20.0f), am.M(28.17f)));
+                        r79Var.n = f59;
+                        r79Var.r = f60;
+                        r79Var.s = f61;
+                        r79Var.w = f62;
+                        r79Var.x = min5;
+                        if (r79Var.h != null) {
+                            float min6 = Math.min(r1.getHeight(), r79Var.w - (r79Var.h.getTranslationY() + r79Var.h.getTop()));
+                            y04 y04Var = r79Var.y;
+                            if (y04Var != null) {
+                                y04Var.H = min6;
+                            }
+                            r79Var.L = min6;
+                            if (y04Var != null) {
+                                y04Var.V = r79Var.s - y04Var.getLeft();
+                            }
+                            x69 x69Var = r79Var.a0;
+                            if (x69Var != null) {
+                                x69Var.invalidate();
+                            }
+                            r79Var.h.invalidateOutline();
+                        }
+                        y04 y04Var2 = r79Var.y;
+                        if (y04Var2 != null) {
+                            y04Var2.invalidateOutline();
+                        }
+                    }
+                }
+                f89Var.invalidate();
+                f89Var.X2 = false;
+                if (f89Var.T4) {
+                    f89Var.W2++;
+                    return;
+                }
+                return;
+            }
+        }
+        j2 = 0;
+        if (f89Var.f9 == j2) {
+        }
+        if (fu8Var2 != null) {
+        }
+        f89Var.invalidate();
+        f89Var.X2 = false;
+        if (f89Var.T4) {
+        }
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int top;
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = am.m;
+        View view = this;
+        int i6 = 0;
+        while (true) {
+            top = view.getTop() + i6;
+            if (!(view.getParent() instanceof View)) {
+                break;
+            }
+            view = (View) view.getParent();
+            i6 = top - view.getScrollY();
+        }
+        this.v3 = Math.max(Math.max(0, i5 - top), (am.M(20.0f) + am.M(9.0f)) - (a.getCurrentActionBarHeight() / 2));
+        int height = getRootView().getHeight();
+        View view2 = this;
+        int i7 = 0;
+        while (true) {
+            int top2 = view2.getTop() + i7;
+            if (!(view2.getParent() instanceof View)) {
+                this.w3 = j10.d(20.0f, am.M(22.0f), Math.max(0, am.n - (height - (getHeight() + top2))));
+                return;
+            }
+            view2 = (View) view2.getParent();
+            i7 = top2 - view2.getScrollY();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        if (i > 0 && i2 > 0) {
+            float M = am.M(12.0f);
+            int ceil = ((int) Math.ceil(i / M)) + 1;
+            int ceil2 = ((int) Math.ceil(i2 / M)) + 1;
+            Bitmap bitmap = this.B3;
+            if (bitmap == null || bitmap.getWidth() != ceil || this.B3.getHeight() != ceil2) {
+                this.B3 = Bitmap.createBitmap(ceil, ceil2, Bitmap.Config.ARGB_8888);
+                this.C3 = new int[ceil * ceil2];
+            }
+        }
+        super.onSizeChanged(i, i2, i3, i4);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:379:0x07b4  */
+    /* JADX WARN: Removed duplicated region for block: B:386:0x07e4  */
+    /* JADX WARN: Removed duplicated region for block: B:393:0x07fa  */
+    /* JADX WARN: Removed duplicated region for block: B:399:0x089c  */
+    /* JADX WARN: Removed duplicated region for block: B:414:0x0816  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        float f;
+        int i;
+        int width;
+        boolean z2;
+        float f2;
+        d89 d89Var;
+        boolean z3;
+        v79 v79Var;
+        VelocityTracker velocityTracker;
+        RippleDrawable rippleDrawable;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        if (motionEvent.getActionMasked() == 0) {
+            this.s1 = n0(x, y);
+        }
+        boolean z4 = this.s1;
+        fu8 fu8Var = this.c;
+        if (z4) {
+            if (motionEvent.getActionMasked() == 1) {
+                this.s1 = false;
+                if (n0(x, y)) {
+                    this.v1 = 0L;
+                    invalidate();
+                    if (fu8Var != null) {
+                        ((r79) fu8Var.b).presentFragment(new PremiumPreviewFragment(0, "qr_emoji"));
+                        return true;
+                    }
+                }
+            } else if (motionEvent.getActionMasked() == 3) {
+                this.s1 = false;
+                return true;
+            }
+            return true;
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        ArrayList arrayList = this.w1;
+        RectF rectF = this.a8;
+        RectF rectF2 = this.j7;
+        RectF rectF3 = this.i7;
+        RectF rectF4 = this.K5;
+        RectF rectF5 = this.h7;
+        RectF[] rectFArr = this.z8;
+        RectF rectF6 = this.k7;
+        RectF rectF7 = this.l7;
+        OverScroller overScroller = this.l9;
+        y79 y79Var = this.q9;
+        RectF rectF8 = this.v7;
+        if (actionMasked != 0) {
+            ViewConfiguration viewConfiguration = this.m9;
+            if (actionMasked == 1) {
+                removeCallbacks(y79Var);
+                Q0();
+                S0();
+                if (this.S) {
+                    this.S = false;
+                    if (this.T) {
+                        this.l0.addMovement(motionEvent);
+                        this.l0.computeCurrentVelocity(1000);
+                        float xVelocity = this.l0.getXVelocity();
+                        float yVelocity = this.l0.getYVelocity();
+                        float hypot = (float) Math.hypot(xVelocity, yVelocity);
+                        float M = am.M(1.0f) * 2600.0f;
+                        if (hypot > M) {
+                            float f3 = M / hypot;
+                            xVelocity *= f3;
+                            yVelocity *= f3;
+                        }
+                        this.b0 = this.O;
+                        this.c0 = this.P;
+                        this.d0 = xVelocity;
+                        this.e0 = yVelocity;
+                        this.W = AnimationUtils.currentAnimationTimeMillis();
+                        this.U = true;
+                        R0();
+                        return true;
+                    }
+                    R0();
+                }
+                if (this.p9 && (velocityTracker = this.n9) != null) {
+                    velocityTracker.addMovement(motionEvent);
+                    this.n9.computeCurrentVelocity(1000, viewConfiguration.getScaledMaximumFlingVelocity());
+                    float yVelocity2 = this.n9.getYVelocity();
+                    int z0 = (int) z0();
+                    if (Math.abs(yVelocity2) > viewConfiguration.getScaledMinimumFlingVelocity() && z0 > 0) {
+                        overScroller.fling(0, Math.round(this.k1), 0, Math.round(-yVelocity2), 0, 0, 0, z0);
+                        invalidate();
+                    }
+                }
+                if (!this.p9 && !this.o9 && Math.hypot(x - this.i9, y - this.j9) < am.M(10.0f)) {
+                    if (this.m7 || !m0(x, y, rectF6)) {
+                        if (this.l1 <= 0.5f) {
+                            if (m0(x, y, rectF5)) {
+                                if (this.g1 > 0.5f) {
+                                    this.h1 = 0.0f;
+                                    return true;
+                                }
+                                if (fu8Var != null) {
+                                    ((r79) fu8Var.b).finishFragment();
+                                    return true;
+                                }
+                            } else if (!this.L0 || !m0(x, y, rectF4)) {
+                                if (this.g1 > 0.5f) {
+                                    if (y < rectF8.top) {
+                                        z2 = true;
+                                        f2 = 0.0f;
+                                    } else if (y > rectF8.bottom) {
+                                        f2 = 0.0f;
+                                        z2 = true;
+                                    } else if (this.i1 == 1) {
+                                        int i2 = 0;
+                                        while (true) {
+                                            ArrayList arrayList2 = this.J;
+                                            if (i2 >= arrayList2.size()) {
+                                                break;
+                                            }
+                                            if (this.E7[i2].contains(x, y)) {
+                                                arrayList2.remove(i2);
+                                                c();
+                                                i0();
+                                                return true;
+                                            }
+                                            i2++;
+                                        }
+                                    } else {
+                                        getWidth();
+                                        float M2 = (this.k1 + y) - (am.M(4.0f) + rectF8.top);
+                                        if (M2 >= 0.0f) {
+                                            float M3 = x - (rectF8.left + am.M(4.0f));
+                                            float width2 = rectF8.width() - am.M(8.0f);
+                                            if (M3 >= 0.0f && M3 < width2) {
+                                                int i3 = this.i1;
+                                                if (i3 == 2) {
+                                                    if (!h0()) {
+                                                        float f4 = width2 / 3.0f;
+                                                        float f0 = width2 / f0();
+                                                        if (M2 >= 0.0f) {
+                                                            int f02 = (f0() * ((int) ((M2 - 0.0f) / f4))) + ((int) (M3 / f0));
+                                                            if (f02 >= 0 && f02 < arrayList.size()) {
+                                                                long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+                                                                this.T7 = currentAnimationTimeMillis;
+                                                                c89 c89Var = this.G;
+                                                                if (c89Var.a == 2 && c89Var.q == f02) {
+                                                                    this.U7 = currentAnimationTimeMillis;
+                                                                    this.R7 = -1;
+                                                                    this.P7 = 0.0f;
+                                                                    setSceneFromCard(t(this.N7));
+                                                                    setPattern(W());
+                                                                    B0();
+                                                                    return true;
+                                                                }
+                                                                int i4 = this.M7;
+                                                                if (i4 >= 0 && i4 != f02 && this.P7 > 0.5f) {
+                                                                    this.R7 = i4;
+                                                                    this.U7 = currentAnimationTimeMillis;
+                                                                }
+                                                                this.M7 = f02;
+                                                                this.O7 = 0.0f;
+                                                                this.P7 = 1.0f;
+                                                                I0(getWidth() / 2.0f, (l() / 2.0f) + m(), f02);
+                                                                B0();
+                                                                return true;
+                                                            }
+                                                        }
+                                                    } else if (rectF.contains(x, y)) {
+                                                        i0();
+                                                        if (fu8Var != null) {
+                                                            ((r79) fu8Var.b).f0();
+                                                            return true;
+                                                        }
+                                                    }
+                                                } else if (i3 == 0) {
+                                                    float f5 = width2 / 6.0f;
+                                                    int i5 = (((int) (M2 / f5)) * 6) + ((int) (M3 / f5));
+                                                    if (i5 >= 0 && i5 < ve0.b.length) {
+                                                        int c = ve0.c(i5);
+                                                        int i6 = G9;
+                                                        if (c != i6 || (d89Var = this.n) == null || d89Var.a != 0 || d89Var.f != i6 || this.G.a != 0) {
+                                                            int c2 = ve0.c(i5);
+                                                            this.N7 = c2;
+                                                            boolean z5 = this.G.a == 2;
+                                                            if (z5) {
+                                                                this.U7 = AnimationUtils.currentAnimationTimeMillis();
+                                                                this.R7 = -1;
+                                                                this.P7 = 0.0f;
+                                                            }
+                                                            setSceneFromCard(t(c2));
+                                                            if (z5) {
+                                                                setPattern(W());
+                                                            }
+                                                            B0();
+                                                            return true;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    this.h1 = f2;
+                                    return z2;
+                                }
+                                if (this.a && m0(x, y, rectF7)) {
+                                    int max = Math.max(0, Math.min(2, (int) ((x - rectF7.left) / (rectF7.width() / 3.0f))));
+                                    if (this.m1 <= 0.0f && this.l1 <= 0.05f) {
+                                        F0(max);
+                                        return true;
+                                    }
+                                    this.m1 = 0.0f;
+                                    i0();
+                                    postDelayed(new w79(this, max, (byte) 2), 200L);
+                                    return true;
+                                }
+                                if (this.r7 || !m0(x, y, rectF3)) {
+                                    if (!this.r7 && m0(x, y, rectF2) && fu8Var != null) {
+                                        ((r79) fu8Var.b).i0();
+                                        return true;
+                                    }
+                                } else if (fu8Var != null) {
+                                    ((r79) fu8Var.b).j0(getCurrentLink());
+                                    return true;
+                                }
+                            } else if (this.L0) {
+                                if (this.w0) {
+                                    this.y0 = this.x0;
+                                    this.m1 = 1.0f;
+                                    l0();
+                                    i0();
+                                    return true;
+                                }
+                                this.w0 = true;
+                                this.s2 = 0L;
+                                this.x0 = true;
+                                this.B0 = true;
+                                this.A0 = System.currentTimeMillis() + 60000;
+                                this.D0 = this.C0;
+                                this.E0 = 1.0f;
+                                this.F0 = System.currentTimeMillis();
+                                this.G0 = false;
+                                this.e1 = true;
+                                this.o2 = AnimationUtils.currentAnimationTimeMillis();
+                                this.q2 = System.currentTimeMillis() + 340;
+                                this.e = null;
+                                this.v0 = null;
+                                this.B2 = null;
+                                t1(false);
+                                d1(R.drawable.msg_recent, a0(), null);
+                                i0();
+                                if (fu8Var != null) {
+                                    fu8Var.t2(1);
+                                    return true;
+                                }
+                            }
+                            return true;
+                        }
+                        int i7 = 0;
+                        while (true) {
+                            if (i7 >= 3) {
+                                this.m1 = 0.0f;
+                                if (rectF7.contains(x, y)) {
+                                    int max2 = Math.max(0, Math.min(2, (int) ((x - rectF7.left) / (rectF7.width() / 3.0f))));
+                                    i0();
+                                    postDelayed(new w79(this, max2, (byte) 1), 200L);
+                                    return true;
+                                }
+                            } else if (rectFArr[i7].contains(x, y)) {
+                                this.m1 = 0.0f;
+                                if (i7 == 0) {
+                                    if (this.x0) {
+                                        this.B0 = true;
+                                        this.A0 = System.currentTimeMillis() + 60000;
+                                    }
+                                    this.C2 = -1;
+                                    if (fu8Var == null || (v79Var = ((r79) fu8Var.b).e) == null) {
+                                        z3 = true;
+                                    } else {
+                                        z3 = true;
+                                        v79Var.n(true, v79Var.d == 1);
+                                    }
+                                    t1(z3);
+                                    if (this.x0) {
+                                        d1(R.drawable.msg_recent, a0(), null);
+                                    } else {
+                                        d1(R.drawable.msg_retry, jh6.M0(2131746135, null), null);
+                                    }
+                                    i0();
+                                    return true;
+                                }
+                                if (i7 != 1) {
+                                    U0(jh6.M0(2131746136, null));
+                                    return true;
+                                }
+                                boolean z6 = this.x0;
+                                this.x0 = !z6;
+                                if (z6) {
+                                    this.B0 = false;
+                                } else {
+                                    this.B0 = true;
+                                    this.A0 = System.currentTimeMillis() + 60000;
+                                }
+                                this.C2 = -1;
+                                t1(true);
+                                d1(R.drawable.msg_recent, this.x0 ? a0() : jh6.M0(2131746134, null), null);
+                                if (fu8Var != null) {
+                                    fu8Var.t2(this.x0 ? 1 : 2);
+                                    return true;
+                                }
+                            } else {
+                                i7++;
+                            }
+                        }
+                    } else {
+                        if (this.g1 > 0.001f) {
+                            this.h1 = 0.0f;
+                            invalidate();
+                            return true;
+                        }
+                        if (fu8Var != null) {
+                            r79 r79Var = (r79) fu8Var.b;
+                            if (r79Var.getParentActivity() != null) {
+                                if (r79Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
+                                    r79Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
+                                    return true;
+                                }
+                                r79Var.g0();
+                                return true;
+                            }
+                        }
+                    }
+                }
+            } else if (actionMasked != 2) {
+                if (actionMasked != 3) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                removeCallbacks(y79Var);
+                Q0();
+                S0();
+                if (this.S) {
+                    this.S = false;
+                    R0();
+                    return true;
+                }
+            } else if (this.S) {
+                this.l0.addMovement(motionEvent);
+                float f6 = x - this.i9;
+                float f7 = y - this.j9;
+                if (!this.T && Math.hypot(f6, f7) > am.M(8.0f)) {
+                    this.T = true;
+                }
+                if (this.T) {
+                    this.O = this.Q + f6;
+                    this.P = this.R + f7;
+                    this.f0 = (getWidth() * 0.32f * ((float) Math.tanh((f6 / Math.max(1.0f, r4)) * 2.5f))) + this.h0;
+                    this.g0 = (0.32f * getHeight() * ((float) Math.tanh((f7 / Math.max(1.0f, r2)) * 2.5f))) + this.i0;
+                    return true;
+                }
+            } else {
+                int i8 = this.s9;
+                if (i8 >= 0 && (rippleDrawable = this.r9[i8]) != null) {
+                    rippleDrawable.setHotspot(x, y);
+                }
+                if (this.s9 >= 0 && Math.hypot(x - this.i9, y - this.j9) > am.M(10.0f)) {
+                    Q0();
+                }
+                if (Math.hypot(x - this.i9, y - this.j9) > am.M(10.0f)) {
+                    S0();
+                }
+                VelocityTracker velocityTracker2 = this.n9;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.addMovement(motionEvent);
+                }
+                if (!this.p9 && this.g1 > 0.5f) {
+                    float f8 = this.j9;
+                    if (f8 > rectF8.top && Math.abs(y - f8) > viewConfiguration.getScaledTouchSlop()) {
+                        this.p9 = true;
+                        removeCallbacks(y79Var);
+                        this.j9 = y;
+                        this.k9 = this.k1;
+                    }
+                }
+                if (this.p9) {
+                    this.k1 = Math.max(0.0f, Math.min(z0(), this.k9 - (y - this.j9)));
+                    return true;
+                }
+            }
+        } else {
+            boolean isFinished = overScroller.isFinished();
+            this.o9 = !isFinished;
+            if (!isFinished) {
+                overScroller.forceFinished(true);
+                invalidate();
+            }
+            this.i9 = x;
+            this.j9 = y;
+            this.k9 = this.k1;
+            this.p9 = false;
+            VelocityTracker velocityTracker3 = this.n9;
+            if (velocityTracker3 == null) {
+                this.n9 = VelocityTracker.obtain();
+            } else {
+                velocityTracker3.clear();
+            }
+            this.n9.addMovement(motionEvent);
+            if (this.g1 < 0.5f && this.l1 < 0.5f) {
+                float width3 = getWidth() * 0.745f;
+                float width4 = (getWidth() - width3) / 2.0f;
+                float m = m();
+                if ((x <= width4 || x >= width4 + width3 || y <= m || y >= l() + m) && ((!this.L0 || !m0(x, y, rectF4)) && !m0(x, y, rectF5) && ((this.r7 || (!m0(x, y, rectF3) && !m0(x, y, rectF2))) && !m0(x, y, rectF6) && !m0(x, y, rectF7)))) {
+                    z = true;
+                    this.S = z;
+                    if (this.g1 > 0.5f && this.i1 == 2) {
+                        int f03 = f0();
+                        float M4 = x - (rectF8.left + am.M(4.0f));
+                        float M5 = ((this.k1 + y) - (am.M(4.0f) + rectF8.top)) - 0.0f;
+                        width = (M4 >= 0.0f || M5 < 0.0f || h0()) ? -1 : ((int) (M4 / ((rectF8.width() - am.M(8.0f)) / f03))) + (((int) (M5 / ((rectF8.width() - am.M(8.0f)) / 3.0f))) * f03);
+                        if (width >= 0 && width < arrayList.size()) {
+                            this.Q7 = width;
+                            this.S7 = AnimationUtils.currentAnimationTimeMillis();
+                        }
+                    }
+                    if (this.g1 > 0.5f || this.i1 != 0 || y <= rectF8.top) {
+                        f = 0.0f;
+                    } else {
+                        float M6 = x - (rectF8.left + am.M(4.0f));
+                        float M7 = (this.k1 + y) - (am.M(4.0f) + rectF8.top);
+                        float width5 = (rectF8.width() - am.M(8.0f)) / 6.0f;
+                        f = 0.0f;
+                        int i9 = (M6 < 0.0f || M7 < 0.0f || M6 >= 6.0f * width5) ? -1 : ((int) (M6 / width5)) + (((int) (M7 / width5)) * 6);
+                        if (i9 >= 0 && i9 < ve0.b.length) {
+                            this.W7 = i9;
+                            this.X7 = AnimationUtils.currentAnimationTimeMillis();
+                            invalidate();
+                        }
+                    }
+                    this.T = false;
+                    if (this.S) {
+                        this.U = false;
+                        this.V = false;
+                        this.Q = this.O;
+                        this.R = this.P;
+                        this.h0 = this.f0;
+                        this.i0 = this.g0;
+                        VelocityTracker velocityTracker4 = this.l0;
+                        if (velocityTracker4 == null) {
+                            this.l0 = VelocityTracker.obtain();
+                        } else {
+                            velocityTracker4.clear();
+                        }
+                        this.l0.addMovement(motionEvent);
+                    }
+                    removeCallbacks(y79Var);
+                    if (this.l1 > 0.5f) {
+                        for (int i10 = 0; i10 < 3; i10++) {
+                            rectFArr[i10].contains(x, y);
+                        }
+                    }
+                    Q0();
+                    if (this.l1 <= 0.5f) {
+                        if (this.m7 || !m0(x, y, rectF6)) {
+                            for (int i11 = 0; i11 < 3; i11++) {
+                                if (rectFArr[i11].contains(x, y)) {
+                                    i = i11;
+                                    break;
+                                }
+                            }
+                            i = -1;
+                            if (i >= 0) {
+                                long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
+                                long[] jArr = this.y9;
+                                this.A9[i] = jArr[i] != 0 ? this.z9[i] * ((float) Math.exp((-(currentAnimationTimeMillis2 - r6)) / 180.0f)) : f;
+                                jArr[i] = 0;
+                                this.v9[i] = x;
+                                this.w9[i] = y;
+                                this.x9[i] = currentAnimationTimeMillis2;
+                                this.s9 = i;
+                                invalidate();
+                                return true;
+                            }
+                        }
+                        i = 5;
+                        if (i >= 0) {
+                        }
+                    } else {
+                        if (m0(x, y, rectF5)) {
+                            i = 3;
+                        } else {
+                            if (this.m7 || !m0(x, y, rectF6)) {
+                                if (this.L0 && m0(x, y, rectF4)) {
+                                    i = 9;
+                                } else {
+                                    if (this.g1 < 0.5f) {
+                                        if (!this.r7 && m0(x, y, rectF3)) {
+                                            i = 4;
+                                        } else if (!this.r7 && m0(x, y, rectF2)) {
+                                            i = 11;
+                                        } else if (this.a && m0(x, y, rectF7)) {
+                                            i = Math.max(0, Math.min(2, (int) ((x - rectF7.left) / (rectF7.width() / 3.0f)))) + 6;
+                                        }
+                                    }
+                                    if (this.g1 > 0.5f && this.i1 == 2 && h0() && m0(x, y, rectF)) {
+                                        i = 10;
+                                    }
+                                    i = -1;
+                                }
+                            }
+                            i = 5;
+                        }
+                        if (i >= 0) {
+                        }
+                    }
+                }
+            }
+            z = false;
+            this.S = z;
+            if (this.g1 > 0.5f) {
+                int f032 = f0();
+                float M42 = x - (rectF8.left + am.M(4.0f));
+                float M52 = ((this.k1 + y) - (am.M(4.0f) + rectF8.top)) - 0.0f;
+                if (M42 >= 0.0f) {
+                }
+                if (width >= 0) {
+                    this.Q7 = width;
+                    this.S7 = AnimationUtils.currentAnimationTimeMillis();
+                }
+            }
+            if (this.g1 > 0.5f) {
+            }
+            f = 0.0f;
+            this.T = false;
+            if (this.S) {
+            }
+            removeCallbacks(y79Var);
+            if (this.l1 > 0.5f) {
+            }
+            Q0();
+            if (this.l1 <= 0.5f) {
+            }
+        }
+        return true;
+    }
+
+    public final void p(float f, float f2, float f3) {
+        float M;
+        float nextFloat;
+        float f4;
+        float g;
+        int i = this.d1;
+        if (i >= 320) {
+            return;
+        }
+        this.d1 = i + 1;
+        Random random = this.f1;
+        float nextFloat2 = random.nextFloat();
+        int i2 = nextFloat2 < 0.65f ? 0 : nextFloat2 < 0.9f ? 1 : 2;
+        byte[] bArr = this.b1;
+        bArr[i] = (byte) i2;
+        this.c1[i] = false;
+        this.N0[i] = ((random.nextFloat() - 0.5f) * am.M(4.0f)) + f;
+        this.O0[i] = f2;
+        byte b = bArr[i];
+        if (b == 0) {
+            M = am.M(1.4f);
+            nextFloat = random.nextFloat();
+            f4 = 1.6f;
+        } else {
+            if (b == 1) {
+                g = kq1.g(0.7f, random.nextFloat(), am.O(0.7f));
+                this.T0[i] = g;
+                this.P0[i] = (random.nextFloat() * am.M(80.0f)) + (-am.M(30.0f));
+                this.Q0[i] = (-am.M(50.0f)) - (random.nextFloat() * am.M(100.0f));
+                this.R0[i] = Math.max(0.05f, Math.min((random.nextFloat() * 0.2f) + 0.3f, f3));
+                this.S0[i] = 0.0f;
+                this.U0[i] = random.nextFloat() * 90.0f;
+                this.V0[i] = (random.nextFloat() - 0.5f) * 1080.0f;
+            }
+            M = am.M(3.0f);
+            nextFloat = random.nextFloat();
+            f4 = 1.5f;
+        }
+        g = (nextFloat * am.M(f4)) + M;
+        this.T0[i] = g;
+        this.P0[i] = (random.nextFloat() * am.M(80.0f)) + (-am.M(30.0f));
+        this.Q0[i] = (-am.M(50.0f)) - (random.nextFloat() * am.M(100.0f));
+        this.R0[i] = Math.max(0.05f, Math.min((random.nextFloat() * 0.2f) + 0.3f, f3));
+        this.S0[i] = 0.0f;
+        this.U0[i] = random.nextFloat() * 90.0f;
+        this.V0[i] = (random.nextFloat() - 0.5f) * 1080.0f;
+    }
+
+    public final z99 p1() {
+        if (this.b9 == null) {
+            z99 z99Var = new z99(R.raw.ic_save_to_gallery, am.M(28.0f), am.M(28.0f));
+            this.b9 = z99Var;
+            z99Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            this.b9.G(0);
+            this.b9.N(this);
+            this.b9.F(true);
+        }
+        return this.b9;
+    }
+
+    public final void q(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, boolean z, boolean z2) {
+        int i = this.d1;
+        if (i >= 320) {
+            return;
+        }
+        this.d1 = i + 1;
+        this.b1[i] = z ? (byte) 1 : (byte) 0;
+        this.c1[i] = true;
+        this.N0[i] = f;
+        this.O0[i] = f2;
+        this.P0[i] = f3;
+        this.Q0[i] = f4;
+        this.W0[i] = f;
+        this.X0[i] = f2;
+        this.Y0[i] = f5;
+        Random random = this.f1;
+        this.Z0[i] = z2 ? zr8.e(random, 3.0f, 4.0f) : 0.0f;
+        this.a1[i] = random.nextFloat() * 6.2832f;
+        this.T0[i] = f6;
+        this.R0[i] = f7;
+        this.S0[i] = 0.0f;
+        this.U0[i] = f8;
+        this.V0[i] = 0.0f;
+    }
+
+    public final z99 q1() {
+        if (this.Z8 == null) {
+            z99 z99Var = new z99(R.raw.star_premium_2, am.M(27.0f), am.M(27.0f));
+            this.Z8 = z99Var;
+            z99Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            this.Z8.G(0);
+            this.Z8.N(this);
+            this.Z8.F(true);
+        }
+        return this.Z8;
+    }
+
+    public final float r1(String str) {
+        int indexOf = str.indexOf(10);
+        TextPaint textPaint = this.D1;
+        if (indexOf >= 0) {
+            return Math.max(textPaint.measureText(str, 0, indexOf), textPaint.measureText(str, indexOf + 1, str.length()));
+        }
+        if (!s0(str)) {
+            return textPaint.measureText(str);
+        }
+        float textSize = textPaint.getTextSize();
+        TextPaint textPaint2 = this.A2;
+        textPaint2.setTextSize(textSize);
+        return textPaint.measureText(this.z2) + textPaint2.measureText(this.y2) + textPaint.measureText(this.x2);
+    }
+
+    public final boolean s0(String str) {
+        return str != null && str.equals(this.w2);
+    }
+
+    public void setFeeStars(long j) {
+        this.L0 = j > 0;
+        String a0 = j > 0 ? jh6.a0(null, null, 2131746139, jh6.E(j, ',')) : "";
+        int indexOf = a0.indexOf(9733);
+        this.J0 = indexOf >= 0 ? a0.substring(0, indexOf) : "";
+        if (indexOf >= 0) {
+            a0 = a0.substring(indexOf + 1);
+        }
+        this.K0 = a0;
+        if (!this.L0 && this.w0) {
+            U0(null);
+        }
+        invalidate();
+    }
+
+    public void setFreeLink(String str) {
+        if (TextUtils.equals(this.e, str)) {
+            return;
+        }
+        this.e = str;
+        if (str == null) {
+            this.v0 = null;
+        } else {
+            Utilities.e.b(new hp3(str, new x79(this, str, (byte) 1)));
+        }
+    }
+
+    public void setGiftsOwner(long j) {
+        if (this.x1 == j) {
+            return;
+        }
+        this.x1 = j;
+        f5b f5bVar = this.k2;
+        if (f5bVar != null) {
+            f5bVar.f();
+        }
+        f5b f5bVar2 = new f5b(this.b, j, false);
+        this.k2 = f5bVar2;
+        f5bVar2.g = 776;
+        f5bVar2.e = true;
+        f5bVar2.k(true);
+        y0();
+    }
+
+    public void setImmediateOnOpen(boolean z) {
+        this.b2 = z;
+    }
+
+    public void setInstantTheme(boolean z) {
+        this.h2 = z;
+    }
+
+    public void setLinkExpires(long j) {
+        long j2 = this.I2;
+        if (j2 == j) {
+            return;
+        }
+        if (j2 != 0 && j != 0) {
+            i0();
+        }
+        this.I2 = j;
+        this.P2 = -1L;
+        invalidate();
+    }
+
+    public void setOnPicksChanged(Runnable runnable) {
+        this.f2 = runnable;
+    }
+
+    public void setReveal(float f) {
+        float f2;
+        float round;
+        float sin;
+        this.R4 = f;
+        if (this.U4) {
+            double d = f * 0.86d;
+            if (f >= 1.0f) {
+                sin = 1.0f;
+            } else {
+                double d2 = 4.417382225408931d * d;
+                sin = (float) (1.0d - (((Math.sin(d2) * 2.0647416048350564d) + Math.cos(d2)) * Math.exp((-9.120752865260691d) * d)));
+            }
+            float l = Utilities.l((f - 0.85f) / 0.15f);
+            f2 = ah4.A(1.0f, sin, gwb.B(l, 2.0f, 3.0f, l * l), sin);
+        } else {
+            float f3 = 1.0f - f;
+            f2 = 1.0f - (f3 * f3);
+        }
+        this.V4 = f2;
+        boolean z = f < 1.0f;
+        if (z) {
+            round = Math.round((1.0f - f2) * am.M(64.0f));
+        } else {
+            this.T4 = true;
+            round = 0.0f;
+        }
+        setTranslationY(round);
+        setAlpha(z ? Utilities.l(f2 / 0.35f) : 1.0f);
+        if (getParent() instanceof View) {
+            ((View) getParent()).setBackgroundColor(z ? a(f2, TLObject.FLAG_30) : 0);
+        }
+        float f4 = -1.0f;
+        if (!z) {
+            this.r3 = -1.0f;
+        }
+        if (z && this.U4) {
+            f4 = Utilities.l(f2);
+        }
+        this.t0.D = f4;
+        int i = z ? 2 : 0;
+        if (getLayerType() != i) {
+            setLayerType(i, null);
+        }
+        invalidate();
+    }
+
+    public void setRevealOpening(boolean z) {
+        this.U4 = z;
+    }
+
+    public void setScanHidden(boolean z) {
+        if (this.m7 != z) {
+            this.m7 = z;
+            invalidate();
+        }
+    }
+
+    public void setTemporaryLink(boolean z) {
+        if (this.D2 == z) {
+            return;
+        }
+        this.D2 = z;
+        if (!this.J2) {
+            float f = z ? 1.0f : 0.0f;
+            this.G2 = f;
+            this.E2 = f;
+        }
+        invalidate();
+    }
+
+    public void setThemeEditable(boolean z) {
+        if (this.a != z) {
+            this.a = z;
+            invalidate();
+        }
+    }
+
+    public void setTimerOnly(boolean z) {
+        this.z0 = z;
+    }
+
+    public final int t0() {
+        int i = this.z6;
+        SparseIntArray sparseIntArray = this.y6;
+        if (i != 1) {
+            sparseIntArray.clear();
+            this.z6 = 1;
+        }
+        d89 d89Var = this.n;
+        int i2 = d89Var != null ? d89Var.b : 0;
+        int indexOfKey = sparseIntArray.indexOfKey(i2);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        int u = u(this.n);
+        sparseIntArray.put(i2, u);
+        return u;
+    }
+
+    public final void t1(boolean z) {
+        String str;
+        if (this.w0) {
+            if (this.x0) {
+                int ceil = (int) Math.ceil((this.B0 ? 60000L : Math.max(0L, this.A0 - System.currentTimeMillis())) / 1000.0d);
+                if (ceil == this.C2 && this.B2 != null) {
+                    return;
+                }
+                this.C2 = ceil;
+                str = jh6.M0(2131746148, null) + " · " + jh6.a0(null, null, 2131746149, String.format(Locale.US, "%d:%02d", Integer.valueOf(ceil / 60), Integer.valueOf(ceil % 60)));
+            } else {
+                str = jh6.M0(2131746148, null) + " · " + jh6.M0(2131746141, null);
+                this.C2 = -1;
+            }
+            if (str.equals(this.B2)) {
+                return;
+            }
+            this.B2 = str;
+            this.M0.t(str, z, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        z99 z99Var;
+        return (drawable instanceof RippleDrawable) || drawable == this.M0 || drawable == this.Z1 || ((z99Var = this.m8) != null && drawable == z99Var) || super.verifyDrawable(drawable);
+    }
+
+    public final Drawable w(int i) {
+        return getContext().getResources().getDrawable(i).mutate();
+    }
+
+    public final float w1(float f, float f2, int i, int i2) {
+        float f3 = this.x;
+        double max = Math.max(f3, i - f3);
+        float f4 = this.y;
+        return (((1.0f - ((float) Math.pow(1.0f - Utilities.l(((float) Math.hypot(f - this.x, f2 - this.y)) / (((float) Math.hypot(max, Math.max(f4, i2 - f4))) + am.M(60.0f))), 0.4166666567325592d))) * 600.0f) / 1000.0f) - 0.03f;
+    }
+
+    public final void y(Canvas canvas, Bitmap bitmap) {
+        float f = this.h3;
+        float f2 = (-f) / 2.0f;
+        float width = (bitmap.getWidth() - 0.5f) * f;
+        float height = (bitmap.getHeight() - 0.5f) * f;
+        RectF rectF = this.g3;
+        rectF.set(f2, f2, width, height);
+        canvas.drawBitmap(bitmap, (Rect) null, rectF, this.d3);
+    }
+
+    public final void y0() {
+        int i;
+        f5b f5bVar = this.k2;
+        if (f5bVar == null) {
+            return;
+        }
+        c89 c89Var = this.G;
+        byte b = c89Var.a;
+        ArrayList arrayList = this.w1;
+        long j = (b != 2 || (i = c89Var.q) < 0 || i >= arrayList.size()) ? 0L : ((TL_stars.TL_starGiftUnique) arrayList.get(this.G.q)).id;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = j != 0 ? (TL_stars.TL_starGiftUnique) arrayList.get(this.G.q) : null;
+        arrayList.clear();
+        HashMap hashMap = this.z1;
+        hashMap.clear();
+        ArrayList arrayList2 = f5bVar.l;
+        int size = arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList2.get(i3);
+            i3++;
+            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+            TL_stars.StarGift starGift = savedStarGift.gift;
+            if ((starGift instanceof TL_stars.TL_starGiftUnique) && !savedStarGift.refunded) {
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) starGift;
+                if (!tL_starGiftUnique2.burned) {
+                    arrayList.add(tL_starGiftUnique2);
+                    hashMap.put(Long.valueOf(savedStarGift.gift.id), Long.valueOf(savedStarGift.saved_id));
+                }
+            }
+        }
+        if (tL_starGiftUnique != null) {
+            int i4 = 0;
+            while (true) {
+                if (i4 >= arrayList.size()) {
+                    i4 = -1;
+                    break;
+                } else if (((TL_stars.TL_starGiftUnique) arrayList.get(i4)).id == j) {
+                    break;
+                } else {
+                    i4++;
+                }
+            }
+            if (i4 < 0) {
+                arrayList.add(0, tL_starGiftUnique);
+            } else {
+                i2 = i4;
+            }
+            this.G.q = i2;
+            this.M7 = i2;
+        }
+        boolean z = f5bVar.j;
+        this.y1 = z;
+        if (!z && !f5bVar.i) {
+            f5bVar.a();
+        }
+        if (!arrayList.isEmpty() && !this.n2) {
+            this.n2 = true;
+            y79 y79Var = this.m2;
+            removeCallbacks(y79Var);
+            postDelayed(y79Var, 900L);
+        }
+        invalidate();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x04be  */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x04f0  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x054a  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x0591 A[EDGE_INSN: B:154:0x0591->B:155:0x0591 BREAK  A[LOOP:3: B:144:0x0534->B:151:0x055d], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:157:0x0595  */
+    /* JADX WARN: Removed duplicated region for block: B:160:0x05b1  */
+    /* JADX WARN: Removed duplicated region for block: B:165:0x05c6  */
+    /* JADX WARN: Removed duplicated region for block: B:172:0x05e3  */
+    /* JADX WARN: Removed duplicated region for block: B:175:0x0630  */
+    /* JADX WARN: Removed duplicated region for block: B:178:0x0648  */
+    /* JADX WARN: Removed duplicated region for block: B:208:0x0756  */
+    /* JADX WARN: Removed duplicated region for block: B:222:0x07ce  */
+    /* JADX WARN: Removed duplicated region for block: B:245:0x0891  */
+    /* JADX WARN: Removed duplicated region for block: B:248:0x08d1  */
+    /* JADX WARN: Removed duplicated region for block: B:255:0x08f1 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:258:0x08fe  */
+    /* JADX WARN: Removed duplicated region for block: B:264:0x09f2  */
+    /* JADX WARN: Removed duplicated region for block: B:270:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:273:0x091b  */
+    /* JADX WARN: Removed duplicated region for block: B:295:0x09d6  */
+    /* JADX WARN: Removed duplicated region for block: B:299:0x09e1  */
+    /* JADX WARN: Removed duplicated region for block: B:301:0x09e3  */
+    /* JADX WARN: Removed duplicated region for block: B:304:0x09d1  */
+    /* JADX WARN: Removed duplicated region for block: B:305:0x0916  */
+    /* JADX WARN: Removed duplicated region for block: B:314:0x0633  */
+    /* JADX WARN: Removed duplicated region for block: B:315:0x061d  */
+    /* JADX WARN: Removed duplicated region for block: B:318:0x034d  */
+    /* JADX WARN: Removed duplicated region for block: B:320:0x02c5  */
+    /* JADX WARN: Removed duplicated region for block: B:321:0x02a6  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x02a2  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x02ac  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x033f  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0354  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void z(Canvas canvas, int i, int i2) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        float f10;
+        float f11;
+        float f12;
+        float f13;
+        float min;
+        long j;
+        float f14;
+        float f15;
+        float[] fArr;
+        float f16;
+        float f17;
+        float f18;
+        float f19;
+        float f20;
+        float f21;
+        float f22;
+        int i3;
+        float f23;
+        float[] fArr2;
+        float f24;
+        float f25;
+        float[] fArr3;
+        float f26;
+        float f27;
+        boolean z;
+        c89 c89Var;
+        boolean z2;
+        c89 c89Var2;
+        int i4;
+        boolean z3;
+        boolean z4;
+        float f28;
+        int ceil;
+        int ceil2;
+        Bitmap bitmap;
+        int i5;
+        boolean z5;
+        float f29;
+        float f30;
+        int i6;
+        byte b;
+        f89 f89Var = this;
+        boolean z6 = (f89Var.s >= 1.0f || f89Var.r == null || f89Var.n == null) ? false : true;
+        if (f89Var.n == null || i <= 0 || i2 <= 0) {
+            canvas2 = canvas;
+            f = 0.2f;
+            f2 = 1.0f;
+            f3 = 3.0f;
+            f4 = 0.0f;
+            f5 = 0.6f;
+            f6 = 2.0f;
+            f7 = 0.45f;
+            canvas2.drawColor(-16777216);
+        } else {
+            float max = Math.max(i, i2) / 160.0f;
+            float f31 = i;
+            f5 = 0.6f;
+            int ceil3 = ((int) Math.ceil(f31 / max)) + 1;
+            float f32 = i2;
+            int ceil4 = ((int) Math.ceil(f32 / max)) + 1;
+            Bitmap bitmap2 = f89Var.a3;
+            Paint paint = f89Var.e3;
+            if (bitmap2 != null && bitmap2.getWidth() == ceil3 && f89Var.a3.getHeight() == ceil4) {
+                f6 = 2.0f;
+            } else {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                f6 = 2.0f;
+                f89Var.a3 = Bitmap.createBitmap(ceil3, ceil4, config);
+                f89Var.b3 = Bitmap.createBitmap(ceil3, ceil4, config);
+                Bitmap bitmap3 = f89Var.a3;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
+                f89Var.c3 = bitmapShader;
+                paint.setShader(bitmapShader);
+                f89Var.i3 = false;
+            }
+            f89Var.h3 = max;
+            f89Var.M0(0, z6 ? f89Var.r : f89Var.n, i, i2);
+            f89Var.j3 = false;
+            int[] iArr = f89Var.n3;
+            float[] fArr4 = f89Var.p3;
+            if (z6) {
+                f89Var.M0(1, f89Var.n, i, i2);
+                float x1 = x1(f89Var.s);
+                float f33 = f89Var.x;
+                b = 1;
+                double max2 = Math.max(f33, f31 - f33);
+                i6 = 0;
+                float f34 = f89Var.y;
+                float hypot = (((float) Math.hypot(max2, Math.max(f34, f32 - f34))) + am.M(60.0f)) * x1;
+                fArr4[0] = f89Var.x;
+                fArr4[1] = f89Var.y;
+                fArr4[2] = hypot;
+                boolean z7 = hypot > ((float) am.M(4.0f));
+                f89Var.j3 = z7;
+                if (z7) {
+                    float X1 = am.X1(x1, am.M(90.0f), am.M(56.0f));
+                    float l = Utilities.l((1.0f - f89Var.s) * 1.6f) * 0.38f;
+                    float max3 = Math.max(0.0f, hypot - X1) / hypot;
+                    float M = am.M(8.0f) + hypot;
+                    fArr4[3] = max3 * hypot;
+                    fArr4[4] = am.U1(max3, 1.0f, 0.45f) * hypot;
+                    fArr4[5] = am.U1(max3, 1.0f, 0.82f) * hypot;
+                    fArr4[6] = hypot - (0.004f * M);
+                    fArr4[7] = hypot + am.M(3.0f);
+                    fArr4[8] = M;
+                    fArr4[9] = 0.0f;
+                    fArr4[10] = l * 0.2f;
+                    fArr4[11] = l * 0.6f;
+                    fArr4[12] = l;
+                    fArr4[13] = l * 0.4f;
+                    fArr4[14] = 0.0f;
+                    iArr[6] = r69.k(0.55f, f89Var.n.b, -1);
+                }
+            } else {
+                i6 = 0;
+                b = 1;
+            }
+            byte b2 = z6 ? (byte) 2 : b;
+            boolean z8 = f89Var.i3;
+            float[] fArr5 = f89Var.q3;
+            int[] iArr2 = f89Var.o3;
+            float[] fArr6 = f89Var.m3;
+            float[] fArr7 = f89Var.l3;
+            if (z8 && b2 == f89Var.k3 && Arrays.equals(fArr7, fArr6) && Arrays.equals(iArr, iArr2) && (!z6 || Arrays.equals(fArr4, fArr5))) {
+                f2 = 1.0f;
+            } else {
+                f2 = 1.0f;
+                Utilities.generateQrBackdrop(f89Var.a3, f89Var.j3 ? f89Var.b3 : null, max, b2, f89Var.l3, f89Var.n3, f89Var.p3);
+                max = max;
+                int i7 = i6;
+                System.arraycopy(fArr7, i7, fArr6, i7, fArr7.length);
+                System.arraycopy(iArr, i7, iArr2, i7, iArr.length);
+                System.arraycopy(fArr4, i7, fArr5, i7, fArr4.length);
+                f89Var.k3 = b2;
+                f89Var.i3 = b;
+            }
+            if (f89Var.R4 < f2) {
+                if (f89Var.r3 < 0.0f && f89Var.isAttachedToWindow()) {
+                    f89Var.r3 = ez.t(f89Var);
+                }
+                if (f89Var.r3 > 0.0f) {
+                    Matrix matrix = f89Var.f3;
+                    matrix.setScale(max, max);
+                    float f35 = (-max) / f6;
+                    matrix.postTranslate(f35, f35);
+                    f89Var.c3.setLocalMatrix(matrix);
+                    float f36 = f89Var.r3;
+                    canvas2 = canvas;
+                    f = 0.2f;
+                    f3 = 3.0f;
+                    f4 = 0.0f;
+                    f7 = 0.45f;
+                    canvas2.drawRoundRect(0.0f, 0.0f, f31, f32, f36, f36, paint);
+                } else {
+                    f4 = 0.0f;
+                }
+            } else {
+                f4 = 0.0f;
+            }
+            canvas2 = canvas;
+            f = 0.2f;
+            f3 = 3.0f;
+            f7 = 0.45f;
+            f89Var.y(canvas2, f89Var.a3);
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        float f37 = (currentAnimationTimeMillis - f89Var.E) / 1000.0f;
+        f89Var.x3 = f37;
+        float f38 = f89Var.Q3;
+        float max4 = f38 < f4 ? f4 : Math.max(f4, Math.min(0.05f, f37 - f38));
+        float f39 = f89Var.x3;
+        f89Var.Q3 = f39;
+        if (f89Var.S || f89Var.U || f89Var.V) {
+            f89Var.R3 = f39 + 0.25f;
+        } else if (f39 >= f89Var.R3) {
+            f8 = f2;
+            float f40 = f89Var.P3;
+            float f41 = f8 >= f40 ? 0.07f : f7;
+            if (max4 <= f4) {
+                f11 = 0.05f;
+                float f42 = (-max4) / f41;
+                f9 = 1000.0f;
+                f10 = max4;
+                f40 = ah4.A(f2, (float) Math.exp(f42), f8 - f40, f40);
+                f89Var.P3 = f40;
+            } else {
+                f9 = 1000.0f;
+                f10 = max4;
+                f11 = 0.05f;
+            }
+            float f43 = f10 * f40;
+            float f44 = f89Var.O3 + f43;
+            f89Var.O3 = f44;
+            float f45 = f89Var.x3;
+            if (f89Var.N >= f4 || f43 <= f4) {
+                f12 = f3;
+                f13 = 0.016f;
+            } else {
+                float f46 = f44 - (f43 / f6);
+                f13 = 0.016f;
+                double sin = (((float) Math.sin((f46 * 0.016f) + 1.0f)) * f5) + ((((float) Math.sin(0.025f * f46)) * 1.2f) - 2.1375256f);
+                f12 = f3;
+                f89Var.L = j10.x(((float) Math.cos(sin)) * 6.2f, am.M(1.0f), f43, f89Var.L);
+                f89Var.M = j10.x(((float) Math.sin(sin)) * 6.2f, am.M(1.0f), f43, f89Var.M);
+            }
+            float f47 = f89Var.N;
+            min = f47 < f4 ? Math.min(0.033f, Math.max(f4, f45 - f47)) : f4;
+            f89Var.N = f45;
+            if (min > f4) {
+                b89 b89Var = f89Var.N3;
+                int i8 = b89Var.m;
+                int[] iArr3 = b89Var.l;
+                if (i8 > 0) {
+                    float f48 = min / f6;
+                    int i9 = 0;
+                    boolean z9 = false;
+                    while (i9 < 2) {
+                        float[] fArr8 = b89Var.c;
+                        float[] fArr9 = b89Var.j;
+                        float[] fArr10 = b89Var.i;
+                        float f49 = f;
+                        float[] fArr11 = b89Var.h;
+                        float f50 = f4;
+                        float[] fArr12 = b89Var.g;
+                        long j2 = currentAnimationTimeMillis;
+                        float[] fArr13 = b89Var.f;
+                        float[] fArr14 = b89Var.e;
+                        float[] fArr15 = b89Var.d;
+                        boolean z10 = false;
+                        for (int i10 = 0; i10 < b89Var.m; i10++) {
+                            int i11 = iArr3[i10];
+                            float f51 = fArr8[i11];
+                            if (f51 != f50 || fArr15[i11] != f50 || fArr14[i11] != f50 || fArr13[i11] != f50 || fArr12[i11] != f50 || fArr11[i11] != f50 || fArr10[i11] != f50 || fArr9[i11] != f50) {
+                                float f52 = fArr14[i11];
+                                float f53 = (((f51 * (-220.0f)) - (18.392172f * f52)) * f48) + f52;
+                                fArr14[i11] = f53;
+                                fArr8[i11] = (f53 * f48) + fArr8[i11];
+                                float f54 = fArr13[i11];
+                                float f55 = (((fArr15[i11] * (-220.0f)) - (18.392172f * f54)) * f48) + f54;
+                                fArr13[i11] = f55;
+                                fArr15[i11] = (f55 * f48) + fArr15[i11];
+                                float f56 = fArr11[i11];
+                                float f57 = (((fArr12[i11] * (-220.0f)) - (18.392172f * f56)) * f48) + f56;
+                                fArr11[i11] = f57;
+                                fArr12[i11] = (f57 * f48) + fArr12[i11];
+                                float f58 = fArr9[i11];
+                                float f59 = (((fArr10[i11] * (-220.0f)) - (18.392172f * f58)) * f48) + f58;
+                                fArr9[i11] = f59;
+                                fArr10[i11] = (f59 * f48) + fArr10[i11];
+                                if (Math.abs(fArr13[i11]) + Math.abs(fArr14[i11]) + Math.abs(fArr15[i11]) + Math.abs(fArr8[i11]) < f11) {
+                                    if (Math.abs(fArr11[i11]) + Math.abs(fArr12[i11]) < 0.02f) {
+                                        if (Math.abs(fArr9[i11]) + Math.abs(fArr10[i11]) < 5.0E-4f) {
+                                            fArr9[i11] = f50;
+                                            fArr10[i11] = f50;
+                                            fArr11[i11] = f50;
+                                            fArr12[i11] = f50;
+                                            fArr13[i11] = f50;
+                                            fArr14[i11] = f50;
+                                            fArr15[i11] = f50;
+                                            fArr8[i11] = f50;
+                                        }
+                                    }
+                                }
+                                z10 = true;
+                            }
+                        }
+                        z9 |= z10;
+                        i9++;
+                        f = f49;
+                        currentAnimationTimeMillis = j2;
+                        f4 = f50;
+                    }
+                    j = currentAnimationTimeMillis;
+                    f14 = f4;
+                    f15 = f;
+                    if (!z9 && (f89Var.s >= 1.0f || f89Var.r == null)) {
+                        for (int i12 = 0; i12 < b89Var.m; i12++) {
+                            b89Var.b[iArr3[i12]] = false;
+                        }
+                        b89Var.m = 0;
+                    }
+                    if (f89Var.U) {
+                        float f60 = (j - f89Var.W) / f9;
+                        float exp = (1.0f - ((float) Math.exp((-f60) / 0.35f))) * 0.35f;
+                        f89Var.O = (f89Var.d0 * exp) + f89Var.b0;
+                        f89Var.P = (f89Var.e0 * exp) + f89Var.c0;
+                        if (f60 > 2.8f) {
+                            f89Var.U = false;
+                        }
+                    }
+                    if (f89Var.V) {
+                        float f61 = (j - f89Var.a0) / f9;
+                        float cos = (float) (Math.cos((f61 * 6.283185307179586d) / 0.8500000238418579d) * Math.exp((-f61) / 0.22f));
+                        f89Var.f0 = f89Var.j0 * cos;
+                        f89Var.g0 = f89Var.k0 * cos;
+                        if (f61 > 1.6f) {
+                            f89Var.V = false;
+                            float f62 = f14;
+                            f89Var.g0 = f62;
+                            f89Var.f0 = f62;
+                        }
+                    }
+                    fArr = jqd.b;
+                    f16 = fArr[27] / 100.0f;
+                    while (true) {
+                        f17 = f89Var.x3;
+                        f18 = f89Var.H3;
+                        f19 = f89Var.I3;
+                        f20 = f18 + f19;
+                        f21 = 1.5f;
+                        if (f17 < f20) {
+                            break;
+                        }
+                        f89Var.H3 = f20;
+                        float f63 = fArr[25] + f15;
+                        float f64 = fArr[26];
+                        c89 c89Var3 = f89Var.G;
+                        if (c89Var3 == null || c89Var3.a != 1) {
+                            f21 = 1.0f;
+                        }
+                        f89Var.I3 = Math.max(f63, (f89Var.f1.nextFloat() * 0.8f * f16) + (f64 * f21));
+                        double radians = Math.toRadians(((r7.nextFloat() - 0.5f) * 12.0f * f16) + fArr[24]);
+                        f89Var.J3 = (float) Math.cos(radians);
+                        f89Var.K3 = (float) Math.sin(radians);
+                    }
+                    if (!f89Var.F3) {
+                        f89Var.F3 = true;
+                        f18 = (fArr[51] / f9) + f17 + 1.5f;
+                        f89Var.H3 = f18;
+                        f89Var.I3 = f9;
+                        f19 = 1000.0f;
+                    }
+                    f22 = fArr[25];
+                    if (f17 >= f18 + f22 && f19 > 999.0f) {
+                        f89Var.I3 = fArr[26];
+                    }
+                    float f65 = (f17 - f18) / f22;
+                    f89Var.A3 = f89Var.R4 < 1.0f && f65 >= 0.0f && f65 < 1.0f;
+                    f89Var.z3 = am.O(fArr[23]);
+                    if (f89Var.A3) {
+                        f23 = 0.35f;
+                        fArr2 = fArr;
+                        float cos2 = 0.5f - (((float) Math.cos(f65 * 3.141592653589793d)) * 0.5f);
+                        i3 = i;
+                        float z11 = (f89Var.z3 * f12) + j10.z(Math.abs(f89Var.K3), i2, Math.abs(f89Var.J3) * i3, f6);
+                        f89Var.y3 = am.U1(-z11, z11, cos2);
+                        f89Var.G3 = 1.0f;
+                    } else {
+                        i3 = i;
+                        f23 = 0.35f;
+                        fArr2 = fArr;
+                    }
+                    long nanoTime = System.nanoTime();
+                    float min2 = f89Var.V6 == 0 ? f13 : Math.min(0.1f, (nanoTime - r6) / 1.0E9f);
+                    f89Var.V6 = nanoTime;
+                    if (fArr2[15] >= 0.5f || f89Var.R4 < 1.0f) {
+                        f24 = f23;
+                        f25 = 100.0f;
+                        fArr3 = fArr2;
+                        f26 = 12.0f;
+                        f27 = 0.0f;
+                        f89Var.R6 = 0.0f;
+                    } else {
+                        float max5 = 30.0f / Math.max(1.0f, fArr2[16]);
+                        float max6 = Math.max(-1.0f, Math.min(1.0f, f89Var.G6 * max5));
+                        f24 = f23;
+                        float max7 = Math.max(-1.0f, Math.min(1.0f, f89Var.H6 * max5));
+                        if (!f89Var.W6) {
+                            f89Var.S6 = max6;
+                            f89Var.T6 = max7;
+                            f89Var.W6 = true;
+                        }
+                        fArr3 = fArr2;
+                        f25 = 100.0f;
+                        f26 = 12.0f;
+                        float hypot2 = ((float) Math.hypot(max6 - f89Var.S6, max7 - f89Var.T6)) / min2;
+                        f89Var.S6 = max6;
+                        f89Var.T6 = max7;
+                        long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
+                        if (hypot2 > 0.15f) {
+                            f89Var.U6 = currentAnimationTimeMillis2;
+                        }
+                        boolean z12 = currentAnimationTimeMillis2 - f89Var.U6 < 1500;
+                        float z13 = gwb.z(max7, -f89Var.K3, max6 * (-f89Var.J3), j10.z(Math.abs(f89Var.K3), i2, Math.abs(f89Var.J3) * i3, 2.0f) + f89Var.z3);
+                        if (f89Var.R6 <= 0.001f) {
+                            f89Var.Q6 = z13;
+                        }
+                        float f66 = f89Var.Q6;
+                        f89Var.Q6 = ah4.A(1.0f, (float) Math.exp((-min2) / 0.1f), z13 - f66, f66);
+                        float f67 = f89Var.R6;
+                        float z14 = z12 ? xz6.z(min2, f15, f67, 1.0f) : kq1.w(min2, f5, f67, 0.0f);
+                        f89Var.R6 = z14;
+                        if (z14 > 0.001f) {
+                            float B = gwb.B(z14, 2.0f, f12, z14 * z14);
+                            if (f89Var.A3) {
+                                f89Var.y3 = am.U1(f89Var.y3, f89Var.Q6, B);
+                                f89Var.G3 = am.U1(f89Var.G3, 1.0f, B);
+                            } else {
+                                f89Var.y3 = f89Var.Q6;
+                                f89Var.G3 = B;
+                            }
+                            f89Var.A3 = true;
+                            if (f89Var.R6 >= 0.999f) {
+                                f89Var.H3 = f89Var.x3;
+                            }
+                        }
+                        f27 = 0.0f;
+                    }
+                    if (f89Var.A3 && f89Var.G.a != 0) {
+                        f28 = fArr3[46] / f25;
+                        if (f28 > f27 && i3 > 0 && i2 > 0) {
+                            float M2 = am.M(f26);
+                            float f68 = i3;
+                            ceil = ((int) Math.ceil(f68 / M2)) + 1;
+                            float f69 = i2;
+                            ceil2 = ((int) Math.ceil(f69 / M2)) + 1;
+                            bitmap = f89Var.B3;
+                            if (bitmap != null || bitmap.getWidth() != ceil || f89Var.B3.getHeight() != ceil2) {
+                                f89Var.B3 = Bitmap.createBitmap(ceil, ceil2, Bitmap.Config.ARGB_8888);
+                                f89Var.C3 = new int[ceil * ceil2];
+                            }
+                            float max8 = Math.max(1.0f, fArr3[45]);
+                            float f70 = fArr3[47] / f25;
+                            float f71 = f28 * 0.0275f;
+                            float M3 = am.M(130.0f);
+                            float f72 = f89Var.x3 * 0.12f;
+                            i5 = 0;
+                            z5 = false;
+                            while (i5 < ceil2) {
+                                float f73 = f71;
+                                int i13 = 0;
+                                while (true) {
+                                    f29 = f72;
+                                    if (i13 < ceil) {
+                                        float f74 = i13 * M2;
+                                        int i14 = i13;
+                                        float f75 = i5 * M2;
+                                        f89Var.c1(f74, f75, i3, i2);
+                                        float f76 = f89Var.p4 / max8;
+                                        if (f76 >= 3.5f || f76 <= -3.5f) {
+                                            f30 = 0.0f;
+                                        } else {
+                                            float exp2 = ((float) Math.exp((-0.5f) * f76 * f76)) * f89Var.q4;
+                                            if (f70 > 0.0f) {
+                                                float z15 = j10.z(f75 - (f69 / 2.0f), f89Var.J3, (f74 - (f68 / 2.0f)) * (-f89Var.K3), M3);
+                                                exp2 = ((((((u1(((z15 * 2.3f) - (1.7f * f29)) + 11.3f) * f24) + (u1(z15 + f29) * 0.65f)) * 2.0f) - 1.0f) * f70) + 1.0f) * exp2;
+                                            }
+                                            f30 = exp2;
+                                        }
+                                        int max9 = Math.max(0, Math.min(ru7.d4, Math.round(255.0f * f73 * f30)));
+                                        if (max9 > 0) {
+                                            z5 = true;
+                                        }
+                                        f89Var.C3[(i5 * ceil) + i14] = (max9 << 24) | 16777215;
+                                        i13 = i14 + 1;
+                                        i3 = i;
+                                        f72 = f29;
+                                    }
+                                }
+                                i5++;
+                                i3 = i;
+                                f71 = f73;
+                                f72 = f29;
+                            }
+                            z = false;
+                            if (z5) {
+                                f89Var.B3.setPixels(f89Var.C3, 0, ceil, 0, 0, ceil, ceil2);
+                                float f77 = (-M2) / 2.0f;
+                                float f78 = M2 / 2.0f;
+                                float f79 = (ceil * M2) - f78;
+                                float f80 = (ceil2 * M2) - f78;
+                                RectF rectF = f89Var.E3;
+                                rectF.set(f77, f77, f79, f80);
+                                canvas2.drawBitmap(f89Var.B3, (Rect) null, rectF, f89Var.D3);
+                            }
+                            float f81 = (j - f89Var.I) / 1000.0f;
+                            c89Var = f89Var.H;
+                            if (c89Var != null) {
+                                if (f81 < (f89Var.G.h ? 0.6f : 0.3f) + 0.135f + 0.315f) {
+                                    z2 = true;
+                                    if (!z2 || c89Var == null) {
+                                        c89Var2 = c89Var;
+                                    } else {
+                                        f89Var.P0(c89Var);
+                                        f89Var.H = null;
+                                        c89Var2 = null;
+                                    }
+                                    if (z2) {
+                                        i4 = i;
+                                        z3 = true;
+                                    } else {
+                                        z3 = true;
+                                        if (c89Var2.a == 1) {
+                                            c89 c89Var4 = f89Var.G;
+                                            if (c89Var4.a == 1) {
+                                                f89Var.E(canvas2, i, i2, c89Var2, c89Var4, f81, false, false);
+                                                if (z6 || !f89Var.j3) {
+                                                    return;
+                                                }
+                                                f89Var.y(canvas2, f89Var.b3);
+                                                return;
+                                            }
+                                        }
+                                        i4 = i;
+                                    }
+                                    if (z2) {
+                                        z4 = z;
+                                    } else {
+                                        c89 c89Var5 = f89Var.G;
+                                        if (c89Var5.h) {
+                                            if (f89Var.s >= 1.0f || f89Var.r == null) {
+                                                f89Var.P0(c89Var2);
+                                                f89Var.H = null;
+                                                canvas2 = canvas;
+                                                f89Var.F(canvas2, i, i2, f89Var.G, false, true, 100.0f);
+                                                f89Var = this;
+                                            } else {
+                                                float f82 = f89Var.x;
+                                                double max10 = Math.max(f82, i4 - f82);
+                                                float f83 = f89Var.y;
+                                                float x12 = x1(f89Var.s) * (((float) Math.hypot(max10, Math.max(f83, i2 - f83))) + am.M(60.0f));
+                                                f89Var.S3.rewind();
+                                                f89Var.S3.addCircle(f89Var.x, f89Var.y, x12, Path.Direction.CW);
+                                                canvas2.save();
+                                                ez.f(canvas2, f89Var.S3);
+                                                boolean z16 = z;
+                                                f89Var.F(canvas2, i4, i2, f89Var.H, true, f89Var.G.a == 0 ? z3 : z, -1.0f);
+                                                canvas2.restore();
+                                                canvas2.save();
+                                                canvas2.clipPath(f89Var.S3);
+                                                f89Var.F(canvas2, i, i2, f89Var.G, false, f89Var.H.a == 0 ? z3 : z16, 100.0f);
+                                                canvas.restore();
+                                                canvas2 = canvas;
+                                            }
+                                            if (z6) {
+                                                return;
+                                            } else {
+                                                return;
+                                            }
+                                        }
+                                        z4 = z;
+                                        f89Var = this;
+                                        f89Var.F(canvas, i, i2, c89Var2, true, c89Var5.a == 0 ? z3 : z4, f81);
+                                        f81 = f81;
+                                    }
+                                    canvas2 = canvas;
+                                    f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f81 : f25);
+                                    if (z6) {
+                                    }
+                                }
+                            }
+                            z2 = z;
+                            if (z2) {
+                            }
+                            c89Var2 = c89Var;
+                            if (z2) {
+                            }
+                            if (z2) {
+                            }
+                            canvas2 = canvas;
+                            f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f81 : f25);
+                            if (z6) {
+                            }
+                        }
+                    }
+                    z = false;
+                    float f812 = (j - f89Var.I) / 1000.0f;
+                    c89Var = f89Var.H;
+                    if (c89Var != null) {
+                    }
+                    z2 = z;
+                    if (z2) {
+                    }
+                    c89Var2 = c89Var;
+                    if (z2) {
+                    }
+                    if (z2) {
+                    }
+                    canvas2 = canvas;
+                    f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f812 : f25);
+                    if (z6) {
+                    }
+                }
+            }
+            j = currentAnimationTimeMillis;
+            f14 = f4;
+            f15 = f;
+            if (f89Var.U) {
+            }
+            if (f89Var.V) {
+            }
+            fArr = jqd.b;
+            f16 = fArr[27] / 100.0f;
+            while (true) {
+                f17 = f89Var.x3;
+                f18 = f89Var.H3;
+                f19 = f89Var.I3;
+                f20 = f18 + f19;
+                f21 = 1.5f;
+                if (f17 < f20) {
+                }
+                f89Var.I3 = Math.max(f63, (f89Var.f1.nextFloat() * 0.8f * f16) + (f64 * f21));
+                double radians2 = Math.toRadians(((r7.nextFloat() - 0.5f) * 12.0f * f16) + fArr[24]);
+                f89Var.J3 = (float) Math.cos(radians2);
+                f89Var.K3 = (float) Math.sin(radians2);
+            }
+            if (!f89Var.F3) {
+            }
+            f22 = fArr[25];
+            if (f17 >= f18 + f22) {
+                f89Var.I3 = fArr[26];
+            }
+            float f652 = (f17 - f18) / f22;
+            f89Var.A3 = f89Var.R4 < 1.0f && f652 >= 0.0f && f652 < 1.0f;
+            f89Var.z3 = am.O(fArr[23]);
+            if (f89Var.A3) {
+            }
+            long nanoTime2 = System.nanoTime();
+            if (f89Var.V6 == 0) {
+            }
+            f89Var.V6 = nanoTime2;
+            if (fArr2[15] >= 0.5f) {
+            }
+            f24 = f23;
+            f25 = 100.0f;
+            fArr3 = fArr2;
+            f26 = 12.0f;
+            f27 = 0.0f;
+            f89Var.R6 = 0.0f;
+            if (f89Var.A3) {
+                f28 = fArr3[46] / f25;
+                if (f28 > f27) {
+                    float M22 = am.M(f26);
+                    float f682 = i3;
+                    ceil = ((int) Math.ceil(f682 / M22)) + 1;
+                    float f692 = i2;
+                    ceil2 = ((int) Math.ceil(f692 / M22)) + 1;
+                    bitmap = f89Var.B3;
+                    if (bitmap != null) {
+                    }
+                    f89Var.B3 = Bitmap.createBitmap(ceil, ceil2, Bitmap.Config.ARGB_8888);
+                    f89Var.C3 = new int[ceil * ceil2];
+                    float max82 = Math.max(1.0f, fArr3[45]);
+                    float f702 = fArr3[47] / f25;
+                    float f712 = f28 * 0.0275f;
+                    float M32 = am.M(130.0f);
+                    float f722 = f89Var.x3 * 0.12f;
+                    i5 = 0;
+                    z5 = false;
+                    while (i5 < ceil2) {
+                    }
+                    z = false;
+                    if (z5) {
+                    }
+                    float f8122 = (j - f89Var.I) / 1000.0f;
+                    c89Var = f89Var.H;
+                    if (c89Var != null) {
+                    }
+                    z2 = z;
+                    if (z2) {
+                    }
+                    c89Var2 = c89Var;
+                    if (z2) {
+                    }
+                    if (z2) {
+                    }
+                    canvas2 = canvas;
+                    f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f8122 : f25);
+                    if (z6) {
+                    }
+                }
+            }
+            z = false;
+            float f81222 = (j - f89Var.I) / 1000.0f;
+            c89Var = f89Var.H;
+            if (c89Var != null) {
+            }
+            z2 = z;
+            if (z2) {
+            }
+            c89Var2 = c89Var;
+            if (z2) {
+            }
+            if (z2) {
+            }
+            canvas2 = canvas;
+            f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f81222 : f25);
+            if (z6) {
+            }
+        }
+        f8 = f4;
+        float f402 = f89Var.P3;
+        if (f8 >= f402) {
+        }
+        if (max4 <= f4) {
+        }
+        float f432 = f10 * f402;
+        float f442 = f89Var.O3 + f432;
+        f89Var.O3 = f442;
+        float f452 = f89Var.x3;
+        if (f89Var.N >= f4) {
+        }
+        f12 = f3;
+        f13 = 0.016f;
+        float f472 = f89Var.N;
+        if (f472 < f4) {
+        }
+        f89Var.N = f452;
+        if (min > f4) {
+        }
+        j = currentAnimationTimeMillis;
+        f14 = f4;
+        f15 = f;
+        if (f89Var.U) {
+        }
+        if (f89Var.V) {
+        }
+        fArr = jqd.b;
+        f16 = fArr[27] / 100.0f;
+        while (true) {
+            f17 = f89Var.x3;
+            f18 = f89Var.H3;
+            f19 = f89Var.I3;
+            f20 = f18 + f19;
+            f21 = 1.5f;
+            if (f17 < f20) {
+            }
+            f89Var.I3 = Math.max(f63, (f89Var.f1.nextFloat() * 0.8f * f16) + (f64 * f21));
+            double radians22 = Math.toRadians(((r7.nextFloat() - 0.5f) * 12.0f * f16) + fArr[24]);
+            f89Var.J3 = (float) Math.cos(radians22);
+            f89Var.K3 = (float) Math.sin(radians22);
+        }
+        if (!f89Var.F3) {
+        }
+        f22 = fArr[25];
+        if (f17 >= f18 + f22) {
+        }
+        float f6522 = (f17 - f18) / f22;
+        f89Var.A3 = f89Var.R4 < 1.0f && f6522 >= 0.0f && f6522 < 1.0f;
+        f89Var.z3 = am.O(fArr[23]);
+        if (f89Var.A3) {
+        }
+        long nanoTime22 = System.nanoTime();
+        if (f89Var.V6 == 0) {
+        }
+        f89Var.V6 = nanoTime22;
+        if (fArr2[15] >= 0.5f) {
+        }
+        f24 = f23;
+        f25 = 100.0f;
+        fArr3 = fArr2;
+        f26 = 12.0f;
+        f27 = 0.0f;
+        f89Var.R6 = 0.0f;
+        if (f89Var.A3) {
+        }
+        z = false;
+        float f812222 = (j - f89Var.I) / 1000.0f;
+        c89Var = f89Var.H;
+        if (c89Var != null) {
+        }
+        z2 = z;
+        if (z2) {
+        }
+        c89Var2 = c89Var;
+        if (z2) {
+        }
+        if (z2) {
+        }
+        canvas2 = canvas;
+        f89Var.F(canvas2, i, i2, f89Var.G, false, (z2 || f89Var.H.a == 0) ? z3 : z4, !z2 ? f812222 : f25);
+        if (z6) {
+        }
+    }
+
+    public final float z0() {
+        float f;
+        int f0;
+        int M;
+        int M2;
+        float f2;
+        float width = (getWidth() - (am.M(10.0f) << 1)) - am.M(8.0f);
+        int i = this.i1;
+        if (i != 0) {
+            if (i == 1) {
+                f = width / 6.0f;
+                f2 = 0.0f;
+            } else if (h0()) {
+                f = 0.0f;
+                f2 = 0.0f;
+            } else {
+                f = width / 3.0f;
+                f0 = ((f0() + this.w1.size()) - 1) / f0();
+                M = am.M(4.0f) - am.M(32.0f);
+                M2 = am.M(4.0f);
+            }
+            f0 = 0;
+            return Math.max(0.0f, (((f0 * f) + f2) + am.M(32.0f)) - b1());
+        }
+        f = width / 6.0f;
+        f0 = (ve0.b.length + 5) / 6;
+        M = am.M(4.0f) - am.M(32.0f);
+        M2 = am.M(4.0f);
+        f2 = M2 + M;
+        return Math.max(0.0f, (((f0 * f) + f2) + am.M(32.0f)) - b1());
     }
 }

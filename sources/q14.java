@@ -1,53 +1,40 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class q14 implements uq5 {
-    public mwb a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class q14 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    public q14(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme == null) {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
-            }
-            return null;
+    @Override // android.text.method.TransformationMethod
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
-        arrayList = tL_theme.settings;
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
         }
-        return null;
+        if (charSequence == null || rz3.a().b() != 1) {
+            return charSequence;
+        }
+        rz3 a = rz3.a();
+        a.getClass();
+        return a.e(0, charSequence.length(), charSequence);
+    }
+
+    @Override // android.text.method.TransformationMethod
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
+        }
     }
 }

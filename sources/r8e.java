@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface r8e {
-    Object a();
+public final class r8e implements fy7 {
+    public static final r8e a = new r8e();
 
-    void b(Object obj);
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, rod rodVar);
-
-    void d(swd swdVar, swd swdVar2);
-
-    int e(swd swdVar);
-
-    boolean f(swd swdVar, swd swdVar2);
-
-    boolean g(Object obj);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

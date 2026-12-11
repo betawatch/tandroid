@@ -1,26 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class zi1 extends zb8 {
-    public final /* synthetic */ aj1 H;
+public final /* synthetic */ class zi1 implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dj1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zi1(aj1 aj1Var, Context context, int i, long j, iwb iwbVar) {
-        super(i, j, iwbVar, context);
-        this.H = aj1Var;
+    public /* synthetic */ zi1(dj1 dj1Var, byte b) {
+        this.a = b;
+        this.b = dj1Var;
     }
 
-    @Override // zb8
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        aj1 aj1Var = this.H;
-        TextView textView = aj1Var.d;
-        if (textView != null) {
-            textView.setTextColor(aj1Var.b.h.getTextColor());
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        dj1 dj1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof jzb) {
+                    view.setBackgroundColor(jwb.w0(jwb.i5, dj1Var.b));
+                    break;
+                }
+                break;
+            default:
+                if (view instanceof jzb) {
+                    jzb jzbVar = (jzb) view;
+                    jzbVar.setFallbackWallpaper(jzbVar.H.a.b ? null : dj1Var.w);
+                    break;
+                }
+                break;
         }
     }
 }

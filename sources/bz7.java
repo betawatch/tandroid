@@ -1,92 +1,213 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Build;
+import android.util.Log;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class bz7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+    public final Runnable a;
+    public final jt b = new jt();
+    public kt4 c;
+    public final OnBackInvokedCallback d;
+    public OnBackInvokedDispatcher e;
+    public boolean f;
+    public boolean g;
 
-    public bz7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
-        }
-    }
-
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        byteBuffer.put(z ? (byte) 2 : (byte) 0);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(rbf.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & dv7.d4) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        return a(1) == 1;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i2 <= i5) {
-            int i6 = byteBuffer.get((i4 / 8) + i3);
-            if (i6 < 0) {
-                i6 += 256;
+    public bz7(Runnable runnable) {
+        OnBackInvokedCallback a;
+        this.a = runnable;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            if (i >= 34) {
+                a = yy7.a.a(new uy7(this, (byte) 0), new uy7(this, (byte) 1), new vy7(this, (byte) 0), new vy7(this, (byte) 1));
+            } else {
+                a = wy7.a.a(new vy7(this, (byte) 2));
             }
-            int i7 = i6 + (i << (i5 - i2));
-            int i8 = (this.c / 8) + i3;
-            if (i7 > 127) {
-                i7 -= 256;
-            }
-            byteBuffer.put(i8, (byte) i7);
-            this.c += i2;
-        } else {
-            int i9 = i2 - i5;
-            c(i >> i9, i5);
-            c(i & ((1 << i9) - 1), i9);
+            this.d = a;
         }
-        int i10 = this.c;
-        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
+    public final void a() {
+        kt4 kt4Var;
+        kt4 kt4Var2 = this.c;
+        if (kt4Var2 == null) {
+            jt jtVar = this.b;
+            ListIterator listIterator = jtVar.listIterator(jtVar.c);
+            while (true) {
+                if (listIterator.hasPrevious()) {
+                    kt4Var = listIterator.previous();
+                    if (((kt4) kt4Var).a) {
+                        break;
+                    }
+                } else {
+                    kt4Var = 0;
+                    break;
+                }
+            }
+            kt4Var2 = kt4Var;
+        }
+        this.c = null;
+        if (kt4Var2 == null) {
+            this.a.run();
+            return;
+        }
+        st4 st4Var = kt4Var2.d;
+        if (st4.K(3)) {
+            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + st4Var);
+        }
+        kt4 kt4Var3 = st4Var.j;
+        ArrayList arrayList = st4Var.n;
+        st4Var.i = true;
+        st4Var.A(true);
+        int i = 0;
+        st4Var.i = false;
+        if (st4Var.h == null) {
+            if (kt4Var3.a) {
+                if (st4.K(3)) {
+                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                }
+                st4Var.S();
+                return;
+            } else {
+                if (st4.K(3)) {
+                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                }
+                st4Var.g.a();
+                return;
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet(st4.F(st4Var.h));
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                if (obj != null) {
+                    odc.d();
+                    return;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
+        }
+        ArrayList arrayList2 = st4Var.h.a;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            os4 os4Var = ((iu4) obj2).b;
+            if (os4Var != null) {
+                os4Var.y = false;
+            }
+        }
+        Iterator it2 = st4Var.f(0, 1, new ArrayList(Collections.singletonList(st4Var.h))).iterator();
+        while (it2.hasNext()) {
+            bf3 bf3Var = (bf3) it2.next();
+            ArrayList arrayList3 = bf3Var.c;
+            if (st4.K(3)) {
+                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
+            }
+            bf3Var.d(arrayList3);
+            ArrayList arrayList4 = new ArrayList();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                ((twa) obj3).getClass();
+                yn2.d(null, arrayList4);
+            }
+            List k = sn2.k(sn2.m(arrayList4));
+            int size4 = k.size();
+            for (int i5 = 0; i5 < size4; i5++) {
+                ((swa) k.get(i5)).a(bf3Var.a);
+            }
+            int size5 = arrayList3.size();
+            for (int i6 = 0; i6 < size5; i6++) {
+                ((twa) arrayList3.get(i6)).getClass();
+            }
+            List k2 = sn2.k(arrayList3);
+            if (k2.size() > 0) {
+                ((twa) k2.get(0)).getClass();
+                throw null;
+            }
+        }
+        ArrayList arrayList5 = st4Var.h.a;
+        int size6 = arrayList5.size();
+        while (i < size6) {
+            Object obj4 = arrayList5.get(i);
+            i++;
+            os4 os4Var2 = ((iu4) obj4).b;
+            if (os4Var2 != null && os4Var2.W == null) {
+                st4Var.g(os4Var2).j();
+            }
+        }
+        st4Var.h = null;
+        st4Var.h0();
+        if (st4.K(3)) {
+            Log.d("FragmentManager", "Op is being set to null");
+            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + kt4Var3.a + " for  FragmentManager " + st4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        OnBackInvokedCallback onBackInvokedCallback;
+        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
+        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
+            return;
+        }
+        boolean z2 = this.f;
+        wy7 wy7Var = wy7.a;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            wy7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
+            this.f = true;
+            return;
+        }
+        if (z2) {
+            wy7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
+            this.f = false;
+        }
+    }
+
+    public final void c() {
+        boolean z = this.g;
+        boolean z2 = false;
+        jt jtVar = this.b;
+        if (jtVar == null || !jtVar.isEmpty()) {
+            Iterator it = jtVar.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                } else if (((kt4) it.next()).a) {
+                    z2 = true;
+                    break;
+                }
+            }
+        }
+        this.g = z2;
+        if (z2 == z || Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        b(z2);
     }
 }

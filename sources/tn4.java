@@ -1,56 +1,31 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tn4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yn4 b;
+    public final /* synthetic */ ox9 c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class tn4 {
-    public final SparseBooleanArray a;
-
-    public tn4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
+    public /* synthetic */ tn4(yn4 yn4Var, ox9 ox9Var, byte b) {
+        this.a = b;
+        this.b = yn4Var;
+        this.c = ox9Var;
     }
 
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        p5f.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ox9 ox9Var = this.c;
+        yn4 yn4Var = this.b;
+        yn4Var.getClass();
+        switch (b) {
+            case 0:
+                am.g3(new tn4(yn4Var, ox9Var, (byte) 1), 320L);
+                break;
+            default:
+                ox9Var.a(new fm3(yn4Var, (byte) 9));
+                break;
         }
-        if (obj instanceof tn4) {
-            tn4 tn4Var = (tn4) obj;
-            SparseBooleanArray sparseBooleanArray = tn4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == tn4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
-        }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
-        }
-        return size;
     }
 }

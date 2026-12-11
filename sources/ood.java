@@ -1,73 +1,42 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ood {
-    public static final Object a = new Object();
+public abstract /* synthetic */ class ood {
+    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
+    public static final int[] b = {44100, 48000, 32000};
+    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
+    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
+    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
+    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
+    public static final int[] g = {8000, zd1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th != null) {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 == null) {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
-                    if (th2 instanceof UnknownHostException) {
-                        replace = "UnknownHostException (no network)";
-                        break;
-                    }
-                    th2 = th2.getCause();
-                }
-            }
-        } else {
-            replace = null;
+    public static int a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return -1;
         }
-        if (TextUtils.isEmpty(replace)) {
-            return str;
+        int i6 = b[i5];
+        if (i2 == 2) {
+            i6 /= 2;
+        } else if (i2 == 0) {
+            i6 /= 4;
         }
-        return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
+        int i7 = (i >>> 9) & 1;
+        if (i3 == 3) {
+            return xz6.y(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
         }
-    }
-
-    public static void c(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
+        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
+        int i9 = ru7.Z1;
+        if (i2 == 3) {
+            return xz6.y(i8, ru7.Z1, i6, i7);
         }
-    }
-
-    public static void d(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
+        if (i3 == 1) {
+            i9 = 72;
         }
-    }
-
-    public static void e(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+        return xz6.y(i9, i8, i6, i7);
     }
 }

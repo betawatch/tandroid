@@ -10,12 +10,12 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class za1 extends ViewGroup {
     public final ya1 E;
     public final FrameLayout a;
-    public final yuc b;
+    public final puc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -30,30 +30,30 @@ public final class za1 extends ViewGroup {
 
     public za1(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.c = bm.M(6.0f);
-        this.d = bm.M(6.0f);
+        this.c = am.M(6.0f);
+        this.d = am.M(6.0f);
         this.h = true;
         this.y = new xa1(this, (byte) 0);
         this.E = new ya1(this, (byte) 0);
         FrameLayout frameLayout = new FrameLayout(launchActivity);
         this.a = frameLayout;
         frameLayout.setBackgroundColor(-14999773);
-        frameLayout.setOutlineProvider(new km0(this, (byte) 2));
+        frameLayout.setOutlineProvider(new lm0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(bm.M(2.0f));
-        yuc yucVar = new yuc(launchActivity, false, true, false, false);
-        this.b = yucVar;
+        frameLayout.setElevation(am.M(2.0f));
+        puc pucVar = new puc(launchActivity, false, true, false, false);
+        this.b = pucVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        xuc xucVar = yucVar.d;
-        xucVar.setScalingType(scalingType);
-        xucVar.setEnableHardwareScaler(true);
-        xucVar.setMirror(true);
-        yucVar.b0 = (byte) 0;
-        View view = yucVar.h;
+        ouc oucVar = pucVar.d;
+        oucVar.setScalingType(scalingType);
+        oucVar.setEnableHardwareScaler(true);
+        oucVar.setMirror(true);
+        pucVar.b0 = (byte) 0;
+        View view = pucVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(yucVar);
+        frameLayout.addView(pucVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);
@@ -81,7 +81,7 @@ public final class za1 extends ViewGroup {
             if (sharedInstance != null) {
                 sharedInstance.removeExtraLocalSink(this.E);
             }
-            bm.r(this.y);
+            am.r(this.y);
             this.x = false;
             this.b.d.e();
         }
@@ -112,10 +112,10 @@ public final class za1 extends ViewGroup {
             this.f = z3;
             frameLayout.animate().cancel();
             if (!z3) {
-                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(t63.g).withEndAction(new xa1(this, (byte) 1)).start();
+                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(r63.g).withEndAction(new xa1(this, (byte) 1)).start();
             } else {
                 frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(t63.h).withEndAction(null).start();
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(r63.h).withEndAction(null).start();
             }
         }
     }

@@ -1,34 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t37 implements h47 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i47 b;
-    public final /* synthetic */ long c;
+import j$.util.Objects;
 
-    public /* synthetic */ t37(i47 i47Var, long j, byte b) {
-        this.a = b;
-        this.b = i47Var;
-        this.c = j;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class t37 implements c27 {
+    public final x37 a;
+
+    public t37(x37 x37Var) {
+        this.a = x37Var;
     }
 
-    @Override // h47
-    public final void a(p27 p27Var) {
-        byte b = this.a;
-        long j = this.c;
-        i47 i47Var = this.b;
-        switch (b) {
-            case 0:
-                q37 q37Var = i47Var.j;
-                q37Var.t();
-                q37Var.t.W((int) j);
-                break;
-            default:
-                q37 q37Var2 = i47Var.j;
-                q37Var2.t();
-                q37Var2.t.f(j);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != t37.class) {
+            return false;
+        }
+        return Objects.equals(this.a, ((t37) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
+
+    @Override // c27
+    public final void e() {
+    }
+
+    @Override // c27
+    public final void b(int i) {
+    }
+
+    @Override // c27
+    public final void a(int i, zga zgaVar) {
+    }
+
+    @Override // c27
+    public final void d(int i, l86 l86Var) {
+    }
+
+    @Override // c27
+    public final void f(int i, qn8 qn8Var) {
+    }
+
+    @Override // c27
+    public final void g(int i, yha yhaVar) {
+    }
+
+    @Override // c27
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // c27
+    public final void h(int i, bo8 bo8Var, qn8 qn8Var, boolean z, boolean z2) {
+    }
+
+    @Override // c27
+    public final void i(int i, vha vhaVar, boolean z, boolean z2, int i2) {
     }
 }

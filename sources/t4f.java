@@ -1,163 +1,130 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public abstract class t4f {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                hu3.d("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
+    public static int a = 1500;
+
+    public static boolean a() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = am.X(a.b);
+        }
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
-                }
-                return sb.toString();
-            }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
-                while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
-                    }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
-                }
-            }
+    public static void b(String[] strArr, String[] strArr2, xkc xkcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = am.X(a.b);
         }
-    }
-
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(bh4.q("Invalid ", str2, ": ", str), e);
-        }
-    }
-
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            hu3.d(k10.i("Not a binary PGM (P5), got: ", b));
-            return null;
-        }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            hu3.d(op9.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    hu3.d("Unexpected EOF");
-                    return null;
-                }
-                i3 += read;
-            }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
-        }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
-    }
-
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            jh6.j("Only Bitmap.Config.ALPHA_8 is supported");
+        if (activity == null) {
             return;
         }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(bh4.y("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = jwb.L5;
+                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, jwb.x0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.U = am.V2(jh6.M0(2131746967, null));
+                        alertDialog$Builder.j(jh6.M0(2131746958, null), new hf(activity, (byte) 3));
+                        alertDialog$Builder.g(jh6.M0(2131751731, null), null);
+                        alertDialog$Builder.a.show();
+                        xkcVar.a(Boolean.FALSE);
+                        return;
+                    }
+                }
+                e(strArr2, new je8(strArr2, activity, xkcVar, (byte) 1));
+                return;
             }
         }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
-            i++;
-            i2 += rowBytes;
+        xkcVar.a(Boolean.TRUE);
+    }
+
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, xkc xkcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = am.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                xkcVar.a(Boolean.TRUE);
+                return;
+            }
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = jwb.L5;
+                alertDialog$Builder.l(i, 72, jwb.x0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.U = am.V2(jh6.M0(i2, null));
+                alertDialog$Builder.j(jh6.M0(2131746958, null), new hf(activity, (byte) 2));
+                alertDialog$Builder.g(jh6.M0(2131751731, null), null);
+                alertDialog$Builder.a.show();
+                xkcVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new je8(strArr2, activity, xkcVar, (byte) 0));
+    }
+
+    public static boolean d(String str) {
+        Context context = LaunchActivity.I1;
+        if (context == null) {
+            context = am.X(a.b);
+        }
+        return context != null && context.checkSelfPermission(str) == 0;
+    }
+
+    public static void e(String[] strArr, xkc xkcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = am.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        nu7[] nu7VarArr = new nu7[1];
+        nu7VarArr[0] = new ke8(i, xkcVar, nu7VarArr);
+        ru7.e().a(nu7VarArr[0], ru7.u5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = am.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 }

@@ -1,48 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class pj8 extends nma {
-    public final /* synthetic */ FrameLayout Q2;
-    public final /* synthetic */ boolean R2;
-    public final /* synthetic */ PhotoViewer S2;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pj8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w41 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pj8(PhotoViewer photoViewer, Context context, kw1 kw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, kw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.S2 = photoViewer;
-        this.Q2 = frameLayout;
-        this.R2 = z;
+    public /* synthetic */ pj8(w41 w41Var, byte b) {
+        this.a = b;
+        this.b = w41Var;
     }
 
-    @Override // nma, vy0
-    public final void F() {
-        super.F();
-        if (this.R2) {
-            bm.g3(new o28(this, (byte) 26), 50L);
-        }
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.S2;
-        photoViewer.e0.softInputMode = dv7.u4;
-        try {
-            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-    }
-
-    @Override // nma
-    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.g3(new r96(this, this.Q2, wn6Var, i, (byte) 22), 250L);
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        bo2 bo2Var;
+        byte b = this.a;
+        w41 w41Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) w41Var.c;
+                pk8 pk8Var = photoViewer.F2;
+                if (pk8Var != null) {
+                    tnc tncVar = photoViewer.G2;
+                    if (pk8Var.e != tncVar) {
+                        pk8Var.c = false;
+                        pk8Var.d = false;
+                        if (pk8Var.b) {
+                            pk8Var.a++;
+                            pk8Var.b = false;
+                        }
+                        pk8Var.setImageResource(R.color.transparent);
+                    }
+                    if (tncVar != null) {
+                        a94 a94Var = tncVar.d;
+                        if (a94Var != null) {
+                            try {
+                                a94Var.y1();
+                                sr4 sr4Var = a94Var.S;
+                                if (sr4Var != null && (bo2Var = sr4Var.L) != null) {
+                                    int i = bo2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = tncVar.U() - tncVar.S();
+                        if (!pk8Var.c && !pk8Var.d && !pk8Var.b && U < 5250.0f) {
+                            Uri uri = tncVar.G;
+                            int i2 = pk8Var.a + 1;
+                            pk8Var.a = i2;
+                            Utilities.e.b(new yb5((Object) pk8Var, (Object) uri, i2, (byte) 26));
+                            pk8Var.b = true;
+                        }
+                    }
+                    pk8Var.e = tncVar;
+                    break;
+                }
+                break;
+            case 1:
+                pk8 pk8Var2 = ((PhotoViewer) w41Var.c).F2;
+                int i3 = pk8.r;
+                pk8Var2.a();
+                break;
+            default:
+                pk8 pk8Var3 = ((PhotoViewer) w41Var.c).F2;
+                int i4 = pk8.r;
+                pk8Var3.a();
+                break;
         }
     }
 }

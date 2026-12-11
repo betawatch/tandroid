@@ -1,439 +1,558 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.time.DayOfWeek;
+import j$.time.format.TextStyle;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Calendar;
+import java.util.Collections;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class k29 extends FrameLayout implements zu7 {
-    public final LinearLayout E;
-    public final TextView F;
-    public final TextView G;
-    public final l61 H;
-    public ArrayList I;
-    public boolean J;
-    public final goa a;
-    public final int b;
-    public final iwb c;
-    public boolean d;
-    public j5b e;
-    public final za f;
-    public boolean h;
-    public int n;
-    public final FrameLayout r;
-    public final LinearLayout s;
-    public final TextView w;
-    public final TextView x;
-    public final FrameLayout y;
+public abstract class k29 extends LinearLayout {
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final ez8 a;
+    public final TextView b;
+    public final TextView[] c;
+    public final ImageView d;
+    public final FrameLayout e;
+    public final ViewGroup[] f;
+    public final TextView[] h;
+    public final TextView[][] n;
+    public final cl2 r;
+    public final FrameLayout s;
+    public final LinearLayout w;
+    public int x;
+    public int y;
 
-    public k29(goa goaVar, int i, iwb iwbVar) {
-        super(goaVar.getContext());
-        this.n = bm.q.y;
-        Context context = goaVar.getContext();
-        this.a = goaVar;
-        this.b = i;
-        this.c = iwbVar;
-        za zaVar = new za(context, i, new mq8(this, (byte) 6), new d29(this), new d29(this), iwbVar, goaVar);
-        this.f = zaVar;
-        zaVar.h3.r = false;
-        zaVar.setSelectorType(9);
-        zaVar.setSelectorDrawableColor(0);
-        zaVar.setClipToPadding(false);
-        zaVar.setClipChildren(false);
-        addView(zaVar, k1f.e(-1, -1, dv7.D1));
-        h();
-        zaVar.j(new ok1(this, goaVar, (byte) 8));
-        g29 g29Var = new g29(goaVar);
-        g29Var.m = false;
-        g29Var.C = false;
-        g29Var.o(t63.h);
-        g29Var.n(350L);
-        zaVar.setItemAnimator(g29Var);
-        new c06(new h29(this, goaVar)).h(zaVar);
-        View view = this.r;
-        if (view != null) {
-            removeView(view);
-        }
-        View view2 = this.y;
-        if (view2 != null) {
-            removeView(view2);
-        }
-        final byte b = 1;
-        if (goaVar.d != this.e) {
-            this.r = null;
-            this.w = null;
-            this.x = null;
-            this.s = null;
-            this.y = new FrameLayout(getContext());
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.E = linearLayout;
-            linearLayout.setOrientation(1);
-            this.y.addView(this.E, k1f.e(-2, -2, 17));
-            TextView textView = new TextView(getContext());
-            this.F = textView;
-            textView.setTextSize(1, 20.0f);
-            this.F.setTypeface(bm.o());
-            lxb.X(this.F, nwb.G6, iwbVar);
-            this.F.setText(kh6.M0(2131750197, null));
-            this.E.addView(this.F, k1f.t(-2, -2, 1, 0, 0, 0, 0));
-            TextView textView2 = new TextView(getContext());
-            this.G = textView2;
-            textView2.setTextSize(1, 14.0f);
-            lxb.X(this.G, nwb.y6, iwbVar);
-            this.G.setText(kh6.M0(2131750198, null));
-            this.E.addView(this.G, k1f.t(-2, -2, 1, 0, 10, 0, 0));
-            l61 l61Var = new l61(iwbVar, getContext(), true);
-            this.H = l61Var;
-            l61Var.i(kh6.M0(2131750199, null), false, true);
-            this.E.addView(this.H, k1f.t(dv7.d3, 44, 1, 0, 19, 0, 12));
-            this.H.setOnClickListener(new View.OnClickListener(this) { // from class: c29
-                public final /* synthetic */ k29 b;
-
-                {
-                    this.b = this;
+    public k29(Context context, ez8 ez8Var) {
+        super(context);
+        this.c = new TextView[2];
+        this.f = new ViewGroup[7];
+        this.h = new TextView[7];
+        this.n = new TextView[7][];
+        byte b = 1;
+        this.x = 1;
+        this.y = 0;
+        this.E = true;
+        this.a = ez8Var;
+        setOrientation(1);
+        setClipChildren(false);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            if (i == 0) {
+                ViewGroup dz8Var = new dz8(context, b);
+                dz8Var.setMinimumHeight(am.M(60.0f));
+                TextView textView = new TextView(context);
+                this.b = textView;
+                textView.setGravity(jh6.a0 ? 5 : 3);
+                textView.setTextSize(1, 16.0f);
+                dz8Var.addView(textView, b1f.i(-1.0f, -2.0f, 8388659, 0.0f, 9.33f, 0.0f, 0.0f));
+                this.h[i] = new TextView(context);
+                this.h[i].setGravity(jh6.a0 ? 5 : 3);
+                this.h[i].setTextSize(1, 13.0f);
+                hxb.X(this.h[i], jwb.z6, ez8Var);
+                dz8Var.addView(this.h[i], b1f.i(-2.0f, -2.0f, 8388659, 0.0f, 33.0f, 0.0f, 10.0f));
+                LinearLayout linearLayout = new LinearLayout(context);
+                this.w = linearLayout;
+                linearLayout.setOrientation(1);
+                this.s = new FrameLayout(context);
+                this.n[i] = new TextView[2];
+                for (int i3 = 0; i3 < 2; i3++) {
+                    this.n[i][i3] = new TextView(context);
+                    this.n[i][i3].setTextSize(1, 14.0f);
+                    hxb.X(this.n[i][i3], jwb.z6, ez8Var);
+                    this.n[i][i3].setGravity(jh6.a0 ? 3 : 5);
+                    this.s.addView(this.n[i][i3], b1f.i(-1.0f, -1.0f, ru7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
                 }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view3) {
-                    byte b2 = b;
-                    k29 k29Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            j5b j5bVar = k29Var.e;
-                            if (j5bVar != null) {
-                                if (!j5bVar.e || j5bVar.g != 783) {
-                                    j5bVar.g = 783;
-                                    j5bVar.e = true;
-                                    j5bVar.k(true);
-                                    break;
-                                }
-                            }
-                            break;
-                        default:
-                            k29Var.a.a();
-                            break;
-                    }
+                for (int i4 = 0; i4 < 2; i4++) {
+                    this.c[i4] = new TextView(context);
+                    this.c[i4].setTextSize(1, 14.0f);
+                    hxb.X(this.c[i4], jwb.z6, ez8Var);
+                    this.c[i4].setGravity(jh6.a0 ? 3 : 5);
+                    this.s.addView(this.c[i4], b1f.i(-1.0f, -1.0f, ru7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
                 }
-            });
-            addView(this.y, k1f.d(-1, -1.0f, dv7.D1, 0.0f, -12.0f, 0.0f, 0.0f));
-            zaVar.setEmptyView(this.y);
-            LinearLayout linearLayout2 = this.E;
-            if (linearLayout2 != null) {
-                linearLayout2.setVisibility(goaVar.e.h() ? (byte) 0 : (byte) 8);
-                return;
+                ImageView imageView = new ImageView(context);
+                this.d = imageView;
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setScaleX(0.6f);
+                imageView.setScaleY(0.6f);
+                imageView.setImageResource(R.drawable.arrow_more);
+                hxb.s(imageView, jwb.z6, ez8Var, PorterDuff.Mode.SRC_IN);
+                this.s.addView(imageView, b1f.h(20.0f, 20.0f, 8388629));
+                this.w.addView(this.s, new LinearLayout.LayoutParams(b1f.z(-1.0f), b1f.z(-1.0f), Gravity.getAbsoluteGravity(ru7.D1, jh6.a0 ? 1 : 0)));
+                cl2 cl2Var = new cl2(context);
+                this.r = cl2Var;
+                cl2Var.getDrawable().M = true;
+                cl2Var.setTextSize(am.M(13.0f));
+                cl2Var.setPadding(am.M(6.0f), 0, am.M(6.0f), 0);
+                cl2Var.setGravity(jh6.a0 ? 3 : 5);
+                int M = am.M(8.0f);
+                int i5 = jwb.o6;
+                int w0 = jwb.w0(i5, ez8Var);
+                RectF rectF = ProfileActivity.s7;
+                int r1 = jwb.r1(0.1f, w0);
+                int r12 = jwb.r1(0.22f, jwb.w0(i5, ez8Var));
+                cl2Var.setBackground(jwb.i0(M, M, M, M, r1, r12, r12));
+                cl2Var.setTextColor(jwb.w0(i5, ez8Var));
+                cl2Var.getDrawable().B = 0.6f;
+                cl2Var.setVisibility(8);
+                this.w.addView(cl2Var, b1f.u(-1.0f, 17.0f, 8388613, 0.0f, 4.0f, 18.0f, 0.0f));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.e = frameLayout;
+                frameLayout.addView(this.w, b1f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 0.0f));
+                dz8Var.addView(frameLayout, b1f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 12.0f));
+                this.f[i] = dz8Var;
+                addView(dz8Var, b1f.i(-1.0f, -2.0f, 51, 18.0f, 0.0f, 8.0f, 0.0f));
+            } else {
+                ViewGroup j = gp9.j(context, 0);
+                this.h[i] = new TextView(context);
+                this.h[i].setTextSize(1, 14.0f);
+                hxb.X(this.h[i], jwb.G6, ez8Var);
+                this.h[i].setGravity(jh6.a0 ? 5 : 3);
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.n[i] = new TextView[2];
+                for (int i6 = 0; i6 < 2; i6++) {
+                    this.n[i][i6] = new TextView(context);
+                    this.n[i][i6].setTextSize(1, 14.0f);
+                    hxb.X(this.n[i][i6], jwb.z6, ez8Var);
+                    this.n[i][i6].setGravity(jh6.a0 ? 3 : 5);
+                    frameLayout2.addView(this.n[i][i6], b1f.e(-1, -1, ru7.D1));
+                }
+                if (jh6.a0) {
+                    j.addView(frameLayout2, b1f.r(-2, -1, 51));
+                    j.addView(this.h[i], b1f.r(-1, -1, 53));
+                } else {
+                    j.addView(this.h[i], b1f.r(-2, -1, 51));
+                    j.addView(frameLayout2, b1f.r(-1, -1, 53));
+                }
+                this.f[i] = j;
+                addView(j, b1f.u(-1.0f, -2.0f, 51, 18.0f, i == 1 ? 1.0f : 11.66f, 28.0f, i == 6 ? 16.66f : 0.0f));
             }
-            return;
+            i++;
         }
-        this.y = null;
-        this.F = null;
-        this.G = null;
-        this.H = null;
-        this.E = null;
-        this.r = new FrameLayout(getContext());
-        LinearLayout linearLayout3 = new LinearLayout(getContext());
-        this.s = linearLayout3;
-        linearLayout3.setOrientation(1);
-        this.r.addView(this.s, k1f.e(-2, -2, 17));
-        lf0 lf0Var = new lf0(getContext());
-        lf0Var.setImageDrawable(new ia9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
-        this.s.addView(lf0Var, k1f.t(dv7.E1, dv7.E1, 1, 0, 0, 0, 0));
-        TextView textView3 = new TextView(getContext());
-        this.w = textView3;
-        textView3.setTextSize(1, 17.0f);
-        this.w.setTypeface(bm.o());
-        lxb.X(this.w, nwb.G6, iwbVar);
-        this.w.setText(kh6.M0(2131746335, null));
-        this.s.addView(this.w, k1f.t(-2, -2, 1, 0, 12, 0, 0));
-        TextView textView4 = new TextView(getContext());
-        this.x = textView4;
-        textView4.setTextSize(1, 14.0f);
-        TextView textView5 = this.x;
-        int i2 = nwb.Di;
-        lxb.X(textView5, i2, iwbVar);
-        this.x.setText(kh6.M0(2131746336, null));
-        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: c29
-            public final /* synthetic */ k29 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view3) {
-                byte b2 = r2;
-                k29 k29Var = this.b;
-                switch (b2) {
-                    case 0:
-                        j5b j5bVar = k29Var.e;
-                        if (j5bVar != null) {
-                            if (!j5bVar.e || j5bVar.g != 783) {
-                                j5bVar.g = 783;
-                                j5bVar.e = true;
-                                j5bVar.k(true);
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        k29Var.a.a();
-                        break;
-                }
-            }
-        });
-        this.x.setPadding(bm.M(10.0f), bm.M(4.0f), bm.M(10.0f), bm.M(4.0f));
-        lxb.R(this.x, nwb.Y(nwb.r1(0.1f, nwb.w0(i2, iwbVar)), 4, 4), null, lxb.K(0.1f, i2), iwbVar);
-        w7f.a(this.x);
-        this.s.addView(this.x, k1f.t(-2, -2, 1, 0, 8, 0, 0));
-        addView(this.r, k1f.e(-1, -1, dv7.D1));
-        zaVar.setEmptyView(this.r);
+        setWillNotDraw(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setReordering(boolean z) {
-        za zaVar;
-        if (this.h != z) {
-            this.h = z;
-            if (z) {
-                j5b j5bVar = this.e;
-                this.I = j5bVar != null ? new ArrayList(j5bVar.l) : null;
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x0229, code lost:
+    
+        if (r4 == 1439) goto L116;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0180  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0186  */
+    /* JADX WARN: Type inference failed for: r4v27 */
+    /* JADX WARN: Type inference failed for: r4v28, types: [int] */
+    /* JADX WARN: Type inference failed for: r4v89 */
+    /* JADX WARN: Type inference failed for: r6v28 */
+    /* JADX WARN: Type inference failed for: r6v29, types: [int] */
+    /* JADX WARN: Type inference failed for: r6v31 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(TL_account.TL_businessWorkHours tL_businessWorkHours, boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        int i;
+        boolean z5;
+        float f;
+        boolean z6;
+        ArrayList[] arrayListArr;
+        boolean z7;
+        ArrayList arrayList;
+        int i2;
+        ArrayList[] arrayListArr2;
+        int i3;
+        int i4;
+        int i5;
+        boolean z8;
+        ArrayList[] arrayListArr3;
+        int i6;
+        boolean z9;
+        float f2;
+        boolean z10 = z;
+        this.G = z10;
+        this.F = z3;
+        if (tL_businessWorkHours != null) {
+            boolean z11 = true;
+            if (!tL_businessWorkHours.weekly_open.isEmpty()) {
+                int i7 = 0;
+                int i8 = 0;
+                while (true) {
+                    if (i7 < tL_businessWorkHours.weekly_open.size()) {
+                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = tL_businessWorkHours.weekly_open.get(i7);
+                        if (tL_businessWeeklyOpen.start_minute > i8 + 1) {
+                            break;
+                        }
+                        i8 = tL_businessWeeklyOpen.end_minute;
+                        i7++;
+                    } else if (i8 >= 10079) {
+                        z4 = true;
+                    }
+                }
             }
-            goa goaVar = this.a;
-            boolean h = goaVar.h();
-            kra kraVar = goaVar.b0;
-            kraVar.setReorderSaveShown(h);
-            kraVar.L1(true);
-            kraVar.U0();
-            int i = 0;
-            while (true) {
-                zaVar = this.f;
-                if (i >= zaVar.getChildCount()) {
+            z4 = false;
+            int i9 = 8;
+            if (z4) {
+                this.G = false;
+                z10 = false;
+                i = 8;
+            } else {
+                i = 0;
+            }
+            ImageView imageView = this.d;
+            imageView.setVisibility(i);
+            this.w.setTranslationX(z4 ? am.M(11.0f) : 0.0f);
+            TLRPC.TL_timezone a = f1c.b(djc.t0).a(tL_businessWorkHours.timezone_id);
+            Calendar calendar = Calendar.getInstance();
+            int offset = ((calendar.getTimeZone().getOffset(System.currentTimeMillis()) / 1000) - (a == null ? 0 : a.utc_offset)) / 60;
+            if (offset != 0 && !z4) {
+                i9 = 0;
+            }
+            cl2 cl2Var = this.r;
+            cl2Var.setVisibility(i9);
+            boolean z12 = offset == 0 ? false : z2;
+            invalidate();
+            boolean z13 = this.E;
+            TextView[] textViewArr = this.c;
+            int i10 = 60;
+            TextView[][] textViewArr2 = this.n;
+            if (z13) {
+                textViewArr[0].setAlpha((z10 || z12) ? 0.0f : 1.0f);
+                textViewArr[1].setAlpha((z10 || !z12) ? 0.0f : 1.0f);
+                imageView.setRotation(z10 ? 180.0f : 0.0f);
+                z5 = false;
+            } else {
+                ViewPropertyAnimator duration = textViewArr[0].animate().alpha((z10 || z12) ? 0.0f : 1.0f).setDuration(320L);
+                r63 r63Var = r63.h;
+                duration.setInterpolator(r63Var).start();
+                ViewPropertyAnimator animate = textViewArr[1].animate();
+                if (z10 || !z12) {
+                    z5 = false;
+                    f = 0.0f;
+                } else {
+                    z5 = false;
+                    f = 1.0f;
+                }
+                animate.alpha(f).setDuration(320L).setInterpolator(r63Var).start();
+                textViewArr2[z5 ? 1 : 0][z5 ? 1 : 0].animate().alpha(z10 ? 1.0f : 0.0f).setDuration(320L).setInterpolator(r63Var).start();
+                textViewArr2[z5 ? 1 : 0][1].animate().alpha(z10 ? 1.0f : 0.0f).setDuration(320L).setInterpolator(r63Var).start();
+                imageView.animate().rotation(z10 ? 180.0f : 0.0f).setDuration(320L).setInterpolator(r63Var).start();
+            }
+            for (?? r4 = z5; r4 < textViewArr2.length; r4++) {
+                ?? r6 = z5;
+                while (true) {
+                    TextView[] textViewArr3 = textViewArr2[r4];
+                    if (r6 < textViewArr3.length) {
+                        if (r4 != 0 || z10) {
+                            if ((r6 == z11 ? z11 : z5) == z12) {
+                                f2 = 1.0f;
+                                if (this.E) {
+                                    textViewArr3[r6].animate().alpha(f2).setDuration(320L).setInterpolator(r63.h).start();
+                                } else {
+                                    textViewArr3[r6].setAlpha(f2);
+                                }
+                                z11 = true;
+                                r6++;
+                            }
+                        }
+                        f2 = 0.0f;
+                        if (this.E) {
+                        }
+                        z11 = true;
+                        r6++;
+                    }
+                }
+                z11 = true;
+            }
+            cl2Var.c(jh6.M0(z12 ? 2131752705 : 2131752706, null), (jh6.a0 || this.E) ? z5 : true, true);
+            this.E = z5;
+            ArrayList[] d0 = c18.d0(new ArrayList(tL_businessWorkHours.weekly_open));
+            int i11 = (calendar.get(7) + 5) % 7;
+            int i12 = calendar.get(11);
+            int i13 = calendar.get(12);
+            ArrayList arrayList2 = new ArrayList(tL_businessWorkHours.weekly_open);
+            ArrayList arrayList3 = new ArrayList(arrayList2.size());
+            int i14 = 0;
+            boolean z14 = z4;
+            while (i14 < arrayList2.size()) {
+                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen2 = (TL_account.TL_businessWeeklyOpen) arrayList2.get(i14);
+                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen3 = new TL_account.TL_businessWeeklyOpen();
+                boolean z15 = z10;
+                if (offset != 0) {
+                    int i15 = tL_businessWeeklyOpen2.start_minute;
+                    z9 = z14;
+                    int i16 = i15 % 1440;
+                    int i17 = tL_businessWeeklyOpen2.end_minute;
+                    arrayListArr3 = d0;
+                    int i18 = (i17 - i15) + i16;
+                    z8 = z9;
+                    if (i16 == 0) {
+                        i6 = i13;
+                        if (i18 != 1440) {
+                            z9 = z9;
+                        }
+                        tL_businessWeeklyOpen3.start_minute = i15;
+                        tL_businessWeeklyOpen3.end_minute = i17;
+                        arrayList3.add(tL_businessWeeklyOpen3);
+                        i14++;
+                        z10 = z15;
+                        z14 = z9;
+                        i13 = i6;
+                        d0 = arrayListArr3;
+                    }
+                } else {
+                    z8 = z14;
+                    arrayListArr3 = d0;
+                }
+                i6 = i13;
+                z9 = z8;
+                tL_businessWeeklyOpen3.start_minute = tL_businessWeeklyOpen2.start_minute + offset;
+                tL_businessWeeklyOpen3.end_minute = tL_businessWeeklyOpen2.end_minute + offset;
+                arrayList3.add(tL_businessWeeklyOpen3);
+                int i19 = tL_businessWeeklyOpen3.start_minute;
+                int i20 = tL_businessWeeklyOpen3.end_minute;
+                if (i19 < 0) {
+                    if (i20 < 0) {
+                        tL_businessWeeklyOpen3.start_minute = i19 + 10080;
+                        tL_businessWeeklyOpen3.end_minute = i20 + 10080;
+                    } else {
+                        tL_businessWeeklyOpen3.start_minute = 0;
+                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen4 = new TL_account.TL_businessWeeklyOpen();
+                        tL_businessWeeklyOpen4.start_minute = tL_businessWeeklyOpen2.start_minute + 10080 + offset;
+                        tL_businessWeeklyOpen4.end_minute = 10079;
+                        arrayList3.add(tL_businessWeeklyOpen4);
+                    }
+                } else if (i20 > 10080) {
+                    if (i19 > 10080) {
+                        tL_businessWeeklyOpen3.start_minute = i19 - 10080;
+                        tL_businessWeeklyOpen3.end_minute = i20 - 10080;
+                    } else {
+                        tL_businessWeeklyOpen3.end_minute = 10079;
+                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen5 = new TL_account.TL_businessWeeklyOpen();
+                        tL_businessWeeklyOpen5.start_minute = 0;
+                        tL_businessWeeklyOpen5.end_minute = (tL_businessWeeklyOpen2.end_minute + offset) - 10079;
+                        arrayList3.add(tL_businessWeeklyOpen5);
+                    }
+                }
+                i14++;
+                z10 = z15;
+                z14 = z9;
+                i13 = i6;
+                d0 = arrayListArr3;
+            }
+            boolean z16 = z10;
+            boolean z17 = z14;
+            ArrayList[] arrayListArr4 = d0;
+            Collections.sort(arrayList3, new or7((byte) 3));
+            int i21 = (i11 * 1440) + (i12 * 60) + i13;
+            for (int i22 = 0; i22 < arrayList3.size(); i22++) {
+                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen6 = (TL_account.TL_businessWeeklyOpen) arrayList3.get(i22);
+                int i23 = tL_businessWeeklyOpen6.start_minute;
+                if ((i21 >= i23 && i21 <= tL_businessWeeklyOpen6.end_minute) || (((i4 = i21 + 10080) >= i23 && i4 <= tL_businessWeeklyOpen6.end_minute) || (i21 - 10080 >= i23 && i5 <= tL_businessWeeklyOpen6.end_minute))) {
+                    z6 = true;
                     break;
                 }
-                View childAt = zaVar.getChildAt(i);
-                if (childAt instanceof u25) {
-                    ((u25) childAt).e(z, true);
-                }
-                i++;
             }
-            bic bicVar = zaVar.h3;
-            if (bicVar != null) {
-                bicVar.T();
-            }
-        }
-    }
-
-    public final void b() {
-        q29 q29Var;
-        if (this.h) {
-            j5b j5bVar = this.e;
-            if (j5bVar != null && j5bVar.l(this.I)) {
-                j5b j5bVar2 = this.e;
-                ArrayList arrayList = this.I;
-                ArrayList arrayList2 = j5bVar2.l;
-                j5bVar2.q = null;
-                if (arrayList != null) {
-                    ArrayList arrayList3 = new ArrayList(arrayList2);
-                    ArrayList arrayList4 = new ArrayList(arrayList2.size());
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= arrayList3.size()) {
-                                break;
+            z6 = false;
+            ArrayList[] d02 = c18.d0(arrayList3);
+            String M0 = jh6.M0(z6 ? 2131752717 : 2131752718, null);
+            TextView textView = this.b;
+            textView.setText(M0);
+            hxb.X(textView, z6 ? jwb.l8 : jwb.p7, this.a);
+            int i24 = this.y;
+            int i25 = this.x;
+            this.x = 1;
+            this.y = 0;
+            int i26 = 0;
+            while (i26 < 2) {
+                ArrayList[] arrayListArr5 = i26 == 0 ? arrayListArr4 : d02;
+                int i27 = 0;
+                while (i27 < 7) {
+                    int i28 = (i11 + i27) % 7;
+                    TextView[] textViewArr4 = this.h;
+                    if (i27 == 0) {
+                        arrayListArr = d02;
+                        textViewArr4[i27].setText(jh6.M0(2131752721, null));
+                        z7 = z6;
+                    } else {
+                        arrayListArr = d02;
+                        String displayName = DayOfWeek.values()[i28].getDisplayName(TextStyle.FULL, jh6.D0().y);
+                        StringBuilder sb = new StringBuilder();
+                        z7 = z6;
+                        sb.append(displayName.substring(0, 1).toUpperCase());
+                        sb.append(displayName.substring(1));
+                        textViewArr4[i27].setText(sb.toString());
+                        textViewArr2[i27][0].setVisibility(z16 ? 0 : 4);
+                        textViewArr2[i27][1].setVisibility(z16 ? 0 : 4);
+                        textViewArr4[i27].setVisibility(z16 ? 0 : 4);
+                    }
+                    int i29 = 0;
+                    while (true) {
+                        if (i29 < (i27 == 0 ? 2 : 1)) {
+                            TextView textView2 = i29 == 0 ? textViewArr2[i27][i26] : textViewArr[i26];
+                            if (i27 == 0 && !z7 && i29 == 1) {
+                                int i30 = 0;
+                                while (true) {
+                                    i2 = i29;
+                                    if (i30 >= arrayList3.size()) {
+                                        i3 = -1;
+                                        break;
+                                    }
+                                    i3 = ((TL_account.TL_businessWeeklyOpen) arrayList3.get(i30)).start_minute;
+                                    if (i21 < i3) {
+                                        break;
+                                    }
+                                    i30++;
+                                    i29 = i2;
+                                }
+                                if (i3 == -1 && !arrayList3.isEmpty()) {
+                                    i3 = ((TL_account.TL_businessWeeklyOpen) arrayList3.get(0)).start_minute;
+                                }
+                                if (i3 == -1) {
+                                    textView2.setText(jh6.M0(2131752720, null));
+                                    arrayList = arrayList3;
+                                } else {
+                                    int i31 = i3 < i21 ? (10080 - i21) + i3 : i3 - i21;
+                                    if (i31 < i10) {
+                                        arrayList = arrayList3;
+                                        textView2.setText(jh6.G(i31, "BusinessHoursProfileOpensInMinutes", new Object[0]));
+                                    } else {
+                                        arrayList = arrayList3;
+                                        if (i31 < 1440) {
+                                            arrayListArr2 = arrayListArr5;
+                                            textView2.setText(jh6.G((int) Math.ceil(i31 / 60.0f), "BusinessHoursProfileOpensInHours", new Object[0]));
+                                        } else {
+                                            arrayListArr2 = arrayListArr5;
+                                            textView2.setText(jh6.G((int) Math.ceil((i31 / 60.0f) / 24.0f), "BusinessHoursProfileOpensInDays", new Object[0]));
+                                        }
+                                    }
+                                }
+                                arrayListArr2 = arrayListArr5;
+                            } else {
+                                arrayList = arrayList3;
+                                i2 = i29;
+                                arrayListArr2 = arrayListArr5;
+                                if (z17) {
+                                    textView2.setText(jh6.M0(2131752719, null));
+                                } else if (arrayListArr2[i28].isEmpty()) {
+                                    textView2.setText(jh6.M0(2131752720, null));
+                                } else if (c18.g0(arrayListArr2[i28])) {
+                                    textView2.setText(jh6.M0(2131752716, null));
+                                } else {
+                                    StringBuilder sb2 = new StringBuilder();
+                                    for (int i32 = 0; i32 < arrayListArr2[i28].size(); i32++) {
+                                        if (i32 > 0) {
+                                            sb2.append("\n");
+                                        }
+                                        sb2.append(arrayListArr2[i28].get(i32));
+                                    }
+                                    int size = arrayListArr2[i28].size();
+                                    textView2.setText(sb2);
+                                    if (i27 == 0) {
+                                        this.x = Math.max(this.x, size);
+                                        this.y = Math.max(this.y, textView2.getLineHeight() * size);
+                                    }
+                                }
                             }
-                            if (s5b.h(savedStarGift, (TL_stars.SavedStarGift) arrayList3.get(i2))) {
-                                arrayList4.add((TL_stars.SavedStarGift) arrayList3.remove(i2));
-                                break;
-                            }
-                            i2++;
+                            arrayListArr5 = arrayListArr2;
+                            i29 = i2 + 1;
+                            arrayList3 = arrayList;
+                            i10 = 60;
                         }
                     }
-                    arrayList4.addAll(arrayList3);
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList4);
+                    i27++;
+                    d02 = arrayListArr;
+                    z6 = z7;
+                    i10 = 60;
                 }
-                boolean z = this.d;
-                goa goaVar = this.a;
-                if (z) {
-                    goaVar.e.o(this.e.d);
-                    goaVar.f(true);
-                }
-                e eVar = goaVar.a;
-                if ((eVar instanceof ProfileActivity) && (q29Var = ((ProfileActivity) eVar).w0) != null) {
-                    q29Var.c();
-                }
-                bic bicVar = this.f.h3;
-                if (bicVar != null) {
-                    bicVar.O(true);
-                }
+                i26++;
+                d02 = d02;
+                i10 = 60;
             }
-            this.I = null;
-            setReordering(false);
-        }
-    }
-
-    public final /* synthetic */ void c() {
-        setReordering(true);
-    }
-
-    public final /* synthetic */ void d() {
-        setReordering(true);
-    }
-
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.J3 && objArr[1] == this.e) {
-            g(true);
-            if (this.e == null || !isAttachedToWindow()) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.e.getLayoutParams();
+            float f3 = 6.0f;
+            layoutParams.topMargin = am.M((this.x > 2 || cl2Var.getVisibility() == 0) ? 6.0f : 12.0f);
+            if (this.x <= 2 && cl2Var.getVisibility() != 0) {
+                f3 = 12.0f;
+            }
+            layoutParams.bottomMargin = am.M(f3);
+            layoutParams.gravity = ((this.x > 2 || cl2Var.getVisibility() == 0) ? 16 : 80) | (jh6.a0 ? 3 : 5);
+            if (i25 == this.x && i24 == this.y) {
                 return;
             }
-            za zaVar = this.f;
-            if (zaVar.canScrollVertically(1)) {
-                for (int i3 = 0; i3 < zaVar.getChildCount(); i3++) {
-                    if (!(zaVar.getChildAt(i3) instanceof bo4)) {
-                    }
-                }
-                return;
+            requestLayout();
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.F) {
+            Paint V0 = jwb.V0("paintDivider", this.a);
+            if (V0 == null) {
+                V0 = jwb.j0;
             }
-            this.e.a();
+            canvas.drawRect(am.M(jh6.a0 ? 0.0f : 21.33f), getMeasuredHeight() - 1, getWidth() - am.M(jh6.a0 ? 21.33f : 0.0f), getMeasuredHeight(), V0);
         }
     }
 
-    public final /* synthetic */ void e() {
-        setReordering(true);
-    }
-
-    public final void f() {
-        if (this.h) {
-            j5b j5bVar = this.e;
-            if (j5bVar != null) {
-                ArrayList arrayList = this.I;
-                j5bVar.q = null;
-                if (arrayList == null || j5bVar.l(arrayList)) {
-                    j5bVar.q();
-                }
-            }
-            this.I = null;
-            setReordering(false);
-        }
-    }
-
-    public final void g(boolean z) {
-        bic bicVar;
-        za zaVar = this.f;
-        if (zaVar == null || (bicVar = zaVar.h3) == null) {
-            return;
-        }
-        boolean canScrollVertically = zaVar.canScrollVertically(-1);
-        bicVar.O(z);
-        if (canScrollVertically) {
-            return;
-        }
-        zaVar.z0(0);
-    }
-
-    public float getTabsHeight() {
-        za zaVar = this.f;
-        float y = zaVar.getY();
-        for (int i = 0; i < zaVar.getChildCount(); i++) {
-            View childAt = zaVar.getChildAt(i);
-            int S = RecyclerView.S(childAt);
-            if (childAt instanceof u25) {
-                if (S == 0) {
-                    return Math.max(0.0f, childAt.getY() + y);
-                }
-            } else if (S == 0) {
-                return Math.max(0.0f, (childAt.getAlpha() * childAt.getHeight()) + childAt.getY() + y);
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void h() {
-        goa goaVar = this.a;
-        setClipChildren(goaVar.N == 0);
-        za zaVar = this.f;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) zaVar.getLayoutParams();
-        int i = marginLayoutParams.topMargin;
-        int i2 = -goaVar.N;
-        if (i != i2 || marginLayoutParams.bottomMargin != (-goaVar.O)) {
-            marginLayoutParams.topMargin = i2;
-            marginLayoutParams.bottomMargin = -goaVar.O;
-            zaVar.setLayoutParams(marginLayoutParams);
-        }
-        zaVar.setPadding(bm.M(9.0f), goaVar.N + goaVar.M, bm.M(9.0f), bm.M(86.0f) + goaVar.O);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dv7.f(this.b).b(this, dv7.J3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dv7.f(this.b).n(this, dv7.J3);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setVisibleHeight(this.n);
+        int M;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        if (!this.G) {
+            int M2 = am.M(60.0f);
+            int i3 = this.x;
+            cl2 cl2Var = this.r;
+            if (i3 > 2 || cl2Var.getVisibility() == 0) {
+                M = am.M(cl2Var.getVisibility() == 0 ? 21.0f : 0.0f) + am.M(15.0f) + this.y;
+            } else {
+                M = 0;
+            }
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.max(M2, M) + (this.F ? 1 : 0), TLObject.FLAG_30);
+        }
+        super.onMeasure(makeMeasureSpec, i2);
     }
 
-    public void setHasTabs(boolean z) {
-        if (this.J == z) {
-            return;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        cl2 cl2Var = this.r;
+        if (cl2Var == null || cl2Var.getVisibility() != 0) {
+            return super.onTouchEvent(motionEvent);
         }
-        this.J = z;
-        za zaVar = this.f;
-        boolean canScrollVertically = zaVar.canScrollVertically(-1);
-        zaVar.h3.O(true);
-        if (!canScrollVertically) {
-            zaVar.z0(0);
-        }
-        this.a.s();
+        float x = motionEvent.getX();
+        ViewGroup[] viewGroupArr = this.f;
+        float x2 = x - viewGroupArr[0].getX();
+        FrameLayout frameLayout = this.e;
+        float x3 = x2 - frameLayout.getX();
+        FrameLayout frameLayout2 = this.s;
+        return cl2Var.getClickBounds().contains((int) ((x3 - frameLayout2.getX()) - cl2Var.getX()), (int) ((((motionEvent.getY() - viewGroupArr[0].getY()) - frameLayout.getY()) - frameLayout2.getY()) - cl2Var.getY()));
     }
 
-    public void setVisibleHeight(int i) {
-        this.n = i;
-        float l = Utilities.l(bm.A1(i, bm.M(150.0f), bm.M(220.0f)));
-        float U1 = bm.U1(0.6f, 1.0f, l);
-        LinearLayout linearLayout = this.s;
-        if (linearLayout != null) {
-            linearLayout.setAlpha(l);
-            this.s.setScaleX(U1);
-            this.s.setScaleY(U1);
-        }
-        FrameLayout frameLayout = this.r;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
-        }
-        LinearLayout linearLayout2 = this.E;
-        if (linearLayout2 != null) {
-            linearLayout2.setAlpha(l);
-            this.E.setScaleX(U1);
-            this.E.setScaleY(U1);
-        }
-        FrameLayout frameLayout2 = this.y;
-        if (frameLayout2 != null) {
-            frameLayout2.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
+    public void setOnTimezoneSwitchClick(View.OnClickListener onClickListener) {
+        cl2 cl2Var = this.r;
+        if (cl2Var != null) {
+            cl2Var.setOnClickListener(onClickListener);
         }
     }
 }

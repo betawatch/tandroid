@@ -1,311 +1,147 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.ViewGroup;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class oj8 implements wy2 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ gnc b;
-    public final /* synthetic */ hu6 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ PhotoViewer n;
+public final class oj8 extends tnc {
+    public final /* synthetic */ byte p0;
+    public final /* synthetic */ nu7 q0;
 
-    public oj8(PhotoViewer photoViewer, String str, gnc gncVar, hu6 hu6Var, boolean z, int i, int i2, boolean z2) {
-        this.n = photoViewer;
-        this.a = str;
-        this.b = gncVar;
-        this.c = hu6Var;
-        this.d = z;
-        this.e = i;
-        this.f = i2;
-        this.h = z2;
+    public /* synthetic */ oj8(nu7 nu7Var, byte b) {
+        this.p0 = b;
+        this.q0 = nu7Var;
     }
 
-    @Override // wy2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // wy2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    public final void C() {
-        yy2 e = yy2.e();
-        ImageReceiver imageReceiver = e.A;
-        hu6 hu6Var = this.c;
-        if (hu6Var.c != null) {
-            try {
-                new File(hu6Var.c).delete();
-            } catch (Exception e2) {
-                mf4.g(e2, true);
-            }
-            hu6Var.c = null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        imageReceiver.setAlpha(1.0f);
-        imageReceiver.i0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-        imageReceiver.h(canvas, null);
-        if (e.C != null) {
-            canvas.save();
-            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
-            e.C.setAlpha(1.0f);
-            Path path = new Path();
-            path.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
-            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
-            canvas.clipPath(path);
-            e.C.draw(canvas);
-            canvas.restore();
-        }
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.n;
-        TLRPC.PhotoSize W = vs5.W(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
-        hf4.H(photoViewer.U);
-        hu6Var.c = hf4.L(W, null, true, true).toString();
-    }
-
-    @Override // wy2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // wy2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // wy2
-    public final wz5 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // wy2
-    public final boolean M() {
-        return this.n.A7 != null;
-    }
-
-    @Override // wy2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // wy2
-    public final void S(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.D7 = true;
-        C();
-        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.t0(), this.c.c, null, null);
-    }
-
-    @Override // wy2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // wy2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // wy2
-    public final long a() {
-        return this.n.D5;
-    }
-
-    @Override // wy2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // wy2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // wy2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // wy2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // wy2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // wy2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // wy2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // wy2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // wy2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // wy2
-    public final void l(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.D7 = true;
-        C();
-        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.t0(), this.c.c, null, photoViewer.E7);
-    }
-
-    @Override // wy2
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // wy2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.D7 = true;
-        C();
-        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.A7, photoViewer.t0(), this.c.c, null, null);
-    }
-
-    @Override // wy2
-    public final boolean t() {
-        dl8 dl8Var;
-        TLRPC.Chat chat;
-        PhotoViewer photoViewer = this.n;
-        kw1 kw1Var = photoViewer.k4;
-        if ((kw1Var == null || (chat = kw1Var.e) == null || we2.t(chat)) && (dl8Var = photoViewer.d) != null) {
-            return (dl8Var.Q() && photoViewer.k4 == null) ? false : true;
-        }
-        return false;
-    }
-
-    @Override // wy2
-    public final void v(String str) {
-        PhotoViewer photoViewer = this.n;
-        dl8 dl8Var = photoViewer.d;
-        if (dl8Var != null) {
-            boolean Q = dl8Var.Q();
-            hu6 hu6Var = this.c;
-            if (Q) {
-                if (photoViewer.k4 == null) {
-                    return;
+    @Override // tnc
+    public final void f0() {
+        byte b = this.p0;
+        nu7 nu7Var = this.q0;
+        switch (b) {
+            case 0:
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) nu7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
                 }
-                photoViewer.D7 = true;
-                C();
-                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.t0(), hu6Var.c, null, null);
-                return;
-            }
-            photoViewer.D7 = true;
-            C();
-            hu6Var.h = this.a;
-            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
-            dv7.f(njc.t0).m(dv7.v3, Boolean.TRUE);
+                if (!photoViewer.V8) {
+                    fp.F(S());
+                    fp.z(false);
+                    break;
+                }
+                break;
+            default:
+                super.f0();
+                ((SecretMediaViewer) nu7Var).V.a(false, true);
+                break;
         }
     }
 
-    @Override // wy2
-    public final void w(CharSequence charSequence, String str, xx1 xx1Var) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.D7 = true;
-        C();
-        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.t0(), this.c.c, xx1Var, null);
+    @Override // tnc
+    public final void g0() {
+        byte b = this.p0;
+        nu7 nu7Var = this.q0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) nu7Var;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.q1(true);
+                if (!photoViewer.V8) {
+                    fp.F(S());
+                    fp.z(true);
+                    break;
+                }
+                break;
+            default:
+                super.g0();
+                ((SecretMediaViewer) nu7Var).V.a(true, true);
+                break;
+        }
     }
 
-    @Override // wy2
-    public final pa7 x() {
-        return null;
+    @Override // tnc
+    public final void o0(long j) {
+        switch (this.p0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.V8) {
+                    fp.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
     }
 
-    @Override // wy2
-    public final boolean y() {
-        return this.n.E7 != null;
+    @Override // tnc, sn8
+    public final void onRenderedFirstFrame() {
+        fn8 j;
+        switch (this.p0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!fp.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.V8) {
+                    fp.F(S());
+                    a94 a94Var = this.d;
+                    float f = 1.0f;
+                    if (a94Var != null && (j = a94Var.j()) != null) {
+                        f = j.a;
+                    }
+                    fp.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
     }
 
-    @Override // wy2
-    public final void D(TLRPC.Document document) {
+    @Override // tnc
+    public final void t0(boolean z) {
+        switch (this.p0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.q0).V.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
     }
 
-    @Override // wy2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // wy2
-    public final void J(jfa jfaVar) {
-    }
-
-    @Override // wy2
-    public final void N() {
-    }
-
-    @Override // wy2
-    public final void O() {
-    }
-
-    @Override // wy2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // wy2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // wy2
-    public final void p() {
-    }
-
-    @Override // wy2
-    public final void q() {
-    }
-
-    @Override // wy2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // wy2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // wy2
-    public final void K(Object obj, Object obj2) {
-    }
-
-    @Override // wy2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // wy2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // wy2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // tnc
+    public final void u0(float f) {
+        switch (this.p0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.q0).V8) {
+                    fp.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
+                break;
+        }
     }
 }

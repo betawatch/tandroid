@@ -1,38 +1,39 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class kia {
-    public static final String b;
-    public static final String c;
-    public final lia a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kia implements ud {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
 
-    static {
-        zy6.a("media3.session");
-        String str = wkc.a;
-        b = "0";
-        c = "1";
+    public /* synthetic */ kia(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public kia(int i, String str, k57 k57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new lia(i, str, k57Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kia) {
-            return this.a.equals(((kia) obj).a);
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.k0();
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

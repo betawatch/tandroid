@@ -1,216 +1,90 @@
 // default package
 
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zr7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zs7 b;
+public final class zr7 extends nk8 {
+    public ImageReceiver a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ca7 c;
+    public final /* synthetic */ ms7 d;
 
-    public /* synthetic */ zr7(zs7 zs7Var, byte b) {
-        this.a = b;
-        this.b = zs7Var;
+    public zr7(ms7 ms7Var, int i, ca7 ca7Var) {
+        this.d = ms7Var;
+        this.b = i;
+        this.c = ca7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v1, types: [android.view.View, android.view.ViewGroup, us7] */
-    /* JADX WARN: Type inference failed for: r15v1 */
-    /* JADX WARN: Type inference failed for: r15v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        cp6 cp6Var;
-        vs7[] vs7VarArr;
-        at7 ad;
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = true;
-        zs7 zs7Var = this.b;
-        switch (b) {
-            case 0:
-                zs7Var.x0();
-                break;
-            case 1:
-                zs7Var.S = null;
-                zs7Var.s1(2, true);
-                break;
-            case 2:
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                qad qadVar = launchActivity != null ? launchActivity.g1 : null;
-                if ((qadVar == null || qadVar.c <= 0) && zs7Var.P != (i = zs7Var.Q)) {
-                    zs7Var.P = i;
-                    zs7Var.Z1(false);
-                    break;
-                }
-                break;
-            case 3:
-                zs7Var.S1();
-                break;
-            case 4:
-                zs7Var.l1();
-                break;
-            case 5:
-                zs7Var.e2();
-                zs7Var.V1(0);
-                zs7Var.b2(0, true);
-                zs7Var.D1(0);
-                zs7Var.B1(0);
-                break;
-            case 6:
-                zs7Var.e2();
-                zs7Var.V1(1);
-                zs7Var.b2(1, true);
-                zs7Var.D1(1);
-                zs7Var.B1(1);
-                break;
-            case 7:
-                zs7Var.getClass();
-                zs7Var.showDialog(new ys8((e) zs7Var, 3, true));
-                break;
-            case 8:
-                zs7Var.J0();
-                break;
-            case 9:
-                vs7[] vs7VarArr2 = zs7Var.b;
-                xd4 xd4Var = zs7Var.b0;
-                nd4[] nd4VarArr = zs7Var.Z;
-                if (zs7Var.getParentLayout() != null) {
-                    cp6Var = null;
-                    for (e eVar : zs7Var.getParentLayout().getFragmentStack()) {
-                        if (eVar instanceof cp6) {
-                            cp6Var = (cp6) eVar;
-                        }
-                    }
-                } else {
-                    cp6Var = null;
-                }
-                boolean z3 = cp6Var != null && cp6Var.c0() == zs7Var;
-                boolean z4 = od4.e(cp6Var) && !od4.b(zs7Var);
-                boolean z5 = z3 && z4;
-                xd4Var.c(z4, z5, PhotoViewer.C0() && PhotoViewer.r0().V0(), od4.l(zs7Var));
-                if (!z3 && zs7Var.d0) {
-                    xd4Var.b();
-                }
-                if (z3 && !zs7Var.d0) {
-                    for (bt7 bt7Var : zs7Var.s0) {
-                        if (bt7Var != null) {
-                            bt7Var.h = false;
-                        }
-                    }
-                }
-                zs7Var.d0 = z3;
-                int i2 = 0;
-                boolean z6 = false;
-                while (i2 < nd4VarArr.length) {
-                    boolean z7 = (z4 && od4.d(vs7VarArr2[i2].g)) ? z2 : z;
-                    z6 |= z7;
-                    if (z7) {
-                        bt7 g0 = zs7Var.g0(i2);
-                        ?? r12 = vs7VarArr2[i2].g;
-                        if (g0 != null && r12 != 0) {
-                            int paddingTop = r12.getPaddingTop();
-                            int height = r12.getHeight() - r12.getPaddingBottom();
-                            for (?? r15 = z; r15 < r12.getChildCount(); r15++) {
-                                View childAt = r12.getChildAt(r15);
-                                if ((childAt instanceof zb4) && childAt.getHeight() > 0) {
-                                    zb4 zb4Var = (zb4) childAt;
-                                    boolean z8 = z2;
-                                    if (!zb4Var.P) {
-                                        vs7VarArr = vs7VarArr2;
-                                        if (((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = zb4Var.getAd()) != null && !ad.k) {
-                                            ad.k = z8;
-                                            TLRPC.TL_messages_viewSponsoredMessage tL_messages_viewSponsoredMessage = new TLRPC.TL_messages_viewSponsoredMessage();
-                                            tL_messages_viewSponsoredMessage.random_id = ad.b.random_id;
-                                            ConnectionsManager.getInstance(g0.a).sendRequest(tL_messages_viewSponsoredMessage, null);
-                                        }
-                                        vs7VarArr2 = vs7VarArr;
-                                        z2 = true;
-                                    }
-                                }
-                                vs7VarArr = vs7VarArr2;
-                                vs7VarArr2 = vs7VarArr;
-                                z2 = true;
-                            }
-                        }
-                    }
-                    zs7Var.d2(i2);
-                    nd4VarArr[i2].a.b(z7);
-                    nd4VarArr[i2].a.c();
-                    i2++;
-                    vs7VarArr2 = vs7VarArr2;
-                    z = false;
-                    z2 = true;
-                }
-                bm.g3(zs7Var.a0, (z6 || z5) ? 100L : 400L);
-                break;
-            case 10:
-                vs7[] vs7VarArr3 = zs7Var.b;
-                if (zs7Var.w0) {
-                    zs7Var.w0 = false;
-                    zs7Var.Y1(vs7VarArr3[0]);
-                    zs7Var.Y1(vs7VarArr3[1]);
-                    break;
-                }
-                break;
-            case 11:
-                zs7Var.n1();
-                break;
-            case 12:
-                zs7Var.m0(false);
-                break;
-            case 13:
-                if (zs7Var.q0) {
-                    zs7Var.q0 = false;
-                    zs7Var.p0 = false;
-                    zs7Var.Y1(zs7Var.b[0]);
-                    break;
-                }
-                break;
-            case 14:
-                zs7Var.getClass();
-                zs7Var.presentFragment(new xt7(new so4((Object) zs7Var, (byte) 19)));
-                break;
-            case 15:
-                zs7Var.l0(true);
-                break;
-            case 16:
-                zs7Var.l0(false);
-                break;
-            case 17:
-                vs7[] vs7VarArr4 = zs7Var.b;
-                if (zs7Var.i0 != 0) {
-                    zs7Var.i0 = (byte) 0;
-                    zs7Var.Y1(vs7VarArr4[1]);
-                    HashSet hashSet = zs7Var.n0;
-                    if (hashSet != null) {
-                        if (hashSet.equals(zs7Var.U1())) {
-                            zs7Var.n0 = null;
-                            break;
-                        } else {
-                            us7 us7Var = vs7VarArr4[1].g;
-                            if (us7Var == null) {
-                                zs7Var.n0 = null;
-                                break;
-                            } else {
-                                us7Var.animate().cancel();
-                                us7Var.animate().alpha(0.0f).setDuration(160L).setInterpolator(t63.g).withEndAction(new sk7(zs7Var, us7Var, (byte) 11)).start();
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            default:
-                zs7Var.I.setVisibility(8);
-                break;
+    @Override // nk8, uk8
+    public final void C() {
+        ImageReceiver imageReceiver = this.a;
+        if (imageReceiver != null) {
+            imageReceiver.v0(true, true);
         }
+        this.a = null;
+    }
+
+    @Override // nk8, uk8
+    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (ca7Var != null) {
+            ms7 ms7Var = this.d;
+            is7[] is7VarArr = ms7Var.b;
+            int length = is7VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    break;
+                }
+                hs7 hs7Var = is7VarArr[i2].g;
+                if (hs7Var != null && hs7Var.H) {
+                    for (int i3 = 0; i3 < hs7Var.getChildCount(); i3++) {
+                        View childAt = hs7Var.getChildAt(i3);
+                        if (childAt instanceof oc4) {
+                            oc4 oc4Var = (oc4) childAt;
+                            ArrayList<ca7> media = oc4Var.getMedia();
+                            int i4 = 0;
+                            while (i4 < media.size()) {
+                                ca7 ca7Var2 = media.get(i4);
+                                if (ca7Var2.f1() == ca7Var.f1() && ca7.B0(ca7Var2.k) == ca7.B0(ca7Var.k)) {
+                                    ArrayList arrayList = oc4Var.M;
+                                    lf0 lf0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (lf0) arrayList.get(i4);
+                                    if (lf0Var != null && lf0Var.isAttachedToWindow() && lf0Var.getAlpha() > 0.0f) {
+                                        int[] iArr = new int[2];
+                                        lf0Var.getLocationInWindow(iArr);
+                                        vk8 vk8Var = new vk8();
+                                        vk8Var.b = iArr[0];
+                                        vk8Var.c = iArr[1];
+                                        vk8Var.d = hs7Var;
+                                        hs7Var.getLocationInWindow(iArr);
+                                        vk8Var.n = -iArr[1];
+                                        ImageReceiver imageReceiver = lf0Var.getImageReceiver();
+                                        vk8Var.a = imageReceiver;
+                                        vk8Var.e = imageReceiver.p();
+                                        vk8Var.h = vk8Var.a.z();
+                                        vk8Var.f = ca7.B0(ca7Var.k);
+                                        vk8Var.j = ms7Var.N0();
+                                        this.a = vk8Var.a;
+                                        return vk8Var;
+                                    }
+                                } else {
+                                    i4++;
+                                }
+                            }
+                        }
+                    }
+                }
+                i2++;
+            }
+        }
+        return null;
+    }
+
+    @Override // nk8, uk8
+    public final void Y(hw1 hw1Var) {
+        this.d.G1(hw1Var, this.b, this.c);
     }
 }

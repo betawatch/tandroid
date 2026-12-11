@@ -5,7 +5,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class bt0 implements SensorEventListener {
     public final /* synthetic */ byte a;
@@ -77,9 +77,9 @@ public final class bt0 implements SensorEventListener {
         ft0 ft0Var = this.d;
         switch (b) {
             case 0:
-                bz bzVar = ft0Var.m;
-                if (bzVar != null) {
-                    bm.r(bzVar);
+                tz tzVar = ft0Var.m;
+                if (tzVar != null) {
+                    am.r(tzVar);
                     ft0Var.m = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
@@ -90,22 +90,21 @@ public final class bt0 implements SensorEventListener {
                         c();
                         break;
                     } else {
-                        bz bzVar2 = new bz(this, (byte) 29);
-                        ft0Var.m = bzVar2;
-                        bm.g3(bzVar2, j - currentTimeMillis);
+                        tz tzVar2 = new tz(this, (byte) 28);
+                        ft0Var.m = tzVar2;
+                        am.g3(tzVar2, j - currentTimeMillis);
                         break;
                     }
                 }
                 break;
             default:
-                ct0 ct0Var = ft0Var.o;
-                if (ct0Var != null) {
-                    bm.r(ct0Var);
+                tz tzVar3 = ft0Var.o;
+                if (tzVar3 != null) {
+                    am.r(tzVar3);
                     ft0Var.o = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
                     float[] fArr = this.c;
-                    byte b2 = 0;
                     float f = fArr[0];
                     float[] fArr2 = sensorEvent.values;
                     fArr[0] = f + fArr2[0];
@@ -117,9 +116,9 @@ public final class bt0 implements SensorEventListener {
                         c();
                         break;
                     } else {
-                        ct0 ct0Var2 = new ct0(this, b2);
-                        ft0Var.o = ct0Var2;
-                        bm.g3(ct0Var2, j2 - currentTimeMillis2);
+                        tz tzVar4 = new tz(this, (byte) 29);
+                        ft0Var.o = tzVar4;
+                        am.g3(tzVar4, j2 - currentTimeMillis2);
                         break;
                     }
                 }

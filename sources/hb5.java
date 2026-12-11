@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class hb5 extends gb5 {
     public final ArrayList Q;
@@ -26,7 +26,7 @@ public abstract class hb5 extends gb5 {
     /* JADX WARN: Code restructure failed: missing block: B:100:0x01d6, code lost:
     
         r15 = r15 + r1;
-        tf9.N(r8, r1, r7, r15, r2);
+        kf9.N(r8, r1, r7, r15, r2);
         r17 = r1;
      */
     /* JADX WARN: Code restructure failed: missing block: B:101:0x01df, code lost:
@@ -114,7 +114,7 @@ public abstract class hb5 extends gb5 {
     /* JADX WARN: Code restructure failed: missing block: B:124:0x023c, code lost:
     
         r15 = r15 + r7;
-        tf9.N(r8, r7, r5, r15, r2);
+        kf9.N(r8, r7, r5, r15, r2);
      */
     /* JADX WARN: Code restructure failed: missing block: B:125:0x0243, code lost:
     
@@ -204,11 +204,11 @@ public abstract class hb5 extends gb5 {
     
         r1 = r17 - r15;
      */
-    @Override // gb5, ra6
+    @Override // gb5, pa6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void Y0(mj2 mj2Var, fg9 fg9Var, pa6 pa6Var, oa6 oa6Var) {
+    public final void Y0(mj2 mj2Var, wf9 wf9Var, na6 na6Var, ma6 ma6Var) {
         boolean z;
         View[] viewArr;
         int i;
@@ -218,30 +218,30 @@ public abstract class hb5 extends gb5 {
         int i3;
         boolean z3;
         mj2 mj2Var2 = mj2Var;
-        fg9 fg9Var2 = fg9Var;
+        wf9 wf9Var2 = wf9Var;
         int i4 = this.q.i();
         int i5 = 0;
         boolean z4 = true;
-        boolean z5 = pa6Var.e == 1;
-        oa6Var.a = 0;
-        int i6 = pa6Var.d;
+        boolean z5 = na6Var.e == 1;
+        ma6Var.a = 0;
+        int i6 = na6Var.d;
         boolean z6 = this.v;
         Rect rect = this.P;
         ArrayList arrayList = this.Q;
         int i7 = -1;
-        if (z6 && pa6Var.f != -1 && z1(i6) && m(pa6Var.d + 1) == null) {
-            boolean z1 = z1(pa6Var.d + 1);
-            int i8 = pa6Var.d;
+        if (z6 && na6Var.f != -1 && z1(i6) && m(na6Var.d + 1) == null) {
+            boolean z1 = z1(na6Var.d + 1);
+            int i8 = na6Var.d;
             if (z1) {
                 i3 = i8 + 3;
-                pa6Var.d = i3;
+                na6Var.d = i3;
             } else {
                 i3 = i8 + 2;
-                pa6Var.d = i3;
+                na6Var.d = i3;
             }
             int i9 = i3;
             while (i9 > i6) {
-                View c2 = pa6Var.c(mj2Var2);
+                View c2 = na6Var.c(mj2Var2);
                 if (c2 != null) {
                     arrayList.add(c2);
                     if (i9 != i3) {
@@ -249,8 +249,8 @@ public abstract class hb5 extends gb5 {
                         v1(i4, c2, false);
                         z3 = z4;
                         int b = this.q.b(c2);
-                        pa6Var.b -= b;
-                        pa6Var.c += b;
+                        na6Var.b -= b;
+                        na6Var.c += b;
                         i9--;
                         z4 = z3;
                     }
@@ -260,7 +260,7 @@ public abstract class hb5 extends gb5 {
                 z4 = z3;
             }
             z = z4;
-            pa6Var.d = i3;
+            na6Var.d = i3;
         } else {
             z = true;
         }
@@ -269,35 +269,35 @@ public abstract class hb5 extends gb5 {
             int i10 = this.J;
             boolean z8 = !arrayList.isEmpty();
             int i11 = i5;
-            while (i11 < this.J && pa6Var.b(fg9Var2) && i10 > 0) {
-                int i12 = pa6Var.d;
-                i10 -= u1(i12, mj2Var2, fg9Var2);
+            while (i11 < this.J && na6Var.b(wf9Var2) && i10 > 0) {
+                int i12 = na6Var.d;
+                i10 -= u1(i12, mj2Var2, wf9Var2);
                 if (i10 < 0) {
                     break;
                 }
                 if (arrayList.isEmpty()) {
-                    c = pa6Var.c(mj2Var2);
+                    c = na6Var.c(mj2Var2);
                 } else {
                     c = (View) arrayList.get(i5);
                     arrayList.remove(i5);
-                    pa6Var.d--;
+                    na6Var.d--;
                 }
                 if (c == null) {
                     break;
                 }
                 this.L[i11] = c;
                 i11++;
-                if (pa6Var.f == i7 && i10 <= 0 && z1(i12)) {
+                if (na6Var.f == i7 && i10 <= 0 && z1(i12)) {
                     z8 = z;
                 }
                 i5 = 0;
             }
-            o1(i11, mj2Var2, fg9Var2, z5);
+            o1(i11, mj2Var2, wf9Var2, z5);
             float f = 0.0f;
             int i13 = 0;
             for (int i14 = 0; i14 < i11; i14++) {
                 View view = this.L[i14];
-                if (pa6Var.k == null) {
+                if (na6Var.k == null) {
                     if (z5) {
                         a(-1, view, false);
                     } else {
@@ -334,7 +334,7 @@ public abstract class hb5 extends gb5 {
                     Rect rect2 = fb5Var.b;
                     i = i15;
                     i2 = i4;
-                    w1(tf9.s(false, this.K[fb5Var.f], TLObject.FLAG_30, rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), View.MeasureSpec.makeMeasureSpec(i13 - (((rect2.top + rect2.bottom) + ((ViewGroup.MarginLayoutParams) fb5Var).topMargin) + ((ViewGroup.MarginLayoutParams) fb5Var).bottomMargin), TLObject.FLAG_30), view2, true);
+                    w1(kf9.s(false, this.K[fb5Var.f], TLObject.FLAG_30, rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), View.MeasureSpec.makeMeasureSpec(i13 - (((rect2.top + rect2.bottom) + ((ViewGroup.MarginLayoutParams) fb5Var).topMargin) + ((ViewGroup.MarginLayoutParams) fb5Var).bottomMargin), TLObject.FLAG_30), view2, true);
                 } else {
                     i = i15;
                     i2 = i4;
@@ -344,11 +344,11 @@ public abstract class hb5 extends gb5 {
             }
             int i16 = i4;
             boolean A1 = A1(viewArr[0]);
-            int i17 = pa6Var.f;
+            int i17 = na6Var.f;
             int i18 = A1 ? -1 : -1;
-            oa6Var.a += i13;
+            ma6Var.a += i13;
             Arrays.fill(this.L, (Object) null);
-            fg9Var2 = fg9Var;
+            wf9Var2 = wf9Var;
             z = true;
             z7 = z8;
             i4 = i16;
@@ -359,14 +359,14 @@ public abstract class hb5 extends gb5 {
         }
     }
 
-    @Override // ra6
+    @Override // pa6
     public final void d1(mj2 mj2Var, int i, int i2) {
         if (i >= 0) {
             int r = r();
             if (!this.v) {
                 for (int i3 = 0; i3 < r; i3++) {
                     View q = q(i3);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((uf9) q.getLayoutParams())).bottomMargin <= i) {
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((lf9) q.getLayoutParams())).bottomMargin <= i) {
                         if (q.getHeight() + q.getTop() <= i) {
                         }
                     }
@@ -378,7 +378,7 @@ public abstract class hb5 extends gb5 {
             int i4 = r - 1;
             for (int i5 = i4; i5 >= 0; i5--) {
                 View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((uf9) q2.getLayoutParams())).bottomMargin <= i) {
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((lf9) q2.getLayoutParams())).bottomMargin <= i) {
                     if (q2.getHeight() + q2.getTop() <= i) {
                     }
                 }
@@ -388,7 +388,7 @@ public abstract class hb5 extends gb5 {
         }
     }
 
-    @Override // ra6, tf9
+    @Override // pa6, kf9
     public final boolean e() {
         return this.R;
     }
@@ -410,7 +410,7 @@ public abstract class hb5 extends gb5 {
         fb5 fb5Var = (fb5) view.getLayoutParams();
         Rect rect = fb5Var.b;
         int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) fb5Var).topMargin + ((ViewGroup.MarginLayoutParams) fb5Var).bottomMargin;
-        w1(tf9.s(false, this.K[fb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), tf9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) fb5Var).height), view, z);
+        w1(kf9.s(false, this.K[fb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), kf9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) fb5Var).height), view, z);
     }
 
     public abstract boolean z1(int i);

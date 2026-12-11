@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class lse {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof a43) {
-            return new a43(i1Var, str);
+public final class lse implements fy7 {
+    public static final lse a = new lse();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (exc instanceof gz4) {
-            return new gz4(i1Var, str);
-        }
-        throw new xu4();
+        throw null;
     }
 }

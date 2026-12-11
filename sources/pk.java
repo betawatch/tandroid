@@ -1,25 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface pk {
-    void a(cz6 cz6Var);
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-    void j(yb3 yb3Var);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class pk extends MetricAffectingSpan {
+    public String a;
 
-    void k(b94 b94Var, i37 i37Var);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+    }
 
-    void n(ok okVar, int i, long j);
-
-    void onRenderedFirstFrame(ok okVar);
-
-    void onSeekStarted(ok okVar);
-
-    void s(zoc zocVar);
-
-    void u(n84 n84Var);
-
-    void w(ok okVar, cz6 cz6Var);
-
-    void y(ok okVar, int i);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+    }
 }

@@ -1,93 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hb8 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final r25 e;
-    public final lf0 f;
-    public final v25 h;
-    public TLRPC.Document n;
+public final class hb8 extends e9a {
+    public final /* synthetic */ kb8 f2;
+    public final /* synthetic */ u8a[] g2;
+    public final /* synthetic */ lb8 h2;
 
-    public hb8(iwb iwbVar, Context context, boolean z) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        r25 r25Var = new r25(frameLayout, iwbVar, false);
-        this.e = r25Var;
-        frameLayout.setBackground(r25Var);
-        addView(frameLayout, k1f.e(-1, -1, dv7.D1));
-        w7f.b(frameLayout, 0.025f, 1.25f);
-        lf0 lf0Var = new lf0(context);
-        this.f = lf0Var;
-        frameLayout.addView(lf0Var, k1f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (!z) {
-            this.h = null;
-            return;
-        }
-        v25 v25Var = new v25(context);
-        this.h = v25Var;
-        addView(v25Var, k1f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb8(lb8 lb8Var, e eVar, Context context, Integer num, int i, ewb ewbVar, int i2, int i3, kb8 kb8Var, u8a[] u8aVarArr) {
+        super(eVar, context, true, num, i, true, ewbVar, i2, i3);
+        this.h2 = lb8Var;
+        this.f2 = kb8Var;
+        this.g2 = u8aVarArr;
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        if (i % 3 == 1) {
-            i3 = bm.M(4.0f);
-            i2 = bm.M(4.0f);
-        } else {
-            i2 = 0;
-            i3 = 0;
-        }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        r25 r25Var = this.e;
-        r25Var.e(stargiftattributebackdrop);
-        r25Var.f(this.c);
+    @Override // e9a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    public final void b(boolean z, boolean z2) {
-        this.e.g(z, z2);
-        float f = z ? 0.9f : 1.0f;
-        lf0 lf0Var = this.f;
-        if (z2) {
-            lf0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        lf0Var.animate().cancel();
-        lf0Var.setScaleX(f);
-        lf0Var.setScaleY(f);
-    }
-
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        lf0 lf0Var = this.f;
-        if (document == null) {
-            lf0Var.c();
-            this.n = null;
-        } else {
-            if (this.n == document) {
-                return;
+    @Override // e9a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        lb8 lb8Var = this.h2;
+        if (tL_starGiftUnique != null) {
+            if (lb8Var.n0) {
+                lb8Var.s = null;
+                lb8Var.r = li7.p0(tL_starGiftUnique);
+            } else {
+                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
+                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
+                    return;
+                }
+                lb8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
+                lb8Var.r = null;
             }
-            this.n = document;
-            TLRPC.PhotoSize x = hf4.x(document.thumbs, bm.M(100.0f), false, null, false);
-            lf0Var.k(ws5.b(document), "100_100", ws5.c(x, document), "100_100", vr3.f(document, nwb.a7, 0.3f, null), starGift);
+            lb8Var.J = null;
+            lb8Var.h = -1;
+        } else {
+            lb8Var.n = l == null ? 0L : l.longValue();
+            lb8Var.r = null;
+            lb8Var.s = null;
+            lb8Var.J = null;
         }
-    }
-
-    public long getGiftId() {
-        return this.a;
+        this.f2.b(true);
+        lb8Var.j(true);
+        lb8Var.i();
+        lb8Var.f(true);
+        u8a u8aVar = this.g2[0];
+        if (u8aVar != null) {
+            lb8Var.p0 = null;
+            u8aVar.dismiss();
+        }
     }
 }

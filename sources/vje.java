@@ -1,16 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class vje {
-    public final Throwable a;
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
-    static {
-        new vje(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class vje extends uff implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+
+    public vje() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
+            }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            k47.b(e);
+            throw null;
+        }
     }
 
-    public vje(Throwable th) {
-        boolean z = uif.d;
-        this.a = th;
+    public final String toString() {
+        return this.d;
     }
 }

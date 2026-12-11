@@ -3,16 +3,16 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class yk4 extends fse {
+public final class yk4 extends xre {
     public final /* synthetic */ dl4 a;
 
     public yk4(dl4 dl4Var) {
         this.a = dl4Var;
     }
 
-    @Override // fse
+    @Override // xre
     public final boolean b(int i, int i2) {
         dl4 dl4Var = this.a;
         bl4 bl4Var = (bl4) dl4Var.h3.get(i);
@@ -38,12 +38,12 @@ public final class yk4 extends fse {
         return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
     }
 
-    @Override // fse
+    @Override // xre
     public final int c() {
         return this.a.g3.size();
     }
 
-    @Override // fse
+    @Override // xre
     public final int d() {
         return this.a.h3.size();
     }

@@ -1,54 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class wee extends j1f {
-    private static final q2f zzd = new xid((byte) 2);
-    private static final wee zze;
-    private static volatile z9f zzf;
-    private v2f zzc = j1f.i();
+import java.util.List;
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [q2f, xid] */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class wee extends a1f {
+    private static final wee zzl;
+    private static volatile q9f zzm;
+    private int zzc;
+    private String zzd = "";
+    private String zze = "";
+    private x2f zzf;
+    private int zzg;
+    private String zzh;
+    private long zzi;
+    private long zzj;
+    private x2f zzk;
+
     static {
         wee weeVar = new wee();
-        zze = weeVar;
-        j1f.g(wee.class, weeVar);
+        zzl = weeVar;
+        a1f.g(wee.class, weeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, z9f] */
-    @Override // j1f
+    public wee() {
+        haf hafVar = haf.d;
+        this.zzf = hafVar;
+        this.zzh = "";
+        this.zzk = hafVar;
+    }
+
+    public static vee m() {
+        return (vee) ((w0f) zzl.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, q9f] */
+    @Override // a1f
     public final Object d(int i) {
-        z9f z9fVar;
-        switch (hge.a[i - 1]) {
+        q9f q9fVar;
+        switch (age.a[i - 1]) {
             case 1:
                 return new wee();
             case 2:
-                return new vee(zze);
+                return new vee(zzl);
             case 3:
-                return new oaf(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", xge.h});
+                return new faf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", qge.c, "zzh", "zzi", "zzj", "zzk", kfe.class});
             case 4:
-                return zze;
+                return zzl;
             case 5:
-                z9f z9fVar2 = zzf;
-                if (z9fVar2 != null) {
-                    return z9fVar2;
+                q9f q9fVar2 = zzm;
+                if (q9fVar2 != null) {
+                    return q9fVar2;
                 }
                 synchronized (wee.class) {
-                    z9f z9fVar3 = zzf;
-                    z9fVar = z9fVar3;
-                    if (z9fVar3 == null) {
-                        ?? e1fVar = new e1f();
-                        zzf = e1fVar;
-                        z9fVar = e1fVar;
+                    q9f q9fVar3 = zzm;
+                    q9fVar = q9fVar3;
+                    if (q9fVar3 == null) {
+                        ?? v0fVar = new v0f();
+                        zzm = v0fVar;
+                        q9fVar = v0fVar;
                     }
                 }
-                return z9fVar;
+                return q9fVar;
             case 6:
                 return (byte) 1;
             default:
-                c9d.b();
+                t8d.b();
             case 7:
                 return null;
         }
+    }
+
+    public final void j(long j) {
+        this.zzc |= 16;
+        this.zzi = j;
+    }
+
+    public final void k(List list) {
+        x2f x2fVar = this.zzk;
+        if (!x2fVar.zza()) {
+            int size = x2fVar.size();
+            this.zzk = x2fVar.zza(size == 0 ? 10 : size << 1);
+        }
+        dre.a(list, this.zzk);
+    }
+
+    public final void l(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 32;
+        this.zzj = j;
     }
 }

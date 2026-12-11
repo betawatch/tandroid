@@ -1,32 +1,43 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class icd extends Binder {
-    public final a55 a;
+public final class icd {
+    public static final icd c;
+    public static final icd d;
+    public static final icd e;
+    public static final icd f;
+    public static final /* synthetic */ icd[] h;
+    public static final /* synthetic */ r64 n;
+    public final char a;
+    public final char b;
 
-    public icd(a55 a55Var) {
-        this.a = a55Var;
+    static {
+        icd icdVar = new icd("OBJ", 0, '{', '}');
+        c = icdVar;
+        icd icdVar2 = new icd("LIST", 1, '[', ']');
+        d = icdVar2;
+        icd icdVar3 = new icd("MAP", 2, '{', '}');
+        e = icdVar3;
+        icd icdVar4 = new icd("POLY_OBJ", 3, '[', ']');
+        f = icdVar4;
+        icd[] icdVarArr = {icdVar, icdVar2, icdVar3, icdVar4};
+        h = icdVarArr;
+        n = new r64(icdVarArr);
     }
 
-    public final void a(jcd jcdVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
-        }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = jcdVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new nx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-        taskCompletionSource.getTask().addOnCompleteListener(new tc((byte) 1), new j1c(jcdVar, (byte) 26));
+    public icd(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
+    }
+
+    public static icd valueOf(String str) {
+        return (icd) Enum.valueOf(icd.class, str);
+    }
+
+    public static icd[] values() {
+        return (icd[]) h.clone();
     }
 }

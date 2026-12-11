@@ -1,64 +1,35 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ikd extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public final class ikd extends c4 {
+    public static final Parcelable.Creator<ikd> CREATOR = new jid((byte) 18);
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ikd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
+    public ikd(String str) {
+        f5f.h(str);
+        this.a = str;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((hld) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+    public final boolean equals(Object obj) {
+        if (obj instanceof ikd) {
+            return this.a.equals(((ikd) obj).a);
         }
+        return false;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ikd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.s(parcel, r);
     }
 }

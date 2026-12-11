@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c9f implements sy7 {
-    public static final c9f a = new c9f();
+public abstract class c9f {
+    public static final g9f a;
+    public static final g9f b;
 
     static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        g9f g9fVar = null;
+        try {
+            g9fVar = (g9f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = g9fVar;
+        b = new g9f();
     }
 }

@@ -1,13 +1,9 @@
 // default package
 
-import android.text.InputFilter;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class kte {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+public final class kte extends IllegalArgumentException {
+    public kte(int i, int i2) {
+        super(j10.h(i, i2, "Unpaired surrogate at index ", " of "));
+    }
 }

@@ -1,44 +1,21 @@
 // default package
 
 import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class efd implements n55, o55 {
-    public final /* synthetic */ ffd a;
+public interface efd {
+    void F0(int i);
 
-    public /* synthetic */ efd(ffd ffdVar) {
-        this.a = ffdVar;
-    }
+    void F1();
 
-    @Override // n55
-    public final void onConnected(Bundle bundle) {
-        ffd ffdVar = this.a;
-        o5f.h(ffdVar.I);
-        dta dtaVar = ffdVar.w;
-        o5f.h(dtaVar);
-        dtaVar.B(new dfd(ffdVar));
-    }
+    void I(Bundle bundle);
 
-    @Override // o55
-    public final void onConnectionFailed(bv2 bv2Var) {
-        ffd ffdVar = this.a;
-        ReentrantLock reentrantLock = ffdVar.b;
-        reentrantLock.lock();
-        try {
-            if (ffdVar.x && !bv2Var.b()) {
-                ffdVar.f();
-                ffdVar.b();
-            } else {
-                ffdVar.g(bv2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
+    void a();
 
-    @Override // n55
-    public final void onConnectionSuspended(int i) {
-    }
+    th0 c(th0 th0Var);
+
+    boolean g1();
+
+    void r1(av2 av2Var, zo zoVar, boolean z);
 }

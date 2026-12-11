@@ -1,174 +1,170 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.text.Collator;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class o03 extends cf9 {
-    public final Context r;
-    public final HashMap s = new HashMap();
-    public final ArrayList w = new ArrayList();
-    public final /* synthetic */ r03 x;
+public final class o03 extends e {
+    public ye9 a;
+    public l54 b;
+    public l03 c;
+    public z42 d;
+    public boolean e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
+    public n03 r;
+    public final ArrayList s;
 
-    public o03(r03 r03Var, Context context, ArrayList arrayList, boolean z) {
-        Comparator waVar;
-        this.x = r03Var;
-        this.r = context;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                n03 n03Var = (n03) arrayList.get(i);
-                String upperCase = n03Var.a.substring(0, 1).toUpperCase();
-                ArrayList arrayList2 = (ArrayList) this.s.get(upperCase);
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                    this.s.put(upperCase, arrayList2);
-                    this.w.add(upperCase);
+    public o03(ArrayList arrayList, boolean z) {
+        super(null);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            this.s = new ArrayList(arrayList);
+        }
+        this.h = z;
+    }
+
+    public static avb a0(Context context) {
+        avb avbVar = new avb(context);
+        avbVar.setPadding(am.M(jh6.a0 ? 16.0f : 12.0f), 0, am.M(jh6.a0 ? 12.0f : 16.0f), 0);
+        hd hdVar = new hd();
+        hdVar.b = new rx2(avbVar, (byte) 1);
+        avbVar.addOnAttachStateChangeListener(hdVar);
+        return avbVar;
+    }
+
+    public static SpannableStringBuilder b0(k03 k03Var) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        String E0 = jh6.E0(k03Var.d);
+        if (E0 != null) {
+            spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new j03((byte) 0), E0.length(), E0.length() + 1, 0);
+        }
+        spannableStringBuilder.append((CharSequence) k03Var.a);
+        return spannableStringBuilder;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(jwb.B6));
+        hashSet.add(Integer.valueOf(jwb.I6));
+        hashSet.add(Integer.valueOf(jwb.d7));
+        hashSet.add(Integer.valueOf(jwb.i6));
+        hashSet.add(Integer.valueOf(jwb.t8));
+        hashSet.add(Integer.valueOf(jwb.A8));
+        hashSet.add(Integer.valueOf(jwb.v8));
+        hashSet.add(Integer.valueOf(jwb.s8));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setTitle(jh6.M0(2131752093, null));
+        hxb.h(jwb.d6, null, this.actionBar);
+        a aVar = this.actionBar;
+        int i = jwb.G6;
+        hxb.l(aVar, 1, i, null);
+        byte b = 3;
+        hxb.l(this.actionBar, 3, jwb.u8, null);
+        hxb.l(this.actionBar, 5, i, null);
+        byte b2 = 8;
+        this.actionBar.setActionBarMenuOnItemClick(new ii2(this, b2));
+        t7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.I = new y20(this, b2);
+        a.setSearchFieldHint(jh6.M0(2131745492, null));
+        this.actionBar.P(jwb.x0(null, jwb.y6, false), true);
+        this.actionBar.P(jwb.x0(null, i, false), false);
+        this.actionBar.setSearchCursorColor(jwb.x0(null, i, false));
+        this.f = false;
+        this.e = false;
+        l03 l03Var = new l03(this, context, this.s, this.n);
+        this.c = l03Var;
+        this.d = new z42(this, context, l03Var.s);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        l54 l54Var = new l54(context, null);
+        this.b = l54Var;
+        l54Var.c();
+        this.b.setShowAtCenter(true);
+        this.b.setText(jh6.M0(2131747829, null));
+        ye9 ye9Var = new ye9(context, null);
+        this.a = ye9Var;
+        ye9Var.setSectionsType(3);
+        this.a.setEmptyView(this.b);
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setFastScrollEnabled(0);
+        this.a.setFastScrollVisible(true);
+        this.a.setLayoutManager(new pa6(1, false));
+        this.a.setAdapter(this.c);
+        this.a.setVerticalScrollbarPosition(jh6.a0 ? 1 : 2);
+        frameLayout.addView(this.a, b1f.c(-1.0f, -1));
+        frameLayout.addView(this.b, b1f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new u(this, (byte) 17));
+        this.a.setOnScrollListener(new pq2(this, b));
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new jxb(this.actionBar, TLObject.FLAG_27, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.C8));
+        arrayList.add(new jxb(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.D8));
+        arrayList.add(new jxb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.l7));
+        arrayList.add(new jxb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.m7));
+        arrayList.add(new jxb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.n7));
+        arrayList.add(new jxb(this.b, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.c7));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return vo2.h(jwb.x0(null, jwb.d6, true)) > 0.699999988079071d;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        l03 l03Var = this.c;
+        if (l03Var != null) {
+            l03Var.X(false);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.P(jwb.x0(null, jwb.y6, false), true);
+                a aVar2 = this.actionBar;
+                int i = jwb.G6;
+                aVar2.P(jwb.x0(null, i, false), false);
+                this.actionBar.setSearchCursorColor(jwb.x0(null, i, false));
+            }
+            ye9 ye9Var = this.a;
+            if (ye9Var != null) {
+                ye9Var.E1();
+                if (this.a.getFastScroll() != null) {
+                    this.a.getFastScroll().invalidate();
                 }
-                arrayList2.add(n03Var);
             }
-        } else {
-            try {
-                InputStream open = a.b.getResources().getAssets().open("countries.txt");
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    String[] split = readLine.split(";");
-                    n03 n03Var2 = new n03();
-                    n03Var2.a = split[2];
-                    n03Var2.c = split[0];
-                    String str = split[1];
-                    n03Var2.d = str;
-                    if (!str.equals("FT") || !z) {
-                        String upperCase2 = n03Var2.a.substring(0, 1).toUpperCase();
-                        ArrayList arrayList3 = (ArrayList) this.s.get(upperCase2);
-                        if (arrayList3 == null) {
-                            arrayList3 = new ArrayList();
-                            this.s.put(upperCase2, arrayList3);
-                            this.w.add(upperCase2);
-                        }
-                        arrayList3.add(n03Var2);
-                    }
-                }
-                bufferedReader.close();
-                open.close();
-            } catch (Exception e) {
-                mf4.g(e, true);
-            }
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
-        if (Build.VERSION.SDK_INT >= 24) {
-            Collator collator = Collator.getInstance(kh6.D0().y != null ? kh6.D0().y : Locale.getDefault());
-            Objects.requireNonNull(collator);
-            waVar = new so0(collator, (byte) 0);
-        } else {
-            waVar = new wa((byte) 9);
-        }
-        Collections.sort(this.w, waVar);
-        Iterator it = this.s.values().iterator();
-        while (it.hasNext()) {
-            Collections.sort((ArrayList) it.next(), new to0(waVar, (byte) 2));
-        }
-    }
-
-    @Override // pe9
-    public final String F(int i) {
-        int S = S(i);
-        ArrayList arrayList = this.w;
-        if (S == -1) {
-            S = arrayList.size() - 1;
-        }
-        return (String) arrayList.get(S);
-    }
-
-    @Override // pe9
-    public final void G(hf9 hf9Var, float f, int[] iArr) {
-        iArr[0] = (int) (b() * f);
-        iArr[1] = 0;
-    }
-
-    @Override // cf9
-    public final int M(int i) {
-        ArrayList arrayList = this.w;
-        int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
-        return i != arrayList.size() + (-1) ? size + 1 : size;
-    }
-
-    @Override // cf9
-    public final int P(int i, int i2) {
-        return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
-    }
-
-    @Override // cf9
-    public final int R() {
-        return this.w.size();
-    }
-
-    @Override // cf9
-    public final View T(int i, View view) {
-        return null;
-    }
-
-    @Override // cf9
-    public final boolean V(int i, int i2, ig9 ig9Var) {
-        return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
-    }
-
-    @Override // cf9
-    public final void W(int i, int i2, ig9 ig9Var) {
-        if (ig9Var.f == 0) {
-            n03 n03Var = (n03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            evb evbVar = (evb) ig9Var.a;
-            String str = null;
-            CharSequence m = dy3.m(r03.a0(n03Var), evbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-            if (this.x.h) {
-                str = "+" + n03Var.c;
-            }
-            evbVar.c(m, str, false, false);
-        }
-    }
-
-    @Override // cf9
-    /* renamed from: Y, reason: merged with bridge method [inline-methods] */
-    public final n03 O(int i, int i2) {
-        if (i >= 0) {
-            ArrayList arrayList = this.w;
-            if (i < arrayList.size()) {
-                ArrayList arrayList2 = (ArrayList) this.s.get(arrayList.get(i));
-                if (i2 >= 0 && i2 < arrayList2.size()) {
-                    return (n03) arrayList2.get(i2);
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View Z;
-        Context context = this.r;
-        if (i != 0) {
-            Z = new rr3(context, null);
-            Z.setPadding(bm.M(24.0f), bm.M(8.0f), bm.M(24.0f), bm.M(8.0f));
-        } else {
-            Z = r03.Z(context);
-        }
-        return new re9(Z);
     }
 }

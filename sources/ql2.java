@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public abstract class ql2 extends Drawable {
     public final Paint a;
@@ -22,16 +22,16 @@ public abstract class ql2 extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         this.c = new RectF();
-        this.g = dv7.d4;
+        this.g = ru7.d4;
         paint.setColor(-1);
-        paint.setStrokeWidth(bm.M(f));
+        paint.setStrokeWidth(am.M(f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStyle(Paint.Style.STROKE);
-        this.f = bm.M(8.0f);
+        this.f = am.M(8.0f);
     }
 
     public int a() {
-        return nwb.x0(null, nwb.fg, false);
+        return jwb.x0(null, jwb.fg, false);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
@@ -59,7 +59,7 @@ public abstract class ql2 extends Drawable {
         Paint paint2 = this.a;
         if (a != 0) {
             this.g = Color.alpha(a);
-            paint2.setColor(vo2.o(a, dv7.d4));
+            paint2.setColor(vo2.o(a, ru7.d4));
         }
         long j = this.b;
         if (j != 0) {
@@ -83,12 +83,12 @@ public abstract class ql2 extends Drawable {
             canvas2 = canvas;
             canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
         }
-        canvas2.translate(bm.M(24.0f) / 2, bm.M(24.0f) / 2);
+        canvas2.translate(am.M(24.0f) / 2, am.M(24.0f) / 2);
         canvas2.rotate(-45.0f);
         float f7 = this.d;
         if (f7 < 0.0f || f7 >= 90.0f) {
             if (f7 >= 90.0f && f7 < 180.0f) {
-                f4 = bh4.x(f7, 90.0f, 90.0f, 1.0f);
+                f4 = ah4.x(f7, 90.0f, 90.0f, 1.0f);
                 f2 = 0.0f;
                 f = 0.0f;
                 f3 = 1.0f;
@@ -96,7 +96,7 @@ public abstract class ql2 extends Drawable {
                 if (f7 >= 270.0f && f7 < 360.0f) {
                     x = (f7 - 270.0f) / 90.0f;
                 } else if (f7 >= 360.0f && f7 < 450.0f) {
-                    x = bh4.x(f7, 360.0f, 90.0f, 1.0f);
+                    x = ah4.x(f7, 360.0f, 90.0f, 1.0f);
                 } else if (f7 >= 450.0f && f7 < 540.0f) {
                     f2 = (f7 - 450.0f) / 90.0f;
                     f4 = 0.0f;
@@ -121,7 +121,7 @@ public abstract class ql2 extends Drawable {
                 f2 = 0.0f;
                 f4 = f2;
             } else {
-                f3 = bh4.x(f7, 180.0f, 90.0f, 1.0f);
+                f3 = ah4.x(f7, 180.0f, 90.0f, 1.0f);
                 f2 = 0.0f;
                 f4 = 0.0f;
                 f = 0.0f;
@@ -192,12 +192,12 @@ public abstract class ql2 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

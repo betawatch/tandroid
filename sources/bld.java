@@ -1,61 +1,79 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class bld extends c4 {
-    public static final Parcelable.Creator<bld> CREATOR = new rid((byte) 19);
-    public final loe a;
-    public final loe b;
-    public final loe c;
-    public final int d;
+public final class bld extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ kr2 d;
 
-    public bld(loe loeVar, loe loeVar2, loe loeVar3, int i) {
-        this.a = loeVar;
-        this.b = loeVar2;
-        this.c = loeVar3;
-        this.d = i;
+    public bld(kr2 kr2Var, int i) {
+        super((byte) 2, false);
+        this.d = kr2Var;
+        Object[] objArr = kr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bld)) {
-            return false;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        kr2 kr2Var = this.d;
+        if (i != -1 && i < kr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = kr2Var.d;
+            objArr.getClass();
+            if (iff.a(obj, objArr[i2])) {
+                return;
+            }
         }
-        bld bldVar = (bld) obj;
-        return m4f.a(this.a, bldVar.a) && m4f.a(this.b, bldVar.b) && m4f.a(this.c, bldVar.c) && this.d == bldVar.d;
+        Object obj2 = kr2.w;
+        this.c = kr2Var.s(obj);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
     }
 
-    public final String toString() {
-        loe loeVar = this.a;
-        String b = x1e.b(loeVar == null ? null : loeVar.p());
-        loe loeVar2 = this.b;
-        String b2 = x1e.b(loeVar2 == null ? null : loeVar2.p());
-        loe loeVar3 = this.c;
-        String b3 = x1e.b(loeVar3 != null ? loeVar3.p() : null);
-        StringBuilder l = kwb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return op9.l(l, this.d, "}");
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        kr2 kr2Var = this.d;
+        Map m = kr2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = kr2Var.e;
+        objArr.getClass();
+        return objArr[i];
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        loe loeVar = this.a;
-        r7f.c(parcel, 1, loeVar == null ? null : loeVar.p());
-        loe loeVar2 = this.b;
-        r7f.c(parcel, 2, loeVar2 == null ? null : loeVar2.p());
-        loe loeVar3 = this.c;
-        r7f.c(parcel, 3, loeVar3 != null ? loeVar3.p() : null);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        r7f.s(parcel, r);
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        kr2 kr2Var = this.d;
+        Map m = kr2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            kr2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = kr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

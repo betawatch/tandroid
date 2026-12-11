@@ -1,52 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class p9c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+public final class p9c extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    public p9c(Context context) {
-        this.a = k10.e(context, R.drawable.menu_topic_add);
+    static {
+        fgc.h(new p9c());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawRoundRect(this.c, bm.M(10.0f), bm.M(10.0f), this.b);
-        this.a.draw(canvas);
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        q9c q9cVar = (q9c) view;
+        boolean z2 = false;
+        if (ggcVar.s) {
+            q9cVar.e();
+        } else {
+            Object obj = ggcVar.H;
+            if (obj == null) {
+                if (ggcVar.C == -2) {
+                    q9cVar.b(ggcVar.r, ggcVar.e);
+                } else {
+                    q9cVar.c((ggcVar.z & 1) != 0, ggcVar.r, ggcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (ggcVar.J) {
+                    q9cVar.a(ggcVar.y, (TLRPC.TL_forumTopic) obj, ggcVar.e);
+                } else {
+                    q9cVar.f((TLRPC.TL_forumTopic) obj, ggcVar.e);
+                }
+            }
+        }
+        if (whcVar != null && whcVar.l3 && q9cVar.F) {
+            z2 = true;
+        }
+        q9cVar.setReorder(z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - bm.M(12.0f);
-        int centerY = rect.centerY() - bm.M(12.0f);
-        this.a.setBounds(centerX, centerY, bm.M(24.0f) + centerX, bm.M(24.0f) + centerY);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new q9c(i, ewbVar, context);
     }
 }

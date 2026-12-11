@@ -1,87 +1,151 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class mt3 {
-    public static final Rect a = new Rect();
+public final class mt3 extends FrameLayout {
+    public iq5 a;
+    public ActionBarLayout b;
+    public boolean c;
+    public final Paint d;
+    public kbd e;
+    public xv5 f;
+    public xv5 h;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f - bm.O(36.0f);
-        float O2 = f2 - bm.O(36.0f);
-        float O3 = f3 / bm.O(72.0f);
-        d(drawable, bm.O(9.66f) + O, bm.O(4.66f) + O2, 53);
-        canvas.save();
-        canvas.scale(O3, O3, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
+    public mt3(Activity activity) {
+        super(activity);
+        this.d = new Paint(1);
+        xv5 xv5Var = xv5.e;
+        this.f = xv5Var;
+        this.h = xv5Var;
+        lv2 lv2Var = new lv2(this, (byte) 29);
+        WeakHashMap weakHashMap = qpc.a;
+        ipc.i(this, lv2Var);
+        setSystemUiVisibility(1280);
     }
 
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable == null || f == 0.0f) {
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        kbd kbdVar = this.e;
+        if (kbdVar != null) {
+            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
+                qpc.b(view, kbdVar);
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.b;
+        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
+            this.b.O(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public Paint getInternalNavbarPaint() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return ((ActionBarLayout) this.a).h();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = true;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                try {
+                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    boolean z2 = o21.a;
+                    throw e;
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        xv5 xv5Var = this.f;
+        int i3 = (size - xv5Var.a) - xv5Var.c;
+        int i4 = (size2 - xv5Var.b) - xv5Var.d;
+        Point point = am.q;
+        point.x = i3;
+        point.y = i4;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, TLObject.FLAG_30);
+                int i6 = layoutParams.height;
+                int makeMeasureSpec2 = i6 > 0 ? View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, TLObject.FLAG_30);
+                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).g0()) {
+                    childAt.forceLayout();
+                }
+                childAt.measure(makeMeasureSpec, makeMeasureSpec2);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
             return;
         }
-        if (f == 1.0f) {
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-        drawable.draw(canvas);
-        canvas.restore();
+        super.requestLayout();
     }
 
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int i4 = i3 & 7;
-        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
-        int i5 = i3 & dv7.w1;
-        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
-        rect.set(round, round2, i + round, i2 + round2);
+    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
+        this.b = actionBarLayout;
     }
 
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
-    }
-
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
+    public void setInternalNavigationBarColor(int i) {
+        Paint paint = this.d;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidate();
+            int childCount = getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                getChildAt(i2).invalidate();
+            }
         }
     }
 
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
-        } else {
-            drawable.setBounds(i, i2, i3, i4);
-        }
-    }
-
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
-        }
+    public void setParentActionBarLayout(iq5 iq5Var) {
+        this.a = iq5Var;
     }
 }

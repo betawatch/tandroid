@@ -1,30 +1,49 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class pnc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+public final class pnc implements o93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    public pnc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public pnc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
+    @Override // o93
+    public final void addTransferListener(bbc bbcVar) {
+        this.a.addTransferListener(bbcVar);
     }
 
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // o93
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // o93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // o93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // o93
+    public final long open(u93 u93Var) {
+        t93 a = u93Var.a();
+        a.e = u93Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override // g93
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

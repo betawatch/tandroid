@@ -1,39 +1,41 @@
 // default package
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rt5 extends jq {
-    public final lh9 D() {
-        if (this.b == 0) {
-            return lh9.r;
+public abstract class rt5 extends fu5 {
+    public static rt5 g(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        qt5 qt5Var = new qt5(entrySet != null ? entrySet.size() : 4);
+        qt5Var.G(entrySet);
+        return qt5Var.E();
+    }
+
+    @Override // fu5
+    /* renamed from: f */
+    public final vt5 values() {
+        ch9 ch9Var = ((ch9) this).n;
+        nu5 nu5Var = ch9Var.b;
+        if (nu5Var != null) {
+            return nu5Var;
         }
-        return new lh9(this.b, (Object[]) this.c);
+        gh9 d = ch9Var.d();
+        ch9Var.b = d;
+        return d;
     }
 
-    public final void E(fac facVar, String str) {
-        super.x(facVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // jq
-    public final gu5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // jq
-    public final jq x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // jq
-    public final jq y(Set set) {
-        super.y(set);
-        return this;
+    @Override // fu5, java.util.Map
+    public final Collection values() {
+        ch9 ch9Var = ((ch9) this).n;
+        nu5 nu5Var = ch9Var.b;
+        if (nu5Var != null) {
+            return nu5Var;
+        }
+        gh9 d = ch9Var.d();
+        ch9Var.b = d;
+        return d;
     }
 }

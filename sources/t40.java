@@ -7,7 +7,7 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class t40 implements Runnable {
     public final /* synthetic */ byte a;
@@ -47,23 +47,23 @@ public final /* synthetic */ class t40 implements Runnable {
         switch (b) {
             case 0:
                 w40 w40Var = (w40) ((jj2) obj).c;
-                String str = wkc.a;
-                nc3 nc3Var = ((w84) w40Var).a.s;
-                ok U = nc3Var.U();
-                nc3Var.V(U, 1011, new mc3(U, this.b, this.c, this.d));
+                String str = nkc.a;
+                lc3 lc3Var = ((v84) w40Var).a.s;
+                nk U = lc3Var.U();
+                lc3Var.V(U, 1011, new kc3(U, this.b, this.c, this.d));
                 break;
             case 1:
-                nc3 nc3Var2 = ((rf0) obj).b;
-                dq dqVar = nc3Var2.d;
-                ok R = nc3Var2.R(((cu5) dqVar.b).isEmpty() ? null : (n57) nze.b((cu5) dqVar.b));
-                nc3Var2.V(R, 1006, new fg(R, this.b, this.c, this.d));
+                lc3 lc3Var2 = ((rf0) obj).b;
+                dq dqVar = lc3Var2.d;
+                nk R = lc3Var2.R(((bu5) dqVar.b).isEmpty() ? null : (b57) eze.b((bu5) dqVar.b));
+                lc3Var2.V(R, 1006, new eg(R, this.b, this.c, this.d));
                 break;
             case 2:
-                dv7.f(i5).k(dv7.Z1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
+                ru7.f(i5).k(ru7.Z1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
                 break;
             case 3:
-                dy6 dy6Var = (dy6) obj;
-                dy6Var.getClass();
+                rx6 rx6Var = (rx6) obj;
+                rx6Var.getClass();
                 try {
                     int[] iArr = new int[9];
                     iArr[0] = -1;
@@ -101,11 +101,11 @@ public final /* synthetic */ class t40 implements Runnable {
                     int i8 = 4;
                     long j7 = this.d;
                     if (j6 != 0) {
-                        SQLiteDatabase sQLiteDatabase = dy6Var.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase = rx6Var.getMessagesStorage().b;
                         Locale locale = Locale.US;
                         queryFinalized = sQLiteDatabase.queryFinalized("SELECT type, count, old FROM media_counts_topics WHERE uid = " + j7 + " AND topic_id = " + j6, new Object[0]);
                     } else {
-                        SQLiteDatabase sQLiteDatabase2 = dy6Var.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase2 = rx6Var.getMessagesStorage().b;
                         Locale locale2 = Locale.US;
                         queryFinalized = sQLiteDatabase2.queryFinalized("SELECT type, count, old FROM media_counts_v2 WHERE uid = " + j7, new Object[0]);
                     }
@@ -119,12 +119,12 @@ public final /* synthetic */ class t40 implements Runnable {
                         }
                     }
                     queryFinalized.dispose();
-                    if (!gi3.B(j7)) {
+                    if (!fi3.B(j7)) {
                         TLRPC.TL_messages_getSearchCounters tL_messages_getSearchCounters = new TLRPC.TL_messages_getSearchCounters();
-                        tL_messages_getSearchCounters.peer = dy6Var.getMessagesController().j1(j7);
+                        tL_messages_getSearchCounters.peer = rx6Var.getMessagesController().j1(j7);
                         if (j6 != 0) {
-                            if (j7 == dy6Var.getUserConfig().e()) {
-                                tL_messages_getSearchCounters.saved_peer_id = dy6Var.getMessagesController().j1(j6);
+                            if (j7 == rx6Var.getUserConfig().e()) {
+                                tL_messages_getSearchCounters.saved_peer_id = rx6Var.getMessagesController().j1(j6);
                                 tL_messages_getSearchCounters.flags |= 4;
                             } else {
                                 tL_messages_getSearchCounters.top_msg_id = (int) j6;
@@ -201,22 +201,22 @@ public final /* synthetic */ class t40 implements Runnable {
                             j = j7;
                             j2 = j6;
                         } else {
-                            ConnectionsManager connectionsManager = dy6Var.getConnectionsManager();
-                            iv6 iv6Var = new iv6(dy6Var, iArr, j7, j6, (byte) 0);
-                            dy6Var = dy6Var;
+                            ConnectionsManager connectionsManager = rx6Var.getConnectionsManager();
+                            wu6 wu6Var = new wu6(rx6Var, iArr, j7, j6, (byte) 0);
+                            rx6Var = rx6Var;
                             j = j7;
                             j2 = j6;
-                            dy6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(tL_messages_getSearchCounters, iv6Var), i5);
+                            rx6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(tL_messages_getSearchCounters, wu6Var), i5);
                         }
-                        if (!z || dy6Var.getConnectionsManager().getConnectionState() != 3) {
-                            bm.f3(new hv6(dy6Var, j, j2, iArr2, (byte) 1));
+                        if (!z || rx6Var.getConnectionsManager().getConnectionState() != 3) {
+                            am.f3(new vu6(rx6Var, j, j2, iArr2, (byte) 1));
                             break;
                         }
                     } else {
                         int i10 = 0;
                         while (i10 < 9) {
                             if (iArr[i10] == -1) {
-                                SQLiteDatabase sQLiteDatabase3 = dy6Var.getMessagesStorage().b;
+                                SQLiteDatabase sQLiteDatabase3 = rx6Var.getMessagesStorage().b;
                                 Locale locale3 = Locale.US;
                                 SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT COUNT(mid) FROM media_v4 WHERE uid = " + j7 + " AND type = " + i10 + " LIMIT 1", new Object[0]);
                                 if (queryFinalized2.next()) {
@@ -227,7 +227,7 @@ public final /* synthetic */ class t40 implements Runnable {
                                 queryFinalized2.dispose();
                                 j3 = j6;
                                 long j8 = j7;
-                                dy6Var.L1(i10, iArr[i10], j8, j3);
+                                rx6Var.L1(i10, iArr[i10], j8, j3);
                                 j7 = j8;
                             } else {
                                 j3 = j6;
@@ -235,24 +235,24 @@ public final /* synthetic */ class t40 implements Runnable {
                             i10++;
                             j6 = j3;
                         }
-                        bm.f3(new hv6(dy6Var, j7, j6, iArr, (byte) 0));
+                        am.f3(new vu6(rx6Var, j7, j6, iArr, (byte) 0));
                         break;
                     }
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
                 break;
             case 4:
-                ((xi7) obj).o0(this.c, this.b, this.d);
+                ((li7) obj).o0(this.c, this.b, this.d);
                 break;
             default:
-                f7c f7cVar = (f7c) obj;
+                z6c z6cVar = (z6c) obj;
                 long j9 = -j5;
-                TLRPC.TL_forumTopic f = f7cVar.f(j9, j4);
+                TLRPC.TL_forumTopic f = z6cVar.f(j9, j4);
                 if (f != null) {
                     f.unread_mentions_count = i5;
-                    f7cVar.y(j9, true);
+                    z6cVar.y(j9, true);
                     break;
                 }
                 break;

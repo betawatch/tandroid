@@ -1,90 +1,88 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qxd extends dff {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public abstract class qxd implements n0e {
+    public static final Object d = new Object();
+    public static final a86 e = new a86(i2e.class, (byte) 3);
+    public static final boolean f;
+    public static final vef h;
+    public volatile Object a;
+    public volatile cxd b;
+    public volatile kxd c;
 
     static {
-        Unsafe unsafe;
+        boolean z;
+        vef ixdVar;
+        Throwable th;
+        Throwable th2;
         try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
             try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+                ixdVar = new jxd();
+            } catch (Error | Exception e2) {
+                try {
+                    ixdVar = new hxd();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    ixdVar = new ixd();
+                }
+                th = th3;
+                th2 = e2;
             }
+        } else {
             try {
-                c = unsafe.objectFieldOffset(xxd.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(xxd.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(xxd.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(rxd.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(rxd.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                bqb.f(e2);
+                ixdVar = new hxd();
+            } catch (NoClassDefFoundError unused2) {
+                ixdVar = new ixd();
             }
-        } catch (PrivilegedActionException e3) {
-            ffc.g("Could not initialize intrinsics", e3.getCause());
+        }
+        th = null;
+        th2 = null;
+        h = ixdVar;
+        if (th != null) {
+            a86 a86Var = e;
+            Logger c = a86Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            a86Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 
-    @Override // dff
-    public final jxd a(p2e p2eVar) {
-        jxd jxdVar;
-        jxd jxdVar2 = jxd.d;
-        do {
-            jxdVar = p2eVar.b;
-            if (jxdVar2 == jxdVar) {
-                break;
+    public final void a(kxd kxdVar) {
+        kxdVar.a = null;
+        while (true) {
+            kxd kxdVar2 = this.c;
+            if (kxdVar2 != kxd.c) {
+                kxd kxdVar3 = null;
+                while (kxdVar2 != null) {
+                    kxd kxdVar4 = kxdVar2.b;
+                    if (kxdVar2.a != null) {
+                        kxdVar3 = kxdVar2;
+                    } else if (kxdVar3 != null) {
+                        kxdVar3.b = kxdVar4;
+                        if (kxdVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, kxdVar2, kxdVar4)) {
+                    }
+                    kxdVar2 = kxdVar4;
+                }
+                return;
             }
-        } while (!e(p2eVar, jxdVar, jxdVar2));
-        return jxdVar;
+            return;
+        }
     }
 
-    @Override // dff
-    public final rxd b(p2e p2eVar) {
-        rxd rxdVar;
-        rxd rxdVar2 = rxd.c;
-        do {
-            rxdVar = p2eVar.c;
-            if (rxdVar2 == rxdVar) {
-                break;
-            }
-        } while (!g(p2eVar, rxdVar, rxdVar2));
-        return rxdVar;
-    }
-
-    @Override // dff
-    public final void c(rxd rxdVar, rxd rxdVar2) {
-        a.putObject(rxdVar, f, rxdVar2);
-    }
-
-    @Override // dff
-    public final void d(rxd rxdVar, Thread thread) {
-        a.putObject(rxdVar, e, thread);
-    }
-
-    @Override // dff
-    public final boolean e(p2e p2eVar, jxd jxdVar, jxd jxdVar2) {
-        return fff.a(a, p2eVar, b, jxdVar, jxdVar2);
-    }
-
-    @Override // dff
-    public final boolean f(xxd xxdVar, Object obj, Object obj2) {
-        return fff.a(a, xxdVar, d, obj, obj2);
-    }
-
-    @Override // dff
-    public final boolean g(xxd xxdVar, rxd rxdVar, rxd rxdVar2) {
-        return fff.a(a, xxdVar, c, rxdVar, rxdVar2);
-    }
+    public abstract Throwable d();
 }

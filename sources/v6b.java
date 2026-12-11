@@ -1,31 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class v6b extends ClickableSpan {
-    public final /* synthetic */ vy0[] a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
+public final class v6b extends u11 {
+    public final /* synthetic */ l61 d;
 
-    public v6b(vy0[] vy0VarArr, Context context, boolean z) {
-        this.a = vy0VarArr;
-        this.b = context;
-        this.c = z;
+    public v6b(l61 l61Var) {
+        this.d = l61Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        v11.u(this.b, kh6.M0(this.c ? 2131744517 : 2131744514, null));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // u11
+    public final void b() {
+        this.d.setLoading(false);
     }
 }

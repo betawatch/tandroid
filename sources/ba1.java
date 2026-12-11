@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ba1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class ba1 implements ValueAnimator.AnimatorUpdateLi
         switch (b) {
             case 0:
                 FrameLayout frameLayout = (FrameLayout) view;
-                ic6 ic6Var = (ic6) obj2;
+                hc6 hc6Var = (hc6) obj2;
                 String str = (String) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
@@ -43,21 +43,21 @@ public final /* synthetic */ class ba1 implements ValueAnimator.AnimatorUpdateLi
                 frameLayout.setScaleY(abs);
                 if (floatValue >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
-                    ic6Var.setText(str);
+                    hc6Var.setText(str);
                     break;
                 }
                 break;
             default:
                 ImageView imageView = (ImageView) view;
                 boolean[] zArr = (boolean[]) obj2;
-                iwb iwbVar = (iwb) obj;
+                ewb ewbVar = (ewb) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
                 imageView.setScaleX(abs2);
                 imageView.setScaleY(abs2);
                 if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
-                    lxb.s(imageView, zArr[0] ? nwb.Di : nwb.z6, iwbVar, PorterDuff.Mode.SRC_IN);
+                    hxb.s(imageView, zArr[0] ? jwb.Di : jwb.z6, ewbVar, PorterDuff.Mode.SRC_IN);
                     imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
                     break;
                 }

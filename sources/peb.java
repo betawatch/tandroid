@@ -1,53 +1,94 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class peb implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qeb b;
+public final class peb extends View {
+    public final String a;
+    public final String b;
+    public final z99 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public /* synthetic */ peb(qeb qebVar, byte b) {
-        this.a = b;
-        this.b = qebVar;
+    public peb(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        z99 z99Var = new z99(i, am.M(36.0f), am.M(36.0f), true, null);
+        this.c = z99Var;
+        z99Var.G(1);
+        z99Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(am.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        qeb qebVar = this.b;
-        switch (b) {
-            case 0:
-                pgb pgbVar = qebVar.c;
-                pgbVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = pgbVar.c0;
-                int i = xi7.w5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                qebVar.c(tL_inputFileStoryDocument);
-                break;
-            default:
-                gnc gncVar = (gnc) obj;
-                qebVar.G = gncVar;
-                qebVar.F.r0 = gncVar;
-                qebVar.E = gncVar.r / 1000;
-                if (!gncVar.b()) {
-                    if (new File(qebVar.F.r0.o).renameTo(new File(qebVar.e))) {
-                        hf4.H(qebVar.N.a).j0(false, 33554432, qebVar.e, false);
-                        break;
-                    }
-                } else {
-                    MediaController.z().j0(qebVar.F, false, false, false);
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int M = am.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((am.M(8.0f) * this.n) + am.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        z99 z99Var = this.c;
+        z99Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        z99Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * am.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, am.O(12.0f), am.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
+        canvas.drawText(this.a, am.O(80.0f), (getMeasuredHeight() / 2.0f) - am.O(4.0f), this.e);
+        canvas.drawText(this.b, am.O(80.0f), am.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = am.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = am.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

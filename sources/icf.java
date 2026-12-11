@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class icf implements sy7 {
-    public static final icf a = new icf();
-
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class icf {
+    public static int a(int i) {
+        if (i == 1) {
+            return 0;
         }
-        throw null;
+        if (i == 2) {
+            return 1;
+        }
+        if (i == 4) {
+            return 2;
+        }
+        if (i == 8) {
+            return 3;
+        }
+        if (i == 16) {
+            return 4;
+        }
+        if (i == 32) {
+            return 5;
+        }
+        if (i == 64) {
+            return 6;
+        }
+        if (i == 128) {
+            return 7;
+        }
+        if (i == 256) {
+            return 8;
+        }
+        if (i == 512) {
+            return 9;
+        }
+        ih6.i(gp9.k(i, "type needs to be >= FIRST and <= LAST, type="));
+        return 0;
     }
 }

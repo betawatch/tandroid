@@ -1,37 +1,51 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.util.Range;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dnc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public enc b;
-    public byte c;
+public final class dnc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public dnc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (TextUtils.isEmpty(this.a)) {
-            return;
+    public final void a(long j, long j2) {
+        double doubleValue;
+        g5f.f(j != -9223372036854775807L);
+        g5f.f(j2 != -9223372036854775807L);
+        long j3 = this.a;
+        if (j3 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j3) {
+                doubleValue = (j2 - r4) / (j - j3);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
         }
-        outputSerializedData.writeString(this.a);
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        g5f.f(f > 0.0f);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

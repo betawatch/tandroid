@@ -1,16 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wzb implements xp4 {
-    public final Throwable a;
-
-    public wzb(Throwable th) {
-        this.a = th;
-    }
-
-    @Override // xp4
-    public final Object c(Object obj, gz2 gz2Var) {
-        throw this.a;
+public final class wzb {
+    public final v26 serializer() {
+        return vzb.a;
     }
 }

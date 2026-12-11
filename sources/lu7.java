@@ -1,25 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lu7 implements or3, vi2 {
-    public static final lu7 a = new lu7();
-
-    @Override // vi2
-    public final boolean a(Throwable th) {
-        return false;
-    }
-
-    @Override // vi2
-    public final v06 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
-    }
-
-    @Override // or3
-    public final void dispose() {
-    }
+public final class lu7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

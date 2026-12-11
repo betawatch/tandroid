@@ -1,39 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xm3 implements ValueAnimator.AnimatorUpdateListener {
+public final class xm3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zm3 b;
+    public final /* synthetic */ ym3 b;
 
-    public /* synthetic */ xm3(zm3 zm3Var, byte b) {
+    public /* synthetic */ xm3(ym3 ym3Var, byte b) {
         this.a = b;
-        this.b = zm3Var;
+        this.b = ym3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        zm3 zm3Var = this.b;
+        ym3 ym3Var = this.b;
         switch (b) {
             case 0:
-                zm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zm3Var.requestLayout();
-                vv2 vv2Var = zm3Var.c;
-                if (vv2Var != null) {
-                    vv2Var.accept(Float.valueOf(zm3Var.a));
+                Runnable runnable = ym3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == ym3Var.e) {
+                    ym3Var.e = null;
                     break;
                 }
                 break;
             default:
-                zm3Var.getClass();
-                zm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zm3Var.requestLayout();
-                vv2 vv2Var2 = zm3Var.c;
-                if (vv2Var2 != null) {
-                    vv2Var2.accept(Float.valueOf(zm3Var.a));
+                Runnable runnable2 = ym3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == ym3Var.e) {
+                    ym3Var.e = null;
                     break;
                 }
                 break;

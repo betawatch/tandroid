@@ -1,77 +1,100 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class z8b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+public final /* synthetic */ class z8b implements oe9, za4 {
+    public final /* synthetic */ cab a;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
+    public /* synthetic */ z8b(cab cabVar) {
+        this.a = cabVar;
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        CharSequence charSequence2 = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
-                if (indexOf > 0) {
-                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
-                }
-                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
+    @Override // oe9
+    public final boolean d(int i, View view) {
+        final cab cabVar = this.a;
+        ce[] ceVarArr = cabVar.h0;
+        h9b h9bVar = cabVar.X;
+        int i2 = h9bVar.J;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > h9bVar.K) {
+            int i3 = h9bVar.V;
+            if (i >= i3 && i <= h9bVar.W) {
+                ((v9b) cabVar.R.get(i - i3)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
+            }
+            int i4 = h9bVar.S;
+            if (i >= i4 && i <= h9bVar.T) {
+                ((v9b) cabVar.P.get(i - i4)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
+            }
+            int i5 = h9bVar.Y;
+            if (i >= i5 && i <= h9bVar.Z) {
+                ((v9b) cabVar.Q.get(i - i5)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
             }
         } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
+            final ca7 ca7Var = ((z9b) cabVar.z0.get(i - i2)).b;
+            if (!ca7Var.x4()) {
+                uz5 K = uz5.K(cabVar, view);
+                K.b(R.drawable.msg_stats, jh6.M0(2131743120, null), new Runnable() { // from class: y8b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        ca7 ca7Var2 = ca7Var;
+                        cab cabVar2 = cabVar;
+                        switch (b3) {
+                            case 0:
+                                cabVar2.presentFragment(new nc7(ca7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", cabVar2.b);
+                                bundle.putInt("message_id", ca7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                cabVar2.presentFragment(new hw1(bundle), false);
+                                break;
+                        }
                     }
-                    if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, jh6.M0(2131743121, null), new Runnable() { // from class: y8b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ca7 ca7Var2 = ca7Var;
+                        cab cabVar2 = cabVar;
+                        switch (b3) {
+                            case 0:
+                                cabVar2.presentFragment(new nc7(ca7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", cabVar2.b);
+                                bundle.putInt("message_id", ca7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                cabVar2.presentFragment(new hw1(bundle), false);
+                                break;
+                        }
                     }
-                    i4++;
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
-                if (lineWidth < i2 - bm.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder.append((CharSequence) "…");
-                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
+                }, false);
+                K.Z(cabVar.T.a1(view, false));
+                K.c0();
+                return true;
             }
         }
-        mf4.g(e, z2);
-        return null;
+        return false;
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override // za4
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        this.a.u0();
+    }
+
+    @Override // za4
+    public final void I(float f, int i) {
     }
 }

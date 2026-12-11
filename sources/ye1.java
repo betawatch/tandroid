@@ -1,34 +1,18 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import com.google.android.gms.cast.MediaError;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ye1 implements le8 {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ye1(byte b) {
-        this.a = b;
+public final class ye1 extends oh9 {
+    @Override // oh9
+    public final void b(MediaError mediaError) {
+        lf4.d("Chromecast Media Error: " + mediaError);
     }
 
-    @Override // le8
-    public final void a(Status status) {
-        switch (this.a) {
-            case 0:
-                fp.b.decrementAndGet();
-                break;
-            case 1:
-                fp.b.decrementAndGet();
-                break;
-            case 2:
-                fp.b.decrementAndGet();
-                break;
-            case 3:
-                fp.b.decrementAndGet();
-                break;
-            default:
-                fp.b.decrementAndGet();
-                break;
-        }
+    @Override // oh9
+    public final void g() {
+        lf4.b("onStatusUpdated");
+        fp.E();
     }
 }

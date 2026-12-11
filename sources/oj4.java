@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class oj4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -12,9 +12,9 @@ public final class oj4 extends AnimatorListenerAdapter {
     public final /* synthetic */ int c;
     public final /* synthetic */ View d;
 
-    public oj4(m8b m8bVar, float f, int i) {
+    public oj4(h8b h8bVar, float f, int i) {
         this.a = (byte) 1;
-        this.d = m8bVar;
+        this.d = h8bVar;
         this.b = f;
         this.c = i;
     }
@@ -33,15 +33,15 @@ public final class oj4 extends AnimatorListenerAdapter {
                 pj4Var.invalidate();
                 break;
             case 1:
-                m8b m8bVar = (m8b) view;
-                m8bVar.d0 = f;
-                if (m8bVar.getValue() != i) {
-                    m8bVar.e(m8bVar.getValue());
+                h8b h8bVar = (h8b) view;
+                h8bVar.d0 = f;
+                if (h8bVar.getValue() != i) {
+                    h8bVar.e(h8bVar.getValue());
                 }
-                m8bVar.invalidate();
+                h8bVar.invalidate();
                 break;
             default:
-                ((k6d) view).c(i, f, false);
+                ((a6d) view).c(i, f, false);
                 break;
         }
     }

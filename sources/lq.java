@@ -13,34 +13,34 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.MultiAutoCompleteTextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lq extends MultiAutoCompleteTextView implements o1c {
+public final class lq extends MultiAutoCompleteTextView implements i1c {
     public static final int[] d = {R.attr.popupBackground};
-    public final cy4 a;
+    public final ay4 a;
     public final or b;
-    public final i37 c;
+    public final w27 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public lq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        m1c.a(context);
-        qzb.a(getContext(), this);
-        kv9 v = kv9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        g1c.a(context);
+        lzb.a(getContext(), this);
+        op9 v = op9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.n(0));
+            setDropDownBackgroundDrawable(v.m(0));
         }
         v.y();
-        cy4 cy4Var = new cy4(this);
-        this.a = cy4Var;
-        cy4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        ay4 ay4Var = new ay4(this);
+        this.a = ay4Var;
+        ay4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         or orVar = new or(this);
         this.b = orVar;
         orVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         orVar.b();
-        i37 i37Var = new i37(this, (byte) 4);
-        this.c = i37Var;
-        i37Var.I(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        w27 w27Var = new w27(this, (byte) 4);
+        this.c = w27Var;
+        w27Var.F(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -49,9 +49,9 @@ public final class lq extends MultiAutoCompleteTextView implements o1c {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener G = i37Var.G(keyListener);
-        if (G != keyListener) {
-            super.setKeyListener(G);
+        KeyListener B = w27Var.B(keyListener);
+        if (B != keyListener) {
+            super.setKeyListener(B);
             setRawInputType(inputType);
             setFocusable(isFocusable);
             setClickable(isClickable);
@@ -62,9 +62,9 @@ public final class lq extends MultiAutoCompleteTextView implements o1c {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.b();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.b();
         }
         or orVar = this.b;
         if (orVar != null) {
@@ -73,17 +73,17 @@ public final class lq extends MultiAutoCompleteTextView implements o1c {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            return cy4Var.f();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            return ay4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            return cy4Var.g();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            return ay4Var.g();
         }
         return null;
     }
@@ -99,25 +99,25 @@ public final class lq extends MultiAutoCompleteTextView implements o1c {
     @Override // android.widget.TextView, android.view.View
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        h0e.a(editorInfo, onCreateInputConnection, this);
-        return this.c.J(onCreateInputConnection, editorInfo);
+        a0e.a(editorInfo, onCreateInputConnection, this);
+        return this.c.G(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.i();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.j(i);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.j(i);
         }
     }
 
@@ -141,40 +141,40 @@ public final class lq extends MultiAutoCompleteTextView implements o1c {
 
     @Override // android.widget.AutoCompleteTextView
     public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(i0e.a(getContext(), i));
+        setDropDownBackgroundDrawable(b0e.a(getContext(), i));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
-        this.c.Q(z);
+        this.c.P(z);
     }
 
     @Override // android.widget.TextView
     public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.G(keyListener));
+        super.setKeyListener(this.c.B(keyListener));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.p(colorStateList);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.q(mode);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.q(mode);
         }
     }
 
-    @Override // o1c
+    @Override // i1c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         or orVar = this.b;
         orVar.l(colorStateList);
         orVar.b();
     }
 
-    @Override // o1c
+    @Override // i1c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         or orVar = this.b;
         orVar.m(mode);

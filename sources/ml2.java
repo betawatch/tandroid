@@ -2,30 +2,30 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ml2 extends ocd {
+public final class ml2 extends gcd {
     public final ArrayList l;
-    public final n0c m;
-    public final ny6 n;
+    public final i0c m;
+    public final by6 n;
     public kl2 o;
     public ll2 p;
     public long q;
     public long r;
 
-    public ml2(oy oyVar) {
-        super((ai0) oyVar.c);
-        this.n = new ny6((my6) oyVar.d);
+    public ml2(ny nyVar) {
+        super((bi0) nyVar.c);
+        this.n = new by6((ay6) nyVar.d);
         this.l = new ArrayList();
-        this.m = new n0c();
+        this.m = new i0c();
     }
 
-    @Override // ocd
-    public final void A(o0c o0cVar) {
+    @Override // gcd
+    public final void A(j0c j0cVar) {
         if (this.p != null) {
             return;
         }
-        C(o0cVar);
+        C(j0cVar);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
@@ -34,24 +34,24 @@ public final class ml2 extends ocd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void C(o0c o0cVar) {
+    public final void C(j0c j0cVar) {
         long j;
         long j2;
         long j3;
         int size;
         int i;
-        n0c n0cVar = this.m;
-        o0cVar.n(0, n0cVar);
-        long j4 = n0cVar.o;
+        i0c i0cVar = this.m;
+        j0cVar.n(0, i0cVar);
+        long j4 = i0cVar.o;
         ArrayList arrayList = this.l;
         boolean isEmpty = arrayList.isEmpty();
-        ny6 ny6Var = this.n;
+        by6 by6Var = this.n;
         long j5 = Long.MIN_VALUE;
-        if (isEmpty || this.o == null || ny6Var.e) {
-            j = ny6Var.b;
-            long j6 = ny6Var.d;
-            if (ny6Var.f) {
-                long j7 = n0cVar.k;
+        if (isEmpty || this.o == null || by6Var.e) {
+            j = by6Var.b;
+            long j6 = by6Var.d;
+            if (by6Var.f) {
+                long j7 = i0cVar.k;
                 j += j7;
                 if (j6 != Long.MIN_VALUE) {
                     j3 = j7 + j6;
@@ -85,7 +85,7 @@ public final class ml2 extends ocd {
             }
         }
         try {
-            kl2 kl2Var = new kl2(o0cVar, j, j5, ny6Var.h);
+            kl2 kl2Var = new kl2(j0cVar, j, j5, by6Var.h);
             this.o = kl2Var;
             n(kl2Var);
         } catch (ll2 e) {
@@ -96,20 +96,20 @@ public final class ml2 extends ocd {
         }
     }
 
-    @Override // ocd, ai0
-    public final boolean a(yy6 yy6Var) {
-        ai0 ai0Var = this.k;
-        return ai0Var.a(yy6Var) && ai0Var.i().e.equals(yy6Var.e);
+    @Override // gcd, bi0
+    public final boolean a(my6 my6Var) {
+        bi0 bi0Var = this.k;
+        return bi0Var.a(my6Var) && bi0Var.i().e.equals(my6Var.e);
     }
 
-    @Override // ai0
-    public final qz6 c(n57 n57Var, j37 j37Var, long j) {
-        jl2 jl2Var = new jl2(this.k.c(n57Var, j37Var, j), !this.n.g, this.q, this.r, 0);
+    @Override // bi0
+    public final ez6 c(b57 b57Var, x27 x27Var, long j) {
+        jl2 jl2Var = new jl2(this.k.c(b57Var, x27Var, j), !this.n.g, this.q, this.r, 0);
         this.l.add(jl2Var);
         return jl2Var;
     }
 
-    @Override // ht2, ai0
+    @Override // gt2, bi0
     public final void k() {
         ll2 ll2Var = this.p;
         if (ll2Var != null) {
@@ -118,11 +118,11 @@ public final class ml2 extends ocd {
         super.k();
     }
 
-    @Override // ai0
-    public final void o(qz6 qz6Var) {
+    @Override // bi0
+    public final void o(ez6 ez6Var) {
         ArrayList arrayList = this.l;
-        p5f.p(arrayList.remove(qz6Var));
-        this.k.o(((jl2) qz6Var).a);
+        g5f.p(arrayList.remove(ez6Var));
+        this.k.o(((jl2) ez6Var).a);
         if (!arrayList.isEmpty() || this.n.e) {
             return;
         }
@@ -131,7 +131,7 @@ public final class ml2 extends ocd {
         C(kl2Var.e);
     }
 
-    @Override // ht2, ai0
+    @Override // gt2, bi0
     public final void q() {
         super.q();
         this.p = null;

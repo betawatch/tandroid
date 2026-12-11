@@ -1,34 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d62 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l62 b;
-    public final /* synthetic */ kp5 c;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ d62(l62 l62Var, kp5 kp5Var, byte b) {
-        this.a = b;
-        this.b = l62Var;
-        this.c = kp5Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class d62 extends qa6 {
+    public final /* synthetic */ d42 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d62(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kp5 kp5Var = this.c;
-        l62 l62Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ((ao2) kp5Var).y();
-                } catch (Exception unused) {
-                }
-                bm.f3(new d62(l62Var, kp5Var, (byte) 1));
-                break;
-            default:
-                l62Var.i0(kp5Var);
-                break;
-        }
+    @Override // qa6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        i62 i62Var = (i62) this.r.V;
+        return k - (i62Var.g0.getPaddingTop() - (i62Var.I0 - i62Var.H0));
+    }
+
+    @Override // qa6
+    public final int m(int i) {
+        return super.m(i) << 2;
     }
 }

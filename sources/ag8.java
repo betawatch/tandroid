@@ -1,89 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ag8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public mt5 c;
-    public zf8 d;
-    public boolean e;
+public final class ag8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
     public boolean f;
+    public int h;
+    public byte n;
+    public zf8 r;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(kh6.M0(2131751656, null));
-        this.actionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 19));
-        this.actionBar.x().h(1, R.drawable.ic_ab_done, bm.M(56.0f), kh6.M0(2131751312, null));
-        zf8 zf8Var = new zf8(this, context);
-        this.d = zf8Var;
-        this.fragmentView = zf8Var;
-        zf8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    public final void a(int i, boolean z) {
+        zf8 zf8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
+        } else {
+            byte b = this.n;
+            if (i > b) {
+                i = b;
+            }
+        }
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (!z || (zf8Var = this.r) == null) {
+            return;
+        }
+        zf8Var.k(((Integer) getTag()).intValue(), getProgress());
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+    public int getProgress() {
+        return (int) ((this.e * (this.n - r0)) + this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i = this.c;
+        int i2 = (measuredHeight - i) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+        float f2 = i / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - am.M(1.0f), getMeasuredWidth() - r9, am.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - am.M(1.0f), measuredWidth, am.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
+        } else {
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - am.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - am.M(1.0f), measuredWidth, am.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, am.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - am.M(1.0f), getMeasuredWidth() / 2, am.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
+        }
+        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (this.f) {
+                    this.f = false;
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2 && this.f) {
+                float f = (int) (x - this.d);
+                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
+                zf8 zf8Var = this.r;
+                if (zf8Var != null) {
+                    zf8Var.k(((Integer) getTag()).intValue(), getProgress());
+                }
+                invalidate();
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!nq1.u(string)) {
-                return false;
-            }
-            if (bm.R1()) {
-                max = bm.M(520.0f);
-            } else {
-                Point point = bm.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = vs5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
-        }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+    public void setDelegate(zf8 zf8Var) {
+        this.r = zf8Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

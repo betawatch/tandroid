@@ -1,56 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class m1b extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ iwb d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final class m1b extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d3b b;
 
-    public m1b(boolean[] zArr, int i, Context context, iwb iwbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = iwbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m1b(d3b d3bVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = d3bVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        d3b d3bVar = this.b;
+        switch (b) {
+            case 0:
+                if (d3bVar.W2.c(0)) {
+                    break;
+                }
+                break;
+            case 1:
+                if (d3bVar.W2.c(1)) {
+                    break;
+                }
+                break;
+            case 2:
+                if (d3bVar.W2.c(2)) {
+                    break;
+                }
+                break;
+            default:
+                if (d3bVar.W2.c(3)) {
+                    break;
+                }
+                break;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new u0b(fVar, str, (byte) 1));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

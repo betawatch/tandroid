@@ -1,32 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dv7 b;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-    public /* synthetic */ uu7(dv7 dv7Var, byte b) {
-        this.a = b;
-        this.b = dv7Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class uu7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dv7 dv7Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                dv7Var.c();
-                break;
-            case 1:
-                dv7Var.getClass();
-                dv7Var.i = new uu7(dv7Var, (byte) 2);
-                break;
-            default:
-                dv7Var.o();
-                break;
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
+    }
+
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

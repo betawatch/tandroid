@@ -1,121 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class lyc extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ozc b;
+public final class lyc implements TextWatcher {
+    public final /* synthetic */ String[] a;
+    public final /* synthetic */ xvc b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ kl0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lyc(ozc ozcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ozcVar;
+    public lyc(String[] strArr, xvc xvcVar, Runnable[] runnableArr, kl0 kl0Var) {
+        this.a = strArr;
+        this.b = xvcVar;
+        this.c = runnableArr;
+        this.d = kl0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchSetPressed(boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                super.dispatchSetPressed(z);
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        kl0 kl0Var = this.d;
+        am.r(kl0Var);
+        am.g3(kl0Var, 1000L);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int i;
-        switch (this.a) {
-            case 0:
-                ozc ozcVar = this.b;
-                if (ozcVar.v0) {
-                    za zaVar = ozcVar.a;
-                    i = -(zaVar != null ? zaVar.getPaddingTop() : 0);
-                } else {
-                    i = 0;
-                }
-                canvas.save();
-                int width = getWidth();
-                int height = getHeight();
-                za zaVar2 = ozcVar.a;
-                canvas.clipRect(0, i, width, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + height);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                if (getParent() instanceof ViewGroup) {
-                    ((ViewGroup) getParent()).setClipChildren(false);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                ozc ozcVar = this.b;
-                ts1 ts1Var = ozcVar.x0;
-                za zaVar = ozcVar.a;
-                int i5 = -(zaVar != null ? zaVar.getPaddingTop() : 0);
-                int i6 = i3 - i;
-                int i7 = i4 - i2;
-                za zaVar2 = ozcVar.a;
-                ts1Var.layout(0, i5, i6, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + i7);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ozc ozcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                ozcVar.h1(0);
-                ozcVar.h1(1);
-                ts1 ts1Var = ozcVar.x0;
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                za zaVar = ozcVar.a;
-                int paddingTop = (zaVar != null ? zaVar.getPaddingTop() : 0) + size2;
-                za zaVar2 = ozcVar.a;
-                ts1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(ozcVar.T.c(bm.M(4.0f))));
-                break;
-        }
-    }
-
-    private final void a(boolean z) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

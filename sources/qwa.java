@@ -1,195 +1,115 @@
 // default package
 
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qwa implements x30 {
-    public float b;
-    public float c;
-    public t30 d;
-    public t30 e;
-    public t30 f;
-    public t30 g;
-    public boolean h;
-    public pwa i;
-    public ByteBuffer j;
-    public ByteBuffer k;
-    public long l;
-    public long m;
-    public boolean n;
+public final class qwa {
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final pwa d;
 
-    @Override // x30
-    public final boolean a() {
-        if (this.n) {
-            pwa pwaVar = this.i;
-            if (pwaVar != null) {
-                p5f.p(pwaVar.k >= 0);
-                if (pwaVar.i.o() * pwaVar.k * pwaVar.b == 0) {
-                }
+    public qwa(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : q10.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        pwa pwaVar = new pwa(runnable);
+        this.d = pwaVar;
+        spatializer.addOnSpatializerStateChangedListener(new p50(handler, (byte) 0), pwaVar);
+    }
+
+    public final boolean a(x00 x00Var, sr4 sr4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
+        }
+        String str = sr4Var.t;
+        int i2 = sr4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
             }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // x30
-    public final ByteBuffer b() {
-        pwa pwaVar = this.i;
-        if (pwaVar != null) {
-            nwa nwaVar = pwaVar.i;
-            int i = pwaVar.b;
-            p5f.p(pwaVar.k >= 0);
-            int o = nwaVar.o() * pwaVar.k * i;
-            if (o > 0) {
-                if (this.j.capacity() < o) {
-                    this.j = ByteBuffer.allocateDirect(o).order(ByteOrder.nativeOrder());
-                } else {
-                    this.j.clear();
-                }
-                ByteBuffer byteBuffer = this.j;
-                p5f.p(pwaVar.k >= 0);
-                int min = Math.min(byteBuffer.remaining() / (nwaVar.o() * i), pwaVar.k);
-                nwaVar.b(min, byteBuffer);
-                pwaVar.k -= min;
-                System.arraycopy(nwaVar.h(), min * i, nwaVar.h(), 0, pwaVar.k * i);
-                this.j.flip();
-                this.m += o;
-                this.k = this.j;
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
             }
-        }
-        ByteBuffer byteBuffer2 = this.k;
-        this.k = x30.a;
-        return byteBuffer2;
-    }
-
-    @Override // x30
-    public final void c(v30 v30Var) {
-        if (isActive()) {
-            t30 t30Var = this.d;
-            this.f = t30Var;
-            t30 t30Var2 = this.e;
-            this.g = t30Var2;
-            if (this.h) {
-                this.i = new pwa(t30Var.a, t30Var.b, this.b, this.c, t30Var2.a, t30Var.c == 4);
-            } else {
-                pwa pwaVar = this.i;
-                if (pwaVar != null) {
-                    pwaVar.j = 0;
-                    pwaVar.k = 0;
-                    pwaVar.l = 0;
-                    pwaVar.m = 0;
-                    pwaVar.n = 0;
-                    pwaVar.o = 0;
-                    pwaVar.p = 0;
-                    pwaVar.q = 0.0d;
-                    pwaVar.i.flush();
-                }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
             }
+            i = i2;
         }
-        this.k = x30.a;
-        this.l = 0L;
-        this.m = 0L;
-        this.n = false;
+        int i3 = sr4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = nkc.t(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = sr4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(x00Var.b(), channelMask.build());
     }
 
-    @Override // x30
-    public final void d(ByteBuffer byteBuffer) {
-        if (byteBuffer.hasRemaining()) {
-            pwa pwaVar = this.i;
-            pwaVar.getClass();
-            this.l += byteBuffer.remaining();
-            int remaining = byteBuffer.remaining();
-            int i = pwaVar.b;
-            nwa nwaVar = pwaVar.i;
-            int o = remaining / (nwaVar.o() * i);
-            nwaVar.p(o);
-            nwaVar.a(remaining, byteBuffer);
-            pwaVar.j += o;
-            pwaVar.b();
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            zt5 zt5Var = bu5.b;
+            return dh9.e;
         }
+        if (Build.VERSION.SDK_INT < 36) {
+            return bu5.u(Integer.valueOf(ru7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
     }
 
-    @Override // x30
-    public final t30 e(t30 t30Var) {
-        int i = t30Var.c;
-        if (i != 2 && i != 4) {
-            throw new w30(t30Var);
-        }
-        int i2 = t30Var.a;
-        this.d = t30Var;
-        t30 t30Var2 = new t30(i2, t30Var.b, i);
-        this.e = t30Var2;
-        this.h = true;
-        return t30Var2;
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
     }
 
-    @Override // x30
-    public final void f() {
-        pwa pwaVar = this.i;
-        if (pwaVar != null) {
-            int i = pwaVar.j;
-            float f = pwaVar.c;
-            float f2 = pwaVar.d;
-            double d = f / f2;
-            int i2 = pwaVar.k + ((int) (((((((i - r7) / d) + pwaVar.o) + pwaVar.q) + pwaVar.l) / (pwaVar.e * f2)) + 0.5d));
-            pwaVar.q = 0.0d;
-            nwa nwaVar = pwaVar.i;
-            int i3 = pwaVar.h << 1;
-            nwaVar.p(i + i3);
-            nwaVar.c(i * pwaVar.b, i3);
-            pwaVar.j += i3;
-            pwaVar.b();
-            if (pwaVar.k > i2) {
-                pwaVar.k = Math.max(i2, 0);
-            }
-            pwaVar.j = 0;
-            pwaVar.o = 0;
-            pwaVar.l = 0;
-        }
-        this.n = true;
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
     }
 
-    @Override // x30
-    public final long g(long j) {
-        if (this.m < 1024) {
-            return (long) (j / this.b);
+    public final void e() {
+        pwa pwaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (pwaVar = this.d) == null || (handler = this.c) == null) {
+            return;
         }
-        long j2 = this.l;
-        this.i.getClass();
-        long o = j2 - (r2.i.o() * (r2.j * r2.b));
-        int i = this.g.a;
-        int i2 = this.f.a;
-        long j3 = this.m;
-        return i == i2 ? wkc.b0(j, j3, o, RoundingMode.DOWN) : wkc.b0(j, j3 * i2, o * i, RoundingMode.DOWN);
-    }
-
-    @Override // x30
-    public final boolean isActive() {
-        if (this.e.a != -1) {
-            return Math.abs(this.b - 1.0f) >= 1.0E-4f || Math.abs(this.c - 1.0f) >= 1.0E-4f || this.e.a != this.d.a;
-        }
-        return false;
-    }
-
-    @Override // x30
-    public final void reset() {
-        this.b = 1.0f;
-        this.c = 1.0f;
-        t30 t30Var = t30.e;
-        this.d = t30Var;
-        this.e = t30Var;
-        this.f = t30Var;
-        this.g = t30Var;
-        ByteBuffer byteBuffer = x30.a;
-        this.j = byteBuffer;
-        this.k = byteBuffer;
-        this.h = false;
-        this.i = null;
-        this.l = 0L;
-        this.m = 0L;
-        this.n = false;
+        spatializer.removeOnSpatializerStateChangedListener(pwaVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

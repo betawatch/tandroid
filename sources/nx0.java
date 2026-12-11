@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -27,25 +27,25 @@ public final /* synthetic */ class nx0 implements RequestDelegate {
         int i = this.b;
         switch (b) {
             case 0:
-                bm.f3(new ox0(i, b2));
+                am.f3(new ox0(i, b2));
                 break;
             case 1:
-                String str = LaunchActivity.C1;
-                bm.f3(new u66(tLObject, i, (byte) 1));
+                String str = LaunchActivity.D1;
+                am.f3(new p66(tLObject, i, b2));
                 break;
             case 2:
-                String str2 = LaunchActivity.C1;
-                bm.f3(new u66(tLObject, i, b2));
+                String str2 = LaunchActivity.D1;
+                am.f3(new p66(tLObject, i, (byte) 1));
                 break;
             case 3:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    qt7.a(i, (TL_feed.FeedSettings) tLObject);
+                    et7.a(i, (TL_feed.FeedSettings) tLObject);
                     break;
                 }
                 break;
             case 4:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    qt7.a(i, (TL_feed.FeedSettings) tLObject);
+                    et7.a(i, (TL_feed.FeedSettings) tLObject);
                     break;
                 }
                 break;
@@ -53,14 +53,14 @@ public final /* synthetic */ class nx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 break;
             case 6:
-                bm.f3(new u66(i, tLObject));
+                am.f3(new p66(i, tLObject));
                 break;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 break;
             case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    xi7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    li7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     break;
                 }
                 break;

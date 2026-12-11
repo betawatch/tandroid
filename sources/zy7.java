@@ -1,36 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zy7 extends c4 {
-    public static final Parcelable.Creator<zy7> CREATOR = new stf((byte) 3);
-    public final int a;
-    public final String b;
-    public final CommonWalletObject c;
+public final class zy7 implements w86, dc1 {
+    public final r86 a;
+    public final kt4 b;
+    public az7 c;
+    public final /* synthetic */ bz7 d;
 
-    public zy7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
-        this.a = i;
-        this.b = str2;
-        if (i >= 3) {
-            this.c = commonWalletObject;
-            return;
-        }
-        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-        commonWalletObject2.a = str;
-        this.c = commonWalletObject2;
+    public zy7(bz7 bz7Var, r86 r86Var, kt4 kt4Var) {
+        kt4Var.getClass();
+        this.d = bz7Var;
+        this.a = r86Var;
+        this.b = kt4Var;
+        r86Var.a(this);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.k(parcel, 4, this.c, i);
-        r7f.s(parcel, r);
+    @Override // w86
+    public final void b(z86 z86Var, p86 p86Var) {
+        if (p86Var == p86.ON_START) {
+            bz7 bz7Var = this.d;
+            jt jtVar = bz7Var.b;
+            kt4 kt4Var = this.b;
+            jtVar.addLast(kt4Var);
+            az7 az7Var = new az7(bz7Var, kt4Var);
+            kt4Var.b.add(az7Var);
+            bz7Var.c();
+            kt4Var.c = new n23(0, bz7Var, bz7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = az7Var;
+            return;
+        }
+        if (p86Var != p86.ON_STOP) {
+            if (p86Var == p86.ON_DESTROY) {
+                cancel();
+            }
+        } else {
+            az7 az7Var2 = this.c;
+            if (az7Var2 != null) {
+                az7Var2.cancel();
+            }
+        }
+    }
+
+    @Override // dc1
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        az7 az7Var = this.c;
+        if (az7Var != null) {
+            az7Var.cancel();
+        }
+        this.c = null;
     }
 }

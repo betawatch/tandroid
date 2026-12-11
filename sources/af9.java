@@ -1,138 +1,61 @@
 // default package
 
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class af9 extends vy4 {
-    public View a;
-    public final /* synthetic */ xz5 b;
+public abstract class af9 extends ye9 {
+    public boolean g3;
 
-    public af9(xz5 xz5Var) {
-        this.b = xz5Var;
-    }
-
-    @Override // vy4
-    public final boolean a() {
-        return ((hf9) this.b.b).X0 != null;
-    }
-
-    public final void b(View view, MotionEvent motionEvent) {
-        hf9 hf9Var = (hf9) this.b.b;
-        if (view != null) {
-            if (hf9Var.U0 == null && hf9Var.V0 == null) {
-                return;
-            }
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            hf9Var.r1(view, x, y, true);
-            int i = hf9Var.N1;
-            if (hf9Var.Q1 && i != -1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                ve9 ve9Var = hf9Var.U0;
-                if (ve9Var != null) {
-                    ve9Var.d(i, view);
-                } else {
-                    we9 we9Var = hf9Var.V0;
-                    if (we9Var != null) {
-                        we9Var.c(x - view.getX(), y - view.getY(), i, view);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ye9
+    public final void O0(Canvas canvas, RectF rectF, long j) {
+        super.O0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof ze9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    ebb ebbVar = (ebb) ((ze9) childAt);
+                    if (ebbVar.M) {
+                        ebbVar.b(canvas, this);
                     }
+                    canvas.restore();
                 }
             }
-            ze9 ze9Var = new ze9(this, view, i, x, y);
-            hf9Var.R1 = ze9Var;
-            bm.g3(ze9Var, ViewConfiguration.getPressedStateDuration());
-            nw4 nw4Var = hf9Var.d1;
-            if (nw4Var != null) {
-                bm.r(nw4Var);
-                hf9Var.d1 = null;
-                hf9Var.M1 = null;
-                hf9Var.O1 = false;
-                hf9Var.u1(view, motionEvent);
-            }
         }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        we9 we9Var;
-        hf9 hf9Var = (hf9) this.b.b;
-        View view = this.a;
-        if (view == null || (we9Var = hf9Var.V0) == null || !we9Var.p0(view)) {
-            return false;
-        }
-        hf9Var.V0.Q(this.a, motionEvent.getX(), motionEvent.getY());
-        this.a = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        int i;
-        hf9 hf9Var = (hf9) this.b.b;
-        View view = hf9Var.M1;
-        if (view == null || (i = hf9Var.N1) == -1) {
-            return;
-        }
-        xe9 xe9Var = hf9Var.W0;
-        if (xe9Var != null) {
-            if (xe9Var.d(i, view)) {
-                try {
-                    view.performHapticFeedback(0);
-                } catch (Exception unused) {
+    @Override // ye9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        this.g3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof ze9) {
+                ze9 ze9Var = (ze9) getChildAt(i);
+                canvas.save();
+                canvas.translate(ze9Var.getX(), ze9Var.getY());
+                ebb ebbVar = (ebb) ze9Var;
+                if (ebbVar.M) {
+                    ebbVar.b(canvas, this);
                 }
-                view.sendAccessibilityEvent(2);
-                return;
+                canvas.restore();
             }
-            return;
         }
-        ye9 ye9Var = hf9Var.X0;
-        if (ye9Var == null || !ye9Var.c(motionEvent.getX() - hf9Var.M1.getX(), motionEvent.getY() - hf9Var.M1.getY(), i, view)) {
-            return;
-        }
-        try {
-            view.performHapticFeedback(0);
-        } catch (Exception unused2) {
-        }
-        view.sendAccessibilityEvent(2);
-        hf9Var.Y0 = true;
+        super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        we9 we9Var;
-        View view = this.a;
-        if (view == null || (we9Var = ((hf9) this.b.b).V0) == null || !we9Var.p0(view)) {
-            return false;
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.g3) {
+            return;
         }
-        b(this.a, motionEvent);
-        this.a = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        hf9 hf9Var = (hf9) this.b.b;
-        View view = hf9Var.M1;
-        if (view != null) {
-            we9 we9Var = hf9Var.V0;
-            if (we9Var != null && we9Var.p0(view)) {
-                this.a = hf9Var.M1;
-                return false;
-            }
-            b(hf9Var.M1, motionEvent);
-        }
-        return false;
+        super.invalidate();
+        this.g3 = true;
     }
 }

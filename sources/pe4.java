@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class pe4 {
-    public long a;
+    public int a;
     public long b;
-
-    public pe4(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final String toString() {
-        return "Range{start=" + this.a + ", end=" + this.b + '}';
-    }
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

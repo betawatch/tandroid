@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzbn extends lob implements tv4 {
+final class zzbn extends hob implements rv4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -10,21 +10,21 @@ final class zzbn extends lob implements tv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbn(zzbo zzboVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzbn(zzbo zzboVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzd = zzboVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzbn zzbnVar = new zzbn(this.zzd, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzbn zzbnVar = new zzbn(this.zzd, dz2Var);
         zzbnVar.zze = obj;
         return zzbnVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbn) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzbn) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0049, code lost:
@@ -39,69 +39,69 @@ final class zzbn extends lob implements tv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         zzbo zzboVar;
-        vp7 vp7Var;
+        ip7 ip7Var;
         Object obj2;
         zzbp zzbpVar;
         zzhk zzhkVar2;
         int i = this.zzc;
-        whc whcVar = whc.a;
-        c03 c03Var = c03.a;
+        mhc mhcVar = mhc.a;
+        zz2 zz2Var = zz2.a;
         try {
             if (i == 0) {
-                f7f.b(obj);
+                w6f.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzboVar = this.zzd;
-                vp7Var = zzboVar.zzf;
+                ip7Var = zzboVar.zzf;
                 this.zze = zzhkVar;
-                this.zza = vp7Var;
+                this.zza = ip7Var;
                 this.zzb = zzboVar;
                 this.zzc = 1;
-                xp7 xp7Var = (xp7) vp7Var;
-                Object d = xp7Var.d(this);
-                obj2 = xp7Var;
+                kp7 kp7Var = (kp7) ip7Var;
+                Object d = kp7Var.d(this);
+                obj2 = kp7Var;
             } else {
                 if (i != 1) {
                     if (i != 2) {
-                        f7f.b(obj);
-                        return whcVar;
+                        w6f.b(obj);
+                        return mhcVar;
                     }
                     zzhkVar2 = (zzhk) this.zze;
-                    f7f.b(obj);
+                    w6f.b(obj);
                     this.zze = null;
                     this.zzc = 3;
-                    return ((zzhg) obj).zza(zzhkVar2, this) == c03Var ? whcVar : c03Var;
+                    return ((zzhg) obj).zza(zzhkVar2, this) == zz2Var ? mhcVar : zz2Var;
                 }
                 zzboVar = (zzbo) this.zzb;
-                Object obj3 = (vp7) this.zza;
+                Object obj3 = (ip7) this.zza;
                 zzhk zzhkVar3 = (zzhk) this.zze;
-                f7f.b(obj);
+                w6f.b(obj);
                 zzhkVar = zzhkVar3;
                 obj2 = obj3;
             }
             zzbpVar = zzboVar.zzc;
-            if (!hx5.a(zzbpVar, zzbp.zza)) {
-                return whcVar;
+            if (!fx5.a(zzbpVar, zzbp.zza)) {
+                return mhcVar;
             }
             zzboVar.zzc = zzbp.zzb;
-            ((xp7) obj2).f(null);
+            ((kp7) obj2).f(null);
             zzbo zzboVar2 = this.zzd;
-            zzboVar2.zza = t7e.a();
-            x3e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
+            zzboVar2.zza = m7e.a();
+            q3e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
             this.zze = zzhkVar;
             this.zza = null;
             this.zzb = null;
             this.zzc = 2;
             zzhg zzhgVar = new zzhg(new zzbj(zzboVar2, null));
-            if (zzhgVar != c03Var) {
+            if (zzhgVar != zz2Var) {
                 zzhkVar2 = zzhkVar;
                 obj = zzhgVar;
                 this.zze = null;
                 this.zzc = 3;
-                if (((zzhg) obj).zza(zzhkVar2, this) == c03Var) {
+                if (((zzhg) obj).zza(zzhkVar2, this) == zz2Var) {
                 }
             }
         } finally {
-            ((xp7) obj2).f(null);
+            ((kp7) obj2).f(null);
         }
     }
 }

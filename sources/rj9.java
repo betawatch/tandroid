@@ -1,26 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class rj9 extends lw3 {
-    public final /* synthetic */ sj9 F;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class rj9 {
+    public final sr4 a;
+    public final bu5 b;
+    public final long c;
+    public final List d;
+    public final la9 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rj9(sj9 sj9Var, Context context, iwb iwbVar) {
-        super(context, "", true, false, 1024, iwbVar);
-        this.F = sj9Var;
+    public rj9(sr4 sr4Var, bu5 bu5Var, e7a e7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        g5f.f(!bu5Var.isEmpty());
+        this.a = sr4Var;
+        this.b = bu5.q(bu5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = e7aVar.b(this);
+        long j = e7aVar.c;
+        long j2 = e7aVar.b;
+        String str = nkc.a;
+        this.c = nkc.b0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // lw3
-    public final void b(Editable editable) {
-        sj9 sj9Var = this.F;
-        l61 l61Var = sj9Var.s;
-        if (l61Var != null) {
-            l61Var.setEnabled(sj9Var.d.optional || !TextUtils.isEmpty(sj9Var.n.getText()));
-        }
+    public String a() {
+        return null;
+    }
+
+    public abstract q83 b();
+
+    public la9 c() {
+        return null;
     }
 }

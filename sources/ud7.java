@@ -1,169 +1,90 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ud7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xi7 b;
+    public final /* synthetic */ li7 b;
     public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ ud7(xi7 xi7Var, long j, byte b) {
+    public /* synthetic */ ud7(li7 li7Var, long j, int i, boolean z, int i2, int i3, byte b) {
         this.a = b;
-        this.b = xi7Var;
+        this.b = li7Var;
         this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
-    
-        if (r6 == null) goto L40;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v0, types: [xi7, zg0] */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        Throwable th;
-        SQLiteCursor sQLiteCursor;
-        byte b = this.a;
-        long j = this.c;
-        ?? r6 = this.b;
-        switch (b) {
+        boolean z;
+        int i;
+        switch (this.a) {
             case 0:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 1:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 2:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 3:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 4:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 5:
-                dv7.f(r6.currentAccount).k(dv7.J5, Long.valueOf(j));
-                return;
-            case 6:
-                r6.e3(0, j, true);
-                return;
-            case 7:
-                long j2 = -j;
-                r6.R0.delete(j2);
-                r6.s0.delete(j2);
-                r6.t0.e(j2);
-                r6.u0.delete(j2);
-                r6.v0.e(j2);
-                return;
-            case 8:
-                r6.getNotificationCenter().k(82, Long.valueOf(j));
-                return;
-            case 9:
-                long j3 = this.c;
-                xi7 xi7Var = this.b;
-                SQLiteCursor sQLiteCursor2 = null;
-                r1 = null;
-                r1 = null;
-                r1 = null;
-                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
-                try {
-                    try {
-                        sQLiteCursor = xi7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
-                        try {
-                            boolean next = sQLiteCursor.next();
-                            r6 = sQLiteCursor;
-                            if (next) {
-                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                                r6 = sQLiteCursor;
-                                if (byteBufferValue != null) {
-                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                    r6 = sQLiteCursor;
+                am.f3(new ud7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
+                break;
+            default:
+                li7 li7Var = this.b;
+                pw7 notificationsController = li7Var.getNotificationsController();
+                long j = this.c;
+                notificationsController.L(null, j, this.d, 0, this.e);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) li7Var.T.f(j);
+                if (dialog != null) {
+                    int i2 = dialog.unread_count;
+                    int i3 = this.f;
+                    if (i3 != 0) {
+                        int i4 = dialog.top_message;
+                        int i5 = this.h;
+                        if (i5 > i4) {
+                            int max = Math.max(i2 - i3, 0);
+                            dialog.unread_count = max;
+                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
+                                dialog.unread_count = i;
+                            }
+                            z = dialog.unread_mark;
+                            if (z) {
+                                dialog.unread_mark = false;
+                                li7Var.getMessagesStorage().I1(dialog.id, false);
+                            }
+                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
+                                li7Var.p2(j, 0L, null);
+                                if (li7Var.l0()) {
+                                    li7Var.i5(null);
+                                    li7Var.getNotificationCenter().k(3, new Object[0]);
                                 }
                             }
-                        } catch (Exception e) {
-                            e = e;
-                            mf4.g(e, true);
-                            r6 = sQLiteCursor;
-                            break;
+                            li7Var.getNotificationCenter().k(2, 256);
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        sQLiteCursor2 = r6;
-                        if (sQLiteCursor2 != null) {
-                            throw th;
-                        }
-                        sQLiteCursor2.dispose();
-                        throw th;
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (sQLiteCursor2 != null) {
+                    dialog.unread_count = 0;
+                    z = dialog.unread_mark;
+                    if (z) {
                     }
+                    if (i2 == 0) {
+                    }
+                    li7Var.p2(j, 0L, null);
+                    if (li7Var.l0()) {
+                    }
+                    li7Var.getNotificationCenter().k(2, 256);
                 }
-                r6.dispose();
-                bm.f3(new vv6((Object) xi7Var, (Object) messages_savedreactiontags, j3, (byte) 3));
-                return;
-            case 10:
-                r6.e3(0, j, true);
-                return;
-            case 11:
-                r6.n.remove(Long.valueOf(j));
-                return;
-            case 12:
-                r6.getNotificationCenter().k(28, Long.valueOf(j));
-                return;
-            case 13:
-                r6.getNotificationCenter().k(dv7.b4, Long.valueOf(j));
-                return;
-            case 14:
-                r6.e3(0, j, true);
-                return;
-            case 15:
-                bm.f3(new ud7(r6, j, (byte) 5));
-                return;
-            case 16:
-                r6.e3(0, j, true);
-                return;
-            case 17:
-                r6.getNotificationCenter().k(dv7.c5, Long.valueOf(j), 0L);
-                return;
-            case 18:
-                bm.f3(new ud7(r6, j, (byte) 23));
-                return;
-            case 19:
-                r6.e3(0, j, true);
-                return;
-            case 20:
-                r6.e3(0, j, true);
-                return;
-            case 21:
-                r6.e3(0, j, true);
-                return;
-            case 22:
-                r6.e3(0, j, true);
-                return;
-            default:
-                r6.getNotificationsController().N(j);
-                return;
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j, 0);
+                li7Var.getNotificationsController().J(longSparseIntArray);
+                break;
         }
     }
 }

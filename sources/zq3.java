@@ -1,50 +1,64 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import android.os.Message;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zq3 implements jac {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final /* synthetic */ class zq3 implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // jac
-    public final void b(z58 z58Var, int i, int i2) {
-        z58Var.O(i);
+    public /* synthetic */ zq3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // jac
-    public final int c(i93 i93Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = i93Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((dr3) obj).handleMessage(message);
+                return true;
+            case 1:
+                wd6 wd6Var = (wd6) obj;
+                ud6 ud6Var = wd6Var.c;
+                ud6Var.getClass();
+                Iterator it = wd6Var.d.iterator();
+                while (it.hasNext()) {
+                    vd6 vd6Var = (vd6) it.next();
+                    if (!vd6Var.d && vd6Var.c) {
+                        sn4 f = vd6Var.b.f();
+                        vd6Var.b = new w41();
+                        vd6Var.c = false;
+                        ud6Var.f(vd6Var.a, f);
+                    }
+                    gpb gpbVar = wd6Var.b;
+                    gpbVar.getClass();
+                    if (gpbVar.a.hasMessages(1)) {
+                        return true;
+                    }
+                }
+                return true;
+            default:
+                ya0 ya0Var = (ya0) obj;
+                int i = message.what;
+                if (i == 1) {
+                    ((dmb) ya0Var.g).a();
+                } else if (i == 2) {
+                    ((emb) ya0Var.h).a();
+                } else if (i == 3) {
+                    ((fmb) ya0Var.i).a();
+                } else {
+                    if (i != 4) {
+                        return false;
+                    }
+                    ((gmb) ya0Var.j).a();
+                }
+                return true;
         }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // jac
-    public final /* synthetic */ void e(int i, z58 z58Var) {
-        kwb.b(this, z58Var, i);
-    }
-
-    @Override // jac
-    public final int f(i93 i93Var, int i, boolean z) {
-        return c(i93Var, i, z);
-    }
-
-    @Override // jac
-    public final void d(long j) {
-    }
-
-    @Override // jac
-    public final void g(ur4 ur4Var) {
-    }
-
-    @Override // jac
-    public final void a(long j, int i, int i2, int i3, iac iacVar) {
     }
 }

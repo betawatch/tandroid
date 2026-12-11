@@ -5,7 +5,7 @@ import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l05 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -21,6 +21,7 @@ public final /* synthetic */ class l05 implements View.OnFocusChangeListener {
     @Override // android.view.View.OnFocusChangeListener
     public final void onFocusChange(View view, boolean z) {
         byte b = this.a;
+        byte b2 = 1;
         EditTextBoldCursor editTextBoldCursor = this.c;
         Object obj = this.b;
         switch (b) {
@@ -32,8 +33,7 @@ public final /* synthetic */ class l05 implements View.OnFocusChangeListener {
                 q05Var.m();
                 if (q05Var.B != z) {
                     q05Var.B = z;
-                    byte b2 = 0;
-                    q05Var.m.setPadding(0, 0, z ? bm.M(28.0f) : 0, 0);
+                    q05Var.m.setPadding(0, 0, z ? am.M(28.0f) : 0, 0);
                     q05Var.o.animate().cancel();
                     ImageView imageView = q05Var.o;
                     if (z) {
@@ -41,9 +41,9 @@ public final /* synthetic */ class l05 implements View.OnFocusChangeListener {
                         q05Var.o.setAlpha(0.0f);
                         q05Var.o.setScaleX(0.6f);
                         q05Var.o.setScaleY(0.6f);
-                        q05Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(t63.h).withEndAction(null).start();
+                        q05Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(r63.h).withEndAction(null).start();
                     } else {
-                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(t63.h).withEndAction(new i05(q05Var, b2)).start();
+                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(r63.h).withEndAction(new h05(q05Var, b2)).start();
                     }
                 }
                 q05Var.l();

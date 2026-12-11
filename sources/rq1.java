@@ -1,49 +1,44 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rq1 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ om b;
+public final class rq1 implements h80 {
+    public final /* synthetic */ hw1 a;
 
-    public /* synthetic */ rq1(om omVar, byte b) {
-        this.a = b;
-        this.b = omVar;
+    public rq1(hw1 hw1Var) {
+        this.a = hw1Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        om omVar = this.b;
-        switch (b) {
-            case 0:
-                omVar.a();
-                break;
-            case 1:
-                omVar.a();
-                break;
-            default:
-                omVar.a();
-                break;
+    @Override // h80
+    public final void dismiss() {
+        o8 o8Var = this.a.i9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        om omVar = this.b;
-        switch (b) {
-            case 0:
-                omVar.b();
-                break;
-            case 1:
-                omVar.b();
-                break;
-            default:
-                omVar.b();
-                break;
+    @Override // h80
+    public final void p(int i, int i2) {
+        hw1 hw1Var = this.a;
+        hw1Var.getMessagesController().W4(i, hw1Var.l6);
+        if (hw1Var.t8 == null && hw1Var.s8 == null) {
+            return;
         }
+        hw1Var.j6();
+        UndoView undoView = hw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        long j = hw1Var.l6;
+        TLRPC.User user = hw1Var.f;
+        TLRPC.UserFull userFull = hw1Var.t8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : hw1Var.s8.ttl_period), null, null);
+    }
+
+    @Override // h80
+    public final void v() {
     }
 }

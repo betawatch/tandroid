@@ -1,38 +1,44 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class y69 {
-    public static final y69 a;
-    public static final /* synthetic */ y69[] b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class y69 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final /* synthetic */ o79 c;
 
-    static {
-        y69 y69Var = new y69("DEFAULT", 0);
-        a = y69Var;
-        y69 y69Var2 = new y69("UNMETERED_ONLY", 1);
-        y69 y69Var3 = new y69("UNMETERED_OR_DAILY", 2);
-        y69 y69Var4 = new y69("FAST_IF_RADIO_AWAKE", 3);
-        y69 y69Var5 = new y69("NEVER", 4);
-        y69 y69Var6 = new y69("UNRECOGNIZED", 5);
-        b = new y69[]{y69Var, y69Var2, y69Var3, y69Var4, y69Var5, y69Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, y69Var);
-        sparseArray.put(1, y69Var2);
-        sparseArray.put(2, y69Var3);
-        sparseArray.put(3, y69Var4);
-        sparseArray.put(4, y69Var5);
-        sparseArray.put(-1, y69Var6);
-    }
-
-    public static y69 valueOf(String str) {
-        return (y69) Enum.valueOf(y69.class, str);
-    }
-
-    public static y69[] values() {
-        return (y69[]) b.clone();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y69(o79 o79Var, Context context) {
+        super(context);
+        this.c = o79Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(o79Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(am.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, b1f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(am.o());
+        textView2.setGravity(17);
+        textView2.setPadding(am.M(10.0f), 0, am.M(10.0f), 0);
+        textView2.setText(jh6.M0(2131743450, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(am.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new mt8(this, (byte) 9));
+        addView(textView2, b1f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

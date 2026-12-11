@@ -15,7 +15,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.a;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class dg5 extends FrameLayout {
     public float a;
@@ -23,7 +23,7 @@ public final class dg5 extends FrameLayout {
     public boolean c;
     public AnimatorSet d;
     public final cg5 e;
-    public final qo3 f;
+    public final po3 f;
     public final /* synthetic */ float h;
     public final /* synthetic */ fg5 n;
 
@@ -33,13 +33,13 @@ public final class dg5 extends FrameLayout {
         this.n = fg5Var;
         this.h = f;
         this.e = new cg5(this);
-        this.f = new qo3((byte) 15);
+        this.f = new po3((byte) 15);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        Point point = bm.q;
+        Point point = am.q;
         int i3 = point.x;
         fg5 fg5Var = this.n;
         if (i3 == fg5Var.K && fg5Var.L == point.y) {
@@ -57,9 +57,9 @@ public final class dg5 extends FrameLayout {
             fg5 fg5Var3 = this.n;
             float f = fg5Var3.M;
             float f2 = fg5Var3.N;
-            float f3 = -bm.M(36.0f);
-            fg5Var2.s.x = (int) bh4.A(point.x - (2.0f * f3), bm.M(105.0f), f, f3);
-            fg5Var2.s.y = (int) ((point.y - bm.M(105.0f)) * f2);
+            float f3 = -am.M(36.0f);
+            fg5Var2.s.x = (int) ah4.A(point.x - (2.0f * f3), am.M(105.0f), f, f3);
+            fg5Var2.s.y = (int) ((point.y - am.M(105.0f)) * f2);
             fg5Var2.i();
             dg5 dg5Var = fg5Var2.a;
             if (dg5Var.getParent() != null) {
@@ -107,7 +107,7 @@ public final class dg5 extends FrameLayout {
             this.a = rawX;
             this.b = rawY;
             System.currentTimeMillis();
-            bm.g3(this.e, 300L);
+            am.g3(this.e, 300L);
             fg5 fg5Var4 = this.n;
             WindowManager.LayoutParams layoutParams2 = fg5Var4.s;
             fg5Var4.Q = layoutParams2.x;
@@ -127,7 +127,7 @@ public final class dg5 extends FrameLayout {
                         if (parent != null) {
                             parent.requestDisallowInterceptTouchEvent(true);
                         }
-                        bm.r(this.e);
+                        am.r(this.e);
                         fg5 fg5Var5 = this.n;
                         fg5Var5.Y = true;
                         fg5Var5.g(true);
@@ -152,10 +152,10 @@ public final class dg5 extends FrameLayout {
                     float f6 = measuredWidth - measuredWidth2;
                     float f7 = measuredHeight - measuredHeight2;
                     float f8 = (f7 * f7) + (f6 * f6);
-                    if (f8 < bm.M(80.0f) * bm.M(80.0f)) {
+                    if (f8 < am.M(80.0f) * am.M(80.0f)) {
                         f = 0.0f;
                         this.n.W.setRemoveAngle((((measuredWidth <= measuredWidth2 || measuredHeight >= measuredHeight2) && (measuredWidth >= measuredWidth2 || measuredHeight >= measuredHeight2)) ? 90.0d : 270.0d) - Math.toDegrees(Math.atan(f6 / f7)));
-                        if (f8 < bm.M(50.0f) * bm.M(50.0f)) {
+                        if (f8 < am.M(50.0f) * am.M(50.0f)) {
                             z = true;
                         } else {
                             z = false;
@@ -170,10 +170,10 @@ public final class dg5 extends FrameLayout {
                                 }
                                 ValueAnimator ofFloat = ValueAnimator.ofFloat(fg5Var.d0, !z ? 1.0f : f);
                                 fg5Var.e0 = ofFloat;
-                                ofFloat.addUpdateListener(new gc4((Object) fg5Var, (byte) 19));
-                                fg5Var.e0.addListener(new si4((byte) 5, fg5Var, z));
+                                ofFloat.addUpdateListener(new wc4((Object) fg5Var, (byte) 17));
+                                fg5Var.e0.addListener(new ri4((byte) 5, fg5Var, z));
                                 fg5Var.e0.setDuration(250L);
-                                fg5Var.e0.setInterpolator(t63.f);
+                                fg5Var.e0.setInterpolator(r63.f);
                                 fg5Var.e0.start();
                             }
                             fg5Var2 = this.n;
@@ -210,10 +210,10 @@ public final class dg5 extends FrameLayout {
                         }
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(fg5Var.d0, !z ? 1.0f : f);
                         fg5Var.e0 = ofFloat2;
-                        ofFloat2.addUpdateListener(new gc4((Object) fg5Var, (byte) 19));
-                        fg5Var.e0.addListener(new si4((byte) 5, fg5Var, z));
+                        ofFloat2.addUpdateListener(new wc4((Object) fg5Var, (byte) 17));
+                        fg5Var.e0.addListener(new ri4((byte) 5, fg5Var, z));
                         fg5Var.e0.setDuration(250L);
-                        fg5Var.e0.setInterpolator(t63.f);
+                        fg5Var.e0.setInterpolator(r63.f);
                         fg5Var.e0.start();
                     }
                     fg5Var2 = this.n;
@@ -227,8 +227,8 @@ public final class dg5 extends FrameLayout {
             }
             return true;
         }
-        bm.r(this.f);
-        bm.r(this.e);
+        am.r(this.f);
+        am.r(this.e);
         fg5 fg5Var7 = this.n;
         if (!fg5Var7.F) {
             fg5Var7.Z = false;
@@ -254,7 +254,7 @@ public final class dg5 extends FrameLayout {
             }
             if (parent != null && this.n.Y) {
                 parent.requestDisallowInterceptTouchEvent(z3);
-                Point point = bm.q;
+                Point point = am.q;
                 int i2 = point.x;
                 int i3 = point.y;
                 float f9 = this.n.s.x;
@@ -262,7 +262,7 @@ public final class dg5 extends FrameLayout {
                 float f10 = this.n.s.y;
                 float measuredHeight3 = getMeasuredHeight() + f10;
                 this.d = new AnimatorSet();
-                float f11 = -bm.M(36.0f);
+                float f11 = -am.M(36.0f);
                 if (f9 < f11) {
                     ValueAnimator ofFloat3 = ValueAnimator.ofFloat(this.n.s.x, f11);
                     ofFloat3.addUpdateListener(this.n.U);
@@ -275,10 +275,10 @@ public final class dg5 extends FrameLayout {
                     this.d.playTogether(ofFloat4);
                     f9 = measuredWidth4;
                 }
-                int M = bm.M(36.0f) + i3;
-                if (f10 < bm.m - bm.M(36.0f)) {
+                int M = am.M(36.0f) + i3;
+                if (f10 < am.m - am.M(36.0f)) {
                     float f12 = this.n.s.y;
-                    f10 = bm.m - bm.M(36.0f);
+                    f10 = am.m - am.M(36.0f);
                     ValueAnimator ofFloat5 = ValueAnimator.ofFloat(f12, f10);
                     ofFloat5.addUpdateListener(this.n.V);
                     this.d.playTogether(ofFloat5);
@@ -289,16 +289,16 @@ public final class dg5 extends FrameLayout {
                     ofFloat6.addUpdateListener(this.n.V);
                     this.d.playTogether(ofFloat6);
                 }
-                this.d.setDuration(150L).setInterpolator(t63.f);
+                this.d.setDuration(150L).setInterpolator(r63.f);
                 this.d.start();
                 fg5 fg5Var8 = this.n;
                 if (fg5Var8.M >= 0.0f) {
                     float[] fArr = fg5Var8.J;
                     float f14 = point.x;
                     float f15 = point.y;
-                    float f16 = -bm.M(36.0f);
-                    fArr[0] = (f9 - f16) / ((f14 - (f16 * 2.0f)) - bm.M(105.0f));
-                    fArr[1] = f10 / (f15 - bm.M(105.0f));
+                    float f16 = -am.M(36.0f);
+                    fArr[0] = (f9 - f16) / ((f14 - (f16 * 2.0f)) - am.M(105.0f));
+                    fArr[1] = f10 / (f15 - am.M(105.0f));
                     fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
                     fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
                     SharedPreferences.Editor edit = a.b.getSharedPreferences("groupcallpipconfig", 0).edit();
@@ -322,9 +322,9 @@ public final class dg5 extends FrameLayout {
         }
         this.c = false;
         fg5 fg5Var12 = this.n;
-        la9 la9Var = fg5Var12.X;
-        ia9 ia9Var = fg5Var12.x;
-        kd kdVar = fg5Var12.b;
+        ca9 ca9Var = fg5Var12.X;
+        z99 z99Var = fg5Var12.x;
+        jd jdVar = fg5Var12.b;
         dg5 dg5Var = fg5Var12.a;
         k91 k91Var = fg5Var12.c;
         fg5 fg5Var13 = fg5.f0;
@@ -336,30 +336,30 @@ public final class dg5 extends FrameLayout {
         fg5Var12.W.I = true;
         fg5Var13.f(false);
         float measuredWidth5 = (dg5Var.getMeasuredWidth() / 2.0f) + fg5Var12.s.x;
-        float measuredWidth6 = ((kdVar.getMeasuredWidth() / 2.0f) + (fg5Var12.P - fg5Var12.S)) - measuredWidth5;
-        float measuredHeight4 = ((kdVar.getMeasuredHeight() / 2.0f) + (fg5Var12.O - fg5Var12.T)) - ((dg5Var.getMeasuredHeight() / 2.0f) + fg5Var12.s.y);
+        float measuredWidth6 = ((jdVar.getMeasuredWidth() / 2.0f) + (fg5Var12.P - fg5Var12.S)) - measuredWidth5;
+        float measuredHeight4 = ((jdVar.getMeasuredHeight() / 2.0f) + (fg5Var12.O - fg5Var12.T)) - ((dg5Var.getMeasuredHeight() / 2.0f) + fg5Var12.s.y);
         fg5 fg5Var14 = fg5.f0;
         WindowManager windowManager = fg5Var14.n;
         dg5 dg5Var2 = fg5Var14.a;
-        kd kdVar2 = fg5Var14.b;
+        jd jdVar2 = fg5Var14.b;
         FrameLayout frameLayout = fg5Var14.d;
         j91 j91Var = fg5Var14.e;
         fg5Var12.e();
         fg5.f0 = null;
         AnimatorSet animatorSet = new AnimatorSet();
-        int i4 = ia9Var.b0;
-        long n = i4 < 33 ? (long) (((1.0f - (i4 / 33.0f)) * ia9Var.n()) / 2.0f) : 0L;
+        int i4 = z99Var.b0;
+        long n = i4 < 33 ? (long) (((1.0f - (i4 / 33.0f)) * z99Var.n()) / 2.0f) : 0L;
         float f19 = fg5Var12.s.x;
         ValueAnimator ofFloat7 = ValueAnimator.ofFloat(f19, measuredWidth6 + f19);
         ofFloat7.addUpdateListener(fg5Var12.U);
         ValueAnimator duration = ofFloat7.setDuration(250L);
-        t63 t63Var = t63.f;
-        duration.setInterpolator(t63Var);
+        r63 r63Var = r63.f;
+        duration.setInterpolator(r63Var);
         animatorSet.playTogether(ofFloat7);
         float f20 = fg5Var12.s.y;
-        ValueAnimator ofFloat8 = ValueAnimator.ofFloat(f20, (f20 + measuredHeight4) - bm.M(30.0f), fg5Var12.s.y + measuredHeight4);
+        ValueAnimator ofFloat8 = ValueAnimator.ofFloat(f20, (f20 + measuredHeight4) - am.M(30.0f), fg5Var12.s.y + measuredHeight4);
         ofFloat8.addUpdateListener(fg5Var12.V);
-        ofFloat8.setDuration(250L).setInterpolator(t63Var);
+        ofFloat8.setDuration(250L).setInterpolator(r63Var);
         animatorSet.playTogether(ofFloat8);
         float[] fArr2 = {dg5Var2.getScaleX(), 0.1f};
         Property property = View.SCALE_X;
@@ -372,43 +372,43 @@ public final class dg5 extends FrameLayout {
         ofFloat9.setStartDelay(245L);
         ofFloat9.setDuration(105L);
         animatorSet.playTogether(ofFloat9);
-        bm.g3(new qo3((byte) 14), 370L);
+        am.g3(new po3((byte) 14), 370L);
         long j = n + 530;
         ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property, 1.0f, 1.05f);
         ofFloat10.setDuration(j);
-        t63 t63Var2 = t63.j;
-        ofFloat10.setInterpolator(t63Var2);
+        r63 r63Var2 = r63.j;
+        ofFloat10.setInterpolator(r63Var2);
         animatorSet.playTogether(ofFloat10);
         ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property2, 1.0f, 1.05f);
         ofFloat11.setDuration(j);
-        ofFloat11.setInterpolator(t63Var2);
+        ofFloat11.setInterpolator(r63Var2);
         animatorSet.playTogether(ofFloat11);
         ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property, 1.0f, 0.3f);
         ofFloat12.setStartDelay(j);
         ofFloat12.setDuration(350L);
-        t63 t63Var3 = t63.h;
-        ofFloat12.setInterpolator(t63Var3);
+        r63 r63Var3 = r63.h;
+        ofFloat12.setInterpolator(r63Var3);
         animatorSet.playTogether(ofFloat12);
         ObjectAnimator ofFloat13 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property2, 1.0f, 0.3f);
         ofFloat13.setStartDelay(j);
         ofFloat13.setDuration(350L);
-        ofFloat13.setInterpolator(t63Var3);
+        ofFloat13.setInterpolator(r63Var3);
         animatorSet.playTogether(ofFloat13);
-        ObjectAnimator ofFloat14 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) View.TRANSLATION_Y, 0.0f, bm.M(60.0f));
+        ObjectAnimator ofFloat14 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) View.TRANSLATION_Y, 0.0f, am.M(60.0f));
         ofFloat14.setStartDelay(j);
         ofFloat14.setDuration(350L);
-        ofFloat14.setInterpolator(t63Var3);
+        ofFloat14.setInterpolator(r63Var3);
         animatorSet.playTogether(ofFloat14);
         ObjectAnimator ofFloat15 = ObjectAnimator.ofFloat(k91Var, (Property<k91, Float>) property3, 1.0f, 0.0f);
         ofFloat15.setStartDelay(j);
         ofFloat15.setDuration(350L);
-        ofFloat15.setInterpolator(t63Var3);
+        ofFloat15.setInterpolator(r63Var3);
         animatorSet.playTogether(ofFloat15);
-        animatorSet.addListener(new eg5(fg5Var12, dg5Var2, kdVar2, windowManager, frameLayout, j91Var));
+        animatorSet.addListener(new eg5(fg5Var12, dg5Var2, jdVar2, windowManager, frameLayout, j91Var));
         animatorSet.start();
-        ia9Var.L(66);
-        la9Var.i();
-        la9Var.d();
+        z99Var.L(66);
+        ca9Var.i();
+        ca9Var.d();
         return false;
     }
 }

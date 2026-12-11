@@ -1,54 +1,41 @@
 // default package
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class nva extends LinearLayout {
-    public boolean a() {
-        return this instanceof al6;
+public final /* synthetic */ class nva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pva b;
+
+    public /* synthetic */ nva(pva pvaVar, byte b) {
+        this.a = b;
+        this.b = pvaVar;
     }
 
-    public boolean b() {
-        return this instanceof al6;
-    }
-
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void d() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void updateColors() {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pva pvaVar = this.b;
+        switch (b) {
+            case 0:
+                pvaVar.W0 = false;
+                if (!pvaVar.Z0 && pvaVar.X0) {
+                    pvaVar.y(true);
+                    break;
+                }
+                break;
+            case 1:
+                pvaVar.W0 = false;
+                break;
+            case 2:
+                pvaVar.Z0 = false;
+                if (!pvaVar.W0 && pvaVar.X0) {
+                    pvaVar.y(true);
+                    break;
+                }
+                break;
+            default:
+                pvaVar.Z0 = false;
+                break;
+        }
     }
 }

@@ -1,78 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class i19 implements uqc {
-    public final /* synthetic */ ny8 a;
+public final /* synthetic */ class i19 implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d29 b;
 
-    public i19(ny8 ny8Var) {
-        this.a = ny8Var;
+    public /* synthetic */ i19(d29 d29Var, byte b) {
+        this.a = b;
+        this.b = d29Var;
     }
 
-    @Override // uqc
-    public final void a(int i) {
-        ny8 ny8Var = this.a;
-        int i2 = ny8Var.p1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            ny8Var.p1 = i;
-        }
-        gi7 gi7Var = ny8Var.T0;
-        if (gi7Var != null) {
-            o19 o19Var = ny8Var.E0;
-            gi7Var.b(i - (o19Var != null ? o19Var.j() : 0), z);
-        }
-    }
-
-    @Override // uqc
-    public final void b(float f, int i, int i2) {
-        ws5 ws5Var;
-        ny8 ny8Var = this.a;
-        ny8Var.B(f, i);
-        if (i2 == 0) {
-            int k = ny8Var.E0.k(i);
-            ny8Var.getCurrentItemView();
-            int childCount = ny8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = ny8Var.getChildAt(i3);
-                if (childAt instanceof lf0) {
-                    o19 o19Var = ny8Var.E0;
-                    int k2 = o19Var.k(o19Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((lf0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < ny8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            ws5 ws5Var2 = (ws5) ny8Var.X0.get(k2);
-                            if (ws5Var2 != null) {
-                                hf4 H = hf4.H(ny8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = ws5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    hf4.K.b(new i04(H, tL_fileLocationToBeDeprecated, (byte) 20));
-                                }
-                            }
-                        } else if (z) {
-                            fn m = imageReceiver.m();
-                            if (m != null && (ws5Var = (ws5) ny8Var.X0.get(k2)) != null) {
-                                m.y(ws5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        d29 d29Var = this.b;
+        switch (b) {
+            case 0:
+                d29Var.f(true);
+                brc brcVar = d29Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                brcVar.f(i, d29Var.e.f(i) + 1);
+                e eVar = d29Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).v3(true);
                 }
-            }
+                d29Var.r();
+                break;
+            default:
+                d29Var.e.b(new i19(d29Var, (byte) 0), (String) obj);
+                break;
         }
-    }
-
-    @Override // uqc
-    public final void c(int i) {
     }
 }

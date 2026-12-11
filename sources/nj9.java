@@ -1,140 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.app.Application;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class nj9 extends FrameLayout {
-    public final gn a;
-    public float b;
-    private final Path c;
-    public Boolean d;
-    public final /* synthetic */ tj9 e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class nj9 extends Fragment {
+    public static final /* synthetic */ int b = 0;
+    public tf8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nj9(tj9 tj9Var, Context context) {
-        super(context);
-        this.e = tj9Var;
-        this.a = new gn(250L, this, t63.h);
-        this.c = new Path();
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    public static final class a implements Application.ActivityLifecycleCallbacks {
+        public static final mj9 Companion = new mj9();
+
+        public static final void registerIn(Activity activity) {
+            Companion.getClass();
+            mj9.a(activity);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityDestroyed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPaused(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_CREATE);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_RESUME);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_START);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPreDestroyed(Activity activity) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_DESTROY);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPrePaused(Activity activity) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_PAUSE);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPreStopped(Activity activity) {
+            activity.getClass();
+            int i = nj9.b;
+            lj9.a(activity, p86.ON_STOP);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityResumed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+            activity.getClass();
+            bundle.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityStarted(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityStopped(Activity activity) {
+            activity.getClass();
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        bic bicVar;
-        View[] viewArr;
-        sgc G;
-        tj9 tj9Var = this.e;
-        View[] viewPages = tj9Var.h1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int length = viewPages.length;
-        int i = 0;
-        while (i < length) {
-            View view = viewPages[i];
-            if (view == null) {
-                viewArr = viewPages;
-            } else {
-                sj9 sj9Var = (sj9) view;
-                FrameLayout frameLayout = sj9Var.e;
-                gic gicVar = sj9Var.f;
-                float i2 = Utilities.i(1.0f - Math.abs(sj9Var.getTranslationX() / sj9Var.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                float paddingTop = frameLayout.getPaddingTop();
-                int i3 = 0;
-                while (true) {
-                    int childCount = gicVar.getChildCount();
-                    bicVar = gicVar.h3;
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    View childAt = gicVar.getChildAt(i3);
-                    gicVar.g3.getClass();
-                    int G2 = tf9.G(childAt);
-                    View[] viewArr2 = viewPages;
-                    if (G2 >= 0 && G2 < bicVar.E.size() && (G = bicVar.G(G2)) != null && G.a == 28) {
-                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
-                    }
-                    i3++;
-                    viewPages = viewArr2;
-                }
-                viewArr = viewPages;
-                this.b = (paddingTop * i2) + f2;
-                if (sj9Var.getVisibility() == 0) {
-                    rp0 rp0Var = sj9Var.h;
-                    float f3 = -rp0Var.getHeight();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= gicVar.getChildCount()) {
-                            break;
-                        }
-                        View childAt2 = gicVar.getChildAt(i4);
-                        gicVar.g3.getClass();
-                        if (bicVar.G(tf9.G(childAt2)).a == 28) {
-                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
-                            break;
-                        }
-                        i4++;
-                    }
-                    rp0Var.setTranslationY(Math.max(bm.m, f3));
-                }
+    public final void a(p86 p86Var) {
+        if (Build.VERSION.SDK_INT < 29) {
+            Activity activity = getActivity();
+            activity.getClass();
+            lj9.a(activity, p86Var);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        a(p86.ON_CREATE);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        a(p86.ON_DESTROY);
+        this.a = null;
+    }
+
+    @Override // android.app.Fragment
+    public final void onPause() {
+        super.onPause();
+        a(p86.ON_PAUSE);
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        tf8 tf8Var = this.a;
+        if (tf8Var != null) {
+            ((iw8) tf8Var.b).a();
+        }
+        a(p86.ON_RESUME);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        tf8 tf8Var = this.a;
+        if (tf8Var != null) {
+            iw8 iw8Var = (iw8) tf8Var.b;
+            int i = iw8Var.a + 1;
+            iw8Var.a = i;
+            if (i == 1 && iw8Var.d) {
+                iw8Var.f.e(p86.ON_START);
+                iw8Var.d = false;
             }
-            i++;
-            viewPages = viewArr;
-            f = 0.0f;
         }
-        float e = this.a.e(false, this.b <= ((float) bm.m) ? 1.0f : 0.0f);
-        float f4 = bm.m;
-        float f5 = f4 * e;
-        float max = Math.max(f4, this.b) - (bm.m * e);
-        this.b = max;
-        RectF rectF = bm.P;
-        rectF.set(tj9Var.s0, max, getWidth() - tj9Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, tj9Var.i1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        boolean z = f5 > ((float) bm.m) / 2.0f;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = bm.B(nwb.w0(nwb.h5, tj9Var.H0)) > 0.721f;
-            boolean z3 = bm.B(nwb.v(nwb.w0(nwb.s8, tj9Var.H0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            bm.q3(tj9Var.getWindow(), z2);
-        }
+        a(p86.ON_START);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.e.dismiss();
-        return true;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        a(p86.ON_STOP);
     }
 }

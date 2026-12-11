@@ -1,76 +1,65 @@
 // default package
 
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class du5 extends rh0 implements Serializable {
-    public final transient rh9 e;
-    public final transient int f;
+public final class du5 implements Serializable {
+    public static final du5 c = new du5(0, new long[0]);
+    public final long[] a;
+    public final int b;
 
-    public du5(rh9 rh9Var, int i) {
-        this.e = rh9Var;
-        this.f = i;
+    public du5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
+    public final long a(int i) {
+        g5f.j(i, this.b);
+        return this.a[i];
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new iu5(this);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return (wt5) super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new hu5(this);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        cu5 cu5Var = (cu5) this.e.get(obj);
-        if (cu5Var != null) {
-            return cu5Var;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        au5 au5Var = cu5.b;
-        return mh9.e;
-    }
-
-    @Override // r3
-    public final Set j() {
-        rh9 rh9Var = this.e;
-        ou5 ou5Var = rh9Var.b;
-        if (ou5Var != null) {
-            return ou5Var;
+        if (obj instanceof du5) {
+            du5 du5Var = (du5) obj;
+            int i = du5Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (a(i3) == du5Var.a(i3)) {
+                    }
+                }
+                return true;
+            }
         }
-        ph9 d = rh9Var.d();
-        rh9Var.b = d;
-        return d;
+        return false;
     }
 
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + z1f.b(this.a[i2]);
+        }
+        return i;
     }
 
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public gu5 a() {
-        return this.e;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

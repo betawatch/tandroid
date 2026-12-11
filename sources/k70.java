@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k70 implements sy7 {
+public final class k70 implements fy7 {
     public static final k70 a = new k70();
-    public static final ce4 b = ce4.c("execution");
-    public static final ce4 c = ce4.c("customAttributes");
-    public static final ce4 d = ce4.c("internalKeys");
-    public static final ce4 e = ce4.c("background");
-    public static final ce4 f = ce4.c("currentProcessDetails");
-    public static final ce4 g = ce4.c("appProcessDetails");
-    public static final ce4 h = ce4.c("uiOrientation");
+    public static final be4 b = be4.c("execution");
+    public static final be4 c = be4.c("customAttributes");
+    public static final be4 d = be4.c("internalKeys");
+    public static final be4 e = be4.c("background");
+    public static final be4 f = be4.c("currentProcessDetails");
+    public static final be4 g = be4.c("appProcessDetails");
+    public static final be4 h = be4.c("uiOrientation");
 
-    @Override // x54
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        y13 y13Var = (y13) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, ((da0) y13Var).a);
-        da0 da0Var = (da0) y13Var;
-        ty7Var.a(c, da0Var.b);
-        ty7Var.a(d, da0Var.c);
-        ty7Var.a(e, da0Var.d);
-        ty7Var.a(f, da0Var.e);
-        ty7Var.a(g, da0Var.f);
-        ty7Var.e(h, da0Var.g);
+        w13 w13Var = (w13) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ((da0) w13Var).a);
+        da0 da0Var = (da0) w13Var;
+        gy7Var.a(c, da0Var.b);
+        gy7Var.a(d, da0Var.c);
+        gy7Var.a(e, da0Var.d);
+        gy7Var.a(f, da0Var.e);
+        gy7Var.a(g, da0Var.f);
+        gy7Var.e(h, da0Var.g);
     }
 }

@@ -1,49 +1,60 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vo1 implements View.OnLongClickListener {
+public final /* synthetic */ class vo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ uz5 b;
 
-    public /* synthetic */ vo1(kw1 kw1Var, byte b) {
+    public /* synthetic */ vo1(uz5 uz5Var, byte b) {
         this.a = b;
-        this.b = kw1Var;
+        this.b = uz5Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        pa7 pa7Var;
-        pa7 pa7Var2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        kw1 kw1Var = this.b;
+        uz5 uz5Var = this.b;
         switch (b) {
             case 0:
-                return kw1Var.M9();
+                uz5Var.s();
+                break;
             case 1:
-                kw1 kw1Var2 = this.b;
-                byte b2 = kw1Var2.mc;
-                if (b2 == 1 && (pa7Var2 = kw1Var2.H5) != null) {
-                    kw1Var2.k(pa7Var2.f1(), 0, true, 0, true, 0);
-                    return true;
+                uz5Var.s();
+                break;
+            case 2:
+                uz5Var.s();
+                break;
+            case 3:
+                nz5 nz5Var = uz5Var.m;
+                if (nz5Var != null) {
+                    am.w1(nz5Var.getContentView());
+                    break;
                 }
-                if (kw1Var2.x5 == null || b2 != 2 || (pa7Var = kw1Var2.F5) == null) {
-                    return false;
+                break;
+            case 4:
+                nz5 nz5Var2 = uz5Var.m;
+                if (nz5Var2 != null) {
+                    am.w1(nz5Var2.getContentView());
+                    break;
                 }
-                kw1Var2.k(pa7Var.f1(), 0, true, 0, true, 0);
-                return true;
+                break;
+            case 5:
+                nz5 nz5Var3 = uz5Var.m;
+                if (nz5Var3 != null) {
+                    am.w1(nz5Var3.getContentView());
+                    break;
+                }
+                break;
+            case 6:
+                uz5Var.s();
+                break;
+            case 7:
+                uz5Var.s();
+                break;
             default:
-                pa7 pa7Var3 = kw1Var.v5;
-                if (pa7Var3 == null) {
-                    return false;
-                }
-                if (!bm.g(pa7Var3.T0)) {
-                    return true;
-                }
-                new m41(x21.a(kw1Var.getParentActivity()), kw1Var.Da).k(false).j();
-                return true;
+                uz5Var.v();
+                break;
         }
     }
 }

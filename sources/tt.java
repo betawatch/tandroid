@@ -5,9 +5,9 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tt implements glc {
+public final /* synthetic */ class tt implements xkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class tt implements glc {
         this.b = oVar;
     }
 
-    @Override // glc
+    @Override // xkc
     public final void a(Object obj) {
         byte b = this.a;
         o oVar = this.b;
@@ -25,7 +25,7 @@ public final /* synthetic */ class tt implements glc {
                 b6 b6Var = oVar.r0;
                 float f = -((Integer) obj).intValue();
                 oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * bm.M(51.0f)) + f);
+                b6Var.setTranslationY(((1.0f - oVar.a1) * am.M(51.0f)) + f);
                 break;
             case 1:
                 String str = (String) obj;
@@ -33,7 +33,7 @@ public final /* synthetic */ class tt implements glc {
                     oVar.i0.c0.setText(str);
                     gu0 gu0Var = oVar.i0.c0;
                     gu0Var.setSelection(gu0Var.getText().length());
-                    bm.H3(oVar.i0.c0);
+                    am.H3(oVar.i0.c0);
                     break;
                 }
                 break;
@@ -53,9 +53,9 @@ public final /* synthetic */ class tt implements glc {
                             }
                         }
                     } else {
-                        px pxVar = oVar.L;
-                        if (pxVar != null) {
-                            pxVar.a(true);
+                        ox oxVar = oVar.L;
+                        if (oxVar != null) {
+                            oxVar.a(true);
                         }
                         v11.m(oVar.M, str2, false, false, null);
                         break;

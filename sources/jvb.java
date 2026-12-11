@@ -1,57 +1,22 @@
 // default package
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.messenger.voip.OrientationHelper;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jvb {
-    public static iy2 a(View view, iy2 iy2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + iy2Var);
+public final class jvb extends OrientationHelper {
+    public final /* synthetic */ lvb a;
+
+    public jvb(lvb lvbVar) {
+        this.a = lvbVar;
+    }
+
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        lvb lvbVar = this.a;
+        if (lvbVar.x) {
+            return;
         }
-        hy2 hy2Var = iy2Var.a;
-        if (hy2Var.f() == 2) {
-            return iy2Var;
-        }
-        ClipData b = hy2Var.b();
-        int a = hy2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
-        }
-        return null;
+        lvbVar.f();
     }
 }

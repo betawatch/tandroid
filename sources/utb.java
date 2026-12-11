@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class utb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+public final class utb extends c4 {
+    public static final Parcelable.Creator<utb> CREATOR = new eve((byte) 16);
+    public String a;
+    public String b;
 
-    static {
-        String str = wkc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public utb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class p35 {
     public final /* synthetic */ y35 a;
@@ -32,31 +32,31 @@ public final class p35 {
         } else {
             i = 0;
         }
-        long j3 = nwb.Cm + lxb.b;
+        long j3 = jwb.Cm + hxb.b;
         if (y35Var.u != j3) {
             y35Var.u = j3;
             i |= 16;
         }
         Iterator it = y35Var.n.iterator();
         while (it.hasNext()) {
-            if (((hf9) it.next()).d0()) {
+            if (((ye9) it.next()).d0()) {
                 y35Var.i++;
             }
         }
         if (i == 0) {
             return;
         }
-        if (o2e.a(i, 16)) {
+        if (h2e.a(i, 16)) {
             int size = arrayList2.size();
             for (int i2 = 0; i2 < size; i2++) {
                 w35 w35Var = (w35) arrayList2.get(i2);
-                w35Var.a.a(w35Var.b.g());
+                w35Var.a.a(w35Var.b.f());
             }
         }
         int size2 = arrayList.size();
         for (int i3 = 0; i3 < size2; i3++) {
             x35 x35Var = (x35) arrayList.get(i3);
-            if (o2e.a(i, 32)) {
+            if (h2e.a(i, 32)) {
                 n35 n35Var = x35Var.b;
                 p45 p45Var = y35.H;
                 if (!Objects.equals(n35Var.b, p45Var)) {
@@ -64,7 +64,7 @@ public final class p35 {
                     n35Var.g(p45Var);
                 }
             }
-            if (o2e.a(i, 16)) {
+            if (h2e.a(i, 16)) {
                 x35Var.b.updateColors();
             }
             x35Var.b.invalidateSelf();
@@ -128,7 +128,7 @@ public final class p35 {
             RectF rectF8 = rectF;
             n35 n35Var = x35Var.b;
             ArrayList arrayList5 = arrayList3;
-            if (prc.c(view, y35Var.m, rectF2)) {
+            if (frc.c(view, y35Var.m, rectF2)) {
                 if (rectF6.equals(rectF2)) {
                     z2 = false;
                 } else {
@@ -266,7 +266,7 @@ public final class p35 {
             i45 i45Var2 = y35Var.E;
             k45Var.getClass();
             if (i45Var == i45Var2) {
-                jh6.j("positions and output must be different arrays");
+                ih6.i("positions and output must be different arrays");
                 return;
             }
             i45Var2.b = 0;
@@ -274,14 +274,14 @@ public final class p35 {
             boolean z8 = j45Var.b;
             float f6 = j45Var.a;
             if (z8) {
-                f6 *= bm.p;
+                f6 *= am.p;
             }
             k45Var.c = f6;
             j45 j45Var2 = k45Var.b;
             boolean z9 = j45Var2.b;
             float f7 = j45Var2.a;
             if (z9) {
-                f7 *= bm.p;
+                f7 *= am.p;
             }
             k45Var.d = f7;
             int i6 = i45Var.b;
@@ -366,38 +366,38 @@ public final class p35 {
             int i13 = 0;
             while (i13 < size3) {
                 ArrayList arrayList8 = arrayList6;
-                et3 et3Var = (et3) arrayList8.get(i13);
-                if (et3Var.e) {
-                    et3Var.e = false;
+                ct3 ct3Var = (ct3) arrayList8.get(i13);
+                if (ct3Var.e) {
+                    ct3Var.e = false;
                     y35Var.i++;
                 }
                 i13++;
                 arrayList6 = arrayList8;
             }
         }
-        h12 h12Var = y35Var.p;
-        if (h12Var != null && (hrVar = y35Var.q) != null) {
+        e12 e12Var = y35Var.p;
+        if (e12Var != null && (hrVar = y35Var.q) != null) {
             hrVar.a = 0;
-            f32 f32Var = h12Var.b;
-            ArrayList arrayList9 = f32Var.e4;
-            if (f32Var.d != null) {
-                hrVar.a(f32Var.f3.a);
-                int childCount = f32Var.d.getChildCount();
+            b32 b32Var = e12Var.b;
+            ArrayList arrayList9 = b32Var.e4;
+            if (b32Var.d != null) {
+                hrVar.a(b32Var.f3.a);
+                int childCount = b32Var.d.getChildCount();
                 for (int i14 = 0; i14 < childCount; i14++) {
-                    View childAt = f32Var.d.getChildAt(i14);
-                    if (childAt instanceof t22) {
-                        t22 t22Var = (t22) childAt;
+                    View childAt = b32Var.d.getChildAt(i14);
+                    if (childAt instanceof p22) {
+                        p22 p22Var = (p22) childAt;
                         hrVar.a(i14);
-                        hrVar.c(t22Var);
-                        if (t22Var.getVisibility() == 0 && t22Var.getAlpha() > 0.0f) {
+                        hrVar.c(p22Var);
+                        if (p22Var.getVisibility() == 0 && p22Var.getAlpha() > 0.0f) {
                             arrayList9.clear();
-                            t22Var.j(arrayList9);
+                            p22Var.j(arrayList9);
                             int size4 = arrayList9.size();
                             for (int i15 = 0; i15 < size4; i15++) {
                                 hrVar.c((View) arrayList9.get(i15));
                             }
                             arrayList9.clear();
-                            t22Var.b0(hrVar);
+                            p22Var.b0(hrVar);
                         }
                     }
                 }
@@ -451,14 +451,14 @@ public final class p35 {
             Trace.beginSection("G.Listeners");
             u35 u35Var = y35Var.a;
             if (u35Var != null) {
-                u35Var.p(i12);
+                u35Var.o(i12);
             }
             Trace.endSection();
         } else if (!y35Var.A) {
             return;
         }
-        boolean a = o2e.a(i12, 4);
-        boolean z11 = o2e.a(i12, 1) || o2e.a(i12, 2);
+        boolean a = h2e.a(i12, 4);
+        boolean z11 = h2e.a(i12, 1) || h2e.a(i12, 2);
         Trace.beginSection("G.UpdateDisplayLists");
         int size5 = arrayList.size();
         for (int i17 = 0; i17 < size5; i17++) {

@@ -6,18 +6,18 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class k31 extends ic6 {
+public final class k31 extends hc6 {
     public final /* synthetic */ byte M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k31(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
+    public /* synthetic */ k31(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
         this.M = b;
     }
 
-    @Override // ic6
+    @Override // hc6
     public final int a() {
         switch (this.M) {
             case 5:
@@ -51,7 +51,7 @@ public final class k31 extends ic6 {
         }
     }
 
-    @Override // ic6, android.widget.TextView, android.view.View
+    @Override // hc6, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.M) {
             case 7:
@@ -63,17 +63,17 @@ public final class k31 extends ic6 {
         }
     }
 
-    @Override // ic6, android.widget.TextView
+    @Override // hc6, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.M) {
             case 0:
-                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 1:
-                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 2:
-                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             default:
                 super.setText(charSequence, bufferType);

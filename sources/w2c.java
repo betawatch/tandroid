@@ -1,20 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum w2c extends g5c {
+public enum w2c extends a5c {
     public w2c() {
-        super("RawtextEndTagOpen", 14);
+        super("ScriptDataEscapeStart", 19);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            q2cVar.d(false);
-            q2cVar.c = g5c.F;
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (!rl1Var.m('-')) {
+            k2cVar.c = a5c.f;
         } else {
-            q2cVar.h("</");
-            q2cVar.c = g5c.e;
+            k2cVar.f('-');
+            k2cVar.a(a5c.K);
         }
     }
 }

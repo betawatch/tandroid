@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class g90 extends ji0 {
+public final class g90 extends ki0 {
     public final ArrayList a;
 
     public g90(ArrayList arrayList) {
@@ -15,10 +15,10 @@ public final class g90 extends ji0 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ji0)) {
+        if (!(obj instanceof ki0)) {
             return false;
         }
-        return this.a.equals(((g90) ((ji0) obj)).a);
+        return this.a.equals(((g90) ((ki0) obj)).a);
     }
 
     public final int hashCode() {

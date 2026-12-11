@@ -1,32 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jbb extends AnimatorListenerAdapter {
+public final /* synthetic */ class jbb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kbb b;
+    public final /* synthetic */ sbb b;
 
-    public /* synthetic */ jbb(kbb kbbVar, byte b) {
+    public /* synthetic */ jbb(sbb sbbVar, byte b) {
         this.a = b;
-        this.b = kbbVar;
+        this.b = sbbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        kbb kbbVar = this.b;
+        sbb sbbVar = this.b;
         switch (b) {
             case 0:
-                kbbVar.s.setVisibility(8);
-                break;
-            case 1:
-                kbbVar.s.setVisibility(8);
+                rvb rvbVar = sbbVar.T;
+                if (rvbVar != null) {
+                    sbbVar.T = null;
+                    sbbVar.removeView(rvbVar);
+                    break;
+                }
                 break;
             default:
-                kbbVar.s.setVisibility(8);
+                qbb qbbVar = sbbVar.a0;
+                if (qbbVar != null) {
+                    if (qbbVar.r != null) {
+                        MediaController.y().c(sbbVar.a0.r);
+                        gf4.H(sbbVar.a).b(sbbVar.a0.b, false);
+                        sbbVar.a0.getClass();
+                    }
+                    sbbVar.a0.a();
+                    sbbVar.a0 = null;
+                }
+                sbbVar.e0.a();
+                sbbVar.e0 = null;
                 break;
         }
     }

@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r8 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -12,7 +12,7 @@ public final /* synthetic */ class r8 implements View.OnTouchListener {
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
         switch (this.a) {
-            case 28:
+            case 26:
                 int i = ChatActivityEnterView.W7;
             case 0:
             case 1:
@@ -40,15 +40,15 @@ public final /* synthetic */ class r8 implements View.OnTouchListener {
             case 23:
             case 24:
             case 25:
-            case 26:
-            case 27:
                 return true;
-            default:
+            case 27:
                 if (motionEvent.getActionMasked() != 0 || view.getParent() == null) {
                     return false;
                 }
                 view.getParent().requestDisallowInterceptTouchEvent(true);
                 return false;
+            default:
+                return true;
         }
     }
 }

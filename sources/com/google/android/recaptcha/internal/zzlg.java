@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzlg extends lob implements tv4 {
+final class zzlg extends hob implements rv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -12,21 +12,21 @@ final class zzlg extends lob implements tv4 {
     final /* synthetic */ String zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzc = zzlyVar;
         this.zzd = zzhkVar;
         this.zze = str;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzlg(this.zzc, this.zzd, this.zze, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzlg(this.zzc, this.zzd, this.zze, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlg) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzlg) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0052, code lost:
@@ -52,21 +52,21 @@ final class zzlg extends lob implements tv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         if (i == 0) {
-            f7f.b(obj);
+            w6f.b(obj);
             zzly zzlyVar = this.zzc;
             this.zzb = 1;
             obj = zzlyVar.zzv(this);
         } else if (i == 1) {
-            f7f.b(obj);
+            w6f.b(obj);
         } else {
             if (i != 2) {
-                f7f.b(obj);
-                return whc.a;
+                w6f.b(obj);
+                return mhc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            f7f.b(obj);
+            w6f.b(obj);
             this.zza = null;
             this.zzb = 3;
         }

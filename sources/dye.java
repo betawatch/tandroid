@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dye implements sy7 {
+public final class dye implements fy7 {
     public static final dye a = new dye();
 
     static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
     }
 
-    @Override // x54
+    @Override // v54
     public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
             throw new ClassCastException();

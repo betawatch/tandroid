@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class a2e implements sy7 {
+public final class a2e implements fy7 {
     public static final a2e a = new a2e();
 
     static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
-    @Override // x54
+    @Override // v54
     public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
             throw new ClassCastException();

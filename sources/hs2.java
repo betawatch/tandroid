@@ -4,42 +4,55 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hs2 implements r1a {
+public final /* synthetic */ class hs2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ os2 b;
 
-    public /* synthetic */ hs2(Object obj, byte b) {
+    public /* synthetic */ hs2(os2 os2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = os2Var;
     }
 
-    @Override // r1a
-    public final Bundle c() {
+    public final void a() {
         byte b = this.a;
-        Object obj = this.b;
+        os2 os2Var = this.b;
         switch (b) {
             case 0:
-                Bundle bundle = new Bundle();
-                js2 js2Var = ((ps2) obj).x;
-                js2Var.getClass();
-                HashMap hashMap = js2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(js2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) js2Var.g.clone());
-                return bundle;
-            case 1:
-                ts4 ts4Var = (ts4) obj;
-                while (ts4.v(ts4Var.t())) {
+                Bundle c = ((np) os2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    is2 is2Var = os2Var.x;
+                    HashMap hashMap = is2Var.b;
+                    HashMap hashMap2 = is2Var.a;
+                    Bundle bundle = is2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        is2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            is2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
                 }
-                ts4Var.L.e(r86.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((ut4) obj).Y();
+                break;
             default:
-                return l1a.a((l1a) obj);
+                qs4 qs4Var = (qs4) ((rs4) os2Var).K.a;
+                qs4Var.d.b(qs4Var, qs4Var, null);
+                break;
         }
     }
 }

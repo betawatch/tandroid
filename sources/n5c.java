@@ -1,102 +1,127 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.appcompat.widget.Toolbar;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n5c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o5c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class n5c implements g87 {
+    public m77 a;
+    public q77 b;
+    public final /* synthetic */ Toolbar c;
 
-    public /* synthetic */ n5c(o5c o5cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = o5cVar;
-        this.c = str;
-        this.d = i;
+    public n5c(Toolbar toolbar) {
+        this.c = toolbar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                o5c o5cVar = this.b;
-                String str = this.c;
-                int i = this.d;
-                o5cVar.getClass();
-                Utilities.g.b(new n5c(o5cVar, str, i, (byte) 1));
-                break;
-            default:
-                o5c o5cVar2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                p5c p5cVar = o5cVar2.h;
-                ArrayList arrayList = p5cVar.f;
-                String lowerCase = str2.trim().toLowerCase();
-                ArrayList arrayList2 = null;
-                if (lowerCase.length() == 0) {
-                    bm.f3(new wka((gf9) o5cVar2, i2, arrayList2, (Serializable) arrayList2, (byte) 15));
-                    break;
-                } else {
-                    boolean z = false;
-                    String S0 = kh6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        arrayList2 = S0;
-                    }
-                    int i3 = (arrayList2 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i3];
-                    strArr[0] = lowerCase;
-                    if (arrayList2 != null) {
-                        strArr[1] = arrayList2;
-                    }
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    int i4 = 0;
-                    while (i4 < arrayList.size()) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
-                        int i5 = z ? 1 : 0;
-                        int i6 = i5;
-                        boolean z2 = z;
-                        while (true) {
-                            if (i5 >= 2) {
-                                break;
-                            }
-                            String K = i5 == 0 ? chat.title : we2.K(chat, z2);
-                            if (K != null) {
-                                String lowerCase2 = K.toLowerCase();
-                                for (int i7 = z2; i7 < i3; i7++) {
-                                    String str3 = strArr[i7];
-                                    if (lowerCase2.startsWith(str3) || op9.t(" ", str3, lowerCase2)) {
-                                        i6 = 1;
-                                        if (i6 == 0) {
-                                            arrayList3.add(chat);
-                                            arrayList4.add((String) p5cVar.h.get(i4));
-                                        }
-                                    }
-                                }
-                                if (i6 == 0) {
-                                }
-                            }
-                            i5++;
-                            z2 = 0;
-                        }
-                        i4++;
-                        z = false;
-                    }
-                    bm.f3(new wka((gf9) o5cVar2, i2, arrayList3, (Serializable) arrayList4, (byte) 15));
-                    break;
-                }
-                break;
+    @Override // g87
+    public final boolean b(imb imbVar) {
+        return false;
+    }
+
+    @Override // g87
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // g87
+    public final boolean g(q77 q77Var) {
+        Toolbar toolbar = this.c;
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof mn2) {
+            ((mn2) callback).onActionViewCollapsed();
         }
+        toolbar.removeView(toolbar.r);
+        toolbar.removeView(toolbar.n);
+        toolbar.r = null;
+        ArrayList arrayList = toolbar.V;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            toolbar.addView((View) arrayList.get(size));
+        }
+        arrayList.clear();
+        this.b = null;
+        toolbar.requestLayout();
+        q77Var.C = false;
+        q77Var.n.p(false);
+        toolbar.t();
+        return true;
+    }
+
+    @Override // g87
+    public final boolean i(q77 q77Var) {
+        Toolbar toolbar = this.c;
+        toolbar.c();
+        ViewParent parent = toolbar.n.getParent();
+        if (parent != toolbar) {
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(toolbar.n);
+            }
+            toolbar.addView(toolbar.n);
+        }
+        View actionView = q77Var.getActionView();
+        toolbar.r = actionView;
+        this.b = q77Var;
+        ViewParent parent2 = actionView.getParent();
+        if (parent2 != toolbar) {
+            if (parent2 instanceof ViewGroup) {
+                ((ViewGroup) parent2).removeView(toolbar.r);
+            }
+            o5c h = Toolbar.h();
+            h.a = (toolbar.E & ru7.w1) | 8388611;
+            h.b = (byte) 2;
+            toolbar.r.setLayoutParams(h);
+            toolbar.addView(toolbar.r);
+        }
+        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = toolbar.getChildAt(childCount);
+            if (((o5c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
+                toolbar.removeViewAt(childCount);
+                toolbar.V.add(childAt);
+            }
+        }
+        toolbar.requestLayout();
+        q77Var.C = true;
+        q77Var.n.p(false);
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof mn2) {
+            ((mn2) callback).onActionViewExpanded();
+        }
+        toolbar.t();
+        return true;
+    }
+
+    @Override // g87
+    public final void j() {
+        if (this.b != null) {
+            m77 m77Var = this.a;
+            if (m77Var != null) {
+                int size = m77Var.f.size();
+                for (int i = 0; i < size; i++) {
+                    if (this.a.getItem(i) == this.b) {
+                        return;
+                    }
+                }
+            }
+            g(this.b);
+        }
+    }
+
+    @Override // g87
+    public final void k(Context context, m77 m77Var) {
+        q77 q77Var;
+        m77 m77Var2 = this.a;
+        if (m77Var2 != null && (q77Var = this.b) != null) {
+            m77Var2.d(q77Var);
+        }
+        this.a = m77Var;
+    }
+
+    @Override // g87
+    public final void e(m77 m77Var, boolean z) {
     }
 }

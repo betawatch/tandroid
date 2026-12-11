@@ -9,7 +9,7 @@ import android.graphics.PathMeasure;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class yz4 extends View {
     public final Paint a;
@@ -24,7 +24,7 @@ public final class yz4 extends View {
     public float s;
     public ValueAnimator w;
 
-    public yz4(Context context, iwb iwbVar) {
+    public yz4(Context context, ewb ewbVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
@@ -39,14 +39,14 @@ public final class yz4 extends View {
         this.n = -1.0f;
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(1.4f));
-        paint.setColor(vo2.f(0.15f, nwb.w0(nwb.A6, iwbVar), nwb.w0(nwb.d6, iwbVar)));
-        paint2.setColor(nwb.w0(nwb.Di, iwbVar));
+        paint.setStrokeWidth(am.M(1.4f));
+        paint.setColor(vo2.f(0.15f, jwb.w0(jwb.A6, ewbVar), jwb.w0(jwb.d6, ewbVar)));
+        paint2.setColor(jwb.w0(jwb.Di, ewbVar));
         paint3.setStyle(style);
-        paint3.setStrokeWidth(bm.M(1.6f));
+        paint3.setStrokeWidth(am.M(1.6f));
         paint3.setStrokeCap(Paint.Cap.ROUND);
         paint3.setStrokeJoin(Paint.Join.ROUND);
-        paint3.setColor(nwb.w0(nwb.Hi, iwbVar));
+        paint3.setColor(jwb.w0(jwb.Hi, ewbVar));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -66,10 +66,10 @@ public final class yz4 extends View {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
         this.w = ofFloat;
-        ofFloat.addUpdateListener(new gc4(this, (byte) 13));
-        this.w.addListener(new cx4(this, (byte) 1));
+        ofFloat.addUpdateListener(new wc4(this, (byte) 11));
+        this.w.addListener(new ax4(this, (byte) 1));
         this.w.setDuration(200L);
-        this.w.setInterpolator(t63.g);
+        this.w.setInterpolator(r63.g);
         this.w.start();
     }
 
@@ -79,7 +79,7 @@ public final class yz4 extends View {
         float width = getWidth();
         float height = getHeight();
         float min = Math.min(1.0f, this.s / 0.6f);
-        float h = lu2.h(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
+        float h = ku2.h(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
         RectF rectF = this.d;
         if (min < 1.0f) {
             Paint paint = this.a;
@@ -87,18 +87,18 @@ public final class yz4 extends View {
             f = 0.6f;
             rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
             paint.setAlpha((int) ((1.0f - min) * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(5.0f) - strokeWidth, bm.M(5.0f) - strokeWidth, paint);
+            canvas.drawRoundRect(rectF, am.M(5.0f) - strokeWidth, am.M(5.0f) - strokeWidth, paint);
         } else {
             f = 0.6f;
         }
         if (min > 0.0f) {
-            float interpolation = (t63.k.getInterpolation(min) * 0.4f) + f;
+            float interpolation = (r63.k.getInterpolation(min) * 0.4f) + f;
             canvas.save();
             canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
             Paint paint2 = this.b;
             paint2.setAlpha((int) (min * 255.0f));
             rectF.set(0.0f, 0.0f, width, height);
-            canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), paint2);
+            canvas.drawRoundRect(rectF, am.M(5.0f), am.M(5.0f), paint2);
             canvas.restore();
         }
         if (h > 0.0f) {

@@ -1,24 +1,14 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class a36 extends m71 {
-    public final /* synthetic */ bm3 f;
+public final class a36 {
+    public final c8 a;
+    public final byte b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a36(Bundle bundle, bm3 bm3Var) {
-        super(bundle);
-        this.f = bm3Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
-        }
-        this.f.removeSelfFromStack();
+    /* JADX WARN: Multi-variable type inference failed */
+    public a36(c8 c8Var, int i) {
+        this.a = c8Var;
+        this.b = i;
     }
 }

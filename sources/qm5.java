@@ -1,42 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class qm5 implements Comparable {
-    public final String a;
-    public final pm5 b;
+public final class qm5 {
+    public final long a;
+    public final boolean b;
     public final long c;
-    public final int d;
-    public final long e;
-    public final st3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+    public final long d;
+    public final boolean e;
 
-    public qm5(String str, pm5 pm5Var, long j, int i, long j2, st3 st3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = pm5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = st3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
-        }
-        return j < l.longValue() ? -1 : 0;
+    public qm5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
     }
 }

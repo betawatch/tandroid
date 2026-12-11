@@ -2,30 +2,40 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class arb extends erb {
-    public int d;
+public class arb {
+    public int a;
+    public int b;
+    public int c;
 
-    @Override // erb
-    public final int a(nrb nrbVar, grb grbVar, zqb zqbVar, int i, boolean z) {
-        return Math.max(0, this.a - zqbVar.a(grbVar, i));
+    public arb() {
+        c();
     }
 
-    @Override // erb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public int a(jrb jrbVar, crb crbVar, vqb vqbVar, int i, boolean z) {
+        return this.a - vqbVar.a(crbVar, i);
     }
 
-    @Override // erb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
     }
 
-    @Override // erb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public void c() {
+        this.a = TLObject.FLAG_31;
+        this.b = TLObject.FLAG_31;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            vqb vqbVar = jrb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

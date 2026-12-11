@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ym6 implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -26,7 +26,7 @@ public final /* synthetic */ class ym6 implements View.OnClickListener {
         }
     }
 
-    public /* synthetic */ ym6(bn6 bn6Var, tm4 tm4Var) {
+    public /* synthetic */ ym6(bn6 bn6Var, w64 w64Var) {
         this.b = bn6Var;
     }
 }

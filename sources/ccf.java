@@ -1,40 +1,83 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public abstract class ccf {
-    public static lqc a(View view, nqc nqcVar) {
-        lqc lqcVar = nqcVar.b;
-        if (lqcVar != null) {
-            return lqcVar;
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
         }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            jh6.j("Cannot add OnPostDrawListener to root view");
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
+    }
+
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
             return null;
         }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            lf4.g(th, true);
         }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        lqc lqcVar2 = (lqc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (lqcVar2 == null) {
-            ep4 ep4Var = new ep4(viewGroup.getContext());
-            lqc lqcVar3 = new lqc(ep4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, lqcVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(ep4Var, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(ep4Var, new ViewGroup.LayoutParams(1, 1));
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
+    }
+
+    public static String c(long j) {
+        StringBuilder o = zr8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = i4d.a;
+        Point point = am.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        File a2 = a(str);
+        File parentFile = a2.getParentFile();
+        StringBuilder l = j10.l(str, ".");
+        l.append(Thread.currentThread().getId());
+        l.append(".tmp");
+        File file = new File(parentFile, l.toString());
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                } else {
+                    fileOutputStream.close();
+                }
+            } finally {
             }
-            lqcVar2 = lqcVar3;
+        } finally {
+            try {
+            } finally {
+            }
         }
-        nqcVar.b = lqcVar2;
-        return lqcVar2;
     }
 }

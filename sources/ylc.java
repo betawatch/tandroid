@@ -1,20 +1,46 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ylc extends ImageReceiver {
-    public final /* synthetic */ zlc K1;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ylc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ylc(zlc zlcVar) {
-        super(null);
-        this.K1 = zlcVar;
+    public ylc(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver, ym
-    public final void invalidate() {
-        this.K1.invalidate();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        zlc zlcVar = new zlc();
+        zlcVar.b = (VectorDrawable) this.a.newDrawable();
+        return zlcVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        zlc zlcVar = new zlc();
+        zlcVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return zlcVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        zlc zlcVar = new zlc();
+        zlcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return zlcVar;
     }
 }

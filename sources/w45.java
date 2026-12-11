@@ -2,16 +2,16 @@
 
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class w45 implements q45 {
     public q45 a;
 
     @Override // q45
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         q45 q45Var = this.a;
         if (q45Var != null) {
-            q45Var.J(f, f2, f3, f4, canvas);
+            q45Var.P(f, f2, f3, f4, canvas);
         }
     }
 }

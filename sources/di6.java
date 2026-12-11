@@ -1,51 +1,48 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class di6 extends yf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qi6 b;
+public final class di6 extends d6 {
+    public final /* synthetic */ pi6 a;
 
-    public /* synthetic */ di6(qi6 qi6Var, byte b) {
-        this.a = b;
-        this.b = qi6Var;
+    public di6(pi6 pi6Var) {
+        this.a = pi6Var;
     }
 
-    @Override // yf9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        qi6 qi6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && qi6Var.u0 && qi6Var.v0) {
-                    bm.w1(qi6Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                boolean z = i != 0;
-                qi6Var.N = z;
-                if (!z && qi6Var.I != null) {
-                    qi6Var.I = null;
-                    break;
-                }
-                break;
+    @Override // d6
+    public final void b(int i) {
+        pi6 pi6Var = this.a;
+        if (i == -1) {
+            pi6Var.finishFragment();
+            return;
         }
-    }
-
-    @Override // yf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                qi6 qi6Var = this.b;
-                qi6Var.N0(false);
-                if (qi6Var.I != null) {
-                    qi6Var.K += i2;
-                    break;
-                }
-                break;
+        if (i != 1) {
+            if (i == 5) {
+                pi6Var.D0(false);
+                return;
+            }
+            if (i == 6) {
+                pi6Var.C0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && pi6Var.F != null) {
+                pi6Var.E0();
+                pi6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = pi6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            pi6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 }

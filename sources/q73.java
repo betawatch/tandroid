@@ -1,55 +1,60 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.EditText;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t73 b;
+public final class q73 extends View implements bwb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
 
-    public /* synthetic */ q73(t73 t73Var, byte b) {
-        this.a = b;
-        this.b = t73Var;
+    public q73(Context context, String str, String str2) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(am.M(24.0f));
+        textPaint2.setTextSize(am.M(14.0f));
+        textPaint.setColor(jwb.x0(null, jwb.G6, false));
+        textPaint2.setColor(jwb.x0(null, jwb.H6, false));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        t73 t73Var = this.b;
-        switch (b) {
-            case 0:
-                if (t73Var.b == null && (view = t73Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        t73Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = t73Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || t73Var.e) {
-                        try {
-                            t73Var.performHapticFeedback(3, 2);
-                            t73Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        t73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        t73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (t73Var.f) {
-                            t73Var.postDelayed(t73Var.h, 50L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                t73Var.n = false;
-                t73Var.f = true;
-                t73Var.h.run();
-                break;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        this.a.setColor(jwb.x0(null, jwb.G6, false));
+        this.b.setColor(jwb.x0(null, jwb.H6, false));
+        invalidate();
+    }
+
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

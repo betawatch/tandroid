@@ -4,9 +4,9 @@ import android.os.Binder;
 import androidx.car.app.model.InputCallbackDelegateImpl;
 import androidx.car.app.model.TabCallbackDelegateImpl;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c implements gi9 {
+public final /* synthetic */ class c implements xh9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Binder b;
     public final /* synthetic */ String c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class c implements gi9 {
         this.c = str;
     }
 
-    @Override // gi9
+    @Override // xh9
     public final Object a() {
         Object lambda$onInputTextChanged$1;
         Object lambda$onInputSubmitted$0;

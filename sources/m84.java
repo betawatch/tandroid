@@ -1,37 +1,118 @@
 // default package
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface m84 {
-    Map c(byte[] bArr);
+public final class m84 extends Exception {
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final sr4 h;
+    public final int n;
+    public final b57 r;
+    public final boolean s;
 
-    l84 e();
+    static {
+        String str = nkc.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        E = "3";
+        F = "4";
+        G = "5";
+    }
 
-    void f(oo6 oo6Var);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public m84(int i, Throwable th, int i2, String str, int i3, sr4 sr4Var, int i4, b57 b57Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, b57Var, SystemClock.elapsedRealtime(), z);
+        String str2;
+        int i5;
+        sr4 sr4Var2;
+        String str3;
+        String str4;
+        if (i == 0) {
+            str2 = str;
+            i5 = i3;
+            sr4Var2 = sr4Var;
+            str3 = "Source error";
+        } else if (i != 1) {
+            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
+            str2 = str;
+            i5 = i3;
+            sr4Var2 = sr4Var;
+        } else {
+            StringBuilder sb = new StringBuilder();
+            str2 = str;
+            sb.append(str2);
+            sb.append(" error, index=");
+            i5 = i3;
+            sb.append(i5);
+            sb.append(", format=");
+            sr4Var2 = sr4Var;
+            sb.append(sr4Var2);
+            sb.append(", format_supported=");
+            String str5 = nkc.a;
+            if (i4 == 0) {
+                str4 = "NO";
+            } else if (i4 == 1) {
+                str4 = "NO_UNSUPPORTED_SUBTYPE";
+            } else if (i4 == 2) {
+                str4 = "NO_UNSUPPORTED_DRM";
+            } else if (i4 == 3) {
+                str4 = "NO_EXCEEDS_CAPABILITIES";
+            } else {
+                if (i4 != 4) {
+                    xpb.b();
+                    throw null;
+                }
+                str4 = "YES";
+            }
+            sb.append(str4);
+            str3 = sb.toString();
+        }
+    }
 
-    yu4 g(byte[] bArr);
+    public final m84 a(b57 b57Var) {
+        String message = getMessage();
+        String str = nkc.a;
+        return new m84(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, b57Var, this.b, this.s);
+    }
 
-    byte[] i();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public m84(String str, Throwable th, int i, int i2, String str2, int i3, sr4 sr4Var, int i4, b57 b57Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        g5f.f(!z || i2 == 1);
+        g5f.f(th != null || i2 == 3);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = sr4Var;
+        this.n = i4;
+        this.r = b57Var;
+        this.s = z;
+    }
 
-    void k(byte[] bArr, byte[] bArr2);
-
-    void m(byte[] bArr);
-
-    byte[] o(byte[] bArr, byte[] bArr2);
-
-    void q(byte[] bArr);
-
-    void release();
-
-    k84 s(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int t();
-
-    void u(byte[] bArr, jo8 jo8Var);
-
-    boolean x(String str, byte[] bArr);
+    public m84(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
+    }
 }

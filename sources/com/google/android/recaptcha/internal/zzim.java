@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzim extends lob implements tv4 {
+final class zzim extends hob implements rv4 {
     public static final /* synthetic */ int zze = 0;
     int zza;
     final /* synthetic */ zziz zzb;
@@ -13,35 +13,35 @@ final class zzim extends lob implements tv4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzim(zziz zzizVar, List list, zzip zzipVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzim(zziz zzizVar, List list, zzip zzipVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzizVar;
         this.zzc = list;
         this.zzd = zzipVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzim zzimVar = new zzim(this.zzb, this.zzc, this.zzd, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzim zzimVar = new zzim(this.zzb, this.zzc, this.zzd, dz2Var);
         zzimVar.zzf = obj;
         return zzimVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzim) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzim) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         Object zzh;
         int i = this.zza;
-        whc whcVar = whc.a;
-        f7f.b(obj);
+        mhc mhcVar = mhc.a;
+        w6f.b(obj);
         if (i != 0) {
-            return whcVar;
+            return mhcVar;
         }
-        b03 b03Var = (b03) this.zzf;
+        yz2 yz2Var = (yz2) this.zzf;
         while (true) {
             zziz zzizVar = this.zzb;
             if (zzizVar.zza() < 0) {
@@ -49,8 +49,8 @@ final class zzim extends lob implements tv4 {
             }
             List list = this.zzc;
             if (zzizVar.zza() < list.size()) {
-                v06 v06Var = (v06) b03Var.c().get(dl5.c);
-                if (!(v06Var != null ? v06Var.isActive() : true)) {
+                t06 t06Var = (t06) yz2Var.c().get(cl5.c);
+                if (!(t06Var != null ? t06Var.isActive() : true)) {
                     break;
                 }
                 zzzu zzzuVar = (zzzu) list.get(zzizVar.zza());
@@ -58,11 +58,11 @@ final class zzim extends lob implements tv4 {
                     zzip.zzf(this.zzd, zzzuVar, zzizVar);
                 } catch (Exception e) {
                     zzzuVar.zzk();
-                    e3e.a(zzzuVar.zzg());
+                    x2e.a(zzzuVar.zzg());
                     List zzj = zzzuVar.zzj();
                     final zzip zzipVar = this.zzd;
-                    sn2.f(zzj, null, null, null, new fv4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
-                        @Override // fv4
+                    sn2.f(zzj, null, null, null, new dv4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
+                        @Override // dv4
                         public final Object invoke(Object obj2) {
                             ((zzzt) obj2).getClass();
                             return "";
@@ -71,15 +71,15 @@ final class zzim extends lob implements tv4 {
                     zziz zzizVar2 = this.zzb;
                     this.zza = 1;
                     zzh = zzipVar.zzh(e, zzizVar2, this);
-                    c03 c03Var = c03.a;
-                    if (zzh == c03Var) {
-                        return c03Var;
+                    zz2 zz2Var = zz2.a;
+                    if (zzh == zz2Var) {
+                        return zz2Var;
                     }
                 }
             } else {
                 break;
             }
         }
-        return whcVar;
+        return mhcVar;
     }
 }

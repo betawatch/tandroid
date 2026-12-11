@@ -4,9 +4,9 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q8 implements vd {
+public final /* synthetic */ class q8 implements ud {
     public final /* synthetic */ byte a;
     public final /* synthetic */ w8 b;
 
@@ -15,8 +15,8 @@ public final /* synthetic */ class q8 implements vd {
         this.b = w8Var;
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
+    @Override // ud
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
         w8 w8Var = this.b;
         switch (b) {
@@ -27,7 +27,7 @@ public final /* synthetic */ class q8 implements vd {
                     w8Var.getParentActivity().startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:

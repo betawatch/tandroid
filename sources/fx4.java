@@ -1,62 +1,46 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fx4 implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class fx4 extends LruCache {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gx4 b;
-    public final /* synthetic */ ix4 c;
 
-    public /* synthetic */ fx4(gx4 gx4Var, ix4 ix4Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fx4(int i, byte b) {
+        super(i);
         this.a = b;
-        this.b = gx4Var;
-        this.c = ix4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ix4 ix4Var = this.c;
-        gx4 gx4Var = this.b;
-        switch (b) {
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
             case 0:
-                cv cvVar = gx4Var.c.d;
-                cvVar.getClass();
-                int S = RecyclerView.S(ix4Var);
-                if (S != -1) {
-                    ve9 ve9Var = cvVar.U0;
-                    if (ve9Var == null) {
-                        we9 we9Var = cvVar.V0;
-                        if (we9Var != null) {
-                            we9Var.c(0.0f, 0.0f, S, ix4Var);
-                            break;
-                        }
-                    } else {
-                        ve9Var.d(S, ix4Var);
-                        break;
-                    }
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !gx4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    break;
                 }
                 break;
             default:
-                cv cvVar2 = gx4Var.c.d;
-                cvVar2.getClass();
-                int S2 = RecyclerView.S(ix4Var);
-                if (S2 != -1) {
-                    xe9 xe9Var = cvVar2.W0;
-                    if (xe9Var == null) {
-                        ye9 ye9Var = cvVar2.X0;
-                        if (ye9Var != null) {
-                            ye9Var.c(0.0f, 0.0f, S2, ix4Var);
-                            break;
-                        }
-                    } else {
-                        xe9Var.d(S2, ix4Var);
-                        break;
-                    }
-                }
+                super.entryRemoved(z, obj, obj2, obj3);
                 break;
+        }
+    }
+
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((m45) obj2).d;
+            case 2:
+                hm8 hm8Var = (hm8) obj2;
+                return Math.max(1, mm8.a(hm8Var.q) + mm8.a(hm8Var.o) + mm8.a(hm8Var.n) + mm8.a(hm8Var.m) + mm8.a(hm8Var.l) + mm8.a(hm8Var.k) + mm8.a(hm8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
     }
 }

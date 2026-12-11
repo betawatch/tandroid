@@ -1,35 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mc7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nc7 b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    public /* synthetic */ mc7(nc7 nc7Var, byte b) {
-        this.a = b;
-        this.b = nc7Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class mc7 extends LinearLayout {
+    public static final /* synthetic */ int d = 0;
+    public final TextView[] a;
+    public final TextView[] b;
+    public final /* synthetic */ nc7 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mc7(nc7 nc7Var, Context context) {
+        super(context);
+        this.c = nc7Var;
+        this.a = new TextView[4];
+        this.b = new TextView[4];
+        setOrientation(1);
+        setPadding(am.M(16.0f), 0, am.M(16.0f), am.M(16.0f));
+        int i = 0;
+        while (i < 2) {
+            LinearLayout j = gp9.j(context, 0);
+            for (int i2 = 0; i2 < 2; i2++) {
+                LinearLayout j2 = gp9.j(context, 1);
+                LinearLayout j3 = gp9.j(context, 0);
+                int i3 = (i << 1) + i2;
+                this.a[i3] = new TextView(context);
+                this.b[i3] = new TextView(context);
+                this.a[i3].setTypeface(am.o());
+                this.a[i3].setTextSize(1, 17.0f);
+                this.b[i3].setTextSize(1, 13.0f);
+                this.b[i3].setGravity(3);
+                j3.addView(this.a[i3]);
+                j2.addView(j3);
+                j2.addView(this.b[i3]);
+                j.addView(j2, b1f.l(1.0f, -1, -2));
+            }
+            addView(j, b1f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
+            i++;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nc7 nc7Var = this.b;
-        switch (b) {
-            case 0:
-                nc7Var.W = null;
-                if (o21.a) {
-                    mf4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
-            default:
-                nc7Var.W = null;
-                if (o21.a) {
-                    mf4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
+    public final void a() {
+        for (int i = 0; i < 4; i++) {
+            TextView textView = this.a[i];
+            int i2 = jwb.G6;
+            nc7 nc7Var = this.c;
+            textView.setTextColor(jwb.w0(i2, nc7Var.getResourceProvider()));
+            this.b[i].setTextColor(jwb.w0(jwb.z6, nc7Var.getResourceProvider()));
         }
     }
 }

@@ -1,42 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class euc implements RequestDelegate {
+public final /* synthetic */ class euc implements qkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ euc(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ euc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = voIPService;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                ((VoIPService) obj3).lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
-                break;
-            case 1:
-                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (iuc) obj, tLObject, tL_error);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 break;
             default:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (iuc) obj, tLObject, tL_error);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 break;
         }
     }

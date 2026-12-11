@@ -1,34 +1,33 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r5c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
+public final class r5c extends krc {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ s5c c;
 
-    public /* synthetic */ r5c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public r5c(s5c s5cVar, int i) {
+        this.c = s5cVar;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                t5c t5cVar = toolbar.f0;
-                c87 c87Var = t5cVar == null ? null : t5cVar.b;
-                if (c87Var != null) {
-                    c87Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
+    @Override // krc, jrc
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // krc, jrc
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // jrc
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        this.c.a.setVisibility(this.b);
     }
 }

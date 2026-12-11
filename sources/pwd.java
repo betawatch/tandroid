@@ -1,40 +1,26 @@
 // default package
 
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pwd implements l4e {
-    public static final pwd b = new pwd(0);
-    public final /* synthetic */ byte a;
+public final class pwd extends nvd {
+    public final /* synthetic */ vwd r;
 
-    public /* synthetic */ pwd(byte b2) {
-        this.a = b2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pwd(vwd vwdVar) {
+        super((byte) 4);
+        this.r = vwdVar;
     }
 
-    @Override // l4e
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return swd.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        dxd dxdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(dxdVar.c.x.get(i), dxdVar.d.get(i));
     }
 
-    @Override // l4e
-    public final b8e zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!swd.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (b8e) swd.d(cls.asSubclass(swd.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public enum dx9 {
-    b(480),
-    c(360);
+public interface dx9 {
+    void k(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    dx9(int i) {
-        this.a = i;
-    }
+    void t(MediaFormat mediaFormat);
 }

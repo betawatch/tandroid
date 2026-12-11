@@ -1,20 +1,15 @@
 // default package
 
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class wl1 {
-    public static final Charset a;
-
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class wl1 {
+    public long[] a;
+    public it4 b;
+    public String c;
+    public String d;
+    public int g;
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public int h = -16777216;
+    public int i = -1;
 }

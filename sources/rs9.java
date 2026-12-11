@@ -1,176 +1,125 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class rs9 extends xr9 {
-    public final at9 Z;
-    public final at9[] a0;
-    public final boolean b0;
-    public int c0;
-    public int d0;
-    public int e0;
+public final class rs9 extends MetricAffectingSpan {
+    public final us9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rs9(bt9 bt9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(bt9Var, rect, i);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.e0 = -1;
-        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
-        this.b0 = false;
-        at9 at9Var = new at9(bt9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = at9Var;
-        this.a0 = new at9[]{at9Var};
+    public rs9(us9 us9Var, int i, boolean z) {
+        this.a = us9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override // xr9
-    public final int I() {
-        return this.c0;
-    }
-
-    @Override // xr9
-    public int J() {
-        Rect rect = this.b;
-        return this.Z.b.getHeight() + rect.top + this.c0 + this.d0 + rect.bottom;
-    }
-
-    @Override // xr9
-    public final int K() {
-        Rect rect = this.b;
-        return this.Z.q() + rect.left + rect.right;
-    }
-
-    @Override // xr9
-    public final int L() {
-        Rect rect = this.b;
-        return this.Z.r() + rect.left + rect.right;
-    }
-
-    @Override // xr9
-    public final zub[] M() {
-        return this.a0;
-    }
-
-    @Override // xr9
-    public final void U() {
-        this.Z.k(this.Y);
-    }
-
-    @Override // xr9
-    public final void W() {
-        this.Z.h(this.Y);
-    }
-
-    @Override // xr9
-    public void X(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, this.c0);
-        int j0 = j0();
-        at9 at9Var = this.Z;
-        if (j0 != 0) {
-            at9Var.c = (this.b.left + j0) - at9Var.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            at9Var.d(canvas, at9Var.T);
-            canvas.restore();
-        } else {
-            at9Var.d(canvas, at9Var.T);
-        }
-        canvas.restore();
-    }
-
-    @Override // xr9
-    public final void Y(Canvas canvas, int i, float f) {
-        canvas.save();
-        canvas.translate(0.0f, this.c0);
-        int j0 = j0();
-        at9 at9Var = this.Z;
-        if (j0 != 0) {
-            at9Var.c = (this.b.left + j0) - at9Var.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            at9Var.m(canvas, i, f);
-            canvas.restore();
-        } else {
-            at9Var.m(canvas, i, f);
-        }
-        canvas.restore();
-    }
-
-    @Override // xr9
-    public boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -this.c0);
-        boolean t = this.Z.t(motionEvent);
-        motionEvent.offsetLocation(j0, this.c0);
-        return t;
-    }
-
-    @Override // xr9, so7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // xr9
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2 + this.c0, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            at9 at9Var = this.Z;
-            at9Var.c = (i + j0) - at9Var.f;
-        }
-    }
-
-    public final int j0() {
+    public final void a(TextPaint textPaint) {
+        Typeface q1;
         int M;
-        int r;
-        Rect rect = this.b;
-        at9 at9Var = this.Z;
-        boolean z = this.b0;
-        bt9 bt9Var = this.a;
-        if (z) {
-            M = (((bt9Var.C + bt9Var.T) - bt9Var.S) - at9Var.r()) / 2;
-            r = rect.left;
+        int w0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            q1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            q1 = am.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            q1 = TLObject.hasFlag(i, 32) ? am.q1("fonts/rmediumitalic.ttf") : am.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            q1 = Typeface.MONOSPACE;
         } else {
-            if (!bt9Var.H()) {
-                return 0;
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            q1 = hasFlag ? z ? am.q1("fonts/rmediumitalic.ttf") : am.o() : z ? am.q1("fonts/ritalic.ttf") : null;
+        }
+        if (q1 != null) {
+            textPaint.setTypeface(q1);
+        }
+        int i3 = uma.R0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = am.M(i3 + 4);
+                    break;
+                case 2:
+                    M = am.M(i3 + 2);
+                    break;
+                case 3:
+                    M = am.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = am.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = am.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = am.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = am.M(i3 - 2);
+                    break;
+                case 10:
+                    M = am.M(i3 - 2);
+                    break;
+                case 14:
+                    M = am.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = am.M(i3 - 2);
+                    break;
+                default:
+                    M = am.M(i3);
+                    break;
             }
-            M = (((bt9Var.C + bt9Var.T) - bm.M(14.0f)) - rect.right) - rect.left;
-            r = at9Var.r();
+        } else {
+            M = am.M(i3);
         }
-        return M - r;
-    }
-
-    public final void k0(int i, int i2) {
-        this.c0 = i;
-        this.d0 = i2;
-        h0();
-    }
-
-    @Override // xr9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        xr9.n(spannableStringBuilder, this.Z, this.a0);
-    }
-
-    @Override // xr9
-    public final boolean v(CharacterStyle characterStyle, int i, pr9 pr9Var) {
-        if (!this.Z.o(characterStyle, pr9Var)) {
-            return false;
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= am.M(4.0f);
         }
-        Rect rect = this.b;
-        pr9Var.e = (j0() + rect.left) - r0.f;
-        pr9Var.f = i + rect.top + this.c0;
-        return true;
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                us9 us9Var = this.a;
+                if (i2 == 11) {
+                    w0 = jwb.w0(us9Var.D() ? jwb.Tb : jwb.Nd, us9Var.D);
+                } else if (i2 == 10) {
+                    w0 = jwb.r1(0.5f, jwb.w0(us9Var.D() ? jwb.Wc : jwb.Vc, us9Var.D));
+                } else {
+                    w0 = jwb.w0(us9Var.D() ? jwb.Wc : jwb.Vc, us9Var.D);
+                }
+                textPaint.setColor(w0);
+            }
+        }
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= am.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = am.M(2.0f) + textPaint.baselineShift;
+        }
     }
 
-    @Override // xr9
-    public final boolean w() {
-        return this.b0;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

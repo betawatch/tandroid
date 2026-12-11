@@ -1,25 +1,12 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class oi extends FrameLayout {
-    public final /* synthetic */ ri2[] a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi(Activity activity, ri2[] ri2VarArr) {
-        super(activity);
-        this.a = ri2VarArr;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ri2[] ri2VarArr = this.a;
-        if (ri2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), ri2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+public final class oi extends TextView {
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

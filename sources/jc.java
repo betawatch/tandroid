@@ -1,22 +1,31 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class jc extends hc {
-    public int n;
-    public boolean r;
+public final class jc extends gc {
+    public final kka n;
+    public final kka r;
 
-    @Override // x4d
-    public final void G(Canvas canvas, l4d l4dVar) {
-        d(l4dVar);
-        int b = l4dVar.b();
-        if (!this.r || this.n != b) {
-            this.r = true;
-            this.n = b;
-            this.b.setColorUniform("color", b);
-        }
-        a(canvas, l4dVar);
+    public jc() {
+        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nuniform shader shaderGradientSoftLight;\nhalf4 main(float2 p) {\n    half a = shaderPattern.eval(p).a;\n    half4 gradient = shaderGradient.eval(p);\n    half4 gradientSoftLight = shaderGradientSoftLight.eval(p);\n    return half4(mix(gradient.rgb, gradientSoftLight.rgb, a), 1.0);\n}\n");
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.n = new kka(tileMode);
+        this.r = new kka(tileMode);
+    }
+
+    @Override // n4d
+    public final void E(Canvas canvas, b4d b4dVar) {
+        d(b4dVar);
+        boolean b = b(b4dVar);
+        Bitmap bitmap = b4dVar.h;
+        Matrix matrix = b4dVar.c;
+        c("shaderGradient", this.n, bitmap, matrix, b);
+        c("shaderGradientSoftLight", this.r, b4dVar.d(), matrix, b);
+        a(canvas, b4dVar);
     }
 }

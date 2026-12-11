@@ -1,34 +1,44 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class jbc implements Iterator {
-    public final Iterator a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class jbc extends pf9 {
+    public final /* synthetic */ xbc a;
 
-    public jbc(Iterator it) {
-        it.getClass();
-        this.a = it;
+    public jbc(xbc xbcVar) {
+        this.a = xbcVar;
     }
 
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    @Override // pf9
+    public final void a(RecyclerView recyclerView, int i) {
+        xbc xbcVar = this.a;
+        ibc ibcVar = xbcVar.C1;
+        if (i == 0) {
+            xbcVar.B1 = false;
+        } else if (i != 2) {
+            return;
+        }
+        if (xbcVar.B0(false) <= 0.0f || xbcVar.B0(false) >= am.M(96.0f) || !ibcVar.canScrollVertically(1) || !xbcVar.E0()) {
+            return;
+        }
+        xbcVar.B1 = true;
+        ibcVar.A0(0, (int) xbcVar.B0(false), null);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        this.a.remove();
+    @Override // pf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        xbc xbcVar = this.a;
+        xbcVar.b.invalidate();
+        boolean canScrollVertically = xbcVar.C1.canScrollVertically(1);
+        View view = xbcVar.G1;
+        Boolean bool = xbcVar.M1;
+        if (bool == null || bool.booleanValue() != canScrollVertically) {
+            xbcVar.M1 = Boolean.valueOf(canScrollVertically);
+            view.animate().cancel();
+            zr8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), r63.h, 320L);
+        }
     }
 }

@@ -1,68 +1,68 @@
 // default package
 
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xq1 extends xk8 {
-    public final /* synthetic */ kw1 a;
+public final class xq1 implements View.OnClickListener {
+    public final /* synthetic */ nb7 a;
+    public final /* synthetic */ ye9 b;
+    public final /* synthetic */ LinearLayout c;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ hw1 f;
 
-    public xq1(kw1 kw1Var) {
-        this.a = kw1Var;
+    public xq1(hw1 hw1Var, nb7 nb7Var, ye9 ye9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.f = hw1Var;
+        this.a = nb7Var;
+        this.b = ye9Var;
+        this.c = linearLayout;
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.e = iArr;
     }
 
-    @Override // xk8, dl8
-    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            kw1 kw1Var = this.a;
-            if (i < kw1Var.hb.size()) {
-                kw1Var.zb((TLRPC.BotInlineResult) kw1Var.hb.get(i), z, i2, 0L);
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        nb7 nb7Var = this.a;
+        ArrayList arrayList = nb7Var.b;
+        ArrayList arrayList2 = nb7Var.c;
+        hw1 hw1Var = this.f;
+        if (hw1Var.i9 == null || arrayList2.isEmpty()) {
+            return;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // xk8, dl8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        qs1 qs1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            kw1 kw1Var = this.a;
-            if (i < kw1Var.hb.size() && (qs1Var = kw1Var.X1) != null && qs1Var.getListView() != null) {
-                int childCount = kw1Var.X1.getListView().getChildCount();
-                Object obj = kw1Var.hb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = kw1Var.X1.getListView().getChildAt(i2);
-                    if (childAt instanceof cz2) {
-                        cz2 cz2Var = (cz2) childAt;
-                        if (cz2Var.getResult() == obj) {
-                            imageReceiver = cz2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                el8 el8Var = new el8();
-                                el8Var.b = iArr[0];
-                                el8Var.c = iArr[1];
-                                el8Var.d = kw1Var.X1.getListView();
-                                el8Var.a = imageReceiver;
-                                el8Var.e = imageReceiver.p();
-                                el8Var.h = imageReceiver.z();
-                                return el8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject != null) {
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
                 }
+                hw1Var.presentFragment(new ProfileActivity(bundle, null));
+                hw1Var.N5(true);
+                return;
             }
+            return;
         }
-        return null;
+        if (uma.X0 > 0 && hw1Var.m1.getKeyboardHeight() < am.M(20.0f)) {
+            e41 t = new m41(x21.a(hw1Var.getParentActivity()), hw1Var.Ha).t(am.V2(jh6.M0(2131748215, null)), null);
+            hw1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            uma.O(uma.X0 - 1);
+        }
+        ye9 ye9Var = this.b;
+        ye9Var.requestLayout();
+        this.c.requestLayout();
+        ye9Var.getAdapter().f();
+        this.d.getSwipeBack().e(this.e[0]);
     }
 }

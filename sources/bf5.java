@@ -7,7 +7,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bf5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -58,12 +58,12 @@ public final /* synthetic */ class bf5 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             default:
-                m8b m8bVar = (m8b) view;
+                h8b h8bVar = (h8b) view;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m8bVar.r = vo2.f(floatValue2, i4, i3);
-                m8bVar.s = vo2.f(floatValue2, i2, i);
-                m8bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{m8bVar.r, m8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                m8bVar.invalidate();
+                h8bVar.r = vo2.f(floatValue2, i4, i3);
+                h8bVar.s = vo2.f(floatValue2, i2, i);
+                h8bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{h8bVar.r, h8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                h8bVar.invalidate();
                 break;
         }
     }

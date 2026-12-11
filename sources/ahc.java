@@ -1,6 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class ahc extends t93 {
+import android.view.View;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ahc implements xkc {
+    public final /* synthetic */ byte a;
+
+    @Override // xkc
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                View view = (View) obj;
+                if (view instanceof q8c) {
+                    ((q8c) view).a(true);
+                    break;
+                }
+                break;
+        }
+    }
 }

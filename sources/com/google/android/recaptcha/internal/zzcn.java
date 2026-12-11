@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzcn implements Comparable {
     private int zza;
@@ -8,7 +8,7 @@ public final class zzcn implements Comparable {
     private long zzc;
 
     public final String toString() {
-        return j07.o(rlb.i(10, String.valueOf(this.zzb)), " us| #Usages: ", rlb.i(5, String.valueOf(this.zza)), kwb.l("avgExecutionTime: ", rlb.i(10, String.valueOf(this.zzb / this.zza)), " us| maxExecutionTime: ", rlb.i(10, String.valueOf(this.zzc)), " us| totalTime: "));
+        return xz6.o(mlb.i(10, String.valueOf(this.zzb)), " us| #Usages: ", mlb.i(5, String.valueOf(this.zza)), gwb.l("avgExecutionTime: ", mlb.i(10, String.valueOf(this.zzb / this.zza)), " us| maxExecutionTime: ", mlb.i(10, String.valueOf(this.zzc)), " us| totalTime: "));
     }
 
     @Override // java.lang.Comparable

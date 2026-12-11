@@ -1,109 +1,841 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ThemeActivity;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Camera;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.drawable.Drawable;
+import android.util.Size;
+import android.util.SparseIntArray;
+import android.view.ContextThemeWrapper;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xwb extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+public final class xwb extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    public xwb(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xwb(ContextThemeWrapper contextThemeWrapper, final rh8 rh8Var) {
+        super(contextThemeWrapper);
+        this.a = (byte) 16;
+        this.b = new c8[]{r13, r13, r13, r13, r13};
+        final byte b = 1;
+        setOrientation(1);
+        final byte b2 = 0;
+        c8 c = t7.c(false, false, this, R.drawable.msg_speed_0_2, jh6.M0(2131744839, null), false, null);
+        c.d(-328966, -328966);
+        c.setOnClickListener(new View.OnClickListener() { // from class: bxa
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                rh8 rh8Var2 = rh8Var;
+                switch (b3) {
+                    case 0:
+                        PhotoViewer photoViewer = rh8Var2.a;
+                        Drawable[] drawableArr = PhotoViewer.f9;
+                        photoViewer.x(true, true, 0.2f);
+                        break;
+                    case 1:
+                        PhotoViewer photoViewer2 = rh8Var2.a;
+                        Drawable[] drawableArr2 = PhotoViewer.f9;
+                        photoViewer2.x(true, true, 0.5f);
+                        break;
+                    case 2:
+                        PhotoViewer photoViewer3 = rh8Var2.a;
+                        Drawable[] drawableArr3 = PhotoViewer.f9;
+                        photoViewer3.x(true, true, 1.0f);
+                        break;
+                    case 3:
+                        PhotoViewer photoViewer4 = rh8Var2.a;
+                        Drawable[] drawableArr4 = PhotoViewer.f9;
+                        photoViewer4.x(true, true, 1.5f);
+                        break;
+                    default:
+                        PhotoViewer photoViewer5 = rh8Var2.a;
+                        Drawable[] drawableArr5 = PhotoViewer.f9;
+                        photoViewer5.x(true, true, 2.0f);
+                        break;
+                }
+            }
+        });
+        c.setSelectorColor(268435455);
+        c8 c2 = t7.c(false, false, this, R.drawable.msg_speed_slow, jh6.M0(2131744842, null), false, null);
+        c2.d(-328966, -328966);
+        c2.setOnClickListener(new View.OnClickListener() { // from class: bxa
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                rh8 rh8Var2 = rh8Var;
+                switch (b3) {
+                    case 0:
+                        PhotoViewer photoViewer = rh8Var2.a;
+                        Drawable[] drawableArr = PhotoViewer.f9;
+                        photoViewer.x(true, true, 0.2f);
+                        break;
+                    case 1:
+                        PhotoViewer photoViewer2 = rh8Var2.a;
+                        Drawable[] drawableArr2 = PhotoViewer.f9;
+                        photoViewer2.x(true, true, 0.5f);
+                        break;
+                    case 2:
+                        PhotoViewer photoViewer3 = rh8Var2.a;
+                        Drawable[] drawableArr3 = PhotoViewer.f9;
+                        photoViewer3.x(true, true, 1.0f);
+                        break;
+                    case 3:
+                        PhotoViewer photoViewer4 = rh8Var2.a;
+                        Drawable[] drawableArr4 = PhotoViewer.f9;
+                        photoViewer4.x(true, true, 1.5f);
+                        break;
+                    default:
+                        PhotoViewer photoViewer5 = rh8Var2.a;
+                        Drawable[] drawableArr5 = PhotoViewer.f9;
+                        photoViewer5.x(true, true, 2.0f);
+                        break;
+                }
+            }
+        });
+        c2.setSelectorColor(268435455);
+        c8 c3 = t7.c(false, false, this, R.drawable.msg_speed_normal, jh6.M0(2131744843, null), false, null);
+        c3.d(-328966, -328966);
+        final byte b3 = 2;
+        c3.setOnClickListener(new View.OnClickListener() { // from class: bxa
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                rh8 rh8Var2 = rh8Var;
+                switch (b32) {
+                    case 0:
+                        PhotoViewer photoViewer = rh8Var2.a;
+                        Drawable[] drawableArr = PhotoViewer.f9;
+                        photoViewer.x(true, true, 0.2f);
+                        break;
+                    case 1:
+                        PhotoViewer photoViewer2 = rh8Var2.a;
+                        Drawable[] drawableArr2 = PhotoViewer.f9;
+                        photoViewer2.x(true, true, 0.5f);
+                        break;
+                    case 2:
+                        PhotoViewer photoViewer3 = rh8Var2.a;
+                        Drawable[] drawableArr3 = PhotoViewer.f9;
+                        photoViewer3.x(true, true, 1.0f);
+                        break;
+                    case 3:
+                        PhotoViewer photoViewer4 = rh8Var2.a;
+                        Drawable[] drawableArr4 = PhotoViewer.f9;
+                        photoViewer4.x(true, true, 1.5f);
+                        break;
+                    default:
+                        PhotoViewer photoViewer5 = rh8Var2.a;
+                        Drawable[] drawableArr5 = PhotoViewer.f9;
+                        photoViewer5.x(true, true, 2.0f);
+                        break;
+                }
+            }
+        });
+        c3.setSelectorColor(268435455);
+        c8 c4 = t7.c(false, false, this, R.drawable.msg_speed_fast, jh6.M0(2131744846, null), false, null);
+        c4.d(-328966, -328966);
+        final byte b4 = 3;
+        c4.setOnClickListener(new View.OnClickListener() { // from class: bxa
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b4;
+                rh8 rh8Var2 = rh8Var;
+                switch (b32) {
+                    case 0:
+                        PhotoViewer photoViewer = rh8Var2.a;
+                        Drawable[] drawableArr = PhotoViewer.f9;
+                        photoViewer.x(true, true, 0.2f);
+                        break;
+                    case 1:
+                        PhotoViewer photoViewer2 = rh8Var2.a;
+                        Drawable[] drawableArr2 = PhotoViewer.f9;
+                        photoViewer2.x(true, true, 0.5f);
+                        break;
+                    case 2:
+                        PhotoViewer photoViewer3 = rh8Var2.a;
+                        Drawable[] drawableArr3 = PhotoViewer.f9;
+                        photoViewer3.x(true, true, 1.0f);
+                        break;
+                    case 3:
+                        PhotoViewer photoViewer4 = rh8Var2.a;
+                        Drawable[] drawableArr4 = PhotoViewer.f9;
+                        photoViewer4.x(true, true, 1.5f);
+                        break;
+                    default:
+                        PhotoViewer photoViewer5 = rh8Var2.a;
+                        Drawable[] drawableArr5 = PhotoViewer.f9;
+                        photoViewer5.x(true, true, 2.0f);
+                        break;
+                }
+            }
+        });
+        c4.setSelectorColor(268435455);
+        c8 c5 = t7.c(false, false, this, R.drawable.msg_speed_superfast, jh6.M0(2131744840, null), false, null);
+        c5.d(-328966, -328966);
+        final byte b5 = 4;
+        c5.setOnClickListener(new View.OnClickListener() { // from class: bxa
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b5;
+                rh8 rh8Var2 = rh8Var;
+                switch (b32) {
+                    case 0:
+                        PhotoViewer photoViewer = rh8Var2.a;
+                        Drawable[] drawableArr = PhotoViewer.f9;
+                        photoViewer.x(true, true, 0.2f);
+                        break;
+                    case 1:
+                        PhotoViewer photoViewer2 = rh8Var2.a;
+                        Drawable[] drawableArr2 = PhotoViewer.f9;
+                        photoViewer2.x(true, true, 0.5f);
+                        break;
+                    case 2:
+                        PhotoViewer photoViewer3 = rh8Var2.a;
+                        Drawable[] drawableArr3 = PhotoViewer.f9;
+                        photoViewer3.x(true, true, 1.0f);
+                        break;
+                    case 3:
+                        PhotoViewer photoViewer4 = rh8Var2.a;
+                        Drawable[] drawableArr4 = PhotoViewer.f9;
+                        photoViewer4.x(true, true, 1.5f);
+                        break;
+                    default:
+                        PhotoViewer photoViewer5 = rh8Var2.a;
+                        Drawable[] drawableArr5 = PhotoViewer.f9;
+                        photoViewer5.x(true, true, 2.0f);
+                        break;
+                }
+            }
+        });
+        c5.setSelectorColor(268435455);
+        View dz8Var = new dz8(contextThemeWrapper, (byte) 9);
+        dz8Var.setMinimumWidth(am.M(196.0f));
+        dz8Var.setBackgroundColor(-15198184);
+        addView(dz8Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) dz8Var.getLayoutParams();
+        if (jh6.a0) {
+            layoutParams.gravity = 5;
+        }
+        layoutParams.width = -1;
+        layoutParams.height = am.M(8.0f);
+        dz8Var.setLayoutParams(layoutParams);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            this.a.v0();
-            return;
-        }
-        if (i == 2) {
-            lwb i2 = nwb.C0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().K4(i2.b, i2);
-                dv7.e().k(dv7.x4, i2.b, i2);
-                return;
-            }
-            String str = "https://" + themeActivity.getMessagesController().P2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new nma(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
-        }
-        if (i == 3) {
-            this.a.w0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = kh6.M0(2131743732, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = kh6.M0(2131743733, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(kh6.M0(2131745781, "Reset"), new hoa(this, (byte) 28));
-                alertDialog$Builder.g(kh6.M0(2131752563, "Cancel"), null);
-                de deVar = alertDialog$Builder.a;
-                this.a.showDialog(deVar);
-                TextView textView = (TextView) deVar.d(-1);
-                if (textView != null) {
-                    lxb.X(textView, nwb.q7, null);
-                    return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.b;
+                float f = chatActivityEnterView.y1;
+                if (f < 1.0f) {
+                    if (f <= 0.0f) {
+                        super.dispatchDraw(canvas);
+                        break;
+                    } else {
+                        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.y1) * 255.0f));
+                        super.dispatchDraw(canvas);
+                        canvas.restoreToCount(saveLayerAlpha);
+                        break;
+                    }
                 }
-                return;
-            }
-            return;
+                break;
+            case 10:
+                int width = getWidth() / 2;
+                int height = getHeight() / 2;
+                psc pscVar = (psc) this.b;
+                Camera camera = pscVar.M;
+                camera.save();
+                camera.rotateY(7.0f);
+                Matrix matrix = pscVar.N;
+                camera.getMatrix(matrix);
+                camera.restore();
+                float f2 = -width;
+                float f3 = -height;
+                matrix.preTranslate(f2, f3);
+                float f4 = width;
+                float f5 = height;
+                matrix.postTranslate(f4, f5);
+                canvas.save();
+                canvas.clipRect(width, 0, getWidth(), getHeight());
+                canvas.concat(matrix);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                camera.save();
+                camera.rotateY(-7.0f);
+                Matrix matrix2 = pscVar.O;
+                camera.getMatrix(matrix2);
+                camera.restore();
+                matrix2.preTranslate(f2, f3);
+                matrix2.postTranslate(f4, f5);
+                canvas.save();
+                canvas.clipRect(0, 0, width, getHeight());
+                canvas.concat(matrix2);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            case 11:
+                b79 b79Var = (b79) this.b;
+                xwb xwbVar = b79Var.c;
+                int i = b79Var.e;
+                if (i >= 0 && i < xwbVar.getChildCount()) {
+                    float width2 = (r2.getWidth() / 2.0f) + r2.getLeft();
+                    if (xwbVar.getChildAt(b79Var.e).getWidth() != 0) {
+                        if (Float.isNaN(b79Var.f)) {
+                            b79Var.f = width2;
+                        } else {
+                            float f6 = b79Var.f;
+                            if (f6 != width2) {
+                                float f7 = width2 - f6;
+                                if (Math.abs(f7) >= 0.5f) {
+                                    width2 = (f7 * 0.3f) + b79Var.f;
+                                }
+                                b79Var.f = width2;
+                                xwbVar.invalidate();
+                            }
+                        }
+                        canvas.drawCircle(b79Var.f, xwbVar.getHeight() / 2.0f, (b79Var.getHeight() - am.M(6.0f)) / 2.0f, b79Var.d);
+                    }
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (nwb.P0(string) == null || nwb.P0(string).o()) {
-                string = "Blue";
-            }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (nwb.P0(string2) == null || !nwb.P0(string2).o()) {
-                string2 = "Dark Blue";
-            }
-            mwb mwbVar = nwb.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (mwbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(mwbVar.k());
-                mwb P0 = !equals ? nwb.P0(str3) : nwb.P0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                dv7.e().k(dv7.y4, P0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.F0(true);
-                nwb.M1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(mwbVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            dv7.e().k(dv7.y4, P0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.F0(true);
-            nwb.M1(this.a);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        View view;
+        final byte b = 0;
+        switch (this.a) {
+            case 15:
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) this.b;
+                SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.P;
+                if (scrollSlidingTextTabStrip.b == null || !scrollSlidingTextTabStrip.p0) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                final byte b2 = 1;
+                if (motionEvent.getAction() == 0) {
+                    float x = motionEvent.getX();
+                    float y = motionEvent.getY();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < getChildCount()) {
+                            view = getChildAt(i2);
+                            if (x < view.getX() || x > view.getX() + view.getWidth() || y < view.getY() || y > view.getY() + view.getHeight()) {
+                                i2++;
+                            }
+                        } else {
+                            view = null;
+                        }
+                    }
+                    scrollSlidingTextTabStrip.d0 = view;
+                    if (view != null && getParent() != null) {
+                        sparseIntArray.get(indexOfChild(scrollSlidingTextTabStrip.d0));
+                        scrollSlidingTextTabStrip.b.getClass();
+                        scrollSlidingTextTabStrip.d0 = null;
+                        return super.dispatchTouchEvent(motionEvent);
+                    }
+                } else if (motionEvent.getAction() == 2) {
+                    View view2 = scrollSlidingTextTabStrip.d0;
+                    if (view2 != null) {
+                        view2.setTranslationX(motionEvent.getX() - 0.0f);
+                        int indexOfChild = indexOfChild(scrollSlidingTextTabStrip.d0);
+                        if (scrollSlidingTextTabStrip.n == indexOfChild) {
+                            scrollSlidingTextTabStrip.invalidate();
+                        }
+                        if (motionEvent.getX() < am.M(16.0f)) {
+                            scrollSlidingTextTabStrip.scrollBy(-am.M(1.0f), 0);
+                        } else if (motionEvent.getX() >= getWidth() - am.M(16.0f)) {
+                            scrollSlidingTextTabStrip.scrollBy(am.M(1.0f), 0);
+                        }
+                        float width = (scrollSlidingTextTabStrip.d0.getWidth() / 2.0f) + scrollSlidingTextTabStrip.d0.getX();
+                        int width2 = scrollSlidingTextTabStrip.d0.getWidth();
+                        if (width < 0.0f) {
+                            i = 0;
+                        } else {
+                            i = 0;
+                            while (true) {
+                                if (i < getChildCount()) {
+                                    View childAt = getChildAt(i);
+                                    float width3 = (childAt.getWidth() / 2.0f) + childAt.getLeft();
+                                    if (width < width3 - (Math.min(width2, childAt.getWidth()) / 2.0f) || width > (Math.min(width2, childAt.getWidth()) / 2.0f) + width3) {
+                                        i++;
+                                    }
+                                } else {
+                                    i = getChildCount() - 1;
+                                }
+                            }
+                        }
+                        if (i != indexOfChild) {
+                            p2a p2aVar = scrollSlidingTextTabStrip.b;
+                            sparseIntArray.get(i);
+                            p2aVar.getClass();
+                        }
+                    }
+                } else if (motionEvent.getAction() == 1) {
+                    View view3 = scrollSlidingTextTabStrip.d0;
+                    if (view3 != null) {
+                        view3.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: n2a
+                            public final /* synthetic */ xwb b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b3 = b;
+                                xwb xwbVar = this.b;
+                                switch (b3) {
+                                    case 0:
+                                        xwbVar.invalidate();
+                                        ((ScrollSlidingTextTabStrip) xwbVar.b).invalidate();
+                                        break;
+                                    default:
+                                        xwbVar.invalidate();
+                                        ((ScrollSlidingTextTabStrip) xwbVar.b).invalidate();
+                                        break;
+                                }
+                            }
+                        }).setInterpolator(r63.h).start();
+                    }
+                    scrollSlidingTextTabStrip.d0 = null;
+                } else if (motionEvent.getAction() == 3) {
+                    View view4 = scrollSlidingTextTabStrip.d0;
+                    if (view4 != null) {
+                        view4.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: n2a
+                            public final /* synthetic */ xwb b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b3 = b2;
+                                xwb xwbVar = this.b;
+                                switch (b3) {
+                                    case 0:
+                                        xwbVar.invalidate();
+                                        ((ScrollSlidingTextTabStrip) xwbVar.b).invalidate();
+                                        break;
+                                    default:
+                                        xwbVar.invalidate();
+                                        ((ScrollSlidingTextTabStrip) xwbVar.b).invalidate();
+                                        break;
+                                }
+                            }
+                        }).setInterpolator(r63.h).start();
+                    }
+                    scrollSlidingTextTabStrip.d0 = null;
+                }
+                return scrollSlidingTextTabStrip.d0 != null || super.dispatchTouchEvent(motionEvent);
+            case 16:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 17:
+                if (((z2b) this.b).c0.c(0)) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                return false;
+            case 18:
+                if (((t7b) this.b).u0) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                return false;
         }
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 8:
+                int childCount = getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    if (getChildAt(i).getVisibility() == 0) {
+                        super.draw(canvas);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                if (!(view instanceof l8) || ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b).O == null) {
+                    return super.drawChild(canvas, view, j);
+                }
+                return false;
+            case 2:
+                if (view != ((wc0) this.b).a) {
+                    return super.drawChild(canvas, view, j);
+                }
+                return true;
+            case 9:
+                bt8 bt8Var = (bt8) ((wy0) this.b).d;
+                if (view == bt8Var.i2 && bt8Var.y2) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            case 14:
+                l2a l2aVar = (l2a) this.b;
+                if (view instanceof ccb) {
+                    ((ccb) view).a(l2aVar.j0);
+                }
+                if (view != l2aVar.s) {
+                    return super.drawChild(canvas, view, j);
+                }
+                return true;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.a) {
+            case 0:
+                super.invalidate();
+                int i = 0;
+                while (true) {
+                    mc2[] mc2VarArr = (mc2[]) this.b;
+                    if (i >= mc2VarArr.length) {
+                        break;
+                    } else {
+                        mc2VarArr[i].invalidate();
+                        i++;
+                    }
+                }
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 23:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener(((g3d) this.b).T);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 23:
+                getViewTreeObserver().removeOnPreDrawListener(((g3d) this.b).T);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 21:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setVisibleToUser(((vsc) this.b).B0);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 6:
+                return ((rp4) this.b).d();
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 3:
+                super.onLayout(z, i, i2, i3, i4);
+                setPivotX(getWidth());
+                break;
+            case 5:
+                int paddingLeft = getPaddingLeft();
+                int i5 = (i4 - i2) / 2;
+                for (int i6 = 0; i6 < getChildCount(); i6++) {
+                    View childAt = getChildAt(i6);
+                    if (childAt != ((h14) this.b).s.F && childAt != null) {
+                        childAt.layout(paddingLeft, i5 - (childAt.getMeasuredHeight() / 2), childAt.getMeasuredWidth() + paddingLeft, (childAt.getMeasuredHeight() / 2) + i5);
+                        paddingLeft = gp9.w(2.0f, childAt.getMeasuredWidth(), paddingLeft);
+                    }
+                }
+                break;
+            case 7:
+                ((zt4) this.b).c.a(getMeasuredWidth());
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+            case 15:
+                super.onLayout(z, i, i2, i3, i4);
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) this.b;
+                SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.Q;
+                if (scrollSlidingTextTabStrip.n0 && sparseIntArray.indexOfKey(scrollSlidingTextTabStrip.r) >= 0 && scrollSlidingTextTabStrip.a.getChildAt(sparseIntArray.get(scrollSlidingTextTabStrip.r)) != null) {
+                    scrollSlidingTextTabStrip.i(sparseIntArray.get(scrollSlidingTextTabStrip.r), false);
+                    scrollSlidingTextTabStrip.n0 = false;
+                    break;
+                }
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        Size size;
+        int i3 = i2;
+        int i4 = 0;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(123.0f), TLObject.FLAG_30));
+                break;
+            case 1:
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.P) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.F = -1000000;
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.G = -1000000;
+                    int childCount = getChildCount();
+                    ArrayList arrayList = null;
+                    int i5 = 0;
+                    int i6 = 0;
+                    int i7 = 0;
+                    while (i5 < childCount) {
+                        View childAt = getChildAt(i5);
+                        if (childAt.getVisibility() != 8) {
+                            Object tag = childAt.getTag(R.id.width_tag);
+                            Object tag2 = childAt.getTag(R.id.object_tag);
+                            Object tag3 = childAt.getTag(R.id.fit_width_tag);
+                            if (tag != null) {
+                                childAt.getLayoutParams().width = -2;
+                            }
+                            measureChildWithMargins(childAt, i, 0, i3, 0);
+                            if (tag3 == null) {
+                                if (tag instanceof Integer) {
+                                    i7 = Math.max(((Integer) tag).intValue(), childAt.getMeasuredWidth());
+                                    int measuredHeight = childAt.getMeasuredHeight();
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.F = measuredHeight;
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.G = am.M(6.0f) + measuredHeight;
+                                } else if (tag2 == null) {
+                                    i6 = Math.max(i6, childAt.getMeasuredWidth());
+                                }
+                            }
+                            if (arrayList == null) {
+                                arrayList = new ArrayList();
+                            }
+                            arrayList.add(childAt);
+                        }
+                        i5++;
+                        i3 = i2;
+                    }
+                    if (arrayList != null) {
+                        int size2 = arrayList.size();
+                        while (i4 < size2) {
+                            ((View) arrayList.get(i4)).getLayoutParams().width = Math.max(i6, i7);
+                            i4++;
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            case 5:
+                super.onMeasure(Math.max(View.MeasureSpec.getSize(i), View.MeasureSpec.makeMeasureSpec(am.M(((h14) this.b).b.getChildCount() << 5), TLObject.FLAG_30)), i3);
+                break;
+            case 6:
+                int i8 = i;
+                rp4 rp4Var = (rp4) this.b;
+                if (rp4Var.d() && (size = rp4Var.J) != null) {
+                    i8 = View.MeasureSpec.makeMeasureSpec(size.getWidth(), TLObject.FLAG_30);
+                }
+                super.onMeasure(i8, i3);
+                break;
+            case 8:
+                int childCount2 = getChildCount();
+                int i9 = 0;
+                for (int i10 = 0; i10 < childCount2; i10++) {
+                    if (getChildAt(i10).getVisibility() == 0) {
+                        i9++;
+                    }
+                }
+                int size3 = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+                int size4 = View.MeasureSpec.getSize(i3);
+                if (i9 != 0) {
+                    int min = Math.min(am.M(56.0f), size3 / i9);
+                    if (((PhotoViewer) this.b).k1.getVisibility() == 0) {
+                        int max = Math.max(0, (min - am.M(((PhotoViewer) this.b).f8 < 2 ? 48 : 64)) / 2);
+                        ((PhotoViewer) this.b).k1.setPadding(max, 0, max, 0);
+                    }
+                    while (i4 < childCount2) {
+                        View childAt2 = getChildAt(i4);
+                        if (childAt2.getVisibility() != 8) {
+                            childAt2.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                        }
+                        i4++;
+                    }
+                    setMeasuredDimension(getPaddingRight() + getPaddingLeft() + (min * i9), size4);
+                    break;
+                } else {
+                    setMeasuredDimension(getPaddingRight() + getPaddingLeft() + size3, size4);
+                    break;
+                }
+            case 12:
+                int size5 = View.MeasureSpec.getSize(i);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                ko9 ko9Var = (ko9) this.b;
+                LinearLayout linearLayout = ko9Var.n0;
+                if (linearLayout != null) {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ko9Var.n0.getLayoutParams();
+                    paddingRight += ko9Var.n0.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin;
+                }
+                LinearLayout linearLayout2 = ko9Var.o0;
+                if (linearLayout2 != null) {
+                    linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) ko9Var.o0.getLayoutParams();
+                    paddingRight += ko9Var.o0.getMeasuredWidth() + marginLayoutParams2.leftMargin + marginLayoutParams2.rightMargin;
+                }
+                LinearLayout linearLayout3 = ko9Var.p0;
+                if (linearLayout3 != null) {
+                    linearLayout3.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams3 = (ViewGroup.MarginLayoutParams) ko9Var.p0.getLayoutParams();
+                    paddingRight += ko9Var.p0.getMeasuredWidth() + marginLayoutParams3.leftMargin + marginLayoutParams3.rightMargin;
+                }
+                ko9Var.l0 = Math.max(0, size5 - paddingRight);
+                super.onMeasure(i, i2);
+                break;
+            case 13:
+                int size6 = View.MeasureSpec.getSize(i);
+                int paddingRight2 = getPaddingRight() + getPaddingLeft();
+                hq9 hq9Var = (hq9) this.b;
+                LinearLayout linearLayout4 = hq9Var.O;
+                LinearLayout linearLayout5 = hq9Var.N;
+                LinearLayout linearLayout6 = hq9Var.M;
+                if (linearLayout6 != null) {
+                    linearLayout6.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams4 = (ViewGroup.MarginLayoutParams) linearLayout6.getLayoutParams();
+                    paddingRight2 += linearLayout6.getMeasuredWidth() + marginLayoutParams4.leftMargin + marginLayoutParams4.rightMargin;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams5 = (ViewGroup.MarginLayoutParams) linearLayout5.getLayoutParams();
+                    paddingRight2 += linearLayout5.getMeasuredWidth() + marginLayoutParams5.leftMargin + marginLayoutParams5.rightMargin;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams6 = (ViewGroup.MarginLayoutParams) linearLayout4.getLayoutParams();
+                    paddingRight2 += linearLayout4.getMeasuredWidth() + marginLayoutParams6.leftMargin + marginLayoutParams6.rightMargin;
+                }
+                hq9Var.L = Math.max(0, size6 - paddingRight2);
+                super.onMeasure(i, i2);
+                break;
+            case 20:
+                super.onMeasure(i, i2);
+                if (jh6.a0) {
+                    ((ubc) this.b).c.setPivotX(getMeasuredWidth());
+                    break;
+                }
+                break;
+            case 22:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), Math.round((1.0f - ((hzc) this.b).I0) * getMeasuredHeight()));
+                break;
+            case 23:
+                super.onMeasure(i, 0);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 15:
+                super.setAlpha(f);
+                ((ScrollSlidingTextTabStrip) this.b).invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 19:
+                gbb gbbVar = (gbb) this.b;
+                lf0 lf0Var = gbbVar.b;
+                if (getVisibility() == 8 && i == 0) {
+                    gbbVar.c();
+                    if (ae6.e(3)) {
+                        lf0Var.getImageReceiver().w0(false);
+                    }
+                } else if (i == 8) {
+                    lf0Var.getImageReceiver().f();
+                }
+                super.setVisibility(i);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xwb(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xwb(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

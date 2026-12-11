@@ -1,14 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class lwc {
-    public String a;
-    public long b;
-    public long c = -1;
+    public static final String b;
+    public final String a;
 
-    public lwc(String str, long j) {
+    static {
+        String str = nkc.a;
+        b = "0";
+    }
+
+    public lwc(String str) {
         this.a = str;
-        this.b = j;
     }
 }

@@ -1,23 +1,44 @@
 // default package
 
-import android.media.MediaRouter;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class in8 extends t17 {
-    public final MediaRouter.RouteInfo a;
+public final class in8 implements Parcelable {
+    public static final Parcelable.Creator<in8> CREATOR = new s27((byte) 11);
+    public final String a;
+    public final CharSequence b;
+    public final int c;
+    public final Bundle d;
 
-    public in8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
+    public in8(Parcel parcel) {
+        String readString = parcel.readString();
+        readString.getClass();
+        this.a = readString;
+        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        charSequence.getClass();
+        this.b = charSequence;
+        this.c = parcel.readInt();
+        this.d = parcel.readBundle(w27.class.getClassLoader());
     }
 
-    @Override // t17
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // t17
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    public final String toString() {
+        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        TextUtils.writeToParcel(this.b, parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeBundle(this.d);
     }
 }

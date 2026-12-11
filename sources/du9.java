@@ -1,31 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class du9 extends rgc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class du9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eu9 b;
 
-    static {
-        rgc.h(new du9());
+    public /* synthetic */ du9(eu9 eu9Var, byte b) {
+        this.a = b;
+        this.b = eu9Var;
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ((fu9) view).d((vl0) sgcVar.H, (cu9) sgcVar.I, sgcVar.s);
-    }
-
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        fu9 fu9Var = new fu9(context, iwbVar);
-        fu9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
-        return fu9Var;
-    }
-
-    @Override // rgc
-    public final boolean f() {
-        return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        eu9 eu9Var = this.b;
+        switch (b) {
+            case 0:
+                if (eu9Var.h != null) {
+                    eu9Var.h = null;
+                    eu9Var.e = 0.0f;
+                    eu9Var.g();
+                    eu9Var.n.e();
+                    zk3 zk3Var = eu9Var.a;
+                    if (zk3Var != null) {
+                        zk3Var.onPause();
+                        eu9Var.a.onFragmentDestroy();
+                        eu9Var.removeAllViews();
+                        eu9Var.a = null;
+                        ru7.e().k(ru7.w4, new Object[0]);
+                    }
+                    eu9Var.d(false);
+                    break;
+                }
+                break;
+            default:
+                if (eu9Var.h != null) {
+                    eu9Var.h = null;
+                    eu9Var.d(true);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,29 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class mkc {
+    public static final kkc a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class mkc extends bu4 {
-    public final n7 L;
-    public final /* synthetic */ nkc M;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mkc(nkc nkcVar, Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        this.M = nkcVar;
-        n7 n7Var = this.r;
-        this.L = n7Var;
-        n7Var.setImeOptions(268435459);
-        n7Var.setHint(kh6.M0(2131742924, null));
-        n7Var.addTextChangedListener(new sl6(this, (byte) 24));
-        n7Var.setOnEditorActionListener(new t6(this, (byte) 28));
+    static {
+        a = (jic.e && jic.d && !qk.a()) ? new kkc((byte) 1) : new kkc((byte) 0);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.M.z0(motionEvent, this.L);
-        return super.onInterceptTouchEvent(motionEvent);
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new lkc(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        vuf.b(i2 + 4294967296L);
+        return 0;
     }
 }

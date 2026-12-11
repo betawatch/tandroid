@@ -1,16 +1,25 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class rn8 {
-    public static Bundle a(PlaybackState playbackState) {
-        return playbackState.getExtras();
+public final class rn8 {
+    public final sn4 a;
+
+    public rn8(sn4 sn4Var) {
+        this.a = sn4Var;
     }
 
-    public static void b(PlaybackState.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof rn8) {
+            return this.a.equals(((rn8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

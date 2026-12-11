@@ -1,42 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dec {
-    public final /* synthetic */ mec a;
-    public final /* synthetic */ pec b;
+public final class dec extends pf9 {
+    public final /* synthetic */ kec a;
 
-    public dec(pec pecVar, mec mecVar) {
-        this.b = pecVar;
-        this.a = mecVar;
+    public dec(kec kecVar) {
+        this.a = kecVar;
     }
 
-    public final int a() {
-        return this.b.s.w;
-    }
-
-    public final void b(boolean z) {
-        pec pecVar = this.b;
-        fec fecVar = pecVar.n;
-        if (z) {
-            mf9 adapter = fecVar.getAdapter();
-            mdb mdbVar = pecVar.w;
-            if (adapter == mdbVar) {
-                return;
-            } else {
-                fecVar.setAdapter(mdbVar);
-            }
-        } else {
-            mf9 adapter2 = fecVar.getAdapter();
-            oec oecVar = pecVar.s;
-            if (adapter2 == oecVar) {
-                return;
-            } else {
-                fecVar.setAdapter(oecVar);
-            }
+    @Override // pf9
+    public final void a(RecyclerView recyclerView, int i) {
+        pf9 pf9Var = this.a.E;
+        if (pf9Var != null) {
+            pf9Var.a(recyclerView, i);
         }
-        if (fecVar.getAdapter().b() > 0) {
-            pecVar.r.h1(0, bm.M(58.0f) + (-fecVar.getPaddingTop()) + pecVar.F, false);
+    }
+
+    @Override // pf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        kec kecVar = this.a;
+        jec jecVar = kecVar.s;
+        aec aecVar = kecVar.n;
+        pf9 pf9Var = kecVar.E;
+        if (pf9Var != null) {
+            pf9Var.b(aecVar, i, i2);
+        }
+        if (i2 <= 0 || aecVar.getAdapter() != jecVar || !kecVar.K || jecVar.r || jecVar.s) {
+            return;
+        }
+        if (kecVar.r.M0() >= ((jecVar.x + 1) - ((jecVar.w + 1) * 10)) - 1) {
+            kec kecVar2 = jecVar.y;
+            if (!kecVar2.K || jecVar.r || jecVar.s) {
+                return;
+            }
+            jecVar.r = true;
+            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+            tL_messages_getOldFeaturedStickers.offset = jecVar.n.size();
+            tL_messages_getOldFeaturedStickers.limit = 40;
+            ConnectionsManager.getInstance(kecVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new lu9(jecVar, (byte) 19));
         }
     }
 }

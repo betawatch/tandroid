@@ -1,38 +1,99 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c1e extends c4 {
-    public static final Parcelable.Creator<c1e> CREATOR = new n3e((byte) 15);
-    public final long a;
-    public final bk5[] b;
-    public final int c;
-    public final boolean d;
+public final class c1e extends os4 implements x86 {
+    public static final WeakHashMap m0 = new WeakHashMap();
+    public final gm8 l0 = new gm8();
 
-    public c1e(long j, bk5[] bk5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = bk5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
+    @Override // os4
+    public final void A() {
+        this.V = true;
+        gm8 gm8Var = this.l0;
+        gm8Var.a = (byte) 5;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onDestroy();
         }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        r7f.o(parcel, 3, this.b, i);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        r7f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        r7f.s(parcel, r);
+    @Override // os4
+    public final void F() {
+        this.V = true;
+        gm8 gm8Var = this.l0;
+        gm8Var.a = (byte) 3;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onResume();
+        }
+    }
+
+    @Override // os4
+    public final void G(Bundle bundle) {
+        this.l0.c(bundle);
+    }
+
+    @Override // os4
+    public final void H() {
+        this.V = true;
+        gm8 gm8Var = this.l0;
+        gm8Var.a = (byte) 2;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onStart();
+        }
+    }
+
+    @Override // os4
+    public final void I() {
+        this.V = true;
+        gm8 gm8Var = this.l0;
+        gm8Var.a = (byte) 4;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onStop();
+        }
+    }
+
+    @Override // x86
+    public final void a(String str, t86 t86Var) {
+        this.l0.a(str, t86Var);
+    }
+
+    @Override // x86
+    public final t86 b(Class cls, String str) {
+        return (t86) cls.cast(((Map) this.l0.b).get(str));
+    }
+
+    @Override // os4
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // os4
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // os4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0.b(bundle);
     }
 }

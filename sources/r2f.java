@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class r2f {
-    public static float a(float f, float f2, float f3) {
-        return f < f2 ? f2 : f > f3 ? f3 : f;
+public final class r2f implements fy7 {
+    public static final r2f a = new r2f();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(int i, int i2, int i3) {
-        return i < i2 ? i2 : i > i3 ? i3 : i;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

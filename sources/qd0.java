@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class qd0 {
     public float A;
@@ -35,20 +35,20 @@ public final class qd0 {
     public int s;
     public boolean w;
     public boolean x;
-    public seb y;
+    public neb y;
     public final Random z;
     public final pd0[] b = new pd0[3];
     public final pd0[] c = new pd0[3];
     public float e = 1.0f;
     public final Paint h = new Paint(1);
     public final Paint i = new Paint(1);
-    public int q = bm.M(1.67f);
+    public int q = am.M(1.67f);
     public float t = 0.8f;
     public float u = 1.0f;
     public short v = 220;
 
     public qd0(View view, boolean z) {
-        t63 t63Var = t63.f;
+        r63 r63Var = r63.f;
         this.z = new Random();
         this.r = view;
         for (int i = 0; i < 3; i++) {
@@ -58,18 +58,18 @@ public final class qd0 {
             pd0Var.e = new ImageReceiver(view);
             ImageReceiver imageReceiver = this.b[i].e;
             imageReceiver.K0 = true;
-            imageReceiver.q0(bm.M(12.0f));
-            this.b[i].a = new zc0((iwb) null);
-            this.b[i].a.s(bm.M(12.0f));
+            imageReceiver.q0(am.M(12.0f));
+            this.b[i].a = new zc0((ewb) null);
+            this.b[i].a.s(am.M(12.0f));
             pd0[] pd0VarArr2 = this.c;
             pd0 pd0Var2 = new pd0();
             pd0VarArr2[i] = pd0Var2;
             pd0Var2.e = new ImageReceiver(view);
             ImageReceiver imageReceiver2 = this.c[i].e;
             imageReceiver2.K0 = true;
-            imageReceiver2.q0(bm.M(12.0f));
-            this.c[i].a = new zc0((iwb) null);
-            this.c[i].a.s(bm.M(12.0f));
+            imageReceiver2.q0(am.M(12.0f));
+            this.c[i].a = new zc0((ewb) null);
+            this.c[i].a.s(am.M(12.0f));
         }
         this.m = z;
         this.i.setColor(0);
@@ -153,10 +153,10 @@ public final class qd0 {
         if (z2) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.f = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 14));
+            ofFloat.addUpdateListener(new g0(this, (byte) 13));
             this.f.addListener(new h0(this, (byte) 20));
             this.f.setDuration(this.v);
-            this.f.setInterpolator(t63.f);
+            this.f.setInterpolator(r63.f);
             this.f.start();
         } else {
             this.w = true;
@@ -170,7 +170,7 @@ public final class qd0 {
             return i;
         }
         int i2 = this.k;
-        return bm.M((i2 == 4 || i2 == 10) ? 32.0f : 24.0f);
+        return am.M((i2 == 4 || i2 == 10) ? 32.0f : 24.0f);
     }
 
     public final float c() {
@@ -178,10 +178,10 @@ public final class qd0 {
         int i = this.k;
         boolean z = i == 4 || i == 10;
         if (i == 11) {
-            M = bm.M(12.0f);
+            M = am.M(12.0f);
         } else {
             int i2 = this.s;
-            M = i2 != 0 ? (int) (i2 * this.t) : bm.M(z ? 24.0f : 20.0f);
+            M = i2 != 0 ? (int) (i2 * this.t) : am.M(z ? 24.0f : 20.0f);
         }
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {
@@ -219,7 +219,7 @@ public final class qd0 {
                 this.c[i].e.K();
             }
             if (this.k == 3) {
-                nwb.F0().a(0.0f);
+                jwb.F0().a(0.0f);
             }
         }
     }
@@ -269,7 +269,7 @@ public final class qd0 {
         float f5;
         boolean z2;
         float f6;
-        seb sebVar;
+        neb nebVar;
         int i8;
         float f7;
         int i9;
@@ -281,13 +281,13 @@ public final class qd0 {
         boolean z4 = i10 == 4 || i10 == 10;
         int b2 = b();
         if (this.k == 11) {
-            M = bm.M(12.0f);
+            M = am.M(12.0f);
         } else {
             int i13 = this.s;
             if (i13 != 0) {
                 M = (int) (i13 * this.t);
             } else {
-                M = bm.M(z4 ? 24.0f : 20.0f);
+                M = am.M(z4 ? 24.0f : 20.0f);
             }
         }
         int i14 = M;
@@ -301,15 +301,15 @@ public final class qd0 {
             i15++;
         }
         int i16 = this.k;
-        int M2 = (i16 == 0 || i16 == 10 || i16 == 11) ? 0 : bm.M(10.0f);
+        int M2 = (i16 == 0 || i16 == 10 || i16 == 11) ? 0 : am.M(10.0f);
         int c = this.l ? (this.p - ((int) c())) / 2 : M2;
         boolean z5 = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
         int i17 = this.k;
         Paint paint4 = this.h;
         if (i17 == 4) {
-            paint4.setColor(nwb.x0(null, nwb.v7, false));
+            paint4.setColor(jwb.x0(null, jwb.v7, false));
         } else if (i17 != 3) {
-            paint4.setColor(nwb.x0(null, z5 ? nwb.z7 : nwb.y7, false));
+            paint4.setColor(jwb.x0(null, z5 ? jwb.z7 : jwb.y7, false));
         }
         int i18 = 0;
         int i19 = 0;
@@ -329,9 +329,9 @@ public final class qd0 {
         int i20 = this.k;
         boolean z6 = i20 == 0 || i20 == 1 || i20 == 3 || i20 == 4 || i20 == 5 || i20 == 10 || i20 == 11;
         if (z6) {
-            float M3 = i20 == 10 ? bm.M(16.0f) : 0.0f;
+            float M3 = i20 == 10 ? am.M(16.0f) : 0.0f;
             if (this.x) {
-                M3 += bm.M(20.0f);
+                M3 += am.M(20.0f);
             }
             float f8 = -M3;
             float f9 = this.p + M3;
@@ -341,7 +341,7 @@ public final class qd0 {
             i = 2;
             f = 0.0f;
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(f8, f8, f9, f10, dv7.d4, 31);
+            canvas2.saveLayerAlpha(f8, f8, f9, f10, ru7.d4, 31);
         } else {
             canvas2 = canvas;
             i = 2;
@@ -379,7 +379,7 @@ public final class qd0 {
                             if (i22 == 0) {
                                 if (this.l) {
                                     f5 = f11;
-                                    i9 = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i);
+                                    i9 = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i);
                                 } else {
                                     f5 = f11;
                                     i9 = M2;
@@ -393,7 +393,7 @@ public final class qd0 {
                             if (i23 == 0 || i23 == i11 || i23 == 11) {
                                 imageReceiver2.M0 = (this.o - b2) / 2.0f;
                             } else {
-                                imageReceiver2.M0 = bm.M(i23 == i12 ? 8.0f : 6.0f);
+                                imageReceiver2.M0 = am.M(i23 == i12 ? 8.0f : 6.0f);
                             }
                             if (this.e != f5) {
                                 int i24 = pd0VarArr5[i21].i;
@@ -409,38 +409,38 @@ public final class qd0 {
                                     f7 = this.e;
                                 } else if (i24 == i) {
                                     if (this.l) {
-                                        i8 = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i);
+                                        i8 = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i);
                                     } else {
                                         i8 = M2;
                                     }
                                     int i25 = (i14 * i21) + i8;
                                     int i26 = (pd0VarArr5[i21].j * i14) + c;
                                     float f14 = this.e;
-                                    imageReceiver2.L0 = (int) bh4.A(f5, f14, i26, i25 * f14);
+                                    imageReceiver2.L0 = (int) ah4.A(f5, f14, i26, i25 * f14);
                                 } else if (i24 == -1 && this.l) {
-                                    int E = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i) + (i14 * i21);
+                                    int E = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), i) + (i14 * i21);
                                     float f15 = this.e;
-                                    imageReceiver2.L0 = (int) bh4.A(1.0f, f15, c + r5, E * f15);
+                                    imageReceiver2.L0 = (int) ah4.A(1.0f, f15, c + r5, E * f15);
                                 }
                                 f6 = f7;
                                 z2 = z3;
                                 float f16 = f6 * this.u;
-                                float b3 = (b() / 2.0f) + bm.M(4.0f);
-                                sebVar = this.y;
-                                if (sebVar != null) {
-                                    sebVar = new seb();
-                                    int i27 = nwb.Ih;
-                                    sebVar.n = i27;
-                                    int i28 = nwb.Kh;
-                                    sebVar.o = i28;
-                                    sebVar.a = z3;
+                                float b3 = (b() / 2.0f) + am.M(4.0f);
+                                nebVar = this.y;
+                                if (nebVar != null) {
+                                    nebVar = new neb();
+                                    int i27 = jwb.Ih;
+                                    nebVar.n = i27;
+                                    int i28 = jwb.Kh;
+                                    nebVar.o = i28;
+                                    nebVar.a = z3;
                                     i7 = i21;
-                                    sebVar.d(nwb.x0(null, i27, false), nwb.x0(null, i28, false), 0, 0);
-                                    this.y = sebVar;
+                                    nebVar.d(jwb.x0(null, i27, false), jwb.x0(null, i28, false), 0, 0);
+                                    this.y = nebVar;
                                 } else {
                                     i7 = i21;
                                 }
-                                sebVar.b(0.0f, 0.0f, view.getMeasuredHeight(), bm.M(40.0f));
+                                nebVar.b(0.0f, 0.0f, view.getMeasuredHeight(), am.M(40.0f));
                                 this.y.c.setAlpha((int) (f16 * 255.0f));
                                 canvas2.drawCircle(imageReceiver2.r(), imageReceiver2.s(), b3, this.y.c);
                                 if (!z2) {
@@ -457,11 +457,11 @@ public final class qd0 {
                             z2 = false;
                             f6 = 1.0f;
                             float f162 = f6 * this.u;
-                            float b32 = (b() / 2.0f) + bm.M(4.0f);
-                            sebVar = this.y;
-                            if (sebVar != null) {
+                            float b32 = (b() / 2.0f) + am.M(4.0f);
+                            nebVar = this.y;
+                            if (nebVar != null) {
                             }
-                            sebVar.b(0.0f, 0.0f, view.getMeasuredHeight(), bm.M(40.0f));
+                            nebVar.b(0.0f, 0.0f, view.getMeasuredHeight(), am.M(40.0f));
                             this.y.c.setAlpha((int) (f162 * 255.0f));
                             canvas2.drawCircle(imageReceiver2.r(), imageReceiver2.s(), b32, this.y.c);
                             if (!z2) {
@@ -516,7 +516,7 @@ public final class qd0 {
                     if (imageReceiver3.D()) {
                         if (i30 == 0) {
                             if (this.l) {
-                                i6 = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2);
+                                i6 = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2);
                             } else {
                                 i6 = M2;
                             }
@@ -528,7 +528,7 @@ public final class qd0 {
                         if (i31 == 0 || i31 == 10 || i31 == 11) {
                             imageReceiver3.M0 = (this.o - b2) / 2.0f;
                         } else {
-                            imageReceiver3.M0 = bm.M(i31 == 4 ? 8.0f : 6.0f);
+                            imageReceiver3.M0 = am.M(i31 == 4 ? 8.0f : 6.0f);
                         }
                         if (this.e != 1.0f) {
                             int i32 = pd0VarArr4[i29].i;
@@ -544,18 +544,18 @@ public final class qd0 {
                                 f4 = this.e;
                             } else if (i32 == 2) {
                                 if (this.l) {
-                                    i5 = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2);
+                                    i5 = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2);
                                 } else {
                                     i5 = M2;
                                 }
                                 int i33 = (i14 * i29) + i5;
                                 int i34 = (pd0VarArr4[i29].j * i14) + c;
                                 float f19 = this.e;
-                                imageReceiver3.L0 = (int) bh4.A(1.0f, f19, i34, i33 * f19);
+                                imageReceiver3.L0 = (int) ah4.A(1.0f, f19, i34, i33 * f19);
                             } else if (i32 == -1 && this.l) {
-                                int E2 = js8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2) + (i14 * i29);
+                                int E2 = zr8.E(z4 ? 8.0f : 4.0f, this.p - (i19 * i14), 2) + (i14 * i29);
                                 float f20 = this.e;
-                                imageReceiver3.L0 = (int) bh4.A(1.0f, f20, c + r10, E2 * f20);
+                                imageReceiver3.L0 = (int) ah4.A(1.0f, f20, c + r10, E2 * f20);
                             }
                             f3 = f4;
                             z = true;
@@ -569,17 +569,17 @@ public final class qd0 {
                                     imageReceiver = imageReceiver3;
                                     paint2 = paint;
                                     i3 = i30;
-                                    canvas2.drawCircle(imageReceiver.r(), imageReceiver.s(), bm.M(13.0f), paint3);
+                                    canvas2.drawCircle(imageReceiver.r(), imageReceiver.s(), am.M(13.0f), paint3);
                                     pd0Var = pd0VarArr8[i2];
                                     if (pd0Var.b == null) {
                                         if (this.k == 5) {
-                                            pd0Var.b = new lh5(bm.M(14.0f), bm.M(16.0f));
+                                            pd0Var.b = new lh5(am.M(14.0f), am.M(16.0f));
                                         } else {
-                                            pd0Var.b = new lh5(bm.M(17.0f), bm.M(21.0f));
+                                            pd0Var.b = new lh5(am.M(17.0f), am.M(21.0f));
                                         }
                                     }
                                     if (this.k == 5) {
-                                        pd0VarArr8[i2].b.d(vo2.o(nwb.x0(null, nwb.fh, false), (int) (f21 * 76.5f)));
+                                        pd0VarArr8[i2].b.d(vo2.o(jwb.x0(null, jwb.fh, false), (int) (f21 * 76.5f)));
                                     }
                                     pd0Var2 = pd0VarArr8[i2];
                                     groupCallParticipant = pd0Var2.f;
@@ -601,15 +601,15 @@ public final class qd0 {
                                 } else if (i4 == 4 || i4 == 10) {
                                     paint2 = paint;
                                     i3 = i30;
-                                    canvas2.drawCircle(imageReceiver3.r(), imageReceiver3.s(), bm.M(17.0f), paint3);
+                                    canvas2.drawCircle(imageReceiver3.r(), imageReceiver3.s(), am.M(17.0f), paint3);
                                     pd0 pd0Var3 = pd0VarArr4[i29];
                                     if (pd0Var3.b == null) {
-                                        pd0Var3.b = new lh5(bm.M(17.0f), bm.M(21.0f));
+                                        pd0Var3.b = new lh5(am.M(17.0f), am.M(21.0f));
                                     }
                                     if (this.k == 10) {
-                                        pd0VarArr4[i29].b.d(vo2.o(nwb.x0(null, nwb.fh, false), (int) (f21 * 76.5f)));
+                                        pd0VarArr4[i29].b.d(vo2.o(jwb.x0(null, jwb.fh, false), (int) (f21 * 76.5f)));
                                     } else {
-                                        pd0VarArr4[i29].b.d(vo2.o(nwb.x0(null, nwb.eh, false), (int) (f21 * 76.5f)));
+                                        pd0VarArr4[i29].b.d(vo2.o(jwb.x0(null, jwb.eh, false), (int) (f21 * 76.5f)));
                                     }
                                     long currentTimeMillis = System.currentTimeMillis();
                                     pd0 pd0Var4 = pd0VarArr4[i29];
@@ -626,7 +626,7 @@ public final class qd0 {
                                                 pd0VarArr9[i2].b.c(r2.f.amplitude * 15.0f);
                                             }
                                         } else {
-                                            long currentTime = ConnectionsManager.getInstance(njc.t0).getCurrentTime();
+                                            long currentTime = ConnectionsManager.getInstance(djc.t0).getCurrentTime();
                                             pd0 pd0Var5 = pd0VarArr9[i2];
                                             imageReceiver = imageReceiver3;
                                             long j2 = currentTime - pd0Var5.d;
@@ -715,7 +715,7 @@ public final class qd0 {
                         imageReceiver = imageReceiver3;
                         paint2 = paint;
                         i3 = i30;
-                        canvas2.drawCircle(imageReceiver.r(), imageReceiver.s(), bm.M(13.0f), paint3);
+                        canvas2.drawCircle(imageReceiver.r(), imageReceiver.s(), am.M(13.0f), paint3);
                         pd0Var = pd0VarArr82[i2];
                         if (pd0Var.b == null) {
                         }
@@ -798,20 +798,20 @@ public final class qd0 {
         if (tLObject instanceof TLRPC.GroupCallParticipant) {
             TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
             pd0Var.f = groupCallParticipant;
-            long C1 = pa7.C1(groupCallParticipant.peer);
-            if (gi3.D(C1)) {
-                user = xi7.s1(i2).X1(Long.valueOf(C1));
+            long C1 = ca7.C1(groupCallParticipant.peer);
+            if (fi3.D(C1)) {
+                user = li7.s1(i2).X1(Long.valueOf(C1));
                 pd0VarArr[i].a.q(user);
                 chat = null;
             } else {
-                TLRPC.Chat M0 = xi7.s1(i2).M0(Long.valueOf(-C1));
+                TLRPC.Chat M0 = li7.s1(i2).M0(Long.valueOf(-C1));
                 pd0VarArr[i].a.p(M0);
                 chat = M0;
                 user = null;
             }
             if (this.k != 4) {
                 pd0VarArr[i].d = groupCallParticipant.active_date;
-            } else if (C1 == njc.h(k5.a(i2).a).e()) {
+            } else if (C1 == djc.h(k5.a(i2).a).e()) {
                 pd0VarArr[i].d = 0L;
             } else if (this.m) {
                 pd0VarArr[i].d = groupCallParticipant.lastActiveDate;
@@ -852,13 +852,13 @@ public final class qd0 {
             TLRPC.MessageMedia messageMedia = storyItem.media;
             TLRPC.Document document = messageMedia.document;
             if (document != null) {
-                TLRPC.PhotoSize x = hf4.x(document.thumbs, 50, true, null, false);
-                pd0VarArr[i].e.Z(ws5.c(hf4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), bh4.m(b, b, "_"), ws5.c(x, storyItem.media.document), bh4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                TLRPC.PhotoSize x = gf4.x(document.thumbs, 50, true, null, false);
+                pd0VarArr[i].e.Z(vs5.c(gf4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), ah4.m(b, b, "_"), vs5.c(x, storyItem.media.document), ah4.m(b, b, "_"), null, 0L, null, storyItem, 0);
             } else {
                 TLRPC.Photo photo = messageMedia.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize x2 = hf4.x(photo.sizes, 50, true, null, false);
-                    pd0VarArr[i].e.Z(ws5.i(hf4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), bh4.m(b, b, "_"), ws5.i(x2, storyItem.media.photo), bh4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                    TLRPC.PhotoSize x2 = gf4.x(photo.sizes, 50, true, null, false);
+                    pd0VarArr[i].e.Z(vs5.i(gf4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), ah4.m(b, b, "_"), vs5.i(x2, storyItem.media.photo), ah4.m(b, b, "_"), null, 0L, null, storyItem, 0);
                 }
             }
         } else if (user == null) {

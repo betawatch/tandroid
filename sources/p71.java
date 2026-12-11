@@ -6,7 +6,7 @@ import android.util.SparseArray;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p71 implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,14 +66,14 @@ public final /* synthetic */ class p71 implements Runnable {
                         i81Var.getMessagesStorage().m0(arrayList, arrayList4, false);
                     } catch (Exception e2) {
                         e = e2;
-                        mf4.g(e, true);
+                        lf4.g(e, true);
                         if (!arrayList2.isEmpty()) {
                         }
                         i2 = i;
                         while (i2 < arrayList3.size()) {
                         }
-                        Collections.sort(arrayList3, new wa((byte) 12));
-                        bm.f3(new p71(i81Var, arrayList4, arrayList5, arrayList3, m81Var, (byte) 1));
+                        Collections.sort(arrayList3, new va((byte) 12));
+                        am.f3(new p71(i81Var, arrayList4, arrayList5, arrayList3, m81Var, (byte) 1));
                         return;
                     }
                 }
@@ -81,7 +81,7 @@ public final /* synthetic */ class p71 implements Runnable {
                     try {
                         i81Var.getMessagesStorage().R(TextUtils.join(",", arrayList2), arrayList5);
                     } catch (Exception e3) {
-                        mf4.g(e3, true);
+                        lf4.g(e3, true);
                     }
                 }
                 i2 = i;
@@ -92,8 +92,8 @@ public final /* synthetic */ class p71 implements Runnable {
                     }
                     i2++;
                 }
-                Collections.sort(arrayList3, new wa((byte) 12));
-                bm.f3(new p71(i81Var, arrayList4, arrayList5, arrayList3, m81Var, (byte) 1));
+                Collections.sort(arrayList3, new va((byte) 12));
+                am.f3(new p71(i81Var, arrayList4, arrayList5, arrayList3, m81Var, (byte) 1));
             default:
                 i81 i81Var2 = this.b;
                 ArrayList arrayList6 = this.c;
@@ -146,7 +146,7 @@ public final /* synthetic */ class p71 implements Runnable {
                             z = false;
                         }
                         if (z) {
-                            Collections.sort(arrayList8, new wa((byte) 12));
+                            Collections.sort(arrayList8, new va((byte) 12));
                         }
                     } else {
                         r15 = z2;
@@ -173,8 +173,8 @@ public final /* synthetic */ class p71 implements Runnable {
                     if (u71Var != null) {
                         u71Var.setCacheModel(m81Var2);
                     }
-                    i81Var2.A0(z5);
-                    i81Var2.y0();
+                    i81Var2.B0(z5);
+                    i81Var2.z0();
                     if (i81Var2.Y != null && !i81Var2.L && System.currentTimeMillis() - i81Var2.b0 > 120) {
                         w71 w71Var = i81Var2.Y;
                         long j = i81Var2.H;

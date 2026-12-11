@@ -1,19 +1,12 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public final class ii7 {
-    public long a;
-    public long b;
-    public byte[] c;
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ii7)) {
-            return false;
-        }
-        ii7 ii7Var = (ii7) obj;
-        return this.a == ii7Var.a && this.b == ii7Var.b && Arrays.equals(this.c, ii7Var.c);
-    }
+    public ArrayList a;
+    public Integer b;
+    public long c;
+    public boolean d;
 }

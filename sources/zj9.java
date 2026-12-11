@@ -1,35 +1,24 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class zj9 extends ak9 {
-    public final ua9 f;
-    public final sm9 h;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zj9 implements o1b, vkc {
+    public final /* synthetic */ bl9 a;
 
-    public zj9(ur4 ur4Var, cu5 cu5Var, j7a j7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(ur4Var, cu5Var, j7aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((fi0) cu5Var.get(0)).a);
-        long j = j7aVar.e;
-        ua9 ua9Var = j <= 0 ? null : new ua9(j7aVar.d, j, null);
-        this.f = ua9Var;
-        this.h = ua9Var == null ? new sm9(new ua9(0L, -1L, null), (byte) 10) : null;
+    public /* synthetic */ zj9(bl9 bl9Var) {
+        this.a = bl9Var;
     }
 
-    @Override // ak9
-    public final String a() {
-        return null;
+    @Override // o1b
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.l0(tL_starGiftUnique, j, z);
     }
 
-    @Override // ak9
-    public final s83 b() {
-        return this.h;
-    }
-
-    @Override // ak9
-    public final ua9 c() {
-        return this.f;
+    @Override // vkc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.p0((ggc) obj);
     }
 }

@@ -1,25 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class op4 extends ImageButton {
-    public final /* synthetic */ tp4 a;
+public final class op4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public op4(tp4 tp4Var, Context context) {
-        super(context);
-        this.a = tp4Var;
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

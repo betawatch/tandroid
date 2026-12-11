@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class q1f implements sy7 {
-    public static final q1f a = new q1f();
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class q1f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        l5e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(aze.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static AbstractList b(List list, nv4 nv4Var) {
+        return list instanceof RandomAccess ? new yd6(list, nv4Var) : new zd6(list, nv4Var);
     }
 }

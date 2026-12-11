@@ -1,27 +1,55 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public interface z22 {
-    void H();
+public final class z22 extends View {
+    public final e45 a;
+    public final y22 b;
 
-    void I();
+    public z22(Context context, b32 b32Var, y22 y22Var) {
+        super(context);
+        this.b = y22Var;
+        e45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        b32Var.g1.add(a);
+        setVisibility(4);
+    }
 
-    void K(Object obj);
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
 
-    void a0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + am.M(5.33f)));
+        e45 e45Var = this.a;
+        Rect bounds = e45Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            e45Var.setBounds(0, 0, getWidth(), min);
+        }
+        e45Var.draw(canvas);
+    }
 
-    void i0(TLRPC.User user);
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        e45 e45Var = this.a;
+        if (e45Var.c != i) {
+            e45Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
+    }
 
-    void l(p1 p1Var);
-
-    boolean w();
-
-    void x0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
-
-    boolean z0();
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
 }

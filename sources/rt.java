@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class rt extends s0e {
+public abstract class rt extends l0e {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class rt extends s0e {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            slb.a(sb, obj, null);
+            nlb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,7 +76,7 @@ public abstract class rt extends s0e {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return j54.a;
+            return h54.a;
         }
         int i = 0;
         if (length == 1) {
@@ -85,7 +85,7 @@ public abstract class rt extends s0e {
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = i8f.c(i, 1, jArr[i], arrayList);
+            i = z7f.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class rt extends s0e {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new ht(objArr)) : tn2.a(objArr[0]) : j54.a;
+        return length != 0 ? length != 1 ? new ArrayList(new ht(objArr)) : tn2.a(objArr[0]) : h54.a;
     }
 }

@@ -1,326 +1,163 @@
 // default package
 
 import android.net.Uri;
-import android.os.SystemClock;
-import android.util.Pair;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
-import org.telegram.tgnet.TLObject;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class gm5 {
-    public final sd3 a;
-    public final q93 b;
-    public final q93 c;
-    public final dk9 d;
-    public final dn5[] e;
-    public final ur4[] f;
-    public final wd3 g;
-    public final hm5 h;
-    public final fac i;
-    public final List j;
-    public final jo8 l;
-    public boolean m;
-    public si0 o;
-    public Uri p;
-    public Uri q;
-    public boolean r;
-    public n94 s;
-    public final cv4 k = new cv4((byte) 0);
-    public byte[] n = wkc.b;
-    public long t = -9223372036854775807L;
+    public final rab a;
+    public final no6 b;
+    public final sc3 c;
+    public final bu5 d;
+    public final bu5 e;
+    public final bu5 f;
+    public final bu5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final gpb j;
+    public boolean k;
+    public String l;
+    public bu5 m;
 
-    public gm5(sd3 sd3Var, wd3 wd3Var, dn5[] dn5VarArr, ur4[] ur4VarArr, xu9 xu9Var, hbc hbcVar, dk9 dk9Var, List list, jo8 jo8Var) {
-        this.a = sd3Var;
-        this.g = wd3Var;
-        this.h = wd3Var.y;
-        this.e = dn5VarArr;
-        this.f = ur4VarArr;
-        this.d = dk9Var;
-        this.j = list;
-        this.l = jo8Var;
-        o93 o93Var = (o93) xu9Var.b;
-        q93 createDataSource = o93Var.createDataSource();
-        this.b = createDataSource;
-        if (hbcVar != null) {
-            createDataSource.addTransferListener(hbcVar);
-        }
-        this.c = o93Var.createDataSource();
-        this.i = new fac("", ur4VarArr);
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < dn5VarArr.length; i++) {
-            if ((ur4VarArr[i].f & TLObject.FLAG_14) == 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-        fac facVar = this.i;
-        int[] e = jze.e(arrayList);
-        em5 em5Var = new em5(0, facVar, e);
-        em5Var.h = em5Var.e(facVar.d[e[0]]);
-        this.s = em5Var;
+    public gm5(a55 a55Var, ud3 ud3Var, no6 no6Var, sc3 sc3Var) {
+        this.a = new rab(new c35((Object) a55Var, (byte) 12));
+        this.b = no6Var;
+        this.c = sc3Var;
+        bu5 c = ud3Var.c(0);
+        c.getClass();
+        this.d = c;
+        bu5 c2 = ud3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        bu5 c3 = ud3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        bu5 c4 = ud3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        g5f.p(!c.isEmpty());
+        cn5 cn5Var = (cn5) c.get(0);
+        cn5Var.getClass();
+        this.h = new HashSet(cn5Var.a());
+        this.i = new HashSet();
+        this.j = new gpb(new Handler(nkc.z(), null));
+        this.l = ((cn5) c.get(0)).d;
     }
 
-    public static fm5 f(sm5 sm5Var, long j, int i) {
-        long j2 = sm5Var.k;
-        cu5 cu5Var = sm5Var.s;
-        int i2 = (int) (j - j2);
-        cu5 cu5Var2 = sm5Var.r;
-        if (i2 == cu5Var2.size()) {
-            if (i == -1) {
-                i = 0;
-            }
-            if (i < cu5Var.size()) {
-                return new fm5((qm5) cu5Var.get(i), j, i);
-            }
-            return null;
+    public static Uri.Builder b(Uri uri, oab oabVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = oabVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
         }
-        pm5 pm5Var = (pm5) cu5Var2.get(i2);
-        if (i == -1) {
-            return new fm5(pm5Var, j, -1);
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
         }
-        if (i < pm5Var.y.size()) {
-            return new fm5((qm5) pm5Var.y.get(i), j, i);
+        treeMap.putAll(oabVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
-        int i3 = i2 + 1;
-        if (i3 < cu5Var2.size()) {
-            return new fm5((qm5) cu5Var2.get(i3), j + 1, -1);
-        }
-        if (cu5Var.isEmpty()) {
-            return null;
-        }
-        return new fm5((qm5) cu5Var.get(0), j + 1, 0);
+        return clearQuery;
     }
 
-    public final bg6 a(Uri uri) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        wd3 wd3Var = this.g;
-        vd3 vd3Var = (vd3) wd3Var.d.get(uri);
-        dn5 dn5Var = vd3Var != null ? vd3Var.a : null;
-        dn5Var.getClass();
-        HashMap hashMap = dn5Var.b;
-        int size = hashMap.size();
-        lic it = ou5.q(hashMap.values()).iterator();
-        boolean z = false;
-        int i = 0;
+    public static void d(nab nabVar, List list, yt5 yt5Var, yt5 yt5Var2) {
+        Uri build;
+        oab oabVar = nabVar.c;
+        fu5 fu5Var = oabVar.d;
+        Iterator it = list.iterator();
         while (it.hasNext()) {
-            if (wd3Var.e(elapsedRealtime, (Uri) it.next())) {
-                i++;
-            }
-        }
-        int length = this.s.length();
-        hm5 hm5Var = this.h;
-        if (hm5Var != null && hm5Var.k) {
-            z = true;
-        }
-        boolean z2 = z;
-        return new bg6(z2, size, i, length, d(elapsedRealtime, z2));
-    }
-
-    public final cs6[] b(im5 im5Var, long j) {
-        List list;
-        gm5 gm5Var = this;
-        im5 im5Var2 = im5Var;
-        int a = im5Var2 == null ? -1 : gm5Var.i.a(im5Var2.d);
-        int length = gm5Var.s.length();
-        cs6[] cs6VarArr = new cs6[length];
-        boolean z = false;
-        int i = 0;
-        while (i < length) {
-            int j2 = gm5Var.s.j(i);
-            Uri b = gm5Var.e[j2].b();
-            wd3 wd3Var = gm5Var.g;
-            if (wd3Var.g(b)) {
-                sm5 b2 = wd3Var.b(b, z);
-                b2.getClass();
-                long j3 = b2.h - wd3Var.M;
-                Pair e = gm5Var.e(im5Var2, j2 != a ? true : z, b2, j3, j);
-                long longValue = ((Long) e.first).longValue();
-                int intValue = ((Integer) e.second).intValue();
-                long j4 = b2.k;
-                cu5 cu5Var = b2.s;
-                cu5 cu5Var2 = b2.r;
-                int i2 = (int) (longValue - j4);
-                if (i2 < 0 || cu5Var2.size() < i2) {
-                    au5 au5Var = cu5.b;
-                    list = mh9.e;
-                } else {
-                    ArrayList arrayList = new ArrayList();
-                    if (i2 < cu5Var2.size()) {
-                        if (intValue != -1) {
-                            pm5 pm5Var = (pm5) cu5Var2.get(i2);
-                            if (intValue == 0) {
-                                arrayList.add(pm5Var);
-                            } else if (intValue < pm5Var.y.size()) {
-                                cu5 cu5Var3 = pm5Var.y;
-                                arrayList.addAll(cu5Var3.subList(intValue, cu5Var3.size()));
-                            }
-                            i2++;
-                        }
-                        arrayList.addAll(cu5Var2.subList(i2, cu5Var2.size()));
-                        intValue = 0;
-                    }
-                    if (b2.n != -9223372036854775807L) {
-                        if (intValue == -1) {
-                            intValue = 0;
-                        }
-                        if (intValue < cu5Var.size()) {
-                            arrayList.addAll(cu5Var.subList(intValue, cu5Var.size()));
-                        }
-                    }
-                    list = DesugarCollections.unmodifiableList(arrayList);
-                }
-                cs6VarArr[i] = new dm5(j3, list);
+            cn5 cn5Var = (cn5) it.next();
+            Uri uri = (Uri) cn5Var.b.get(nabVar.a);
+            String str = cn5Var.a.b;
+            uri.getClass();
+            if (fu5Var.containsKey(str)) {
+                build = (Uri) fu5Var.get(str);
+                build.getClass();
             } else {
-                cs6VarArr[i] = cs6.z;
+                build = b(uri, oabVar).build();
             }
-            i++;
-            gm5Var = this;
-            im5Var2 = im5Var;
-            z = false;
+            if (build != null) {
+                yt5Var.c(build);
+                yt5Var2.c(uri);
+            }
         }
-        return cs6VarArr;
     }
 
-    public final int c(im5 im5Var) {
-        int i = im5Var.F;
-        if (i == -1) {
-            return 1;
+    public final boolean a(long j) {
+        if (!this.k || this.m == null) {
+            return false;
         }
-        sm5 b = this.g.b(im5Var.y, false);
-        b.getClass();
-        cu5 cu5Var = b.r;
-        int i2 = (int) (im5Var.s - b.k);
-        if (i2 < 0) {
-            return 1;
+        String str = this.l;
+        e(j);
+        if (this.l.equals(str)) {
+            return false;
         }
-        cu5 cu5Var2 = i2 < cu5Var.size() ? ((pm5) cu5Var.get(i2)).y : b.s;
-        if (i >= cu5Var2.size()) {
-            return 2;
-        }
-        nm5 nm5Var = (nm5) cu5Var2.get(i);
-        if (nm5Var.y) {
-            return 0;
-        }
-        return Objects.equals(Uri.parse(tbf.c(b.a, nm5Var.a)), im5Var.b.a) ? 1 : 2;
+        this.i.add(str);
+        this.j.a.postDelayed(new ti5(this, str, (byte) 5), j);
+        return true;
     }
 
-    public final int d(long j, boolean z) {
-        n94 n94Var = this.s;
-        int length = n94Var.length();
-        int i = 0;
-        for (int i2 = 0; i2 < length; i2++) {
-            int j2 = n94Var.j(i2);
-            dn5[] dn5VarArr = this.e;
-            wd3 wd3Var = this.g;
-            if (z) {
-                if (!n94Var.a(i2, j) && !wd3Var.e(j, dn5VarArr[j2].b())) {
-                }
-                i++;
+    public final void c(long j) {
+        String str = this.l;
+        ud3 ud3Var = (ud3) this.b.a;
+        boolean z = j == -9223372036854775807L && ud3Var.J == null;
+        for (td3 td3Var : ud3Var.d.values()) {
+            Uri b = j != -9223372036854775807L ? td3Var.a.b() : null;
+            if (b == null) {
+                td3Var.f(str, z);
             } else {
-                if (!n94Var.a(i2, j) && !wd3Var.f(dn5VarArr[j2], j)) {
-                }
-                i++;
+                td3Var.a(j, b, str);
             }
         }
-        return i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00d6 A[EDGE_INSN: B:58:0x00d6->B:60:0x00d6 BREAK  A[LOOP:0: B:44:0x00aa->B:48:0x00d3], SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Pair e(im5 im5Var, boolean z, sm5 sm5Var, long j, long j2) {
-        cu5 cu5Var;
-        boolean z2 = true;
-        if (im5Var != null) {
-            long j3 = im5Var.s;
-            int i = im5Var.F;
-            if (!z) {
-                if (!im5Var.Y) {
-                    return new Pair(Long.valueOf(j3), Integer.valueOf(i));
+    public final void e(long j) {
+        String str = this.l;
+        zt5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
                 }
-                if (i == -1) {
-                    j3 = im5Var.b();
-                }
-                return new Pair(Long.valueOf(j3), Integer.valueOf(i != -1 ? i + 1 : -1));
             }
         }
-        long j4 = sm5Var.u;
-        long j5 = sm5Var.k;
-        cu5 cu5Var2 = sm5Var.s;
-        cu5 cu5Var3 = sm5Var.r;
-        long j6 = j + j4;
-        long j7 = (im5Var == null || this.r) ? j2 : im5Var.h;
-        if (!sm5Var.o && j7 >= j6) {
-            return new Pair(Long.valueOf(j5 + cu5Var3.size()), -1);
+        if (this.l.equals(str)) {
+            return;
         }
-        long j8 = j7 - j;
-        Long valueOf = Long.valueOf(j8);
-        wd3 wd3Var = this.g;
-        int i2 = 0;
-        if (wd3Var.L && im5Var != null) {
-            z2 = false;
-        }
-        int d = wkc.d(cu5Var3, valueOf, z2);
-        long j9 = d + j5;
-        if (!wd3Var.L) {
-            return new Pair(Long.valueOf(j9), -1);
-        }
-        if (d >= 0) {
-            if (!cu5Var3.isEmpty()) {
-                pm5 pm5Var = (pm5) cu5Var3.get(d);
-                if (j8 < pm5Var.e + pm5Var.c) {
-                    cu5Var = pm5Var.y;
-                    while (true) {
-                        if (i2 < cu5Var.size()) {
-                            break;
-                        }
-                        nm5 nm5Var = (nm5) cu5Var.get(i2);
-                        if (j8 >= nm5Var.e + nm5Var.c) {
-                            i2++;
-                        } else if (nm5Var.x) {
-                            j9 += (cu5Var != cu5Var2 || cu5Var3.isEmpty()) ? 0L : 1L;
-                            r3 = i2;
-                        }
-                    }
-                }
-            }
-            cu5Var = cu5Var2;
-            while (true) {
-                if (i2 < cu5Var.size()) {
-                }
-                i2++;
-            }
-        }
-        return new Pair(Long.valueOf(j9), Integer.valueOf(r3));
+        c(j);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final cm5 g(Uri uri, int i, boolean z) {
-        bv4 bv4Var = (bv4) this.k.a;
-        if (uri == null) {
-            return null;
+    public final void f() {
+        rab rabVar = this.a;
+        x27 x27Var = rabVar.i;
+        if (x27Var != null) {
+            x27Var.e0(null);
+            rabVar.i = null;
         }
-        byte[] bArr = (byte[]) bv4Var.remove(uri);
-        if (bArr != null) {
-            return null;
+        gpb gpbVar = rabVar.h;
+        if (gpbVar != null) {
+            gpbVar.f();
+            rabVar.h = null;
         }
-        w93 w93Var = new w93(uri, 1, null, Collections.EMPTY_MAP, 0L, -1L, null, 1);
-        ur4 ur4Var = this.f[i];
-        int o = this.s.o();
-        Object r = this.s.r();
-        byte[] bArr2 = this.n;
-        cm5 cm5Var = new cm5(this.c, w93Var, 3, ur4Var, o, r, -9223372036854775807L, -9223372036854775807L, null);
-        if (bArr2 == null) {
-            bArr2 = wkc.b;
-        }
-        cm5Var.s = bArr2;
-        return cm5Var;
+        rabVar.e = null;
+        rabVar.g = null;
+        rabVar.f = null;
+        rabVar.j = false;
+        this.j.f();
+        this.k = false;
     }
 }

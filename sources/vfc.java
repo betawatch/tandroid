@@ -1,82 +1,81 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class vfc {
+    public static final qv2 a = new qv2("UNDEFINED", (byte) 3);
+    public static final qv2 b = new qv2("REUSABLE_CLAIMED", (byte) 3);
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vfc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fgc b;
-
-    public /* synthetic */ vfc(fgc fgcVar, byte b) {
-        this.a = b;
-        this.b = fgcVar;
+    public static void a(int i, Object obj) {
+        if (obj == null || b(i, obj)) {
+            return;
+        }
+        ClassCastException classCastException = new ClassCastException(ah4.y(obj.getClass().getName(), " cannot be cast to ", gp9.k(i, "kotlin.jvm.functions.Function")));
+        fx5.d(classCastException, vfc.class.getName());
+        throw classCastException;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        fgc fgcVar = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor = fgcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() == 0) {
-                        fgcVar.K0(true);
-                        return;
-                    }
-                    fgcVar.g0[2].L(49);
-                    fgcVar.g0[2].P(false, 0.0f);
-                    fgcVar.a.d();
-                    return;
-                }
-                return;
-            case 2:
-                EditTextBoldCursor editTextBoldCursor2 = fgcVar.n;
-                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
-                    return;
-                }
-                fgcVar.n.requestFocus();
-                bm.H3(fgcVar.n);
-                return;
-            case 3:
-                yk6 yk6Var = fgcVar.x;
-                if (yk6Var == null || yk6Var.getVisibility() != 0) {
-                    return;
-                }
-                fgcVar.x.f[0].requestFocus();
-                return;
-            case 4:
-                if (fgcVar.h0 != null) {
-                    fgcVar.K0(false);
-                    return;
-                }
-                return;
-            case 5:
-                fgcVar.v0();
-                return;
-            case 6:
-                bm.g3(new vfc(fgcVar, (byte) 7), 150L);
-                return;
-            default:
-                nm2[] nm2VarArr = fgcVar.x.f;
-                int length = nm2VarArr.length;
-                while (i < length) {
-                    nm2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
-        }
-        while (true) {
-            nm2[] nm2VarArr2 = fgcVar.x.f;
-            if (i >= nm2VarArr2.length) {
-                return;
+    public static boolean b(int i, Object obj) {
+        if (obj instanceof sv4) {
+            if ((obj instanceof bw4 ? ((bw4) obj).getArity() : obj instanceof bv4 ? 0 : obj instanceof dv4 ? 1 : obj instanceof rv4 ? 2 : obj instanceof tv4 ? 3 : -1) == i) {
+                return true;
             }
-            nm2VarArr2[i].B(0.0f);
-            i++;
+        }
+        return false;
+    }
+
+    public static final void c(dz2 dz2Var, Object obj) {
+        if (!(dz2Var instanceof hr3)) {
+            dz2Var.resumeWith(obj);
+            return;
+        }
+        hr3 hr3Var = (hr3) dz2Var;
+        tz2 tz2Var = hr3Var.d;
+        ez2 ez2Var = hr3Var.e;
+        Throwable a2 = vl9.a(obj);
+        Object xr2Var = a2 == null ? obj : new xr2(a2, false);
+        if (tz2Var.d(ez2Var.getContext())) {
+            hr3Var.f = xr2Var;
+            hr3Var.c = 1;
+            tz2Var.c(ez2Var.getContext(), hr3Var);
+            return;
+        }
+        h74 a3 = mzb.a();
+        if (a3.c >= 4294967296L) {
+            hr3Var.f = xr2Var;
+            hr3Var.c = 1;
+            jt jtVar = a3.e;
+            if (jtVar == null) {
+                jtVar = new jt();
+                a3.e = jtVar;
+            }
+            jtVar.addLast(hr3Var);
+            return;
+        }
+        a3.g(true);
+        try {
+            t06 t06Var = (t06) ez2Var.getContext().get(cl5.c);
+            if (t06Var == null || t06Var.isActive()) {
+                Object obj2 = hr3Var.h;
+                qz2 context = ez2Var.getContext();
+                Object c = crd.c(context, obj2);
+                dhc c2 = c != crd.a ? ume.c(ez2Var, context, c) : null;
+                try {
+                    ez2Var.resumeWith(obj);
+                } finally {
+                    if (c2 == null || c2.S()) {
+                        crd.a(context, c);
+                    }
+                }
+            } else {
+                hr3Var.resumeWith(w6f.a(t06Var.getCancellationException()));
+            }
+            while (a3.i()) {
+            }
+        } finally {
+            try {
+            } finally {
+            }
         }
     }
 }

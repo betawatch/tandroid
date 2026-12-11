@@ -1,16 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class cr3 {
-    public final boolean a;
-    public final Runnable b;
-    public final long c;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cr3(int i, long j, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class cr3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
+
+    public cr3(String str) {
+        setName(str);
+        start();
+    }
+
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
+            }
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((br3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
+                }
+            }
+        }
+    }
+
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new br3(0, max, runnable));
+            return true;
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new ar3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                br3 br3Var = (br3) this.c.get(i);
+                boolean z = br3Var.a;
+                if (!z) {
+                    handler.postAtTime(br3Var.b, br3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(br3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, br3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

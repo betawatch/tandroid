@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class id9 implements a31 {
-    @Override // a31
-    public final boolean a() {
-        return true;
+public final class id9 extends whc {
+    public final /* synthetic */ int o3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public id9(e eVar, hd9 hd9Var, int i) {
+        super(eVar, hd9Var, null, null);
+        this.o3 = i;
     }
 
-    @Override // a31
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a31
-    public final int e(int i) {
-        return 0;
-    }
-
-    @Override // a31
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // a31
-    public final int h(int i) {
-        return bm.m;
-    }
-
-    @Override // a31
-    public final void b(float f) {
-    }
-
-    @Override // a31
-    public final void c(e41 e41Var) {
-    }
-
-    @Override // a31
-    public final void g(e41 e41Var) {
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(am.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(i2f.b(this.o3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

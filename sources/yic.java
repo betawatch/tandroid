@@ -1,68 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class yic extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ zic a0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yic(zic zicVar, Context context) {
-        super(context);
-        this.a0 = zicVar;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
-    
-        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        LinearLayout linearLayout = this.a0.l1;
-        measureChildWithMargins(linearLayout, i, 0, i2, 0);
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int i3 = (size / 5) << 1;
-        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
-        }
-        i3 = size - measuredHeight;
-        if (i3 < 0) {
-            i3 = 0;
-        }
-        if (getPaddingTop() != i3) {
-            this.W = true;
-            setPadding(0, i3, 0, 0);
-            this.W = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
+public final class yic extends om {
+    @Override // om, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, am.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

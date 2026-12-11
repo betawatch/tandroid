@@ -1,96 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class qn9 extends vm9 implements fwb, oub {
-    public final iwb n;
-    public final Paint r;
-    public final Paint s;
-    public hp9 w;
-    public boolean x;
+public final /* synthetic */ class qn9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ko9 b;
+    public final /* synthetic */ wl0 c;
 
-    public qn9(Context context, iwb iwbVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = iwbVar;
-        setWillNotDraw(false);
-        updateColors();
+    public /* synthetic */ qn9(ko9 ko9Var, wl0 wl0Var, byte b) {
+        this.a = b;
+        this.b = ko9Var;
+        this.c = wl0Var;
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.kl));
-        hashSet.add(Integer.valueOf(nwb.lg));
-    }
-
-    @Override // vm9
-    public final void e(int i) {
-        invalidate();
-    }
-
-    public final int g() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
-    }
-
-    public vl0 getRow() {
-        return this.a;
-    }
-
-    @Override // oub
-    public final void j(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        arrayList.add(i7f.a((i + g) - bm.M(12.0f), 0, bm.M(12.0f) + (g() - g), bm.M(12.0f)));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        pub textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        int i2 = i + g;
-        int g2 = g() - g;
-        hp9 hp9Var = this.w;
-        if (hp9Var != null && (textSelectionHelper = hp9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - bm.M(12.0f), 0.0f, bm.M(12.0f) + g2, bm.M(12.0f), bm.M(6.0f), bm.M(6.0f), this.s);
-                float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-                RectF rectF = bm.P;
-                rectF.set(i2, M, g2, bm.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), this.r);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wl0 wl0Var = this.c;
+        ko9 ko9Var = this.b;
+        switch (b) {
+            case 0:
+                View J1 = ko9Var.Q.J1(wl0Var);
+                boolean z = J1 instanceof tq9;
+                cq9 cq9Var = ko9Var.Q;
+                if (!z) {
+                    cq9Var.h3.O(false);
+                    break;
+                } else {
+                    ((tq9) J1).g(wl0Var, cq9Var.getMapDelegate());
+                    break;
+                }
+            case 1:
+                cq9 cq9Var2 = ko9Var.Q;
+                ArrayList arrayList = cq9.B4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                cq9Var2.e5(this.c, pageblockpullquote, 0, 0, false, false);
+                break;
+            case 2:
+                ko9Var.Q.f5(wl0Var, new TL_iv.pageBlockPreformatted());
+                break;
+            case 3:
+                ko9Var.Q.f5(wl0Var, new TL_iv.pageBlockFooter());
+                break;
+            case 4:
+                ko9Var.Q.f5(wl0Var, new TL_iv.pageBlockParagraph());
+                break;
+            case 5:
+                cq9 cq9Var3 = ko9Var.Q;
+                ArrayList arrayList2 = cq9.B4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                cq9Var3.e5(this.c, pageblockblockquote, 0, 0, false, false);
+                break;
+            case 6:
+                ko9Var.Q.g5(wl0Var, 0);
+                break;
+            case 7:
+                ko9Var.Q.g5(wl0Var, 1);
+                break;
+            case 8:
+                ko9Var.Q.g5(wl0Var, 2);
+                break;
+            default:
+                ko9Var.Q.g5(wl0Var, 3);
+                break;
         }
-        canvas2 = canvas;
-        float M2 = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        RectF rectF2 = bm.P;
-        rectF2.set(i2, M2, g2, bm.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, bm.M(0.5f), bm.M(0.5f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        int i = nwb.kl;
-        iwb iwbVar = this.n;
-        this.r.setColor(nwb.w0(i, iwbVar));
-        this.s.setColor(nwb.w0(nwb.lg, iwbVar));
     }
 }

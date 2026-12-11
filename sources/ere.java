@@ -1,18 +1,26 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public abstract class ere {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
+    public static final Object a(long j, dz2 dz2Var) {
+        if (j > 0) {
+            gc1 gc1Var = new gc1(1, zye.a(dz2Var));
+            gc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(gc1Var.e).b(j, gc1Var);
+            }
+            Object q = gc1Var.q();
+            if (q == zz2.a) {
+                return q;
+            }
         }
-        if (edf.G == null) {
-            edf.G = new edf((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", lu2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+        return mhc.a;
+    }
+
+    public static final eg3 b(qz2 qz2Var) {
+        oz2 oz2Var = qz2Var.get(pl2.b);
+        eg3 eg3Var = oz2Var instanceof eg3 ? (eg3) oz2Var : null;
+        return eg3Var == null ? jd3.a : eg3Var;
     }
 }

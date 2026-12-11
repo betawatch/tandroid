@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s15 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class s15 implements Runnable {
                     TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
                     tL_contacts_search.q = str;
                     tL_contacts_search.limit = 50;
-                    d25Var.h2 = ConnectionsManager.getInstance(d25Var.a).sendRequest(tL_contacts_search, new zy3(d25Var, str, (byte) 8));
+                    d25Var.h2 = ConnectionsManager.getInstance(d25Var.a).sendRequest(tL_contacts_search, new xy3(d25Var, str, (byte) 8));
                     break;
                 }
                 break;
@@ -41,9 +41,9 @@ public final /* synthetic */ class s15 implements Runnable {
             default:
                 e eVar = d25Var.n1;
                 if (eVar != null) {
-                    jh0 jh0Var = new jh0();
-                    jh0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), jh0Var);
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), kh0Var);
                     break;
                 }
                 break;

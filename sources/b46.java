@@ -1,24 +1,30 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class b46 extends mz3 {
-    public final /* synthetic */ o46 z1;
+public final class b46 extends dcb {
+    public final /* synthetic */ l46 A0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b46(o46 o46Var, Context context, o36 o36Var) {
-        super(o36Var, context, false, false);
-        this.z1 = o46Var;
+    public b46(l46 l46Var, Context context, PointF pointF, float f, float f2, wua wuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, wuaVar, document, obj);
+        this.A0 = l46Var;
     }
 
-    @Override // mz3
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // dcb
+    public final void q(z99 z99Var) {
+        PhotoViewer photoViewer = ((vj8) this.A0).T1;
+        tnc tncVar = photoViewer.G2;
+        if (tncVar == null) {
+            return;
         }
-        qd1 qd1Var = this.z1.z1;
-        return qd1Var != null && qd1Var.c();
+        long S = tncVar.S();
+        long j = photoViewer.t8;
+        z99Var.Q(S - (j > 0 ? j / 1000 : 0L));
     }
 }

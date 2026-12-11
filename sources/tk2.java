@@ -8,7 +8,7 @@ import android.view.View;
 import androidx.core.widget.NestedScrollView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class tk2 extends NestedScrollView {
     public boolean W;
@@ -25,7 +25,7 @@ public final class tk2 extends NestedScrollView {
         xk2 xk2Var = this.a0;
         int scrollY = (int) ((getScrollY() + (xk2Var.m1 - xk2Var.r0)) - getTranslationY());
         Drawable drawable = xk2Var.h1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), bm.M(19.0f) + xk2Var.j1.getMeasuredHeight() + scrollY + xk2Var.r0);
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), am.M(19.0f) + xk2Var.j1.getMeasuredHeight() + scrollY + xk2Var.r0);
         drawable.draw(canvas);
     }
 
@@ -59,9 +59,9 @@ public final class tk2 extends NestedScrollView {
         int measuredHeight = xk2Var.j1.getMeasuredHeight();
         int i3 = (size / 5) * 3;
         int i4 = size - i3;
-        if (!xk2Var.l1 && measuredHeight - i4 >= bm.M(90.0f)) {
-            if (measuredHeight >= bm.M(90.0f) + (size / 2)) {
-                int M = bm.M(108.0f) + (measuredHeight / 2);
+        if (!xk2Var.l1 && measuredHeight - i4 >= am.M(90.0f)) {
+            if (measuredHeight >= am.M(90.0f) + (size / 2)) {
+                int M = am.M(108.0f) + (measuredHeight / 2);
                 if (i4 < M) {
                     i3 = size - M;
                 }

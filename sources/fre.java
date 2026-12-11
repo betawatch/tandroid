@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fre implements sy7 {
-    public static final fre a = new fre();
+public abstract class fre {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        throw null;
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
+        }
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
+        }
+        if (bool2.booleanValue()) {
+            return !a5f.a() || Build.VERSION.SDK_INT >= 30;
+        }
+        return false;
     }
 }

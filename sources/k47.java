@@ -1,42 +1,179 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.webrtc.MediaSource;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k47 {
-    public o47 a;
+public final /* synthetic */ class k47 implements sv2, v47, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, ebc, gr5, CallAudioDevice.SamplesCallback, wm0 {
+    public final /* synthetic */ byte a;
 
-    public k47(String str, int i, int i2) {
-        if (str == null) {
-            c9d.i("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            jh6.j("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            this.a = new o47(str, i, i2);
-            return;
-        }
-        n47 n47Var = new n47(str, i, i2);
-        y85.b(i, i2, str);
-        this.a = n47Var;
+    public /* synthetic */ k47(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    public static /* synthetic */ void b(Object obj) {
+        throw new AssertionError(obj);
+    }
+
+    @Override // gr5
+    public final boolean a(int i, int i2, int i3, int i4, int i5) {
+        if (i2 == 67 && i3 == 79 && i4 == 77 && (i5 == 77 || i == 2)) {
             return true;
         }
-        if (obj instanceof k47) {
-            return this.a.equals(((k47) obj).a);
+        if (i2 == 77 && i3 == 76 && i4 == 76) {
+            return i5 == 84 || i == 2;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // sv2
+    public final void accept(Object obj) {
+        fo8 fo8Var = (fo8) obj;
+        switch (this.a) {
+            case 0:
+                fo8Var.a0();
+                break;
+            case 1:
+            case 4:
+            case 6:
+            case 10:
+            default:
+                fo8Var.stop();
+                break;
+            case 2:
+                fo8Var.E();
+                break;
+            case 3:
+                fo8Var.a();
+                break;
+            case 5:
+                fo8Var.t();
+                break;
+            case 7:
+                fo8Var.b();
+                break;
+            case 8:
+                fo8Var.L0();
+                break;
+            case 9:
+                fo8Var.S();
+                break;
+            case 11:
+                fo8Var.K0();
+                break;
+            case 12:
+                fo8Var.J0();
+                break;
+        }
+    }
+
+    @Override // ebc
+    public final Object apply(Object obj) {
+        el7 el7Var = (el7) obj;
+        el7Var.getClass();
+        r49 r49Var = j49.a;
+        r49Var.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            r49Var.b(el7Var, byteArrayOutputStream);
+        } catch (IOException unused) {
+        }
+        return byteArrayOutputStream.toByteArray();
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        MediaSource.State lambda$state$1;
+        String lambda$getId$11;
+        Boolean lambda$enabled$2;
+        MediaStreamTrack.State lambda$state$4;
+        String lambda$kind$1;
+        String lambda$id$0;
+        switch (this.a) {
+            case 15:
+                lambda$state$1 = MediaSource.lambda$state$1(j);
+                return lambda$state$1;
+            case 16:
+                lambda$getId$11 = MediaStream.lambda$getId$11(j);
+                return lambda$getId$11;
+            case 17:
+                lambda$enabled$2 = MediaStreamTrack.lambda$enabled$2(j);
+                return lambda$enabled$2;
+            case 18:
+                lambda$state$4 = MediaStreamTrack.lambda$state$4(j);
+                return lambda$state$4;
+            case 19:
+                lambda$kind$1 = MediaStreamTrack.lambda$kind$1(j);
+                return lambda$kind$1;
+            default:
+                lambda$id$0 = MediaStreamTrack.lambda$id$0(j);
+                return lambda$id$0;
+        }
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 21:
+                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override // wm0
+    public final int m(ewb ewbVar, boolean z) {
+        boolean e = ae6.e(262144);
+        float f = 0.85f;
+        if (z) {
+            if (!e) {
+                f = 0.76f;
+            }
+        } else if (e) {
+            f = 0.9f;
+        }
+        return o2e.m(f, jwb.w0(jwb.d6, ewbVar), jwb.w0(jwb.Ol, ewbVar));
+    }
+
+    @Override // v47
+    public final Object n(e37 e37Var, d27 d27Var, int i) {
+        switch (this.a) {
+            case 1:
+                e37Var.getClass();
+                throw new ClassCastException();
+            case 4:
+                e37Var.getClass();
+                throw new ClassCastException();
+            case 6:
+                e37Var.getClass();
+                throw new ClassCastException();
+            default:
+                psf psfVar = e37Var.e;
+                e37Var.q(d27Var);
+                psfVar.getClass();
+                return jwe.c(new yha(-6));
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.CallAudioDevice.SamplesCallback
+    public final void onSamples(byte[] bArr, int i, int i2) {
+        NativeInstance.onRecordedSamples(bArr, i, i2);
     }
 }

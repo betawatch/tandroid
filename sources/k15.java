@@ -23,7 +23,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class k15 extends Drawable {
     public NinePatchDrawable a;
@@ -42,7 +42,7 @@ public final class k15 extends Drawable {
     public StaticLayout n;
     public float o;
     public float p;
-    public xm q;
+    public wm q;
     public View r;
     public int s;
     public int t;
@@ -53,16 +53,16 @@ public final class k15 extends Drawable {
         this.c = textPaint;
         ImageReceiver imageReceiver = new ImageReceiver(null);
         this.d = imageReceiver;
-        this.e = new zc0((iwb) null);
-        int M = bm.M(10.66f);
+        this.e = new zc0((ewb) null);
+        int M = am.M(10.66f);
         this.f = M << 1;
-        this.g = bm.M(4.0f);
-        this.h = bm.O(15.33f);
-        this.i = bm.O(7.33f);
-        this.j = bm.M(8.0f);
-        this.k = (int) bm.O(22.66f);
-        t63 t63Var = t63.f;
-        textPaint.setTextSize(bm.M(12.0f));
+        this.g = am.M(4.0f);
+        this.h = am.O(15.33f);
+        this.i = am.O(7.33f);
+        this.j = am.M(8.0f);
+        this.k = (int) am.O(22.66f);
+        r63 r63Var = r63.f;
+        textPaint.setTextSize(am.M(12.0f));
         textPaint.setColor(-1);
         imageReceiver.q0(M);
     }
@@ -76,9 +76,9 @@ public final class k15 extends Drawable {
             Canvas canvas = new Canvas(createBitmap);
             drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
             drawable.draw(canvas);
-            int i = (intrinsicWidth * 27) / dv7.x2;
-            int i2 = (intrinsicHeight << 2) / dv7.Z1;
-            this.a = a4f.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / dv7.x2, i2), (intrinsicWidth * 94) / dv7.x2, (intrinsicHeight * 71) / dv7.Z1);
+            int i = (intrinsicWidth * 27) / ru7.x2;
+            int i2 = (intrinsicHeight << 2) / ru7.Z1;
+            this.a = r3f.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / ru7.x2, i2), (intrinsicWidth * 94) / ru7.x2, (intrinsicHeight * 71) / ru7.Z1);
         }
         if (this.b == null) {
             Drawable drawable2 = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_border_24);
@@ -94,9 +94,9 @@ public final class k15 extends Drawable {
             paint.setShader(new LinearGradient(f, 0.0f, 0.0f, f2, new int[]{1090519039, -805306369, 1090519039}, (float[]) null, Shader.TileMode.CLAMP));
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
             canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
-            int i3 = (intrinsicWidth2 * 27) / dv7.x2;
-            int i4 = (intrinsicHeight2 << 2) / dv7.Z1;
-            this.b = a4f.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / dv7.x2, i4), (intrinsicWidth2 * 94) / dv7.x2, (intrinsicHeight2 * 71) / dv7.Z1);
+            int i3 = (intrinsicWidth2 * 27) / ru7.x2;
+            int i4 = (intrinsicHeight2 << 2) / ru7.Z1;
+            this.b = r3f.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / ru7.x2, i4), (intrinsicWidth2 * 94) / ru7.x2, (intrinsicHeight2 * 71) / ru7.Z1);
         }
     }
 
@@ -157,9 +157,9 @@ public final class k15 extends Drawable {
             boolean z2 = tLObject instanceof TLRPC.User;
             ImageReceiver imageReceiver = this.d;
             if (z2) {
-                imageReceiver.d0(ws5.l(njc.t0, 1, (TLRPC.User) tLObject), "48_48", zc0Var, null, null, 0);
+                imageReceiver.d0(vs5.l(djc.t0, 1, (TLRPC.User) tLObject), "48_48", zc0Var, null, null, 0);
             } else if (tLObject instanceof TLRPC.Chat) {
-                imageReceiver.d0(ws5.a(1, (TLRPC.Chat) tLObject), "48_48", zc0Var, null, null, 0);
+                imageReceiver.d0(vs5.a(1, (TLRPC.Chat) tLObject), "48_48", zc0Var, null, null, 0);
             } else {
                 imageReceiver.g0(zc0Var);
             }
@@ -178,9 +178,9 @@ public final class k15 extends Drawable {
         int i = bounds.left;
         int i2 = this.g;
         int i3 = this.f;
-        mt3.g(ninePatchDrawable, i + (z ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
+        kt3.g(ninePatchDrawable, i + (z ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
         this.a.draw(canvas);
-        mt3.g(this.b, bounds.left + (this.l ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
+        kt3.g(this.b, bounds.left + (this.l ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
         this.b.draw(canvas);
         if (this.n != null) {
             canvas.save();
@@ -188,9 +188,9 @@ public final class k15 extends Drawable {
             this.n.draw(canvas);
             View view = this.r;
             if (view != null && (this.m instanceof Spanned)) {
-                xm update = bn.update(0, view, false, this.q, this.n);
+                wm update = an.update(0, view, false, this.q, this.n);
                 this.q = update;
-                bn.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
+                an.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
             }
             canvas.restore();
         }

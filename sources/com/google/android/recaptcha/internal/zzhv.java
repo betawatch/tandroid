@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzhv extends lob implements tv4 {
+final class zzhv extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzib zzb;
     final /* synthetic */ zzxn zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhv(zzib zzibVar, zzxn zzxnVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzhv(zzib zzibVar, zzxn zzxnVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzibVar;
         this.zzc = zzxnVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, dz2Var);
         zzhvVar.zzd = obj;
         return zzhvVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhv) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzhv) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0045, code lost:
@@ -46,10 +46,10 @@ final class zzhv extends lob implements tv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         try {
             if (i == 0) {
-                f7f.b(obj);
+                w6f.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzib zzibVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -60,11 +60,11 @@ final class zzhv extends lob implements tv4 {
                 obj = new zzhg(new zzhw(zzibVar, zzN, zzM, null));
             } else {
                 if (i != 1) {
-                    f7f.b(obj);
-                    return zlb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
+                    w6f.b(obj);
+                    return ulb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
                 }
                 zzhkVar = (zzhk) this.zzd;
-                f7f.b(obj);
+                w6f.b(obj);
             }
             this.zzd = null;
             this.zza = 2;

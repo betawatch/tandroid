@@ -13,7 +13,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class io extends View {
     public boolean a;
@@ -33,15 +33,15 @@ public class io extends View {
         ho hoVar = new ho(z, z2, z3, z4, z5);
         this.c = hoVar;
         hoVar.setCallback(this);
-        hoVar.J = new c1(this, (byte) 19);
+        hoVar.J = new yn(this, (byte) 0);
     }
 
     public final void a() {
         this.c.a();
     }
 
-    public final void b(float f, long j, t63 t63Var) {
-        this.c.n(f, j, t63Var);
+    public final void b(float f, long j, r63 r63Var) {
+        this.c.n(f, j, r63Var);
     }
 
     public final void c(CharSequence charSequence, boolean z, boolean z2) {

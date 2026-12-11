@@ -1,18 +1,8 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class xm5 implements sj4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
-
-    public xm5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
-    }
+public final class xm5 extends IOException {
 }

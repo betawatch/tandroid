@@ -1,56 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class nk9 extends rgc {
-    public static final /* synthetic */ int b = 0;
+public final class nk9 extends c8 {
+    public final int b0;
+    public long c0;
+    public lk9 d0;
 
-    static {
-        rgc.h(new nk9());
+    public nk9(int i, ewb ewbVar, Context context) {
+        super(0, ewbVar, context, false, false);
+        this.b0 = i;
+        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+        c(jwb.E8, jwb.F8);
+        setIconColor(-1);
+        this.c.setTranslationX(am.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new hd(this, (byte) 15));
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ok9 ok9Var = (ok9) view;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) sgcVar.H;
-        int i = sgcVar.A;
-        String str = (String) sgcVar.m;
-        boolean z2 = sgcVar.e;
-        ok9Var.getClass();
-        ShapeDrawable K = nwb.K(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
-        CharSequence charSequence = stargiftattributebackdrop.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = bm.x1(charSequence, str, ok9Var.P);
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = am.M(250.0f);
         }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new pgc(bm.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        ok9Var.k(charSequence, 0, K);
-        ok9Var.setChecked(z2);
-    }
-
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        ok9 ok9Var = new ok9(0, iwbVar, context, false, false);
-        ok9Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        ok9Var.c(nwb.E8, nwb.F8);
-        ok9Var.h(-1, PorterDuff.Mode.MULTIPLY);
-        ok9Var.c.setTranslationX(bm.M(2.0f));
-        ok9Var.a(2);
-        ok9Var.setBackground(null);
-        return ok9Var;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

@@ -1,40 +1,114 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class y1a extends z1a {
-    public final /* synthetic */ TLRPC.Chat b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class y1a extends Drawable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Paint c;
+    public final Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y1a(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public y1a(View view, View view2, int i, Paint paint) {
+        this.a = (byte) 1;
+        this.e = view;
+        this.f = view2;
+        this.b = i;
+        this.c = paint;
+        this.d = new RectF();
     }
 
-    @Override // z1a
-    public final String a() {
-        return kh6.M0(2131754814, null);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.c;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                xb6 xb6Var = (xb6) obj3;
+                if (this.b > 0) {
+                    RectF rectF = am.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = xb6.w;
+                    rectF.left = f - (am.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj2;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(xb6Var, paint);
+                    canvas.clipPath(xb6Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj3;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                jwb.s((View) obj2, (View) obj, null);
+                float f2 = this.b;
+                if (paint == null) {
+                    paint = jwb.U0("paintChatActionBackground");
+                }
+                canvas.drawRoundRect(rectF2, f2, f2, paint);
+                if (jwb.d1()) {
+                    canvas.drawRoundRect(rectF2, f2, f2, jwb.U0("paintChatActionBackgroundDarken"));
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // z1a
-    public final String b() {
-        return this.b.title;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
     }
 
-    @Override // z1a
-    public final void c(e eVar) {
-        eVar.presentFragment(kw1.ga(-this.b.id));
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
+        }
     }
 
-    @Override // z1a
-    public final void d(ImageReceiver imageReceiver) {
-        zc0 zc0Var = new zc0((iwb) null);
-        TLRPC.Chat chat = this.b;
-        zc0Var.p(chat);
-        imageReceiver.U(chat, zc0Var, null);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public y1a(xb6 xb6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.d = xb6Var;
+        this.e = iArr;
+        this.c = paint;
+        this.f = staticLayout;
+        this.b = ru7.d4;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

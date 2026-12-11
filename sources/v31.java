@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class v31 extends z21 {
     public float a;
@@ -17,7 +17,7 @@ public final class v31 extends z21 {
     public void setProgress(float f) {
         if (this.e != (f < 1.0f)) {
             this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(t63.h).start();
+            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(r63.h).start();
         }
         this.a = f;
         this.b.invalidate();

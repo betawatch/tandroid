@@ -1,28 +1,22 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class t93 extends IOException {
-    public final int a;
+public final class t93 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public t93(int i) {
-        this.a = i;
-    }
-
-    public t93(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public t93(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public t93(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    public final u93 a() {
+        g5f.l(this.a, "The uri must be set.");
+        return new u93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

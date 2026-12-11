@@ -1,27 +1,12 @@
 // default package
 
-import android.view.View;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wu7 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ vu7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ dv7 c;
-
-    public wu7(dv7 dv7Var, vu7 vu7Var, int i) {
-        this.c = dv7Var;
-        this.a = vu7Var;
-        this.b = i;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+public abstract class wu7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
     }
 }

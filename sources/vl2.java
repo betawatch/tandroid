@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vl2 implements rcd {
+public final class vl2 implements jcd {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,12 +31,12 @@ public final class vl2 implements rcd {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % dv7.n1;
+        int i2 = i % ru7.n1;
         if (i2 < 0) {
-            jh6.j("Unable to compute a valid input checksum");
+            ih6.i("Unable to compute a valid input checksum");
             return null;
         }
-        int[][] iArr = a93.a;
+        int[][] iArr = y83.a;
         arrayList.add(iArr[i2]);
         arrayList.add(iArr[106]);
         int size = arrayList.size();
@@ -95,11 +95,11 @@ public final class vl2 implements rcd {
     
         if (r6 == 3) goto L170;
      */
-    @Override // rcd
+    @Override // jcd
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final al0 s(String str, jg0 jg0Var, EnumMap enumMap) {
+    public final bl0 m(String str, jg0 jg0Var, EnumMap enumMap) {
         int i;
         int i2;
         boolean[] b;
@@ -113,22 +113,22 @@ public final class vl2 implements rcd {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            jh6.j("Found empty contents");
+            ih6.i("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(jg0.b);
         if (singleton != null && !singleton.contains(jg0Var)) {
-            t32.f("Can only encode ", singleton, ", but got ", jg0Var);
+            p32.f("Can only encode ", singleton, ", but got ", jg0Var);
             return null;
         }
-        u54 u54Var = u54.c;
-        int parseInt = enumMap.containsKey(u54Var) ? Integer.parseInt(enumMap.get(u54Var).toString()) : 10;
-        u54 u54Var2 = u54.y;
+        s54 s54Var = s54.c;
+        int parseInt = enumMap.containsKey(s54Var) ? Integer.parseInt(enumMap.get(s54Var).toString()) : 10;
+        s54 s54Var2 = s54.y;
         int i9 = -1;
         int i10 = 0;
         int i11 = 2;
-        if (enumMap.containsKey(u54Var2)) {
-            String obj2 = enumMap.get(u54Var2).toString();
+        if (enumMap.containsKey(s54Var2)) {
+            String obj2 = enumMap.get(s54Var2).toString();
             obj2.getClass();
             switch (obj2.hashCode()) {
                 case 65:
@@ -138,14 +138,14 @@ public final class vl2 implements rcd {
                     }
                     z = -1;
                     break;
-                case dv7.C0 /* 66 */:
+                case ru7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case dv7.D0 /* 67 */:
+                case ru7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class vl2 implements rcd {
                     i = 99;
                     break;
                 default:
-                    jh6.j("Unsupported code set hint: ".concat(obj2));
+                    ih6.i("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,50 +177,50 @@ public final class vl2 implements rcd {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case dv7.P3 /* 241 */:
-                case dv7.Q3 /* 242 */:
-                case dv7.R3 /* 243 */:
-                case dv7.S3 /* 244 */:
+                case ru7.P3 /* 241 */:
+                case ru7.Q3 /* 242 */:
+                case ru7.R3 /* 243 */:
+                case ru7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        jh6.j(op9.k(charAt, "Bad character in input: ASCII value="));
+                        ih6.i(gp9.k(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case dv7.j1 /* 99 */:
+                case ru7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        jh6.j(op9.k(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case dv7.k1 /* 100 */:
+                case ru7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        jh6.j(op9.k(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        jh6.j(op9.k(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
             }
         }
-        u54 u54Var3 = u54.E;
+        s54 s54Var3 = s54.E;
         char c = 241;
         char c2 = ' ';
-        if (enumMap.containsKey(u54Var3) && Boolean.parseBoolean(enumMap.get(u54Var3).toString())) {
+        if (enumMap.containsKey(s54Var3) && Boolean.parseBoolean(enumMap.get(s54Var3).toString())) {
             jj2 jj2Var = new jj2((byte) 15, false);
             int[] iArr = {4, str.length()};
             Class cls = Integer.TYPE;
             jj2Var.b = (int[][]) Array.newInstance((Class<?>) cls, iArr);
             jj2Var.c = (int[][]) Array.newInstance((Class<?>) cls, 4, str.length());
-            jj2Var.i(4, 0, str);
+            jj2Var.t(4, 0, str);
             ArrayList arrayList = new ArrayList();
             int[] iArr2 = {0};
             int[] iArr3 = {1};
@@ -228,35 +228,35 @@ public final class vl2 implements rcd {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) jj2Var.c)[js8.F(i13)][i10];
-                int F = js8.F(i14);
+                int i14 = ((int[][]) jj2Var.c)[zr8.F(i13)][i10];
+                int F = zr8.F(i14);
                 if (F == 0) {
-                    jj2.b(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
+                    jj2.p(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
                 } else if (F == 1) {
-                    jj2.b(arrayList, i10 == 0 ? 104 : 100, iArr2, iArr3, i10);
+                    jj2.p(arrayList, i10 == 0 ? 104 : 100, iArr2, iArr3, i10);
                     i7 = 2;
                 } else if (F != 2) {
                     if (F == 3) {
-                        jj2.b(arrayList, 98, iArr2, iArr3, i10);
+                        jj2.p(arrayList, 98, iArr2, iArr3, i10);
                     }
                     i7 = i13;
                 } else {
-                    jj2.b(arrayList, i10 == 0 ? 105 : 99, iArr2, iArr3, i10);
+                    jj2.p(arrayList, i10 == 0 ? 105 : 99, iArr2, iArr3, i10);
                     i7 = 3;
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case dv7.P3 /* 241 */:
+                        case ru7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case dv7.Q3 /* 242 */:
+                        case ru7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case dv7.R3 /* 243 */:
+                        case ru7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case dv7.S3 /* 244 */:
+                        case ru7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -271,11 +271,11 @@ public final class vl2 implements rcd {
                     if (((i7 == 1 && i14 != 4) || (i7 == 2 && i14 == 4)) && i8 < 0) {
                         i8 += 96;
                     }
-                    jj2.b(arrayList, i8, iArr2, iArr3, i10);
+                    jj2.p(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    jj2.b(arrayList, dv7.m1, iArr2, iArr3, i10);
+                    jj2.p(arrayList, ru7.m1, iArr2, iArr3, i10);
                 } else {
-                    jj2.b(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
+                    jj2.p(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
                     if (i15 < length2) {
                         i10 = i15;
@@ -351,19 +351,19 @@ public final class vl2 implements rcd {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case dv7.P3 /* 241 */:
+                        case ru7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = dv7.m1;
+                            i6 = ru7.m1;
                             break;
-                        case dv7.Q3 /* 242 */:
+                        case ru7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case dv7.R3 /* 243 */:
+                        case ru7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case dv7.S3 /* 244 */:
+                        case ru7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class vl2 implements rcd {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        jh6.j("Bad number of characters for digit only encoding.");
+                                        ih6.i("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));
@@ -403,7 +403,7 @@ public final class vl2 implements rcd {
                     i6 = i19 == 0 ? i4 != 100 ? i4 != 101 ? 105 : 103 : 104 : i4;
                 }
                 int i24 = i11;
-                arrayList2.add(a93.a[i6]);
+                arrayList2.add(y83.a[i6]);
                 i18 += i6 * i16;
                 if (i17 != 0) {
                     i16++;
@@ -421,15 +421,15 @@ public final class vl2 implements rcd {
         int max = Math.max(i26, i25);
         int i27 = max / i25;
         int i28 = (max - (length4 * i27)) / 2;
-        al0 al0Var = new al0(max, 1);
+        bl0 bl0Var = new bl0(max, 1);
         int i29 = i26;
         while (i29 < length4) {
             if (b[i29]) {
-                al0Var.d(i28, i26, i27, 1);
+                bl0Var.d(i28, i26, i27, 1);
             }
             i29++;
             i28 += i27;
         }
-        return al0Var;
+        return bl0Var;
     }
 }

@@ -19,7 +19,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class pj4 extends View {
     public float E;
@@ -33,11 +33,11 @@ public final class pj4 extends View {
     public StaticLayout M;
     public StaticLayout N;
     public CharSequence O;
-    public xm P;
+    public wm P;
     public StaticLayout Q;
-    public xm R;
+    public wm R;
     public StaticLayout S;
-    public xm T;
+    public wm T;
     public StaticLayout U;
     public boolean V;
     public boolean W;
@@ -63,7 +63,7 @@ public final class pj4 extends View {
     public boolean m0;
     public boolean n;
     public final /* synthetic */ rj4 n0;
-    public xm r;
+    public wm r;
     public StaticLayout s;
     public int w;
     public boolean x;
@@ -93,7 +93,7 @@ public final class pj4 extends View {
             return;
         }
         AnimatorSet animatorSet = new AnimatorSet();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, bm.M(f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, am.M(f));
         ofFloat.addUpdateListener(new ij4(this, (byte) 1));
         animatorSet.playTogether(ofFloat);
         animatorSet.setDuration(50L);
@@ -110,10 +110,10 @@ public final class pj4 extends View {
     public final void onAttachedToWindow() {
         this.m0 = true;
         super.onAttachedToWindow();
-        this.r = bn.update(this.b.g ? 26 : 0, this, this.r, this.s);
-        this.P = bn.update(this.b.g ? 26 : 0, this, this.P, this.Q);
-        this.R = bn.update(this.b.g ? 26 : 0, this, this.R, this.S);
-        this.T = bn.update(this.b.g ? 26 : 0, this, this.T, this.U);
+        this.r = an.update(this.b.g ? 26 : 0, this, this.r, this.s);
+        this.P = an.update(this.b.g ? 26 : 0, this, this.P, this.Q);
+        this.R = an.update(this.b.g ? 26 : 0, this, this.R, this.S);
+        this.T = an.update(this.b.g ? 26 : 0, this, this.T, this.U);
     }
 
     @Override // android.view.View
@@ -133,10 +133,10 @@ public final class pj4 extends View {
             this.a = null;
         }
         invalidate();
-        bn.release(this, this.r);
-        bn.release(this, this.P);
-        bn.release(this, this.R);
-        bn.release(this, this.T);
+        an.release(this, this.r);
+        an.release(this, this.P);
+        an.release(this, this.R);
+        an.release(this, this.T);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:173:0x0543  */
@@ -177,7 +177,7 @@ public final class pj4 extends View {
         Paint paint;
         float f5;
         TextPaint textPaint2;
-        iwb iwbVar;
+        ewb ewbVar;
         float f6;
         Paint paint2;
         float f7;
@@ -199,7 +199,7 @@ public final class pj4 extends View {
         Paint paint3 = rj4Var.e;
         TextPaint textPaint5 = rj4Var.c;
         TextPaint textPaint6 = rj4Var.b;
-        iwb iwbVar2 = rj4Var.a;
+        ewb ewbVar2 = rj4Var.a;
         if (rj4Var.w != 0.0f) {
             canvas2.save();
             float f11 = rj4Var.w;
@@ -207,7 +207,7 @@ public final class pj4 extends View {
             f = 0.0f;
             f2 = 400.0f;
             double elapsedRealtime = (float) ((SystemClock.elapsedRealtime() / 400.0f) * 3.141592653589793d * (this.e % 2 == 0 ? 1.0f : -1.0f));
-            canvas2.translate((float) (Math.cos(elapsedRealtime) * bm.M(0.33f) * (this.e % 2 == 0 ? 1.0f : -1.0f)), (float) (Math.sin(elapsedRealtime) * (-bm.M(0.33f))));
+            canvas2.translate((float) (Math.cos(elapsedRealtime) * am.M(0.33f) * (this.e % 2 == 0 ? 1.0f : -1.0f)), (float) (Math.sin(elapsedRealtime) * (-am.M(0.33f))));
             canvas2.rotate(1.4f * sin, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         } else {
             f = 0.0f;
@@ -227,8 +227,8 @@ public final class pj4 extends View {
             int i18 = rj4Var.f0;
             int i19 = rj4Var.b0;
             int i20 = rj4Var.g0;
-            i5 = nwb.T9;
-            i6 = nwb.U9;
+            i5 = jwb.T9;
+            i6 = jwb.U9;
             i3 = i20;
             i4 = i19;
             z = z2;
@@ -237,23 +237,23 @@ public final class pj4 extends View {
             i2 = rj4Var.b0;
             i3 = rj4Var.g0;
             i4 = rj4Var.a0;
-            i5 = nwb.U9;
-            i6 = nwb.T9;
+            i5 = jwb.U9;
+            i6 = jwb.T9;
             z = z2;
             i7 = i3;
         }
         if (i7 >= 0) {
-            int w0 = nwb.w0(i2, iwbVar2);
-            int w02 = nwb.w0(i7, iwbVar2);
+            int w0 = jwb.w0(i2, ewbVar2);
+            int w02 = jwb.w0(i7, ewbVar2);
             if ((rj4Var.Q || rj4Var.S != -1) && ((i8 = this.b.a) == i16 || i8 == i)) {
-                textPaint6.setColor(vo2.f(rj4Var.R, vo2.f(rj4Var.y0, nwb.w0(i4, iwbVar2), nwb.w0(i3, iwbVar2)), vo2.f(rj4Var.y0, w0, w02)));
+                textPaint6.setColor(vo2.f(rj4Var.R, vo2.f(rj4Var.y0, jwb.w0(i4, ewbVar2), jwb.w0(i3, ewbVar2)), vo2.f(rj4Var.y0, w0, w02)));
             } else {
                 textPaint6.setColor(vo2.f(rj4Var.y0, w0, w02));
             }
         } else if ((rj4Var.Q || i15 != -1) && (i17 == i16 || i17 == i)) {
-            textPaint6.setColor(vo2.f(rj4Var.R, nwb.w0(i4, iwbVar2), nwb.w0(i2, iwbVar2)));
+            textPaint6.setColor(vo2.f(rj4Var.R, jwb.w0(i4, ewbVar2), jwb.w0(i2, ewbVar2)));
         } else {
-            textPaint6.setColor(nwb.w0(i2, iwbVar2));
+            textPaint6.setColor(jwb.w0(i2, ewbVar2));
         }
         rj4Var.f = new PorterDuffColorFilter(textPaint6.getColor(), PorterDuff.Mode.SRC_IN);
         int i21 = this.K;
@@ -265,26 +265,26 @@ public final class pj4 extends View {
             format = z4 ? String.format("%d", Integer.valueOf(i21)) : String.format("%d", Integer.valueOf(i22));
             float ceil = (int) Math.ceil(textPaint5.measureText(format));
             f3 = ceil;
-            M = bm.M(10.0f) + ((int) Math.max(bm.M(7.333f), ceil));
+            M = am.M(10.0f) + ((int) Math.max(am.M(7.333f), ceil));
         } else {
             format = null;
             M = 0;
             f3 = f;
         }
         if (!z && (rj4Var.n || rj4Var.x != f)) {
-            M = (int) (((bm.M(17.333f) - M) * rj4Var.x) + M);
+            M = (int) (((am.M(17.333f) - M) * rj4Var.x) + M);
         }
         int i23 = this.b.c;
         if (M == 0 || z4) {
             i9 = 0;
         } else {
-            i9 = bm.M((format != null ? 1.0f : rj4Var.x) * (-2.0f)) + M;
+            i9 = am.M((format != null ? 1.0f : rj4Var.x) * (-2.0f)) + M;
         }
         this.d = i23 + i9;
         float measuredWidth = (getMeasuredWidth() - this.d) / 2.0f;
         if (this.H) {
             float f12 = this.y;
-            measuredWidth = bh4.A(1.0f, f12, this.G, measuredWidth * f12);
+            measuredWidth = ah4.A(1.0f, f12, this.G, measuredWidth * f12);
         }
         if (TextUtils.equals(this.b.b, this.h)) {
             str = format;
@@ -299,9 +299,9 @@ public final class pj4 extends View {
             i12 = M;
             i10 = i16;
             str = format;
-            StaticLayout staticLayout = new StaticLayout(this.h, textPaint6, bm.M(f2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout = new StaticLayout(this.h, textPaint6, am.M(f2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.s = staticLayout;
-            this.r = bn.update(this.b.g ? 26 : 0, this, this.r, staticLayout);
+            this.r = an.update(this.b.g ? 26 : 0, this, this.r, staticLayout);
             this.c = this.s.getHeight();
             this.w = (int) (-this.s.getLineLeft(0));
         }
@@ -318,18 +318,18 @@ public final class pj4 extends View {
                 canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
                 this.U.draw(canvas2);
                 f9 = 6.0f;
-                iwbVar = iwbVar2;
+                ewbVar = ewbVar2;
                 textPaint3 = textPaint6;
                 textPaint = textPaint4;
                 f10 = 1.0f;
-                bn.drawAnimatedEmojis(canvas2, this.U, this.T, 0.0f, null, computeVerticalScrollOffset() - bm.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, rj4Var.f);
+                an.drawAnimatedEmojis(canvas2, this.U, this.T, 0.0f, null, computeVerticalScrollOffset() - am.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, rj4Var.f);
                 canvas2.restore();
             } else {
                 textPaint3 = textPaint6;
                 f9 = 6.0f;
                 textPaint = textPaint4;
                 f10 = 1.0f;
-                iwbVar = iwbVar2;
+                ewbVar = ewbVar2;
             }
             if (this.Q != null) {
                 canvas2.save();
@@ -345,8 +345,8 @@ public final class pj4 extends View {
                 canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + f10);
                 this.Q.draw(canvas2);
                 StaticLayout staticLayout2 = this.Q;
-                xm xmVar = this.P;
-                float computeVerticalScrollOffset = computeVerticalScrollOffset() - bm.M(f9);
+                wm wmVar = this.P;
+                float computeVerticalScrollOffset = computeVerticalScrollOffset() - am.M(f9);
                 float computeVerticalScrollOffset2 = computeVerticalScrollOffset() + computeVerticalScrollExtent();
                 boolean z8 = this.W;
                 float f18 = this.y;
@@ -356,7 +356,7 @@ public final class pj4 extends View {
                 paint = paint3;
                 f5 = f10;
                 textPaint2 = textPaint7;
-                bn.drawAnimatedEmojis(canvas2, staticLayout2, xmVar, 0.0f, null, computeVerticalScrollOffset, computeVerticalScrollOffset2, 0.0f, f18, rj4Var.f);
+                an.drawAnimatedEmojis(canvas2, staticLayout2, wmVar, 0.0f, null, computeVerticalScrollOffset, computeVerticalScrollOffset2, 0.0f, f18, rj4Var.f);
                 canvas2.restore();
                 textPaint2.setAlpha(alpha);
             } else {
@@ -377,15 +377,15 @@ public final class pj4 extends View {
                 canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + f5);
                 this.S.draw(canvas2);
                 StaticLayout staticLayout3 = this.S;
-                xm xmVar2 = this.R;
-                float computeVerticalScrollOffset3 = computeVerticalScrollOffset() - bm.M(f9);
+                wm wmVar2 = this.R;
+                float computeVerticalScrollOffset3 = computeVerticalScrollOffset() - am.M(f9);
                 float computeVerticalScrollOffset4 = computeVerticalScrollOffset() + computeVerticalScrollExtent();
                 boolean z10 = this.W;
                 float f21 = this.y;
                 if (!z10) {
                     f21 = f5 - f21;
                 }
-                bn.drawAnimatedEmojis(canvas2, staticLayout3, xmVar2, 0.0f, null, computeVerticalScrollOffset3, computeVerticalScrollOffset4, 0.0f, f21, rj4Var.f);
+                an.drawAnimatedEmojis(canvas2, staticLayout3, wmVar2, 0.0f, null, computeVerticalScrollOffset3, computeVerticalScrollOffset4, 0.0f, f21, rj4Var.f);
                 canvas2.restore();
                 textPaint2.setAlpha(alpha2);
             }
@@ -395,12 +395,12 @@ public final class pj4 extends View {
             paint = paint3;
             f5 = 1.0f;
             textPaint2 = textPaint6;
-            iwbVar = iwbVar2;
+            ewbVar = ewbVar2;
             if (this.s != null) {
                 canvas2.save();
                 canvas2.translate(f4 + this.w, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
                 this.s.draw(canvas2);
-                bn.drawAnimatedEmojis(canvas2, this.s, this.r, 0.0f, null, computeVerticalScrollOffset() - bm.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, rj4Var.f);
+                an.drawAnimatedEmojis(canvas2, this.s, this.r, 0.0f, null, computeVerticalScrollOffset() - am.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, rj4Var.f);
                 canvas2.restore();
             }
             f6 = f;
@@ -408,12 +408,12 @@ public final class pj4 extends View {
         String str2 = str;
         if (z3 || str2 != null || (!z && (rj4Var.n || rj4Var.x != f))) {
             if (rj4Var.h0 < 0) {
-                textPaint5.setColor(nwb.w0(rj4Var.d0, iwbVar));
+                textPaint5.setColor(jwb.w0(rj4Var.d0, ewbVar));
             } else {
-                textPaint5.setColor(vo2.f(rj4Var.y0, nwb.w0(rj4Var.d0, iwbVar), nwb.w0(rj4Var.h0, iwbVar)));
+                textPaint5.setColor(vo2.f(rj4Var.y0, jwb.w0(rj4Var.d0, ewbVar), jwb.w0(rj4Var.h0, ewbVar)));
             }
-            if (nwb.f1(i5) && nwb.f1(i6)) {
-                int w03 = nwb.w0(i5, iwbVar);
+            if (jwb.f1(i5) && jwb.f1(i6)) {
+                int w03 = jwb.w0(i5, ewbVar);
                 if (rj4Var.Q || rj4Var.S != -1) {
                     int i24 = this.b.a;
                     if (i24 == i10) {
@@ -423,7 +423,7 @@ public final class pj4 extends View {
                         i14 = i6;
                         paint2 = paint;
                     }
-                    paint2.setColor(vo2.f(rj4Var.R, nwb.w0(i14, iwbVar), w03));
+                    paint2.setColor(vo2.f(rj4Var.R, jwb.w0(i14, ewbVar), w03));
                 }
                 paint2 = paint;
                 paint2.setColor(w03);
@@ -440,15 +440,15 @@ public final class pj4 extends View {
             }
             if (z11 && this.S == null) {
                 f7 = (f4 - this.b0) + f6 + f22;
-                M2 = bm.M(5.0f);
+                M2 = am.M(5.0f);
             } else {
                 f7 = f4 + f22;
-                M2 = bm.M(5.0f);
+                M2 = am.M(5.0f);
             }
             float f25 = f7 + M2;
-            int E = js8.E(17.333f, getMeasuredHeight(), 2);
+            int E = zr8.E(17.333f, getMeasuredHeight(), 2);
             if (z || ((!rj4Var.n && rj4Var.x == f) || str2 != null)) {
-                paint2.setAlpha(dv7.d4);
+                paint2.setAlpha(ru7.d4);
             } else {
                 paint2.setAlpha((int) (rj4Var.x * 255.0f));
             }
@@ -465,7 +465,7 @@ public final class pj4 extends View {
                         f3 = (f3 * f30) + ((f5 - f30) * f29);
                     }
                     float f31 = E;
-                    float M4 = bm.M(17.333f) + E;
+                    float M4 = am.M(17.333f) + E;
                     rectF = this.f;
                     rectF.set(f25, f31, f8 + f25, M4);
                     if (!z3 || z4) {
@@ -476,36 +476,36 @@ public final class pj4 extends View {
                         }
                         canvas2.scale(f32, f32, rectF.centerX(), rectF.centerY());
                     }
-                    float f33 = bm.p * 11.5f;
+                    float f33 = am.p * 11.5f;
                     canvas2.drawRoundRect(rectF, f33, f33, paint2);
                     if (!z5) {
                         if (this.L != null) {
-                            M3 = bm.M(17.333f);
+                            M3 = am.M(17.333f);
                             lineBottom = this.L.getLineBottom(0);
                             lineTop = this.L.getLineTop(0);
                         } else if (this.M != null) {
-                            M3 = bm.M(17.333f);
+                            M3 = am.M(17.333f);
                             lineBottom = this.M.getLineBottom(0);
                             lineTop = this.M.getLineTop(0);
                         } else {
                             if (this.N != null) {
-                                M3 = bm.M(17.333f);
+                                M3 = am.M(17.333f);
                                 lineBottom = this.N.getLineBottom(0);
                                 lineTop = this.N.getLineTop(0);
                             }
-                            float M5 = f31 - bm.M(0.5f);
+                            float M5 = f31 - am.M(0.5f);
                             float f34 = z ? f5 - rj4Var.x : f5;
                             if (this.L != null) {
                                 canvas2.save();
                                 textPaint5.setAlpha((int) (f34 * 255.0f * this.y));
-                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, ((f5 - this.y) * bm.M(15.0f)) + M5);
+                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, ((f5 - this.y) * am.M(15.0f)) + M5);
                                 this.L.draw(canvas2);
                                 canvas2.restore();
                             }
                             if (this.M != null) {
                                 canvas2.save();
                                 textPaint5.setAlpha((int) ((f5 - this.y) * f34 * 255.0f));
-                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, (this.y * (-bm.M(15.0f))) + M5);
+                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, (this.y * (-am.M(15.0f))) + M5);
                                 this.M.draw(canvas2);
                                 canvas2.restore();
                             }
@@ -516,10 +516,10 @@ public final class pj4 extends View {
                                 this.N.draw(canvas2);
                                 canvas2.restore();
                             }
-                            textPaint5.setAlpha(dv7.d4);
+                            textPaint5.setAlpha(ru7.d4);
                         }
                         f31 += (M3 - (lineBottom - lineTop)) / 2.0f;
-                        float M52 = f31 - bm.M(0.5f);
+                        float M52 = f31 - am.M(0.5f);
                         if (z) {
                         }
                         if (this.L != null) {
@@ -528,12 +528,12 @@ public final class pj4 extends View {
                         }
                         if (this.N != null) {
                         }
-                        textPaint5.setAlpha(dv7.d4);
+                        textPaint5.setAlpha(ru7.d4);
                     } else if (str2 != null) {
                         if (!z) {
                             textPaint5.setAlpha((int) ((f5 - rj4Var.x) * 255.0f));
                         }
-                        canvas2.drawText(str2, ((rectF.width() - f3) / 2.0f) + rectF.left, bm.M(12.5f) + E, textPaint5);
+                        canvas2.drawText(str2, ((rectF.width() - f3) / 2.0f) + rectF.left, am.M(12.5f) + E, textPaint5);
                     }
                     if (!z3 || z4) {
                         canvas2.restore();
@@ -542,7 +542,7 @@ public final class pj4 extends View {
                         TextPaint textPaint8 = textPaint;
                         textPaint8.setColor(textPaint5.getColor());
                         textPaint8.setAlpha((int) (rj4Var.x * 255.0f));
-                        float M6 = bm.M(3.0f);
+                        float M6 = am.M(3.0f);
                         canvas2.drawLine(rectF.centerX() - M6, rectF.centerY() - M6, rectF.centerX() + M6, rectF.centerY() + M6, textPaint8);
                         canvas2 = canvas;
                         canvas2.drawLine(rectF.centerX() - M6, rectF.centerY() + M6, rectF.centerX() + M6, rectF.centerY() - M6, textPaint8);
@@ -555,7 +555,7 @@ public final class pj4 extends View {
             if (z5) {
             }
             float f312 = E;
-            float M42 = bm.M(17.333f) + E;
+            float M42 = am.M(17.333f) + E;
             rectF = this.f;
             rectF.set(f25, f312, f8 + f25, M42);
             if (!z3) {
@@ -565,7 +565,7 @@ public final class pj4 extends View {
             if (!z3) {
             }
             canvas2.scale(f322, f322, rectF.centerX(), rectF.centerY());
-            float f332 = bm.p * 11.5f;
+            float f332 = am.p * 11.5f;
             canvas2.drawRoundRect(rectF, f332, f332, paint2);
             if (!z5) {
             }
@@ -576,7 +576,7 @@ public final class pj4 extends View {
                 TextPaint textPaint82 = textPaint;
                 textPaint82.setColor(textPaint5.getColor());
                 textPaint82.setAlpha((int) (rj4Var.x * 255.0f));
-                float M62 = bm.M(3.0f);
+                float M62 = am.M(3.0f);
                 canvas2.drawLine(rectF.centerX() - M62, rectF.centerY() - M62, rectF.centerX() + M62, rectF.centerY() + M62, textPaint82);
                 canvas2 = canvas;
                 canvas2.drawLine(rectF.centerX() - M62, rectF.centerY() + M62, rectF.centerX() + M62, rectF.centerY() - M62, textPaint82);
@@ -611,17 +611,17 @@ public final class pj4 extends View {
                 this.l0 = f36;
             }
             this.l0 = Utilities.i(f36, f5, f);
-            int w04 = nwb.w0(rj4Var.b0, iwbVar);
+            int w04 = jwb.w0(rj4Var.b0, ewbVar);
             int i25 = rj4Var.g0;
             if (i25 >= 0) {
-                w04 = vo2.f(rj4Var.y0, w04, nwb.w0(i25, iwbVar));
+                w04 = vo2.f(rj4Var.y0, w04, jwb.w0(i25, ewbVar));
             }
             if (rj4Var.w0 != w04) {
                 rj4Var.w0 = w04;
                 rj4Var.v0.setColorFilter(new PorterDuffColorFilter(w04, PorterDuff.Mode.MULTIPLY));
             }
             int measuredWidth2 = (int) (((getMeasuredWidth() - rj4Var.v0.getIntrinsicWidth()) / 2.0f) + this.E);
-            int measuredHeight = getMeasuredHeight() - bm.M(12.0f);
+            int measuredHeight = getMeasuredHeight() - am.M(12.0f);
             Drawable drawable = rj4Var.v0;
             drawable.setBounds(measuredWidth2, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth2, rj4Var.v0.getIntrinsicHeight() + measuredHeight);
             if (this.l0 == 1.0f) {
@@ -643,7 +643,7 @@ public final class pj4 extends View {
         nj4 nj4Var = this.b;
         accessibilityNodeInfo.setSelected((nj4Var == null || (i = this.n0.M) == -1 || nj4Var.a != i) ? false : true);
         accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, kh6.M0(2131754811, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, jh6.M0(2131754811, null)));
         if (this.b != null) {
             StringBuilder sb = new StringBuilder();
             sb.append(this.b.b);
@@ -651,7 +651,7 @@ public final class pj4 extends View {
             int i2 = nj4Var2 != null ? nj4Var2.d : 0;
             if (i2 > 0) {
                 sb.append("\n");
-                sb.append(kh6.G(i2, "AccDescrUnreadCount", new Object[0]));
+                sb.append(jh6.G(i2, "AccDescrUnreadCount", new Object[0]));
             }
             accessibilityNodeInfo.setContentDescription(sb);
         }
@@ -659,6 +659,6 @@ public final class pj4 extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
+        setMeasuredDimension(am.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

@@ -1,49 +1,180 @@
 // default package
 
 import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class l78 {
-    public static void a(Context context, int i, zkc zkcVar) {
-        if (o21.i) {
-            context.getClass();
-            nk0 nk0Var = new nk0(context, (byte) 1);
-            de deVar = new de(3, null, context);
-            deVar.r(500L);
-            ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.initPasskeyRegistration(), new tc((byte) 0), new s95(deVar, zkcVar, nk0Var, context, i));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class l78 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public float c;
+    public final /* synthetic */ KeyEvent.Callback d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l78(k69 k69Var, Context context, m51 m51Var) {
+        super(context);
+        this.a = (byte) 3;
+        this.d = k69Var;
+        this.b = m51Var;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(am.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + am.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            case 1:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(am.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + am.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            case 2:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(am.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + am.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    public static void b(boolean[] zArr, gn6 gn6Var, boolean z, nk0 nk0Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
-        if (zArr[0]) {
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        int i3 = 0;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i) - am.M(34.0f);
+                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
+                this.b = p;
+                if (p != null) {
+                    int lineCount = p.getLineCount();
+                    if (lineCount > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + am.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (jh6.a0) {
+                        float f = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount - 1) {
+                                        this.c = size - f;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            case 1:
+                int size2 = View.MeasureSpec.getSize(i) - am.M(34.0f);
+                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
+                this.b = p2;
+                if (p2 != null) {
+                    int lineCount2 = p2.getLineCount();
+                    if (lineCount2 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + am.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (jh6.a0) {
+                        float f2 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount2) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount2 - 1) {
+                                        this.c = size2 - f2;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                int size3 = View.MeasureSpec.getSize(i) - am.M(34.0f);
+                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
+                this.b = p3;
+                if (p3 != null) {
+                    int lineCount3 = p3.getLineCount();
+                    if (lineCount3 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + am.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (jh6.a0) {
+                        float f3 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount3) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount3 - 1) {
+                                        this.c = size3 - f3;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                ca9 ca9Var = ((k69) callback).m1;
+                float measuredHeight = (r7.l1 / 768.0f) * ((m51) this.b).getMeasuredHeight();
+                if (this.c != measuredHeight) {
+                    this.c = measuredHeight;
+                    ViewGroup.LayoutParams layoutParams = ca9Var.getLayoutParams();
+                    int i4 = (int) measuredHeight;
+                    ca9Var.getLayoutParams().width = i4;
+                    layoutParams.height = i4;
+                    super.onMeasure(i, i2);
+                    break;
+                }
+                break;
         }
-        if (tL_error != null) {
-            gn6Var.a(0L, null, tL_error.text);
-            return;
-        }
-        try {
-            hz4 hz4Var = new hz4(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(hz4Var);
-            cz4 cz4Var = new cz4(sn2.k(arrayList), !z);
-            try {
-                CancellationSignal cancellationSignal = new CancellationSignal();
-                nk0Var.e(context, cz4Var, cancellationSignal, context.getMainExecutor(), new j78(gn6Var, context, i));
-                runnableArr[0] = new ok4(cancellationSignal, (byte) 3);
-            } catch (Exception e) {
-                gn6Var.a(0L, null, e.getMessage());
-            }
-        } catch (Exception e2) {
-            mf4.g(e2, true);
-            gn6Var.a(0L, null, e2.getMessage());
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l78(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
+        super(context);
+        this.a = b;
+        this.d = editTextBoldCursor;
     }
 }

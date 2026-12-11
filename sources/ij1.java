@@ -1,47 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ij1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rj1 b;
+import android.view.View;
 
-    public /* synthetic */ ij1(rj1 rj1Var, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ij1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj1 b;
+
+    public /* synthetic */ ij1(pj1 pj1Var, byte b) {
         this.a = b;
-        this.b = rj1Var;
+        this.b = pj1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        rj1 rj1Var = this.b;
+        byte b2 = 1;
+        pj1 pj1Var = this.b;
         switch (b) {
             case 0:
-                rj1Var.m0(true);
+                pj1Var.g0(view);
                 break;
             case 1:
-                rj1Var.l0 = true;
-                rj1Var.n0();
+                pj1Var.w.n(pj1Var.y != null, new gj1(pj1Var, b2), new o1(pj1Var, (byte) 11), 0);
+                pj1Var.K.I(0);
+                pj1Var.K.L(43);
+                pj1Var.h.d();
                 break;
             case 2:
-                rj1Var.E = null;
-                rj1Var.F = null;
-                rj1Var.n0 = null;
-                rj1Var.o0 = null;
-                rj1Var.q0 = null;
-                rj1Var.p0 = null;
-                rj1Var.r0 = 0.0d;
-                rj1Var.j0(false, true);
-                rj1Var.f.n(null, null, rj1Var.w, null);
-                rj1Var.n.setAnimation(rj1Var.L);
-                rj1Var.L.I(0);
+                if (!pj1Var.k0) {
+                    pj1Var.l0();
+                    break;
+                } else if (pj1Var.b0) {
+                    pj1Var.b0 = false;
+                    pj1Var.n0();
+                    break;
+                }
                 break;
             default:
-                rj1Var.l0 = true;
-                if (rj1Var.y.length() > 0) {
-                    rj1Var.e0(rj1Var.y.getText().toString());
+                if (!pj1Var.b0) {
+                    pj1Var.b0 = true;
+                    pj1Var.n0();
+                    break;
                 }
-                rj1Var.n0();
                 break;
         }
     }

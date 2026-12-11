@@ -1,30 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p4f {
-    public final f4f a;
-    public final Integer b;
+public final class p4f implements fy7 {
+    public static final p4f a = new p4f();
 
-    public /* synthetic */ p4f(yxa yxaVar) {
-        this.a = (f4f) yxaVar.b;
-        this.b = (Integer) yxaVar.c;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof p4f)) {
-            return false;
-        }
-        p4f p4fVar = (p4f) obj;
-        return m4f.a(this.a, p4fVar.a) && m4f.a(this.b, p4fVar.b) && m4f.a(null, null) && m4f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw null;
     }
 }

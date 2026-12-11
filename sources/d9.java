@@ -14,23 +14,23 @@ import androidx.appcompat.widget.ActionMenuView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class d9 implements s87 {
+public final class d9 implements g87 {
     public int E;
     public int F;
     public int G;
     public boolean H;
     public a9 J;
     public a9 K;
-    public iw4 L;
+    public gw4 L;
     public b9 M;
     public final Context a;
     public Context b;
-    public y77 c;
+    public m77 c;
     public final LayoutInflater d;
-    public r87 e;
-    public v87 n;
+    public f87 e;
+    public j87 n;
     public c9 r;
     public Drawable s;
     public boolean w;
@@ -39,7 +39,7 @@ public final class d9 implements s87 {
     public final int f = R.layout.abc_action_menu_layout;
     public final int h = R.layout.abc_action_menu_item_layout;
     public final SparseBooleanArray I = new SparseBooleanArray();
-    public final xu9 N = new xu9((Object) this, (byte) 3);
+    public final ou9 N = new ou9((Object) this, (byte) 4);
 
     public d9(Context context) {
         this.a = context;
@@ -48,14 +48,14 @@ public final class d9 implements s87 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r5v0, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r5v4, types: [u87] */
+    /* JADX WARN: Type inference failed for: r5v4, types: [i87] */
     /* JADX WARN: Type inference failed for: r5v6 */
     /* JADX WARN: Type inference failed for: r5v7 */
-    public final View a(c87 c87Var, View view, ViewGroup viewGroup) {
-        View actionView = c87Var.getActionView();
-        if (actionView == null || c87Var.e()) {
-            ActionMenuItemView actionMenuItemView = view instanceof u87 ? (u87) view : (u87) this.d.inflate(this.h, viewGroup, false);
-            actionMenuItemView.a(c87Var);
+    public final View a(q77 q77Var, View view, ViewGroup viewGroup) {
+        View actionView = q77Var.getActionView();
+        if (actionView == null || q77Var.e()) {
+            ActionMenuItemView actionMenuItemView = view instanceof i87 ? (i87) view : (i87) this.d.inflate(this.h, viewGroup, false);
+            actionMenuItemView.a(q77Var);
             ActionMenuItemView actionMenuItemView2 = actionMenuItemView;
             actionMenuItemView2.setItemInvoker((ActionMenuView) this.n);
             b9 b9Var = this.M;
@@ -66,7 +66,7 @@ public final class d9 implements s87 {
             actionMenuItemView2.setPopupCallback(b9Var);
             actionView = actionMenuItemView;
         }
-        actionView.setVisibility(c87Var.C ? 8 : 0);
+        actionView.setVisibility(q77Var.C ? 8 : 0);
         ViewGroup.LayoutParams layoutParams = actionView.getLayoutParams();
         ((ActionMenuView) viewGroup).getClass();
         if (!(layoutParams instanceof f9)) {
@@ -76,19 +76,19 @@ public final class d9 implements s87 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // s87
-    public final boolean b(nmb nmbVar) {
+    @Override // g87
+    public final boolean b(imb imbVar) {
         boolean z;
-        if (nmbVar.hasVisibleItems()) {
-            nmb nmbVar2 = nmbVar;
+        if (imbVar.hasVisibleItems()) {
+            imb imbVar2 = imbVar;
             while (true) {
-                y77 y77Var = nmbVar2.z;
-                if (y77Var == this.c) {
+                m77 m77Var = imbVar2.z;
+                if (m77Var == this.c) {
                     break;
                 }
-                nmbVar2 = (nmb) y77Var;
+                imbVar2 = (imb) m77Var;
             }
-            c87 c87Var = nmbVar2.A;
+            q77 q77Var = imbVar2.A;
             ViewGroup viewGroup = (ViewGroup) this.n;
             View view = null;
             if (viewGroup != null) {
@@ -99,7 +99,7 @@ public final class d9 implements s87 {
                         break;
                     }
                     View childAt = viewGroup.getChildAt(i);
-                    if ((childAt instanceof u87) && ((u87) childAt).getItemData() == c87Var) {
+                    if ((childAt instanceof i87) && ((i87) childAt).getItemData() == q77Var) {
                         view = childAt;
                         break;
                     }
@@ -107,38 +107,38 @@ public final class d9 implements s87 {
                 }
             }
             if (view != null) {
-                int size = nmbVar.f.size();
+                int size = imbVar.f.size();
                 int i2 = 0;
                 while (true) {
                     if (i2 >= size) {
                         z = false;
                         break;
                     }
-                    MenuItem item = nmbVar.getItem(i2);
+                    MenuItem item = imbVar.getItem(i2);
                     if (item.isVisible() && item.getIcon() != null) {
                         z = true;
                         break;
                     }
                     i2++;
                 }
-                a9 a9Var = new a9(this, this.b, nmbVar, view);
+                a9 a9Var = new a9(this, this.b, imbVar, view);
                 this.K = a9Var;
                 a9Var.g = z;
-                i87 i87Var = a9Var.i;
-                if (i87Var != null) {
-                    i87Var.o(z);
+                w77 w77Var = a9Var.i;
+                if (w77Var != null) {
+                    w77Var.o(z);
                 }
                 a9 a9Var2 = this.K;
                 if (!a9Var2.b()) {
                     if (a9Var2.e == null) {
-                        bqb.d("MenuPopupHelper cannot be used without an anchor");
+                        xpb.d("MenuPopupHelper cannot be used without an anchor");
                         return false;
                     }
                     a9Var2.d(0, 0, false, false);
                 }
-                r87 r87Var = this.e;
-                if (r87Var != null) {
-                    r87Var.I0(nmbVar);
+                f87 f87Var = this.e;
+                if (f87Var != null) {
+                    f87Var.K(imbVar);
                 }
                 return true;
             }
@@ -146,7 +146,7 @@ public final class d9 implements s87 {
         return false;
     }
 
-    @Override // s87
+    @Override // g87
     public final boolean c() {
         ArrayList arrayList;
         int i;
@@ -154,10 +154,10 @@ public final class d9 implements s87 {
         boolean z;
         boolean z2;
         boolean z3;
-        y77 y77Var = this.c;
+        m77 m77Var = this.c;
         View view = null;
-        if (y77Var != null) {
-            arrayList = y77Var.l();
+        if (m77Var != null) {
+            arrayList = m77Var.l();
             i = arrayList.size();
         } else {
             arrayList = null;
@@ -176,8 +176,8 @@ public final class d9 implements s87 {
             if (i5 >= i) {
                 break;
             }
-            c87 c87Var = (c87) arrayList.get(i5);
-            int i8 = c87Var.y;
+            q77 q77Var = (q77) arrayList.get(i5);
+            int i8 = q77Var.y;
             if ((i8 & 2) == 2) {
                 i6++;
             } else if ((i8 & 1) == 1) {
@@ -185,7 +185,7 @@ public final class d9 implements s87 {
             } else {
                 z4 = true;
             }
-            if (this.H && c87Var.C) {
+            if (this.H && q77Var.C) {
                 i3 = 0;
             }
             i5++;
@@ -199,12 +199,12 @@ public final class d9 implements s87 {
         int i10 = 0;
         int i11 = 0;
         while (i10 < i) {
-            c87 c87Var2 = (c87) arrayList.get(i10);
-            int i12 = c87Var2.y;
+            q77 q77Var2 = (q77) arrayList.get(i10);
+            int i12 = q77Var2.y;
             boolean z5 = (i12 & 2) == i2 ? z : false;
-            int i13 = c87Var2.b;
+            int i13 = q77Var2.b;
             if (z5) {
-                View a = a(c87Var2, view, viewGroup);
+                View a = a(q77Var2, view, viewGroup);
                 a.measure(0, 0);
                 int measuredWidth = a.getMeasuredWidth();
                 i4 -= measuredWidth;
@@ -214,13 +214,13 @@ public final class d9 implements s87 {
                 if (i13 != 0) {
                     sparseBooleanArray.put(i13, z);
                 }
-                c87Var2.f(z);
+                q77Var2.f(z);
                 z2 = z;
             } else if ((i12 & 1) == z) {
                 boolean z6 = sparseBooleanArray.get(i13);
                 boolean z7 = ((i9 > 0 || z6) && i4 > 0) ? z : false;
                 if (z7) {
-                    View a2 = a(c87Var2, view, viewGroup);
+                    View a2 = a(q77Var2, view, viewGroup);
                     a2.measure(0, 0);
                     int measuredWidth2 = a2.getMeasuredWidth();
                     i4 -= measuredWidth2;
@@ -235,13 +235,13 @@ public final class d9 implements s87 {
                     sparseBooleanArray.put(i13, false);
                     int i14 = 0;
                     while (i14 < i10) {
-                        c87 c87Var3 = (c87) arrayList.get(i14);
-                        if (c87Var3.b == i13) {
+                        q77 q77Var3 = (q77) arrayList.get(i14);
+                        if (q77Var3.b == i13) {
                             z3 = z;
-                            if ((c87Var3.x & 32) == 32) {
+                            if ((q77Var3.x & 32) == 32) {
                                 i9++;
                             }
-                            c87Var3.f(false);
+                            q77Var3.f(false);
                         } else {
                             z3 = z;
                         }
@@ -253,10 +253,10 @@ public final class d9 implements s87 {
                 if (z7) {
                     i9--;
                 }
-                c87Var2.f(z7);
+                q77Var2.f(z7);
             } else {
                 z2 = z;
-                c87Var2.f(false);
+                q77Var2.f(false);
             }
             i10++;
             z = z2;
@@ -268,9 +268,9 @@ public final class d9 implements s87 {
 
     public final boolean d() {
         Object obj;
-        iw4 iw4Var = this.L;
-        if (iw4Var != null && (obj = this.n) != null) {
-            ((View) obj).removeCallbacks(iw4Var);
+        gw4 gw4Var = this.L;
+        if (gw4Var != null && (obj = this.n) != null) {
+            ((View) obj).removeCallbacks(gw4Var);
             this.L = null;
             return true;
         }
@@ -284,60 +284,60 @@ public final class d9 implements s87 {
         return true;
     }
 
-    @Override // s87
-    public final void e(y77 y77Var, boolean z) {
+    @Override // g87
+    public final void e(m77 m77Var, boolean z) {
         d();
         a9 a9Var = this.K;
         if (a9Var != null && a9Var.b()) {
             a9Var.i.dismiss();
         }
-        r87 r87Var = this.e;
-        if (r87Var != null) {
-            r87Var.e(y77Var, z);
+        f87 f87Var = this.e;
+        if (f87Var != null) {
+            f87Var.e(m77Var, z);
         }
     }
 
-    @Override // s87
-    public final boolean f(c87 c87Var) {
-        return false;
-    }
-
-    public final boolean g() {
+    public final boolean f() {
         a9 a9Var = this.J;
         return a9Var != null && a9Var.b();
     }
 
-    @Override // s87
-    public final void h(r87 r87Var) {
+    @Override // g87
+    public final boolean g(q77 q77Var) {
+        return false;
+    }
+
+    @Override // g87
+    public final void h(f87 f87Var) {
         throw null;
     }
 
-    @Override // s87
-    public final boolean i(c87 c87Var) {
+    @Override // g87
+    public final boolean i(q77 q77Var) {
         return false;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // s87
+    @Override // g87
     public final void j() {
         int i;
         ViewGroup viewGroup = (ViewGroup) this.n;
         ArrayList arrayList = null;
         boolean z = false;
         if (viewGroup != null) {
-            y77 y77Var = this.c;
-            if (y77Var != null) {
-                y77Var.i();
+            m77 m77Var = this.c;
+            if (m77Var != null) {
+                m77Var.i();
                 ArrayList l = this.c.l();
                 int size = l.size();
                 i = 0;
                 for (int i2 = 0; i2 < size; i2++) {
-                    c87 c87Var = (c87) l.get(i2);
-                    if ((c87Var.x & 32) == 32) {
+                    q77 q77Var = (q77) l.get(i2);
+                    if ((q77Var.x & 32) == 32) {
                         View childAt = viewGroup.getChildAt(i);
-                        c87 itemData = childAt instanceof u87 ? ((u87) childAt).getItemData() : null;
-                        View a = a(c87Var, childAt, viewGroup);
-                        if (c87Var != itemData) {
+                        q77 itemData = childAt instanceof i87 ? ((i87) childAt).getItemData() : null;
+                        View a = a(q77Var, childAt, viewGroup);
+                        if (q77Var != itemData) {
                             a.setPressed(false);
                             a.jumpDrawablesToCurrentState();
                         }
@@ -363,24 +363,24 @@ public final class d9 implements s87 {
             }
         }
         ((View) this.n).requestLayout();
-        y77 y77Var2 = this.c;
-        if (y77Var2 != null) {
-            y77Var2.i();
-            ArrayList arrayList2 = y77Var2.i;
+        m77 m77Var2 = this.c;
+        if (m77Var2 != null) {
+            m77Var2.i();
+            ArrayList arrayList2 = m77Var2.i;
             int size2 = arrayList2.size();
             for (int i3 = 0; i3 < size2; i3++) {
-                d87 d87Var = ((c87) arrayList2.get(i3)).A;
+                r77 r77Var = ((q77) arrayList2.get(i3)).A;
             }
         }
-        y77 y77Var3 = this.c;
-        if (y77Var3 != null) {
-            y77Var3.i();
-            arrayList = y77Var3.j;
+        m77 m77Var3 = this.c;
+        if (m77Var3 != null) {
+            m77Var3.i();
+            arrayList = m77Var3.j;
         }
         if (this.x && arrayList != null) {
             int size3 = arrayList.size();
             if (size3 == 1) {
-                z = !((c87) arrayList.get(0)).C;
+                z = !((q77) arrayList.get(0)).C;
             } else if (size3 > 0) {
                 z = true;
             }
@@ -413,11 +413,11 @@ public final class d9 implements s87 {
         ((ActionMenuView) this.n).setOverflowReserved(this.x);
     }
 
-    @Override // s87
-    public final void k(Context context, y77 y77Var) {
+    @Override // g87
+    public final void k(Context context, m77 m77Var) {
         this.b = context;
         LayoutInflater.from(context);
-        this.c = y77Var;
+        this.c = m77Var;
         Resources resources = context.getResources();
         if (!this.y) {
             this.x = true;
@@ -456,14 +456,14 @@ public final class d9 implements s87 {
     }
 
     public final boolean l() {
-        y77 y77Var;
+        m77 m77Var;
         boolean z = false;
-        if (this.x && !g() && (y77Var = this.c) != null && this.n != null && this.L == null) {
-            y77Var.i();
-            if (!y77Var.j.isEmpty()) {
-                iw4 iw4Var = new iw4(this, new a9(this, this.b, this.c, this.r), z, (byte) 1);
-                this.L = iw4Var;
-                ((View) this.n).post(iw4Var);
+        if (this.x && !f() && (m77Var = this.c) != null && this.n != null && this.L == null) {
+            m77Var.i();
+            if (!m77Var.j.isEmpty()) {
+                gw4 gw4Var = new gw4(this, new a9(this, this.b, this.c, this.r), z, (byte) 1);
+                this.L = gw4Var;
+                ((View) this.n).post(gw4Var);
                 return true;
             }
         }

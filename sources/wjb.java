@@ -1,143 +1,92 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class wjb extends jd1 {
-    private final Path R1;
-    public final /* synthetic */ gkb S1;
+public abstract class wjb {
+    public float b;
+    public ima d;
+    public ImageReceiver e;
+    public fd8 f;
+    public boolean a = false;
+    public final RectF c = new RectF();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wjb(gkb gkbVar, Activity activity, FrameLayout frameLayout, hva hvaVar, FrameLayout frameLayout2, g83 g83Var, bn0 bn0Var) {
-        super(activity, frameLayout, hvaVar, frameLayout2, g83Var, bn0Var);
-        this.S1 = gkbVar;
-        this.R1 = new Path();
-    }
-
-    @Override // ad1
-    public final boolean e() {
-        e41 e41Var;
-        if (xi7.s1(this.V).N3() || ((e41Var = e41.x) != null && e41Var.a == 2)) {
-            return false;
+    public static ujb b(jma jmaVar) {
+        if (jmaVar == null) {
+            return null;
         }
-        int f = xi7.s1(this.V).n4.u1.f();
-        SpannableStringBuilder V2 = bm.V2(kh6.G(Math.round(f / xi7.s1(this.V).n4.t1.f()), "CaptionPremiumSubtitle", String.valueOf(f)));
-        int indexOf = V2.toString().indexOf("__");
-        if (indexOf >= 0) {
-            V2.replace(indexOf, indexOf + 2, (CharSequence) "");
-            int indexOf2 = V2.toString().indexOf("__");
-            if (indexOf2 >= 0) {
-                V2.replace(indexOf2, indexOf2 + 2, (CharSequence) "");
-                V2.setSpan(new rr4(nwb.Xc, this.a), indexOf, indexOf2, 33);
-                V2.setSpan(new j41(this, (byte) 11), indexOf, indexOf2, 33);
-            }
+        lf0 imageView = jmaVar.getImageView();
+        ujb ujbVar = new ujb(imageView, (byte) 2);
+        int[] iArr = new int[2];
+        imageView.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        float f = i;
+        float f2 = iArr[1];
+        float width = imageView.getWidth() + i;
+        float height = imageView.getHeight() + iArr[1];
+        RectF rectF = ujbVar.c;
+        rectF.set(f, f2, width, height);
+        ujbVar.d = new ima(imageView.getContext(), null, false, R.drawable.large_repost_story, jmaVar.E);
+        ujbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return ujbVar;
+    }
+
+    public static vjb c(xi3 xi3Var) {
+        if (xi3Var == null) {
+            return null;
         }
-        e41 I = new m41(this.S1.m0, this.a).I(R.raw.caption_limit, kh6.M0(2131752530, null), V2);
-        I.a = 2;
-        I.j = 5000;
-        I.k(false);
-        return true;
-    }
-
-    @Override // ad1
-    public final boolean g() {
-        return this.S1.s0.c();
-    }
-
-    @Override // jd1
-    public final int getTimelineHeight() {
-        y0c y0cVar;
-        gkb gkbVar = this.S1;
-        if (gkbVar.Z0 == null || (y0cVar = gkbVar.a1) == null || y0cVar.getVisibility() != 0) {
-            return 0;
+        ImageReceiver imageReceiver = xi3Var.r;
+        if (xi3Var.getRootView() == null) {
+            return null;
         }
-        return gkbVar.a1.getTimelineHeight();
+        float f = imageReceiver.N0;
+        vjb vjbVar = new vjb(xi3Var, f / 2.0f);
+        float[] fArr = new float[2];
+        xi3Var.getRootView().getLocationOnScreen(new int[2]);
+        am.s1(xi3Var, (ViewGroup) xi3Var.getRootView(), fArr);
+        float f2 = r5[0] + fArr[0] + imageReceiver.L0;
+        float f3 = r5[1] + fArr[1] + imageReceiver.M0;
+        RectF rectF = vjbVar.c;
+        rectF.set(f2, f3, f2 + f, f + f3);
+        vjbVar.e = imageReceiver;
+        vjbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return vjbVar;
     }
 
-    @Override // ad1
-    public final void h(fn0 fn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.R1.rewind();
-            this.R1.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.R1);
-            canvas.translate(f2, f3);
-            fn0Var.b(canvas, true);
-            canvas.restore();
+    public static ujb d(ukb ukbVar) {
+        zd8 currentPeerView;
+        fd8 fd8Var;
+        if (ukbVar == null) {
+            return null;
         }
-    }
-
-    @Override // ad1
-    public final void i(Bitmap bitmap) {
-        this.S1.n.R(12.0f, bitmap);
-        Utilities.stackBlurBitmap(bitmap, 12);
-    }
-
-    @Override // ad1
-    public final boolean l(float f, float f2) {
-        gkb gkbVar = this.S1;
-        kjb kjbVar = gkbVar.w1;
-        if (kjbVar != null && kjbVar.r0 != null) {
-            wjb wjbVar = gkbVar.d1;
-            if (!wjbVar.p0) {
-                float x = wjbVar.getX() + f;
-                float y = gkbVar.d1.getY() + f2;
-                float x2 = gkbVar.m0.getX() + x;
-                float y2 = gkbVar.m0.getY() + y;
-                float x3 = x2 - gkbVar.i0.getX();
-                float y3 = y2 - gkbVar.i0.getY();
-                for (int i = 0; i < gkbVar.w1.r0.getChildCount(); i++) {
-                    View childAt = gkbVar.w1.r0.getChildAt(i);
-                    if (childAt instanceof r64) {
-                        ee9 selectionBounds = ((r64) childAt).getSelectionBounds();
-                        RectF rectF = bm.P;
-                        float f3 = selectionBounds.a;
-                        float f4 = selectionBounds.b;
-                        rectF.set(f3, f4, selectionBounds.c + f3, selectionBounds.d + f4);
-                        if (rectF.contains(x3, y3)) {
-                            return true;
-                        }
-                    }
-                }
-            }
+        ujb ujbVar = new ujb(ukbVar, (byte) 1);
+        kkb kkbVar = ukbVar.o0;
+        if (kkbVar == null || (currentPeerView = kkbVar.getCurrentPeerView()) == null || (fd8Var = currentPeerView.C0) == null) {
+            return null;
         }
-        return false;
+        ikb ikbVar = ukbVar.s;
+        float x = ikbVar == null ? 0.0f : ikbVar.getX();
+        ikb ikbVar2 = ukbVar.s;
+        float y = ikbVar2 != null ? ikbVar2.getY() : 0.0f;
+        ujbVar.c.set(fd8Var.getX() + currentPeerView.getX() + ukbVar.Y + x + ukbVar.w.getLeft(), fd8Var.getY() + currentPeerView.getY() + ukbVar.X + y + ukbVar.w.getTop(), (((x + ukbVar.Y) + ukbVar.w.getRight()) - (ukbVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - fd8Var.getRight()), (((y + ukbVar.X) + ukbVar.w.getBottom()) - (ukbVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - fd8Var.getBottom()));
+        ujbVar.a = true;
+        ujbVar.b = am.M(8.0f);
+        zd8 w = ukbVar.w();
+        if (w != null) {
+            ujbVar.f = w.C0;
+        }
+        return ujbVar;
     }
 
-    @Override // ad1
-    public final void n() {
-        uy8 uy8Var = this.S1.u0;
-        if (uy8Var != null) {
-            uy8Var.invalidate();
-        }
-    }
+    public abstract void e();
 
-    @Override // ad1
-    public final void q(boolean z) {
-        boolean z2;
-        pgb pgbVar;
-        gkb gkbVar = this.S1;
-        lu8 lu8Var = gkbVar.c1;
-        if (!gkbVar.O1 && !z) {
-            reb O1 = xi7.s1(this.V).O1();
-            int A = gkbVar.A();
-            uy n = O1.n();
-            if (n == null || !n.a(O1.a, A) || ((pgbVar = gkbVar.L1) != null && pgbVar.g)) {
-                z2 = true;
-                lu8Var.setShareEnabled(z2);
-            }
-        }
-        z2 = false;
-        lu8Var.setShareEnabled(z2);
+    public abstract void f(boolean z);
+
+    public void a(Canvas canvas, float f) {
     }
 }

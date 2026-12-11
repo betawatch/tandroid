@@ -1,26 +1,35 @@
 // default package
 
-import java.util.List;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hj0 implements kj0, r69 {
+public final /* synthetic */ class hj0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj0 b;
+    public final /* synthetic */ mj0 b;
 
-    public /* synthetic */ hj0(lj0 lj0Var, byte b) {
+    public /* synthetic */ hj0(mj0 mj0Var, byte b) {
         this.a = b;
-        this.b = lj0Var;
+        this.b = mj0Var;
     }
 
-    @Override // r69
-    public final void a(pj0 pj0Var, List list) {
-        this.b.m(pj0Var, list, null);
-    }
-
-    @Override // kj0
-    public final void b(pj0 pj0Var, List list) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        this.b.n(pj0Var, list);
+        mj0 mj0Var = this.b;
+        switch (b) {
+            case 0:
+                mj0Var.getClass();
+                try {
+                    mj0Var.o(Collections.singletonList(mj0.k), new ij0(mj0Var, (byte) 0));
+                    break;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            default:
+                mj0Var.q();
+                break;
+        }
     }
 }

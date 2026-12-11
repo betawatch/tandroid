@@ -1,17 +1,15 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class r5d extends FrameLayout implements fwb {
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.a7));
-    }
+public abstract class r5d {
+    public static String a;
+    public static q5d b;
 
-    @Override // fwb
-    public final void updateColors() {
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
     }
 }

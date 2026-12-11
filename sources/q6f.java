@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.util.Log;
+import android.util.LongSparseArray;
+import java.lang.reflect.Field;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class q6f implements sy7 {
-    public static final q6f a = new q6f();
+public abstract class q6f {
+    public static Field a;
+    public static boolean b;
+    public static Class c;
+    public static boolean d;
+    public static Field e;
+    public static boolean f;
+    public static Field g;
+    public static boolean h;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a(Object obj) {
+        LongSparseArray longSparseArray;
+        if (!d) {
+            try {
+                c = Class.forName("android.content.res.ThemedResourceCache");
+            } catch (ClassNotFoundException e2) {
+                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
+            }
+            d = true;
         }
-        throw null;
+        Class cls = c;
+        if (cls != null) {
+            if (!f) {
+                try {
+                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
+                    e = declaredField;
+                    declaredField.setAccessible(true);
+                } catch (NoSuchFieldException e3) {
+                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
+                }
+                f = true;
+            }
+            Field field = e;
+            if (field != null) {
+                try {
+                    longSparseArray = (LongSparseArray) field.get(obj);
+                } catch (IllegalAccessException e4) {
+                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
+                    longSparseArray = null;
+                }
+                if (longSparseArray != null) {
+                    nl9.a(longSparseArray);
+                }
+            }
+        }
     }
 }

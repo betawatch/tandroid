@@ -1,44 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class eec extends a4a {
-    public final /* synthetic */ pec f;
+public final class eec implements xcb {
+    public final /* synthetic */ kec a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eec(pec pecVar, Context context, iwb iwbVar) {
-        super(context, 14.0f, iwbVar);
-        this.f = pecVar;
+    public eec(kec kecVar) {
+        this.a = kecVar;
     }
 
-    @Override // a4a
-    public final void a(String str) {
-        mdb mdbVar = this.f.w;
-        ldb ldbVar = mdbVar.T;
-        int i = mdbVar.c;
-        if (mdbVar.O != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.O, true);
-            mdbVar.O = 0;
-        }
-        if (mdbVar.P != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.P, true);
-            mdbVar.P = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            mdbVar.S = null;
-            mdbVar.G.clear();
-            mdbVar.J.clear();
-            mdbVar.F.clear();
-            mdbVar.e.b(false);
-            mdbVar.f();
-        } else {
-            mdbVar.S = str.toLowerCase();
-        }
-        bm.r(ldbVar);
-        bm.g3(ldbVar, 300L);
+    @Override // xcb
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override // xcb
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override // xcb
+    public final void e(TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

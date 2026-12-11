@@ -1,13 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface b7a extends w6a {
-    long a();
+public final class b7a extends z6a {
+    public final op9 j;
+    public final op9 k;
+    public final long l;
 
-    long b();
+    public b7a(la9 la9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, op9 op9Var, op9 op9Var2, long j7, long j8) {
+        super(la9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = op9Var;
+        this.k = op9Var2;
+        this.l = j4;
+    }
 
-    long e(long j);
+    @Override // e7a
+    public final e7a a() {
+        return new b7a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    }
 
-    int g();
+    @Override // e7a
+    public final la9 b(rj9 rj9Var) {
+        op9 op9Var = this.j;
+        if (op9Var == null) {
+            return this.a;
+        }
+        sr4 sr4Var = rj9Var.a;
+        return new la9(0L, -1L, op9Var.f(sr4Var.k, 0L, 0L, sr4Var.a));
+    }
+
+    @Override // z6a
+    public final long e(long j) {
+        if (this.f != null) {
+            return r0.size();
+        }
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = dj0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+    }
+
+    @Override // z6a
+    public final la9 i(pj9 pj9Var, long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((c7a) arrayList.get((int) j2)).a : j2 * this.e;
+        sr4 sr4Var = pj9Var.a;
+        return new la9(0L, -1L, this.k.f(sr4Var.k, j, j3, sr4Var.a));
+    }
 }

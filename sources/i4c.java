@@ -1,20 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum i4c extends g5c {
+public enum i4c extends a5c {
     public i4c() {
-        super("CharacterReferenceInRcdata", 3);
+        super("AfterDoctypePublicKeyword", 54);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        int[] c = q2cVar.c(null, false);
-        if (c == null) {
-            q2cVar.f('&');
-        } else {
-            q2cVar.h(new String(c, 0, c.length));
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            k2cVar.c = a5c.t0;
+            return;
         }
-        q2cVar.c = g5c.c;
+        if (d == '\"') {
+            k2cVar.m(this);
+            k2cVar.c = a5c.u0;
+            return;
+        }
+        if (d == '\'') {
+            k2cVar.m(this);
+            k2cVar.c = a5c.v0;
+            return;
+        }
+        v2c v2cVar = a5c.a;
+        if (d == '>') {
+            k2cVar.m(this);
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+        } else if (d != 65535) {
+            k2cVar.m(this);
+            k2cVar.c = a5c.D0;
+        } else {
+            k2cVar.l(this);
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+        }
     }
 }

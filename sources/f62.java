@@ -1,29 +1,56 @@
 // default package
 
-import android.location.Location;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f62 implements vv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l62 b;
+public final class f62 extends ri6 {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ nu7 F;
 
-    public /* synthetic */ f62(l62 l62Var, byte b) {
-        this.a = b;
-        this.b = l62Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f62(pi6 pi6Var, Context context, ewb ewbVar, boolean z) {
+        super(ewbVar, context, false, z);
+        this.F = pi6Var;
     }
 
-    @Override // vv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        l62 l62Var = this.b;
+    @Override // df9
+    public final void f() {
+        byte b = this.E;
+        nu7 nu7Var = this.F;
         switch (b) {
             case 0:
-                l62Var.h0((a65) obj);
+                i62 i62Var = (i62) nu7Var;
+                f62 f62Var = i62Var.i0;
+                xta xtaVar = i62Var.N;
+                if (xtaVar != null) {
+                    xtaVar.setShowSearchProgress(f62Var.w);
+                }
+                TextView textView = i62Var.M;
+                if (textView != null) {
+                    textView.setText(jh6.a0(null, null, 2131747827, f62Var.h));
+                }
+                super.f();
                 break;
             default:
-                l62Var.o0((Location) obj);
+                pi6 pi6Var = (pi6) nu7Var;
+                xta xtaVar2 = pi6Var.r;
+                if (xtaVar2 != null) {
+                    xtaVar2.setShowSearchProgress(pi6Var.T.w);
+                }
+                TextView textView2 = pi6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(jh6.a0(null, null, 2131747827, pi6Var.T.h));
+                }
+                super.f();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f62(i62 i62Var, Context context, ewb ewbVar, boolean z) {
+        super(ewbVar, context, z, false);
+        this.F = i62Var;
     }
 }

@@ -10,9 +10,9 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ot extends hua implements Map, j$.util.Map {
+public final class ot extends aua implements Map, j$.util.Map {
     public kt d;
     public mt e;
     public ht f;
@@ -93,7 +93,7 @@ public final class ot extends hua implements Map, j$.util.Map {
             this.b = Arrays.copyOf(this.b, size << 1);
         }
         if (this.c != i) {
-            vg.b();
+            ug.b();
             return;
         }
         for (Map.Entry entry : map.entrySet()) {

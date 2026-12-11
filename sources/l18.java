@@ -1,12 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class l18 extends z7d {
-    public final co5 b;
+import java.util.Comparator;
 
-    public l18(int i, String str, co5 co5Var) {
-        super(i, str);
-        this.b = co5Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class l18 implements Comparator {
+    public l18 a() {
+        return new gm9(this);
     }
 }

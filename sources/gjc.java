@@ -1,20 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class gjc extends c4 {
-    public static final Parcelable.Creator<gjc> CREATOR = new mve((byte) 29);
-    public String a;
-    public String b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class gjc extends jw3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gjc(UserInfoActivity userInfoActivity, Context context, String str, int i, ewb ewbVar) {
+        super(context, str, true, false, i, ewbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
+    }
+
+    @Override // jw3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.g0(true);
+                break;
+            case 1:
+                userInfoActivity.g0(true);
+                break;
+            default:
+                userInfoActivity.g0(true);
+                userInfoActivity.k0();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gjc(UserInfoActivity userInfoActivity, Context context, String str, ewb ewbVar, byte b) {
+        super(context, str, false, false, -1, ewbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

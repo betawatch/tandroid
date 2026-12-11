@@ -1,18 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class wpc {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
-    }
+public final class wpc {
+    public final cl5 a = new cl5(27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                gwb.w(autoCloseable);
+            } catch (Exception e) {
+                xpb.f(e);
+            }
+        }
     }
 }

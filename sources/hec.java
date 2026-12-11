@@ -1,33 +1,41 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hec extends xp {
-    public final /* synthetic */ pec c;
+public abstract class hec {
+    public String[] a = new String[0];
 
-    public hec(pec pecVar) {
-        this.c = pecVar;
+    public boolean a() {
+        return false;
     }
 
-    @Override // xp
-    public final int i(int i) {
-        pec pecVar = this.c;
-        mf9 adapter = pecVar.n.getAdapter();
-        oec oecVar = pecVar.s;
-        if (adapter == oecVar) {
-            if ((oecVar.d.get(i) instanceof Integer) || i >= oecVar.x) {
-                return oecVar.w;
-            }
-            return 1;
-        }
-        mdb mdbVar = pecVar.w;
-        SparseArray sparseArray = mdbVar.s;
-        if (i == mdbVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return mdbVar.e.a();
-        }
-        return 1;
+    public String[] b() {
+        return this.a;
+    }
+
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(aec aecVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(aec aecVar, cb9 cb9Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

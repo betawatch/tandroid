@@ -1,42 +1,111 @@
 // default package
 
 import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class pi1 extends m9a {
-    public final /* synthetic */ ki1 f2;
-    public final /* synthetic */ c9a[] g2;
-    public final /* synthetic */ hj1 h2;
+public final class pi1 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Canvas b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Paint f;
+    public final /* synthetic */ Bitmap h;
+    public final /* synthetic */ Paint n;
+    public final /* synthetic */ float r;
+    public final /* synthetic */ float s;
+    public final /* synthetic */ e w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pi1(hj1 hj1Var, hj1 hj1Var2, Activity activity, Integer num, int i, iwb iwbVar, int i2, int i3, ki1 ki1Var, c9a[] c9aVarArr) {
-        super(hj1Var2, activity, true, num, i, true, iwbVar, i2, i3);
-        this.h2 = hj1Var;
-        this.f2 = ki1Var;
-        this.g2 = c9aVarArr;
+    public /* synthetic */ pi1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
+        super(activity);
+        this.a = b;
+        this.w = eVar;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
-    @Override // m9a
-    public final long getDialogId() {
-        return this.h2.a;
-    }
-
-    @Override // m9a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // m9a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
-        c9a c9aVar = this.g2[0];
-        if (c9aVar != null) {
-            this.h2.R = null;
-            c9aVar.dismiss();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        float f = this.s;
+        float f2 = this.r;
+        Bitmap bitmap = this.h;
+        Paint paint = this.f;
+        Canvas canvas2 = this.b;
+        e eVar = this.w;
+        float f3 = this.c;
+        float f4 = this.d;
+        float f5 = this.e;
+        Paint paint2 = this.n;
+        switch (b) {
+            case 0:
+                super.onDraw(canvas);
+                fj1 fj1Var = (fj1) eVar;
+                boolean z = fj1Var.K;
+                float f6 = fj1Var.o0;
+                if (z) {
+                    if (f6 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                fj1Var.M.draw(canvas);
+                canvas.restore();
+                break;
+            case 1:
+                super.onDraw(canvas);
+                sb8 sb8Var = (sb8) eVar;
+                boolean z2 = sb8Var.T;
+                float f7 = sb8Var.Z;
+                if (z2) {
+                    if (f7 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                sb8Var.L.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.onDraw(canvas);
+                zyb zybVar = (zyb) eVar;
+                boolean b2 = zybVar.a.b();
+                float f8 = zybVar.k2;
+                if (b2) {
+                    if (f8 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                zybVar.Q1.draw(canvas);
+                canvas.restore();
+                break;
         }
     }
 }

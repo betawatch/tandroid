@@ -10,7 +10,7 @@ import android.util.Log;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class j65 {
     public static j65 b;
@@ -22,11 +22,11 @@ public final class j65 {
 
     public static j65 a(Context context) {
         j65 j65Var;
-        o5f.h(context);
+        f5f.h(context);
         synchronized (j65.class) {
             j65Var = b;
             if (j65Var == null) {
-                cjf.a(context);
+                uif.a(context);
                 j65Var = new j65(context);
                 b = j65Var;
             }
@@ -42,16 +42,16 @@ public final class j65 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static final boolean b(PackageInfo packageInfo, boolean z) {
-        old oldVar;
-        old oldVar2;
+        hld hldVar;
+        hld hldVar2;
         int i;
         if (packageInfo != null) {
             if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {
                 ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-                z = (applicationInfo == null || (applicationInfo.flags & dv7.M1) == 0) ? false : true;
+                z = (applicationInfo == null || (applicationInfo.flags & ru7.M1) == 0) ? false : true;
             }
             try {
-                oldVar = z ? sgf.c : sgf.b;
+                hldVar = z ? kgf.c : kgf.b;
                 int i2 = Build.VERSION.SDK_INT;
                 if (i2 < 28) {
                     Signature[] signatureArr = packageInfo.signatures;
@@ -60,13 +60,13 @@ public final class j65 {
                         bArr = signatureArr[0].toByteArray();
                     }
                     if (bArr != null) {
-                        fkd fkdVar = ykd.n;
+                        xjd xjdVar = qkd.n;
                         Object[] objArr = {bArr};
-                        ndf.a(1, objArr);
-                        oldVar2 = new old(1, objArr);
+                        fdf.a(1, objArr);
+                        hldVar2 = new hld(1, objArr);
                     } else {
-                        fkd fkdVar2 = ykd.n;
-                        oldVar2 = old.w;
+                        xjd xjdVar2 = qkd.n;
+                        hldVar2 = hld.w;
                     }
                 } else {
                     if (i2 < 28) {
@@ -74,10 +74,10 @@ public final class j65 {
                     }
                     SigningInfo signingInfo = packageInfo.signingInfo;
                     if (signingInfo == null || signingInfo.hasMultipleSigners() || signingInfo.getSigningCertificateHistory() == null) {
-                        fkd fkdVar3 = ykd.n;
-                        oldVar2 = old.w;
+                        xjd xjdVar3 = qkd.n;
+                        hldVar2 = hld.w;
                     } else {
-                        fkd fkdVar4 = ykd.n;
+                        xjd xjdVar4 = qkd.n;
                         Object[] objArr2 = new Object[4];
                         Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
                         int length = signingCertificateHistory.length;
@@ -109,23 +109,23 @@ public final class j65 {
                             i3++;
                             i4 = i5;
                         }
-                        oldVar2 = i4 == 0 ? old.w : new old(i4, objArr2);
+                        hldVar2 = i4 == 0 ? hld.w : new hld(i4, objArr2);
                     }
                 }
             } catch (IllegalArgumentException unused) {
                 Log.i("GoogleSignatureVerifier", "package info is not set correctly");
-                if ((z ? c(packageInfo, sgf.a) : c(packageInfo, sgf.a[0])) != null) {
+                if ((z ? c(packageInfo, kgf.a) : c(packageInfo, kgf.a[0])) != null) {
                 }
             }
-            if (oldVar2.isEmpty()) {
+            if (hldVar2.isEmpty()) {
                 throw new IllegalArgumentException("Unable to obtain package certificate history.");
             }
-            ykd y = oldVar2.y();
+            qkd y = hldVar2.y();
             int size = y.size();
             int i6 = 0;
             while (i6 < size) {
                 byte[] bArr2 = (byte[]) y.get(i6);
-                fkd listIterator = oldVar.listIterator(0);
+                xjd listIterator = hldVar.listIterator(0);
                 do {
                     int i7 = i6 + 1;
                     if (listIterator.hasNext()) {
@@ -137,17 +137,17 @@ public final class j65 {
         return false;
     }
 
-    public static s0f c(PackageInfo packageInfo, s0f... s0fVarArr) {
+    public static j0f c(PackageInfo packageInfo, j0f... j0fVarArr) {
         Signature[] signatureArr = packageInfo.signatures;
         if (signatureArr != null) {
             if (signatureArr.length != 1) {
                 Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
                 return null;
             }
-            z5f z5fVar = new z5f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < s0fVarArr.length; i++) {
-                if (s0fVarArr[i].equals(z5fVar)) {
-                    return s0fVarArr[i];
+            q5f q5fVar = new q5f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < j0fVarArr.length; i++) {
+                if (j0fVarArr[i].equals(q5fVar)) {
+                    return j0fVarArr[i];
                 }
             }
         }

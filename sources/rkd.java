@@ -1,48 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class rkd {
-    public static final ek6 a = new ek6("CastDynamiteModule", null);
+public final class rkd implements zld {
+    public final byte a;
 
-    public static kld a(Context context, we1 we1Var, nqd nqdVar, HashMap hashMap) {
-        kld aldVar;
-        mld b = b(context);
-        uy7 uy7Var = new uy7(context.getApplicationContext());
-        Parcel R = b.R();
-        fud.d(R, uy7Var);
-        fud.c(R, we1Var);
-        fud.d(R, nqdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = gld.b;
-        if (readStrongBinder == null) {
-            aldVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            aldVar = queryLocalInterface instanceof kld ? (kld) queryLocalInterface : new ald(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return aldVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rkd(int i) {
+        this.a = i;
     }
 
-    public static mld b(Context context) {
-        try {
-            IBinder b = hv3.c(context, hv3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof mld ? (mld) queryLocalInterface : new mld(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (ev3 e) {
-            throw new bn7(e);
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return zld.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zld)) {
+            return false;
+        }
+        zld zldVar = (zld) obj;
+        return this.a == zldVar.zza() && tld.a.equals(zldVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (tld.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + tld.a + ')';
+    }
+
+    @Override // zld
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // zld
+    public final tld zzb() {
+        return tld.a;
     }
 }

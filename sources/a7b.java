@@ -1,36 +1,75 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class a7b extends ReplacementSpan {
-    public final Paint a;
-    public final dtb b;
-    public final /* synthetic */ int c;
+public final class a7b extends lf0 {
+    public pxa H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    public a7b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(nwb.r1(0.1f, i));
-        this.b = new dtb(str, 13.0f, bm.o());
+    public a7b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = j10.e(context2, R.drawable.large_locked_post);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = bm.P;
-        rectF.set(f, (r12 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + bm.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a7b a7bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        pxa pxaVar = this.H;
+        if (pxaVar == null) {
+            pxaVar = pxa.e(this);
+            this.H = pxaVar;
+        }
+        if (pxaVar != null) {
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, width, height);
+            this.I.rewind();
+            this.I.addRoundRect(rectF, am.M(24.0f), am.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            a7bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, a7bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            a7bVar = this;
+            canvas2 = canvas;
+        }
+        int width2 = a7bVar.getWidth();
+        Drawable drawable = a7bVar.K;
+        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (a7bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + a7bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + a7bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (bm.M(12.0f) + this.b.c);
+    @Override // lf0, android.view.View
+    public final void onAttachedToWindow() {
+        pxa pxaVar = this.H;
+        if (pxaVar != null) {
+            pxaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // lf0, android.view.View
+    public final void onDetachedFromWindow() {
+        pxa pxaVar = this.H;
+        if (pxaVar != null) {
+            pxaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

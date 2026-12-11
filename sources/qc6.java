@@ -1,17 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface qc6 {
-    void a();
+public final class qc6 implements Comparable {
+    public final Object a;
+    public int b;
+    public final ilc c;
+    public final ilc d;
+    public final jlc e;
+    public final ilc f;
+    public boolean h = false;
 
-    void q0();
+    public qc6(int i, Object obj, boolean z) {
+        this.a = obj;
+        this.b = i;
+        this.d = new ilc(z ? 1.0f : 0.0f);
+        this.c = new ilc(i);
+        this.e = new jlc();
+        this.f = new ilc(0.0f);
+        a(false);
+    }
 
-    void s(boolean z);
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof jlc) {
+            ((jlc) obj).c(z);
+        }
+    }
 
-    boolean u();
+    public final RectF b() {
+        jlc jlcVar = this.e;
+        RectF rectF = jlcVar.e;
+        rectF.set(jlcVar.a.a, jlcVar.b.a, jlcVar.c.a, jlcVar.d.a);
+        return rectF;
+    }
 
-    boolean v(float f);
+    public final float c() {
+        return i2f.a(this.d.a, 0.0f, 1.0f);
+    }
 
-    void z();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((qc6) obj).b);
+    }
 }

@@ -16,15 +16,15 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class ActionMenuView extends ma6 implements x77, v87 {
-    public y77 G;
+public class ActionMenuView extends ka6 implements l77, j87 {
+    public m77 G;
     public Context H;
     public int I;
     public boolean J;
     public d9 K;
-    public n19 L;
+    public fu8 L;
     public boolean M;
     public int N;
     public final int O;
@@ -66,17 +66,17 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         return f9Var;
     }
 
-    @Override // x77
-    public final boolean a(c87 c87Var) {
-        return this.G.q(c87Var, null, 0);
+    @Override // l77
+    public final boolean a(q77 q77Var) {
+        return this.G.q(q77Var, null, 0);
     }
 
-    @Override // v87
-    public final void b(y77 y77Var) {
-        this.G = y77Var;
+    @Override // j87
+    public final void b(m77 m77Var) {
+        this.G = m77Var;
     }
 
-    @Override // ma6, android.view.ViewGroup
+    @Override // ka6, android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof f9;
     }
@@ -86,54 +86,54 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         return false;
     }
 
-    @Override // ma6
+    @Override // ka6
     /* renamed from: e */
-    public final /* bridge */ /* synthetic */ la6 generateDefaultLayoutParams() {
+    public final /* bridge */ /* synthetic */ ja6 generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // ma6
+    @Override // ka6
     /* renamed from: f */
-    public final la6 generateLayoutParams(AttributeSet attributeSet) {
+    public final ja6 generateLayoutParams(AttributeSet attributeSet) {
         return new f9(getContext(), attributeSet);
     }
 
-    @Override // ma6
+    @Override // ka6
     /* renamed from: g */
-    public final /* bridge */ /* synthetic */ la6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    public final /* bridge */ /* synthetic */ ja6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }
 
-    @Override // ma6, android.view.ViewGroup
+    @Override // ka6, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // ma6, android.view.ViewGroup
+    @Override // ka6, android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new f9(getContext(), attributeSet);
     }
 
     public Menu getMenu() {
-        y77 y77Var = this.G;
-        if (y77Var != null) {
-            return y77Var;
+        m77 m77Var = this.G;
+        if (m77Var != null) {
+            return m77Var;
         }
         Context context = getContext();
-        y77 y77Var2 = new y77(context);
-        this.G = y77Var2;
-        y77Var2.e = new a55(this, (byte) 3);
+        m77 m77Var2 = new m77(context);
+        this.G = m77Var2;
+        m77Var2.e = new a55(this);
         d9 d9Var = new d9(context);
         this.K = d9Var;
         d9Var.x = true;
         d9Var.y = true;
-        d9Var.e = new egf((byte) 13);
+        d9Var.e = new wff((byte) 13);
         this.G.b(d9Var, this.H);
         d9 d9Var2 = this.K;
         d9Var2.n = this;
-        y77 y77Var3 = d9Var2.c;
-        this.G = y77Var3;
-        return y77Var3;
+        m77 m77Var3 = d9Var2.c;
+        this.G = m77Var3;
+        return m77Var3;
     }
 
     public Drawable getOverflowIcon() {
@@ -176,7 +176,7 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         d9 d9Var = this.K;
         if (d9Var != null) {
             d9Var.j();
-            if (this.K.g()) {
+            if (this.K.f()) {
                 this.K.d();
                 this.K.l();
             }
@@ -197,7 +197,7 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         }
     }
 
-    @Override // ma6, android.view.ViewGroup, android.view.View
+    @Override // ka6, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
@@ -210,7 +210,7 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         int dividerWidth = getDividerWidth();
         int i7 = i3 - i;
         int paddingRight = (i7 - getPaddingRight()) - getPaddingLeft();
-        boolean a = wrc.a(this);
+        boolean a = mrc.a(this);
         int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < childCount; i10++) {
@@ -287,14 +287,14 @@ public class ActionMenuView extends ma6 implements x77, v87 {
     /* JADX WARN: Type inference failed for: r11v12, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r11v14 */
     /* JADX WARN: Type inference failed for: r11v37 */
-    @Override // ma6, android.view.View
+    @Override // ka6, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
         ?? r11;
         int i5;
         int i6;
-        y77 y77Var;
+        m77 m77Var;
         boolean z = this.M;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
         this.M = z2;
@@ -302,9 +302,9 @@ public class ActionMenuView extends ma6 implements x77, v87 {
             this.N = 0;
         }
         int size = View.MeasureSpec.getSize(i);
-        if (this.M && (y77Var = this.G) != null && size != this.N) {
+        if (this.M && (m77Var = this.G) != null && size != this.N) {
             this.N = size;
-            y77Var.p(true);
+            m77Var.p(true);
         }
         int childCount = getChildCount();
         if (!this.M || childCount <= 0) {
@@ -567,7 +567,7 @@ public class ActionMenuView extends ma6 implements x77, v87 {
         this.G = d9Var.c;
     }
 
-    @Override // ma6, android.view.ViewGroup
+    @Override // ka6, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }

@@ -1,42 +1,40 @@
 // default package
 
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vgd extends ved {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class vgd implements ce8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ de8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vgd(ae4 ae4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public vgd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, de8 de8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = de8Var;
     }
 
-    @Override // ved
-    public final void T(Status status, xm7 xm7Var) {
-        switch (this.c) {
-            case 0:
-                i9f.b(status, xm7Var, this.d);
-                break;
-            default:
-                super.T(status, xm7Var);
-                break;
+    @Override // ce8
+    public final void a(Status status) {
+        if (!status.b()) {
+            this.b.setException(wzd.a(status));
+            return;
         }
-    }
-
-    @Override // ved
-    public final void V(Status status, zm7 zm7Var) {
-        switch (this.c) {
-            case 1:
-                i9f.b(status, zm7Var, this.d);
-                break;
-            default:
-                super.V(status, zm7Var);
-                break;
+        BasePendingResult basePendingResult = this.a;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        f5f.j("Result has already been consumed.", !basePendingResult.j);
+        try {
+            if (!basePendingResult.d.await(0L, timeUnit)) {
+                basePendingResult.e(Status.n);
+            }
+        } catch (InterruptedException unused) {
+            basePendingResult.e(Status.f);
         }
+        f5f.j("Result is not ready.", basePendingResult.g());
+        this.b.setResult(this.c.B(basePendingResult.j()));
     }
 }

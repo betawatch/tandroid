@@ -1,244 +1,121 @@
 // default package
 
-import java.util.Collections;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class j56 implements nx3 {
-    public final String a;
-    public final int b;
-    public final z58 c;
-    public final kf1 d;
-    public jac e;
-    public String f;
-    public ur4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j56 implements ul3, ud {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public j56(String str, int i) {
-        this.a = str;
-        this.b = i;
-        z58 z58Var = new z58(1024);
-        this.c = z58Var;
-        byte[] bArr = z58Var.a;
-        this.d = new kf1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
+    public /* synthetic */ j56(s52 s52Var, tv0 tv0Var, int i, y89 y89Var, TextView textView, xkc xkcVar) {
+        this.b = s52Var;
+        this.c = tv0Var;
+        this.a = i;
+        this.d = y89Var;
+        this.e = textView;
+        this.f = xkcVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x019d, code lost:
-    
-        if (r23.m != false) goto L67;
-     */
-    /* JADX WARN: Type inference failed for: r1v31, types: [int, short] */
-    @Override // nx3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(z58 z58Var) {
-        int f;
-        boolean e;
-        this.e.getClass();
-        while (z58Var.a() > 0) {
-            byte b = this.h;
-            if (b != 0) {
-                if (b != 1) {
-                    z58 z58Var2 = this.c;
-                    kf1 kf1Var = this.d;
-                    if (b == 2) {
-                        int A = ((this.k & (-225)) << 8) | z58Var.A();
-                        this.j = A;
-                        if (A > z58Var2.a.length) {
-                            z58Var2.K(A);
-                            byte[] bArr = z58Var2.a;
-                            kf1Var.j(bArr.length, bArr);
-                        }
-                        this.i = 0;
-                        this.h = (byte) 3;
-                    } else {
-                        if (b != 3) {
-                            bqb.b();
-                            return;
-                        }
-                        int min = Math.min(z58Var.a(), this.j - this.i);
-                        z58Var.k(this.i, min, kf1Var.b);
-                        int i = this.i + min;
-                        this.i = i;
-                        if (i == this.j) {
-                            kf1Var.l(0);
-                            if (!kf1Var.e()) {
-                                this.m = true;
-                                int f2 = kf1Var.f(1);
-                                int f3 = f2 == 1 ? kf1Var.f(1) : 0;
-                                this.n = f3;
-                                if (f3 != 0) {
-                                    throw c68.a(null, null);
-                                }
-                                if (f2 == 1) {
-                                    kf1Var.f((kf1Var.f(2) + 1) << 3);
-                                }
-                                if (!kf1Var.e()) {
-                                    throw c68.a(null, null);
-                                }
-                                this.o = kf1Var.f(6);
-                                int f4 = kf1Var.f(4);
-                                int f5 = kf1Var.f(3);
-                                if (f4 != 0 || f5 != 0) {
-                                    throw c68.a(null, null);
-                                }
-                                if (f2 == 0) {
-                                    int i2 = (kf1Var.c << 3) + kf1Var.d;
-                                    int b2 = kf1Var.b();
-                                    h1 j = ip2.j(kf1Var, true);
-                                    this.v = j.c;
-                                    this.s = j.a;
-                                    this.u = j.b;
-                                    int b3 = b2 - kf1Var.b();
-                                    kf1Var.l(i2);
-                                    byte[] bArr2 = new byte[(b3 + 7) / 8];
-                                    kf1Var.g(b3, bArr2);
-                                    tr4 tr4Var = new tr4();
-                                    tr4Var.a = this.f;
-                                    tr4Var.r = gm7.n("video/mp2t");
-                                    tr4Var.s = gm7.n("audio/mp4a-latm");
-                                    tr4Var.k = this.v;
-                                    tr4Var.M = this.u;
-                                    tr4Var.O = this.s;
-                                    tr4Var.v = Collections.singletonList(bArr2);
-                                    tr4Var.d = this.a;
-                                    tr4Var.f = this.b;
-                                    ur4 ur4Var = new ur4(tr4Var);
-                                    if (!ur4Var.equals(this.g)) {
-                                        this.g = ur4Var;
-                                        this.t = 1024000000 / ur4Var.P;
-                                        this.e.g(ur4Var);
-                                    }
-                                } else {
-                                    int b4 = kf1Var.b();
-                                    h1 j2 = ip2.j(kf1Var, true);
-                                    this.v = j2.c;
-                                    this.s = j2.a;
-                                    this.u = j2.b;
-                                    kf1Var.n(kf1Var.f((kf1Var.f(2) + 1) << 3) - (b4 - kf1Var.b()));
-                                }
-                                int f6 = kf1Var.f(3);
-                                this.p = f6;
-                                if (f6 == 0) {
-                                    kf1Var.n(8);
-                                } else if (f6 == 1) {
-                                    kf1Var.n(9);
-                                } else if (f6 == 3 || f6 == 4 || f6 == 5) {
-                                    kf1Var.n(6);
-                                } else {
-                                    if (f6 != 6 && f6 != 7) {
-                                        bqb.b();
-                                        return;
-                                    }
-                                    kf1Var.n(1);
-                                }
-                                boolean e2 = kf1Var.e();
-                                this.q = e2;
-                                this.r = 0L;
-                                if (e2) {
-                                    if (f2 == 1) {
-                                        this.r = kf1Var.f((kf1Var.f(2) + 1) << 3);
-                                    } else {
-                                        do {
-                                            e = kf1Var.e();
-                                            this.r = (this.r << 8) + kf1Var.f(8);
-                                        } while (e);
-                                    }
-                                }
-                                if (kf1Var.e()) {
-                                    kf1Var.n(8);
-                                }
-                            }
-                            if (this.n != 0) {
-                                throw c68.a(null, null);
-                            }
-                            if (this.o != 0) {
-                                throw c68.a(null, null);
-                            }
-                            if (this.p != 0) {
-                                throw c68.a(null, null);
-                            }
-                            int i3 = 0;
-                            do {
-                                f = kf1Var.f(8);
-                                i3 += f;
-                            } while (f == 255);
-                            int i4 = (kf1Var.c << 3) + kf1Var.d;
-                            if ((i4 & 7) == 0) {
-                                z58Var2.N(i4 >> 3);
-                            } else {
-                                kf1Var.g(i3 << 3, z58Var2.a);
-                                z58Var2.N(0);
-                            }
-                            this.e.e(i3, z58Var2);
-                            p5f.p(this.l != -9223372036854775807L);
-                            this.e.a(this.l, 1, i3, 0, null);
-                            this.l += this.t;
-                            if (this.q) {
-                                kf1Var.n((int) this.r);
-                            }
-                            this.h = (byte) 0;
-                        } else {
-                            continue;
-                        }
-                    }
-                } else {
-                    ?? A2 = z58Var.A();
-                    if ((A2 & dv7.A3) == 224) {
-                        this.k = A2;
-                        this.h = (byte) 2;
-                    } else if (A2 != 86) {
-                        this.h = (byte) 0;
-                    }
-                }
-            } else if (z58Var.A() == 86) {
-                this.h = (byte) 1;
-            }
+    @Override // ul3
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        s52 s52Var = (s52) this.b;
+        tv0 tv0Var = (tv0) this.c;
+        y89 y89Var = (y89) this.d;
+        TextView textView = (TextView) this.e;
+        xkc xkcVar = (xkc) this.f;
+        String obj = s52Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            am.C3(s52Var);
+            tv0Var.a(Boolean.FALSE);
+            return;
+        }
+        z89 f = z89.f(this.a);
+        int i2 = y89Var == null ? -1 : y89Var.a;
+        y89 d = f.d(obj);
+        if (d == null || d.a == i2) {
+            xkcVar.a(obj);
+            ceVar.dismiss();
+        } else {
+            am.C3(s52Var);
+            textView.setText(jh6.M0(2131752637, null));
+            tv0Var.a(Boolean.TRUE);
         }
     }
 
-    @Override // nx3
-    public final void d() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
+    @Override // ul3
+    public final boolean t(am3 am3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z7c z7cVar) {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        final LaunchActivity launchActivity = (LaunchActivity) this.b;
+        final TLRPC.User user = (TLRPC.User) this.c;
+        final String str = (String) this.d;
+        final String str2 = (String) this.e;
+        final am3 am3Var2 = (am3) this.f;
+        String str3 = LaunchActivity.D1;
+        final long j = ((yk7) arrayList.get(0)).a;
+        final TLRPC.Chat M0 = li7.s1(launchActivity.P).M0(Long.valueOf(-j));
+        final int i3 = this.a;
+        if (M0 == null || (!M0.creator && ((tL_chatAdminRights = M0.admin_rights) == null || !tL_chatAdminRights.add_admins))) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
+            String M02 = jh6.M0(2131754456, null);
+            ce ceVar = alertDialog$Builder.a;
+            ceVar.S = M02;
+            ceVar.U = am.V2(jh6.a0("AddMembersAlertNamesText", null, 2131754392, rjc.r(user), M0 == null ? "" : M0.title));
+            alertDialog$Builder.g(jh6.M0(2131752564, null), null);
+            alertDialog$Builder.j(jh6.M0(2131754456, null), new ud() { // from class: y56
+                @Override // ud
+                public final void p(ce ceVar2, int i4) {
+                    String str4 = LaunchActivity.D1;
+                    Bundle k = ku2.k("scrollToTopOnResume", true);
+                    long j2 = -j;
+                    k.putLong("chat_id", j2);
+                    hw1 hw1Var = new hw1(k);
+                    int i5 = i3;
+                    ru7.f(i5).k(ru7.s, new Object[0]);
+                    li7.s1(i5).k(j2, user, str2, hw1Var, false, null, null);
+                    ((ActionBarLayout) LaunchActivity.this.N()).T(hw1Var, true, false);
+                }
+            });
+            alertDialog$Builder.o();
+        } else {
+            li7.s1(i3).I(M0, user, new yh7() { // from class: x56
+                @Override // yh7
+                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str4) {
+                    String str5 = LaunchActivity.D1;
+                    am.f3(new c66(LaunchActivity.this, str, tL_chatAdminRights2, z3, str2, i3, M0, am3Var2, user, j, str4));
+                }
+            });
+        }
+        return true;
     }
 
-    @Override // nx3
-    public final void g(int i, long j) {
-        this.l = j;
+    @Override // ul3
+    public final boolean u(am3 am3Var) {
+        return false;
     }
 
-    @Override // nx3
-    public final void h(oa4 oa4Var, yec yecVar) {
-        yecVar.a();
-        yecVar.b();
-        this.e = oa4Var.m0(yecVar.d, 1);
-        yecVar.b();
-        this.f = yecVar.e;
-    }
-
-    @Override // nx3
-    public final void e() {
-    }
-
-    @Override // nx3
-    public final void f() {
+    public /* synthetic */ j56(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, am3 am3Var) {
+        this.b = launchActivity;
+        this.a = i;
+        this.c = user;
+        this.d = str;
+        this.e = str2;
+        this.f = am3Var;
     }
 }

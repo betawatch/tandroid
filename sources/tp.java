@@ -6,7 +6,7 @@ import android.window.OnBackInvokedCallback;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tp implements OnBackInvokedCallback {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class tp implements OnBackInvokedCallback {
                 ((aq) obj).r();
                 break;
             case 1:
-                ((dv4) obj).invoke();
+                ((bv4) obj).invoke();
                 break;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -33,7 +33,7 @@ public final /* synthetic */ class tp implements OnBackInvokedCallback {
                 Activity activity = photoViewer.E;
                 if (!(activity instanceof LaunchActivity)) {
                     if (photoViewer.V0()) {
-                        photoViewer.B(true, false);
+                        photoViewer.A(true, false);
                         break;
                     }
                 } else {
@@ -42,13 +42,13 @@ public final /* synthetic */ class tp implements OnBackInvokedCallback {
                 }
                 break;
             case 3:
-                ((gkb) obj).L();
+                ((bkb) obj).L();
                 break;
             case 4:
-                zkb zkbVar = (zkb) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
+                ukb ukbVar = (ukb) obj;
+                LaunchActivity launchActivity = LaunchActivity.I1;
                 if (launchActivity == null) {
-                    zkbVar.p();
+                    ukbVar.p();
                     break;
                 } else {
                     launchActivity.onBackPressed();
@@ -58,7 +58,7 @@ public final /* synthetic */ class tp implements OnBackInvokedCallback {
                 ((Runnable) obj).run();
                 break;
             default:
-                ((psc) obj).run();
+                ((gsc) obj).run();
                 break;
         }
     }

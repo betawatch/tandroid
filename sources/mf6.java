@@ -1,46 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mf6 extends nf6 implements y86 {
-    public final b96 e;
-    public final /* synthetic */ qp7 f;
+public abstract class mf6 {
+    public final iy7 a;
+    public boolean b;
+    public int c = -1;
+    public final /* synthetic */ dp7 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mf6(qp7 qp7Var, b96 b96Var, vy7 vy7Var) {
-        super(qp7Var, vy7Var);
-        this.f = qp7Var;
-        this.e = b96Var;
+    public mf6(dp7 dp7Var, iy7 iy7Var) {
+        this.d = dp7Var;
+        this.a = iy7Var;
     }
 
-    @Override // y86
-    public final void b(b96 b96Var, r86 r86Var) {
-        b96 b96Var2 = this.e;
-        s86 s86Var = b96Var2.m().b;
-        if (s86Var == s86.a) {
-            this.f.h(this.a);
-            return;
+    public final void a(boolean z) {
+        if (z != this.b) {
+            this.b = z;
+            int i = z ? 1 : -1;
+            dp7 dp7Var = this.d;
+            int i2 = dp7Var.c;
+            dp7Var.c = i + i2;
+            if (!dp7Var.d) {
+                dp7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = dp7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        boolean z2 = i2 == 0 && i3 > 0;
+                        boolean z3 = i2 > 0 && i3 == 0;
+                        if (z2) {
+                            dp7Var.e();
+                        } else if (z3) {
+                            dp7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        dp7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                dp7Var.c(this);
+            }
         }
-        s86 s86Var2 = null;
-        while (s86Var2 != s86Var) {
-            a(e());
-            s86Var2 = s86Var;
-            s86Var = b96Var2.m().b;
-        }
     }
 
-    @Override // nf6
-    public final void c() {
-        this.e.m().b(this);
+    public boolean d(z86 z86Var) {
+        return false;
     }
 
-    @Override // nf6
-    public final boolean d(b96 b96Var) {
-        return this.e == b96Var;
+    public boolean e() {
+        return true;
     }
 
-    @Override // nf6
-    public final boolean e() {
-        return this.e.m().b.compareTo(s86.d) >= 0;
+    public void c() {
     }
 }

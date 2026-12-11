@@ -1,52 +1,50 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class k7c extends yf9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ f8c c;
+public final class k7c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ z7c c;
 
-    public k7c(f8c f8cVar) {
-        this.c = f8cVar;
+    public /* synthetic */ k7c(z7c z7cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = z7cVar;
+        this.b = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // yf9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        f8c f8cVar = this.c;
-        int K0 = f8cVar.G.K0();
-        if (K0 != -1) {
-            ig9 L = recyclerView.L(K0);
-            int top = L != null ? L.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        f8cVar.H0(z || !f8cVar.L, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        z7c z7cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                z7cVar.X0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = z7cVar.getParentActivity();
+                    i = ((e) z7cVar).classGuid;
+                    am.j3(parentActivity, i);
+                    z7cVar.s0.setVisibility(8);
+                    z7cVar.V0(true);
+                    break;
+                } else {
+                    z7cVar.r0.setVisibility(8);
+                    break;
                 }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+            default:
+                if (!z) {
+                    z7cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 }

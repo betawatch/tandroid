@@ -1,21 +1,22 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class vy1 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ iua a;
-    public final /* synthetic */ zfa b;
+public final class vy1 extends o8 {
+    public final /* synthetic */ ChatActivityEnterView p;
 
-    public vy1(iua iuaVar, zfa zfaVar) {
-        this.a = iuaVar;
-        this.b = zfaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vy1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        iua iuaVar = this.a;
-        iuaVar.post(new yo1(this, iuaVar, this.b, (byte) 10));
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.K0.invalidate();
     }
 }

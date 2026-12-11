@@ -1,25 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class t8a extends dt8 {
-    public final /* synthetic */ u8a N;
+public final /* synthetic */ class t8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u8a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8a(u8a u8aVar, Context context) {
-        super(2, null, context);
-        this.N = u8aVar;
+    public /* synthetic */ t8a(u8a u8aVar, byte b) {
+        this.a = b;
+        this.b = u8aVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        u8a u8aVar = this.N;
-        if (u8aVar.getParent() instanceof View) {
-            ((View) u8aVar.getParent()).invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u8a u8aVar = this.b;
+        switch (b) {
+            case 0:
+                u8aVar.dismiss();
+                break;
+            default:
+                u8aVar.b();
+                break;
         }
     }
 }

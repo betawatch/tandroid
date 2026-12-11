@@ -3,7 +3,7 @@
 import android.content.DialogInterface;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r51 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -27,18 +27,18 @@ public final /* synthetic */ class r51 implements DialogInterface.OnDismissListe
                 }
                 break;
             case 1:
-                ya4.i = null;
+                xa4.i = null;
                 view.requestFocus();
                 break;
             case 2:
-                e99.f = null;
+                v89.f = null;
                 if (view != null) {
                     view.requestFocus();
                     break;
                 }
                 break;
             default:
-                m4a.I = null;
+                d4a.I = null;
                 view.requestFocus();
                 break;
         }

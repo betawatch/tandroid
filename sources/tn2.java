@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class tn2 {
     public static List a(Object obj) {
@@ -15,7 +15,7 @@ public abstract class tn2 {
 
     public static List b(Object... objArr) {
         if (objArr.length <= 0) {
-            return j54.a;
+            return h54.a;
         }
         List asList = Arrays.asList(objArr);
         asList.getClass();

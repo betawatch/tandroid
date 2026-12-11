@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ypf {
+public final class ypf {
+    public final Integer a;
+    public final Integer b;
+    public final Integer c;
+    public final Integer d;
+
+    public /* synthetic */ ypf(mga mgaVar) {
+        this.a = (Integer) mgaVar.b;
+        this.b = (Integer) mgaVar.c;
+        this.c = (Integer) mgaVar.d;
+        this.d = (Integer) mgaVar.e;
+    }
 }

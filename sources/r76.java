@@ -1,18 +1,35 @@
 // default package
 
-import android.view.View;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class r76 implements View.OnLayoutChangeListener {
-    public boolean a;
+public final class r76 implements OnBackInvokedCallback {
+    public final /* synthetic */ LaunchActivity a;
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z = i4 - i2 > i3 - i;
-        if (z != this.a) {
-            bm.f3(new qo3(this, (byte) 23));
-            this.a = z;
+    public r76(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void onBackInvoked() {
+        boolean R1 = am.R1();
+        LaunchActivity launchActivity = this.a;
+        if (R1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.j1) {
+                actionBarLayout.F();
+            } else {
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+            }
         }
     }
 }

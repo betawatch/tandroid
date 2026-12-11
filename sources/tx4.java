@@ -1,98 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class tx4 extends mx4 {
-    public final /* synthetic */ byte n0 = 0;
-    public final /* synthetic */ Object o0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class tx4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final vw4 d;
+    public vw4[] e;
+    public int f;
+    public int g = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tx4(int i, Context context, g83 g83Var, float f, String str) {
-        super(i, context, g83Var, null, true, f, false, false);
-        this.o0 = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tx4(int i, int i2, String str, vw4 vw4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = vw4Var;
+        this.e = new vw4[Math.max(1, i3)];
     }
 
-    @Override // mx4
-    public final void a() {
-        switch (this.n0) {
-            case 1:
-                gkb gkbVar = (gkb) this.o0;
-                gkbVar.N0.setTranslationY(gkbVar.n.getMeasuredHeight() - gkbVar.N0.h());
-                sib sibVar = gkbVar.r2;
-                if (sibVar != null) {
-                    sibVar.run();
-                    gkbVar.r2 = null;
-                    break;
-                }
-                break;
+    public final void a(vw4 vw4Var) {
+        if (vw4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-    }
-
-    @Override // mx4
-    public final void c(boolean z) {
-        switch (this.n0) {
-            case 1:
-                if (((gkb) this.o0).g0 == 0 && z) {
-                    bm.f3(new n7b((Object) this, (byte) 20));
-                    break;
-                }
-                break;
+        int i = this.f;
+        vw4[] vw4VarArr = this.e;
+        if (i == vw4VarArr.length) {
+            vw4VarArr = (vw4[]) Arrays.copyOf(vw4VarArr, i << 1);
+            this.e = vw4VarArr;
         }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        vw4VarArr[i2] = vw4Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                gkb gkbVar = (gkb) this.o0;
-                gkbVar.M0 = true;
-                gkbVar.d(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    public final sw4 b(boolean z) {
+        vw4[] vw4VarArr;
+        int i;
+        int i2;
+        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
+            int i3 = this.f;
+            vw4[] vw4VarArr2 = this.e;
+            vw4VarArr = i3 == vw4VarArr2.length ? vw4VarArr2 : (vw4[]) Arrays.copyOf(vw4VarArr2, i3);
+        } else {
+            vw4[] vw4VarArr3 = this.e;
+            vw4VarArr = vx4.e(vw4VarArr3, i, vw4VarArr3, i, i2);
         }
-    }
-
-    @Override // mx4
-    public final String getTitle() {
-        switch (this.n0) {
-            case 0:
-                return (String) this.o0;
-            default:
-                return super.getTitle();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.n0) {
-            case 1:
-                super.setTranslationY(f);
-                gkb gkbVar = (gkb) this.o0;
-                if (gkbVar.l2) {
-                    float i = Utilities.i(1.0f - (f / (gkbVar.n.getMeasuredHeight() - gkbVar.N0.h())), 1.0f, 0.0f);
-                    gkbVar.r.b(bm.M(-32.0f) * i);
-                    gkbVar.r.setAlpha(1.0f - (0.6f * i));
-                    gkbVar.j0.setAlpha(1.0f - i);
-                    break;
-                }
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tx4(gkb gkbVar, int i, Context context, g83 g83Var, xt6 xt6Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, g83Var, xt6Var, z, 1.39f, z2, z3);
-        this.o0 = gkbVar;
+        return new sw4(this.a, this.b, this.c, this.d, vw4VarArr);
     }
 }

@@ -1,23 +1,33 @@
 // default package
 
 import android.content.Context;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class jra {
-    public final int a;
-    public final int b;
-    public final ira c;
-    public final hra d;
-    public final /* synthetic */ kra e;
+    public static final es2 b;
+    public final Context a;
 
-    public jra(kra kraVar, Context context, int i) {
-        this.e = kraVar;
-        this.b = i;
-        int i2 = kraVar.t2;
-        kraVar.t2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new ira(this, context, i);
-        this.d = new hra(kraVar, context, i, false);
+    static {
+        ds2 b2 = es2.b(jra.class);
+        b2.a(zg3.b(zl7.class));
+        b2.a(zg3.b(Context.class));
+        b2.f = new vjd((byte) 4);
+        b = b2.b();
+    }
+
+    public jra(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

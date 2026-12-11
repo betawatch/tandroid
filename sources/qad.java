@@ -1,104 +1,135 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
 import android.os.Build;
 import android.view.View;
-import android.view.animation.PathInterpolator;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
+import j$.util.Objects;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public class qad {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public sbd a;
-    public final FrameLayout b;
-    public int c;
-    public final ug9 d = new ug9(0, false);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class qad implements View.OnApplyWindowInsetsListener {
+    public final iad a;
+    public kbd b;
 
-    public qad(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = aqc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            bbd.g(frameLayout, this);
-            return;
+    public qad(FrameLayout frameLayout, iad iadVar) {
+        kbd kbdVar;
+        this.a = iadVar;
+        WeakHashMap weakHashMap = qpc.a;
+        kbd a = jpc.a(frameLayout);
+        if (a != null) {
+            int i = Build.VERSION.SDK_INT;
+            kbdVar = (i >= 34 ? new zad(a) : i >= 30 ? new yad(a) : i >= 29 ? new xad(a) : new wad(a)).b();
+        } else {
+            kbdVar = null;
         }
-        PathInterpolator pathInterpolator = zad.e;
-        View.OnApplyWindowInsetsListener yadVar = new yad(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, yadVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(yadVar);
-        }
+        this.b = kbdVar;
     }
 
-    public static sbd a(sbd sbdVar, View view, View view2) {
-        if (view == null || view2 == null || sbdVar == null) {
-            return null;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        int[] iArr;
+        boolean z;
+        if (!view.isLaidOut()) {
+            this.b = kbd.h(view, windowInsets);
+            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
         }
-        RectF rectF = e;
-        if (!prc.c(view, view2, rectF)) {
-            return null;
+        kbd h = kbd.h(view, windowInsets);
+        hbd hbdVar = h.a;
+        kbd kbdVar = this.b;
+        if (kbdVar == null) {
+            WeakHashMap weakHashMap = qpc.a;
+            kbdVar = jpc.a(view);
+            this.b = kbdVar;
         }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return sbdVar;
-        }
-        return sbdVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
-    }
-
-    public void b(dbd dbdVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((pad) it.next()).Q();
+        if (kbdVar == null) {
+            this.b = h;
+            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
+            }
+        } else {
+            iad i = rad.i(view);
+            if (i == null || !Objects.equals(i.a, h)) {
+                int[] iArr2 = new int[1];
+                int[] iArr3 = new int[1];
+                kbd kbdVar2 = this.b;
+                int i2 = 1;
+                while (i2 <= 512) {
+                    xv5 f = hbdVar.f(i2);
+                    xv5 f2 = kbdVar2.a.f(i2);
+                    int i3 = f.a;
+                    int i4 = f.d;
+                    int i5 = f.c;
+                    int i6 = f.b;
+                    int i7 = f2.a;
+                    int i8 = f2.d;
+                    int i9 = f2.c;
+                    int i10 = f2.b;
+                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
+                        iArr = iArr2;
+                        z = true;
+                    } else {
+                        iArr = iArr2;
+                        z = false;
+                    }
+                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
+                        if (z) {
+                            iArr[0] = iArr[0] | i2;
+                        } else {
+                            iArr3[0] = iArr3[0] | i2;
+                        }
+                    }
+                    i2 <<= 1;
+                    iArr2 = iArr;
                 }
-            }
-        }
-    }
-
-    public final void d(sbd sbdVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((dbd) it.next()).a.c();
-        }
-        if (o2e.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                pad padVar = (pad) it2.next();
-                sbd a = a(sbdVar, padVar.S(), this.b);
-                if (a != null) {
-                    padVar.p(a);
+                int i11 = iArr2[0];
+                int i12 = iArr3[0];
+                int i13 = i11 | i12;
+                if (i13 == 0) {
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                } else {
+                    kbd kbdVar3 = this.b;
+                    vad vadVar = new vad(i13, (i11 & 8) != 0 ? rad.e : (i12 & 8) != 0 ? rad.f : (i11 & 519) != 0 ? rad.g : (i12 & 519) != 0 ? rad.h : null, (i13 & 8) != 0 ? 160L : 250L);
+                    vadVar.a.d(0.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(vadVar.a.a());
+                    xv5 f3 = hbdVar.f(i13);
+                    xv5 f4 = kbdVar3.a.f(i13);
+                    int min = Math.min(f3.a, f4.a);
+                    int i14 = f3.b;
+                    int i15 = f4.b;
+                    int min2 = Math.min(i14, i15);
+                    int i16 = f3.c;
+                    int i17 = f4.c;
+                    int min3 = Math.min(i16, i17);
+                    int i18 = f3.d;
+                    int i19 = f4.d;
+                    sxa sxaVar = new sxa(xv5.b(min, min2, min3, Math.min(i18, i19)), xv5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 8);
+                    rad.f(view, vadVar, h, false);
+                    duration.addUpdateListener(new pad(vadVar, h, kbdVar3, i13, view));
+                    duration.addListener(new hj8((Object) vadVar, view, (byte) 26));
+                    ne1 ne1Var = new ne1(view, vadVar, sxaVar, duration, (byte) 1);
+                    if (view != null) {
+                        x08 x08Var = new x08(view, ne1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(x08Var);
+                        view.addOnAttachStateChangeListener(x08Var);
+                    } else {
+                        t8d.i("view == null");
+                    }
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
                 }
+            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
             }
         }
-    }
-
-    public yxa e(dbd dbdVar, yxa yxaVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((pad) it.next()).x();
-            }
-        }
-        this.c++;
-        return yxaVar;
-    }
-
-    public void c(dbd dbdVar) {
+        return windowInsets;
     }
 }

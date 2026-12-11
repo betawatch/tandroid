@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hx0 implements glc {
+public final /* synthetic */ class hx0 implements xkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fy0 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class hx0 implements glc {
         this.b = fy0Var;
     }
 
-    @Override // glc
+    @Override // xkc
     public final void a(Object obj) {
         byte b = this.a;
         fy0 fy0Var = this.b;
@@ -34,7 +34,7 @@ public final /* synthetic */ class hx0 implements glc {
                 }
                 break;
             default:
-                bm.f3(new f40(fy0Var, (TLRPC.UserFull) obj, (byte) 21));
+                am.f3(new d40(fy0Var, (TLRPC.UserFull) obj, (byte) 21));
                 break;
         }
     }

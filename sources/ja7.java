@@ -1,22 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ja7 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public vd2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+public final class ja7 extends uqc {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ eb7 b;
+
+    public ja7(eb7 eb7Var, Context context) {
+        this.b = eb7Var;
+        this.a = context;
+    }
+
+    @Override // uqc
+    public final View d(int i) {
+        return new ya7(this.b, this.a, i);
+    }
+
+    @Override // uqc
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override // uqc
+    public final int h(int i) {
+        return ((bb7) this.b.e.a.get(i)).a;
+    }
 }

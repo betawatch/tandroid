@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum b93 implements dy7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    c(2),
-    d(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF43(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF51(5);
+public final class b93 extends h2 {
+    public static final /* synthetic */ fj4 e;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    b93(int i) {
-        this.a = i;
+    static {
+        bb4 bb4Var = new bb4(b93.class, "DataEntryUrlBox.java");
+        e = bb4Var.e(bb4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
-    @Override // dy7
-    public final int a() {
-        return this.a;
+    @Override // z1
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        kq1.s(bb4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

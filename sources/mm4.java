@@ -7,7 +7,7 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class mm4 {
     public static im4 a;
@@ -28,19 +28,19 @@ public abstract class mm4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ui0 a(Context context, mmc mmcVar) {
+    public static vi0 a(Context context, dmc dmcVar) {
         String str;
-        ui0 ui0Var = new ui0();
-        ui0Var.a = mmcVar.a;
-        String str2 = mmcVar.b;
+        vi0 vi0Var = new vi0();
+        vi0Var.a = dmcVar.a;
+        String str2 = dmcVar.b;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }
-        ui0Var.b = str2;
+        vi0Var.b = str2;
         try {
             TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
             if (telephonyManager != null) {
-                int b = b(context, ui0Var.a);
+                int b = b(context, vi0Var.a);
                 if (b != -1 && Build.VERSION.SDK_INT >= 24) {
                     telephonyManager = telephonyManager.createForSubscriptionId(b);
                 }
@@ -50,14 +50,14 @@ public abstract class mm4 {
                     simOperatorName = simCarrierIdName == null ? null : simCarrierIdName.toString();
                 }
                 if (!TextUtils.isEmpty(simOperatorName)) {
-                    ui0Var.b = simOperatorName;
+                    vi0Var.b = simOperatorName;
                 }
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 26) {
                     if (context.checkSelfPermission("android.permission.READ_PHONE_NUMBERS") == 0) {
                     }
                     str = null;
-                    ui0Var.c = TextUtils.isEmpty(str) ? null : str;
+                    vi0Var.c = TextUtils.isEmpty(str) ? null : str;
                 }
                 if (i >= 33 && b != -1) {
                     try {
@@ -67,12 +67,12 @@ public abstract class mm4 {
                     }
                 }
                 str = telephonyManager.getLine1Number();
-                ui0Var.c = TextUtils.isEmpty(str) ? null : str;
+                vi0Var.c = TextUtils.isEmpty(str) ? null : str;
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
-        return ui0Var;
+        return vi0Var;
     }
 
     public static int b(Context context, int i) {
@@ -98,7 +98,7 @@ public abstract class mm4 {
             }
             return -1;
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
             return -1;
         }
     }

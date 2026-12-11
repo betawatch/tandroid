@@ -1,66 +1,52 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class zvb implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            nwb.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            nwb.h = ceil;
-        }
-        if (ceil > nwb.q) {
-            if (nwb.k) {
-                nwb.k = false;
-                bm.r(nwb.m);
-            }
-            if (nwb.j) {
-                return;
-            }
-            nwb.j = true;
-            bm.g3(nwb.l, Math.abs(nwb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController z = MediaController.z();
-        if (z.J) {
-            if (z.I()) {
-                return;
-            }
-            pa7 pa7Var = z.v0;
-            if (pa7Var != null && (pa7.R4(pa7Var.k) || z.v0.h4())) {
-                return;
-            }
-        }
-        if (nwb.j) {
-            nwb.j = false;
-            bm.r(nwb.l);
-        }
-        if (nwb.k) {
-            return;
-        }
-        nwb.k = true;
-        bm.g3(nwb.m, Math.abs(nwb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final class zvb extends Drawable {
+    public final RectF a = new RectF();
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ float f;
+
+    public zvb(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, jwb.z);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

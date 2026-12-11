@@ -1,30 +1,80 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class b2a {
-    public static final b2a a;
-    public static final b2a b;
-    public static final b2a c;
-    public static final /* synthetic */ b2a[] d;
+public final class b2a extends k43 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    static {
-        b2a b2aVar = new b2a("NETWORK_UNMETERED", 0);
-        a = b2aVar;
-        b2a b2aVar2 = new b2a("DEVICE_IDLE", 1);
-        b = b2aVar2;
-        b2a b2aVar3 = new b2a("DEVICE_CHARGING", 2);
-        c = b2aVar3;
-        d = new b2a[]{b2aVar, b2aVar2, b2aVar3};
+    public static Serializable h(int i, o58 o58Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(o58Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(o58Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(o58Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(o58Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(o58Var.u()));
+                o58Var.O(2);
+                return date;
+            }
+            int E = o58Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(o58Var.A(), o58Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(o58Var);
+            int A = o58Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, o58Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
+        }
     }
 
-    public static b2a valueOf(String str) {
-        return (b2a) Enum.valueOf(b2a.class, str);
+    public static HashMap i(o58 o58Var) {
+        int E = o58Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(o58Var);
+            Serializable h = h(o58Var.A(), o58Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
     }
 
-    public static b2a[] values() {
-        return (b2a[]) d.clone();
+    public static String j(o58 o58Var) {
+        int H = o58Var.H();
+        int i = o58Var.b;
+        o58Var.O(H);
+        return new String(o58Var.a, i, H);
     }
 }

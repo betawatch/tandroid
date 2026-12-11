@@ -1,34 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class tw1 {
-    public hs1 a;
-    public int b;
-    public long c;
-    public int d;
-    public boolean e;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public final boolean a(pa7 pa7Var) {
-        if (pa7Var == null) {
-            return false;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class tw1 extends FrameLayout {
+    public jd a;
+    public rw1 b;
+    public boolean c;
+
+    public final void a(rw1 rw1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = rw1Var;
+            rw1Var.setVisibility(8);
+            addView(rw1Var, layoutParams);
         }
-        if (pa7Var.f1() != this.b) {
-            return this.c != 0 && pa7Var.d1() == this.c;
-        }
-        return true;
     }
 
-    public final boolean b(int i, long j) {
-        if (this.b == i && this.c == j) {
-            return false;
+    public final void b(jd jdVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = jdVar;
+            addView(jdVar, layoutParams);
         }
-        this.b = i;
-        this.c = j;
-        if (i != 0) {
-            return true;
+    }
+
+    public rw1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
         }
-        this.e = false;
-        return true;
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

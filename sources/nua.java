@@ -1,24 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class nua extends do4 {
-    public final lua a;
-    public final mua b;
-    public float c = 1.0f;
+import org.telegram.tgnet.TLObject;
 
-    public nua(lua luaVar, mua muaVar) {
-        this.a = luaVar;
-        this.b = muaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class nua extends ez2 {
+    public Object a;
+    public kp7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ qua d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nua(qua quaVar, dz2 dz2Var) {
+        super(dz2Var);
+        this.d = quaVar;
     }
 
-    @Override // do4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override // do4
-    public final void b(Object obj, float f) {
-        this.b.b(obj, f / this.c);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

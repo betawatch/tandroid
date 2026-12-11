@@ -1,46 +1,35 @@
 // default package
 
-import android.view.KeyEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class px1 implements tr0, vd, hw3, m8 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final /* synthetic */ class px1 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ px1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ px1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // m8
-    public final void h(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        zy1 zy1Var;
-        int i = ChatActivityEnterView.W7;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (zy1Var = (chatActivityEnterView = this.a).O0) != null && zy1Var.isShowing()) {
-            chatActivityEnterView.O0.dismiss();
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.W7;
+                break;
+            default:
+                int i2 = ChatActivityEnterView.W7;
+                az1 az1Var = chatActivityEnterView.F0;
+                if (az1Var != null && az1Var.length() > 0) {
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // vd
-    public final void m(de deVar, int i) {
-        int i2 = ChatActivityEnterView.W7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.U();
-        ez1 ez1Var = chatActivityEnterView.F0;
-        if (ez1Var != null) {
-            ez1Var.setText("");
-        }
-    }
-
-    @Override // hw3
-    public final void o() {
-        int i = ChatActivityEnterView.W7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F0.f();
-        i02 i02Var = chatActivityEnterView.O3;
-        if (i02Var != null) {
-            i02Var.f1(chatActivityEnterView.F0.getTextToUse());
-        }
+        return chatActivityEnterView.j1(view);
     }
 }

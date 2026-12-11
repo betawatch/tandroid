@@ -1,187 +1,321 @@
 // default package
 
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Trace;
 import android.view.View;
-import android.view.WindowManager;
+import android.view.ViewTreeObserver;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class cp4 extends vy4 {
-    public float a;
-    public float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ gp4 d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class cp4 extends View {
+    public final /* synthetic */ byte a = 3;
+    public final Object b;
+    public Object c;
+    public Object d;
 
-    public cp4(gp4 gp4Var, int i) {
-        this.d = gp4Var;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp4(ep4 ep4Var, Activity activity) {
+        super(activity);
+        this.d = ep4Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(am.M(2.0f));
+        paint2.setColor(paint.getColor());
+        paint2.setAlpha((int) (paint.getAlpha() * 0.3f));
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(am.M(2.0f));
     }
 
-    @Override // vy4
-    public final boolean a() {
-        gp4 gp4Var = this.d;
-        return (gp4Var.d || gp4Var.N || gp4Var.K || !gp4Var.c()) ? false : true;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        a aVar;
+        int textColor;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                int[] iArr = (int[]) obj;
+                vb vbVar = (vb) this.c;
+                ke5 ke5Var = (ke5) this.d;
+                Matrix matrix = ke5Var.f;
+                if (ke5Var.h <= 0.0f || ke5Var.d == null) {
+                    canvas2 = canvas;
+                } else {
+                    matrix.reset();
+                    float width = getWidth() / ke5Var.c.getWidth();
+                    matrix.postScale(width, width);
+                    ke5Var.e.setLocalMatrix(matrix);
+                    ke5Var.d.setAlpha((int) (ke5Var.h * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), ke5Var.d);
+                }
+                if (!vbVar.isAttachedToWindow() || vbVar.getAlpha() <= 0.5f) {
+                    ke5Var.dismiss();
+                } else {
+                    vbVar.getLocationInWindow(iArr);
+                }
+                canvas2.save();
+                canvas2.translate(iArr[0] - ((1.0f - vbVar.getScaleX()) * vbVar.getMeasuredWidth()), iArr[1] - ((1.0f - vbVar.getScaleY()) * vbVar.getMeasuredHeight()));
+                if (((le5) vbVar.b).a(canvas2, vbVar.getMeasuredWidth(), ke5Var.h)) {
+                    invalidate();
+                }
+                canvas2.restore();
+                break;
+            case 2:
+                super.dispatchDraw(canvas);
+                int M = am.M(48.0f);
+                ei5 ei5Var = (ei5) this.d;
+                int i = M + ((int) ei5Var.b.f);
+                Paint paint = (Paint) obj;
+                paint.setColor(ei5Var.getThemedColor(jwb.s8));
+                RectF rectF = (RectF) this.c;
+                float measuredWidth = getMeasuredWidth();
+                aVar = ((e) ei5Var).actionBar;
+                rectF.set(0.0f, 0.0f, measuredWidth, aVar.getMeasuredHeight() + i);
+                ei5Var.o0(canvas, rectF, paint);
+                break;
+            case 3:
+            default:
+                super.dispatchDraw(canvas);
+                break;
+            case 4:
+                m9c m9cVar = (m9c) this.d;
+                ho hoVar = m9cVar.e;
+                float i2 = hoVar.i();
+                if (i2 > 0.0f) {
+                    float U1 = am.U1(0.6f, 1.0f, i2);
+                    float max = Math.max(am.M(16.66f), hoVar.c() + am.M(10.0f));
+                    RectF rectF2 = am.P;
+                    rectF2.set(0.0f, 0.0f, max, getHeight());
+                    canvas.save();
+                    canvas.scale(U1, U1, rectF2.centerX(), rectF2.centerY());
+                    float M2 = am.M(8.33f);
+                    float M3 = am.M(8.33f);
+                    qn qnVar = (qn) obj;
+                    qnVar.setColor(qnVar.b.a(jwb.w0(m9cVar.J, qnVar.a), false));
+                    textColor = m9cVar.getTextColor();
+                    qnVar.setColor(vo2.f(m9cVar.G, qnVar.getColor(), textColor));
+                    qnVar.setAlpha((int) (qnVar.getAlpha() * i2));
+                    canvas.drawRoundRect(rectF2, M2, M3, qnVar);
+                    hoVar.p(rectF2);
+                    hoVar.C = (int) (i2 * 255.0f);
+                    hoVar.u(jwb.w0(jwb.W8, (ewb) this.c));
+                    hoVar.draw(canvas);
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        gp4 gp4Var = this.d;
-        knc kncVar = gp4Var.I;
-        km8 km8Var = gp4Var.b;
-        if (gp4Var.b() && gp4Var.c()) {
-            boolean z = motionEvent.getX() >= ((float) gp4Var.A) * 0.5f;
-            long duration = km8Var.getDuration();
-            long k = km8Var.k();
-            long j = (z ? 10000 : -10000) + k;
-            if (j > duration) {
-                j = duration;
-            } else if (j < 0) {
-                if (j >= -9000) {
-                    j = 0;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 5:
+                super.onAttachedToWindow();
+                ViewTreeObserver viewTreeObserver = getViewTreeObserver();
+                this.d = viewTreeObserver;
+                viewTreeObserver.addOnDrawListener((su4) this.c);
+                break;
+            case 6:
+                super.onAttachedToWindow();
+                if (((q69) this.c) != null) {
+                    postDelayed((jnc) this.d, 200L);
+                    break;
                 }
-                return true;
-            }
-            if (k != j) {
-                kncVar.c(true);
-                kncVar.b(!z);
-                long j2 = kncVar.o + 10000;
-                kncVar.o = j2;
-                kncVar.p = kh6.G((int) (j2 / 1000), "Seconds", new Object[0]);
-                km8Var.f(j);
-                kncVar.e(0L);
-                gp4Var.L = j / duration;
-                ep4 ep4Var = gp4Var.q;
-                if (ep4Var != null) {
-                    ep4Var.invalidate();
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 5:
+                super.onDetachedFromWindow();
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) this.d;
+                if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
+                    ((ViewTreeObserver) this.d).removeOnDrawListener((su4) this.c);
                 }
-                yo4 yo4Var = gp4Var.o;
-                if (yo4Var != null) {
-                    yo4Var.invalidate();
+                this.d = null;
+                break;
+            case 6:
+                super.onDetachedFromWindow();
+                jnc jncVar = (jnc) this.d;
+                removeCallbacks(jncVar);
+                jncVar.run();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                int width = getWidth();
+                float M = am.M(10.0f);
+                float M2 = (width - M) - am.M(10.0f);
+                float height = getHeight() - am.M(8.0f);
+                ep4 ep4Var = (ep4) this.d;
+                float f = ep4Var.M;
+                if (f != 0.0f) {
+                    canvas2 = canvas;
+                    canvas2.drawLine(M, height, (f * M2) + M, height, (Paint) this.c);
+                } else {
+                    canvas2 = canvas;
                 }
-                if (!gp4Var.x) {
-                    gp4Var.x = true;
-                    gp4Var.q(true);
-                    if (!gp4Var.z) {
-                        gp4Var.z = true;
-                        bm.g3(gp4Var.V, 2500L);
+                canvas2.drawLine(M, height, (M2 * ep4Var.L) + M, height, (Paint) obj);
+                return;
+            case 1:
+            case 2:
+            case 4:
+            default:
+                super.onDraw(canvas);
+                return;
+            case 3:
+                super.onDraw(canvas);
+                float f2 = ((on0) obj).e;
+                kt3.b(canvas, (Drawable) this.c, 1.0f - f2);
+                kt3.b(canvas, (Drawable) this.d, f2);
+                return;
+            case 5:
+                Trace.beginSection("OnPostDraw");
+                try {
+                    Iterator it = ((lg9) obj).iterator();
+                    while (it.hasNext()) {
+                        ((p35) it.next()).b();
                     }
+                    return;
+                } finally {
+                    Trace.endSection();
                 }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        gp4 gp4Var = this.d;
-        if (gp4Var.x) {
-            for (int i = 1; i < gp4Var.k.getChildCount(); i++) {
-                View childAt = gp4Var.k.getChildAt(i);
-                if (childAt.dispatchTouchEvent(motionEvent)) {
-                    gp4Var.w = childAt;
-                    return true;
+            case 6:
+                r69 r69Var = (r69) obj;
+                r69Var.e(canvas, 0.0f, 0.0f, getWidth());
+                if (r69Var.o < 1.0f || r69Var.l > 0) {
+                    invalidate();
+                    return;
                 }
-            }
+                return;
         }
-        this.a = gp4Var.E;
-        this.b = gp4Var.F;
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        gp4 gp4Var = this.d;
-        if (gp4Var.d && gp4Var.u && gp4Var.h() > 0.0f && Math.abs(f) > bm.M(800.0f)) {
-            if ((f < 0.0f) == ((((float) gp4Var.A) / 2.0f) + gp4Var.E < ((float) bm.q.x) / 2.0f)) {
-                gp4Var.o();
-                return true;
-            }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(am.M(16.66f), ((m9c) this.d).e.d + am.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(16.66f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (!gp4Var.u || gp4Var.v) {
-            return false;
-        }
-        fya fyaVar = gp4Var.G;
-        fyaVar.a = f;
-        fyaVar.b = gp4Var.E;
-        fyaVar.c = true;
-        fyaVar.m.i = gp4.p((f / 7.0f) + r6, gp4Var.A);
-        gp4Var.G.h();
-        fya fyaVar2 = gp4Var.H;
-        fyaVar2.a = f2;
-        fyaVar2.b = gp4Var.F;
-        fyaVar2.c = true;
-        fyaVar2.m.i = gp4.e((f2 / 10.0f) + r6, gp4Var.B);
-        gp4Var.H.h();
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        gp4 gp4Var = this.d;
-        WindowManager.LayoutParams layoutParams = gp4Var.f;
-        if (!gp4Var.u && gp4Var.y == null && !gp4Var.v) {
-            float abs = Math.abs(f);
-            float f3 = this.c;
-            if (abs >= f3 || Math.abs(f2) >= f3) {
-                gp4Var.u = true;
-                gp4Var.G.d();
-                gp4Var.H.d();
-                gp4Var.R = false;
-                gp4Var.b.Y();
-                bm.r(gp4Var.T);
-            }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 3:
+                super.onSizeChanged(i, i2, i3, i4);
+                float f = i / 2.0f;
+                float f2 = i2 / 2.0f;
+                kt3.d((Drawable) this.c, f, f2, 17);
+                kt3.d((Drawable) this.d, f, f2, 17);
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
         }
-        if (gp4Var.u && motionEvent != null) {
-            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            gp4Var.F = rawY;
-            fya fyaVar = gp4Var.G;
-            if (fyaVar.f) {
-                fyaVar.m.i = rawX;
-            } else {
-                gp4Var.E = rawX;
-                layoutParams.x = (int) rawX;
-            }
-            layoutParams.y = (int) rawY;
-            gp4Var.v();
-            if (gp4Var.d) {
-                gp4Var.j.setAlpha(1.0f - (r2f.a(gp4Var.h() / (gp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
-            }
-        }
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        gp4 gp4Var = this.d;
-        zo4 zo4Var = gp4Var.V;
-        if (gp4Var.d) {
-            gp4Var.r();
-            return true;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 4:
+                return ((m9c) this.d).e == drawable || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
-        if (gp4Var.y == null) {
-            if (gp4Var.z) {
-                bm.r(zo4Var);
-                gp4Var.z = false;
-            }
-            boolean z = !gp4Var.x;
-            gp4Var.x = z;
-            gp4Var.q(z);
-            if (gp4Var.x) {
-                bm.g3(zo4Var, 2500L);
-                gp4Var.z = true;
-            }
-        }
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        if (a()) {
-            return super.onSingleTapUp(motionEvent);
+    public cp4(Activity activity) {
+        super(activity);
+        this.b = new on0(320L, this, r63.h);
+        this.c = activity.getResources().getDrawable(R.drawable.outline_poll_emoji_24).mutate();
+        this.d = activity.getResources().getDrawable(R.drawable.input_keyboard).mutate();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp4(ei5 ei5Var, Context context) {
+        super(context);
+        this.d = ei5Var;
+        this.c = new RectF();
+        this.b = new Paint(1);
+    }
+
+    public cp4(Context context) {
+        super(context);
+        this.b = new lg9(0, false);
+        this.c = new su4(this, (byte) 1);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp4(m9c m9cVar, Context context, ewb ewbVar) {
+        super(context);
+        this.d = m9cVar;
+        this.c = ewbVar;
+        this.b = new qn(this, ewbVar);
+        m9cVar.e.setCallback(this);
+    }
+
+    public cp4(Context context, q69 q69Var) {
+        super(context);
+        r69 r69Var = new r69();
+        this.b = r69Var;
+        this.d = new jnc(this, (byte) 24);
+        if (r69Var.y != -16777216 || r69Var.z == null) {
+            r69Var.y = -16777216;
+            r69Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
         }
-        onSingleTapConfirmed(motionEvent);
-        return true;
+        this.c = q69Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp4(ke5 ke5Var, LaunchActivity launchActivity, vb vbVar) {
+        super(launchActivity);
+        this.d = ke5Var;
+        this.c = vbVar;
+        this.b = new int[2];
     }
 }

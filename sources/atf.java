@@ -1,39 +1,29 @@
 // default package
 
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class atf extends c4 {
-    public static final Parcelable.Creator<atf> CREATOR = new ydf(27);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
-
-    public atf(int i, int i2, int i3, long j, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = j;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        r7f.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        r7f.s(parcel, r);
+public final class atf extends tcd implements ctf {
+    public final ysf Z(hy7 hy7Var, itf itfVar) {
+        ysf ysfVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = mud.a;
+        obtain.writeStrongBinder(hy7Var);
+        obtain.writeInt(1);
+        itfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            ysfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            ysfVar = queryLocalInterface instanceof ysf ? (ysf) queryLocalInterface : new ysf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
+        }
+        T.recycle();
+        return ysfVar;
     }
 }

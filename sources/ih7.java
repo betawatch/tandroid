@@ -1,47 +1,40 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ih7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ de c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ih7 extends k81 {
+    public final /* synthetic */ li7 e;
 
-    public /* synthetic */ ih7(Activity activity, de deVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = deVar;
+    public ih7(li7 li7Var) {
+        this.e = li7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        de deVar = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                    }
-                }
-                break;
-            default:
-                try {
-                    if (!activity.isFinishing()) {
-                        deVar.dismiss();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
-                break;
-        }
+    @Override // k81
+    public final boolean b(Object obj) {
+        return true;
+    }
+
+    @Override // k81
+    public final void e(int i, Object obj, qkc qkcVar) {
+        this.e.getMessagesStorage().a.b(new eh7(i, (f) qkcVar, (byte) 1));
+    }
+
+    @Override // k81
+    public final void f(int i, Object obj, long j, j81 j81Var) {
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new fh7(j81Var, (byte) 1));
+    }
+
+    @Override // k81
+    public final void g(int i, Object obj, Object obj2) {
+        zk7.a0(i).a.b(new t23(i, obj2, (byte) 28));
+    }
+
+    @Override // k81
+    public final void h(int i, long j) {
+        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
     }
 }

@@ -1,59 +1,7 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ycb extends b06 {
-    public int f;
-    public final /* synthetic */ fdb g;
-
-    public ycb(fdb fdbVar) {
-        this.g = fdbVar;
-        this.e = (byte) 15;
-        this.f = -1;
-    }
-
-    @Override // zz5
-    public final boolean o(RecyclerView recyclerView, ig9 ig9Var, ig9 ig9Var2) {
-        int i = ig9Var.f;
-        if (i == 3 || i != ig9Var2.f) {
-            return false;
-        }
-        fdb fdbVar = this.g;
-        if (fdbVar.I1 == null) {
-            return false;
-        }
-        int b = ig9Var.b();
-        int b2 = ig9Var2.b();
-        fdbVar.I1.documents.add(b2, fdbVar.I1.documents.remove(b));
-        fdbVar.j1.j(b, b2);
-        this.f = b2;
-        return true;
-    }
-
-    @Override // zz5
-    public final void q(ig9 ig9Var, int i) {
-        fdb fdbVar = this.g;
-        if (i != 0 || fdbVar.l1 == null || this.f <= 0) {
-            if (i == 2) {
-                fdbVar.l1 = ((ibb) ig9Var.a).getSticker();
-            }
-        } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = dy6.c0(fdbVar.l1, "").document;
-            this.f = -1;
-            fdbVar.l1 = null;
-        }
-    }
-
-    @Override // zz5
-    public final void r(ig9 ig9Var) {
-    }
-
-    @Override // zz5
-    public final void p(RecyclerView recyclerView, ig9 ig9Var, ig9 ig9Var2, int i, int i2, int i3) {
-    }
+public interface ycb {
+    void a();
 }

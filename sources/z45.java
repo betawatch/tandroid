@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public abstract class z45 extends FrameLayout {
     public final LinearLayout a;
@@ -20,16 +20,16 @@ public abstract class z45 extends FrameLayout {
         this.c = new Rect();
         this.d = new Rect();
         this.e = new Paint(1);
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        setPadding(am.M(8.0f), am.M(8.0f), am.M(8.0f), am.M(8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, k1f.c(-1.0f, -1));
+        addView(linearLayout, b1f.c(-1.0f, -1));
     }
 
     public void setLensVisibility(float f) {
         this.b = f;
-        int M = bm.M(f * 7.0f);
+        int M = am.M(f * 7.0f);
         Rect rect = this.c;
         Rect rect2 = this.d;
         rect2.set(rect);

@@ -3,9 +3,9 @@
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class yd5 extends nma {
+public final class yd5 extends gma {
     public final /* synthetic */ xe5 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,15 +14,15 @@ public final class yd5 extends nma {
         this.Q2 = xe5Var;
     }
 
-    @Override // nma
-    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    @Override // gma
+    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         if (z) {
-            int m = wn6Var.m();
+            int m = vn6Var.m();
             xe5 xe5Var = this.Q2;
             if (m == 1) {
-                xe5Var.X0().m(((TLRPC.Dialog) wn6Var.n(0)).id, Integer.valueOf(i), 41);
+                xe5Var.X0().m(((TLRPC.Dialog) vn6Var.n(0)).id, Integer.valueOf(i), 41);
             } else {
-                xe5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(wn6Var.m()), null, null);
+                xe5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(vn6Var.m()), null, null);
             }
         }
     }

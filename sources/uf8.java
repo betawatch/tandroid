@@ -1,34 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class uf8 extends FrameLayout {
+public final class uf8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public RectF b;
+    public final /* synthetic */ wf8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uf8(Context context, byte b) {
-        super(context);
+    public /* synthetic */ uf8(wf8 wf8Var, byte b) {
         this.a = b;
+        this.b = wf8Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wf8 wf8Var = this.b;
+        switch (b) {
             case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), nwb.i2);
+                wf8Var.s = null;
                 break;
             default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), nwb.i2);
+                wf8Var.w = null;
                 break;
         }
     }

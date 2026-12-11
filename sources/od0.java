@@ -8,7 +8,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class od0 extends ReplacementSpan {
     public final Paint a;
@@ -18,36 +18,36 @@ public final class od0 extends ReplacementSpan {
     public final int e;
     public View f;
     public boolean h;
-    public final id n;
+    public final hd n;
     public float r;
     public int s;
     public boolean w;
 
     public od0(float f, int i, View view) {
         this.h = true;
-        this.n = new id(this, (byte) 2);
-        this.s = dv7.d4;
+        this.n = new hd(this, (byte) 2);
+        this.s = ru7.d4;
         this.w = true;
         this.e = i;
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.K0 = true;
-        this.c = new zc0((iwb) null);
-        imageReceiver.q0(bm.M(f));
+        this.c = new zc0((ewb) null);
+        imageReceiver.q0(am.M(f));
         this.d = f;
         Paint paint = new Paint(1);
         this.a = paint;
-        paint.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), 855638016);
+        paint.setShadowLayer(am.M(1.0f), 0.0f, am.M(0.66f), 855638016);
         d(view);
     }
 
-    public static void a(CharSequence charSequence, ktb ktbVar) {
+    public static void a(CharSequence charSequence, ftb ftbVar) {
         if (charSequence == null || !(charSequence instanceof Spannable)) {
             return;
         }
         Spannable spannable = (Spannable) charSequence;
         for (od0 od0Var : (od0[]) spannable.getSpans(0, spannable.length(), od0.class)) {
-            od0Var.d(ktbVar);
+            od0Var.d(ftbVar);
         }
     }
 
@@ -60,19 +60,19 @@ public final class od0 extends ReplacementSpan {
     public final void c(long j) {
         int i = this.e;
         if (j >= 0) {
-            e(xi7.s1(i).X1(Long.valueOf(j)));
+            e(li7.s1(i).X1(Long.valueOf(j)));
         } else {
-            b(xi7.s1(i).M0(Long.valueOf(-j)));
+            b(li7.s1(i).M0(Long.valueOf(-j)));
         }
     }
 
     public final void d(View view) {
         View view2 = this.f;
         if (view2 != view) {
-            id idVar = this.n;
+            hd hdVar = this.n;
             ImageReceiver imageReceiver = this.b;
             if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(idVar);
+                view2.removeOnAttachStateChangeListener(hdVar);
                 if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
                     imageReceiver.K();
                 }
@@ -84,7 +84,7 @@ public final class od0 extends ReplacementSpan {
             this.f = view;
             imageReceiver.p0(view);
             if (view != null) {
-                view.addOnAttachStateChangeListener(idVar);
+                view.addOnAttachStateChangeListener(hdVar);
             }
         }
     }
@@ -99,14 +99,14 @@ public final class od0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), nwb.r1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(am.M(1.0f), 0.0f, am.M(0.66f), jwb.r1(this.s / 255.0f, 855638016));
             }
-            canvas.drawCircle((bm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, bm.M(this.d) / 2.0f, paint2);
+            canvas.drawCircle((am.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, am.M(this.d) / 2.0f, paint2);
         }
         float f2 = 0.0f + f;
-        float M = (((i3 + i5) / 2.0f) + this.r) - (bm.M(this.d) / 2.0f);
-        float M2 = bm.M(this.d);
-        float M3 = bm.M(this.d);
+        float M = (((i3 + i5) / 2.0f) + this.r) - (am.M(this.d) / 2.0f);
+        float M2 = am.M(this.d);
+        float M3 = am.M(this.d);
         ImageReceiver imageReceiver = this.b;
         imageReceiver.i0(f2, M, M2, M3);
         imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
@@ -121,7 +121,7 @@ public final class od0 extends ReplacementSpan {
 
     @Override // android.text.style.ReplacementSpan
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.d);
+        return am.M(this.d);
     }
 
     public od0(int i, View view) {

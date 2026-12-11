@@ -1,39 +1,20 @@
 // default package
 
-import android.animation.AnimatorSet;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class gt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
+public final class gt1 extends ey3 {
+    public final /* synthetic */ hw1 O;
 
-    public /* synthetic */ gt1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gt1(hw1 hw1Var, hw1 hw1Var2, FrameLayout frameLayout, fs1 fs1Var, int i, long j, long j2) {
+        super(hw1Var2, frameLayout, fs1Var, i, j, j2);
+        this.O = hw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        g12 g12Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        kw1 kw1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = kw1Var.ua;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    kw1Var.ua.start();
-                    break;
-                }
-                break;
-            default:
-                if (kw1Var.d3 == this && (g12Var = kw1Var.b1) != null && (frameLayout = kw1Var.c3) != null) {
-                    g12Var.j(frameLayout, false, true);
-                    break;
-                }
-                break;
-        }
+    @Override // ey3
+    public final void h() {
+        this.O.fd();
     }
 }

@@ -1,244 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class eb9 extends ah0 {
-    public final Context a;
-    public w93 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class eb9 extends ye9 {
+    public final /* synthetic */ mb9 g3;
 
-    public eb9(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eb9(mb9 mb9Var, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.g3 = mb9Var;
     }
 
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
-    }
-
-    @Override // q93
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new db9(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new db9(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new db9(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        mb9 mb9Var = this.g3;
+        x87 x87Var = mb9Var.K;
+        if (x87Var != null) {
+            x87Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
         }
-    }
-
-    @Override // q93
-    public final Uri getUri() {
-        w93 w93Var = this.b;
-        if (w93Var != null) {
-            return w93Var.a;
-        }
-        return null;
-    }
-
-    @Override // q93
-    public final long open(w93 w93Var) {
-        Resources resourcesForApplication;
-        int parseInt;
-        int i;
-        Resources resources;
-        long j;
-        this.b = w93Var;
-        transferInitializing(w93Var);
-        Uri uri = w93Var.a;
-        long j2 = w93Var.f;
-        long j3 = w93Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() != 1) {
-                throw new db9("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
-            }
-            try {
-                i = Integer.parseInt(pathSegments.get(0));
-            } catch (NumberFormatException unused) {
-                throw new db9("Resource identifier must be an integer.", null, 1004);
-            }
-        } else {
-            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-                throw new db9("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
-            }
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
-            if (packageName.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new db9("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new db9("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(bh4.y(packageName, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new db9("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd == null) {
-                throw new db9("Resource is compressed: " + normalizeScheme, null, 2000);
-            }
-            this.c = openRawResourceFd;
-            long length = openRawResourceFd.getLength();
-            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-            this.d = fileInputStream;
-            try {
-                if (length != -1 && j3 > length) {
-                    throw new db9(null, null, 2008);
-                }
-                long startOffset = this.c.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new db9(null, null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    if (channel.size() == 0) {
-                        this.e = -1L;
-                        j = -1;
-                    } else {
-                        j = channel.size() - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new db9(null, null, 2008);
-                        }
-                    }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new t93(2008);
-                    }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(w93Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (db9 e2) {
-                throw e2;
-            } catch (IOException e3) {
-                throw new db9(null, e3, 2000);
-            }
-        } catch (Resources.NotFoundException e4) {
-            throw new db9(null, e4, 2005);
-        }
-    }
-
-    @Override // i93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new db9(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = wkc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read != -1) {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-            if (j2 != -1) {
-                throw new db9("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-            }
-        }
-        return -1;
+        super.onMeasure(i, i2);
+        mb9Var.f();
     }
 }

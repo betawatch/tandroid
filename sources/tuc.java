@@ -1,41 +1,22 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tuc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class tuc {
+    public static final /* synthetic */ int[] a;
 
-    public /* synthetic */ tuc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                break;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
     }
 }

@@ -10,108 +10,100 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rv extends View implements oub, ax {
-    public final ko5 a;
-    public final ay b;
-    public yw c;
+public final class rv extends View implements kub, zw {
+    public final jo5 a;
+    public final zx b;
+    public xw c;
     public int d;
     public int e;
-    public TL_iv.pageBlockFooter f;
+    public TL_iv.PageBlock f;
 
-    public rv(Activity activity, ko5 ko5Var, ay ayVar) {
+    public rv(Activity activity, jo5 jo5Var, zx zxVar) {
         super(activity);
-        this.a = ko5Var;
-        this.b = ayVar;
+        this.a = jo5Var;
+        this.b = zxVar;
     }
 
-    @Override // ax
+    @Override // zw
     public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        xw xwVar = this.c;
+        if (xwVar == null) {
             return -1;
         }
-        return js8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
+        return zr8.h(this.a, 18.0f, xwVar.m() + this.d);
     }
 
-    @Override // ax
+    @Override // zw
     public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        xw xwVar = this.c;
+        if (xwVar == null) {
             return -1;
         }
-        return js8.C(this.a, 18.0f, ywVar.n() + ywVar.s);
+        return zr8.C(this.a, 18.0f, xwVar.n() + this.d);
     }
 
-    @Override // ax
+    @Override // zw
     public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        xw xwVar = this.c;
+        if (xwVar == null) {
             return -1;
         }
-        return js8.C(this.a, 18.0f, ywVar.o() + ywVar.s);
+        return zr8.C(this.a, 18.0f, xwVar.o() + this.d);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return js8.a(this);
+        return zr8.a(this);
     }
 
-    @Override // oub
+    @Override // kub
     public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            arrayList.add(xwVar);
         }
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            xwVar.k(this);
         }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            xwVar.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
+        if (this.f == null || this.c == null) {
             return;
         }
-        yw ywVar = this.c;
-        ko5 ko5Var = this.a;
-        if (ywVar != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(ko5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-        o.r(canvas, ko5Var, this.f, getMeasuredHeight());
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        xw xwVar = this.c;
+        if (xwVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754860, o.g(this.a, this.b, ywVar)));
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, xwVar)));
     }
 
     @Override // android.view.View
@@ -119,35 +111,29 @@ public final class rv extends View implements oub, ax {
         rv rvVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockFooter pageblockfooter = this.f;
-        if (pageblockfooter != null) {
-            int i4 = pageblockfooter.level;
-            ko5 ko5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                ko5Var.getClass();
-                this.e = bm.M(8.0f);
-                ko5Var.getClass();
-                this.d = bm.M(18.0f);
-            } else {
-                this.e = 0;
-                ko5Var.getClass();
-                this.d = bm.M((this.f.level * 14) + 18);
-            }
-            TL_iv.RichText richText = this.f.text;
-            ko5 ko5Var2 = this.a;
-            int h = js8.h(ko5Var2, 36.0f, size) - this.d;
-            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
-            ay ayVar = this.b;
+        jo5 jo5Var = this.a;
+        jo5Var.getClass();
+        this.d = am.M(18.0f);
+        jo5Var.getClass();
+        this.e = am.M(8.0f);
+        TL_iv.PageBlock pageBlock = this.f;
+        if (pageBlock != null) {
+            TL_iv.RichText richText = pageBlock.text;
+            jo5 jo5Var2 = this.a;
+            int h = zr8.h(jo5Var2, 36.0f, size);
+            TL_iv.PageBlock pageBlock2 = this.f;
+            zx zxVar = this.b;
             rvVar = this;
-            yw n = o.n(ko5Var2, rvVar, null, richText, h, 0, pageblockfooter2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : z8b.a(), 0, this.b);
+            xw n = o.n(jo5Var2, rvVar, null, richText, h, 0, pageBlock2, (zxVar == null || !zxVar.H) ? Layout.Alignment.ALIGN_NORMAL : u8b.a(), 0, this.b);
             rvVar.c = n;
             if (n != null) {
-                int height = n.d.getHeight();
-                i3 = rvVar.f.level > 0 ? js8.C(ko5Var, 8.0f, height) : js8.C(ko5Var, 16.0f, height);
-                yw ywVar = rvVar.c;
-                ywVar.s = rvVar.d;
-                ywVar.w = rvVar.e;
+                jo5Var.getClass();
+                i3 = rvVar.c.d.getHeight() + am.M(16.0f);
+                xw xwVar = rvVar.c;
+                xwVar.s = rvVar.d;
+                xwVar.w = rvVar.e;
+            } else {
+                i3 = 0;
             }
         } else {
             rvVar = this;
@@ -161,8 +147,8 @@ public final class rv extends View implements oub, ax {
         return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
-        this.f = pageblockfooter;
+    public void setBlock(TL_iv.PageBlock pageBlock) {
+        this.f = pageBlock;
         requestLayout();
     }
 }

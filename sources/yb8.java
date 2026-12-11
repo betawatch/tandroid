@@ -1,75 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class yb8 extends ReplacementSpan {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yb8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ SessionDescription d;
 
-    public yb8(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(nwb.r1(0.3f, nwb.x0(null, nwb.ee, false)));
+    public /* synthetic */ yb8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
-    public final void a(int i) {
-        vb8 vb8Var = (vb8) this.c;
-        if (vb8Var != null) {
-            vb8Var.a = i / 2.0f;
-            vb8Var.d();
-            this.b = i;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                vb8 vb8Var = (vb8) obj;
-                if (vb8Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    vb8Var.setBounds((int) (bm.M(3.0f) + f), i6 - this.b, (int) (f + bm.M(5.0f) + i7), i6 + i7);
-                    vb8Var.draw(canvas);
-                    break;
-                }
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 break;
             default:
-                float M = ((i3 + i5) / 2.0f) + bm.M(1.33f);
-                float M2 = bm.M(6.66f);
-                RectF rectF = bm.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(nwb.r1(0.3f, nwb.x0(null, nwb.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 break;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return bm.M(3.0f) + bm.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public yb8(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = bm.M(21.0f);
-        this.c = z ? vb8.c(i, i2) : vb8.a(i, i2);
     }
 }

@@ -1,29 +1,28 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class lba {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class lba extends bb9 {
+    public final /* synthetic */ mba M;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lba.class == obj.getClass()) {
-                lba lbaVar = (lba) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(lbaVar.c)) || Objects.equals(this.c, lbaVar.c);
-                if (this.a != lbaVar.a || this.b != lbaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lba(int i, e83 e83Var, mba mbaVar, Context context) {
+        super(1, i, e83Var, context, false, true);
+        this.M = mbaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // bb9
+    public final void b(long j) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        ukb createOverlayStoryViewer = Q.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, ueb.a(this.M.d.r));
     }
 }

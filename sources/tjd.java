@@ -1,58 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tjd extends c4 {
-    public static final Parcelable.Creator<tjd> CREATOR = new rid(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class tjd implements wkd {
+    public final byte a;
 
-    public tjd(int i, int i2, long j, long j2) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public tjd(int i) {
         this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
     }
 
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return wkd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (obj instanceof tjd) {
-            tjd tjdVar = (tjd) obj;
-            if (this.a == tjdVar.a && this.b == tjdVar.b && this.c == tjdVar.c && this.d == tjdVar.d) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof wkd)) {
+            return false;
+        }
+        wkd wkdVar = (wkd) obj;
+        return this.a == wkdVar.zza() && okd.a.equals(wkdVar.zzb());
     }
 
+    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+        return (this.a ^ 14552422) + (okd.a.hashCode() ^ 2041407134);
     }
 
+    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        StringBuilder o = lu2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + okd.a + ')';
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        r7f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        r7f.s(parcel, r);
+    @Override // wkd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // wkd
+    public final okd zzb() {
+        return okd.a;
     }
 }

@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class qjf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = vjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    jh6.j(op9.k(i2, "negative size: "));
-                    return;
-                }
-                a = vjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class qjf extends isf {
+    private static final qjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private pgf zzg;
+
+    static {
+        qjf qjfVar = new qjf();
+        zzb = qjfVar;
+        isf.e(qjf.class, qjfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : vjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return vjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 2) {
+            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", rrf.n, "zzf", "zzg"});
         }
-        if (i2 >= 0) {
-            return vjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 3) {
+            return new qjf();
         }
-        jh6.j(op9.k(i2, "negative size: "));
-        return null;
+        if (i2 == 4) {
+            return new ime(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

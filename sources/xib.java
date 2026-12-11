@@ -1,44 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xib implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gkb b;
+public final class xib extends zo7 {
+    private final Path O;
+    public final /* synthetic */ bkb P;
 
-    public /* synthetic */ xib(gkb gkbVar, byte b) {
-        this.a = b;
-        this.b = gkbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xib(bkb bkbVar, Activity activity, e83 e83Var, cn0 cn0Var) {
+        super(activity, e83Var, cn0Var);
+        this.P = bkbVar;
+        this.O = new Path();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gkb gkbVar = this.b;
-        switch (b) {
-            case 0:
-                gkbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                gkbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                gkbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                gkbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                gkbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                gkbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gkbVar.m();
-                gkbVar.r.invalidate();
-                gkbVar.n.invalidate();
-                break;
+    @Override // zo7
+    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            this.O.rewind();
+            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.O);
+            canvas.translate(0.0f, 0.0f);
+            gn0Var.b(canvas, true);
+            canvas.restore();
         }
     }
 }

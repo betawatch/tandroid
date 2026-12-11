@@ -1,26 +1,37 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pab extends BasePendingResult {
-    public final /* synthetic */ byte o;
+public final class pab {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final bu5 d;
+    public final bu5 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pab(tfd tfdVar, byte b) {
-        super(tfdVar);
-        this.o = b;
+    public pab(int i, long j, Uri uri, dh9 dh9Var, dh9 dh9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = bu5.q(dh9Var);
+        this.e = bu5.q(dh9Var2);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ em9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new uqd(status, (byte) 0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof pab)) {
+            return false;
+        }
+        pab pabVar = (pab) obj;
+        return this.a == pabVar.a && this.b == pabVar.b && Objects.equals(this.c, pabVar.c) && Objects.equals(this.d, pabVar.d) && Objects.equals(this.e, pabVar.e);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

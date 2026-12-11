@@ -1,73 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public class yub extends bvb {
-    public final tfb p0;
+public final /* synthetic */ class yub implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zub b;
 
-    public yub(tfb tfbVar, g83 g83Var) {
-        this.p0 = tfbVar;
-        this.g0 = g83Var;
+    public /* synthetic */ yub(zub zubVar, byte b) {
+        this.a = b;
+        this.b = zubVar;
     }
 
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int w0 = nwb.w0(nwb.De, this.g0);
-        this.o.setColor(w0);
-        this.p.setColor(w0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
-
-    @Override // bvb
-    public final void h(int i, bl2 bl2Var, boolean z) {
-        bl2Var.d = this.p0.getStaticTextLayout();
-        bl2Var.b = 0.0f;
-        bl2Var.c = 0.0f;
-        bl2Var.a = 0;
-    }
-
-    @Override // bvb
-    public final int j(int i, int i2, int i3, int i4, wub wubVar, boolean z) {
-        xub xubVar = (xub) wubVar;
-        if (i2 < 0) {
-            i2 = 1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zub zubVar = this.b;
+        switch (b) {
+            case 0:
+                zubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zubVar.invalidate();
+                break;
+            case 1:
+                zubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zubVar.invalidate();
+                break;
+            case 2:
+                zubVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zubVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zubVar.s = floatValue;
+                zubVar.x = (int) ((zubVar.h * floatValue) + 0.0f);
+                zubVar.invalidate();
+                break;
+            default:
+                zubVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zubVar.y = zubVar.r + ((int) Math.ceil((zubVar.n - r0) * r4));
+                zubVar.invalidate();
+                break;
         }
-        Layout staticTextLayout = xubVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
-        }
-        bl2 bl2Var = this.a0;
-        Layout layout = (Layout) bl2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - bl2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 >= layout.getLineCount()) {
-                    i6 = -1;
-                    break;
-                }
-                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                    break;
-                }
-                i6++;
-            }
-            if (i6 >= 0) {
-                try {
-                    return bl2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                }
-            }
-        }
-        return -1;
-    }
-
-    @Override // bvb
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

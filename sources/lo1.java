@@ -1,116 +1,45 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lo1 implements wp8, vl3 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class lo1 implements sk7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw1 b;
 
-    public /* synthetic */ lo1(kw1 kw1Var, boolean z, pa7 pa7Var, int i) {
-        this.c = kw1Var;
-        this.a = z;
-        this.d = pa7Var;
-        this.b = i;
+    public /* synthetic */ lo1(hw1 hw1Var, byte b) {
+        this.a = b;
+        this.b = hw1Var;
     }
 
-    @Override // vl3
-    public final boolean G() {
-        return false;
-    }
-
-    @Override // wp8
-    public final void a(TLRPC.MessageMedia messageMedia) {
-        int i;
-        kw1 kw1Var = (kw1) this.c;
-        pa7 pa7Var = (pa7) this.d;
-        if (!this.a) {
-            if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-                TLRPC.MessageMedia messageMedia2 = pa7Var.k.media;
-                if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
-                    ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
-                }
-            }
-            pa7Var.k.media = messageMedia;
-            kw1Var.getSendMessagesHelper().s(pa7Var, null, null, null, null, null, null, null, false, false, null);
-            return;
-        }
-        TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
-        tL_messages_appendTodoList.peer = kw1Var.getMessagesController().j1(pa7.B0(pa7Var.k));
-        tL_messages_appendTodoList.msg_id = pa7Var.f1();
-        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-            TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                i = this.b;
-                if (i2 >= i) {
+    @Override // sk7
+    public final void a(int i) {
+        byte b = this.a;
+        hw1 hw1Var = this.b;
+        switch (b) {
+            case 0:
+                if (hw1Var.getParentActivity() != null && hw1Var.fragmentView != null && i > 0) {
+                    m41.b0(hw1Var).m(l41.r, i, 0, 0, hw1Var.Ha).j();
                     break;
                 }
-                i3 = Math.max(i3, tL_messageMediaToDo.todo.list.get(i2).id);
-                i2++;
-            }
-            while (i < tL_messageMediaToDo.todo.list.size()) {
-                TLRPC.TodoItem todoItem = tL_messageMediaToDo.todo.list.get(i);
-                if (todoItem.id <= i3) {
-                    todoItem.id = i3 + 1;
+                break;
+            case 1:
+                hw1 hw1Var2 = this.b;
+                if (i != 0) {
+                    hw1Var2.k(i, 0, false, 0, true, 0);
+                    break;
+                } else {
+                    hw1Var2.E6 = false;
+                    hw1Var2.X9();
+                    break;
                 }
-                tL_messages_appendTodoList.list.add(todoItem);
-                i3 = Math.max(i3, todoItem.id);
-                i++;
-            }
-            TLRPC.MessageMedia messageMedia3 = pa7Var.k.media;
-            if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
-                tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
-            }
+            default:
+                if (i != 0) {
+                    hw1Var.finishFragment();
+                    break;
+                } else {
+                    hw1Var.Cd(true);
+                    break;
+                }
         }
-        pa7Var.k.media = messageMedia;
-        kw1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
-    }
-
-    @Override // vl3
-    public final boolean r(bm3 bm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f8c f8cVar) {
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        String str = (String) this.d;
-        String str2 = LaunchActivity.C1;
-        long j = ((ll7) arrayList.get(0)).a;
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("scrollToTopOnResume", true);
-        bundle.putBoolean("hasUrl", this.a);
-        if (gi3.B(j)) {
-            bundle.putInt("enc_id", (int) (4294967295L & j));
-        } else if (gi3.D(j)) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        int i3 = this.b;
-        if (!xi7.s1(i3).C(bundle, bm3Var, null, null)) {
-            return true;
-        }
-        dv7.f(i3).k(dv7.s, new Object[0]);
-        dy6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
-        jq5 N = launchActivity.N();
-        ((ActionBarLayout) N).U(new kw1(bundle), true, false);
-        return true;
-    }
-
-    @Override // vl3
-    public final boolean u(bm3 bm3Var) {
-        return false;
-    }
-
-    public /* synthetic */ lo1(LaunchActivity launchActivity, boolean z, int i, String str) {
-        this.c = launchActivity;
-        this.a = z;
-        this.b = i;
-        this.d = str;
     }
 }

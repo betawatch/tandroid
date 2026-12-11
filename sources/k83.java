@@ -1,2979 +1,1100 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Base64;
 import android.util.Pair;
-import android.util.Xml;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.AbstractList;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.MediaStreamTrack;
-import org.xml.sax.helpers.DefaultHandler;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
-import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k83 extends DefaultHandler implements d68 {
-    public static final Pattern b = Pattern.compile("(\\d+)(?:/(\\d+))?");
-    public static final Pattern c = Pattern.compile("CC([1-4])=.*");
-    public static final Pattern d = Pattern.compile("([1-9]|[1-5][0-9]|6[0-3])=.*");
-    public static final int[] e = {2, 1, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2};
-    public static final int[] f = {-1, 1, 2, 3, 4, 5, 6, 8, 2, 3, 4, 7, 8, 24, 8, 12, 10, 12, 14, 12, 14};
-    public final XmlPullParserFactory a;
+public final class k83 implements ez6, zfa {
+    public static final Pattern T = Pattern.compile("CC([1-4])=(.+)");
+    public static final Pattern U = Pattern.compile("([1-4])=lang:(\\w+)(,.+)?");
+    public final jq F;
+    public final vt3 G;
+    public dz6 H;
+    public it2 K;
+    public g83 L;
+    public int M;
+    public List N;
+    public boolean P;
+    public long Q;
+    public final long R;
+    public boolean S;
+    public final int a;
+    public final jj2 b;
+    public final bbc c;
+    public final yt3 d;
+    public final wff e;
+    public final mga f;
+    public final long h;
+    public final lg6 n;
+    public final x27 r;
+    public final aac s;
+    public final j83[] w;
+    public final hm7 x;
+    public final xn8 y;
+    public boolean O = true;
+    public uj2[] I = new uj2[0];
+    public p74[] J = new p74[0];
+    public final IdentityHashMap E = new IdentityHashMap();
 
-    public k83() {
-        try {
-            this.a = XmlPullParserFactory.newInstance();
-        } catch (XmlPullParserException e2) {
-            ffc.g("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public k83(int i, g83 g83Var, mga mgaVar, int i2, jj2 jj2Var, bbc bbcVar, yt3 yt3Var, vt3 vt3Var, wff wffVar, jq jqVar, long j, lg6 lg6Var, x27 x27Var, hm7 hm7Var, xhd xhdVar, zn8 zn8Var) {
+        int i3;
+        int[][] iArr;
+        boolean[] zArr;
+        sr4[][] sr4VarArr;
+        sr4[] sr4VarArr2;
+        ch3 h;
+        Integer num;
+        jj2 jj2Var2 = jj2Var;
+        yt3 yt3Var2 = yt3Var;
+        this.a = i;
+        this.L = g83Var;
+        this.f = mgaVar;
+        this.M = i2;
+        this.b = jj2Var2;
+        this.c = bbcVar;
+        this.d = yt3Var2;
+        this.G = vt3Var;
+        this.e = wffVar;
+        this.F = jqVar;
+        this.h = j;
+        this.n = lg6Var;
+        this.r = x27Var;
+        this.x = hm7Var;
+        boolean z = true;
+        this.y = new xn8(g83Var, xhdVar, x27Var);
+        int i4 = 0;
+        hm7Var.getClass();
+        zt5 zt5Var = bu5.b;
+        dh9 dh9Var = dh9.e;
+        this.K = new it2(dh9Var, dh9Var);
+        ge8 b = g83Var.b(i2);
+        List list = b.d;
+        this.N = list;
+        List list2 = b.c;
+        int size = list2.size();
+        HashMap hashMap = new HashMap(a2f.a(size));
+        ArrayList arrayList = new ArrayList(size);
+        SparseArray sparseArray = new SparseArray(size);
+        for (int i5 = 0; i5 < size; i5++) {
+            hashMap.put(Long.valueOf(((ha) list2.get(i5)).a), Integer.valueOf(i5));
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(Integer.valueOf(i5));
+            arrayList.add(arrayList2);
+            sparseArray.put(i5, arrayList2);
         }
-    }
-
-    public static long a(ArrayList arrayList, long j, long j2, int i, long j3) {
-        int i2;
-        if (i >= 0) {
-            i2 = i + 1;
-        } else {
-            String str = wkc.a;
-            i2 = (int) ((((j3 - j) + j2) - 1) / j2);
-        }
-        for (int i3 = 0; i3 < i2; i3++) {
-            arrayList.add(new i7a(j, j2));
-            j += j2;
-        }
-        return j;
-    }
-
-    public static void b(XmlPullParser xmlPullParser) {
-        if (xmlPullParser.getEventType() == 2) {
-            int i = 1;
-            while (i != 0) {
-                xmlPullParser.next();
-                if (xmlPullParser.getEventType() == 2) {
-                    i++;
-                } else if (xmlPullParser.getEventType() == 3) {
-                    i--;
+        int i6 = 0;
+        while (i6 < size) {
+            ha haVar = (ha) list2.get(i6);
+            List list3 = haVar.e;
+            List list4 = haVar.f;
+            boolean z2 = z;
+            ch3 h2 = h("http://dashif.org/guidelines/trickmode", list3);
+            h2 = h2 == null ? h("http://dashif.org/guidelines/trickmode", list4) : h2;
+            int intValue = (h2 == null || (num = (Integer) hashMap.get(Long.valueOf(Long.parseLong(h2.b)))) == null || !b(haVar, (ha) list2.get(num.intValue()))) ? i6 : num.intValue();
+            if (intValue == i6 && (h = h("urn:mpeg:dash:adaptation-set-switching:2016", list4)) != null) {
+                String str = h.b;
+                String str2 = nkc.a;
+                String[] split = str.split(",", -1);
+                int length = split.length;
+                for (int i7 = i4; i7 < length; i7++) {
+                    Integer num2 = (Integer) hashMap.get(Long.valueOf(Long.parseLong(split[i7])));
+                    if (num2 != null && b(haVar, (ha) list2.get(num2.intValue()))) {
+                        intValue = Math.min(intValue, num2.intValue());
+                    }
                 }
             }
+            if (intValue != i6) {
+                List list5 = (List) sparseArray.get(i6);
+                List list6 = (List) sparseArray.get(intValue);
+                list6.addAll(list5);
+                sparseArray.put(i6, list6);
+                arrayList.remove(list5);
+            }
+            i6++;
+            z = z2;
+            i4 = 0;
+        }
+        boolean z3 = z;
+        int size2 = arrayList.size();
+        int[][] iArr2 = new int[size2][];
+        for (int i8 = 0; i8 < size2; i8++) {
+            int[] e = aze.e((Collection) arrayList.get(i8));
+            iArr2[i8] = e;
+            Arrays.sort(e);
+        }
+        boolean[] zArr2 = new boolean[size2];
+        sr4[][] sr4VarArr3 = new sr4[size2][];
+        int i9 = 0;
+        int i10 = 0;
+        while (i9 < size2) {
+            int[] iArr3 = iArr2[i9];
+            int length2 = iArr3.length;
+            int i11 = 0;
+            while (true) {
+                if (i11 >= length2) {
+                    iArr = iArr2;
+                    break;
+                }
+                List list7 = ((ha) list2.get(iArr3[i11])).c;
+                iArr = iArr2;
+                for (int i12 = 0; i12 < list7.size(); i12++) {
+                    if (!((rj9) list7.get(i12)).d.isEmpty()) {
+                        zArr2[i9] = z3;
+                        i10++;
+                        break;
+                    }
+                }
+                i11++;
+                iArr2 = iArr;
+            }
+            int[] iArr4 = iArr[i9];
+            int length3 = iArr4.length;
+            int i13 = 0;
+            while (true) {
+                if (i13 >= length3) {
+                    zArr = zArr2;
+                    sr4VarArr = sr4VarArr3;
+                    sr4VarArr2 = new sr4[0];
+                    break;
+                }
+                int i14 = iArr4[i13];
+                ha haVar2 = (ha) list2.get(i14);
+                List list8 = ((ha) list2.get(i14)).d;
+                int[] iArr5 = iArr4;
+                int i15 = 0;
+                while (i15 < list8.size()) {
+                    ch3 ch3Var = (ch3) list8.get(i15);
+                    zArr = zArr2;
+                    sr4VarArr = sr4VarArr3;
+                    if ("urn:scte:dash:cc:cea-608:2015".equals(ch3Var.a)) {
+                        rr4 rr4Var = new rr4();
+                        rr4Var.s = tl7.n("application/cea-608");
+                        rr4Var.a = xz6.p(new StringBuilder(), haVar2.a, ":cea608");
+                        sr4VarArr2 = r(ch3Var, T, new sr4(rr4Var));
+                        break;
+                    }
+                    if ("urn:scte:dash:cc:cea-708:2015".equals(ch3Var.a)) {
+                        rr4 rr4Var2 = new rr4();
+                        rr4Var2.s = tl7.n("application/cea-708");
+                        rr4Var2.a = xz6.p(new StringBuilder(), haVar2.a, ":cea708");
+                        sr4VarArr2 = r(ch3Var, U, new sr4(rr4Var2));
+                        break;
+                    }
+                    i15++;
+                    sr4VarArr3 = sr4VarArr;
+                    zArr2 = zArr;
+                }
+                i13++;
+                iArr4 = iArr5;
+            }
+            sr4VarArr[i9] = sr4VarArr2;
+            i10 += sr4VarArr2.length;
+            i9++;
+            sr4VarArr3 = sr4VarArr;
+            iArr2 = iArr;
+            zArr2 = zArr;
+        }
+        int[][] iArr6 = iArr2;
+        boolean[] zArr3 = zArr2;
+        sr4[][] sr4VarArr4 = sr4VarArr3;
+        int size3 = list.size() + i10 + size2;
+        z9c[] z9cVarArr = new z9c[size3];
+        j83[] j83VarArr = new j83[size3];
+        int i16 = 0;
+        int i17 = 0;
+        while (i17 < size2) {
+            int[] iArr7 = iArr6[i17];
+            ArrayList arrayList3 = new ArrayList();
+            for (int i18 : iArr7) {
+                arrayList3.addAll(((ha) list2.get(i18)).c);
+            }
+            int size4 = arrayList3.size();
+            sr4[] sr4VarArr5 = new sr4[size4];
+            int i19 = 0;
+            while (i19 < size4) {
+                int i20 = size2;
+                sr4 sr4Var = ((rj9) arrayList3.get(i19)).a;
+                int i21 = i16;
+                rr4 a = sr4Var.a();
+                a.W = yt3Var2.x(sr4Var);
+                sr4VarArr5[i19] = new sr4(a);
+                i19++;
+                size2 = i20;
+                i16 = i21;
+            }
+            int i22 = size2;
+            int i23 = i16;
+            ha haVar3 = (ha) list2.get(iArr7[0]);
+            long j2 = haVar3.a;
+            String l = j2 != -1 ? Long.toString(j2) : gp9.k(i17, "unset:");
+            int i24 = i23 + 1;
+            if (zArr3[i17]) {
+                i3 = i23 + 2;
+            } else {
+                i3 = i24;
+                i24 = -1;
+            }
+            int i25 = sr4VarArr4[i17].length != 0 ? i3 : -1;
+            n(jj2Var2, sr4VarArr5);
+            List list9 = list2;
+            z9cVarArr[i23] = new z9c(l, sr4VarArr5);
+            int i26 = i23;
+            j83VarArr[i26] = new j83(haVar3.b, 0, iArr7, i23, i24, i25, sr4VarArr4[i17].length, -1, null);
+            int i27 = -1;
+            if (i24 != -1) {
+                String o = ah4.o(l, ":emsg");
+                rr4 rr4Var3 = new rr4();
+                rr4Var3.a = o;
+                rr4Var3.s = tl7.n("application/x-emsg");
+                rr4Var3.m = l;
+                sr4[] sr4VarArr6 = new sr4[z3];
+                sr4VarArr6[0] = new sr4(rr4Var3);
+                z9cVarArr[i24] = new z9c(o, sr4VarArr6);
+                j83 j83Var = new j83(5, 1, iArr7, i26, -1, -1, -1, -1, null);
+                i26 = i26;
+                j83VarArr[i24] = j83Var;
+                i27 = -1;
+            }
+            if (i25 != i27) {
+                sr4[] sr4VarArr7 = sr4VarArr4[i17];
+                n(jj2Var2, sr4VarArr7);
+                int i28 = 0;
+                while (i28 < sr4VarArr7.length) {
+                    sr4 sr4Var2 = sr4VarArr7[i28];
+                    sr4[] sr4VarArr8 = sr4VarArr4[i17];
+                    rr4 a2 = sr4Var2.a();
+                    a2.m = l;
+                    int i29 = i26;
+                    sr4VarArr8[i28] = new sr4(a2);
+                    j83VarArr[i25] = new j83(3, 1, iArr7, i29, -1, -1, -1, -1, sr4Var2);
+                    z9cVarArr[i25] = new z9c(l + ":cc:" + i28, sr4VarArr4[i17][i28]);
+                    i25++;
+                    i28++;
+                    i26 = i29;
+                }
+                i3 += sr4VarArr7.length;
+            }
+            i16 = i3;
+            i17++;
+            size2 = i22;
+            jj2Var2 = jj2Var;
+            yt3Var2 = yt3Var;
+            list2 = list9;
+            z3 = true;
+        }
+        int i30 = 0;
+        while (i30 < list.size()) {
+            q74 q74Var = (q74) list.get(i30);
+            rr4 rr4Var4 = new rr4();
+            rr4Var4.a = q74Var.a();
+            rr4Var4.s = tl7.n("application/x-emsg");
+            z9cVarArr[i16] = new z9c(q74Var.a() + ":" + i30, new sr4(rr4Var4));
+            j83VarArr[i16] = new j83(5, 2, new int[0], -1, -1, -1, -1, i30, null);
+            i30++;
+            i16++;
+        }
+        Pair create = Pair.create(new aac(z9cVarArr), j83VarArr);
+        this.s = (aac) create.first;
+        this.w = (j83[]) create.second;
+        this.R = Long.MIN_VALUE;
+    }
+
+    public static boolean b(ha haVar, ha haVar2) {
+        int i = haVar.b;
+        List list = haVar.c;
+        int i2 = haVar2.b;
+        List list2 = haVar2.c;
+        if (i == i2) {
+            if (list.isEmpty() || list2.isEmpty()) {
+                return true;
+            }
+            sr4 sr4Var = ((rj9) list.get(0)).a;
+            sr4 sr4Var2 = ((rj9) list2.get(0)).a;
+            int i3 = sr4Var.f & (-16385);
+            int i4 = sr4Var2.f & (-16385);
+            if (Objects.equals(sr4Var.d, sr4Var2.d) && i3 == i4) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static ch3 h(String str, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            ch3 ch3Var = (ch3) list.get(i);
+            if (str.equals(ch3Var.a)) {
+                return ch3Var;
+            }
+        }
+        return null;
+    }
+
+    public static void n(jj2 jj2Var, sr4[] sr4VarArr) {
+        for (int i = 0; i < sr4VarArr.length; i++) {
+            sr4 sr4Var = sr4VarArr[i];
+            w41 w41Var = (w41) jj2Var.c;
+            if (w41Var.b && ((rrf) w41Var.c).j(sr4Var)) {
+                rr4 a = sr4Var.a();
+                String str = sr4Var.l;
+                a.s = tl7.n("application/x-media3-cues");
+                a.T = ((rrf) w41Var.c).A(sr4Var);
+                StringBuilder sb = new StringBuilder();
+                sb.append(sr4Var.t);
+                sb.append(str != null ? " ".concat(str) : "");
+                a.k = sb.toString();
+                a.x = Long.MAX_VALUE;
+                sr4Var = new sr4(a);
+            }
+            sr4VarArr[i] = sr4Var;
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0085, code lost:
-    
-        if (r13 != 0) goto L111;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0198, code lost:
-    
-        r10 = r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x00bb, code lost:
-    
-        if (r13.equals("fa01") == false) goto L68;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0183, code lost:
-    
-        if (r13 == 0) goto L117;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x0196, code lost:
-    
-        if (r13 < 33) goto L111;
-     */
+    public static sr4[] r(ch3 ch3Var, Pattern pattern, sr4 sr4Var) {
+        String str = ch3Var.b;
+        if (str == null) {
+            return new sr4[]{sr4Var};
+        }
+        String str2 = nkc.a;
+        String[] split = str.split(";", -1);
+        sr4[] sr4VarArr = new sr4[split.length];
+        for (int i = 0; i < split.length; i++) {
+            Matcher matcher = pattern.matcher(split[i]);
+            if (!matcher.matches()) {
+                return new sr4[]{sr4Var};
+            }
+            int parseInt = Integer.parseInt(matcher.group(1));
+            rr4 a = sr4Var.a();
+            a.a = sr4Var.a + ":" + parseInt;
+            a.S = parseInt;
+            a.d = matcher.group(2);
+            sr4VarArr[i] = new sr4(a);
+        }
+        return sr4VarArr;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x0278 A[LOOP:10: B:137:0x0276->B:138:0x0278, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:142:0x0283  */
+    /* JADX WARN: Removed duplicated region for block: B:144:0x028b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r10v18 */
+    /* JADX WARN: Type inference failed for: r12v2 */
+    /* JADX WARN: Type inference failed for: r13v10 */
+    /* JADX WARN: Type inference failed for: r13v11, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r13v12 */
+    /* JADX WARN: Type inference failed for: r1v3, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r29v0 */
+    /* JADX WARN: Type inference failed for: r29v1, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r29v2 */
+    /* JADX WARN: Type inference failed for: r4v21 */
+    /* JADX WARN: Type inference failed for: r4v24 */
+    /* JADX WARN: Type inference failed for: r4v26 */
+    /* JADX WARN: Type inference failed for: r4v29 */
+    /* JADX WARN: Type inference failed for: r4v33 */
+    /* JADX WARN: Type inference failed for: r4v9 */
+    /* JADX WARN: Type inference failed for: r9v10 */
+    /* JADX WARN: Type inference failed for: r9v17 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v20 */
+    /* JADX WARN: Type inference failed for: r9v35 */
+    /* JADX WARN: Type inference failed for: r9v8 */
+    @Override // ez6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int c(XmlPullParser xmlPullParser, String str) {
-        char c2;
-        int parseInt;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "schemeIdUri");
-        if (attributeValue == null) {
-            attributeValue = null;
+    public final long c(m94[] m94VarArr, boolean[] zArr, o0a[] o0aVarArr, boolean[] zArr2, long j) {
+        int i;
+        boolean z;
+        int[] iArr;
+        int[] iArr2;
+        int i2;
+        int i3;
+        int i4;
+        z9c z9cVar;
+        int i5;
+        wn8 wn8Var;
+        int[] iArr3;
+        long j2;
+        ?? r13;
+        boolean z2;
+        boolean z3;
+        m94[] m94VarArr2 = m94VarArr;
+        int[] iArr4 = new int[m94VarArr2.length];
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            i = -1;
+            if (i7 >= m94VarArr2.length) {
+                break;
+            }
+            m94 m94Var = m94VarArr2[i7];
+            if (m94Var != null) {
+                iArr4[i7] = this.s.b(m94Var.c());
+            } else {
+                iArr4[i7] = -1;
+            }
+            i7++;
         }
-        attributeValue.getClass();
-        int i = 5;
-        char c3 = 4;
-        int i2 = 0;
-        int i3 = -1;
-        switch (attributeValue.hashCode()) {
-            case -2128649360:
-                if (attributeValue.equals("urn:dts:dash:audio_channel_configuration:2012")) {
-                    c2 = 0;
-                    break;
+        for (int i8 = 0; i8 < m94VarArr2.length; i8++) {
+            if (m94VarArr2[i8] == null || !zArr[i8]) {
+                ?? r4 = o0aVarArr[i8];
+                if (r4 instanceof uj2) {
+                    ((uj2) r4).C(this);
+                } else if (r4 instanceof tj2) {
+                    tj2 tj2Var = (tj2) r4;
+                    boolean[] zArr3 = tj2Var.e.d;
+                    int i9 = tj2Var.c;
+                    g5f.p(zArr3[i9]);
+                    zArr3[i9] = false;
                 }
-                c2 = 65535;
-                break;
-            case -2060825028:
-                if (attributeValue.equals("tag:dolby.com,2015:dash:audio_channel_configuration:2015")) {
-                    c2 = 1;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case -1352850286:
-                if (attributeValue.equals("urn:mpeg:dash:23003:3:audio_channel_configuration:2011")) {
-                    c2 = 2;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case -1138141449:
-                if (attributeValue.equals("tag:dolby.com,2014:dash:audio_channel_configuration:2011")) {
-                    c2 = 3;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case -986633423:
-                if (attributeValue.equals("urn:mpeg:mpegB:cicp:ChannelConfiguration")) {
-                    c2 = 4;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case -79006963:
-                if (attributeValue.equals("tag:dts.com,2014:dash:audio_channel_configuration:2012")) {
-                    c2 = 5;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 312179081:
-                if (attributeValue.equals("tag:dts.com,2018:uhd:audio_channel_configuration")) {
-                    c2 = 6;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2036691300:
-                if (attributeValue.equals("urn:dolby:dash:audio_channel_configuration:2011")) {
-                    c2 = 7;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            default:
-                c2 = 65535;
-                break;
+                o0aVarArr[i8] = null;
+            }
         }
-        switch (c2) {
-            case 0:
-            case 5:
-                String attributeValue2 = xmlPullParser.getAttributeValue(null, "value");
-                parseInt = attributeValue2 == null ? -1 : Integer.parseInt(attributeValue2);
-                if (parseInt > 0) {
-                    break;
-                }
+        int i10 = 0;
+        while (true) {
+            z = true;
+            if (i10 >= m94VarArr2.length) {
                 break;
-            case 1:
-                String attributeValue3 = xmlPullParser.getAttributeValue(null, "value");
-                if (attributeValue3 != null && attributeValue3.length() == 6) {
-                    int parseInt2 = Integer.parseInt(attributeValue3, 16);
-                    if ((8388608 & parseInt2) == 0) {
-                        parseInt = 0;
-                        while (true) {
-                            int[] iArr = e;
-                            if (i2 >= iArr.length) {
-                                break;
-                            } else {
-                                parseInt += ((parseInt2 >> i2) & 1) * iArr[i2];
-                                i2++;
+            }
+            ?? r42 = o0aVarArr[i10];
+            if ((r42 instanceof j54) || (r42 instanceof tj2)) {
+                int j3 = j(iArr4, i10);
+                if (j3 == -1) {
+                    z3 = o0aVarArr[i10] instanceof j54;
+                } else {
+                    ?? r10 = o0aVarArr[i10];
+                    z3 = (r10 instanceof tj2) && ((tj2) r10).a == o0aVarArr[j3];
+                }
+                if (!z3) {
+                    ?? r43 = o0aVarArr[i10];
+                    if (r43 instanceof tj2) {
+                        tj2 tj2Var2 = (tj2) r43;
+                        boolean[] zArr4 = tj2Var2.e.d;
+                        int i11 = tj2Var2.c;
+                        g5f.p(zArr4[i11]);
+                        zArr4[i11] = false;
+                    }
+                    o0aVarArr[i10] = null;
+                }
+            }
+            i10++;
+        }
+        int i12 = 0;
+        while (i12 < m94VarArr2.length) {
+            m94 m94Var2 = m94VarArr2[i12];
+            if (m94Var2 == null) {
+                iArr2 = iArr4;
+                i2 = i6;
+                i3 = i12;
+            } else {
+                ?? r12 = o0aVarArr[i12];
+                if (r12 == null) {
+                    zArr2[i12] = z;
+                    j83 j83Var = this.w[iArr4[i12]];
+                    byte b = j83Var.c;
+                    if (b == 0) {
+                        int i13 = j83Var.f;
+                        ?? r29 = i13 != i ? z ? 1 : 0 : i6;
+                        if (r29 != 0) {
+                            z9cVar = this.s.a(i13);
+                            i4 = z ? 1 : 0;
+                        } else {
+                            i4 = i6;
+                            z9cVar = null;
+                        }
+                        yt5 p = bu5.p();
+                        int i14 = i6;
+                        if (j83Var.g != i) {
+                            int i15 = i14;
+                            z = z;
+                            while (i15 < j83Var.h) {
+                                j83[] j83VarArr = this.w;
+                                boolean z4 = z == true ? 1 : 0;
+                                sr4 sr4Var = j83VarArr[j83Var.g + i15].i;
+                                if (sr4Var != null) {
+                                    p.c(sr4Var);
+                                }
+                                i15++;
+                                z = z4 ? 1 : 0;
                             }
                         }
-                    } else {
-                        String[] e0 = wkc.e0(str);
-                        if (e0.length != 0) {
-                            List O = new dq4(new n19(new ol1('.', (byte) 0), (byte) 15)).O(t0e.c(e0[0].trim()));
-                            if (O.size() == 4 && ((String) O.get(0)).equals("ac-4")) {
-                                String str2 = (String) O.get(3);
-                                str2.getClass();
-                                if (!str2.equals("03")) {
-                                    if (str2.equals("04")) {
-                                        i3 = 21;
-                                        break;
-                                    }
-                                } else {
-                                    i3 = 18;
+                        int i16 = z;
+                        dh9 f = p.f();
+                        int i17 = i4 + f.d;
+                        int i18 = i12;
+                        sr4[] sr4VarArr = new sr4[i17];
+                        int[] iArr5 = new int[i17];
+                        if (r29 != 0) {
+                            sr4VarArr[i14] = z9cVar.d[i14];
+                            iArr5[i14] = 5;
+                            i5 = i16;
+                        } else {
+                            i5 = i14;
+                        }
+                        yt5 p2 = bu5.p();
+                        for (int i19 = i14; i19 < f.d; i19++) {
+                            sr4 sr4Var2 = (sr4) f.get(i19);
+                            sr4VarArr[i5] = sr4Var2;
+                            iArr5[i5] = 3;
+                            p2.c(sr4Var2);
+                            i5++;
+                        }
+                        dh9 f2 = p2.f();
+                        if (!this.L.d || r29 == 0) {
+                            wn8Var = null;
+                        } else {
+                            xn8 xn8Var = this.y;
+                            wn8Var = new wn8(xn8Var, xn8Var.a);
+                        }
+                        g83 g83Var = this.L;
+                        int i20 = this.M;
+                        int[] iArr6 = j83Var.a;
+                        long d = g83Var.d(i20);
+                        List list = g83Var.b(i20).c;
+                        int i21 = i14;
+                        while (true) {
+                            if (i21 >= iArr6.length) {
+                                iArr3 = iArr4;
+                                j2 = -9223372036854775807L;
+                                break;
+                            }
+                            List list2 = ((ha) list.get(iArr6[i21])).c;
+                            iArr3 = iArr4;
+                            for (int i22 = i14; i22 < list2.size(); i22++) {
+                                q83 b2 = ((rj9) list2.get(i22)).b();
+                                if (b2 != null && b2.S(d) != 0) {
+                                    j2 = b2.e(b2.D(j, d));
+                                    break;
+                                }
+                            }
+                            i21++;
+                            iArr4 = iArr3;
+                        }
+                        long j4 = j2;
+                        if (this.O) {
+                            g83 g83Var2 = this.L;
+                            int i23 = this.M;
+                            int[] iArr7 = j83Var.a;
+                            List list3 = g83Var2.b(i23).c;
+                            yt5 p3 = bu5.p();
+                            int length = iArr7.length;
+                            for (int i24 = i14; i24 < length; i24++) {
+                                p3.d(((ha) list3.get(iArr7[i24])).c);
+                            }
+                            dh9 f3 = p3.f();
+                            for (int i25 = i14; i25 < m94Var2.length(); i25++) {
+                                sr4 sr4Var3 = ((rj9) f3.get(m94Var2.j(i25))).a;
+                                if (!tl7.a(sr4Var3.t, sr4Var3.l)) {
+                                    r13 = i16;
                                     break;
                                 }
                             }
                         }
-                    }
-                }
-                break;
-            case 2:
-                String attributeValue4 = xmlPullParser.getAttributeValue(null, "value");
-                if (attributeValue4 != null) {
-                    i3 = Integer.parseInt(attributeValue4);
-                    break;
-                }
-                break;
-            case 3:
-            case 7:
-                String attributeValue5 = xmlPullParser.getAttributeValue(null, "value");
-                if (attributeValue5 != null) {
-                    String c4 = t0e.c(attributeValue5);
-                    c4.getClass();
-                    switch (c4.hashCode()) {
-                        case 1596796:
-                            if (c4.equals("4000")) {
-                                c3 = 0;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 2937391:
-                            if (c4.equals("a000")) {
-                                c3 = 1;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3094034:
-                            if (c4.equals("f800")) {
-                                c3 = 2;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3094035:
-                            if (c4.equals("f801")) {
-                                c3 = 3;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3133436:
-                            break;
-                        default:
-                            c3 = 65535;
-                            break;
-                    }
-                    switch (c3) {
-                        case 0:
-                            i = 1;
-                            break;
-                        case 1:
-                            i = 2;
-                            break;
-                        case 3:
-                            i = 6;
-                            break;
-                        case 4:
-                            i = 8;
-                            break;
-                    }
-                    i3 = i;
-                    break;
-                }
-                i = -1;
-                i3 = i;
-            case 4:
-                String attributeValue6 = xmlPullParser.getAttributeValue(null, "value");
-                int parseInt3 = attributeValue6 == null ? -1 : Integer.parseInt(attributeValue6);
-                if (parseInt3 >= 0) {
-                    int[] iArr2 = f;
-                    if (parseInt3 < iArr2.length) {
-                        i3 = iArr2[parseInt3];
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                String attributeValue7 = xmlPullParser.getAttributeValue(null, "value");
-                if (attributeValue7 != null) {
-                    parseInt = Integer.bitCount(Integer.parseInt(attributeValue7, 16));
-                    break;
-                }
-                break;
-        }
-        do {
-            xmlPullParser.next();
-        } while (!xcf.b(xmlPullParser, "AudioChannelConfiguration"));
-        return i3;
-    }
-
-    public static long d(XmlPullParser xmlPullParser, long j) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, "availabilityTimeOffset");
-        if (attributeValue == null) {
-            return j;
-        }
-        if ("INF".equals(attributeValue)) {
-            return Long.MAX_VALUE;
-        }
-        return (long) (Float.parseFloat(attributeValue) * 1000000.0f);
-    }
-
-    public static ArrayList e(XmlPullParser xmlPullParser, ArrayList arrayList, boolean z) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, "dvb:priority");
-        int parseInt = attributeValue != null ? Integer.parseInt(attributeValue) : z ? 1 : TLObject.FLAG_31;
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "dvb:weight");
-        int parseInt2 = attributeValue2 != null ? Integer.parseInt(attributeValue2) : 1;
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "serviceLocation");
-        String str = "";
-        do {
-            xmlPullParser.next();
-            if (xmlPullParser.getEventType() == 4) {
-                str = xmlPullParser.getText();
-            } else {
-                b(xmlPullParser);
-            }
-        } while (!xcf.b(xmlPullParser, "BaseURL"));
-        if (str != null && tbf.a(str)[0] != -1) {
-            if (attributeValue3 == null) {
-                attributeValue3 = str;
-            }
-            return z1f.a(new fi0(parseInt, parseInt2, str, attributeValue3));
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            fi0 fi0Var = (fi0) arrayList.get(i);
-            String c2 = tbf.c(fi0Var.a, str);
-            String str2 = attributeValue3 == null ? c2 : attributeValue3;
-            if (z) {
-                parseInt = fi0Var.c;
-                parseInt2 = fi0Var.d;
-                str2 = fi0Var.b;
-            }
-            arrayList2.add(new fi0(parseInt, parseInt2, c2, str2));
-        }
-        return arrayList2;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x016a  */
-    /* JADX WARN: Type inference failed for: r10v7, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v0 */
-    /* JADX WARN: Type inference failed for: r7v1 */
-    /* JADX WARN: Type inference failed for: r7v10 */
-    /* JADX WARN: Type inference failed for: r7v15, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v16, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v17 */
-    /* JADX WARN: Type inference failed for: r7v18, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v2 */
-    /* JADX WARN: Type inference failed for: r7v23 */
-    /* JADX WARN: Type inference failed for: r7v25, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v3 */
-    /* JADX WARN: Type inference failed for: r7v4, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r7v5, types: [java.util.UUID] */
-    /* JADX WARN: Type inference failed for: r7v8 */
-    /* JADX WARN: Type inference failed for: r8v12 */
-    /* JADX WARN: Type inference failed for: r8v13 */
-    /* JADX WARN: Type inference failed for: r8v2 */
-    /* JADX WARN: Type inference failed for: r8v26 */
-    /* JADX WARN: Type inference failed for: r8v27 */
-    /* JADX WARN: Type inference failed for: r8v28 */
-    /* JADX WARN: Type inference failed for: r8v29 */
-    /* JADX WARN: Type inference failed for: r8v3 */
-    /* JADX WARN: Type inference failed for: r8v30 */
-    /* JADX WARN: Type inference failed for: r8v31 */
-    /* JADX WARN: Type inference failed for: r8v4, types: [byte[]] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Pair f(XmlPullParser xmlPullParser) {
-        String str;
-        ?? r7;
-        String str2;
-        String str3;
-        ?? r8;
-        char c2;
-        String str4;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "schemeIdUri");
-        if (attributeValue != null) {
-            String c3 = t0e.c(attributeValue);
-            c3.getClass();
-            switch (c3.hashCode()) {
-                case -1980789791:
-                    if (c3.equals("urn:uuid:e2719d58-a985-b3c9-781a-b030af78d30e")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 489446379:
-                    if (c3.equals("urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 755418770:
-                    if (c3.equals("urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1812765994:
-                    if (c3.equals("urn:mpeg:dash:mp4protection:2011")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    r7 = x61.d;
-                    str = null;
-                    str2 = null;
-                    str3 = str2;
-                    r8 = str2;
-                    break;
-                case 1:
-                    r7 = x61.f;
-                    str = null;
-                    str2 = null;
-                    str3 = str2;
-                    r8 = str2;
-                    break;
-                case 2:
-                    r7 = x61.e;
-                    str = null;
-                    str2 = null;
-                    str3 = str2;
-                    r8 = str2;
-                    break;
-                case 3:
-                    str = xmlPullParser.getAttributeValue(null, "value");
-                    int attributeCount = xmlPullParser.getAttributeCount();
-                    int i = 0;
-                    while (true) {
-                        if (i >= attributeCount) {
-                            str4 = null;
-                        } else {
-                            String attributeName = xmlPullParser.getAttributeName(i);
-                            int indexOf = attributeName.indexOf(58);
-                            if (indexOf != -1) {
-                                attributeName = attributeName.substring(indexOf + 1);
-                            }
-                            if (attributeName.equals("default_KID")) {
-                                str4 = xmlPullParser.getAttributeValue(i);
-                            } else {
-                                i++;
+                        r13 = i14;
+                        jj2 jj2Var = this.b;
+                        lg6 lg6Var = this.n;
+                        g83 g83Var3 = this.L;
+                        mga mgaVar = this.f;
+                        int i26 = this.M;
+                        int[] iArr8 = j83Var.a;
+                        int i27 = j83Var.b;
+                        long j5 = this.h;
+                        bbc bbcVar = this.c;
+                        o93 createDataSource = ((m93) jj2Var.b).createDataSource();
+                        if (bbcVar != null) {
+                            createDataSource.addTransferListener(bbcVar);
+                        }
+                        i3 = i18;
+                        wn8 wn8Var2 = wn8Var;
+                        iArr2 = iArr3;
+                        uj2 uj2Var = new uj2(j83Var.b, iArr5, sr4VarArr, new wc3((w41) jj2Var.c, lg6Var, g83Var3, mgaVar, i26, iArr8, m94Var2, i27, createDataSource, j5, r29, f2, wn8Var), this, this.r, j, this.d, this.G, this.e, this.F, r13, j4, null);
+                        long j6 = this.R;
+                        if (uj2Var.S) {
+                            long j7 = uj2Var.R;
+                            if (j7 != Long.MIN_VALUE && (j6 == Long.MIN_VALUE || j6 > j7)) {
+                                z2 = true;
+                                uj2Var.R = j6;
+                                uj2Var.y.K(j6);
+                                for (m0a m0aVar : uj2Var.E) {
+                                    m0aVar.K(j6);
+                                }
+                                i2 = 0;
+                                if (z2) {
+                                    uj2Var.S = false;
+                                    uj2Var.f.f(uj2Var);
+                                }
+                                synchronized (this) {
+                                    this.E.put(uj2Var, wn8Var2);
+                                }
+                                o0aVarArr[i3] = uj2Var;
                             }
                         }
-                    }
-                    if (!TextUtils.isEmpty(str4) && !"00000000-0000-0000-0000-000000000000".equals(str4)) {
-                        String[] split = str4.split("\\s+");
-                        UUID[] uuidArr = new UUID[split.length];
-                        for (int i2 = 0; i2 < split.length; i2++) {
-                            uuidArr[i2] = UUID.fromString(split[i2]);
+                        z2 = false;
+                        uj2Var.R = j6;
+                        uj2Var.y.K(j6);
+                        while (r9 < r6) {
                         }
-                        r7 = x61.c;
-                        str3 = null;
-                        r8 = i6f.a(r7, uuidArr, null);
-                        break;
+                        i2 = 0;
+                        if (z2) {
+                        }
+                        synchronized (this) {
+                        }
                     } else {
-                        ood.f("MpdParser", "Ignoring <ContentProtection> with schemeIdUri=\"urn:mpeg:dash:mp4protection:2011\" (ClearKey) due to missing required default_KID attribute.");
-                        r7 = null;
-                        str2 = r7;
-                        str3 = str2;
-                        r8 = str2;
-                        break;
-                    }
-            }
-            do {
-                xmlPullParser.next();
-                if ((!xcf.c(xmlPullParser, "clearkey:Laurl") || xcf.c(xmlPullParser, "dashif:Laurl")) && xmlPullParser.next() == 4) {
-                    str3 = xmlPullParser.getText();
-                    r8 = r8;
-                } else if (xcf.c(xmlPullParser, "ms:laurl")) {
-                    str3 = xmlPullParser.getAttributeValue(null, "licenseUrl");
-                    r8 = r8;
-                } else {
-                    if (r8 == 0 && xmlPullParser.getEventType() == 2) {
-                        String name = xmlPullParser.getName();
-                        int indexOf2 = name.indexOf(58);
-                        if (indexOf2 != -1) {
-                            name = name.substring(indexOf2 + 1);
+                        iArr2 = iArr4;
+                        i2 = i6;
+                        i3 = i12;
+                        if (b == 2) {
+                            o0aVarArr[i3] = new p74((q74) this.N.get(j83Var.d), m94Var2.c().d[i2], this.L.d);
                         }
-                        if (name.equals("pssh") && xmlPullParser.next() == 4) {
-                            byte[] decode = Base64.decode(xmlPullParser.getText(), 0);
-                            d69 b2 = i6f.b(decode);
-                            UUID uuid = b2 == null ? null : (UUID) b2.c;
-                            if (uuid == null) {
-                                ood.f("MpdParser", "Skipping malformed cenc:pssh data");
-                                r7 = uuid;
-                                r8 = 0;
-                            } else {
-                                UUID uuid2 = uuid;
-                                r8 = decode;
-                                r7 = uuid2;
+                    }
+                } else {
+                    iArr2 = iArr4;
+                    i2 = i6;
+                    i3 = i12;
+                    if (r12 instanceof uj2) {
+                        ((uj2) r12).e.i = m94Var2;
+                    }
+                }
+            }
+            i12 = i3 + 1;
+            m94VarArr2 = m94VarArr;
+            i6 = i2;
+            iArr4 = iArr2;
+            i = -1;
+            z = true;
+        }
+        int[] iArr9 = iArr4;
+        ?? r1 = i6;
+        int i28 = r1;
+        while (i28 < m94VarArr.length) {
+            if (o0aVarArr[i28] != null || m94VarArr[i28] == null) {
+                iArr = iArr9;
+            } else {
+                iArr = iArr9;
+                j83 j83Var2 = this.w[iArr[i28]];
+                if (j83Var2.c != 1) {
+                    continue;
+                } else {
+                    int j8 = j(iArr, i28);
+                    if (j8 != -1) {
+                        uj2 uj2Var2 = (uj2) o0aVarArr[j8];
+                        int i29 = j83Var2.b;
+                        boolean[] zArr5 = uj2Var2.d;
+                        m0a[] m0aVarArr = uj2Var2.E;
+                        for (int i30 = r1; i30 < m0aVarArr.length; i30++) {
+                            if (uj2Var2.b[i30] == i29) {
+                                g5f.p(!zArr5[i30]);
+                                zArr5[i30] = true;
+                                m0aVarArr[i30].J(j, true);
+                                o0aVarArr[i28] = new tj2(uj2Var2, uj2Var2, m0aVarArr[i30], i30);
                             }
                         }
+                        xpb.b();
+                        return 0L;
                     }
-                    if (r8 == 0) {
-                        ?? r10 = x61.f;
-                        if (r10.equals(r7) && xcf.c(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
-                            r8 = i6f.a(r10, null, Base64.decode(xmlPullParser.getText(), 0));
-                        }
-                    }
-                    b(xmlPullParser);
-                    r8 = r8;
+                    o0aVarArr[i28] = new j54();
                 }
-            } while (!xcf.b(xmlPullParser, "ContentProtection"));
-            return Pair.create(str, r7 != null ? new rt3(r7, str3, "video/mp4", r8) : null);
-        }
-        str = null;
-        r7 = null;
-        str2 = r7;
-        str3 = str2;
-        r8 = str2;
-        do {
-            xmlPullParser.next();
-            if (xcf.c(xmlPullParser, "clearkey:Laurl")) {
             }
-            str3 = xmlPullParser.getText();
-            r8 = r8;
-        } while (!xcf.b(xmlPullParser, "ContentProtection"));
-        return Pair.create(str, r7 != null ? new rt3(r7, str3, "video/mp4", r8) : null);
-    }
-
-    public static int g(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, "contentType");
-        if (TextUtils.isEmpty(attributeValue)) {
-            return -1;
+            i28++;
+            iArr9 = iArr;
         }
-        if (MediaStreamTrack.AUDIO_TRACK_KIND.equals(attributeValue)) {
-            return 1;
-        }
-        if (MediaStreamTrack.VIDEO_TRACK_KIND.equals(attributeValue)) {
-            return 2;
-        }
-        if ("text".equals(attributeValue)) {
-            return 3;
-        }
-        return "image".equals(attributeValue) ? 4 : -1;
-    }
-
-    public static dh3 h(XmlPullParser xmlPullParser, String str) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, "schemeIdUri");
-        if (attributeValue == null) {
-            attributeValue = "";
-        }
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "value");
-        if (attributeValue2 == null) {
-            attributeValue2 = null;
-        }
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "id");
-        String str2 = attributeValue3 != null ? attributeValue3 : null;
-        do {
-            xmlPullParser.next();
-        } while (!xcf.b(xmlPullParser, str));
-        return new dh3(attributeValue, attributeValue2, str2);
-    }
-
-    public static long i(XmlPullParser xmlPullParser, String str, long j) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, str);
-        if (attributeValue == null) {
-            return j;
-        }
-        Matcher matcher = wkc.e.matcher(attributeValue);
-        if (!matcher.matches()) {
-            return (long) (Double.parseDouble(attributeValue) * 3600.0d * 1000.0d);
-        }
-        boolean isEmpty = TextUtils.isEmpty(matcher.group(1));
-        String group = matcher.group(3);
-        double parseDouble = group != null ? Double.parseDouble(group) * 3.1556908E7d : 0.0d;
-        String group2 = matcher.group(5);
-        double parseDouble2 = parseDouble + (group2 != null ? Double.parseDouble(group2) * 2629739.0d : 0.0d);
-        String group3 = matcher.group(7);
-        double parseDouble3 = parseDouble2 + (group3 != null ? Double.parseDouble(group3) * 86400.0d : 0.0d);
-        String group4 = matcher.group(10);
-        double parseDouble4 = parseDouble3 + (group4 != null ? Double.parseDouble(group4) * 3600.0d : 0.0d);
-        String group5 = matcher.group(12);
-        double parseDouble5 = parseDouble4 + (group5 != null ? Double.parseDouble(group5) * 60.0d : 0.0d);
-        String group6 = matcher.group(14);
-        long parseDouble6 = (long) ((parseDouble5 + (group6 != null ? Double.parseDouble(group6) : 0.0d)) * 1000.0d);
-        return !isEmpty ? -parseDouble6 : parseDouble6;
-    }
-
-    public static float j(XmlPullParser xmlPullParser, float f2) {
-        String attributeValue = xmlPullParser.getAttributeValue(null, "frameRate");
-        if (attributeValue != null) {
-            Matcher matcher = b.matcher(attributeValue);
-            if (matcher.matches()) {
-                int parseInt = Integer.parseInt(matcher.group(1));
-                return !TextUtils.isEmpty(matcher.group(2)) ? parseInt / Integer.parseInt(r2) : parseInt;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        int length2 = o0aVarArr.length;
+        for (int i31 = r1; i31 < length2; i31++) {
+            ?? r9 = o0aVarArr[i31];
+            if (r9 instanceof uj2) {
+                uj2 uj2Var3 = (uj2) r9;
+                if (this.P) {
+                    uj2Var3.P = true;
+                }
+                arrayList.add(uj2Var3);
+            } else if (r9 instanceof p74) {
+                arrayList2.add((p74) r9);
             }
         }
-        return f2;
+        uj2[] uj2VarArr = new uj2[arrayList.size()];
+        this.I = uj2VarArr;
+        arrayList.toArray(uj2VarArr);
+        p74[] p74VarArr = new p74[arrayList2.size()];
+        this.J = p74VarArr;
+        arrayList2.toArray(p74VarArr);
+        hm7 hm7Var = this.x;
+        AbstractList b3 = q1f.b(arrayList, new y41((byte) 4));
+        hm7Var.getClass();
+        this.K = new it2(arrayList, b3);
+        if (this.O) {
+            this.O = r1;
+            this.Q = j;
+            if (!this.P) {
+                uj2[] uj2VarArr2 = this.I;
+                int length3 = uj2VarArr2.length;
+                int i32 = r1;
+                while (true) {
+                    if (i32 >= length3) {
+                        break;
+                    }
+                    if (uj2VarArr2[i32].z()) {
+                        this.S = true;
+                        uj2[] uj2VarArr3 = this.I;
+                        int length4 = uj2VarArr3.length;
+                        for (int i33 = r1; i33 < length4; i33++) {
+                            uj2VarArr3[i33].Q = true;
+                        }
+                    } else {
+                        i32++;
+                    }
+                }
+            }
+        }
+        return j;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:192:0x0fc6 A[LOOP:5: B:184:0x0450->B:192:0x0fc6, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:193:0x0e3c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:362:0x0cd5 A[LOOP:11: B:354:0x0709->B:362:0x0cd5, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:363:0x08f9 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:377:0x0974  */
-    /* JADX WARN: Removed duplicated region for block: B:388:0x09bc  */
-    /* JADX WARN: Removed duplicated region for block: B:392:0x09cc  */
-    /* JADX WARN: Removed duplicated region for block: B:399:0x09ef  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x138e A[LOOP:1: B:31:0x00cc->B:39:0x138e, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x135d A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:413:0x0a23 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:570:0x09e1  */
-    /* JADX WARN: Removed duplicated region for block: B:582:0x09c3  */
+    @Override // ez6
+    public final void d() {
+        this.P = true;
+    }
+
+    @Override // aga
+    public final long e() {
+        return this.K.e();
+    }
+
+    @Override // zfa
+    public final void f(aga agaVar) {
+        this.H.f(this);
+    }
+
+    @Override // aga
+    public final boolean g() {
+        return this.K.g();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0057, code lost:
+    
+        if (r3 < (((r9.P() + r7) + r10) - 1)) goto L18;
+     */
+    @Override // ez6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static i83 k(XmlPullParser xmlPullParser, Uri uri) {
+    public final long i(long j, r6a r6aVar) {
+        long j2;
+        long j3 = j;
+        uj2[] uj2VarArr = this.I;
+        int length = uj2VarArr.length;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            uj2 uj2Var = uj2VarArr[i2];
+            if (uj2Var.a == 2) {
+                uc3[] uc3VarArr = uj2Var.e.h;
+                int length2 = uc3VarArr.length;
+                while (i < length2) {
+                    uc3 uc3Var = uc3VarArr[i];
+                    q83 q83Var = uc3Var.d;
+                    long j4 = uc3Var.f;
+                    q83 q83Var2 = uc3Var.d;
+                    if (q83Var != null) {
+                        long c = uc3Var.c();
+                        if (c != 0) {
+                            q83Var2.getClass();
+                            long D = q83Var2.D(j3, uc3Var.e) + j4;
+                            long e = uc3Var.e(D);
+                            if (e < j3) {
+                                if (c != -1) {
+                                    q83Var2.getClass();
+                                }
+                                j2 = uc3Var.e(D + 1);
+                                return r6aVar.a(j3, e, j2);
+                            }
+                            j2 = e;
+                            return r6aVar.a(j3, e, j2);
+                        }
+                    }
+                    i++;
+                    j3 = j;
+                }
+            } else {
+                i2++;
+                j3 = j;
+            }
+        }
+        return j;
+    }
+
+    public final int j(int[] iArr, int i) {
+        int i2 = iArr[i];
+        if (i2 != -1) {
+            j83[] j83VarArr = this.w;
+            int i3 = j83VarArr[i2].e;
+            for (int i4 = 0; i4 < iArr.length; i4++) {
+                int i5 = iArr[i4];
+                if (i5 == i3 && j83VarArr[i5].c == 0) {
+                    return i4;
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override // ez6
+    public final void k() {
+        this.n.f();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r15v1 */
+    /* JADX WARN: Type inference failed for: r15v2, types: [int] */
+    /* JADX WARN: Type inference failed for: r15v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v2, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v25 */
+    /* JADX WARN: Type inference failed for: r5v26 */
+    @Override // ez6
+    public final long l(long j) {
         int i;
-        boolean z;
-        long j;
-        long j2;
-        long j3;
+        zh0 zh0Var;
+        boolean J;
         int i2;
-        int i3;
-        long j4;
-        ArrayList arrayList;
-        String str;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        long j5;
-        boolean z2;
-        long j6;
-        ArrayList arrayList4;
-        long j7;
-        ArrayList arrayList5;
-        ArrayList arrayList6;
-        long j8;
-        String str2;
-        String str3;
-        String str4;
-        ArrayList arrayList7;
-        String str5;
-        long j9;
-        long j10;
-        String str6;
-        String str7;
-        String str8;
-        String str9;
-        long j11;
-        String str10;
-        String str11;
-        String str12;
-        long j12;
-        String str13;
-        ByteArrayOutputStream byteArrayOutputStream;
-        long j13;
-        ByteArrayOutputStream byteArrayOutputStream2;
-        ArrayList arrayList8;
-        ArrayList arrayList9;
-        ArrayList arrayList10;
-        ArrayList arrayList11;
-        ArrayList arrayList12;
-        ArrayList arrayList13;
-        String str14;
-        String str15;
-        long j14;
-        String str16;
-        String str17;
-        String str18;
-        String str19;
-        String str20;
-        String str21;
-        String str22;
-        String str23;
-        int i4;
-        long j15;
-        ArrayList arrayList14;
-        long j16;
-        String str24;
-        String str25;
-        String str26;
-        String str27;
-        ArrayList arrayList15;
-        String str28;
-        String str29;
-        int parseInt;
-        String str30;
-        float f2;
-        int parseInt2;
-        float f3;
-        String str31;
-        int i5;
-        int i6;
-        String str32;
-        String str33;
-        ArrayList arrayList16;
-        String str34;
-        int i7;
-        ArrayList arrayList17;
-        long j17;
-        String str35;
-        String str36;
-        String str37;
-        long j18;
-        ArrayList arrayList18;
-        String str38;
-        ArrayList arrayList19;
-        long j19;
-        String str39;
-        ArrayList arrayList20;
-        long j20;
-        ArrayList arrayList21;
-        String str40;
-        String str41;
-        String str42;
-        int i8;
-        String str43;
-        String str44;
-        String d2;
-        ArrayList arrayList22;
-        String str45;
-        String str46;
-        bo2 bo2Var;
-        int i9;
-        long j21;
-        ArrayList arrayList23;
-        Pair pair;
-        int parseInt3;
-        String str47;
-        int i10;
-        int i11;
-        String str48;
-        int i12;
-        int i13;
-        String str49;
-        Object yj9Var;
-        String str50;
-        ArrayList arrayList24;
-        e49 e49Var;
-        j5 j5Var;
-        ArrayList arrayList25;
-        long j22;
-        long j23;
-        int i14 = 0;
-        String[] strArr = new String[0];
-        String str51 = null;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "profiles");
-        if (attributeValue != null) {
-            strArr = attributeValue.split(",");
-        }
-        int length = strArr.length;
-        int i15 = 0;
-        while (true) {
-            i = 1;
-            if (i15 >= length) {
-                z = false;
-                break;
-            }
-            if (strArr[i15].startsWith("urn:dvb:dash:profile:dvb-dash:")) {
-                z = true;
-                break;
-            }
-            i15++;
-        }
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "availabilityStartTime");
-        long W = attributeValue2 == null ? -9223372036854775807L : wkc.W(attributeValue2);
-        long i16 = i(xmlPullParser, "mediaPresentationDuration", -9223372036854775807L);
-        long i17 = i(xmlPullParser, "minBufferTime", -9223372036854775807L);
-        boolean equals = "dynamic".equals(xmlPullParser.getAttributeValue(null, TeXSymbolParser.TYPE_ATTR));
-        if (equals) {
-            j2 = i(xmlPullParser, "minimumUpdatePeriod", -9223372036854775807L);
-            j = i(xmlPullParser, "timeShiftBufferDepth", -9223372036854775807L);
-            j3 = i(xmlPullParser, "suggestedPresentationDelay", -9223372036854775807L);
-        } else {
-            j = -9223372036854775807L;
-            j2 = -9223372036854775807L;
-            j3 = -9223372036854775807L;
-        }
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "publishTime");
-        long W2 = attributeValue3 == null ? -9223372036854775807L : wkc.W(attributeValue3);
-        ArrayList arrayList26 = new ArrayList();
-        long j24 = equals ? 0L : -9223372036854775807L;
-        String uri2 = uri.toString();
-        ArrayList a = z1f.a(new fi0(z ? 1 : TLObject.FLAG_31, 1, uri2, uri2));
-        ArrayList arrayList27 = new ArrayList();
-        ArrayList arrayList28 = new ArrayList();
-        long j25 = -9223372036854775807L;
-        long j26 = equals ? -9223372036854775807L : 0L;
-        int i18 = 0;
-        int i19 = 0;
-        e49 e49Var2 = null;
-        j5 j5Var2 = null;
-        ry6 ry6Var = null;
-        while (true) {
-            xmlPullParser.next();
-            String str52 = "BaseURL";
-            if (xcf.c(xmlPullParser, "BaseURL")) {
-                if (i18 == 0) {
-                    j24 = d(xmlPullParser, j24);
-                    i18 = i;
-                }
-                arrayList28.addAll(e(xmlPullParser, a, z));
-                arrayList = arrayList26;
-                str = uri2;
-                arrayList3 = a;
-                arrayList2 = arrayList28;
-                z2 = z;
-                i2 = i14;
-                i3 = i;
-                j6 = j25;
-                arrayList4 = arrayList27;
-                e49Var = e49Var2;
-                j5Var = j5Var2;
+        boolean z;
+        zh0 zh0Var2;
+        uj2[] uj2VarArr = this.I;
+        int length = uj2VarArr.length;
+        boolean z2 = false;
+        int i3 = 0;
+        while (i3 < length) {
+            uj2 uj2Var = uj2VarArr[i3];
+            m0a[] m0aVarArr = uj2Var.E;
+            m0a m0aVar = uj2Var.y;
+            x27 x27Var = uj2Var.r;
+            ?? r14 = uj2Var.w;
+            uj2Var.K = j;
+            uj2Var.N = z2;
+            uj2Var.O = z2;
+            if (uj2Var.y()) {
+                uj2Var.J = j;
+                z = z2;
+                i = i3;
             } else {
-                i2 = i14;
-                i3 = i;
-                String str53 = "lang";
-                if (xcf.c(xmlPullParser, "ProgramInformation")) {
-                    String attributeValue4 = xmlPullParser.getAttributeValue(str51, "moreInformationURL");
-                    String str54 = attributeValue4 == null ? str51 : attributeValue4;
-                    String attributeValue5 = xmlPullParser.getAttributeValue(str51, "lang");
-                    String str55 = attributeValue5 == null ? str51 : attributeValue5;
-                    String str56 = str51;
-                    String str57 = str56;
-                    String str58 = str57;
-                    while (true) {
-                        xmlPullParser.next();
-                        if (xcf.c(xmlPullParser, "Title")) {
-                            str56 = xmlPullParser.nextText();
-                        } else if (xcf.c(xmlPullParser, "Source")) {
-                            str57 = xmlPullParser.nextText();
-                        } else if (xcf.c(xmlPullParser, "Copyright")) {
-                            str58 = xmlPullParser.nextText();
-                        } else {
-                            b(xmlPullParser);
-                        }
-                        String str59 = str56;
-                        String str60 = str57;
-                        String str61 = str58;
-                        if (xcf.b(xmlPullParser, "ProgramInformation")) {
-                            e49 e49Var3 = new e49(str59, str60, str61, str54, str55);
-                            arrayList = arrayList26;
-                            str = uri2;
-                            arrayList3 = a;
-                            arrayList2 = arrayList28;
-                            z2 = z;
-                            j6 = j25;
-                            arrayList4 = arrayList27;
-                            j5Var = j5Var2;
-                            e49Var = e49Var3;
-                        } else {
-                            str56 = str59;
-                            str57 = str60;
-                            str58 = str61;
-                        }
-                    }
-                } else {
-                    if (xcf.c(xmlPullParser, "UTCTiming")) {
-                        j4 = j24;
-                        j5Var = new j5(xmlPullParser.getAttributeValue(null, "schemeIdUri"), xmlPullParser.getAttributeValue(null, "value"), (byte) 3);
-                        j6 = j25;
-                        arrayList = arrayList26;
-                        str = uri2;
-                        arrayList3 = a;
-                        arrayList2 = arrayList28;
-                        z2 = z;
-                        arrayList4 = arrayList27;
-                        e49Var = e49Var2;
-                    } else {
-                        j4 = j24;
-                        if (xcf.c(xmlPullParser, "Location")) {
-                            String attributeValue6 = xmlPullParser.getAttributeValue(null, "serviceLocation");
-                            Uri parse = Uri.parse(tbf.c(uri2, xmlPullParser.nextText()));
-                            arrayList26.add(attributeValue6 != null ? new sh6(parse, attributeValue6) : new sh6(parse));
-                            arrayList = arrayList26;
-                            j5 = j26;
-                            str = uri2;
-                            arrayList3 = a;
-                            arrayList2 = arrayList28;
-                            z2 = z;
-                            j6 = j25;
-                            arrayList4 = arrayList27;
-                            j7 = j;
-                        } else if (xcf.c(xmlPullParser, "ServiceDescription")) {
-                            long j27 = j25;
-                            long j28 = j27;
-                            long j29 = j28;
-                            float f4 = -3.4028235E38f;
-                            float f5 = -3.4028235E38f;
-                            while (true) {
-                                xmlPullParser.next();
-                                arrayList = arrayList26;
-                                if (xcf.c(xmlPullParser, "Latency")) {
-                                    String attributeValue7 = xmlPullParser.getAttributeValue(null, "target");
-                                    long parseLong = attributeValue7 == null ? j25 : Long.parseLong(attributeValue7);
-                                    String attributeValue8 = xmlPullParser.getAttributeValue(null, "min");
-                                    long parseLong2 = attributeValue8 == null ? j25 : Long.parseLong(attributeValue8);
-                                    String attributeValue9 = xmlPullParser.getAttributeValue(null, "max");
-                                    long parseLong3 = attributeValue9 == null ? j25 : Long.parseLong(attributeValue9);
-                                    str = uri2;
-                                    arrayList25 = a;
-                                    j27 = parseLong;
-                                    j22 = parseLong2;
-                                    arrayList2 = arrayList28;
-                                    j23 = parseLong3;
-                                } else {
-                                    str = uri2;
-                                    if (xcf.c(xmlPullParser, "PlaybackRate")) {
-                                        String attributeValue10 = xmlPullParser.getAttributeValue(null, "min");
-                                        f4 = attributeValue10 == null ? -3.4028235E38f : Float.parseFloat(attributeValue10);
-                                        String attributeValue11 = xmlPullParser.getAttributeValue(null, "max");
-                                        f5 = attributeValue11 == null ? -3.4028235E38f : Float.parseFloat(attributeValue11);
-                                    }
-                                    arrayList25 = a;
-                                    j22 = j28;
-                                    arrayList2 = arrayList28;
-                                    j23 = j29;
-                                }
-                                if (xcf.b(xmlPullParser, "ServiceDescription")) {
-                                    ry6 ry6Var2 = new ry6();
-                                    ry6Var2.a = j27;
-                                    ry6Var2.b = j22;
-                                    ry6Var2.c = j23;
-                                    ry6Var2.d = f4;
-                                    ry6Var2.e = f5;
-                                    arrayList3 = arrayList25;
-                                    ry6Var = ry6Var2;
-                                    z2 = z;
-                                    j6 = j25;
-                                    arrayList4 = arrayList27;
-                                    e49Var = e49Var2;
-                                    j5Var = j5Var2;
-                                } else {
-                                    j29 = j23;
-                                    arrayList28 = arrayList2;
-                                    a = arrayList25;
-                                    j28 = j22;
-                                    arrayList26 = arrayList;
-                                    uri2 = str;
-                                }
-                            }
-                        } else {
-                            arrayList = arrayList26;
-                            str = uri2;
-                            ArrayList arrayList29 = a;
-                            arrayList2 = arrayList28;
-                            String str62 = "Period";
-                            if (xcf.c(xmlPullParser, "Period") && i19 == 0) {
-                                ArrayList arrayList30 = !arrayList2.isEmpty() ? arrayList2 : arrayList29;
-                                String str63 = "id";
-                                String attributeValue12 = xmlPullParser.getAttributeValue(null, "id");
-                                long i20 = i(xmlPullParser, "start", j26);
-                                long j30 = W != j25 ? W + i20 : j25;
-                                String str64 = "value";
-                                long j31 = j26;
-                                ArrayList arrayList31 = arrayList29;
-                                long j32 = j25;
-                                long i21 = i(xmlPullParser, "duration", j32);
-                                String str65 = "duration";
-                                ArrayList arrayList32 = new ArrayList();
-                                String str66 = "schemeIdUri";
-                                ArrayList arrayList33 = new ArrayList();
-                                ArrayList arrayList34 = new ArrayList();
-                                long j33 = j32;
-                                int i22 = i2;
-                                long j34 = j4;
-                                k7a k7aVar = null;
-                                while (true) {
-                                    xmlPullParser.next();
-                                    if (xcf.c(xmlPullParser, str52)) {
-                                        if (i22 == 0) {
-                                            j34 = d(xmlPullParser, j34);
-                                            i22 = i3;
-                                        }
-                                        arrayList34.addAll(e(xmlPullParser, arrayList30, z));
-                                        arrayList3 = arrayList31;
-                                        str5 = str63;
-                                        str3 = str52;
-                                        z2 = z;
-                                        arrayList6 = arrayList32;
-                                        str4 = str53;
-                                        j34 = j34;
-                                        j7 = j;
-                                        arrayList5 = arrayList34;
-                                        j6 = -9223372036854775807L;
-                                        long j35 = i21;
-                                        str6 = str64;
-                                        arrayList7 = arrayList30;
-                                        j10 = j35;
-                                        long j36 = j30;
-                                        str7 = str62;
-                                        j9 = j36;
-                                    } else {
-                                        arrayList5 = arrayList34;
-                                        arrayList6 = arrayList32;
-                                        String str67 = "AdaptationSet";
-                                        String str68 = "SegmentTemplate";
-                                        if (xcf.c(xmlPullParser, "AdaptationSet")) {
-                                            j8 = j34;
-                                            ArrayList arrayList35 = !arrayList5.isEmpty() ? arrayList5 : arrayList30;
-                                            String attributeValue13 = xmlPullParser.getAttributeValue(null, str63);
-                                            long parseLong4 = attributeValue13 == null ? -1L : Long.parseLong(attributeValue13);
-                                            int g = g(xmlPullParser);
-                                            arrayList3 = arrayList31;
-                                            String str69 = "mimeType";
-                                            String attributeValue14 = xmlPullParser.getAttributeValue(null, "mimeType");
-                                            String str70 = str62;
-                                            ArrayList arrayList36 = arrayList30;
-                                            String attributeValue15 = xmlPullParser.getAttributeValue(null, "codecs");
-                                            long j37 = j30;
-                                            String attributeValue16 = xmlPullParser.getAttributeValue(null, "scte214:supplementalCodecs");
-                                            String attributeValue17 = xmlPullParser.getAttributeValue(null, "scte214:supplementalProfiles");
-                                            long j38 = j;
-                                            String attributeValue18 = xmlPullParser.getAttributeValue(null, "width");
-                                            int parseInt4 = attributeValue18 == null ? -1 : Integer.parseInt(attributeValue18);
-                                            String attributeValue19 = xmlPullParser.getAttributeValue(null, "height");
-                                            int parseInt5 = attributeValue19 == null ? -1 : Integer.parseInt(attributeValue19);
-                                            float j39 = j(xmlPullParser, -1.0f);
-                                            String str71 = "SegmentList";
-                                            String str72 = "SegmentBase";
-                                            String attributeValue20 = xmlPullParser.getAttributeValue(null, "audioSamplingRate");
-                                            int parseInt6 = attributeValue20 == null ? -1 : Integer.parseInt(attributeValue20);
-                                            String attributeValue21 = xmlPullParser.getAttributeValue(null, str53);
-                                            String str73 = "audioSamplingRate";
-                                            String attributeValue22 = xmlPullParser.getAttributeValue(null, "label");
-                                            ArrayList arrayList37 = new ArrayList();
-                                            String str74 = attributeValue22;
-                                            ArrayList arrayList38 = new ArrayList();
-                                            ArrayList arrayList39 = new ArrayList();
-                                            ArrayList arrayList40 = new ArrayList();
-                                            float f6 = j39;
-                                            ArrayList arrayList41 = new ArrayList();
-                                            String str75 = "height";
-                                            ArrayList arrayList42 = new ArrayList();
-                                            String str76 = "width";
-                                            ArrayList arrayList43 = new ArrayList();
-                                            String str77 = "scte214:supplementalProfiles";
-                                            ArrayList arrayList44 = new ArrayList();
-                                            ArrayList arrayList45 = new ArrayList();
-                                            String str78 = "codecs";
-                                            ArrayList arrayList46 = arrayList43;
-                                            ArrayList arrayList47 = arrayList42;
-                                            int i23 = i2;
-                                            k7a k7aVar2 = k7aVar;
-                                            long j40 = j33;
-                                            long j41 = j8;
-                                            String str79 = attributeValue21;
-                                            int i24 = -1;
-                                            String str80 = "scte214:supplementalCodecs";
-                                            int i25 = g;
-                                            String str81 = null;
-                                            while (true) {
-                                                xmlPullParser.next();
-                                                if (xcf.c(xmlPullParser, str52)) {
-                                                    if (i23 == 0) {
-                                                        j41 = d(xmlPullParser, j41);
-                                                        i23 = i3;
-                                                    }
-                                                    arrayList45.addAll(e(xmlPullParser, arrayList35, z));
-                                                    str14 = str79;
-                                                    str15 = attributeValue15;
-                                                    str5 = str63;
-                                                    arrayList10 = arrayList38;
-                                                    arrayList12 = arrayList40;
-                                                    j10 = i21;
-                                                    str2 = str70;
-                                                    arrayList7 = arrayList36;
-                                                    str22 = str71;
-                                                    str23 = str72;
-                                                    str17 = str76;
-                                                    str18 = str77;
-                                                    arrayList13 = arrayList46;
-                                                    j14 = j41;
-                                                    arrayList8 = arrayList35;
-                                                    arrayList11 = arrayList41;
-                                                    arrayList9 = arrayList45;
-                                                    str3 = str52;
-                                                    str24 = str53;
-                                                    str26 = str67;
-                                                    str16 = str68;
-                                                    str19 = str80;
-                                                    arrayList14 = arrayList39;
-                                                } else {
-                                                    arrayList8 = arrayList35;
-                                                    if (xcf.c(xmlPullParser, "ContentProtection")) {
-                                                        Pair f7 = f(xmlPullParser);
-                                                        arrayList9 = arrayList45;
-                                                        Object obj = f7.first;
-                                                        if (obj != null) {
-                                                            str81 = (String) obj;
-                                                        }
-                                                        Object obj2 = f7.second;
-                                                        if (obj2 != null) {
-                                                            arrayList38.add((rt3) obj2);
-                                                        }
-                                                    } else {
-                                                        arrayList9 = arrayList45;
-                                                        if (xcf.c(xmlPullParser, "ContentComponent")) {
-                                                            String attributeValue23 = xmlPullParser.getAttributeValue(null, str53);
-                                                            if (str79 == null) {
-                                                                str79 = attributeValue23;
-                                                            } else if (attributeValue23 != null) {
-                                                                p5f.p(str79.equals(attributeValue23));
-                                                            }
-                                                            int g2 = g(xmlPullParser);
-                                                            if (i25 == -1) {
-                                                                i25 = g2;
-                                                            } else if (g2 != -1) {
-                                                                p5f.p(i25 == g2 ? i3 : i2);
-                                                            }
-                                                            str14 = str79;
-                                                            str15 = attributeValue15;
-                                                            str5 = str63;
-                                                            j14 = j41;
-                                                            arrayList10 = arrayList38;
-                                                            arrayList12 = arrayList40;
-                                                            j10 = i21;
-                                                            str26 = str67;
-                                                            str2 = str70;
-                                                            arrayList7 = arrayList36;
-                                                            str22 = str71;
-                                                            str23 = str72;
-                                                            arrayList14 = arrayList39;
-                                                            str17 = str76;
-                                                            str18 = str77;
-                                                            arrayList13 = arrayList46;
-                                                            arrayList11 = arrayList41;
-                                                            str3 = str52;
-                                                            str24 = str53;
-                                                            str16 = str68;
-                                                            str19 = str80;
-                                                        } else {
-                                                            if (xcf.c(xmlPullParser, "Role")) {
-                                                                arrayList41.add(h(xmlPullParser, "Role"));
-                                                            } else {
-                                                                String str82 = "AudioChannelConfiguration";
-                                                                if (xcf.c(xmlPullParser, "AudioChannelConfiguration")) {
-                                                                    i24 = c(xmlPullParser, attributeValue15);
-                                                                } else {
-                                                                    String str83 = "ContentProtection";
-                                                                    if (xcf.c(xmlPullParser, "Accessibility")) {
-                                                                        arrayList40.add(h(xmlPullParser, "Accessibility"));
-                                                                    } else if (xcf.c(xmlPullParser, "EssentialProperty")) {
-                                                                        arrayList47.add(h(xmlPullParser, "EssentialProperty"));
-                                                                    } else {
-                                                                        ArrayList arrayList48 = arrayList47;
-                                                                        String str84 = "EssentialProperty";
-                                                                        arrayList10 = arrayList38;
-                                                                        if (xcf.c(xmlPullParser, "SupplementalProperty")) {
-                                                                            ArrayList arrayList49 = arrayList46;
-                                                                            arrayList49.add(h(xmlPullParser, "SupplementalProperty"));
-                                                                            arrayList47 = arrayList48;
-                                                                            arrayList11 = arrayList41;
-                                                                            str14 = str79;
-                                                                            str15 = attributeValue15;
-                                                                            str5 = str63;
-                                                                            i4 = i25;
-                                                                            j14 = j41;
-                                                                            arrayList13 = arrayList49;
-                                                                            arrayList12 = arrayList40;
-                                                                            j10 = i21;
-                                                                            str2 = str70;
-                                                                            arrayList7 = arrayList36;
-                                                                            str22 = str71;
-                                                                            str23 = str72;
-                                                                            arrayList14 = arrayList39;
-                                                                            str17 = str76;
-                                                                            str18 = str77;
-                                                                            str3 = str52;
-                                                                            str24 = str53;
-                                                                            str16 = str68;
-                                                                            str19 = str80;
-                                                                            str20 = str78;
-                                                                            str21 = str69;
-                                                                            z2 = z;
-                                                                            j15 = j37;
-                                                                            j7 = j38;
-                                                                            j16 = j40;
-                                                                            str26 = str67;
-                                                                            j40 = j16;
-                                                                            i25 = i4;
-                                                                            if (xcf.b(xmlPullParser, str26)) {
-                                                                                i3 = 1;
-                                                                                j37 = j15;
-                                                                                arrayList39 = arrayList14;
-                                                                                j38 = j7;
-                                                                                str72 = str23;
-                                                                                j41 = j14;
-                                                                                z = z2;
-                                                                                str69 = str21;
-                                                                                arrayList41 = arrayList11;
-                                                                                arrayList45 = arrayList9;
-                                                                                arrayList40 = arrayList12;
-                                                                                arrayList46 = arrayList13;
-                                                                                str79 = str14;
-                                                                                str70 = str2;
-                                                                                str67 = str26;
-                                                                                str68 = str16;
-                                                                                str78 = str20;
-                                                                                str80 = str19;
-                                                                                arrayList35 = arrayList8;
-                                                                                str53 = str24;
-                                                                                str52 = str3;
-                                                                                str77 = str18;
-                                                                                str71 = str22;
-                                                                                str76 = str17;
-                                                                                arrayList38 = arrayList10;
-                                                                                arrayList36 = arrayList7;
-                                                                                i21 = j10;
-                                                                                attributeValue15 = str15;
-                                                                                str63 = str5;
-                                                                            } else {
-                                                                                ArrayList arrayList50 = new ArrayList(arrayList44.size());
-                                                                                int i26 = i2;
-                                                                                while (i26 < arrayList44.size()) {
-                                                                                    ArrayList arrayList51 = arrayList44;
-                                                                                    j83 j83Var = (j83) arrayList51.get(i26);
-                                                                                    tr4 a2 = j83Var.a.a();
-                                                                                    if (str74 == null || !arrayList37.isEmpty()) {
-                                                                                        str48 = str74;
-                                                                                        i12 = i26;
-                                                                                        a2.c = cu5.q(arrayList37);
-                                                                                    } else {
-                                                                                        str48 = str74;
-                                                                                        a2.b = str48;
-                                                                                        i12 = i26;
-                                                                                    }
-                                                                                    String str85 = j83Var.d;
-                                                                                    if (str85 == null) {
-                                                                                        str85 = str81;
-                                                                                    }
-                                                                                    long j42 = j15;
-                                                                                    ArrayList arrayList52 = j83Var.e;
-                                                                                    ArrayList arrayList53 = arrayList10;
-                                                                                    arrayList52.addAll(arrayList53);
-                                                                                    arrayList10 = arrayList53;
-                                                                                    long j43 = j10;
-                                                                                    if (arrayList52.isEmpty()) {
-                                                                                        i13 = i25;
-                                                                                        str49 = str24;
-                                                                                        arrayList44 = arrayList51;
-                                                                                    } else {
-                                                                                        int i27 = i2;
-                                                                                        while (true) {
-                                                                                            if (i27 < arrayList52.size()) {
-                                                                                                rt3 rt3Var = (rt3) arrayList52.get(i27);
-                                                                                                i13 = i25;
-                                                                                                if (!x61.d.equals(rt3Var.b) || (str50 = rt3Var.c) == null) {
-                                                                                                    i27++;
-                                                                                                    i25 = i13;
-                                                                                                } else {
-                                                                                                    arrayList52.remove(i27);
-                                                                                                }
-                                                                                            } else {
-                                                                                                i13 = i25;
-                                                                                                str50 = null;
-                                                                                            }
-                                                                                        }
-                                                                                        if (str50 != null) {
-                                                                                            int i28 = i2;
-                                                                                            while (i28 < arrayList52.size()) {
-                                                                                                rt3 rt3Var2 = (rt3) arrayList52.get(i28);
-                                                                                                String str86 = str24;
-                                                                                                if (x61.c.equals(rt3Var2.b) && rt3Var2.c == null) {
-                                                                                                    arrayList24 = arrayList51;
-                                                                                                    arrayList52.set(i28, new rt3(x61.d, str50, rt3Var2.d, rt3Var2.e));
-                                                                                                } else {
-                                                                                                    arrayList24 = arrayList51;
-                                                                                                }
-                                                                                                i28++;
-                                                                                                arrayList51 = arrayList24;
-                                                                                                str24 = str86;
-                                                                                            }
-                                                                                        }
-                                                                                        str49 = str24;
-                                                                                        arrayList44 = arrayList51;
-                                                                                        for (int size = arrayList52.size() - 1; size >= 0; size--) {
-                                                                                            rt3 rt3Var3 = (rt3) arrayList52.get(size);
-                                                                                            if (rt3Var3.e == null) {
-                                                                                                int i29 = i2;
-                                                                                                while (true) {
-                                                                                                    if (i29 < arrayList52.size()) {
-                                                                                                        rt3 rt3Var4 = (rt3) arrayList52.get(i29);
-                                                                                                        if (rt3Var4.e != null && rt3Var3.e == null && rt3Var4.a(rt3Var3.b)) {
-                                                                                                            arrayList52.remove(size);
-                                                                                                        } else {
-                                                                                                            i29++;
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                        a2.w = new st3(str85, arrayList52);
-                                                                                    }
-                                                                                    ArrayList arrayList54 = j83Var.f;
-                                                                                    arrayList54.addAll(arrayList14);
-                                                                                    ur4 ur4Var = new ur4(a2);
-                                                                                    cu5 cu5Var = j83Var.b;
-                                                                                    k7a k7aVar3 = j83Var.c;
-                                                                                    ArrayList arrayList55 = j83Var.g;
-                                                                                    ArrayList arrayList56 = j83Var.h;
-                                                                                    if (k7aVar3 instanceof j7a) {
-                                                                                        yj9Var = new zj9(ur4Var, cu5Var, (j7a) k7aVar3, arrayList54, arrayList55, arrayList56);
-                                                                                    } else {
-                                                                                        if (!(k7aVar3 instanceof f7a)) {
-                                                                                            jh6.j("segmentBase must be of type SingleSegmentBase or MultiSegmentBase");
-                                                                                            return null;
-                                                                                        }
-                                                                                        yj9Var = new yj9(ur4Var, cu5Var, (f7a) k7aVar3, arrayList54, arrayList55, arrayList56);
-                                                                                    }
-                                                                                    arrayList50.add(yj9Var);
-                                                                                    i26 = i12 + 1;
-                                                                                    str74 = str48;
-                                                                                    i25 = i13;
-                                                                                    str24 = str49;
-                                                                                    j15 = j42;
-                                                                                    j10 = j43;
-                                                                                }
-                                                                                str4 = str24;
-                                                                                i3 = 1;
-                                                                                arrayList6.add(new ha(parseLong4, i25, arrayList50, arrayList12, arrayList47, arrayList13));
-                                                                                str6 = str64;
-                                                                                j9 = j15;
-                                                                                j6 = -9223372036854775807L;
-                                                                            }
-                                                                        } else {
-                                                                            ArrayList arrayList57 = arrayList46;
-                                                                            arrayList11 = arrayList41;
-                                                                            String str87 = str53;
-                                                                            arrayList12 = arrayList40;
-                                                                            if (xcf.c(xmlPullParser, "Representation")) {
-                                                                                if (arrayList9.isEmpty()) {
-                                                                                    str27 = "Representation";
-                                                                                    arrayList15 = arrayList8;
-                                                                                } else {
-                                                                                    str27 = "Representation";
-                                                                                    arrayList15 = arrayList9;
-                                                                                }
-                                                                                String str88 = str79;
-                                                                                String str89 = "SupplementalProperty";
-                                                                                String attributeValue24 = xmlPullParser.getAttributeValue(null, str63);
-                                                                                str15 = attributeValue15;
-                                                                                String attributeValue25 = xmlPullParser.getAttributeValue(null, "bandwidth");
-                                                                                int parseInt7 = attributeValue25 == null ? -1 : Integer.parseInt(attributeValue25);
-                                                                                String attributeValue26 = xmlPullParser.getAttributeValue(null, str69);
-                                                                                String str90 = str78;
-                                                                                str21 = str69;
-                                                                                String str91 = attributeValue26 == null ? attributeValue14 : attributeValue26;
-                                                                                String attributeValue27 = xmlPullParser.getAttributeValue(null, str90);
-                                                                                String str92 = str80;
-                                                                                str20 = str90;
-                                                                                String str93 = attributeValue27 == null ? str15 : attributeValue27;
-                                                                                String attributeValue28 = xmlPullParser.getAttributeValue(null, str92);
-                                                                                String str94 = str77;
-                                                                                str19 = str92;
-                                                                                String str95 = attributeValue28 == null ? attributeValue16 : attributeValue28;
-                                                                                String attributeValue29 = xmlPullParser.getAttributeValue(null, str94);
-                                                                                String str96 = str76;
-                                                                                str18 = str94;
-                                                                                String str97 = attributeValue29 == null ? attributeValue17 : attributeValue29;
-                                                                                String attributeValue30 = xmlPullParser.getAttributeValue(null, str96);
-                                                                                if (attributeValue30 == null) {
-                                                                                    String str98 = str75;
-                                                                                    str28 = str96;
-                                                                                    str29 = str98;
-                                                                                    parseInt = parseInt4;
-                                                                                } else {
-                                                                                    String str99 = str75;
-                                                                                    str28 = str96;
-                                                                                    str29 = str99;
-                                                                                    parseInt = Integer.parseInt(attributeValue30);
-                                                                                }
-                                                                                String attributeValue31 = xmlPullParser.getAttributeValue(null, str29);
-                                                                                if (attributeValue31 == null) {
-                                                                                    float f8 = f6;
-                                                                                    str30 = str29;
-                                                                                    f2 = f8;
-                                                                                    parseInt2 = parseInt5;
-                                                                                } else {
-                                                                                    float f9 = f6;
-                                                                                    str30 = str29;
-                                                                                    f2 = f9;
-                                                                                    parseInt2 = Integer.parseInt(attributeValue31);
-                                                                                }
-                                                                                String str100 = "InbandEventStream";
-                                                                                float j44 = j(xmlPullParser, f2);
-                                                                                String str101 = str73;
-                                                                                String attributeValue32 = xmlPullParser.getAttributeValue(null, str101);
-                                                                                int parseInt8 = attributeValue32 == null ? parseInt6 : Integer.parseInt(attributeValue32);
-                                                                                str73 = str101;
-                                                                                ArrayList arrayList58 = new ArrayList();
-                                                                                ArrayList arrayList59 = new ArrayList();
-                                                                                ArrayList arrayList60 = new ArrayList(arrayList48);
-                                                                                ArrayList arrayList61 = new ArrayList(arrayList57);
-                                                                                ArrayList arrayList62 = new ArrayList();
-                                                                                ArrayList arrayList63 = arrayList48;
-                                                                                arrayList13 = arrayList57;
-                                                                                String str102 = str63;
-                                                                                int i30 = i25;
-                                                                                long j45 = j41;
-                                                                                int i31 = i2;
-                                                                                k7a k7aVar4 = k7aVar2;
-                                                                                long j46 = j40;
-                                                                                int i32 = i24;
-                                                                                String str103 = null;
-                                                                                while (true) {
-                                                                                    xmlPullParser.next();
-                                                                                    if (xcf.c(xmlPullParser, str52)) {
-                                                                                        if (i31 == 0) {
-                                                                                            j45 = d(xmlPullParser, j45);
-                                                                                            i31 = i3;
-                                                                                        }
-                                                                                        f3 = f2;
-                                                                                        arrayList62.addAll(e(xmlPullParser, arrayList15, z));
-                                                                                    } else {
-                                                                                        f3 = f2;
-                                                                                        if (xcf.c(xmlPullParser, str82)) {
-                                                                                            i32 = c(xmlPullParser, str93);
-                                                                                        } else {
-                                                                                            String str104 = str72;
-                                                                                            if (xcf.c(xmlPullParser, str104)) {
-                                                                                                str72 = str104;
-                                                                                                k7aVar4 = o(xmlPullParser, (j7a) k7aVar4);
-                                                                                            } else {
-                                                                                                String str105 = str71;
-                                                                                                if (xcf.c(xmlPullParser, str105)) {
-                                                                                                    str32 = str82;
-                                                                                                    str3 = str52;
-                                                                                                    long d3 = d(xmlPullParser, j46);
-                                                                                                    str31 = str105;
-                                                                                                    i5 = parseInt8;
-                                                                                                    i6 = parseInt7;
-                                                                                                    j14 = j41;
-                                                                                                    long j47 = i21;
-                                                                                                    str2 = str70;
-                                                                                                    arrayList7 = arrayList36;
-                                                                                                    long j48 = j37;
-                                                                                                    long j49 = j38;
-                                                                                                    str33 = str104;
-                                                                                                    str17 = str28;
-                                                                                                    arrayList16 = arrayList44;
-                                                                                                    str34 = str88;
-                                                                                                    i7 = i30;
-                                                                                                    str5 = str102;
-                                                                                                    str36 = str93;
-                                                                                                    arrayList17 = arrayList62;
-                                                                                                    str75 = str30;
-                                                                                                    str35 = str84;
-                                                                                                    str37 = str83;
-                                                                                                    arrayList47 = arrayList63;
-                                                                                                    f6 = f3;
-                                                                                                    k7aVar4 = p(xmlPullParser, (g7a) k7aVar4, j48, j47, j45, d3, j49);
-                                                                                                    j17 = j47;
-                                                                                                    j19 = d3;
-                                                                                                    j18 = j45;
-                                                                                                    str41 = str27;
-                                                                                                    str40 = str89;
-                                                                                                    str38 = str100;
-                                                                                                    str42 = str103;
-                                                                                                    arrayList20 = arrayList60;
-                                                                                                    j20 = j48;
-                                                                                                    arrayList18 = arrayList15;
-                                                                                                    str16 = str68;
-                                                                                                    arrayList21 = arrayList61;
-                                                                                                    i8 = i32;
-                                                                                                    z2 = z;
-                                                                                                    j7 = j49;
-                                                                                                    arrayList19 = arrayList58;
-                                                                                                } else {
-                                                                                                    str31 = str105;
-                                                                                                    i5 = parseInt8;
-                                                                                                    i6 = parseInt7;
-                                                                                                    str32 = str82;
-                                                                                                    str3 = str52;
-                                                                                                    j14 = j41;
-                                                                                                    str2 = str70;
-                                                                                                    long j50 = j37;
-                                                                                                    long j51 = j38;
-                                                                                                    str33 = str104;
-                                                                                                    arrayList16 = arrayList44;
-                                                                                                    str34 = str88;
-                                                                                                    i7 = i30;
-                                                                                                    str5 = str102;
-                                                                                                    long j52 = j45;
-                                                                                                    arrayList17 = arrayList62;
-                                                                                                    j17 = i21;
-                                                                                                    String str106 = str68;
-                                                                                                    arrayList7 = arrayList36;
-                                                                                                    str17 = str28;
-                                                                                                    str35 = str84;
-                                                                                                    arrayList47 = arrayList63;
-                                                                                                    str36 = str93;
-                                                                                                    str75 = str30;
-                                                                                                    str37 = str83;
-                                                                                                    f6 = f3;
-                                                                                                    if (xcf.c(xmlPullParser, str106)) {
-                                                                                                        long d4 = d(xmlPullParser, j46);
-                                                                                                        ArrayList arrayList64 = arrayList15;
-                                                                                                        str16 = str106;
-                                                                                                        j18 = j52;
-                                                                                                        arrayList18 = arrayList64;
-                                                                                                        z2 = z;
-                                                                                                        j7 = j51;
-                                                                                                        k7aVar4 = q(xmlPullParser, (h7a) k7aVar4, arrayList13, j50, j17, j18, d4, j7);
-                                                                                                        j19 = d4;
-                                                                                                        str41 = str27;
-                                                                                                        str40 = str89;
-                                                                                                        str38 = str100;
-                                                                                                        str42 = str103;
-                                                                                                        arrayList19 = arrayList58;
-                                                                                                    } else {
-                                                                                                        ArrayList arrayList65 = arrayList15;
-                                                                                                        str16 = str106;
-                                                                                                        j18 = j52;
-                                                                                                        arrayList18 = arrayList65;
-                                                                                                        z2 = z;
-                                                                                                        j7 = j51;
-                                                                                                        if (xcf.c(xmlPullParser, str37)) {
-                                                                                                            Pair f10 = f(xmlPullParser);
-                                                                                                            Object obj3 = f10.first;
-                                                                                                            if (obj3 != null) {
-                                                                                                                str103 = (String) obj3;
-                                                                                                            }
-                                                                                                            Object obj4 = f10.second;
-                                                                                                            if (obj4 != null) {
-                                                                                                                arrayList19 = arrayList58;
-                                                                                                                arrayList19.add((rt3) obj4);
-                                                                                                            } else {
-                                                                                                                arrayList19 = arrayList58;
-                                                                                                            }
-                                                                                                            j19 = j46;
-                                                                                                            str41 = str27;
-                                                                                                            str40 = str89;
-                                                                                                            str38 = str100;
-                                                                                                            str42 = str103;
-                                                                                                        } else {
-                                                                                                            str38 = str100;
-                                                                                                            arrayList19 = arrayList58;
-                                                                                                            j19 = j46;
-                                                                                                            if (xcf.c(xmlPullParser, str38)) {
-                                                                                                                arrayList59.add(h(xmlPullParser, str38));
-                                                                                                                str39 = str89;
-                                                                                                                arrayList20 = arrayList60;
-                                                                                                            } else {
-                                                                                                                ArrayList arrayList66 = arrayList59;
-                                                                                                                if (xcf.c(xmlPullParser, str35)) {
-                                                                                                                    arrayList59 = arrayList66;
-                                                                                                                    arrayList20 = arrayList60;
-                                                                                                                    arrayList20.add(h(xmlPullParser, str35));
-                                                                                                                    str39 = str89;
-                                                                                                                } else {
-                                                                                                                    arrayList59 = arrayList66;
-                                                                                                                    str39 = str89;
-                                                                                                                    arrayList20 = arrayList60;
-                                                                                                                    j20 = j50;
-                                                                                                                    if (xcf.c(xmlPullParser, str39)) {
-                                                                                                                        arrayList21 = arrayList61;
-                                                                                                                        arrayList21.add(h(xmlPullParser, str39));
-                                                                                                                    } else {
-                                                                                                                        arrayList21 = arrayList61;
-                                                                                                                        b(xmlPullParser);
-                                                                                                                    }
-                                                                                                                    str40 = str39;
-                                                                                                                    str41 = str27;
-                                                                                                                    str42 = str103;
-                                                                                                                    i8 = i32;
-                                                                                                                }
-                                                                                                            }
-                                                                                                            j20 = j50;
-                                                                                                            arrayList21 = arrayList61;
-                                                                                                            str40 = str39;
-                                                                                                            str41 = str27;
-                                                                                                            str42 = str103;
-                                                                                                            i8 = i32;
-                                                                                                        }
-                                                                                                    }
-                                                                                                    arrayList20 = arrayList60;
-                                                                                                    j20 = j50;
-                                                                                                    arrayList21 = arrayList61;
-                                                                                                    i8 = i32;
-                                                                                                }
-                                                                                                if (xcf.b(xmlPullParser, str41)) {
-                                                                                                    arrayList60 = arrayList20;
-                                                                                                    arrayList61 = arrayList21;
-                                                                                                    arrayList58 = arrayList19;
-                                                                                                    String str107 = str95;
-                                                                                                    long j53 = j17;
-                                                                                                    str27 = str41;
-                                                                                                    i32 = i8;
-                                                                                                    j45 = j18;
-                                                                                                    str100 = str38;
-                                                                                                    str83 = str37;
-                                                                                                    str93 = str36;
-                                                                                                    j46 = j19;
-                                                                                                    str52 = str3;
-                                                                                                    f2 = f6;
-                                                                                                    str30 = str75;
-                                                                                                    str103 = str42;
-                                                                                                    str82 = str32;
-                                                                                                    i30 = i7;
-                                                                                                    arrayList44 = arrayList16;
-                                                                                                    parseInt7 = i6;
-                                                                                                    str71 = str31;
-                                                                                                    str102 = str5;
-                                                                                                    i3 = 1;
-                                                                                                    j38 = j7;
-                                                                                                    j41 = j14;
-                                                                                                    z = z2;
-                                                                                                    str28 = str17;
-                                                                                                    arrayList63 = arrayList47;
-                                                                                                    str84 = str35;
-                                                                                                    str68 = str16;
-                                                                                                    arrayList36 = arrayList7;
-                                                                                                    arrayList62 = arrayList17;
-                                                                                                    arrayList15 = arrayList18;
-                                                                                                    i21 = j53;
-                                                                                                    str70 = str2;
-                                                                                                    str95 = str107;
-                                                                                                    str97 = str97;
-                                                                                                    parseInt8 = i5;
-                                                                                                    str72 = str33;
-                                                                                                    str89 = str40;
-                                                                                                    j37 = j20;
-                                                                                                    str88 = str34;
-                                                                                                } else if (gm7.i(str91)) {
-                                                                                                    if (str36 != null) {
-                                                                                                        String[] e0 = wkc.e0(str36);
-                                                                                                        int length2 = e0.length;
-                                                                                                        for (int i33 = i2; i33 < length2; i33++) {
-                                                                                                            d2 = gm7.d(e0[i33]);
-                                                                                                            if (d2 != null && gm7.i(d2)) {
-                                                                                                                str43 = d2;
-                                                                                                                str44 = str91;
-                                                                                                                if ("audio/eac3".equals(str43)) {
-                                                                                                                    int i34 = i2;
-                                                                                                                    while (i34 < arrayList21.size()) {
-                                                                                                                        dh3 dh3Var = (dh3) arrayList21.get(i34);
-                                                                                                                        int i35 = i34;
-                                                                                                                        String str108 = dh3Var.a;
-                                                                                                                        String str109 = dh3Var.b;
-                                                                                                                        arrayList22 = arrayList21;
-                                                                                                                        if (("tag:dolby.com,2018:dash:EC3_ExtensionType:2018".equals(str108) && "JOC".equals(str109)) || ("tag:dolby.com,2014:dash:DolbyDigitalPlusExtensionType:2014".equals(str108) && "ec+3".equals(str109))) {
-                                                                                                                            str43 = "audio/eac3-joc";
-                                                                                                                            if ("audio/eac3-joc".equals(str43)) {
-                                                                                                                                str45 = "ec+3";
-                                                                                                                                str46 = str95;
-                                                                                                                                if (gm7.j(str45, str46)) {
-                                                                                                                                    bo2Var = null;
-                                                                                                                                } else {
-                                                                                                                                    bo2 x = wkc.x(str45, str46, str97);
-                                                                                                                                    String str110 = str46 != null ? str46 : str45;
-                                                                                                                                    bo2Var = x;
-                                                                                                                                    str43 = "video/dolby-vision";
-                                                                                                                                    str45 = str110;
-                                                                                                                                }
-                                                                                                                                i9 = i2;
-                                                                                                                                int i36 = i9;
-                                                                                                                                while (true) {
-                                                                                                                                    j21 = j17;
-                                                                                                                                    if (i9 >= arrayList11.size()) {
-                                                                                                                                        ArrayList arrayList67 = arrayList11;
-                                                                                                                                        dh3 dh3Var2 = (dh3) arrayList67.get(i9);
-                                                                                                                                        String str111 = str44;
-                                                                                                                                        if (t0e.a("urn:mpeg:dash:role:2011", dh3Var2.a)) {
-                                                                                                                                            String str112 = dh3Var2.b;
-                                                                                                                                            i36 |= (str112 == null || !(str112.equals("forced_subtitle") || str112.equals("forced-subtitle"))) ? i2 : 2;
-                                                                                                                                        }
-                                                                                                                                        i9++;
-                                                                                                                                        arrayList11 = arrayList67;
-                                                                                                                                        str44 = str111;
-                                                                                                                                        j17 = j21;
-                                                                                                                                    } else {
-                                                                                                                                        String str113 = str44;
-                                                                                                                                        int i37 = i2;
-                                                                                                                                        int i38 = i37;
-                                                                                                                                        while (true) {
-                                                                                                                                            ArrayList arrayList68 = arrayList11;
-                                                                                                                                            if (i37 < arrayList68.size()) {
-                                                                                                                                                dh3 dh3Var3 = (dh3) arrayList68.get(i37);
-                                                                                                                                                arrayList11 = arrayList68;
-                                                                                                                                                if (t0e.a("urn:mpeg:dash:role:2011", dh3Var3.a)) {
-                                                                                                                                                    i38 |= m(dh3Var3.b);
-                                                                                                                                                }
-                                                                                                                                                i37++;
-                                                                                                                                            } else {
-                                                                                                                                                arrayList11 = arrayList68;
-                                                                                                                                                int i39 = i2;
-                                                                                                                                                int i40 = i39;
-                                                                                                                                                while (i39 < arrayList12.size()) {
-                                                                                                                                                    ArrayList arrayList69 = arrayList12;
-                                                                                                                                                    int i41 = i39;
-                                                                                                                                                    dh3 dh3Var4 = (dh3) arrayList69.get(i39);
-                                                                                                                                                    int i42 = i40;
-                                                                                                                                                    String str114 = dh3Var4.a;
-                                                                                                                                                    int i43 = i38;
-                                                                                                                                                    String str115 = dh3Var4.b;
-                                                                                                                                                    if (t0e.a("urn:mpeg:dash:role:2011", str114)) {
-                                                                                                                                                        i10 = m(str115);
-                                                                                                                                                    } else if (t0e.a("urn:tva:metadata:cs:AudioPurposeCS:2007", dh3Var4.a)) {
-                                                                                                                                                        if (str115 != null) {
-                                                                                                                                                            switch (str115.hashCode()) {
-                                                                                                                                                                case 49:
-                                                                                                                                                                    if (str115.equals("1")) {
-                                                                                                                                                                        i11 = i2;
-                                                                                                                                                                        break;
-                                                                                                                                                                    }
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                                case 50:
-                                                                                                                                                                    if (str115.equals("2")) {
-                                                                                                                                                                        i11 = i3;
-                                                                                                                                                                        break;
-                                                                                                                                                                    }
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                                case dv7.n0 /* 51 */:
-                                                                                                                                                                    if (str115.equals("3")) {
-                                                                                                                                                                        i11 = 2;
-                                                                                                                                                                        break;
-                                                                                                                                                                    }
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                                case dv7.o0 /* 52 */:
-                                                                                                                                                                    if (str115.equals("4")) {
-                                                                                                                                                                        i11 = 3;
-                                                                                                                                                                        break;
-                                                                                                                                                                    }
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                                case dv7.p0 /* 53 */:
-                                                                                                                                                                default:
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                                case dv7.q0 /* 54 */:
-                                                                                                                                                                    if (str115.equals("6")) {
-                                                                                                                                                                        i11 = 4;
-                                                                                                                                                                        break;
-                                                                                                                                                                    }
-                                                                                                                                                                    i11 = -1;
-                                                                                                                                                                    break;
-                                                                                                                                                            }
-                                                                                                                                                            switch (i11) {
-                                                                                                                                                                case 0:
-                                                                                                                                                                    i10 = 512;
-                                                                                                                                                                    break;
-                                                                                                                                                                case 1:
-                                                                                                                                                                    i10 = 2048;
-                                                                                                                                                                    break;
-                                                                                                                                                                case 2:
-                                                                                                                                                                    i10 = 4;
-                                                                                                                                                                    break;
-                                                                                                                                                                case 3:
-                                                                                                                                                                    i10 = 8;
-                                                                                                                                                                    break;
-                                                                                                                                                                case 4:
-                                                                                                                                                                    i10 = i3;
-                                                                                                                                                                    break;
-                                                                                                                                                            }
-                                                                                                                                                        }
-                                                                                                                                                        i10 = i2;
-                                                                                                                                                    } else {
-                                                                                                                                                        i40 = i42;
-                                                                                                                                                        i39 = i41 + 1;
-                                                                                                                                                        arrayList12 = arrayList69;
-                                                                                                                                                        i38 = i43;
-                                                                                                                                                    }
-                                                                                                                                                    i40 = i42 | i10;
-                                                                                                                                                    i39 = i41 + 1;
-                                                                                                                                                    arrayList12 = arrayList69;
-                                                                                                                                                    i38 = i43;
-                                                                                                                                                }
-                                                                                                                                                ArrayList arrayList70 = arrayList12;
-                                                                                                                                                int n = i38 | i40 | n(arrayList20) | n(arrayList22);
-                                                                                                                                                int i44 = i2;
-                                                                                                                                                while (true) {
-                                                                                                                                                    if (i44 < arrayList20.size()) {
-                                                                                                                                                        dh3 dh3Var5 = (dh3) arrayList20.get(i44);
-                                                                                                                                                        arrayList23 = arrayList20;
-                                                                                                                                                        if ((t0e.a("http://dashif.org/thumbnail_tile", dh3Var5.a) || t0e.a("http://dashif.org/guidelines/thumbnail_tile", dh3Var5.a)) && (str47 = dh3Var5.b) != null) {
-                                                                                                                                                            String str116 = wkc.a;
-                                                                                                                                                            String[] split = str47.split("x", -1);
-                                                                                                                                                            if (split.length == 2) {
-                                                                                                                                                                try {
-                                                                                                                                                                    pair = Pair.create(Integer.valueOf(Integer.parseInt(split[i2])), Integer.valueOf(Integer.parseInt(split[i3])));
-                                                                                                                                                                } catch (NumberFormatException unused) {
-                                                                                                                                                                    continue;
-                                                                                                                                                                }
-                                                                                                                                                            } else {
-                                                                                                                                                                continue;
-                                                                                                                                                            }
-                                                                                                                                                        }
-                                                                                                                                                        i44++;
-                                                                                                                                                        arrayList20 = arrayList23;
-                                                                                                                                                    } else {
-                                                                                                                                                        arrayList23 = arrayList20;
-                                                                                                                                                        pair = null;
-                                                                                                                                                    }
-                                                                                                                                                }
-                                                                                                                                                tr4 tr4Var = new tr4();
-                                                                                                                                                tr4Var.a = attributeValue24;
-                                                                                                                                                tr4Var.r = gm7.n(str113);
-                                                                                                                                                tr4Var.s = gm7.n(str43);
-                                                                                                                                                tr4Var.k = str45;
-                                                                                                                                                tr4Var.j = i6;
-                                                                                                                                                tr4Var.e = i36;
-                                                                                                                                                tr4Var.f = n;
-                                                                                                                                                tr4Var.K = bo2Var;
-                                                                                                                                                String str117 = str34;
-                                                                                                                                                tr4Var.d = str117;
-                                                                                                                                                tr4Var.U = pair != null ? ((Integer) pair.first).intValue() : -1;
-                                                                                                                                                tr4Var.V = pair != null ? ((Integer) pair.second).intValue() : -1;
-                                                                                                                                                if (gm7.m(str43)) {
-                                                                                                                                                    tr4Var.z = parseInt;
-                                                                                                                                                    tr4Var.A = parseInt2;
-                                                                                                                                                    tr4Var.a(j44);
-                                                                                                                                                } else {
-                                                                                                                                                    int i45 = parseInt;
-                                                                                                                                                    int i46 = parseInt2;
-                                                                                                                                                    if (gm7.i(str43)) {
-                                                                                                                                                        tr4Var.M = i8;
-                                                                                                                                                        tr4Var.O = i5;
-                                                                                                                                                    } else if (gm7.l(str43)) {
-                                                                                                                                                        if ("application/cea-608".equals(str43)) {
-                                                                                                                                                            int i47 = i2;
-                                                                                                                                                            while (i47 < arrayList70.size()) {
-                                                                                                                                                                dh3 dh3Var6 = (dh3) arrayList70.get(i47);
-                                                                                                                                                                String str118 = dh3Var6.a;
-                                                                                                                                                                String str119 = dh3Var6.b;
-                                                                                                                                                                if ("urn:scte:dash:cc:cea-608:2015".equals(str118) && str119 != null) {
-                                                                                                                                                                    Matcher matcher = c.matcher(str119);
-                                                                                                                                                                    if (matcher.matches()) {
-                                                                                                                                                                        parseInt3 = Integer.parseInt(matcher.group(i3));
-                                                                                                                                                                        tr4Var.S = parseInt3;
-                                                                                                                                                                    } else {
-                                                                                                                                                                        ood.f("MpdParser", "Unable to parse CEA-608 channel number from: ".concat(str119));
-                                                                                                                                                                    }
-                                                                                                                                                                }
-                                                                                                                                                                i47++;
-                                                                                                                                                                i3 = 1;
-                                                                                                                                                            }
-                                                                                                                                                            parseInt3 = -1;
-                                                                                                                                                            tr4Var.S = parseInt3;
-                                                                                                                                                        } else {
-                                                                                                                                                            if ("application/cea-708".equals(str43)) {
-                                                                                                                                                                for (int i48 = i2; i48 < arrayList70.size(); i48++) {
-                                                                                                                                                                    dh3 dh3Var7 = (dh3) arrayList70.get(i48);
-                                                                                                                                                                    String str120 = dh3Var7.a;
-                                                                                                                                                                    String str121 = dh3Var7.b;
-                                                                                                                                                                    if ("urn:scte:dash:cc:cea-708:2015".equals(str120) && str121 != null) {
-                                                                                                                                                                        Matcher matcher2 = d.matcher(str121);
-                                                                                                                                                                        if (matcher2.matches()) {
-                                                                                                                                                                            parseInt3 = Integer.parseInt(matcher2.group(1));
-                                                                                                                                                                            tr4Var.S = parseInt3;
-                                                                                                                                                                        } else {
-                                                                                                                                                                            ood.f("MpdParser", "Unable to parse CEA-708 service block number from: ".concat(str121));
-                                                                                                                                                                        }
-                                                                                                                                                                    }
-                                                                                                                                                                }
-                                                                                                                                                            }
-                                                                                                                                                            parseInt3 = -1;
-                                                                                                                                                            tr4Var.S = parseInt3;
-                                                                                                                                                        }
-                                                                                                                                                    } else if (gm7.k(str43)) {
-                                                                                                                                                        tr4Var.z = i45;
-                                                                                                                                                        tr4Var.A = i46;
-                                                                                                                                                    }
-                                                                                                                                                }
-                                                                                                                                                ur4 ur4Var2 = new ur4(tr4Var);
-                                                                                                                                                k7a j7aVar = k7aVar4 != null ? k7aVar4 : new j7a(null, 1L, 0L, 0L, 0L);
-                                                                                                                                                String str122 = ur4Var2.s;
-                                                                                                                                                if (str122 != null && gm7.l(str122) && j7aVar.c != 0) {
-                                                                                                                                                    j7aVar = j7aVar.a();
-                                                                                                                                                }
-                                                                                                                                                j83 j83Var2 = new j83(ur4Var2, !arrayList17.isEmpty() ? arrayList17 : arrayList18, j7aVar, str42, arrayList19, arrayList59, arrayList23, arrayList22);
-                                                                                                                                                i25 = gm7.h(ur4Var2.t);
-                                                                                                                                                int i49 = i7;
-                                                                                                                                                if (i49 != -1) {
-                                                                                                                                                    if (i25 != -1) {
-                                                                                                                                                        p5f.p(i49 == i25 ? 1 : i2);
-                                                                                                                                                    }
-                                                                                                                                                    i25 = i49;
-                                                                                                                                                }
-                                                                                                                                                ArrayList arrayList71 = arrayList16;
-                                                                                                                                                arrayList71.add(j83Var2);
-                                                                                                                                                arrayList44 = arrayList71;
-                                                                                                                                                str14 = str117;
-                                                                                                                                                arrayList12 = arrayList70;
-                                                                                                                                                str26 = str67;
-                                                                                                                                                arrayList14 = arrayList39;
-                                                                                                                                                str24 = str87;
-                                                                                                                                                j15 = j20;
-                                                                                                                                                j10 = j21;
-                                                                                                                                                str22 = str31;
-                                                                                                                                                str23 = str33;
-                                                                                                                                            }
-                                                                                                                                        }
-                                                                                                                                    }
-                                                                                                                                }
-                                                                                                                            }
-                                                                                                                        } else {
-                                                                                                                            i34 = i35 + 1;
-                                                                                                                            arrayList21 = arrayList22;
-                                                                                                                        }
-                                                                                                                    }
-                                                                                                                    arrayList22 = arrayList21;
-                                                                                                                    str43 = "audio/eac3";
-                                                                                                                    if ("audio/eac3-joc".equals(str43)) {
-                                                                                                                    }
-                                                                                                                } else {
-                                                                                                                    arrayList22 = arrayList21;
-                                                                                                                }
-                                                                                                                str45 = str36;
-                                                                                                                str46 = str95;
-                                                                                                                if (gm7.j(str45, str46)) {
-                                                                                                                }
-                                                                                                                i9 = i2;
-                                                                                                                int i362 = i9;
-                                                                                                                while (true) {
-                                                                                                                    j21 = j17;
-                                                                                                                    if (i9 >= arrayList11.size()) {
-                                                                                                                    }
-                                                                                                                    i9++;
-                                                                                                                    arrayList11 = arrayList67;
-                                                                                                                    str44 = str111;
-                                                                                                                    j17 = j21;
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    }
-                                                                                                    d2 = null;
-                                                                                                    str43 = d2;
-                                                                                                    str44 = str91;
-                                                                                                    if ("audio/eac3".equals(str43)) {
-                                                                                                    }
-                                                                                                    str45 = str36;
-                                                                                                    str46 = str95;
-                                                                                                    if (gm7.j(str45, str46)) {
-                                                                                                    }
-                                                                                                    i9 = i2;
-                                                                                                    int i3622 = i9;
-                                                                                                    while (true) {
-                                                                                                        j21 = j17;
-                                                                                                        if (i9 >= arrayList11.size()) {
-                                                                                                        }
-                                                                                                        i9++;
-                                                                                                        arrayList11 = arrayList67;
-                                                                                                        str44 = str111;
-                                                                                                        j17 = j21;
-                                                                                                    }
-                                                                                                } else if (gm7.m(str91)) {
-                                                                                                    if (str36 != null) {
-                                                                                                        String[] e02 = wkc.e0(str36);
-                                                                                                        int length3 = e02.length;
-                                                                                                        for (int i50 = i2; i50 < length3; i50++) {
-                                                                                                            d2 = gm7.d(e02[i50]);
-                                                                                                            if (d2 != null && gm7.m(d2)) {
-                                                                                                                str43 = d2;
-                                                                                                                str44 = str91;
-                                                                                                                if ("audio/eac3".equals(str43)) {
-                                                                                                                }
-                                                                                                                str45 = str36;
-                                                                                                                str46 = str95;
-                                                                                                                if (gm7.j(str45, str46)) {
-                                                                                                                }
-                                                                                                                i9 = i2;
-                                                                                                                int i36222 = i9;
-                                                                                                                while (true) {
-                                                                                                                    j21 = j17;
-                                                                                                                    if (i9 >= arrayList11.size()) {
-                                                                                                                    }
-                                                                                                                    i9++;
-                                                                                                                    arrayList11 = arrayList67;
-                                                                                                                    str44 = str111;
-                                                                                                                    j17 = j21;
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    }
-                                                                                                    d2 = null;
-                                                                                                    str43 = d2;
-                                                                                                    str44 = str91;
-                                                                                                    if ("audio/eac3".equals(str43)) {
-                                                                                                    }
-                                                                                                    str45 = str36;
-                                                                                                    str46 = str95;
-                                                                                                    if (gm7.j(str45, str46)) {
-                                                                                                    }
-                                                                                                    i9 = i2;
-                                                                                                    int i362222 = i9;
-                                                                                                    while (true) {
-                                                                                                        j21 = j17;
-                                                                                                        if (i9 >= arrayList11.size()) {
-                                                                                                        }
-                                                                                                        i9++;
-                                                                                                        arrayList11 = arrayList67;
-                                                                                                        str44 = str111;
-                                                                                                        j17 = j21;
-                                                                                                    }
-                                                                                                } else {
-                                                                                                    if (gm7.l(str91) || gm7.k(str91)) {
-                                                                                                        str43 = str91;
-                                                                                                        str44 = str43;
-                                                                                                    } else {
-                                                                                                        str44 = str91;
-                                                                                                        if ("application/mp4".equals(str44)) {
-                                                                                                            str43 = gm7.d(str36);
-                                                                                                            if ("text/vtt".equals(str43)) {
-                                                                                                                str43 = "application/x-mp4-vtt";
-                                                                                                            }
-                                                                                                        } else {
-                                                                                                            str43 = null;
-                                                                                                        }
-                                                                                                    }
-                                                                                                    if ("audio/eac3".equals(str43)) {
-                                                                                                    }
-                                                                                                    str45 = str36;
-                                                                                                    str46 = str95;
-                                                                                                    if (gm7.j(str45, str46)) {
-                                                                                                    }
-                                                                                                    i9 = i2;
-                                                                                                    int i3622222 = i9;
-                                                                                                    while (true) {
-                                                                                                        j21 = j17;
-                                                                                                        if (i9 >= arrayList11.size()) {
-                                                                                                        }
-                                                                                                        i9++;
-                                                                                                        arrayList11 = arrayList67;
-                                                                                                        str44 = str111;
-                                                                                                        j17 = j21;
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    i5 = parseInt8;
-                                                                                    i6 = parseInt7;
-                                                                                    str32 = str82;
-                                                                                    j14 = j41;
-                                                                                    str2 = str70;
-                                                                                    str31 = str71;
-                                                                                    str33 = str72;
-                                                                                    arrayList16 = arrayList44;
-                                                                                    str34 = str88;
-                                                                                    i7 = i30;
-                                                                                    arrayList19 = arrayList58;
-                                                                                    arrayList21 = arrayList61;
-                                                                                    i8 = i32;
-                                                                                    str5 = str102;
-                                                                                    j18 = j45;
-                                                                                    str3 = str52;
-                                                                                    arrayList17 = arrayList62;
-                                                                                    j17 = i21;
-                                                                                    arrayList7 = arrayList36;
-                                                                                    str17 = str28;
-                                                                                    str35 = str84;
-                                                                                    str38 = str100;
-                                                                                    arrayList47 = arrayList63;
-                                                                                    str36 = str93;
-                                                                                    str75 = str30;
-                                                                                    str37 = str83;
-                                                                                    str42 = str103;
-                                                                                    f6 = f3;
-                                                                                    String str123 = str68;
-                                                                                    z2 = z;
-                                                                                    j7 = j38;
-                                                                                    j19 = j46;
-                                                                                    str41 = str27;
-                                                                                    arrayList20 = arrayList60;
-                                                                                    long j54 = j37;
-                                                                                    arrayList18 = arrayList15;
-                                                                                    str16 = str123;
-                                                                                    str40 = str89;
-                                                                                    j20 = j54;
-                                                                                    if (xcf.b(xmlPullParser, str41)) {
-                                                                                    }
-                                                                                }
-                                                                            } else {
-                                                                                arrayList47 = arrayList48;
-                                                                                arrayList13 = arrayList57;
-                                                                                str14 = str79;
-                                                                                str15 = attributeValue15;
-                                                                                str5 = str63;
-                                                                                int i51 = i25;
-                                                                                j14 = j41;
-                                                                                long j55 = i21;
-                                                                                str16 = str68;
-                                                                                str2 = str70;
-                                                                                arrayList7 = arrayList36;
-                                                                                long j56 = j37;
-                                                                                String str124 = str71;
-                                                                                str17 = str76;
-                                                                                str18 = str77;
-                                                                                str3 = str52;
-                                                                                z2 = z;
-                                                                                j7 = j38;
-                                                                                str19 = str80;
-                                                                                str20 = str78;
-                                                                                str21 = str69;
-                                                                                String str125 = str72;
-                                                                                if (xcf.c(xmlPullParser, str125)) {
-                                                                                    k7aVar2 = o(xmlPullParser, (j7a) k7aVar2);
-                                                                                    str23 = str125;
-                                                                                    i25 = i51;
-                                                                                    str26 = str67;
-                                                                                    arrayList14 = arrayList39;
-                                                                                    str24 = str87;
-                                                                                    j15 = j56;
-                                                                                    j10 = j55;
-                                                                                    str22 = str124;
-                                                                                } else {
-                                                                                    str22 = str124;
-                                                                                    if (xcf.c(xmlPullParser, str22)) {
-                                                                                        long d5 = d(xmlPullParser, j40);
-                                                                                        str23 = str125;
-                                                                                        i4 = i51;
-                                                                                        k7aVar2 = p(xmlPullParser, (g7a) k7aVar2, j56, j55, j14, d5, j7);
-                                                                                        j10 = j55;
-                                                                                        j15 = j56;
-                                                                                        j40 = d5;
-                                                                                        j7 = j7;
-                                                                                    } else {
-                                                                                        str23 = str125;
-                                                                                        i4 = i51;
-                                                                                        long j57 = j40;
-                                                                                        j15 = j56;
-                                                                                        j10 = j55;
-                                                                                        j7 = j7;
-                                                                                        if (xcf.c(xmlPullParser, str16)) {
-                                                                                            long d6 = d(xmlPullParser, j57);
-                                                                                            k7aVar2 = q(xmlPullParser, (h7a) k7aVar2, arrayList13, j15, j10, j14, d6, j7);
-                                                                                            j40 = d6;
-                                                                                        } else {
-                                                                                            if (xcf.c(xmlPullParser, "InbandEventStream")) {
-                                                                                                arrayList14 = arrayList39;
-                                                                                                arrayList14.add(h(xmlPullParser, "InbandEventStream"));
-                                                                                                j16 = j57;
-                                                                                                str24 = str87;
-                                                                                            } else {
-                                                                                                arrayList14 = arrayList39;
-                                                                                                j16 = j57;
-                                                                                                if (xcf.c(xmlPullParser, "Label")) {
-                                                                                                    str24 = str87;
-                                                                                                    String attributeValue33 = xmlPullParser.getAttributeValue(null, str24);
-                                                                                                    String str126 = "";
-                                                                                                    while (true) {
-                                                                                                        xmlPullParser.next();
-                                                                                                        String str127 = str126;
-                                                                                                        if (xmlPullParser.getEventType() == 4) {
-                                                                                                            str25 = xmlPullParser.getText();
-                                                                                                        } else {
-                                                                                                            b(xmlPullParser);
-                                                                                                            str25 = str127;
-                                                                                                        }
-                                                                                                        if (xcf.b(xmlPullParser, "Label")) {
-                                                                                                            arrayList37.add(new p46(attributeValue33, str25));
-                                                                                                        } else {
-                                                                                                            str126 = str25;
-                                                                                                        }
-                                                                                                    }
-                                                                                                } else {
-                                                                                                    str24 = str87;
-                                                                                                    if (xmlPullParser.getEventType() == 2) {
-                                                                                                        b(xmlPullParser);
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                            str26 = str67;
-                                                                                            j40 = j16;
-                                                                                            i25 = i4;
-                                                                                        }
-                                                                                    }
-                                                                                    str26 = str67;
-                                                                                    arrayList14 = arrayList39;
-                                                                                    str24 = str87;
-                                                                                    i25 = i4;
-                                                                                }
-                                                                            }
-                                                                            if (xcf.b(xmlPullParser, str26)) {
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                            str14 = str79;
-                                                            str15 = attributeValue15;
-                                                            str5 = str63;
-                                                            i4 = i25;
-                                                            j14 = j41;
-                                                            arrayList10 = arrayList38;
-                                                            arrayList12 = arrayList40;
-                                                            j10 = i21;
-                                                            str2 = str70;
-                                                            arrayList7 = arrayList36;
-                                                            str22 = str71;
-                                                            str23 = str72;
-                                                            arrayList14 = arrayList39;
-                                                            str17 = str76;
-                                                            str18 = str77;
-                                                            arrayList13 = arrayList46;
-                                                            arrayList11 = arrayList41;
-                                                            str3 = str52;
-                                                            str24 = str53;
-                                                            str16 = str68;
-                                                            str19 = str80;
-                                                            str20 = str78;
-                                                            str21 = str69;
-                                                            z2 = z;
-                                                            j15 = j37;
-                                                            j7 = j38;
-                                                            j16 = j40;
-                                                            str26 = str67;
-                                                            j40 = j16;
-                                                            i25 = i4;
-                                                            if (xcf.b(xmlPullParser, str26)) {
-                                                            }
-                                                        }
-                                                    }
-                                                    str14 = str79;
-                                                    str15 = attributeValue15;
-                                                    str5 = str63;
-                                                    j14 = j41;
-                                                    arrayList10 = arrayList38;
-                                                    arrayList12 = arrayList40;
-                                                    j10 = i21;
-                                                    str26 = str67;
-                                                    str2 = str70;
-                                                    arrayList7 = arrayList36;
-                                                    str22 = str71;
-                                                    str23 = str72;
-                                                    arrayList14 = arrayList39;
-                                                    str17 = str76;
-                                                    str18 = str77;
-                                                    arrayList13 = arrayList46;
-                                                    arrayList11 = arrayList41;
-                                                    str3 = str52;
-                                                    str24 = str53;
-                                                    str16 = str68;
-                                                    str19 = str80;
-                                                }
-                                                str20 = str78;
-                                                str21 = str69;
-                                                z2 = z;
-                                                j15 = j37;
-                                                j7 = j38;
-                                                if (xcf.b(xmlPullParser, str26)) {
-                                                }
-                                            }
-                                        } else {
-                                            j8 = j34;
-                                            arrayList3 = arrayList31;
-                                            str2 = str62;
-                                            String str128 = str63;
-                                            long j58 = j30;
-                                            str3 = str52;
-                                            str4 = str53;
-                                            long j59 = i21;
-                                            ArrayList arrayList72 = arrayList6;
-                                            arrayList7 = arrayList30;
-                                            z2 = z;
-                                            j7 = j;
-                                            if (xcf.c(xmlPullParser, "EventStream")) {
-                                                String str129 = str66;
-                                                String attributeValue34 = xmlPullParser.getAttributeValue(null, str129);
-                                                String str130 = attributeValue34 == null ? "" : attributeValue34;
-                                                String str131 = str64;
-                                                String attributeValue35 = xmlPullParser.getAttributeValue(null, str131);
-                                                String str132 = attributeValue35 == null ? "" : attributeValue35;
-                                                String attributeValue36 = xmlPullParser.getAttributeValue(null, "timescale");
-                                                long parseLong5 = attributeValue36 == null ? 1L : Long.parseLong(attributeValue36);
-                                                String attributeValue37 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
-                                                long parseLong6 = attributeValue37 == null ? 0L : Long.parseLong(attributeValue37);
-                                                ArrayList arrayList73 = new ArrayList();
-                                                ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream(512);
-                                                while (true) {
-                                                    xmlPullParser.next();
-                                                    if (xcf.c(xmlPullParser, "Event")) {
-                                                        str13 = str128;
-                                                        String attributeValue38 = xmlPullParser.getAttributeValue(null, str13);
-                                                        long parseLong7 = attributeValue38 == null ? 0L : Long.parseLong(attributeValue38);
-                                                        str10 = str65;
-                                                        String attributeValue39 = xmlPullParser.getAttributeValue(null, str10);
-                                                        long parseLong8 = attributeValue39 == null ? -9223372036854775807L : Long.parseLong(attributeValue39);
-                                                        String attributeValue40 = xmlPullParser.getAttributeValue(null, "presentationTime");
-                                                        long parseLong9 = attributeValue40 == null ? 0L : Long.parseLong(attributeValue40);
-                                                        String str133 = wkc.a;
-                                                        RoundingMode roundingMode = RoundingMode.DOWN;
-                                                        long b0 = wkc.b0(parseLong8, 1000L, parseLong5, roundingMode);
-                                                        long b02 = wkc.b0(parseLong9 - parseLong6, 1000000L, parseLong5, roundingMode);
-                                                        arrayList6 = arrayList72;
-                                                        j12 = parseLong5;
-                                                        str8 = str129;
-                                                        String attributeValue41 = xmlPullParser.getAttributeValue(null, "messageData");
-                                                        if (attributeValue41 == null) {
-                                                            attributeValue41 = null;
-                                                        }
-                                                        byteArrayOutputStream3.reset();
-                                                        XmlSerializer newSerializer = Xml.newSerializer();
-                                                        str9 = str131;
-                                                        newSerializer.setOutput(byteArrayOutputStream3, StandardCharsets.UTF_8.name());
-                                                        xmlPullParser.nextToken();
-                                                        while (!xcf.b(xmlPullParser, "Event")) {
-                                                            switch (xmlPullParser.getEventType()) {
-                                                                case 0:
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    newSerializer.startDocument(null, Boolean.FALSE);
-                                                                    break;
-                                                                case 1:
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    newSerializer.endDocument();
-                                                                    break;
-                                                                case 2:
-                                                                    j13 = parseLong6;
-                                                                    newSerializer.startTag(xmlPullParser.getNamespace(), xmlPullParser.getName());
-                                                                    int i52 = i2;
-                                                                    while (i52 < xmlPullParser.getAttributeCount()) {
-                                                                        newSerializer.attribute(xmlPullParser.getAttributeNamespace(i52), xmlPullParser.getAttributeName(i52), xmlPullParser.getAttributeValue(i52));
-                                                                        i52++;
-                                                                        byteArrayOutputStream3 = byteArrayOutputStream3;
-                                                                    }
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 3:
-                                                                    j13 = parseLong6;
-                                                                    newSerializer.endTag(xmlPullParser.getNamespace(), xmlPullParser.getName());
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 4:
-                                                                    newSerializer.text(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 5:
-                                                                    newSerializer.cdsect(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 6:
-                                                                    newSerializer.entityRef(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 7:
-                                                                    newSerializer.ignorableWhitespace(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 8:
-                                                                    newSerializer.processingInstruction(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 9:
-                                                                    newSerializer.comment(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                case 10:
-                                                                    newSerializer.docdecl(xmlPullParser.getText());
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                                default:
-                                                                    j13 = parseLong6;
-                                                                    byteArrayOutputStream2 = byteArrayOutputStream3;
-                                                                    break;
-                                                            }
-                                                            xmlPullParser.nextToken();
-                                                            parseLong6 = j13;
-                                                            byteArrayOutputStream3 = byteArrayOutputStream2;
-                                                        }
-                                                        j11 = parseLong6;
-                                                        byteArrayOutputStream = byteArrayOutputStream3;
-                                                        newSerializer.flush();
-                                                        byte[] byteArray = byteArrayOutputStream.toByteArray();
-                                                        Long valueOf = Long.valueOf(b02);
-                                                        if (attributeValue41 != null) {
-                                                            byteArray = attributeValue41.getBytes(StandardCharsets.UTF_8);
-                                                        }
-                                                        str11 = str130;
-                                                        str12 = str132;
-                                                        arrayList73.add(Pair.create(valueOf, new o74(str130, str132, b0, parseLong7, byteArray)));
-                                                    } else {
-                                                        arrayList6 = arrayList72;
-                                                        str8 = str129;
-                                                        str9 = str131;
-                                                        j11 = parseLong6;
-                                                        str10 = str65;
-                                                        str11 = str130;
-                                                        str12 = str132;
-                                                        j12 = parseLong5;
-                                                        str13 = str128;
-                                                        byteArrayOutputStream = byteArrayOutputStream3;
-                                                        b(xmlPullParser);
-                                                    }
-                                                    if (xcf.b(xmlPullParser, "EventStream")) {
-                                                        long[] jArr = new long[arrayList73.size()];
-                                                        o74[] o74VarArr = new o74[arrayList73.size()];
-                                                        for (int i53 = i2; i53 < arrayList73.size(); i53++) {
-                                                            Pair pair2 = (Pair) arrayList73.get(i53);
-                                                            jArr[i53] = ((Long) pair2.first).longValue();
-                                                            o74VarArr[i53] = (o74) pair2.second;
-                                                        }
-                                                        arrayList33.add(new r74(str11, str12, jArr, o74VarArr));
-                                                        str5 = str13;
-                                                        str65 = str10;
-                                                        str66 = str8;
-                                                        j9 = j58;
-                                                        j10 = j59;
-                                                        j6 = -9223372036854775807L;
-                                                        str6 = str9;
-                                                    } else {
-                                                        str131 = str9;
-                                                        str130 = str11;
-                                                        str132 = str12;
-                                                        str128 = str13;
-                                                        str65 = str10;
-                                                        str129 = str8;
-                                                        arrayList72 = arrayList6;
-                                                        parseLong6 = j11;
-                                                        byteArrayOutputStream3 = byteArrayOutputStream;
-                                                        parseLong5 = j12;
-                                                    }
-                                                }
-                                            } else {
-                                                arrayList6 = arrayList72;
-                                                String str134 = str66;
-                                                ArrayList arrayList74 = arrayList33;
-                                                if (xcf.c(xmlPullParser, "SegmentBase")) {
-                                                    k7aVar = o(xmlPullParser, null);
-                                                    arrayList33 = arrayList74;
-                                                    str5 = str128;
-                                                    str66 = str134;
-                                                    j34 = j8;
-                                                    j9 = j58;
-                                                    j10 = j59;
-                                                    str7 = str2;
-                                                    j6 = -9223372036854775807L;
-                                                    str6 = str64;
-                                                } else if (xcf.c(xmlPullParser, "SegmentList")) {
-                                                    j6 = -9223372036854775807L;
-                                                    long d7 = d(xmlPullParser, -9223372036854775807L);
-                                                    arrayList33 = arrayList74;
-                                                    str5 = str128;
-                                                    str66 = str134;
-                                                    str6 = str64;
-                                                    k7aVar = p(xmlPullParser, null, j58, j59, j8, d7, j7);
-                                                    j7 = j7;
-                                                    j10 = j59;
-                                                    j9 = j58;
-                                                    j33 = d7;
-                                                } else {
-                                                    arrayList33 = arrayList74;
-                                                    str5 = str128;
-                                                    str66 = str134;
-                                                    j9 = j58;
-                                                    j10 = j59;
-                                                    j6 = -9223372036854775807L;
-                                                    str6 = str64;
-                                                    if (xcf.c(xmlPullParser, str68)) {
-                                                        long d8 = d(xmlPullParser, -9223372036854775807L);
-                                                        au5 au5Var = cu5.b;
-                                                        k7aVar = q(xmlPullParser, null, mh9.e, j9, j10, j8, d8, j7);
-                                                        j33 = d8;
-                                                    } else if (xcf.c(xmlPullParser, "AssetIdentifier")) {
-                                                        h(xmlPullParser, "AssetIdentifier");
-                                                    } else {
-                                                        b(xmlPullParser);
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        j34 = j8;
-                                        str7 = str2;
-                                    }
-                                    if (xcf.b(xmlPullParser, str7)) {
-                                        Pair create = Pair.create(new pe8(attributeValue12, i20, arrayList6, arrayList33), Long.valueOf(j10));
-                                        pe8 pe8Var = (pe8) create.first;
-                                        if (pe8Var.b != j6) {
-                                            long longValue = ((Long) create.second).longValue();
-                                            long j60 = longValue == j6 ? j6 : longValue + pe8Var.b;
-                                            arrayList4 = arrayList27;
-                                            arrayList4.add(pe8Var);
-                                            j26 = j60;
-                                        } else {
-                                            if (!equals) {
-                                                throw c68.b("Unable to determine start of period " + arrayList27.size(), null);
-                                            }
-                                            arrayList4 = arrayList27;
-                                            i19 = i3;
-                                            j26 = j31;
-                                        }
-                                        e49Var = e49Var2;
-                                        j5Var = j5Var2;
-                                        j24 = j4;
-                                    } else {
-                                        str62 = str7;
-                                        j30 = j9;
-                                        j = j7;
-                                        str64 = str6;
-                                        arrayList34 = arrayList5;
-                                        arrayList32 = arrayList6;
-                                        z = z2;
-                                        arrayList31 = arrayList3;
-                                        str52 = str3;
-                                        str53 = str4;
-                                        long j61 = j10;
-                                        arrayList30 = arrayList7;
-                                        i21 = j61;
-                                        str63 = str5;
-                                    }
-                                }
-                            } else {
-                                arrayList3 = arrayList29;
-                                j5 = j26;
-                                z2 = z;
-                                j6 = j25;
-                                arrayList4 = arrayList27;
-                                j7 = j;
-                                b(xmlPullParser);
-                            }
-                        }
-                        e49Var = e49Var2;
-                        j5Var = j5Var2;
-                        j24 = j4;
-                        j26 = j5;
-                        if (!xcf.b(xmlPullParser, "MPD")) {
-                            if (i16 == j6) {
-                                if (j26 != j6) {
-                                    i16 = j26;
-                                } else if (!equals) {
-                                    throw c68.b("Unable to determine duration of static manifest.", null);
-                                }
-                            }
-                            if (arrayList4.isEmpty()) {
-                                throw c68.b("No periods found.", null);
-                            }
-                            return new i83(W, i16, i17, equals, j2, j7, j3, W2, e49Var, j5Var, ry6Var, arrayList4, arrayList);
-                        }
-                        arrayList27 = arrayList4;
-                        j = j7;
-                        e49Var2 = e49Var;
-                        j5Var2 = j5Var;
+                ?? r15 = z2;
+                while (true) {
+                    if (r15 >= r14.size()) {
                         i = i3;
-                        arrayList28 = arrayList2;
-                        arrayList26 = arrayList;
-                        uri2 = str;
-                        z = z2;
-                        a = arrayList3;
-                        j25 = j6;
-                        i14 = i2;
-                        str51 = null;
+                        break;
                     }
-                    j24 = j4;
+                    zh0Var = (zh0) r14.get(r15);
+                    long j2 = zh0Var.h;
+                    i = i3;
+                    if (j2 == j && zh0Var.w == -9223372036854775807L) {
+                        break;
+                    }
+                    if (j2 > j) {
+                        break;
+                    }
+                    r15++;
+                    i3 = i;
                 }
-            }
-            j7 = j;
-            if (!xcf.b(xmlPullParser, "MPD")) {
-            }
-        }
-    }
-
-    public static ua9 l(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        long j2;
-        String attributeValue = xmlPullParser.getAttributeValue(null, str);
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, str2);
-        if (attributeValue2 != null) {
-            String[] split = attributeValue2.split("-");
-            j = Long.parseLong(split[0]);
-            if (split.length == 2) {
-                j2 = (Long.parseLong(split[1]) - j) + 1;
-                return new ua9(j, j2, attributeValue);
-            }
-        } else {
-            j = 0;
-        }
-        j2 = -1;
-        return new ua9(j, j2, attributeValue);
-    }
-
-    public static int m(String str) {
-        if (str != null) {
-            switch (str) {
-                case "subtitle":
-                case "forced_subtitle":
-                case "forced-subtitle":
-                    return 128;
-                case "description":
-                    return 512;
-                case "enhanced-audio-intelligibility":
-                    return 2048;
-                case "alternate":
-                    return 2;
-                case "dub":
-                    return 16;
-                case "main":
-                    return 1;
-                case "sign":
-                    return 256;
-                case "caption":
-                    return 64;
-                case "commentary":
-                    return 8;
-                case "emergency":
-                    return 32;
-                case "supplementary":
-                    return 4;
-            }
-        }
-        return 0;
-    }
-
-    public static int n(ArrayList arrayList) {
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (t0e.a("http://dashif.org/guidelines/trickmode", ((dh3) arrayList.get(i2)).a)) {
-                i = TLObject.FLAG_14;
-            }
-        }
-        return i;
-    }
-
-    public static j7a o(XmlPullParser xmlPullParser, j7a j7aVar) {
-        long j;
-        long j2 = j7aVar != null ? j7aVar.b : 1L;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
-        if (attributeValue != null) {
-            j2 = Long.parseLong(attributeValue);
-        }
-        long j3 = j2;
-        long j4 = 0;
-        long j5 = j7aVar != null ? j7aVar.c : 0L;
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
-        if (attributeValue2 != null) {
-            j5 = Long.parseLong(attributeValue2);
-        }
-        long j6 = j5;
-        if (j7aVar != null) {
-            j = j7aVar.d;
-            j4 = j7aVar.e;
-        } else {
-            j = 0;
-        }
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "indexRange");
-        if (attributeValue3 != null) {
-            String[] split = attributeValue3.split("-");
-            j = Long.parseLong(split[0]);
-            j4 = (Long.parseLong(split[1]) - j) + 1;
-        }
-        long j7 = j4;
-        long j8 = j;
-        ua9 ua9Var = j7aVar != null ? j7aVar.a : null;
-        while (true) {
-            xmlPullParser.next();
-            if (xcf.c(xmlPullParser, "Initialization")) {
-                ua9Var = l(xmlPullParser, "sourceURL", "range");
-            } else {
-                b(xmlPullParser);
-            }
-            ua9 ua9Var2 = ua9Var;
-            if (xcf.b(xmlPullParser, "SegmentBase")) {
-                return new j7a(ua9Var2, j3, j6, j8, j7);
-            }
-            ua9Var = ua9Var2;
-        }
-    }
-
-    public static g7a p(XmlPullParser xmlPullParser, g7a g7aVar, long j, long j2, long j3, long j4, long j5) {
-        long j6 = g7aVar != null ? g7aVar.b : 1L;
-        ArrayList arrayList = null;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
-        if (attributeValue != null) {
-            j6 = Long.parseLong(attributeValue);
-        }
-        long j7 = j6;
-        long j8 = g7aVar != null ? g7aVar.c : 0L;
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
-        if (attributeValue2 != null) {
-            j8 = Long.parseLong(attributeValue2);
-        }
-        long j9 = j8;
-        long j10 = g7aVar != null ? g7aVar.e : -9223372036854775807L;
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
-        if (attributeValue3 != null) {
-            j10 = Long.parseLong(attributeValue3);
-        }
-        long j11 = j10;
-        long j12 = g7aVar != null ? g7aVar.d : 1L;
-        String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
-        if (attributeValue4 != null) {
-            j12 = Long.parseLong(attributeValue4);
-        }
-        long j13 = j12;
-        long j14 = j4 == -9223372036854775807L ? j3 : j4;
-        long j15 = j14 == Long.MAX_VALUE ? -9223372036854775807L : j14;
-        ua9 ua9Var = null;
-        ArrayList arrayList2 = null;
-        do {
-            xmlPullParser.next();
-            if (xcf.c(xmlPullParser, "Initialization")) {
-                ua9Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (xcf.c(xmlPullParser, "SegmentTimeline")) {
-                arrayList2 = r(xmlPullParser, j7, j2);
-            } else if (xcf.c(xmlPullParser, "SegmentURL")) {
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                }
-                arrayList.add(l(xmlPullParser, "media", "mediaRange"));
-            } else {
-                b(xmlPullParser);
-            }
-        } while (!xcf.b(xmlPullParser, "SegmentList"));
-        if (g7aVar != null) {
-            if (ua9Var == null) {
-                ua9Var = g7aVar.a;
-            }
-            if (arrayList2 == null) {
-                arrayList2 = g7aVar.f;
-            }
-            if (arrayList == null) {
-                arrayList = g7aVar.j;
-            }
-        }
-        return new g7a(ua9Var, j7, j9, j13, j11, arrayList2, j15, arrayList, wkc.T(j5), wkc.T(j));
-    }
-
-    public static h7a q(XmlPullParser xmlPullParser, h7a h7aVar, List list, long j, long j2, long j3, long j4, long j5) {
-        long j6;
-        long j7 = h7aVar != null ? h7aVar.b : 1L;
-        ua9 ua9Var = null;
-        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
-        if (attributeValue != null) {
-            j7 = Long.parseLong(attributeValue);
-        }
-        long j8 = j7;
-        long j9 = h7aVar != null ? h7aVar.c : 0L;
-        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
-        if (attributeValue2 != null) {
-            j9 = Long.parseLong(attributeValue2);
-        }
-        long j10 = j9;
-        long j11 = h7aVar != null ? h7aVar.e : -9223372036854775807L;
-        String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
-        if (attributeValue3 != null) {
-            j11 = Long.parseLong(attributeValue3);
-        }
-        long j12 = j11;
-        long j13 = h7aVar != null ? h7aVar.d : 1L;
-        String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
-        if (attributeValue4 != null) {
-            j13 = Long.parseLong(attributeValue4);
-        }
-        long j14 = j13;
-        int i = 0;
-        while (true) {
-            if (i >= list.size()) {
-                j6 = -1;
-                break;
-            }
-            dh3 dh3Var = (dh3) list.get(i);
-            if (t0e.a("http://dashif.org/guidelines/last-segment-number", dh3Var.a)) {
-                j6 = Long.parseLong(dh3Var.b);
-                break;
-            }
-            i++;
-        }
-        long j15 = j6;
-        long j16 = j4 == -9223372036854775807L ? j3 : j4;
-        long j17 = j16 == Long.MAX_VALUE ? -9223372036854775807L : j16;
-        kv9 s = s(xmlPullParser, "media", h7aVar != null ? h7aVar.k : null);
-        kv9 s2 = s(xmlPullParser, "initialization", h7aVar != null ? h7aVar.j : null);
-        ArrayList arrayList = null;
-        do {
-            xmlPullParser.next();
-            if (xcf.c(xmlPullParser, "Initialization")) {
-                ua9Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (xcf.c(xmlPullParser, "SegmentTimeline")) {
-                arrayList = r(xmlPullParser, j8, j2);
-            } else {
-                b(xmlPullParser);
-            }
-        } while (!xcf.b(xmlPullParser, "SegmentTemplate"));
-        if (h7aVar != null) {
-            if (ua9Var == null) {
-                ua9Var = h7aVar.a;
-            }
-            if (arrayList == null) {
-                arrayList = h7aVar.f;
-            }
-        }
-        return new h7a(ua9Var, j8, j10, j14, j15, j12, arrayList, j17, s2, s, wkc.T(j5), wkc.T(j));
-    }
-
-    public static ArrayList r(XmlPullParser xmlPullParser, long j, long j2) {
-        long j3;
-        ArrayList arrayList = new ArrayList();
-        long j4 = 0;
-        long j5 = -9223372036854775807L;
-        boolean z = false;
-        int i = 0;
-        do {
-            xmlPullParser.next();
-            if (xcf.c(xmlPullParser, "S")) {
-                String attributeValue = xmlPullParser.getAttributeValue(null, "t");
-                long parseLong = attributeValue == null ? -9223372036854775807L : Long.parseLong(attributeValue);
-                if (z) {
-                    int i2 = i;
-                    j3 = parseLong;
-                    j4 = a(arrayList, j4, j5, i2, j3);
+                zh0Var = null;
+                if (zh0Var != null) {
+                    J = m0aVar.I(zh0Var.e(0));
                 } else {
-                    j3 = parseLong;
+                    long e = uj2Var.e();
+                    J = m0aVar.J(j, e == Long.MIN_VALUE || j < e);
                 }
-                if (j3 != -9223372036854775807L) {
-                    j4 = j3;
+                if (!J || (zh0Var2 = uj2Var.M) == null) {
+                    i2 = 0;
+                } else {
+                    i2 = 0;
+                    if (zh0Var2.e(0) <= m0aVar.v()) {
+                        J = false;
+                    }
                 }
-                String attributeValue2 = xmlPullParser.getAttributeValue(null, "d");
-                j5 = attributeValue2 == null ? -9223372036854775807L : Long.parseLong(attributeValue2);
-                String attributeValue3 = xmlPullParser.getAttributeValue(null, "r");
-                i = attributeValue3 == null ? 0 : Integer.parseInt(attributeValue3);
-                z = true;
-            } else {
-                b(xmlPullParser);
-            }
-        } while (!xcf.b(xmlPullParser, "SegmentTimeline"));
-        if (z) {
-            String str = wkc.a;
-            a(arrayList, j4, j5, i, wkc.b0(j2, j, 1000L, RoundingMode.DOWN));
-        }
-        return arrayList;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x011d, code lost:
-    
-        switch(r7) {
-            case 0: goto L46;
-            case 1: goto L45;
-            case 2: goto L44;
-            default: goto L59;
-        };
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x012a, code lost:
-    
-        r14.add(3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0143, code lost:
-    
-        r1.set(r14.size() - 1, r9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0133, code lost:
-    
-        r14.add(4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x013c, code lost:
-    
-        r14.add(2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0120, code lost:
-    
-        jh6.j("Invalid template: ".concat(r12));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0129, code lost:
-    
-        return null;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static kv9 s(XmlPullParser xmlPullParser, String str, kv9 kv9Var) {
-        String str2;
-        String attributeValue = xmlPullParser.getAttributeValue(null, str);
-        if (attributeValue == null) {
-            return kv9Var;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        arrayList.add("");
-        int i = 0;
-        while (i < attributeValue.length()) {
-            int indexOf = attributeValue.indexOf("$", i);
-            char c2 = 65535;
-            if (indexOf == -1) {
-                arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + attributeValue.substring(i));
-                i = attributeValue.length();
-            } else if (indexOf != i) {
-                arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + attributeValue.substring(i, indexOf));
-                i = indexOf;
-            } else if (attributeValue.startsWith("$$", i)) {
-                arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + "$");
-                i += 2;
-            } else {
-                arrayList3.add("");
-                int i2 = i + 1;
-                int indexOf2 = attributeValue.indexOf("$", i2);
-                String substring = attributeValue.substring(i2, indexOf2);
-                if (!substring.equals("RepresentationID")) {
-                    int indexOf3 = substring.indexOf("%0");
-                    if (indexOf3 != -1) {
-                        str2 = substring.substring(indexOf3);
-                        if (!str2.endsWith("d") && !str2.endsWith("x") && !str2.endsWith("X")) {
-                            str2 = str2.concat("d");
+                if (J) {
+                    uj2Var.L = uj2Var.B(m0aVar.v(), i2);
+                    for (m0a m0aVar2 : m0aVarArr) {
+                        m0aVar2.J(j, true);
+                    }
+                } else {
+                    uj2Var.J = j;
+                    uj2Var.S = false;
+                    r14.clear();
+                    uj2Var.L = 0;
+                    if (x27Var.Y()) {
+                        m0aVar.l();
+                        for (m0a m0aVar3 : m0aVarArr) {
+                            m0aVar3.l();
                         }
-                        substring = substring.substring(0, indexOf3);
+                        x27Var.v();
                     } else {
-                        str2 = "%01d";
+                        x27Var.d = null;
+                        z = false;
+                        m0aVar.G(false);
+                        for (m0a m0aVar4 : uj2Var.E) {
+                            m0aVar4.G(false);
+                        }
                     }
-                    switch (substring.hashCode()) {
-                        case -1950496919:
-                            if (substring.equals("Number")) {
-                                c2 = 0;
-                                break;
-                            }
-                            break;
-                        case 2606829:
-                            if (substring.equals("Time")) {
-                                c2 = 1;
-                                break;
-                            }
-                            break;
-                        case 38199441:
-                            if (substring.equals("Bandwidth")) {
-                                c2 = 2;
-                                break;
-                            }
-                            break;
-                    }
-                } else {
-                    arrayList2.add(1);
                 }
-                arrayList.add("");
-                i = indexOf2 + 1;
+                z = false;
             }
+            i3 = i + 1;
+            z2 = z;
         }
-        return new kv9(arrayList, arrayList2, arrayList3, (byte) 12);
+        p74[] p74VarArr = this.J;
+        int length2 = p74VarArr.length;
+        for (?? r5 = z2; r5 < length2; r5++) {
+            p74 p74Var = p74VarArr[r5];
+            int b = nkc.b(p74Var.c, j, true);
+            p74Var.h = b;
+            p74Var.n = (p74Var.d && b == p74Var.c.length) ? j : -9223372036854775807L;
+        }
+        return j;
     }
 
-    @Override // d68
-    public final Object w(Uri uri, u93 u93Var) {
-        try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            newPullParser.setInput(u93Var, null);
-            if (newPullParser.next() == 2 && "MPD".equals(newPullParser.getName())) {
-                return k(newPullParser, uri);
+    @Override // ez6
+    public final void m(long j) {
+        for (uj2 uj2Var : this.I) {
+            m0a m0aVar = uj2Var.y;
+            if (!uj2Var.y()) {
+                int i = m0aVar.q;
+                m0aVar.k(j, true);
+                int i2 = m0aVar.q;
+                if (i2 > i) {
+                    long r = m0aVar.r();
+                    int i3 = 0;
+                    while (true) {
+                        m0a[] m0aVarArr = uj2Var.E;
+                        if (i3 >= m0aVarArr.length) {
+                            break;
+                        }
+                        m0aVarArr[i3].k(r, uj2Var.d[i3]);
+                        i3++;
+                    }
+                }
+                int min = Math.min(uj2Var.B(i2, 0), uj2Var.L);
+                if (min > 0) {
+                    nkc.Y(0, min, uj2Var.w);
+                    uj2Var.L -= min;
+                }
             }
-            throw c68.b("inputStream does not contain a valid media presentation description", null);
-        } catch (XmlPullParserException e2) {
-            if (e2.getDetail() instanceof IOException) {
-                throw ((IOException) e2.getDetail());
-            }
-            throw c68.b(null, e2);
         }
+    }
+
+    @Override // ez6
+    public final long o() {
+        if (!this.S) {
+            return -9223372036854775807L;
+        }
+        boolean z = false;
+        for (uj2 uj2Var : this.I) {
+            uj2Var.getClass();
+            try {
+                boolean z2 = uj2Var.O;
+                uj2Var.O = false;
+                z |= z2;
+            } catch (Throwable th) {
+                uj2Var.O = false;
+                throw th;
+            }
+        }
+        uj2[] uj2VarArr = this.I;
+        int length = uj2VarArr.length;
+        int i = 0;
+        while (true) {
+            if (i >= length) {
+                this.S = false;
+                for (uj2 uj2Var2 : this.I) {
+                    uj2Var2.Q = false;
+                }
+            } else {
+                if (uj2VarArr[i].z()) {
+                    break;
+                }
+                i++;
+            }
+        }
+        if (z) {
+            return this.Q;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // ez6
+    public final void p(dz6 dz6Var, long j) {
+        this.H = dz6Var;
+        dz6Var.a(this);
+    }
+
+    @Override // ez6
+    public final aac q() {
+        return this.s;
+    }
+
+    @Override // aga
+    public final boolean s(rg6 rg6Var) {
+        return this.K.s(rg6Var);
+    }
+
+    @Override // aga
+    public final long t() {
+        return this.K.t();
+    }
+
+    @Override // aga
+    public final void u(long j) {
+        int i;
+        uj2[] uj2VarArr = this.I;
+        int length = uj2VarArr.length;
+        int i2 = 0;
+        while (i2 < length) {
+            uj2 uj2Var = uj2VarArr[i2];
+            if (!uj2Var.r.Y()) {
+                long d = this.L.d(this.M);
+                m0a m0aVar = uj2Var.y;
+                g5f.p(!uj2Var.r.Y());
+                if (!uj2Var.y() && d != -9223372036854775807L && !uj2Var.w.isEmpty()) {
+                    zh0 w = uj2Var.w();
+                    long j2 = w.x;
+                    if (j2 == -9223372036854775807L) {
+                        j2 = w.n;
+                    }
+                    if (j2 > d) {
+                        long s = m0aVar.s();
+                        if (s > d) {
+                            m0aVar.m(Math.max(d, m0aVar.t() + 1));
+                            m0a[] m0aVarArr = uj2Var.E;
+                            int length2 = m0aVarArr.length;
+                            int i3 = 0;
+                            while (i3 < length2) {
+                                m0a m0aVar2 = m0aVarArr[i3];
+                                m0aVar2.m(Math.max(d, m0aVar2.t() + 1));
+                                i3++;
+                                i2 = i2;
+                            }
+                            i = i2;
+                            uj2Var.h.B(d, uj2Var.a, s);
+                            i2 = i + 1;
+                        }
+                    }
+                }
+            }
+            i = i2;
+            i2 = i + 1;
+        }
+        this.K.u(j);
     }
 }

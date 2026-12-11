@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wt implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,14 +27,14 @@ public final /* synthetic */ class wt implements Runnable {
                 float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    ha6 ha6Var = oVar.i0.e0;
-                    ha6Var.a(true, ha6Var.getCurrentProgress() + f);
-                    bm.g3(oVar.k0, 100L);
+                    fa6 fa6Var = oVar.i0.e0;
+                    fa6Var.a(true, fa6Var.getCurrentProgress() + f);
+                    am.g3(oVar.k0, 100L);
                     break;
                 }
                 break;
             case 1:
-                bm.f3(new wt(oVar, b2));
+                am.f3(new wt(oVar, b2));
                 break;
             case 2:
                 oVar.L.a(true);
@@ -43,7 +43,7 @@ public final /* synthetic */ class wt implements Runnable {
                 oVar.L.a(true);
                 break;
             case 4:
-                bm.f3(new wt(oVar, b2));
+                am.f3(new wt(oVar, b2));
                 break;
             case 5:
                 oVar.a0();
@@ -63,9 +63,9 @@ public final /* synthetic */ class wt implements Runnable {
             case 8:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    jh0 jh0Var = new jh0();
-                    jh0Var.a = true;
-                    S.showAsSheet(new p6d(new tt(oVar, (byte) 3)), jh0Var);
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    S.showAsSheet(new f6d(new tt(oVar, (byte) 3)), kh0Var);
                     break;
                 }
                 break;
@@ -74,7 +74,7 @@ public final /* synthetic */ class wt implements Runnable {
                 if (aVar2 != null && oVar.g0 != null) {
                     aVar2.setLayerType(0, null);
                     oVar.a0 = (byte) 0;
-                    bm.w1(oVar.M.getCurrentFocus());
+                    am.w1(oVar.M.getCurrentFocus());
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class wt implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
                 break;

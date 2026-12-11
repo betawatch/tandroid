@@ -1,162 +1,107 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class bid extends gdd implements List, RandomAccess, j$.util.List {
-    public static final yhd n = new yhd(did.w, 0);
+public final class bid extends Fragment implements x86 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final gm8 a = new gm8();
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // x86
+    public final void a(String str, t86 t86Var) {
+        this.a.a(str, t86Var);
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    @Override // x86
+    public final t86 b(Class cls, String str) {
+        return (t86) cls.cast(((Map) this.a.b).get(str));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).dump(str, fileDescriptor, printWriter, strArr);
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                yhd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
+    }
+
+    @Override // x86
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onActivityResult(i, i2, intent);
         }
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        gm8 gm8Var = this.a;
+        gm8Var.a = (byte) 5;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onDestroy();
         }
-        return i;
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        gm8 gm8Var = this.a;
+        gm8Var.a = (byte) 3;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onResume();
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        gm8 gm8Var = this.a;
+        gm8Var.a = (byte) 2;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onStart();
         }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // gdd
-    public int l(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        gm8 gm8Var = this.a;
+        gm8Var.a = (byte) 4;
+        Iterator it = ((Map) gm8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((t86) it.next()).onStop();
         }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public bid subList(int i, int i2) {
-        gdf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? did.w : new aid(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final yhd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new yhd(this, i);
-        }
-        hu3.g(gdf.c(i, size, "index"));
-        return null;
     }
 }

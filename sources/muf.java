@@ -1,109 +1,76 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class muf extends grf implements RandomAccess {
-    public static final muf d = new muf(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+public final class muf {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public muf(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
+    public muf(Context context) {
+        this.a = context;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            hu3.g(k10.h(i, this.c, "Index:", ", Size:"));
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
+    
+        if (r0.isEmpty() == false) goto L23;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized int a() {
+        byte b = this.c;
+        if (b != 0) {
+            return b;
         }
-        int i3 = i + 1;
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i3, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[j07.y(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-            this.b = objArr2;
+        Context context = this.a;
+        PackageManager packageManager = context.getPackageManager();
+        if (fcd.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+            Log.e("Metadata", "Google Play services missing or without correct permission.");
+            return 0;
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            hu3.g(k10.h(i, this.c, "Index:", ", Size:"));
+        if (!a5f.a()) {
+            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+            intent.setPackage("com.google.android.gms");
+            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+            if (queryIntentServices != null) {
+            }
         }
-    }
-
-    @Override // grf, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent2.setPackage("com.google.android.gms");
+        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
+            r2 = 2;
+            this.c = r2;
+            return r2;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
+        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
+        r2 = true == a5f.a() ? (byte) 2 : (byte) 1;
+        this.c = r2;
+        return r2;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // ysf
-    public final /* bridge */ /* synthetic */ ysf zzg(int i) {
-        if (i >= this.c) {
-            return new muf(Arrays.copyOf(this.b, i), this.c, true);
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = fcd.a(this.a).b(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
         }
-        mc8.i();
-        return null;
-    }
-
-    @Override // grf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        return this.b;
     }
 }

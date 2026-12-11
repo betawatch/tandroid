@@ -1,15 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface woc {
-    public static final xsf C = new xsf(28);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
 
-    void D();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class woc extends AsyncTask {
+    public int a = 0;
+    public final /* synthetic */ zoc b;
 
-    void E();
+    public woc(zoc zocVar) {
+        this.b = zocVar;
+    }
 
-    void b(zoc zocVar);
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        zoc zocVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = zocVar.r.getFrameAtTime(zocVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(zocVar.E, zocVar.F, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(zocVar.E / frameAtTime.getWidth(), zocVar.F / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((zocVar.E - width) / 2, (zocVar.F - height) / 2, width, height), (Paint) null);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                lf4.g(e, true);
+                return bitmap;
+            }
+        }
+        return null;
+    }
 
-    void onFirstFrameRendered();
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
+            return;
+        }
+        zoc zocVar = this.b;
+        zocVar.w.add(bitmap);
+        zocVar.invalidate();
+        int i = this.a;
+        if (i < zocVar.G) {
+            zocVar.b(i + 1);
+        } else {
+            zocVar.P = true;
+        }
+    }
 }

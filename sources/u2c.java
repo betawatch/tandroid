@@ -1,52 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum u2c extends g5c {
+public enum u2c extends a5c {
     public u2c() {
-        super("RCDATAEndTagName", 12);
+        super("ScriptDataEndTagName", 18);
     }
 
-    public static void e(q2c q2cVar, ul1 ul1Var) {
-        q2cVar.h("</".concat(q2cVar.h.toString()));
-        ul1Var.q();
-        q2cVar.c = g5c.c;
-    }
-
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            String e = ul1Var.e();
-            q2cVar.i.y(e);
-            q2cVar.h.append(e);
-            return;
-        }
-        char d = ul1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (q2cVar.n()) {
-                q2cVar.c = g5c.X;
-                return;
-            } else {
-                e(q2cVar, ul1Var);
-                return;
-            }
-        }
-        if (d == '/') {
-            if (q2cVar.n()) {
-                q2cVar.c = g5c.f0;
-                return;
-            } else {
-                e(q2cVar, ul1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(q2cVar, ul1Var);
-        } else if (!q2cVar.n()) {
-            e(q2cVar, ul1Var);
-        } else {
-            q2cVar.k();
-            q2cVar.c = g5c.a;
-        }
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a5c.b(k2cVar, rl1Var, a5c.f);
     }
 }

@@ -3,23 +3,23 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.Action;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ProviderSignInMethod implements hta {
+public final class ProviderSignInMethod implements ata {
     private final Action mAction;
 
     public ProviderSignInMethod(Action action) {
         Objects.requireNonNull(action);
         if (action.getType() != 1) {
-            jh6.j("The action must not be a standard action");
+            ih6.i("The action must not be a standard action");
             throw null;
         }
-        rz7 onClickDelegate = action.getOnClickDelegate();
+        ez7 onClickDelegate = action.getOnClickDelegate();
         Objects.requireNonNull(onClickDelegate);
         if (onClickDelegate.isParkedOnly()) {
             this.mAction = action;
         } else {
-            jh6.j("The action must use a ParkedOnlyOnClickListener");
+            ih6.i("The action must use a ParkedOnlyOnClickListener");
             throw null;
         }
     }

@@ -1,31 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jb6 extends u1 {
-    public final /* synthetic */ byte b = 1;
+public final class jb6 extends EditText {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ jb6(Context context) {
-        super(context, (byte) 9);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jb6(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                super.dispatchDraw(canvas);
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
             default:
-                super.dispatchDraw(canvas);
-                invalidate();
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
         }
-    }
-
-    public jb6(pb6 pb6Var, Context context) {
-        super(context, (byte) 9);
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,10 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.o;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wu extends bwa {
-    @Override // sa6
-    public final int p() {
-        return -1;
+public final class wu extends AnimatorListenerAdapter {
+    public final /* synthetic */ o a;
+
+    public wu(o oVar) {
+        this.a = oVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        am.f3(new c1(this, (byte) 21));
     }
 }

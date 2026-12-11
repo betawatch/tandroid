@@ -1,37 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vdd {
-    public final byte a;
-    public final long b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public vdd(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+public abstract class vdd extends idd {
+    @Override // idd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            Bundle bundle = (Bundle) ndd.a(parcel);
+            ndd.b(parcel);
+            e(bundle);
             return true;
         }
-        if (!(obj instanceof vdd)) {
+        if (i == 3) {
+            Parcelable.Creator creator2 = Bundle.CREATOR;
+            Bundle bundle2 = (Bundle) ndd.a(parcel);
+            ndd.b(parcel);
+            c(bundle2);
+            return true;
+        }
+        if (i == 4) {
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            Bundle bundle3 = (Bundle) ndd.a(parcel);
+            ndd.b(parcel);
+            d(bundle3);
+            return true;
+        }
+        if (i != 5) {
             return false;
         }
-        vdd vddVar = (vdd) obj;
-        return this.a == vddVar.a && this.b == vddVar.b;
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        Bundle bundle4 = (Bundle) ndd.a(parcel);
+        ndd.b(parcel);
+        b(bundle4);
+        return true;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
+    public abstract void b(Bundle bundle);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return j07.p(sb, this.b, "}");
-    }
+    public abstract void c(Bundle bundle);
+
+    public abstract void d(Bundle bundle);
+
+    public abstract void e(Bundle bundle);
 }

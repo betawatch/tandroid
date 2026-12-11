@@ -1,54 +1,27 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class km7 {
-    public static final SecureRandom a = new SecureRandom();
+public final class km7 extends c4 {
+    public static final Parcelable.Creator<km7> CREATOR = new s27((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException unused) {
-            return null;
-        }
+    public km7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
-    public static String b(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        while (true) {
-            int read = inputStream.read();
-            if (read == -1) {
-                if (byteArrayOutputStream.size() == 0) {
-                    return null;
-                }
-            } else {
-                if (read == 10) {
-                    break;
-                }
-                if (read != 13) {
-                    byteArrayOutputStream.write(read);
-                } else {
-                    int read2 = inputStream.read();
-                    if (read2 == -1) {
-                        byteArrayOutputStream.write(read);
-                        break;
-                    }
-                    if (read2 == 10) {
-                        break;
-                    }
-                    byteArrayOutputStream.write(read);
-                    byteArrayOutputStream.write(read2);
-                }
-            }
-        }
-        return byteArrayOutputStream.toString("UTF-8");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        i7f.s(parcel, r);
     }
 }

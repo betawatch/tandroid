@@ -1,63 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class e77 implements Comparator {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
+public final class e77 extends nk8 {
+    public final /* synthetic */ i77 a;
 
-    public e77(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public e77(i77 i77Var) {
+        this.a = i77Var;
     }
 
-    public final int a(j77 j77Var) {
-        TLRPC.Document document = j77Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
-                }
-            } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
-                }
-                i2++;
+    @Override // nk8, uk8
+    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            i77 i77Var = this.a;
+            if (i < i77Var.R.size()) {
+                i77Var.y.E((TLRPC.BotInlineResult) i77Var.R.get(i), z, i2);
             }
         }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        j77 j77Var = (j77) obj;
-        j77 j77Var2 = (j77) obj2;
-        boolean L2 = pa7.L2(j77Var.a, true);
-        if (L2 == pa7.L2(j77Var2.a, true)) {
-            int a = a(j77Var);
-            int a2 = a(j77Var2);
-            if (a > a2) {
-                return -1;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // nk8, uk8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            i77 i77Var = this.a;
+            if (i < i77Var.R.size()) {
+                int childCount = i77Var.getListView().getChildCount();
+                Object obj = i77Var.R.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = i77Var.getListView().getChildAt(i2);
+                    if (childAt instanceof zy2) {
+                        zy2 zy2Var = (zy2) childAt;
+                        if (zy2Var.getResult() == obj) {
+                            imageReceiver = zy2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                vk8 vk8Var = new vk8();
+                                vk8Var.b = iArr[0];
+                                vk8Var.c = iArr[1];
+                                vk8Var.d = i77Var.getListView();
+                                vk8Var.a = imageReceiver;
+                                vk8Var.e = imageReceiver.p();
+                                vk8Var.h = imageReceiver.z();
+                                return vk8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
             }
-            if (a >= a2) {
-                return 0;
-            }
-        } else if (L2) {
-            return -1;
         }
-        return 1;
+        return null;
     }
 }

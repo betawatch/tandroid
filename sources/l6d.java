@@ -1,48 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class l6d {
-    public ri2 a;
-    public de b;
-    public TextView c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class l6d implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n6d b;
 
-    public static void a(Context context, glc glcVar, Runnable runnable) {
-        l6d l6dVar = new l6d();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = kh6.M0(2131743781, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        LinearLayout j = op9.j(context, 1);
-        TextView textView = new TextView(context);
-        textView.setLetterSpacing(0.025f);
-        lxb.X(textView, nwb.j5, null);
-        textView.setTextSize(1, 14.0f);
-        j.addView(textView, k1f.t(-1, -2, 0, 24, 0, 24, 0));
-        ri2 ri2Var = new ri2(1, null, context);
-        l6dVar.a = ri2Var;
-        ri2Var.getTextView().getLayoutParams().width = -1;
-        l6dVar.a.getTextView().setTextSize(1, 14.0f);
-        j.addView(l6dVar.a, k1f.t(-1, 48, 3, 8, 0, 8, 0));
-        boolean[] zArr = new boolean[1];
-        textView.setText(bm.V2(kh6.M0(2131752893, null)));
-        l6dVar.a.e(bm.Q2(kh6.M0(2131752894, null), -1, 0, new ih1(context, (byte) 28), null), "", false, false, false);
-        alertDialog$Builder.n(j);
-        alertDialog$Builder.j(kh6.M0(2131751729, null), new ye((byte) 1, glcVar, zArr));
-        alertDialog$Builder.g(kh6.M0(2131752563, null), new ffc((byte) 15));
-        l6dVar.b = deVar;
-        deVar.show();
-        TextView textView2 = (TextView) l6dVar.b.d(-1);
-        l6dVar.c = textView2;
-        textView2.setEnabled(false);
-        l6dVar.c.setAlpha(0.5f);
-        l6dVar.a.setOnClickListener(new s0d(l6dVar, (byte) 4));
-        l6dVar.a.setBackground(nwb.f0(nwb.x0(null, nwb.i6, false), 7, -1));
-        l6dVar.b.setOnDismissListener(new qg(zArr, runnable));
+    public /* synthetic */ l6d(n6d n6dVar, byte b) {
+        this.a = b;
+        this.b = n6dVar;
+    }
+
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        n6d n6dVar = this.b;
+        p6d p6dVar = (p6d) obj;
+        switch (b) {
+            case 0:
+                n6dVar.l = null;
+                n6dVar.i = true;
+                TLRPC.TL_webPage tL_webPage = n6dVar.j;
+                if (tL_webPage != null) {
+                    p6d.o(tL_webPage);
+                }
+                n6dVar.j = p6dVar.c;
+                n6dVar.c();
+                break;
+            default:
+                n6dVar.l = null;
+                n6dVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = n6dVar.j;
+                if (tL_webPage2 != null) {
+                    p6d.o(tL_webPage2);
+                }
+                n6dVar.j = p6dVar.c;
+                n6dVar.c();
+                break;
+        }
     }
 }

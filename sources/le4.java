@@ -1,34 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class le4 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ qe4 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ le4(qe4 qe4Var, byte b) {
+    public /* synthetic */ le4(qe4 qe4Var, boolean z, byte b) {
         this.a = b;
         this.b = qe4Var;
+        this.c = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
+        boolean z = this.c;
         qe4 qe4Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = qe4Var.l;
-                if (runnable != null) {
-                    runnable.run();
+                try {
+                    qe4Var.i(0, z, false);
                     break;
+                } catch (Exception unused) {
+                    qe4Var.h(0, false);
+                    return;
                 }
+            case 1:
+                String str = qe4Var.P0;
+                if (o21.a) {
+                    lf4.b("finished downloading file to " + qe4Var.L0 + " time = " + (System.currentTimeMillis() - qe4Var.d1) + " dc = " + qe4Var.T + " size = " + am.j0(qe4Var.b0, false, false));
+                }
+                if (z) {
+                    int i = qe4Var.b1;
+                    if (i == 50331648) {
+                        gab.c(qe4Var.R).g(a.f(), 3, 1);
+                    } else if (i == 33554432) {
+                        gab.c(qe4Var.R).g(a.f(), 2, 1);
+                    } else if (i == 16777216) {
+                        gab.c(qe4Var.R).g(a.f(), 4, 1);
+                    } else if (i == 67108864) {
+                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
+                            gab.c(qe4Var.R).g(a.f(), 5, 1);
+                        } else {
+                            gab.c(qe4Var.R).g(a.f(), 7, 1);
+                        }
+                    }
+                }
+                qe4Var.g0.c(qe4Var, qe4Var.L0);
                 break;
             default:
-                Runnable runnable2 = qe4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
+                qe4Var.Q = 0L;
+                qe4Var.c(null, true, true);
+                qe4Var.y = z;
+                if (qe4Var.j0 != 0 && !qe4Var.e && !qe4Var.j && !qe4Var.r0) {
+                    qe4Var.r();
                 }
+                qe4Var.q(-1);
                 break;
         }
     }

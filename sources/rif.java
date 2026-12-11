@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum rif implements pvd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final /* synthetic */ class rif implements f18 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hb4[] b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rif(int i) {
-        this.a = i;
+    public /* synthetic */ rif(hb4[] hb4VarArr, byte b) {
+        this.a = b;
+        this.b = hb4VarArr;
     }
 
-    @Override // pvd
-    public final int zza() {
-        return this.a;
+    @Override // f18
+    public final hb4[] a() {
+        byte b = this.a;
+        hb4[] hb4VarArr = this.b;
+        switch (b) {
+            case 0:
+                hb4[] hb4VarArr2 = g18.a;
+                break;
+            default:
+                hb4[] hb4VarArr3 = g18.a;
+                break;
+        }
+        return hb4VarArr;
     }
 }

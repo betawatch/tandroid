@@ -1,35 +1,20 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class shc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final /* synthetic */ class shc implements vkc, wkc {
+    public final /* synthetic */ thc a;
 
-    public /* synthetic */ shc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override // wkc
+    public final Boolean h(ggc ggcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.d0(ggcVar, view));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                break;
-        }
+    @Override // vkc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.c0((ggc) obj, (View) obj2);
     }
 }

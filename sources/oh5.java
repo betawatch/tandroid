@@ -3,7 +3,7 @@
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class oh5 implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ FrameLayout a;
@@ -18,11 +18,11 @@ public final class oh5 implements ViewTreeObserver.OnGlobalLayoutListener {
     public final void onGlobalLayout() {
         this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
         qh5 qh5Var = this.b;
-        aj1 aj1Var = qh5Var.A0;
-        if (aj1Var == null) {
-            aj1Var = (aj1) qh5Var.C0(qh5Var.a0);
-            qh5Var.A0 = aj1Var;
+        yi1 yi1Var = qh5Var.A0;
+        if (yi1Var == null) {
+            yi1Var = (yi1) qh5Var.D0(qh5Var.a0);
+            qh5Var.A0 = yi1Var;
         }
-        aj1Var.f.setOnClickListener(new tf5(this, (byte) 6));
+        yi1Var.f.setOnClickListener(new tf5(this, (byte) 6));
     }
 }

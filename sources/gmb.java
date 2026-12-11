@@ -1,81 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class gmb extends Drawable {
-    public jm0 a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class gmb {
+    public final int a;
     public int b;
-    public int c;
-    public int f;
-    public l45 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final o45 h = new o45();
-    public final float[] i = new float[8];
-    public int k = lxb.b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ ya0 e;
+
+    public gmb(ya0 ya0Var, int i) {
+        this.e = ya0Var;
+        this.a = i;
+    }
 
     public final void a() {
-        this.k = lxb.b;
-        jm0 jm0Var = this.a;
-        if (jm0Var == null) {
+        ya0 ya0Var = this.e;
+        gpb gpbVar = (gpb) ya0Var.f;
+        a94 a94Var = (a94) ya0Var.a;
+        int v0 = a94Var.v0();
+        if (!a94Var.s() || a94Var.h() == 1 || a94Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                gpbVar.g(4);
+            }
+            this.c = false;
             return;
         }
-        this.b = nwb.r1(this.d, jm0Var.U());
-        this.c = nwb.r1(this.d, this.a.C0());
-        this.j = new l45(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != lxb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                mf4.g(e, true);
+        ((epb) ya0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((v84) ya0Var.c).a.t1(new m84(2, new hmb(4, i), 1003));
+                return;
             }
+            return;
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        gpbVar.g(4);
+        gpbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

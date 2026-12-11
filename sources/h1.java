@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class h1 {
     public int a;
     public int b;
     public String c;
 
-    public final pj0 a() {
-        pj0 pj0Var = new pj0();
-        pj0Var.a = this.a;
-        pj0Var.b = this.b;
-        pj0Var.c = this.c;
-        return pj0Var;
+    public final qj0 a() {
+        qj0 qj0Var = new qj0();
+        qj0Var.a = this.a;
+        qj0Var.b = this.b;
+        qj0Var.c = this.c;
+        return qj0Var;
     }
 }

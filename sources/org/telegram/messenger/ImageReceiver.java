@@ -25,9 +25,9 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class ImageReceiver implements zu7, ym {
+public class ImageReceiver implements nu7, xm {
     public static final PorterDuffColorFilter H1;
     public static final PorterDuffColorFilter I1;
     public static final float[] J1;
@@ -39,10 +39,10 @@ public class ImageReceiver implements zu7, ym {
     public int D1;
     public int E;
     public String E0;
-    public t7d E1;
-    public dt5 F;
+    public k7d E1;
+    public ct5 F;
     public BitmapShader F0;
-    public s39 F1;
+    public h39 F1;
     public Object G;
     public boolean G0;
     public boolean G1;
@@ -60,9 +60,9 @@ public class ImageReceiver implements zu7, ym {
     public float M0;
     public Paint N;
     public float N0;
-    public ws5 O;
+    public vs5 O;
     public float O0;
-    public ws5 P;
+    public vs5 P;
     public float P0;
     public String Q;
     public String R;
@@ -75,7 +75,7 @@ public class ImageReceiver implements zu7, ym {
     public int V;
     public boolean V0;
     public int W;
-    public ws5 X;
+    public vs5 X;
     public String Y;
     public String Z;
     public Integer Z0;
@@ -91,11 +91,11 @@ public class ImageReceiver implements zu7, ym {
     public int f;
     public int f0;
     public int f1;
-    public ws5 g0;
+    public vs5 g0;
     public boolean g1;
     public Object h;
     public String h0;
-    public bt5 h1;
+    public at5 h1;
     public String i0;
     public float i1;
     public int j0;
@@ -150,7 +150,7 @@ public class ImageReceiver implements zu7, ym {
     public boolean A1 = false;
     public boolean C1 = true;
     public final Paint a1 = new Paint(3);
-    public int d = njc.t0;
+    public int d = djc.t0;
 
     static {
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
@@ -180,11 +180,11 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final boolean E() {
-        return (this.T == null && this.k0 == null && !(this.n0 instanceof zlc)) ? false : true;
+        return (this.T == null && this.k0 == null && !(this.n0 instanceof qlc)) ? false : true;
     }
 
     public final boolean F() {
-        fn m = m();
+        en m = m();
         return m != null && m.c0;
     }
 
@@ -204,25 +204,25 @@ public class ImageReceiver implements zu7, ym {
     public final boolean I() {
         if (!this.y1) {
             this.y1 = true;
-            this.E = dv7.e().p & (~this.x);
+            this.E = ru7.e().p & (~this.x);
             boolean z = this.y;
-            int i = dv7.l1;
+            int i = ru7.l1;
             if (!z) {
-                t7d t7dVar = this.E1;
-                if (t7dVar != null) {
-                    t7dVar.a();
+                k7d k7dVar = this.E1;
+                if (k7dVar != null) {
+                    k7dVar.a();
                     this.E1 = null;
                 }
-                t7d t7dVar2 = (t7d) new xv0(dv7.e(), this).b;
-                t7dVar2.b(dv7.r4);
-                t7dVar2.b(i);
-                t7dVar2.b(dv7.m1);
-                this.E1 = t7dVar2;
+                k7d k7dVar2 = (k7d) new xv0(ru7.e(), this).b;
+                k7dVar2.b(ru7.r4);
+                k7dVar2.b(i);
+                k7dVar2.b(ru7.m1);
+                this.E1 = k7dVar2;
             }
             if (O()) {
                 return true;
             }
-            ia9 y = y();
+            z99 y = y();
             if (y != null) {
                 y.J0.add(this);
                 y.F = this.t0;
@@ -230,7 +230,7 @@ public class ImageReceiver implements zu7, ym {
                     y.start();
                 }
             }
-            fn m = m();
+            en m = m();
             if (m != null) {
                 m.e(this);
                 if (this.u0 && this.E == 0) {
@@ -238,20 +238,20 @@ public class ImageReceiver implements zu7, ym {
                     invalidate();
                 }
             }
-            qm l = l();
+            pm l = l();
             if (l != null) {
                 l.a(this);
             }
-            if (dv7.e().g()) {
+            if (ru7.e().g()) {
                 didReceivedNotification(i, this.d, 512);
             }
             Object obj = this.n0;
-            if (obj instanceof kz) {
-                ((kz) obj).c(this);
+            if (obj instanceof iz) {
+                ((iz) obj).c(this);
             }
             if (this.c != null) {
                 for (int i2 = 0; i2 < this.c.size(); i2++) {
-                    ((at5) this.c.get(i2)).a(this);
+                    ((zs5) this.c.get(i2)).a(this);
                 }
             }
         }
@@ -260,48 +260,48 @@ public class ImageReceiver implements zu7, ym {
 
     public final void J(Drawable drawable) {
         if (drawable == this.k0 && this.i0 != null) {
-            vs5.z().N(this.i0);
+            us5.z().N(this.i0);
             this.i0 = null;
         } else if (drawable == this.T && this.R != null) {
-            vs5.z().N(this.R);
+            us5.z().N(this.R);
             this.R = null;
         } else if (drawable == this.b0 && this.Z != null) {
-            vs5.z().N(this.Z);
+            us5.z().N(this.Z);
             this.Z = null;
         }
         Y(this.g0, this.h0, this.P, this.Q, this.X, this.Y, this.b0, this.r0, this.o0, this.h, this.s0);
     }
 
     public final void K() {
-        t7d t7dVar;
+        k7d k7dVar;
         if (this.y1) {
             this.y1 = false;
-            ws5 ws5Var = this.P;
-            if (ws5Var != null || this.g0 != null || this.X != null || this.n0 != null) {
-                dt5 dt5Var = this.F;
-                if (dt5Var == null) {
-                    dt5Var = new dt5();
-                    this.F = dt5Var;
+            vs5 vs5Var = this.P;
+            if (vs5Var != null || this.g0 != null || this.X != null || this.n0 != null) {
+                ct5 ct5Var = this.F;
+                if (ct5Var == null) {
+                    ct5Var = new ct5();
+                    this.F = ct5Var;
                 }
-                dt5Var.e = this.g0;
-                dt5Var.f = this.h0;
-                dt5Var.a = ws5Var;
-                dt5Var.b = this.Q;
-                dt5Var.c = this.X;
-                dt5Var.d = this.Y;
-                dt5Var.g = this.n0;
-                dt5Var.h = this.r0;
-                dt5Var.k = this.o0;
-                dt5Var.i = this.s0;
-                dt5Var.j = this.h;
+                ct5Var.e = this.g0;
+                ct5Var.f = this.h0;
+                ct5Var.a = vs5Var;
+                ct5Var.b = this.Q;
+                ct5Var.c = this.X;
+                ct5Var.d = this.Y;
+                ct5Var.g = this.n0;
+                ct5Var.h = this.r0;
+                ct5Var.k = this.o0;
+                ct5Var.i = this.s0;
+                ct5Var.j = this.h;
             }
-            if (!this.y && (t7dVar = this.E1) != null) {
-                t7dVar.a();
+            if (!this.y && (k7dVar = this.E1) != null) {
+                k7dVar.a();
                 this.E1 = null;
             }
             Object obj = this.n0;
-            if (obj instanceof kz) {
-                ((kz) obj).b(this);
+            if (obj instanceof iz) {
+                ((iz) obj).b(this);
             }
             if (this.n0 != null) {
                 u0(null);
@@ -312,24 +312,24 @@ public class ImageReceiver implements zu7, ym {
             if (this.f1 == 0) {
                 this.u1 = 0.0f;
             }
-            qm l = l();
+            pm l = l();
             if (l != null) {
                 l.n(this);
             }
-            fn m = m();
+            en m = m();
             if (m != null) {
                 m.v(this);
             }
-            ia9 y = y();
+            z99 y = y();
             if (y != null) {
                 y.B(this);
             }
             if (this.c != null) {
                 for (int i = 0; i < this.c.size(); i++) {
-                    ArrayList arrayList = ((elb) ((at5) this.c.get(i))).a;
+                    ArrayList arrayList = ((zkb) ((zs5) this.c.get(i))).a;
                     if (arrayList != null) {
                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            ((alb) arrayList.get(i2)).b(false);
+                            ((vkb) arrayList.get(i2)).b(false);
                         }
                     }
                 }
@@ -354,46 +354,46 @@ public class ImageReceiver implements zu7, ym {
             str2 = this.R;
             drawable = this.T;
         }
-        if (str2 != null && ((str2.startsWith("-") || str2.startsWith("strippedmessage-")) && (str3 = (String) vs5.z().t.get(str2)) != null)) {
+        if (str2 != null && ((str2.startsWith("-") || str2.startsWith("strippedmessage-")) && (str3 = (String) us5.z().t.get(str2)) != null)) {
             str2 = str3;
         }
-        if (drawable instanceof ia9) {
-            ((ia9) drawable).B(this);
+        if (drawable instanceof z99) {
+            ((z99) drawable).B(this);
         }
-        if (drawable instanceof fn) {
-            ((fn) drawable).v(this);
+        if (drawable instanceof en) {
+            ((en) drawable).v(this);
         }
-        if (drawable instanceof qm) {
-            ((qm) drawable).n(this);
+        if (drawable instanceof pm) {
+            ((pm) drawable).n(this);
         }
         if (str2 != null && ((str == null || !str.equals(str2)) && drawable != null)) {
-            if (drawable instanceof ia9) {
-                ia9 ia9Var = (ia9) drawable;
-                boolean l = vs5.z().l(str2);
-                if (!vs5.z().F(str2, true) && l) {
-                    ia9Var.y(false);
+            if (drawable instanceof z99) {
+                z99 z99Var = (z99) drawable;
+                boolean l = us5.z().l(str2);
+                if (!us5.z().F(str2, true) && l) {
+                    z99Var.y(false);
                 }
-            } else if (drawable instanceof fn) {
-                fn fnVar = (fn) drawable;
-                if (fnVar.o0) {
-                    boolean l2 = vs5.z().l(str2);
-                    if (vs5.z().F(str2, true)) {
+            } else if (drawable instanceof en) {
+                en enVar = (en) drawable;
+                if (enVar.o0) {
+                    boolean l2 = us5.z().l(str2);
+                    if (us5.z().F(str2, true)) {
                         if (l2) {
-                            fnVar.stop();
+                            enVar.stop();
                         }
                     } else if (l2) {
-                        fnVar.u();
+                        enVar.u();
                     }
-                } else if (fnVar.u0.isEmpty()) {
-                    fnVar.u();
+                } else if (enVar.u0.isEmpty()) {
+                    enVar.u();
                 }
             } else if (drawable instanceof BitmapDrawable) {
                 Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-                boolean l3 = vs5.z().l(str2);
-                if (!vs5.z().F(str2, false) && l3) {
+                boolean l3 = us5.z().l(str2);
+                if (!us5.z().F(str2, false) && l3) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(bitmap);
-                    bm.A2(arrayList);
+                    am.A2(arrayList);
                 }
             }
         }
@@ -419,7 +419,7 @@ public class ImageReceiver implements zu7, ym {
     /* JADX WARN: Multi-variable type inference failed */
     public final void M(int i) {
         this.y0 = i;
-        ia9 y = y();
+        z99 y = y();
         if (y != null) {
             y.G(i);
         }
@@ -438,28 +438,28 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final boolean O() {
-        dt5 dt5Var = this.F;
-        if (dt5Var == null) {
+        ct5 ct5Var = this.F;
+        if (ct5Var == null) {
             return false;
         }
-        if (dt5Var.a == null && dt5Var.c == null && dt5Var.e == null && dt5Var.g == null) {
+        if (ct5Var.a == null && ct5Var.c == null && ct5Var.e == null && ct5Var.g == null) {
             return false;
         }
         this.F = null;
-        Drawable drawable = dt5Var.g;
+        Drawable drawable = ct5Var.g;
         if (drawable instanceof BitmapDrawable) {
             BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-            if (!(bitmapDrawable instanceof ia9) && !(bitmapDrawable instanceof fn) && bitmapDrawable.getBitmap() != null && bitmapDrawable.getBitmap().isRecycled()) {
-                dt5Var.g = null;
+            if (!(bitmapDrawable instanceof z99) && !(bitmapDrawable instanceof en) && bitmapDrawable.getBitmap() != null && bitmapDrawable.getBitmap().isRecycled()) {
+                ct5Var.g = null;
             }
         }
-        Y(dt5Var.e, dt5Var.f, dt5Var.a, dt5Var.b, dt5Var.c, dt5Var.d, dt5Var.g, dt5Var.h, dt5Var.k, dt5Var.j, dt5Var.i);
-        dt5Var.a = null;
-        dt5Var.c = null;
-        dt5Var.e = null;
-        dt5Var.g = null;
-        this.F = dt5Var;
-        ia9 y = y();
+        Y(ct5Var.e, ct5Var.f, ct5Var.a, ct5Var.b, ct5Var.c, ct5Var.d, ct5Var.g, ct5Var.h, ct5Var.k, ct5Var.j, ct5Var.i);
+        ct5Var.a = null;
+        ct5Var.c = null;
+        ct5Var.e = null;
+        ct5Var.g = null;
+        this.F = ct5Var;
+        z99 y = y();
         if (y == null) {
             return true;
         }
@@ -479,45 +479,45 @@ public class ImageReceiver implements zu7, ym {
         invalidate();
     }
 
-    public final ys5 Q(ys5 ys5Var, int i) {
-        ia9 ia9Var;
-        if (ys5Var == null) {
-            ys5Var = new ys5();
-            ys5Var.h = new int[4];
-            ys5Var.y = new RectF();
+    public final xs5 Q(xs5 xs5Var, int i) {
+        z99 z99Var;
+        if (xs5Var == null) {
+            xs5Var = new xs5();
+            xs5Var.h = new int[4];
+            xs5Var.y = new RectF();
         }
-        ys5Var.d = i;
-        ys5Var.f = m();
-        ys5Var.g = y();
+        xs5Var.d = i;
+        xs5Var.f = m();
+        xs5Var.g = y();
         boolean z = false;
         for (int i2 = 0; i2 < 4; i2++) {
-            ys5Var.h[i2] = this.X0[i2];
+            xs5Var.h[i2] = this.X0[i2];
         }
-        ys5Var.j = this.k0;
-        ys5Var.i = this.l0;
-        ys5Var.l = this.T;
-        ys5Var.k = this.U;
-        ys5Var.m = this.b0;
-        ys5Var.n = this.c0;
-        ys5Var.e = this.d0;
-        ys5Var.o = this.n0;
-        ys5Var.x = this.D0;
-        ys5Var.z = this.p1;
-        ys5Var.w = this.C0;
-        ys5Var.p = this.i1;
-        ys5Var.q = this.j1;
-        ys5Var.r = this.F0;
-        fn fnVar = ys5Var.f;
-        if ((fnVar != null && !fnVar.s()) || ((ia9Var = ys5Var.g) != null && !ia9Var.q())) {
+        xs5Var.j = this.k0;
+        xs5Var.i = this.l0;
+        xs5Var.l = this.T;
+        xs5Var.k = this.U;
+        xs5Var.m = this.b0;
+        xs5Var.n = this.c0;
+        xs5Var.e = this.d0;
+        xs5Var.o = this.n0;
+        xs5Var.x = this.D0;
+        xs5Var.z = this.p1;
+        xs5Var.w = this.C0;
+        xs5Var.p = this.i1;
+        xs5Var.q = this.j1;
+        xs5Var.r = this.F0;
+        en enVar = xs5Var.f;
+        if ((enVar != null && !enVar.s()) || ((z99Var = xs5Var.g) != null && !z99Var.q())) {
             z = true;
         }
-        ys5Var.a = z;
-        ys5Var.u = this.L0;
-        ys5Var.v = this.M0;
-        ys5Var.t = this.N0;
-        ys5Var.s = this.O0;
-        ys5Var.b = this.e1;
-        return ys5Var;
+        xs5Var.a = z;
+        xs5Var.u = this.L0;
+        xs5Var.v = this.M0;
+        xs5Var.t = this.N0;
+        xs5Var.s = this.O0;
+        xs5Var.b = this.e1;
+        return xs5Var;
     }
 
     public final void R(Drawable drawable, BitmapShader bitmapShader) {
@@ -570,7 +570,7 @@ public class ImageReceiver implements zu7, ym {
         if (this.G1 != z) {
             this.G1 = z;
             this.v0 = !z;
-            ia9 y = y();
+            z99 y = y();
             if (y != null) {
                 if (z) {
                     y.stop();
@@ -589,8 +589,8 @@ public class ImageReceiver implements zu7, ym {
         if (this.w != i) {
             this.w = i;
             if (this.y1 && D()) {
-                vs5 z = vs5.z();
-                z.s.b(new cf4((Object) z, (Object) this, (int) this.w, (byte) 3));
+                us5 z = us5.z();
+                z.s.b(new bf4((Object) z, (Object) this, (int) this.w, (byte) 3));
             }
         }
     }
@@ -605,12 +605,12 @@ public class ImageReceiver implements zu7, ym {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void V(TLObject tLObject, Drawable drawable, Object obj, boolean z, int i, boolean z2) {
-        ws5 ws5Var;
+        vs5 vs5Var;
         BitmapDrawable bitmapDrawable;
         boolean z3;
         boolean z4;
         TLRPC.ChatPhoto chatPhoto;
-        ws5 m;
+        vs5 m;
         String str;
         BitmapDrawable bitmapDrawable2;
         TLRPC.VideoSize videoSize;
@@ -630,7 +630,7 @@ public class ImageReceiver implements zu7, ym {
         r6 = null;
         r6 = null;
         r6 = null;
-        ws5 ws5Var2 = null;
+        vs5 vs5Var2 = null;
         videoSize2 = null;
         if (tLObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) tLObject;
@@ -639,20 +639,20 @@ public class ImageReceiver implements zu7, ym {
             if (userProfilePhoto != null) {
                 bitmapDrawable2 = userProfilePhoto.strippedBitmap;
                 z4 = userProfilePhoto.stripped_thumb != null;
-                if (i == 3 && (Y12 = xi7.s1(this.d).Y1(user.id)) != null) {
+                if (i == 3 && (Y12 = li7.s1(this.d).Y1(user.id)) != null) {
                     TLRPC.Photo photo = user.photo.personal ? Y12.personal_photo : Y12.profile_photo;
                     if (photo != null) {
-                        videoSize = hf4.T(photo);
+                        videoSize = gf4.T(photo);
                         if (videoSize == null && z) {
-                            xi7.s1(this.d);
-                            if (xi7.F2(user) && user.photo.has_video && be6.e(1024)) {
-                                Y1 = xi7.s1(this.d).Y1(user.id);
+                            li7.s1(this.d);
+                            if (li7.F2(user) && user.photo.has_video && ae6.e(1024)) {
+                                Y1 = li7.s1(this.d).Y1(user.id);
                                 if (Y1 != null) {
-                                    xi7.s1(this.d).f3(user, this.q0, false, null);
+                                    li7.s1(this.d).f3(user, this.q0, false, null);
                                 } else {
                                     TLRPC.Photo photo2 = user.photo.personal ? Y1.personal_photo : Y1.profile_photo;
-                                    if (photo2 != null && (videoSize = hf4.T(photo2)) == null && (arrayList = photo2.video_sizes) != null && !arrayList.isEmpty()) {
-                                        TLRPC.VideoSize y = hf4.y(100, arrayList);
+                                    if (photo2 != null && (videoSize = gf4.T(photo2)) == null && (arrayList = photo2.video_sizes) != null && !arrayList.isEmpty()) {
+                                        TLRPC.VideoSize y = gf4.y(100, arrayList);
                                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
                                             TLRPC.VideoSize videoSize3 = arrayList.get(i2);
                                             if ("p".equals(videoSize3.type)) {
@@ -662,7 +662,7 @@ public class ImageReceiver implements zu7, ym {
                                                 videoSize = videoSize3;
                                             }
                                         }
-                                        ws5Var2 = ws5.j(y, photo2);
+                                        vs5Var2 = vs5.j(y, photo2);
                                     }
                                 }
                             }
@@ -671,9 +671,9 @@ public class ImageReceiver implements zu7, ym {
                 }
                 videoSize = null;
                 if (videoSize == null) {
-                    xi7.s1(this.d);
-                    if (xi7.F2(user)) {
-                        Y1 = xi7.s1(this.d).Y1(user.id);
+                    li7.s1(this.d);
+                    if (li7.F2(user)) {
+                        Y1 = li7.s1(this.d).Y1(user.id);
                         if (Y1 != null) {
                         }
                     }
@@ -683,47 +683,47 @@ public class ImageReceiver implements zu7, ym {
                 videoSize = null;
                 z4 = false;
             }
-            ws5Var = ws5Var2;
+            vs5Var = vs5Var2;
             bitmapDrawable = bitmapDrawable2;
             videoSize2 = videoSize;
         } else if (!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null) {
-            ws5Var = null;
+            vs5Var = null;
             bitmapDrawable = null;
             z3 = false;
             z4 = false;
         } else {
             bitmapDrawable = chatPhoto.strippedBitmap;
             z4 = chatPhoto.stripped_thumb != null;
-            ws5Var = null;
+            vs5Var = null;
             z3 = false;
         }
         if (videoSize2 != null && i != 0) {
-            g0(new zlc(videoSize2, z3, i));
+            g0(new qlc(videoSize2, z3, i));
             return;
         }
         int i3 = this.d;
         if (z2) {
-            m = ws5.m(i3, 0, tLObject);
+            m = vs5.m(i3, 0, tLObject);
             str = "100_100";
         } else {
-            m = ws5.m(i3, 1, tLObject);
+            m = vs5.m(i3, 1, tLObject);
             str = "50_50";
         }
         String str2 = str;
-        ws5 ws5Var3 = m;
-        if (ws5Var != null) {
-            Y(ws5Var, "avatar", ws5Var3, str2, null, null, bitmapDrawable, 0L, null, obj2, 0);
+        vs5 vs5Var3 = m;
+        if (vs5Var != null) {
+            Y(vs5Var, "avatar", vs5Var3, str2, null, null, bitmapDrawable, 0L, null, obj2, 0);
             this.D1 = 3;
             return;
         }
         Object obj3 = obj2;
         BitmapDrawable bitmapDrawable3 = bitmapDrawable;
         if (bitmapDrawable3 != null) {
-            d0(ws5Var3, str2, bitmapDrawable3, null, obj3, 0);
+            d0(vs5Var3, str2, bitmapDrawable3, null, obj3, 0);
         } else if (z4) {
-            a0(ws5Var3, str2, ws5.m(this.d, 2, tLObject), "50_50_b", drawable, obj3, 0);
+            a0(vs5Var3, str2, vs5.m(this.d, 2, tLObject), "50_50_b", drawable, obj3, 0);
         } else {
-            d0(ws5Var3, str2, drawable, null, obj3, 0);
+            d0(vs5Var3, str2, drawable, null, obj3, 0);
         }
     }
 
@@ -749,8 +749,8 @@ public class ImageReceiver implements zu7, ym {
         this.H = bitmap;
     }
 
-    public final void X(int i, long j, ws5 ws5Var, ws5 ws5Var2, Object obj, String str, String str2, String str3) {
-        Z(ws5Var, str, ws5Var2, str2, null, j, str3, obj, i);
+    public final void X(int i, long j, vs5 vs5Var, vs5 vs5Var2, Object obj, String str, String str2, String str3) {
+        Z(vs5Var, str, vs5Var2, str2, null, j, str3, obj, i);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:100:0x017f  */
@@ -774,60 +774,60 @@ public class ImageReceiver implements zu7, ym {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void Y(ws5 ws5Var, String str, ws5 ws5Var2, String str2, ws5 ws5Var3, String str3, Drawable drawable, long j, String str4, Object obj, int i) {
+    public final void Y(vs5 vs5Var, String str, vs5 vs5Var2, String str2, vs5 vs5Var3, String str3, Drawable drawable, long j, String str4, Object obj, int i) {
         Paint paint;
         String str5;
         Paint paint2;
         String q;
         String str6;
-        ws5 ws5Var4;
+        vs5 vs5Var4;
         String q2;
         boolean z;
         Bitmap bitmap;
-        bt5 bt5Var;
+        at5 at5Var;
         boolean z2;
-        bt5 bt5Var2;
+        at5 at5Var2;
         String str7;
-        dt5 dt5Var;
-        ws5 ws5Var5;
-        ws5 ws5Var6;
-        ws5 ws5Var7;
-        ws5 ws5Var8 = ws5Var;
-        ws5 ws5Var9 = ws5Var2;
+        ct5 ct5Var;
+        vs5 vs5Var5;
+        vs5 vs5Var6;
+        vs5 vs5Var7;
+        vs5 vs5Var8 = vs5Var;
+        vs5 vs5Var9 = vs5Var2;
         if (this.A1 && !this.y1) {
-            dt5 dt5Var2 = this.F;
-            if (dt5Var2 == null) {
-                dt5Var2 = new dt5();
-                this.F = dt5Var2;
+            ct5 ct5Var2 = this.F;
+            if (ct5Var2 == null) {
+                ct5Var2 = new ct5();
+                this.F = ct5Var2;
             }
-            dt5Var2.e = ws5Var8;
-            dt5Var2.f = str;
-            dt5Var2.a = ws5Var9;
-            dt5Var2.b = str2;
-            dt5Var2.c = ws5Var3;
-            dt5Var2.d = str3;
-            dt5Var2.g = drawable;
-            dt5Var2.h = j;
-            dt5Var2.k = str4;
-            dt5Var2.i = i;
-            dt5Var2.j = obj;
+            ct5Var2.e = vs5Var8;
+            ct5Var2.f = str;
+            ct5Var2.a = vs5Var9;
+            ct5Var2.b = str2;
+            ct5Var2.c = vs5Var3;
+            ct5Var2.d = str3;
+            ct5Var2.g = drawable;
+            ct5Var2.h = j;
+            ct5Var2.k = str4;
+            ct5Var2.i = i;
+            ct5Var2.j = obj;
             return;
         }
         if (this.p0) {
             return;
         }
-        if (this.B0 && (dt5Var = this.F) != null && (((ws5Var5 = dt5Var.a) != null && (ws5Var5.v != null || ws5Var5.g != null)) || (((ws5Var6 = dt5Var.c) != null && (ws5Var6.v != null || ws5Var6.g != null)) || ((ws5Var7 = dt5Var.e) != null && (ws5Var7.v != null || ws5Var7.g != null))))) {
+        if (this.B0 && (ct5Var = this.F) != null && (((vs5Var5 = ct5Var.a) != null && (vs5Var5.v != null || vs5Var5.g != null)) || (((vs5Var6 = ct5Var.c) != null && (vs5Var6.v != null || vs5Var6.g != null)) || ((vs5Var7 = ct5Var.e) != null && (vs5Var7.v != null || vs5Var7.g != null))))) {
             O();
         }
-        dt5 dt5Var3 = this.F;
-        if (dt5Var3 != null) {
-            dt5Var3.a = null;
-            dt5Var3.c = null;
-            dt5Var3.e = null;
-            dt5Var3.g = null;
+        ct5 ct5Var3 = this.F;
+        if (ct5Var3 != null) {
+            ct5Var3.a = null;
+            ct5Var3.c = null;
+            ct5Var3.e = null;
+            ct5Var3.g = null;
         }
         Paint paint3 = this.a1;
-        if (ws5Var9 == null && ws5Var3 == null && ws5Var8 == null) {
+        if (vs5Var9 == null && vs5Var3 == null && vs5Var8 == null) {
             for (int i2 = 0; i2 < 4; i2++) {
                 L(i2, null);
             }
@@ -863,26 +863,26 @@ public class ImageReceiver implements zu7, ym {
             this.j1 = 1.0f;
             this.r0 = 0L;
             y0(this.n0);
-            vs5.z().d(this, true);
+            us5.z().d(this, true);
             invalidate();
-            bt5 bt5Var3 = this.h1;
-            if (bt5Var3 != null) {
+            at5 at5Var3 = this.h1;
+            if (at5Var3 != null) {
                 Drawable drawable2 = this.T;
-                bt5Var3.a0(this, (drawable2 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable2 == null && this.k0 == null, false);
+                at5Var3.a0(this, (drawable2 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable2 == null && this.k0 == null, false);
                 return;
             }
             return;
         }
-        String q3 = ws5Var9 != null ? ws5Var9.q(obj, null, false) : null;
-        if (q3 == null && ws5Var9 != null) {
-            ws5Var9 = null;
+        String q3 = vs5Var9 != null ? vs5Var9.q(obj, null, false) : null;
+        if (q3 == null && vs5Var9 != null) {
+            vs5Var9 = null;
         }
         this.D1 = Math.max(this.z0, 0);
         this.J0 = false;
-        if (q3 == null && this.G0 && ((obj instanceof pa7) || this.I0 != null)) {
+        if (q3 == null && this.G0 && ((obj instanceof ca7) || this.I0 != null)) {
             TLRPC.Document document = this.I0;
             if (document == null) {
-                document = ((pa7) obj).F0();
+                document = ((ca7) obj).F0();
             }
             if (document != null && document.dc_id != 0) {
                 paint = paint3;
@@ -892,59 +892,59 @@ public class ImageReceiver implements zu7, ym {
                 }
                 str5 = q3;
                 if (str5 != null && str2 != null) {
-                    str5 = bh4.y(str5, "@", str2);
+                    str5 = ah4.y(str5, "@", str2);
                 }
                 if (this.w1 == null) {
                     paint2 = paint;
-                    str5 = k10.k(new StringBuilder(), this.w1, str5);
+                    str5 = j10.k(new StringBuilder(), this.w1, str5);
                 } else {
                     paint2 = paint;
                 }
-                q = ws5Var8 == null ? ws5Var8.q(obj, null, false) : null;
-                if (q == null && ws5Var8 != null) {
-                    ws5Var8 = null;
+                q = vs5Var8 == null ? vs5Var8.q(obj, null, false) : null;
+                if (q == null && vs5Var8 != null) {
+                    vs5Var8 = null;
                 }
                 if (q != null && str != null) {
-                    q = bh4.y(q, "@", str);
+                    q = ah4.y(q, "@", str);
                 }
                 if (this.w1 != null) {
-                    q = k10.k(new StringBuilder(), this.w1, q);
+                    q = j10.k(new StringBuilder(), this.w1, q);
                 }
                 if ((q == null && (str7 = this.R) != null && str7.equals(str5)) || ((str6 = this.i0) != null && str6.equals(q))) {
-                    bt5Var2 = this.h1;
-                    if (bt5Var2 != null) {
+                    at5Var2 = this.h1;
+                    if (at5Var2 != null) {
                         Drawable drawable3 = this.T;
-                        bt5Var2.a0(this, (drawable3 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable3 == null && this.k0 == null, false);
+                        at5Var2.a0(this, (drawable3 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable3 == null && this.k0 == null, false);
                     }
                     if (!this.n) {
                         return;
                     }
                 }
-                ws5Var4 = this.O;
-                if (ws5Var4 == null) {
-                    ws5Var4 = ws5Var8 != null ? ws5Var8 : ws5Var9;
+                vs5Var4 = this.O;
+                if (vs5Var4 == null) {
+                    vs5Var4 = vs5Var8 != null ? vs5Var8 : vs5Var9;
                 }
-                if (ws5Var4 == null) {
-                    ws5Var4 = ws5Var3;
+                if (vs5Var4 == null) {
+                    vs5Var4 = vs5Var3;
                 }
-                q2 = ws5Var3 != null ? ws5Var3.q(obj, ws5Var4, false) : null;
+                q2 = vs5Var3 != null ? vs5Var3.q(obj, vs5Var4, false) : null;
                 if (q2 != null && str3 != null) {
-                    q2 = bh4.y(q2, "@", str3);
+                    q2 = ah4.y(q2, "@", str3);
                 }
                 if (this.B0) {
                     Object obj2 = this.h;
-                    if (obj2 instanceof pa7) {
-                        pa7 pa7Var = (pa7) obj2;
-                        if (pa7Var.e2 != null && (pa7.n1(pa7Var) instanceof TLRPC.TL_messageMediaGeoLive)) {
-                            pa7 pa7Var2 = (pa7) this.h;
-                            pa7Var2.f2 = pa7Var2.e2;
+                    if (obj2 instanceof ca7) {
+                        ca7 ca7Var = (ca7) obj2;
+                        if (ca7Var.e2 != null && (ca7.n1(ca7Var) instanceof TLRPC.TL_messageMediaGeoLive)) {
+                            ca7 ca7Var2 = (ca7) this.h;
+                            ca7Var2.f2 = ca7Var2.e2;
                         }
                     }
                     Drawable drawable4 = this.k0;
                     if (drawable4 != null) {
-                        if (drawable4 instanceof fn) {
-                            ((fn) drawable4).stop();
-                            ((fn) this.k0).v(this);
+                        if (drawable4 instanceof en) {
+                            ((en) drawable4).stop();
+                            ((en) this.k0).v(this);
                         }
                         L(1, q2);
                         L(2, null);
@@ -1003,13 +1003,13 @@ public class ImageReceiver implements zu7, ym {
                     L(3, q);
                     this.F0 = null;
                 }
-                this.P = ws5Var9;
+                this.P = vs5Var9;
                 this.Q = str2;
                 this.R = str5;
-                this.g0 = ws5Var8;
+                this.g0 = vs5Var8;
                 this.h0 = str;
                 this.i0 = q;
-                this.X = ws5Var3;
+                this.X = vs5Var3;
                 this.Y = str3;
                 this.Z = q2;
                 this.h = obj;
@@ -1033,61 +1033,61 @@ public class ImageReceiver implements zu7, ym {
                 this.i1 = 1.0f;
                 this.j1 = 1.0f;
                 y0(this.n0);
-                bt5Var = this.h1;
-                if (bt5Var != null) {
+                at5Var = this.h1;
+                if (at5Var != null) {
                     Drawable drawable5 = this.T;
                     z2 = false;
-                    bt5Var.a0(this, (drawable5 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : z, (drawable5 == null && this.k0 == null) ? z : false, false);
+                    at5Var.a0(this, (drawable5 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : z, (drawable5 == null && this.k0 == null) ? z : false, false);
                 } else {
                     z2 = false;
                 }
-                vs5.z().J(this, this.a);
+                us5.z().J(this, this.a);
                 invalidate();
-                this.q1 = ((obj instanceof pa7) || !((pa7) obj).h4()) ? z2 : z;
+                this.q1 = ((obj instanceof ca7) || !((ca7) obj).h4()) ? z2 : z;
             }
         }
         paint = paint3;
         str5 = q3;
         if (str5 != null) {
-            str5 = bh4.y(str5, "@", str2);
+            str5 = ah4.y(str5, "@", str2);
         }
         if (this.w1 == null) {
         }
-        if (ws5Var8 == null) {
+        if (vs5Var8 == null) {
         }
         if (q == null) {
-            ws5Var8 = null;
+            vs5Var8 = null;
         }
         if (q != null) {
-            q = bh4.y(q, "@", str);
+            q = ah4.y(q, "@", str);
         }
         if (this.w1 != null) {
         }
         if (q == null) {
-            bt5Var2 = this.h1;
-            if (bt5Var2 != null) {
+            at5Var2 = this.h1;
+            if (at5Var2 != null) {
             }
             if (!this.n) {
             }
-            ws5Var4 = this.O;
-            if (ws5Var4 == null) {
+            vs5Var4 = this.O;
+            if (vs5Var4 == null) {
             }
-            if (ws5Var4 == null) {
+            if (vs5Var4 == null) {
             }
-            if (ws5Var3 != null) {
+            if (vs5Var3 != null) {
             }
             if (q2 != null) {
-                q2 = bh4.y(q2, "@", str3);
+                q2 = ah4.y(q2, "@", str3);
             }
             if (this.B0) {
             }
-            this.P = ws5Var9;
+            this.P = vs5Var9;
             this.Q = str2;
             this.R = str5;
-            this.g0 = ws5Var8;
+            this.g0 = vs5Var8;
             this.h0 = str;
             this.i0 = q;
-            this.X = ws5Var3;
+            this.X = vs5Var3;
             this.Y = str3;
             this.Z = q2;
             this.h = obj;
@@ -1109,36 +1109,36 @@ public class ImageReceiver implements zu7, ym {
             this.i1 = 1.0f;
             this.j1 = 1.0f;
             y0(this.n0);
-            bt5Var = this.h1;
-            if (bt5Var != null) {
+            at5Var = this.h1;
+            if (at5Var != null) {
             }
-            vs5.z().J(this, this.a);
+            us5.z().J(this, this.a);
             invalidate();
-            this.q1 = ((obj instanceof pa7) || !((pa7) obj).h4()) ? z2 : z;
+            this.q1 = ((obj instanceof ca7) || !((ca7) obj).h4()) ? z2 : z;
         }
-        bt5Var2 = this.h1;
-        if (bt5Var2 != null) {
+        at5Var2 = this.h1;
+        if (at5Var2 != null) {
         }
         if (!this.n) {
         }
-        ws5Var4 = this.O;
-        if (ws5Var4 == null) {
+        vs5Var4 = this.O;
+        if (vs5Var4 == null) {
         }
-        if (ws5Var4 == null) {
+        if (vs5Var4 == null) {
         }
-        if (ws5Var3 != null) {
+        if (vs5Var3 != null) {
         }
         if (q2 != null) {
         }
         if (this.B0) {
         }
-        this.P = ws5Var9;
+        this.P = vs5Var9;
         this.Q = str2;
         this.R = str5;
-        this.g0 = ws5Var8;
+        this.g0 = vs5Var8;
         this.h0 = str;
         this.i0 = q;
-        this.X = ws5Var3;
+        this.X = vs5Var3;
         this.Y = str3;
         this.Z = q2;
         this.h = obj;
@@ -1160,54 +1160,54 @@ public class ImageReceiver implements zu7, ym {
         this.i1 = 1.0f;
         this.j1 = 1.0f;
         y0(this.n0);
-        bt5Var = this.h1;
-        if (bt5Var != null) {
+        at5Var = this.h1;
+        if (at5Var != null) {
         }
-        vs5.z().J(this, this.a);
+        us5.z().J(this, this.a);
         invalidate();
-        this.q1 = ((obj instanceof pa7) || !((pa7) obj).h4()) ? z2 : z;
+        this.q1 = ((obj instanceof ca7) || !((ca7) obj).h4()) ? z2 : z;
     }
 
-    public final void Z(ws5 ws5Var, String str, ws5 ws5Var2, String str2, Drawable drawable, long j, String str3, Object obj, int i) {
-        Y(null, null, ws5Var, str, ws5Var2, str2, drawable, j, str3, obj, i);
+    public final void Z(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, long j, String str3, Object obj, int i) {
+        Y(null, null, vs5Var, str, vs5Var2, str2, drawable, j, str3, obj, i);
     }
 
-    public final void a(elb elbVar) {
+    public final void a(zkb zkbVar) {
         ArrayList arrayList = this.c;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.c = arrayList;
         }
-        arrayList.add(elbVar);
+        arrayList.add(zkbVar);
         if (this.y1) {
-            elbVar.a(this);
+            zkbVar.a(this);
         }
     }
 
-    public final void a0(ws5 ws5Var, String str, ws5 ws5Var2, String str2, Drawable drawable, Object obj, int i) {
-        Y(null, null, ws5Var, str, ws5Var2, str2, drawable, 0L, null, obj, i);
+    public final void a0(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, Object obj, int i) {
+        Y(null, null, vs5Var, str, vs5Var2, str2, drawable, 0L, null, obj, i);
     }
 
     public final void b() {
-        vs5 z = vs5.z();
-        z.s.b(new cf4((Object) z, (Object) this, (int) this.w, (byte) 3));
+        us5 z = us5.z();
+        z.s.b(new bf4((Object) z, (Object) this, (int) this.w, (byte) 3));
     }
 
-    public final void b0(ws5 ws5Var, String str, ws5 ws5Var2, String str2, String str3, Object obj, int i) {
-        Z(ws5Var, str, ws5Var2, str2, null, 0L, str3, obj, i);
+    public final void b0(vs5 vs5Var, String str, vs5 vs5Var2, String str2, String str3, Object obj, int i) {
+        Z(vs5Var, str, vs5Var2, str2, null, 0L, str3, obj, i);
     }
 
     public final void c() {
         this.r = false;
-        vs5.z().d(this, true);
+        us5.z().d(this, true);
         this.n = true;
     }
 
-    public final void c0(ws5 ws5Var, String str, Drawable drawable, long j, String str2, Object obj, int i) {
-        Z(ws5Var, str, null, null, drawable, j, str2, obj, i);
+    public final void c0(vs5 vs5Var, String str, Drawable drawable, long j, String str2, Object obj, int i) {
+        Z(vs5Var, str, null, null, drawable, j, str2, obj, i);
     }
 
-    public final void d(boolean z, ys5 ys5Var) {
+    public final void d(boolean z, xs5 xs5Var) {
         float f;
         if (this.m1) {
             return;
@@ -1215,14 +1215,14 @@ public class ImageReceiver implements zu7, ym {
         float f2 = this.i1;
         if (f2 != 1.0f) {
             if (!z) {
-                if (ys5Var != null) {
+                if (xs5Var != null) {
                     long currentTimeMillis = System.currentTimeMillis();
                     long j = this.k1;
                     long j2 = currentTimeMillis - j;
                     if (j == 0) {
                         j2 = 16;
                     }
-                    if (j2 > 30 && bm.r > 60.0f) {
+                    if (j2 > 30 && am.r > 60.0f) {
                         j2 = 30;
                     }
                     f = (j2 / this.t1) + this.i1;
@@ -1240,41 +1240,41 @@ public class ImageReceiver implements zu7, ym {
                     }
                 }
             }
-            if (ys5Var != null) {
-                bm.f3(new k75(this, (byte) 20));
+            if (xs5Var != null) {
+                am.f3(new cb5(this, (byte) 18));
             } else {
                 invalidate();
             }
         }
     }
 
-    public final void d0(ws5 ws5Var, String str, Drawable drawable, String str2, Object obj, int i) {
-        Z(ws5Var, str, null, null, drawable, 0L, str2, obj, i);
+    public final void d0(vs5 vs5Var, String str, Drawable drawable, String str2, Object obj, int i) {
+        Z(vs5Var, str, null, null, drawable, 0L, str2, obj, i);
     }
 
-    @Override // zu7
+    @Override // nu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         int i3;
-        if (i == dv7.r4) {
+        if (i == ru7.r4) {
             String str = (String) objArr[0];
             String str2 = this.i0;
             if (str2 != null && str2.equals(str)) {
                 this.i0 = (String) objArr[1];
-                ws5 ws5Var = (ws5) objArr[2];
-                this.g0 = ws5Var;
-                dt5 dt5Var = this.F;
-                if (dt5Var != null) {
-                    dt5Var.e = ws5Var;
+                vs5 vs5Var = (vs5) objArr[2];
+                this.g0 = vs5Var;
+                ct5 ct5Var = this.F;
+                if (ct5Var != null) {
+                    ct5Var.e = vs5Var;
                 }
             }
             String str3 = this.R;
             if (str3 != null && str3.equals(str)) {
                 this.R = (String) objArr[1];
-                ws5 ws5Var2 = (ws5) objArr[2];
-                this.P = ws5Var2;
-                dt5 dt5Var2 = this.F;
-                if (dt5Var2 != null) {
-                    dt5Var2.a = ws5Var2;
+                vs5 vs5Var2 = (vs5) objArr[2];
+                this.P = vs5Var2;
+                ct5 ct5Var2 = this.F;
+                if (ct5Var2 != null) {
+                    ct5Var2.a = vs5Var2;
                 }
             }
             String str4 = this.Z;
@@ -1282,26 +1282,26 @@ public class ImageReceiver implements zu7, ym {
                 return;
             }
             this.Z = (String) objArr[1];
-            ws5 ws5Var3 = (ws5) objArr[2];
-            this.X = ws5Var3;
-            dt5 dt5Var3 = this.F;
-            if (dt5Var3 != null) {
-                dt5Var3.c = ws5Var3;
+            vs5 vs5Var3 = (vs5) objArr[2];
+            this.X = vs5Var3;
+            ct5 ct5Var3 = this.F;
+            if (ct5Var3 != null) {
+                ct5Var3.c = vs5Var3;
                 return;
             }
             return;
         }
-        if (i == dv7.l1) {
+        if (i == ru7.l1) {
             Integer num = (Integer) objArr[0];
             if (this.x < num.intValue()) {
                 int intValue = this.E | num.intValue();
                 this.E = intValue;
                 if (intValue != 0) {
-                    ia9 y = y();
+                    z99 y = y();
                     if (y != null && y.v()) {
                         y.stop();
                     }
-                    fn m = m();
+                    en m = m();
                     if (m != null) {
                         m.stop();
                         return;
@@ -1312,7 +1312,7 @@ public class ImageReceiver implements zu7, ym {
             }
             return;
         }
-        if (i == dv7.m1) {
+        if (i == ru7.m1) {
             Integer num2 = (Integer) objArr[0];
             if (this.x >= num2.intValue() || (i3 = this.E) == 0) {
                 return;
@@ -1320,14 +1320,14 @@ public class ImageReceiver implements zu7, ym {
             int i4 = i3 & (~num2.intValue());
             this.E = i4;
             if (i4 == 0) {
-                ia9 y2 = y();
+                z99 y2 = y();
                 if (y2 != null) {
                     y2.F = this.t0;
                 }
                 if (this.v0 && y2 != null && y2.v()) {
                     y2.start();
                 }
-                fn m2 = m();
+                en m2 = m();
                 if (!this.u0 || m2 == null) {
                     return;
                 }
@@ -1341,10 +1341,10 @@ public class ImageReceiver implements zu7, ym {
         if (this.c != null) {
             if (this.y1) {
                 for (int i = 0; i < this.c.size(); i++) {
-                    ArrayList arrayList = ((elb) ((at5) this.c.get(i))).a;
+                    ArrayList arrayList = ((zkb) ((zs5) this.c.get(i))).a;
                     if (arrayList != null) {
                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            ((alb) arrayList.get(i2)).b(false);
+                            ((vkb) arrayList.get(i2)).b(false);
                         }
                     }
                 }
@@ -1354,14 +1354,14 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final void e0(String str, String str2, Drawable drawable, String str3, long j) {
-        Z(ws5.g(str), str2, null, null, drawable, j, str3, null, 1);
+        Z(vs5.g(str), str2, null, null, drawable, j, str3, null, 1);
     }
 
     public final void f() {
         for (int i = 0; i < 4; i++) {
             L(i, null);
         }
-        vs5.z().d(this, true);
+        us5.z().d(this, true);
     }
 
     public final void f0(Bitmap bitmap) {
@@ -1374,7 +1374,7 @@ public class ImageReceiver implements zu7, ym {
 
     public final void g0(Drawable drawable) {
         boolean z = true;
-        vs5.z().d(this, true);
+        us5.z().d(this, true);
         if (!this.B0) {
             for (int i = 0; i < 4; i++) {
                 L(i, null);
@@ -1411,48 +1411,48 @@ public class ImageReceiver implements zu7, ym {
             this.F0 = null;
         }
         Drawable drawable2 = this.n0;
-        if (drawable2 instanceof ge9) {
-            a28 a28Var = (a28) ((ge9) drawable2);
-            ws3.q(a28Var.r.K1).v(a28Var);
-            a28Var.n = null;
-            a28Var.r = null;
+        if (drawable2 instanceof xd9) {
+            p18 p18Var = (p18) ((xd9) drawable2);
+            us3.q(p18Var.r.K1).v(p18Var);
+            p18Var.n = null;
+            p18Var.r = null;
         }
-        if (drawable instanceof qm) {
-            qm qmVar = (qm) drawable;
+        if (drawable instanceof pm) {
+            pm pmVar = (pm) drawable;
             if (this.y1) {
-                qmVar.a(this);
+                pmVar.a(this);
             }
-        } else if (drawable instanceof fn) {
-            fn fnVar = (fn) drawable;
+        } else if (drawable instanceof en) {
+            en enVar = (en) drawable;
             View view = this.e;
-            if (fnVar.s0 == null) {
-                fnVar.s0 = new WeakReference(view);
+            if (enVar.s0 == null) {
+                enVar.s0 = new WeakReference(view);
             }
             if (this.y1) {
-                fnVar.e(this);
+                enVar.e(this);
             }
-            boolean z2 = this.w0 || fnVar.o0;
-            if (!fnVar.o0) {
-                fnVar.w0 = z2;
+            boolean z2 = this.w0 || enVar.o0;
+            if (!enVar.o0) {
+                enVar.w0 = z2;
             }
             if (this.u0 && this.E == 0) {
-                fnVar.j();
+                enVar.j();
             }
             boolean z3 = this.x0;
-            fnVar.E = z3;
+            enVar.E = z3;
             if (z3) {
-                fnVar.x(false);
+                enVar.x(false);
             }
-        } else if (drawable instanceof ia9) {
-            ia9 ia9Var = (ia9) drawable;
+        } else if (drawable instanceof z99) {
+            z99 z99Var = (z99) drawable;
             if (this.y1) {
-                ia9Var.J0.add(this);
+                z99Var.J0.add(this);
             }
-            ia9Var.F = this.t0;
-            if (this.v0 && (!ia9Var.v() || this.E == 0)) {
-                ia9Var.start();
+            z99Var.F = this.t0;
+            if (this.v0 && (!z99Var.v() || this.E == 0)) {
+                z99Var.start();
             }
-            ia9Var.F(true);
+            z99Var.F(true);
         }
         this.d0 = null;
         this.c0 = null;
@@ -1462,8 +1462,8 @@ public class ImageReceiver implements zu7, ym {
         this.g0 = null;
         this.h0 = null;
         Drawable drawable3 = this.k0;
-        if (drawable3 instanceof fn) {
-            ((fn) drawable3).v(this);
+        if (drawable3 instanceof en) {
+            ((en) drawable3).v(this);
         }
         this.k0 = null;
         this.i0 = null;
@@ -1490,16 +1490,16 @@ public class ImageReceiver implements zu7, ym {
         this.s0 = 0;
         this.i1 = 1.0f;
         this.j1 = 1.0f;
-        dt5 dt5Var = this.F;
-        if (dt5Var != null) {
-            dt5Var.a = null;
-            dt5Var.c = null;
-            dt5Var.e = null;
-            dt5Var.g = null;
+        ct5 ct5Var = this.F;
+        if (ct5Var != null) {
+            ct5Var.a = null;
+            ct5Var.c = null;
+            ct5Var.e = null;
+            ct5Var.g = null;
         }
-        bt5 bt5Var = this.h1;
-        if (bt5Var != null) {
-            bt5Var.a0(this, (this.b0 == null && this.n0 == null) ? false : true, true, false);
+        at5 at5Var = this.h1;
+        if (at5Var != null) {
+            at5Var.a0(this, (this.b0 == null && this.n0 == null) ? false : true, true, false);
         }
         invalidate();
         if (this.V0 && this.B0 && this.D0 != null) {
@@ -1528,13 +1528,13 @@ public class ImageReceiver implements zu7, ym {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean h(Canvas canvas, ys5 ys5Var) {
+    public final boolean h(Canvas canvas, xs5 xs5Var) {
         boolean z;
         boolean z2;
         int i;
         boolean z3;
-        fn m;
-        ia9 y;
+        en m;
+        z99 y;
         int[] iArr;
         Drawable drawable;
         BitmapShader bitmapShader;
@@ -1572,7 +1572,7 @@ public class ImageReceiver implements zu7, ym {
         Drawable drawable12;
         boolean z8;
         boolean z9;
-        ys5 ys5Var2;
+        xs5 xs5Var2;
         int[] iArr3;
         float f6;
         Drawable drawable13;
@@ -1593,28 +1593,28 @@ public class ImageReceiver implements zu7, ym {
             canvas3.clipRect(f7, f8, imageReceiver.N0 + f7, imageReceiver.O0 + f8);
             canvas3.drawColor(-16777216);
         }
-        boolean z11 = ys5Var != null;
+        boolean z11 = xs5Var != null;
         try {
             if (z11) {
-                m = ys5Var.f;
-                y = ys5Var.g;
-                iArr = ys5Var.h;
-                drawable = ys5Var.j;
-                bitmapShader = ys5Var.i;
-                drawable2 = ys5Var.l;
-                bitmapShader2 = ys5Var.k;
-                bitmapShader3 = ys5Var.n;
-                bitmapShader4 = ys5Var.e;
-                drawable4 = ys5Var.x;
-                z4 = ys5Var.w;
-                drawable3 = ys5Var.m;
+                m = xs5Var.f;
+                y = xs5Var.g;
+                iArr = xs5Var.h;
+                drawable = xs5Var.j;
+                bitmapShader = xs5Var.i;
+                drawable2 = xs5Var.l;
+                bitmapShader2 = xs5Var.k;
+                bitmapShader3 = xs5Var.n;
+                bitmapShader4 = xs5Var.e;
+                drawable4 = xs5Var.x;
+                z4 = xs5Var.w;
+                drawable3 = xs5Var.m;
                 z3 = z11;
-                drawable5 = ys5Var.o;
-                f = ys5Var.p;
-                f2 = ys5Var.q;
-                bitmapShader5 = ys5Var.r;
-                z5 = ys5Var.a;
-                f3 = ys5Var.b;
+                drawable5 = xs5Var.o;
+                f = xs5Var.p;
+                f2 = xs5Var.q;
+                bitmapShader5 = xs5Var.r;
+                z5 = xs5Var.a;
+                f3 = xs5Var.b;
             } else {
                 z3 = z11;
                 m = imageReceiver.m();
@@ -1646,20 +1646,20 @@ public class ImageReceiver implements zu7, ym {
             drawable8 = drawable2;
             drawable9 = drawable;
             int[] iArr4 = iArr;
-            ia9 ia9Var = y;
-            fn fnVar = m;
+            z99 z99Var = y;
+            en enVar = m;
             drawable10 = drawable5;
             bitmapShader6 = bitmapShader3;
             try {
                 int[] iArr5 = !imageReceiver.W0 ? null : iArr4;
-                if (fnVar != null) {
-                    fnVar.B(iArr5);
+                if (enVar != null) {
+                    enVar.B(iArr5);
                 }
                 if (!z5 && !imageReceiver.A0 && !z3) {
                     imageReceiver.A0 = true;
-                    bt5 bt5Var = imageReceiver.h1;
-                    if (bt5Var != null) {
-                        bt5Var.K(imageReceiver);
+                    at5 at5Var = imageReceiver.h1;
+                    if (at5Var != null) {
+                        at5Var.K(imageReceiver);
                     }
                 }
                 boolean z12 = imageReceiver.T0;
@@ -1745,7 +1745,7 @@ public class ImageReceiver implements zu7, ym {
                     drawable13 = drawable15;
                     z9 = z7;
                     f6 = min;
-                    imageReceiver.k(canvas, drawable10, (int) (f4 * 255.0f), bitmapShader14, i2, i3, ys5Var);
+                    imageReceiver.k(canvas, drawable10, (int) (f4 * 255.0f), bitmapShader14, i2, i3, xs5Var);
                     bitmapShader7 = bitmapShader14;
                 }
                 try {
@@ -1755,7 +1755,7 @@ public class ImageReceiver implements zu7, ym {
                     canvas3 = canvas;
                     z = true;
                     z2 = false;
-                    mf4.g(e, z);
+                    lf4.g(e, z);
                     if (imageReceiver.H != null) {
                     }
                     if (z2) {
@@ -1769,8 +1769,8 @@ public class ImageReceiver implements zu7, ym {
                     i5 = i2;
                 } else if (z9) {
                     Drawable drawable16 = drawable13;
-                    imageReceiver.k(canvas, drawable16, (int) (f4 * 255.0f), bitmapShader8, i2, i3, ys5Var);
-                    ys5Var2 = ys5Var;
+                    imageReceiver.k(canvas, drawable16, (int) (f4 * 255.0f), bitmapShader8, i2, i3, xs5Var);
+                    xs5Var2 = xs5Var;
                     drawable12 = drawable16;
                 } else {
                     i4 = i3;
@@ -1783,12 +1783,12 @@ public class ImageReceiver implements zu7, ym {
                                     drawable10 = drawable7;
                                     bitmapShader11 = bitmapShader6;
                                     if (drawable10 != null) {
-                                        int z13 = ((drawable10 instanceof tob) || (drawable10 instanceof zx3)) ? (int) bh4.z(1.0f, f6, f4, 255.0f) : (int) (f2 * f4 * 255.0f);
+                                        int z13 = ((drawable10 instanceof pob) || (drawable10 instanceof wx3)) ? (int) ah4.z(1.0f, f6, f4, 255.0f) : (int) (f2 * f4 * 255.0f);
                                         drawable14 = drawable17;
                                         canvas2 = canvas;
-                                        imageReceiver.k(canvas2, drawable10, z13, bitmapShader11, imageReceiver.e0, imageReceiver.f0, ys5Var);
-                                        if (z13 != 255 && (drawable10 instanceof zx3)) {
-                                            drawable10.setAlpha(dv7.d4);
+                                        imageReceiver.k(canvas2, drawable10, z13, bitmapShader11, imageReceiver.e0, imageReceiver.f0, xs5Var);
+                                        if (z13 != 255 && (drawable10 instanceof wx3)) {
+                                            drawable10.setAlpha(ru7.d4);
                                         }
                                     }
                                 } else {
@@ -1849,7 +1849,7 @@ public class ImageReceiver implements zu7, ym {
                             } catch (Exception e4) {
                                 e = e4;
                                 z = true;
-                                mf4.g(e, z);
+                                lf4.g(e, z);
                                 if (imageReceiver.H != null) {
                                 }
                                 if (z2) {
@@ -1862,22 +1862,22 @@ public class ImageReceiver implements zu7, ym {
                         }
                         if (z2 && imageReceiver.R0 && imageReceiver.c != null) {
                             for (i = 0; i < imageReceiver.c.size(); i++) {
-                                elb elbVar = (elb) ((at5) imageReceiver.c.get(i));
-                                ArrayList arrayList = elbVar.a;
+                                zkb zkbVar = (zkb) ((zs5) imageReceiver.c.get(i));
+                                ArrayList arrayList = zkbVar.a;
                                 if (arrayList != null) {
                                     float alpha = imageReceiver.getAlpha();
                                     float r = imageReceiver.r();
                                     float s = imageReceiver.s();
                                     float f10 = imageReceiver.N0;
-                                    elbVar.d = f10;
+                                    zkbVar.d = f10;
                                     float f11 = (16.0f * f10) / 9.0f;
-                                    elbVar.e = f11;
-                                    elbVar.b = r - (f10 / 2.0f);
-                                    elbVar.c = s - (f11 / 2.0f);
+                                    zkbVar.e = f11;
+                                    zkbVar.b = r - (f10 / 2.0f);
+                                    zkbVar.c = s - (f11 / 2.0f);
                                     canvas3.save();
                                     canvas3.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x());
                                     for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                                        ((alb) arrayList.get(i6)).a(canvas3, alpha);
+                                        ((vkb) arrayList.get(i6)).a(canvas3, alpha);
                                     }
                                     canvas3.restore();
                                 }
@@ -1893,7 +1893,7 @@ public class ImageReceiver implements zu7, ym {
                 } else {
                     canvas2.save();
                     imageReceiver.d1.rewind();
-                    RectF rectF = bm.P;
+                    RectF rectF = am.P;
                     float f12 = imageReceiver.L0;
                     float f13 = imageReceiver.M0;
                     rectF.set(f12, f13, imageReceiver.N0 + f12, imageReceiver.O0 + f13);
@@ -1910,29 +1910,29 @@ public class ImageReceiver implements zu7, ym {
                         fArr[i8 + 1] = f14;
                         i7++;
                     }
-                    imageReceiver.d1.addRoundRect(bm.P, fArr, Path.Direction.CW);
+                    imageReceiver.d1.addRoundRect(am.P, fArr, Path.Direction.CW);
                     canvas2.clipPath(imageReceiver.d1);
-                    float interpolation = ((1.0f - t63.i.getInterpolation(f5)) * imageReceiver.o1) + 1.0f;
+                    float interpolation = ((1.0f - r63.i.getInterpolation(f5)) * imageReceiver.o1) + 1.0f;
                     canvas2.scale(interpolation, interpolation, imageReceiver.r(), imageReceiver.s());
                     z10 = true;
                 }
                 Drawable drawable18 = drawable14;
-                imageReceiver.k(canvas2, drawable18, (int) (f4 * f6 * 255.0f), bitmapShader8, i5, i4, ys5Var);
+                imageReceiver.k(canvas2, drawable18, (int) (f4 * f6 * 255.0f), bitmapShader8, i5, i4, xs5Var);
                 if (z10) {
                     canvas.restore();
                 }
                 imageReceiver = this;
-                ys5Var2 = ys5Var;
+                xs5Var2 = xs5Var;
                 drawable12 = drawable18;
             } else {
                 Drawable drawable19 = drawable11;
                 z9 = z7;
                 imageReceiver = this;
-                ys5Var2 = ys5Var;
-                imageReceiver.k(canvas, drawable19, (int) (f4 * 255.0f), bitmapShader8, i2, i3, ys5Var2);
+                xs5Var2 = xs5Var;
+                imageReceiver.k(canvas, drawable19, (int) (f4 * 255.0f), bitmapShader8, i2, i3, xs5Var2);
                 drawable12 = drawable19;
             }
-            imageReceiver.d(z9 && imageReceiver.n1, ys5Var2);
+            imageReceiver.d(z9 && imageReceiver.n1, xs5Var2);
             canvas3 = canvas;
             z8 = z9;
         } else {
@@ -1941,7 +1941,7 @@ public class ImageReceiver implements zu7, ym {
             if (drawable10 == null) {
                 canvas3 = canvas;
                 z8 = z14;
-                imageReceiver.d(z8, ys5Var);
+                imageReceiver.d(z8, xs5Var);
                 z2 = false;
                 if (drawable12 == null) {
                     imageReceiver.invalidate();
@@ -1955,13 +1955,13 @@ public class ImageReceiver implements zu7, ym {
                 }
                 return z2;
             }
-            if (drawable10 instanceof zlc) {
-                ((zlc) drawable10).e = imageReceiver;
+            if (drawable10 instanceof qlc) {
+                ((qlc) drawable10).e = imageReceiver;
             }
             canvas3 = canvas;
-            imageReceiver.k(canvas3, drawable10, (int) (f4 * 255.0f), null, imageReceiver.e0, imageReceiver.f0, ys5Var);
+            imageReceiver.k(canvas3, drawable10, (int) (f4 * 255.0f), null, imageReceiver.e0, imageReceiver.f0, xs5Var);
             z8 = z14;
-            imageReceiver.d(z8, ys5Var);
+            imageReceiver.d(z8, xs5Var);
         }
         z2 = true;
         if (drawable12 == null) {
@@ -1975,7 +1975,7 @@ public class ImageReceiver implements zu7, ym {
 
     /* JADX WARN: Code restructure failed: missing block: B:107:0x00b3, code lost:
     
-        if ((r9 instanceof zx3) == false) goto L176;
+        if ((r9 instanceof wx3) == false) goto L176;
      */
     /* JADX WARN: Removed duplicated region for block: B:24:0x0063  */
     /* JADX WARN: Removed duplicated region for block: B:27:0x0073  */
@@ -1986,69 +1986,69 @@ public class ImageReceiver implements zu7, ym {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        fn m;
+        en m;
         Drawable drawable2;
         Drawable drawable3;
         Drawable drawable4;
         boolean z2;
-        bt5 bt5Var;
+        at5 at5Var;
         boolean z3;
         if (drawable != null && str != null && this.q0 == i2) {
             if (i == 0) {
                 if (str.equals(this.R)) {
-                    bt5 bt5Var2 = this.h1;
-                    if (bt5Var2 != null) {
-                        bt5Var2.z0(i, drawable);
+                    at5 at5Var2 = this.h1;
+                    if (at5Var2 != null) {
+                        at5Var2.y0(i, drawable);
                     }
-                    if (drawable instanceof fn) {
-                        fn fnVar = (fn) drawable;
-                        fnVar.C(this.r1, this.s1);
-                        if (fnVar.o0) {
-                            vs5.z().D(this.R);
+                    if (drawable instanceof en) {
+                        en enVar = (en) drawable;
+                        enVar.C(this.r1, this.s1);
+                        if (enVar.o0) {
+                            us5.z().D(this.R);
                         }
                         if (this.z1) {
-                            z3 = !fnVar.s();
+                            z3 = !enVar.s();
                             this.T = drawable;
-                            if (drawable instanceof y94) {
+                            if (drawable instanceof x94) {
                             }
                             y0(drawable);
                             if (z3) {
                             }
                             this.i1 = 1.0f;
                             this.j1 = 1.0f;
-                            bt5Var = this.h1;
-                            if (bt5Var != null) {
+                            at5Var = this.h1;
+                            if (at5Var != null) {
                             }
-                            if (!(drawable instanceof qm)) {
+                            if (!(drawable instanceof pm)) {
                             }
                             invalidate();
                             return true;
                         }
                         z3 = true;
                         this.T = drawable;
-                        if (drawable instanceof y94) {
+                        if (drawable instanceof x94) {
                         }
                         y0(drawable);
                         if (z3) {
                         }
                         this.i1 = 1.0f;
                         this.j1 = 1.0f;
-                        bt5Var = this.h1;
-                        if (bt5Var != null) {
+                        at5Var = this.h1;
+                        if (at5Var != null) {
                         }
-                        if (!(drawable instanceof qm)) {
+                        if (!(drawable instanceof pm)) {
                         }
                         invalidate();
                         return true;
                     }
-                    vs5.z().D(this.R);
+                    us5.z().D(this.R);
                     if (this.z1 && (drawable == this.T || this.i1 < 1.0f)) {
                         z3 = false;
                         this.T = drawable;
-                        if (drawable instanceof y94) {
-                            y94 y94Var = (y94) drawable;
-                            this.V = y94Var.b;
-                            this.W = y94Var.a;
+                        if (drawable instanceof x94) {
+                            x94 x94Var = (x94) drawable;
+                            this.V = x94Var.b;
+                            this.W = x94Var.a;
                         }
                         y0(drawable);
                         if (z3 || !this.R0 || (((z || this.T0) && !this.V0) || this.t1 == 0)) {
@@ -2056,13 +2056,13 @@ public class ImageReceiver implements zu7, ym {
                             this.j1 = 1.0f;
                         } else {
                             Drawable drawable5 = this.k0;
-                            if (!(drawable5 instanceof ia9) || !((ia9) drawable5).q()) {
+                            if (!(drawable5 instanceof z99) || !((z99) drawable5).q()) {
                                 Drawable drawable6 = this.k0;
-                                if (!(drawable6 instanceof fn) || !((fn) drawable6).s()) {
-                                    if (this.T instanceof ia9) {
+                                if (!(drawable6 instanceof en) || !((en) drawable6).s()) {
+                                    if (this.T instanceof z99) {
                                         Drawable drawable7 = this.n0;
-                                        if (!(drawable7 instanceof ug6)) {
-                                            if (!(drawable7 instanceof tob)) {
+                                        if (!(drawable7 instanceof tg6)) {
+                                            if (!(drawable7 instanceof pob)) {
                                             }
                                         }
                                     }
@@ -2080,50 +2080,50 @@ public class ImageReceiver implements zu7, ym {
                                 }
                             }
                         }
-                        bt5Var = this.h1;
-                        if (bt5Var != null) {
+                        at5Var = this.h1;
+                        if (at5Var != null) {
                             Drawable drawable9 = this.T;
-                            bt5Var.a0(this, (drawable9 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable9 == null && this.k0 == null, z);
+                            at5Var.a0(this, (drawable9 == null && this.b0 == null && this.n0 == null && this.k0 == null) ? false : true, drawable9 == null && this.k0 == null, z);
                         }
-                        if (!(drawable instanceof qm)) {
-                            qm qmVar = (qm) drawable;
+                        if (!(drawable instanceof pm)) {
+                            pm pmVar = (pm) drawable;
                             if (this.y1) {
-                                qmVar.a(this);
+                                pmVar.a(this);
                             }
-                        } else if (drawable instanceof fn) {
-                            fn fnVar2 = (fn) drawable;
+                        } else if (drawable instanceof en) {
+                            en enVar2 = (en) drawable;
                             boolean z4 = this.w0;
-                            if (!fnVar2.o0) {
-                                fnVar2.w0 = z4;
+                            if (!enVar2.o0) {
+                                enVar2.w0 = z4;
                             }
                             if (this.y1) {
-                                fnVar2.e(this);
+                                enVar2.e(this);
                             }
                             if (this.u0 && this.E == 0) {
-                                fnVar2.j();
+                                enVar2.j();
                             }
                             boolean z5 = this.x0;
-                            fnVar2.E = z5;
+                            enVar2.E = z5;
                             if (z5) {
-                                fnVar2.x(false);
+                                enVar2.x(false);
                             }
                             this.A0 = false;
                             View view = this.e;
                             if (view != null) {
                                 view.invalidate();
                             }
-                        } else if (drawable instanceof ia9) {
-                            ia9 ia9Var = (ia9) drawable;
+                        } else if (drawable instanceof z99) {
+                            z99 z99Var = (z99) drawable;
                             if (this.y1) {
-                                ia9Var.J0.add(this);
+                                z99Var.J0.add(this);
                             }
-                            if (this.v0 && (!ia9Var.v() || this.E == 0)) {
-                                ia9Var.start();
+                            if (this.v0 && (!z99Var.v() || this.E == 0)) {
+                                z99Var.start();
                             }
-                            ia9Var.F(true);
-                            ia9Var.G(this.y0);
-                            ia9Var.M = this.z0;
-                            ia9Var.F0 = this.b;
+                            z99Var.F(true);
+                            z99Var.G(this.y0);
+                            z99Var.M = this.z0;
+                            z99Var.F0 = this.b;
                             this.A0 = false;
                         }
                         invalidate();
@@ -2131,17 +2131,17 @@ public class ImageReceiver implements zu7, ym {
                     }
                     z3 = true;
                     this.T = drawable;
-                    if (drawable instanceof y94) {
+                    if (drawable instanceof x94) {
                     }
                     y0(drawable);
                     if (z3) {
                     }
                     this.i1 = 1.0f;
                     this.j1 = 1.0f;
-                    bt5Var = this.h1;
-                    if (bt5Var != null) {
+                    at5Var = this.h1;
+                    if (at5Var != null) {
                     }
-                    if (!(drawable instanceof qm)) {
+                    if (!(drawable instanceof pm)) {
                     }
                     invalidate();
                     return true;
@@ -2149,17 +2149,17 @@ public class ImageReceiver implements zu7, ym {
             } else {
                 if (i != 3) {
                     if (i == 1) {
-                        if (this.b0 == null && ((this.T0 || (((m = m()) == null || !m.s()) && (((drawable2 = this.T) == null || (drawable2 instanceof fn)) && ((drawable3 = this.k0) == null || (drawable3 instanceof fn))))) && str.equals(this.Z))) {
-                            bt5 bt5Var3 = this.h1;
-                            if (bt5Var3 != null) {
-                                bt5Var3.z0(i, drawable);
+                        if (this.b0 == null && ((this.T0 || (((m = m()) == null || !m.s()) && (((drawable2 = this.T) == null || (drawable2 instanceof en)) && ((drawable3 = this.k0) == null || (drawable3 instanceof en))))) && str.equals(this.Z))) {
+                            at5 at5Var3 = this.h1;
+                            if (at5Var3 != null) {
+                                at5Var3.y0(i, drawable);
                             }
-                            vs5.z().D(this.Z);
+                            us5.z().D(this.Z);
                             this.b0 = drawable;
-                            if (drawable instanceof y94) {
-                                y94 y94Var2 = (y94) drawable;
-                                this.e0 = y94Var2.b;
-                                this.f0 = y94Var2.a;
+                            if (drawable instanceof x94) {
+                                x94 x94Var2 = (x94) drawable;
+                                this.e0 = x94Var2.b;
+                                this.f0 = x94Var2.a;
                             }
                             y0(drawable);
                             if (z || this.l1 == 2) {
@@ -2167,7 +2167,7 @@ public class ImageReceiver implements zu7, ym {
                                 this.j1 = 1.0f;
                             } else {
                                 Object obj = this.h;
-                                if ((obj instanceof pa7) && ((pa7) obj).h4() && ((pa7) this.h).o4()) {
+                                if ((obj instanceof ca7) && ((ca7) obj).h4() && ((ca7) this.h).o4()) {
                                     this.i1 = 1.0f;
                                     this.j1 = 1.0f;
                                 } else {
@@ -2179,30 +2179,30 @@ public class ImageReceiver implements zu7, ym {
                             }
                         }
                     }
-                    bt5Var = this.h1;
-                    if (bt5Var != null) {
+                    at5Var = this.h1;
+                    if (at5Var != null) {
                     }
-                    if (!(drawable instanceof qm)) {
+                    if (!(drawable instanceof pm)) {
                     }
                     invalidate();
                     return true;
                 }
                 if (str.equals(this.i0)) {
-                    bt5 bt5Var4 = this.h1;
-                    if (bt5Var4 != null) {
-                        bt5Var4.z0(i, drawable);
+                    at5 at5Var4 = this.h1;
+                    if (at5Var4 != null) {
+                        at5Var4.y0(i, drawable);
                     }
-                    if (drawable instanceof fn) {
-                        fn fnVar3 = (fn) drawable;
-                        fnVar3.C(this.r1, this.s1);
-                        if (fnVar3.o0) {
-                            vs5.z().D(this.i0);
+                    if (drawable instanceof en) {
+                        en enVar3 = (en) drawable;
+                        enVar3.C(this.r1, this.s1);
+                        if (enVar3.o0) {
+                            us5.z().D(this.i0);
                         }
-                        if (this.z1 && (((z2 = (drawable4 = this.b0) instanceof fn)) || (this.T instanceof fn))) {
-                            fnVar3.y(z2 ? ((fn) drawable4).c : 0L, true, true);
+                        if (this.z1 && (((z2 = (drawable4 = this.b0) instanceof en)) || (this.T instanceof en))) {
+                            enVar3.y(z2 ? ((en) drawable4).c : 0L, true, true);
                         }
                     } else {
-                        vs5.z().D(this.i0);
+                        us5.z().D(this.i0);
                     }
                     this.k0 = drawable;
                     y0(drawable);
@@ -2224,10 +2224,10 @@ public class ImageReceiver implements zu7, ym {
                             }
                         }
                     }
-                    bt5Var = this.h1;
-                    if (bt5Var != null) {
+                    at5Var = this.h1;
+                    if (at5Var != null) {
                     }
-                    if (!(drawable instanceof qm)) {
+                    if (!(drawable instanceof pm)) {
                     }
                     invalidate();
                     return true;
@@ -2237,30 +2237,30 @@ public class ImageReceiver implements zu7, ym {
         return false;
     }
 
-    public final void i(Canvas canvas, BitmapDrawable bitmapDrawable, ys5 ys5Var, int i) {
-        if (ys5Var == null) {
+    public final void i(Canvas canvas, BitmapDrawable bitmapDrawable, xs5 xs5Var, int i) {
+        if (xs5Var == null) {
             bitmapDrawable.setAlpha(i);
-            if (bitmapDrawable instanceof ia9) {
-                ((ia9) bitmapDrawable).m(canvas, null, false, this.s, 0);
+            if (bitmapDrawable instanceof z99) {
+                ((z99) bitmapDrawable).m(canvas, null, false, this.s, 0);
                 return;
-            } else if (bitmapDrawable instanceof fn) {
-                ((fn) bitmapDrawable).l(canvas, false, this.s, 0);
+            } else if (bitmapDrawable instanceof en) {
+                ((en) bitmapDrawable).l(canvas, false, this.s, 0);
                 return;
             } else {
                 bitmapDrawable.draw(canvas);
                 return;
             }
         }
-        if (bitmapDrawable instanceof ia9) {
-            ia9 ia9Var = (ia9) bitmapDrawable;
-            float f = ys5Var.u;
-            float f2 = ys5Var.v;
-            float f3 = ys5Var.t;
-            float f4 = ys5Var.s;
-            ColorFilter colorFilter = ys5Var.z;
-            int i2 = ys5Var.d;
-            Paint[] paintArr = ia9Var.k0;
-            RectF[] rectFArr = ia9Var.j0;
+        if (bitmapDrawable instanceof z99) {
+            z99 z99Var = (z99) bitmapDrawable;
+            float f = xs5Var.u;
+            float f2 = xs5Var.v;
+            float f3 = xs5Var.t;
+            float f4 = xs5Var.s;
+            ColorFilter colorFilter = xs5Var.z;
+            int i2 = xs5Var.d;
+            Paint[] paintArr = z99Var.k0;
+            RectF[] rectFArr = z99Var.j0;
             if (rectFArr[i2] == null) {
                 rectFArr[i2] = new RectF();
                 Paint paint = new Paint(1);
@@ -2270,37 +2270,37 @@ public class ImageReceiver implements zu7, ym {
             paintArr[i2].setAlpha(i);
             paintArr[i2].setColorFilter(colorFilter);
             rectFArr[i2].set(f, f2, f + f3, f4 + f2);
-            ia9Var.m(canvas, null, true, 0L, i2);
+            z99Var.m(canvas, null, true, 0L, i2);
             return;
         }
-        if (!(bitmapDrawable instanceof fn)) {
+        if (!(bitmapDrawable instanceof en)) {
             Bitmap bitmap = bitmapDrawable.getBitmap();
             if (bitmap != null) {
-                Paint paint2 = ys5Var.A;
+                Paint paint2 = xs5Var.A;
                 if (paint2 == null) {
                     paint2 = new Paint(1);
-                    ys5Var.A = paint2;
+                    xs5Var.A = paint2;
                 }
                 paint2.setAlpha(i);
-                ys5Var.A.setColorFilter(ys5Var.z);
+                xs5Var.A.setColorFilter(xs5Var.z);
                 canvas.save();
-                canvas.translate(ys5Var.u, ys5Var.v);
-                canvas.scale(ys5Var.t / bitmap.getWidth(), ys5Var.s / bitmap.getHeight());
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, ys5Var.A);
+                canvas.translate(xs5Var.u, xs5Var.v);
+                canvas.scale(xs5Var.t / bitmap.getWidth(), xs5Var.s / bitmap.getHeight());
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, xs5Var.A);
                 canvas.restore();
                 return;
             }
             return;
         }
-        fn fnVar = (fn) bitmapDrawable;
-        float f5 = ys5Var.u;
-        float f6 = ys5Var.v;
-        float f7 = ys5Var.t;
-        float f8 = ys5Var.s;
-        ColorFilter colorFilter2 = ys5Var.z;
-        int i3 = ys5Var.d;
-        Paint[] paintArr2 = fnVar.r0;
-        RectF[] rectFArr2 = fnVar.q0;
+        en enVar = (en) bitmapDrawable;
+        float f5 = xs5Var.u;
+        float f6 = xs5Var.v;
+        float f7 = xs5Var.t;
+        float f8 = xs5Var.s;
+        ColorFilter colorFilter2 = xs5Var.z;
+        int i3 = xs5Var.d;
+        Paint[] paintArr2 = enVar.r0;
+        RectF[] rectFArr2 = enVar.q0;
         if (rectFArr2[i3] == null) {
             rectFArr2[i3] = new RectF();
             Paint paint3 = new Paint();
@@ -2310,7 +2310,7 @@ public class ImageReceiver implements zu7, ym {
         paintArr2[i3].setAlpha(i);
         paintArr2[i3].setColorFilter(colorFilter2);
         rectFArr2[i3].set(f5, f6, f7 + f5, f8 + f6);
-        fnVar.l(canvas, true, 0L, i3);
+        enVar.l(canvas, true, 0L, i3);
     }
 
     public final void i0(float f, float f2, float f3, float f4) {
@@ -2341,7 +2341,7 @@ public class ImageReceiver implements zu7, ym {
      */
     /* JADX WARN: Code restructure failed: missing block: B:406:0x088e, code lost:
     
-        mf4.g(r0, true);
+        lf4.g(r0, true);
      */
     /* JADX WARN: Removed duplicated region for block: B:114:0x07aa  */
     /* JADX WARN: Removed duplicated region for block: B:116:0x07b4  */
@@ -2362,7 +2362,7 @@ public class ImageReceiver implements zu7, ym {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(Canvas canvas, Drawable drawable, int i, BitmapShader bitmapShader, int i2, int i3, int i4, ys5 ys5Var) {
+    public final void j(Canvas canvas, Drawable drawable, int i, BitmapShader bitmapShader, int i2, int i3, int i4, xs5 xs5Var) {
         float f;
         float f2;
         float f3;
@@ -2370,8 +2370,8 @@ public class ImageReceiver implements zu7, ym {
         ColorFilter colorFilter;
         RectF rectF;
         int[] iArr;
-        tob tobVar;
-        tob tobVar2;
+        pob pobVar;
+        pob pobVar2;
         ColorFilter colorFilter2;
         boolean z;
         boolean z2;
@@ -2385,19 +2385,19 @@ public class ImageReceiver implements zu7, ym {
         float f7;
         float f8;
         float f9;
-        ys5 ys5Var2;
+        xs5 xs5Var2;
         Path path;
         Path path2;
         float f10;
         float f11;
-        if (ys5Var != null) {
-            f = ys5Var.u;
-            f2 = ys5Var.v;
-            f3 = ys5Var.s;
-            f4 = ys5Var.t;
-            rectF = ys5Var.y;
-            colorFilter = ys5Var.z;
-            iArr = ys5Var.h;
+        if (xs5Var != null) {
+            f = xs5Var.u;
+            f2 = xs5Var.v;
+            f3 = xs5Var.s;
+            f4 = xs5Var.t;
+            rectF = xs5Var.y;
+            colorFilter = xs5Var.z;
+            iArr = xs5Var.h;
         } else {
             f = this.L0;
             f2 = this.M0;
@@ -2410,11 +2410,11 @@ public class ImageReceiver implements zu7, ym {
         int[] iArr2 = !this.W0 ? null : iArr;
         if (drawable instanceof BitmapDrawable) {
             BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-            boolean z5 = drawable instanceof ia9;
+            boolean z5 = drawable instanceof z99;
             if (z5) {
-                ((ia9) drawable).a = this.B1;
-            } else if (drawable instanceof fn) {
-                ((fn) drawable).a = this.B1;
+                ((z99) drawable).a = this.B1;
+            } else if (drawable instanceof en) {
+                ((en) drawable).a = this.B1;
             }
             Paint paint = this.a1;
             Paint paint2 = bitmapShader != null ? paint : bitmapDrawable.getPaint();
@@ -2456,8 +2456,8 @@ public class ImageReceiver implements zu7, ym {
                             bitmapDrawable.setColorFilter(colorFilter);
                         }
                     }
-                    z = bitmapDrawable instanceof fn;
-                    if (!z || (bitmapDrawable instanceof ia9)) {
+                    z = bitmapDrawable instanceof en;
+                    if (!z || (bitmapDrawable instanceof z99)) {
                         z2 = z;
                         i5 = i2 % 360;
                         if (i5 != 90 || i5 == 270) {
@@ -2482,7 +2482,7 @@ public class ImageReceiver implements zu7, ym {
                             intrinsicHeight = bitmap.getWidth();
                             intrinsicWidth = bitmap.getHeight();
                         }
-                        z3 = bitmapDrawable instanceof ct5;
+                        z3 = bitmapDrawable instanceof bt5;
                     }
                     float f12 = this.P0 * 2.0f;
                     z4 = z3;
@@ -2496,7 +2496,7 @@ public class ImageReceiver implements zu7, ym {
                     }
                     float f17 = f15;
                     float f18 = f16;
-                    if (bitmapShader == null && ys5Var == null) {
+                    if (bitmapShader == null && xs5Var == null) {
                         boolean z6 = this.S0;
                         float[] fArr = J1;
                         RectF rectF2 = this.b1;
@@ -2505,7 +2505,7 @@ public class ImageReceiver implements zu7, ym {
                             float max = Math.max(f17, f18);
                             float f19 = (int) (intrinsicHeight / max);
                             float f20 = (int) (intrinsicWidth / max);
-                            rectF.set(nq1.y(f4, f19, 2.0f, f), nq1.y(f3, f20, 2.0f, f2), bh4.e(f4, f19, 2.0f, f), bh4.e(f3, f20, 2.0f, f2));
+                            rectF.set(kq1.y(f4, f19, 2.0f, f), kq1.y(f3, f20, 2.0f, f2), ah4.e(f4, f19, 2.0f, f), ah4.e(f3, f20, 2.0f, f2));
                             if (this.R0) {
                                 matrix.reset();
                                 matrix.setTranslate((int) rectF.left, (int) rectF.top);
@@ -2553,7 +2553,7 @@ public class ImageReceiver implements zu7, ym {
                                         }
                                     } catch (Exception e) {
                                         J(bitmapDrawable);
-                                        mf4.g(e, true);
+                                        lf4.g(e, true);
                                     }
                                 }
                             }
@@ -2584,13 +2584,13 @@ public class ImageReceiver implements zu7, ym {
                                 if (f27 > f13) {
                                     float f28 = (int) f27;
                                     f11 = f13;
-                                    rectF.set(bh4.x(f28, f11, 2.0f, f), f2, bh4.e(f28, f11, 2.0f, f), f2 + f14);
+                                    rectF.set(ah4.x(f28, f11, 2.0f, f), f2, ah4.e(f28, f11, 2.0f, f), f2 + f14);
                                     f10 = f14;
                                 } else {
                                     f11 = f13;
                                     float f29 = (int) (intrinsicWidth / f17);
                                     f10 = f14;
-                                    rectF.set(f, bh4.x(f29, f10, 2.0f, f2), f + f11, bh4.e(f29, f10, 2.0f, f2));
+                                    rectF.set(f, ah4.x(f29, f10, 2.0f, f2), f + f11, ah4.e(f29, f10, 2.0f, f2));
                                 }
                             } else {
                                 f10 = f14;
@@ -2621,7 +2621,7 @@ public class ImageReceiver implements zu7, ym {
                                 }
                                 matrix.preScale(min, min);
                                 if (this.q1) {
-                                    float f32 = ((bm.x << 1) + f11) / f11;
+                                    float f32 = ((am.x << 1) + f11) / f11;
                                     matrix.postScale(f32, f32, rectF.centerX(), rectF.centerY());
                                 }
                                 BitmapShader bitmapShader2 = this.L;
@@ -2639,11 +2639,11 @@ public class ImageReceiver implements zu7, ym {
                                         if (f35 > f11) {
                                             width = (int) f35;
                                             float f36 = width;
-                                            rectF.set(bh4.x(f36, f11, 2.0f, f), f2, bh4.e(f36, f11, 2.0f, f), f2 + f10);
+                                            rectF.set(ah4.x(f36, f11, 2.0f, f), f2, ah4.e(f36, f11, 2.0f, f), f2 + f10);
                                         } else {
                                             height = (int) (height / f33);
                                             float f37 = height;
-                                            rectF.set(f, bh4.x(f37, f10, 2.0f, f2), f + f11, bh4.e(f37, f10, 2.0f, f2));
+                                            rectF.set(f, ah4.x(f37, f10, 2.0f, f2), f + f11, ah4.e(f37, f10, 2.0f, f2));
                                         }
                                     } else {
                                         rectF.set(f, f2, f + f11, f2 + f10);
@@ -2677,7 +2677,7 @@ public class ImageReceiver implements zu7, ym {
                                             float f41 = i13;
                                             canvas.drawRoundRect(rectF2, f41, f41, paint);
                                         } else if (z4) {
-                                            RectF rectF3 = bm.P;
+                                            RectF rectF3 = am.P;
                                             rectF3.set(rectF2);
                                             rectF3.inset((-((rectF.width() * 1.2f) - rectF.width())) / 2.0f, (-((rectF.height() * 1.2f) - rectF.height())) / 2.0f);
                                             canvas.drawRect(rectF3, paint);
@@ -2685,10 +2685,10 @@ public class ImageReceiver implements zu7, ym {
                                             canvas.drawRect(rectF2, paint);
                                         }
                                     } catch (Exception e2) {
-                                        if (ys5Var == null) {
+                                        if (xs5Var == null) {
                                             J(bitmapDrawable);
                                         }
-                                        mf4.g(e2, true);
+                                        lf4.g(e2, true);
                                     }
                                 }
                             }
@@ -2702,35 +2702,35 @@ public class ImageReceiver implements zu7, ym {
                             canvas.save();
                             int i14 = (int) (intrinsicHeight / max2);
                             int i15 = (int) (intrinsicWidth / max2);
-                            if (ys5Var == null) {
+                            if (xs5Var == null) {
                                 float f44 = i14;
                                 f9 = f42;
                                 float f45 = i15;
                                 f8 = f43;
-                                rectF.set(nq1.y(f9, f44, 2.0f, f), nq1.y(f8, f45, 2.0f, f2), bh4.e(f9, f44, 2.0f, f), bh4.e(f8, f45, 2.0f, f2));
+                                rectF.set(kq1.y(f9, f44, 2.0f, f), kq1.y(f8, f45, 2.0f, f2), ah4.e(f9, f44, 2.0f, f), ah4.e(f8, f45, 2.0f, f2));
                                 bitmapDrawable.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                                 if (z2) {
-                                    ((fn) bitmapDrawable).z(rectF.left, rectF.top, rectF.width(), rectF.height());
+                                    ((en) bitmapDrawable).z(rectF.left, rectF.top, rectF.width(), rectF.height());
                                 }
                             } else {
                                 f8 = f43;
                                 f9 = f42;
                             }
-                            if (ys5Var == null || iArr5 == null || iArr5[0] <= 0) {
-                                ys5Var2 = ys5Var;
+                            if (xs5Var == null || iArr5 == null || iArr5[0] <= 0) {
+                                xs5Var2 = xs5Var;
                             } else {
                                 canvas.save();
-                                path = ys5Var.B;
+                                path = xs5Var.B;
                                 if (path == null) {
                                     path2 = new Path();
-                                    ys5Var2 = ys5Var;
-                                    ys5Var2.B = path2;
+                                    xs5Var2 = xs5Var;
+                                    xs5Var2.B = path2;
                                 } else {
-                                    ys5Var2 = ys5Var;
-                                    path2 = ys5Var2.B;
+                                    xs5Var2 = xs5Var;
+                                    path2 = xs5Var2.B;
                                 }
                                 path2.rewind();
-                                RectF rectF4 = bm.P;
+                                RectF rectF4 = am.P;
                                 rectF4.set(f, f2, f + f9, f8 + f2);
                                 path2.addRoundRect(rectF4, iArr5[0], iArr5[2], Path.Direction.CW);
                                 canvas.clipPath(path2);
@@ -2738,16 +2738,16 @@ public class ImageReceiver implements zu7, ym {
                             if (this.R0) {
                                 try {
                                     bitmapDrawable.setAlpha(i);
-                                    i(canvas, bitmapDrawable, ys5Var2, i);
+                                    i(canvas, bitmapDrawable, xs5Var2, i);
                                 } catch (Exception e3) {
-                                    if (ys5Var2 == null) {
+                                    if (xs5Var2 == null) {
                                         J(bitmapDrawable);
                                     }
-                                    mf4.g(e3, true);
+                                    lf4.g(e3, true);
                                 }
                             }
                             canvas.restore();
-                            if (ys5Var2 != null && iArr5 != null && iArr5[0] > 0) {
+                            if (xs5Var2 != null && iArr5 != null && iArr5[0] > 0) {
                                 canvas.restore();
                             }
                         } else if (canvas != null) {
@@ -2779,15 +2779,15 @@ public class ImageReceiver implements zu7, ym {
                                 float f46 = intrinsicHeight / f6;
                                 if (f46 > f42) {
                                     float f47 = (int) f46;
-                                    rectF.set(bh4.x(f47, f42, 2.0f, f), f2, bh4.e(f47, f42, 2.0f, f), f2 + f43);
+                                    rectF.set(ah4.x(f47, f42, 2.0f, f), f2, ah4.e(f47, f42, 2.0f, f), f2 + f43);
                                 } else {
                                     float f48 = (int) (intrinsicWidth / f17);
-                                    rectF.set(f, bh4.x(f48, f43, 2.0f, f2), f + f42, bh4.e(f48, f43, 2.0f, f2));
+                                    rectF.set(f, ah4.x(f48, f43, 2.0f, f2), f + f42, ah4.e(f48, f43, 2.0f, f2));
                                 }
                                 if (z2) {
-                                    ((fn) bitmapDrawable).z(f, f2, f42, f43);
+                                    ((en) bitmapDrawable).z(f, f2, f42, f43);
                                 }
-                                if (ys5Var == null) {
+                                if (xs5Var == null) {
                                     if (i16 == 90 || i16 == 270) {
                                         float width2 = rectF.width() / 2.0f;
                                         float height2 = rectF.height() / 2.0f;
@@ -2807,13 +2807,13 @@ public class ImageReceiver implements zu7, ym {
                                                 bitmapDrawable.getPaint().setBlendMode(null);
                                             }
                                         } catch (Exception e4) {
-                                            if (ys5Var == null) {
+                                            if (xs5Var == null) {
                                                 J(bitmapDrawable);
                                             }
-                                            mf4.g(e4, true);
+                                            lf4.g(e4, true);
                                         }
                                     }
-                                    i(canvas, bitmapDrawable, ys5Var, i);
+                                    i(canvas, bitmapDrawable, xs5Var, i);
                                 }
                                 canvas.restore();
                             } else {
@@ -2837,13 +2837,13 @@ public class ImageReceiver implements zu7, ym {
                                 }
                                 rectF.set(f, f2, f + f42, f2 + f43);
                                 if (this.q1) {
-                                    float f49 = -bm.x;
+                                    float f49 = -am.x;
                                     rectF.inset(f49, f49);
                                 }
                                 if (z2) {
-                                    ((fn) bitmapDrawable).z(f, f2, f42, f43);
+                                    ((en) bitmapDrawable).z(f, f2, f42, f43);
                                 }
-                                if (ys5Var == null) {
+                                if (xs5Var == null) {
                                     if (i17 == 90 || i17 == 270) {
                                         float width3 = rectF.width() / 2.0f;
                                         float height3 = rectF.height() / 2.0f;
@@ -2864,21 +2864,21 @@ public class ImageReceiver implements zu7, ym {
                                             }
                                         } catch (Exception e5) {
                                             J(bitmapDrawable);
-                                            mf4.g(e5, true);
+                                            lf4.g(e5, true);
                                         }
                                     }
-                                    i(canvas, bitmapDrawable, ys5Var, i);
+                                    i(canvas, bitmapDrawable, xs5Var, i);
                                 }
                                 canvas.restore();
                             }
                         }
                     }
                     if (!z5) {
-                        ((ia9) drawable).a = false;
+                        ((z99) drawable).a = false;
                         return;
                     } else {
-                        if (drawable instanceof fn) {
-                            ((fn) drawable).a = false;
+                        if (drawable instanceof en) {
+                            ((en) drawable).a = false;
                             return;
                         }
                         return;
@@ -2895,7 +2895,7 @@ public class ImageReceiver implements zu7, ym {
                 if (bitmapShader == null) {
                 }
             }
-            z = bitmapDrawable instanceof fn;
+            z = bitmapDrawable instanceof en;
             if (z) {
             }
             z2 = z;
@@ -2927,7 +2927,7 @@ public class ImageReceiver implements zu7, ym {
             }
         } else {
             float f50 = f4;
-            if (ys5Var == null) {
+            if (xs5Var == null) {
                 if (this.S0) {
                     int intrinsicWidth2 = drawable.getIntrinsicWidth();
                     int intrinsicHeight2 = drawable.getIntrinsicHeight();
@@ -2937,7 +2937,7 @@ public class ImageReceiver implements zu7, ym {
                     float max3 = Math.max(f50 != 0.0f ? intrinsicWidth2 / f52 : 1.0f, f3 == 0.0f ? 1.0f : intrinsicHeight2 / f53);
                     float f54 = (int) (intrinsicWidth2 / max3);
                     float f55 = (int) (intrinsicHeight2 / max3);
-                    rectF.set(nq1.y(f50, f54, 2.0f, f), nq1.y(f3, f55, 2.0f, f2), bh4.e(f50, f54, 2.0f, f), bh4.e(f3, f55, 2.0f, f2));
+                    rectF.set(kq1.y(f50, f54, 2.0f, f), kq1.y(f3, f55, 2.0f, f2), ah4.e(f50, f54, 2.0f, f), ah4.e(f3, f55, 2.0f, f2));
                 } else {
                     rectF.set(f, f2, f + f50, f3 + f2);
                 }
@@ -2946,46 +2946,46 @@ public class ImageReceiver implements zu7, ym {
             if (!this.R0 || canvas == null) {
                 return;
             }
-            if (!(drawable instanceof tob)) {
+            if (!(drawable instanceof pob)) {
                 if (drawable instanceof hl2) {
                     Drawable drawable2 = ((hl2) drawable).a;
-                    if (drawable2 instanceof tob) {
-                        tobVar2 = (tob) drawable2;
-                        tobVar2.k = this;
+                    if (drawable2 instanceof pob) {
+                        pobVar2 = (pob) drawable2;
+                        pobVar2.k = this;
                     }
                 }
-                tobVar = null;
+                pobVar = null;
                 if (colorFilter != null && drawable != null) {
                     drawable.setColorFilter(colorFilter);
                 }
                 drawable.setAlpha(i);
-                if (ys5Var != null) {
+                if (xs5Var != null) {
                     drawable.draw(canvas);
-                } else if (tobVar != null) {
-                    long j = ys5Var.c;
+                } else if (pobVar != null) {
+                    long j = xs5Var.c;
                     if (j == 0) {
                         j = System.currentTimeMillis();
                     }
-                    ((tob) drawable).c(canvas, true, ys5Var.d, j, ys5Var.u, ys5Var.v, ys5Var.t, ys5Var.s);
+                    ((pob) drawable).c(canvas, true, xs5Var.d, j, xs5Var.u, xs5Var.v, xs5Var.t, xs5Var.s);
                 } else {
                     drawable.draw(canvas);
                 }
-                if (tobVar == null) {
-                    tobVar.k = null;
+                if (pobVar == null) {
+                    pobVar.k = null;
                     return;
                 }
                 return;
             }
-            tobVar2 = (tob) drawable;
-            tobVar2.k = this;
-            tobVar = tobVar2;
+            pobVar2 = (pob) drawable;
+            pobVar2.k = this;
+            pobVar = pobVar2;
             if (colorFilter != null) {
                 drawable.setColorFilter(colorFilter);
             }
             drawable.setAlpha(i);
-            if (ys5Var != null) {
+            if (xs5Var != null) {
             }
-            if (tobVar == null) {
+            if (pobVar == null) {
             }
         }
     }
@@ -2999,7 +2999,7 @@ public class ImageReceiver implements zu7, ym {
         }
     }
 
-    public final void k(Canvas canvas, Drawable drawable, int i, BitmapShader bitmapShader, int i2, int i3, ys5 ys5Var) {
+    public final void k(Canvas canvas, Drawable drawable, int i, BitmapShader bitmapShader, int i2, int i3, xs5 xs5Var) {
         if (this.f1 == 0) {
             float f = this.u1;
             if (f != 0.0f) {
@@ -3018,10 +3018,10 @@ public class ImageReceiver implements zu7, ym {
         }
         float f3 = this.u1;
         if (f3 == 0.0f || f3 == 1.0f) {
-            j(canvas, drawable, i, bitmapShader, i2, i3, i4, ys5Var);
+            j(canvas, drawable, i, bitmapShader, i2, i3, i4, xs5Var);
         } else {
-            j(canvas, drawable, i, bitmapShader, i2, i3, i4, ys5Var);
-            j(canvas, drawable, (int) (i * this.u1), bitmapShader, i2, i3, this.v1, ys5Var);
+            j(canvas, drawable, i, bitmapShader, i2, i3, i4, xs5Var);
+            j(canvas, drawable, (int) (i * this.u1), bitmapShader, i2, i3, this.v1, xs5Var);
         }
     }
 
@@ -3034,22 +3034,22 @@ public class ImageReceiver implements zu7, ym {
         }
     }
 
-    public final qm l() {
+    public final pm l() {
         Drawable drawable = this.k0;
-        if (drawable instanceof qm) {
-            return (qm) drawable;
+        if (drawable instanceof pm) {
+            return (pm) drawable;
         }
         Drawable drawable2 = this.T;
-        if (drawable2 instanceof qm) {
-            return (qm) drawable2;
+        if (drawable2 instanceof pm) {
+            return (pm) drawable2;
         }
         Drawable drawable3 = this.b0;
-        if (drawable3 instanceof qm) {
-            return (qm) drawable3;
+        if (drawable3 instanceof pm) {
+            return (pm) drawable3;
         }
         Drawable drawable4 = this.n0;
-        if (drawable4 instanceof qm) {
-            return (qm) drawable4;
+        if (drawable4 instanceof pm) {
+            return (pm) drawable4;
         }
         return null;
     }
@@ -3058,22 +3058,22 @@ public class ImageReceiver implements zu7, ym {
         this.N0 = i;
     }
 
-    public final fn m() {
+    public final en m() {
         Drawable drawable = this.k0;
-        if (drawable instanceof fn) {
-            return (fn) drawable;
+        if (drawable instanceof en) {
+            return (en) drawable;
         }
         Drawable drawable2 = this.T;
-        if (drawable2 instanceof fn) {
-            return (fn) drawable2;
+        if (drawable2 instanceof en) {
+            return (en) drawable2;
         }
         Drawable drawable3 = this.b0;
-        if (drawable3 instanceof fn) {
-            return (fn) drawable3;
+        if (drawable3 instanceof en) {
+            return (en) drawable3;
         }
         Drawable drawable4 = this.n0;
-        if (drawable4 instanceof fn) {
-            return (fn) drawable4;
+        if (drawable4 instanceof en) {
+            return (en) drawable4;
         }
         return null;
     }
@@ -3081,12 +3081,12 @@ public class ImageReceiver implements zu7, ym {
     public final void m0(int i) {
         this.x = i;
         if (this.y1) {
-            this.E = dv7.e().p & (~this.x);
+            this.E = ru7.e().p & (~this.x);
         }
     }
 
     public final Bitmap n() {
-        ia9 y = y();
+        z99 y = y();
         if (y != null && y.q()) {
             if (y.R != null) {
                 return y.R;
@@ -3096,20 +3096,20 @@ public class ImageReceiver implements zu7, ym {
             }
             return null;
         }
-        fn m = m();
+        en m = m();
         if (m != null && m.s()) {
             return m.m();
         }
         Drawable drawable = this.k0;
-        if ((drawable instanceof BitmapDrawable) && !(drawable instanceof fn) && !(drawable instanceof ia9)) {
+        if ((drawable instanceof BitmapDrawable) && !(drawable instanceof en) && !(drawable instanceof z99)) {
             return ((BitmapDrawable) drawable).getBitmap();
         }
         Drawable drawable2 = this.T;
-        if ((drawable2 instanceof BitmapDrawable) && !(drawable2 instanceof fn) && !(drawable instanceof ia9)) {
+        if ((drawable2 instanceof BitmapDrawable) && !(drawable2 instanceof en) && !(drawable instanceof z99)) {
             return ((BitmapDrawable) drawable2).getBitmap();
         }
         Drawable drawable3 = this.b0;
-        if ((drawable3 instanceof BitmapDrawable) && !(drawable3 instanceof fn) && !(drawable instanceof ia9)) {
+        if ((drawable3 instanceof BitmapDrawable) && !(drawable3 instanceof en) && !(drawable instanceof z99)) {
             return ((BitmapDrawable) drawable3).getBitmap();
         }
         Drawable drawable4 = this.n0;
@@ -3123,18 +3123,18 @@ public class ImageReceiver implements zu7, ym {
         this.r1 = j;
         this.s1 = j2;
         Drawable drawable = this.k0;
-        if (drawable instanceof fn) {
-            ((fn) drawable).C(j, j2);
+        if (drawable instanceof en) {
+            ((en) drawable).C(j, j2);
         }
     }
 
     public final int o() {
-        fn m = m();
+        en m = m();
         if (m != null) {
             int i = this.V;
             return (i % 360 == 0 || i % 360 == 180) ? m.getIntrinsicHeight() : m.getIntrinsicWidth();
         }
-        ia9 y = y();
+        z99 y = y();
         if (y != null) {
             return y.c;
         }
@@ -3169,29 +3169,29 @@ public class ImageReceiver implements zu7, ym {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final zs5 p() {
+    public final ys5 p() {
         Bitmap bitmap;
         String str;
         Bitmap bitmap2;
         String str2;
-        fn m = m();
-        ia9 y = y();
+        en m = m();
+        z99 y = y();
         int i = 0;
         if (y != null && y.q()) {
             bitmap = y.R != null ? y.R : y.S != null ? y.S : null;
         } else if (m == null || !m.s()) {
             Drawable drawable = this.k0;
-            if (!(drawable instanceof BitmapDrawable) || (drawable instanceof fn) || (drawable instanceof ia9)) {
+            if (!(drawable instanceof BitmapDrawable) || (drawable instanceof en) || (drawable instanceof z99)) {
                 Drawable drawable2 = this.T;
-                if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof fn) || (drawable instanceof ia9)) {
+                if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof en) || (drawable instanceof z99)) {
                     Drawable drawable3 = this.b0;
-                    if (!(drawable3 instanceof BitmapDrawable) || (drawable3 instanceof fn) || (drawable instanceof ia9)) {
+                    if (!(drawable3 instanceof BitmapDrawable) || (drawable3 instanceof en) || (drawable instanceof z99)) {
                         Drawable drawable4 = this.n0;
                         if (!(drawable4 instanceof BitmapDrawable)) {
                             bitmap = null;
                             str = null;
                             if (bitmap != null) {
-                                return new zs5(bitmap, str, i);
+                                return new ys5(bitmap, str, i);
                             }
                             return null;
                         }
@@ -3217,7 +3217,7 @@ public class ImageReceiver implements zu7, ym {
             bitmap = m.m();
             i = m.d[2];
             if (i != 0) {
-                return new zs5(Bitmap.createBitmap(bitmap), null, i);
+                return new ys5(Bitmap.createBitmap(bitmap), null, i);
             }
         }
         str = null;
@@ -3227,7 +3227,7 @@ public class ImageReceiver implements zu7, ym {
 
     public final void p0(View view) {
         this.e = view;
-        fn m = m();
+        en m = m();
         if (m == null || !this.y1) {
             return;
         }
@@ -3238,12 +3238,12 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final int q() {
-        fn m = m();
+        en m = m();
         if (m != null) {
             int i = this.V;
             return (i % 360 == 0 || i % 360 == 180) ? m.getIntrinsicWidth() : m.getIntrinsicHeight();
         }
-        ia9 y = y();
+        z99 y = y();
         if (y != null) {
             return y.b;
         }
@@ -3362,14 +3362,14 @@ public class ImageReceiver implements zu7, ym {
         }
     }
 
-    public final zs5 u() {
+    public final ys5 u() {
         String str;
         Drawable drawable = this.k0;
-        if (!(drawable instanceof BitmapDrawable) || (drawable instanceof fn) || (drawable instanceof ia9)) {
+        if (!(drawable instanceof BitmapDrawable) || (drawable instanceof en) || (drawable instanceof z99)) {
             Drawable drawable2 = this.T;
-            if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof fn) || (drawable instanceof ia9)) {
+            if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof en) || (drawable instanceof z99)) {
                 drawable2 = this.b0;
-                if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof fn) || (drawable instanceof ia9)) {
+                if (!(drawable2 instanceof BitmapDrawable) || (drawable2 instanceof en) || (drawable instanceof z99)) {
                     drawable = this.n0;
                     if (drawable instanceof BitmapDrawable) {
                         str = null;
@@ -3390,43 +3390,43 @@ public class ImageReceiver implements zu7, ym {
         if (drawable == null) {
             return null;
         }
-        zs5 zs5Var = new zs5();
-        zs5Var.d = drawable;
-        zs5Var.a = str;
-        zs5Var.e = 0;
+        ys5 ys5Var = new ys5();
+        ys5Var.d = drawable;
+        ys5Var.a = str;
+        ys5Var.e = 0;
         if (str != null) {
-            vs5.z().D(zs5Var.a);
+            us5.z().D(ys5Var.a);
         }
-        return zs5Var;
+        return ys5Var;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void u0(Drawable drawable) {
-        kz kzVar;
+        iz izVar;
         Drawable drawable2 = this.n0;
         if (drawable != drawable2) {
-            if (!(drawable2 instanceof kz)) {
-                kzVar = null;
+            if (!(drawable2 instanceof iz)) {
+                izVar = null;
             } else if (drawable2.equals(drawable)) {
                 return;
             } else {
-                kzVar = (kz) this.n0;
+                izVar = (iz) this.n0;
             }
             this.n0 = drawable;
-            if (this.y1 && (drawable instanceof kz)) {
-                ((kz) drawable).c(this);
+            if (this.y1 && (drawable instanceof iz)) {
+                ((iz) drawable).c(this);
             }
-            if (!this.y1 || kzVar == null) {
+            if (!this.y1 || izVar == null) {
                 return;
             }
-            kzVar.b(this);
+            izVar.b(this);
         }
     }
 
     public final float v() {
         float width;
         float height;
-        int i = this.V % dv7.J2;
+        int i = this.V % ru7.J2;
         RectF rectF = this.Q0;
         if (i != 0) {
             width = rectF.height();
@@ -3443,9 +3443,9 @@ public class ImageReceiver implements zu7, ym {
             this.R0 = z;
             if (z2) {
                 invalidate();
-                s39 s39Var = this.F1;
-                if (s39Var != null) {
-                    s39Var.run();
+                h39 h39Var = this.F1;
+                if (h39Var != null) {
+                    h39Var.run();
                 }
             }
         }
@@ -3456,7 +3456,7 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final void w0(boolean z) {
-        fn m = m();
+        en m = m();
         if (m != null) {
             boolean z2 = this.w0;
             if (!m.o0) {
@@ -3465,7 +3465,7 @@ public class ImageReceiver implements zu7, ym {
             m.start();
             return;
         }
-        ia9 y = y();
+        z99 y = y();
         if (y == null || y.l0) {
             return;
         }
@@ -3477,33 +3477,33 @@ public class ImageReceiver implements zu7, ym {
     }
 
     public final void x0() {
-        fn m = m();
+        en m = m();
         if (m != null) {
             m.stop();
             return;
         }
-        ia9 y = y();
+        z99 y = y();
         if (y != null) {
             y.stop();
         }
     }
 
-    public final ia9 y() {
+    public final z99 y() {
         Drawable drawable = this.k0;
-        if (drawable instanceof ia9) {
-            return (ia9) drawable;
+        if (drawable instanceof z99) {
+            return (z99) drawable;
         }
         Drawable drawable2 = this.T;
-        if (drawable2 instanceof ia9) {
-            return (ia9) drawable2;
+        if (drawable2 instanceof z99) {
+            return (z99) drawable2;
         }
         Drawable drawable3 = this.b0;
-        if (drawable3 instanceof ia9) {
-            return (ia9) drawable3;
+        if (drawable3 instanceof z99) {
+            return (z99) drawable3;
         }
         Drawable drawable4 = this.n0;
-        if (drawable4 instanceof ia9) {
-            return (ia9) drawable4;
+        if (drawable4 instanceof z99) {
+            return (z99) drawable4;
         }
         return null;
     }
@@ -3521,11 +3521,11 @@ public class ImageReceiver implements zu7, ym {
                     return;
                 }
                 BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-                if (bitmapDrawable instanceof ia9) {
+                if (bitmapDrawable instanceof z99) {
                     return;
                 }
-                if (bitmapDrawable instanceof fn) {
-                    ((fn) drawable).B(z);
+                if (bitmapDrawable instanceof en) {
+                    ((en) drawable).B(z);
                     return;
                 } else {
                     if (bitmapDrawable.getBitmap() == null || bitmapDrawable.getBitmap().isRecycled()) {

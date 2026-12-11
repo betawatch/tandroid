@@ -1,43 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class jff {
-    public void a(udf udfVar, udf udfVar2) {
-        udfVar.b = udfVar2;
-    }
-
-    public void b(udf udfVar, Thread thread) {
-        udfVar.a = thread;
-    }
-
-    public boolean c(uif uifVar, bqe bqeVar, bqe bqeVar2) {
-        synchronized (uifVar) {
-            if (uifVar.b != bqeVar) {
-                return false;
+    public static String a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
             }
-            uifVar.b = bqeVar2;
-            return true;
+            i++;
         }
-    }
-
-    public boolean d(uif uifVar, Object obj, Object obj2) {
-        synchronized (uifVar) {
-            if (uifVar.a != obj) {
-                return false;
-            }
-            uifVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(uif uifVar, udf udfVar, udf udfVar2) {
-        synchronized (uifVar) {
-            if (uifVar.c != udfVar) {
-                return false;
-            }
-            uifVar.c = udfVar2;
-            return true;
-        }
+        return str;
     }
 }

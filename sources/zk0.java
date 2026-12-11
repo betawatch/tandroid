@@ -1,90 +1,135 @@
 // default package
 
-import java.util.Arrays;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class zk0 implements Cloneable {
-    public static final int[] c = new int[0];
-    public int b = 0;
-    public int[] a = c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class zk0 {
+    public static volatile zk0[] f = new zk0[4];
+    public static final Object[] g = new Object[4];
+    public final int a;
+    public long b;
+    public xk0 c;
+    public final Set d;
+    public boolean e;
 
-    public final void a(boolean z) {
-        c(this.b + 1);
-        if (z) {
-            int[] iArr = this.a;
-            int i = this.b;
-            int i2 = i / 32;
-            iArr[i2] = iArr[i2] | (1 << (i & 31));
+    static {
+        for (int i = 0; i < 4; i++) {
+            g[i] = new Object();
         }
-        this.b++;
     }
 
-    public final void b(int i, int i2) {
-        if (i2 < 0 || i2 > 32) {
-            jh6.j("Num bits must be between 0 and 32");
-            return;
-        }
-        int i3 = this.b;
-        c(i3 + i2);
-        for (int i4 = i2 - 1; i4 >= 0; i4--) {
-            if (((1 << i4) & i) != 0) {
-                int[] iArr = this.a;
-                int i5 = i3 / 32;
-                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+    public zk0(int i) {
+        zk0 zk0Var;
+        Exception exc;
+        yk0 yk0Var;
+        this.a = i;
+        SharedPreferences sharedPreferences = li7.s1(i).a4;
+        this.b = sharedPreferences.getLong("bday_check", 0L);
+        yk0 yk0Var2 = null;
+        String string = sharedPreferences.getString("bday_contacts", null);
+        if (string != null) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                int readInt32 = serializedData.readInt32(true);
+                if (readInt32 != 290452237) {
+                    try {
+                        int i2 = yk0.b;
+                    } catch (Exception e) {
+                        exc = e;
+                        zk0Var = this;
+                        lf4.g(exc, true);
+                        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                    }
+                } else {
+                    try {
+                        yk0Var2 = new yk0();
+                    } catch (Exception e2) {
+                        zk0Var = this;
+                        exc = e2;
+                        lf4.g(exc, true);
+                        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                    }
+                }
+                yk0Var = (yk0) TLObject.TLdeserialize(yk0.class, yk0Var2, serializedData, readInt32, true);
+            } catch (Exception e3) {
+                e = e3;
+                zk0Var = this;
             }
-            i3++;
+            if (yk0Var != null && !yk0Var.a.isEmpty()) {
+                ArrayList arrayList = new ArrayList();
+                for (int i3 = 0; i3 < yk0Var.a.size(); i3++) {
+                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) yk0Var.a.get(i3)).contact_id));
+                }
+                zk0Var = this;
+                try {
+                    zk7.a0(i).a.b(new ou6((Object) zk0Var, i, (Object) arrayList, (Object) yk0Var, (byte) 6));
+                } catch (Exception e4) {
+                    e = e4;
+                    exc = e;
+                    lf4.g(exc, true);
+                    zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                }
+                zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+            }
         }
-        this.b = i3;
+        zk0Var = this;
+        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
     }
 
-    public final void c(int i) {
-        if (i > (this.a.length << 5)) {
-            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
-            int[] iArr2 = this.a;
-            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
-            this.a = iArr;
+    public static zk0 a(int i) {
+        zk0 zk0Var;
+        zk0 zk0Var2 = f[i];
+        if (zk0Var2 != null) {
+            return zk0Var2;
         }
-    }
-
-    public final Object clone() {
-        int[] iArr = (int[]) this.a.clone();
-        int i = this.b;
-        zk0 zk0Var = new zk0();
-        zk0Var.a = iArr;
-        zk0Var.b = i;
+        synchronized (g[i]) {
+            zk0Var = f[i];
+            if (zk0Var == null) {
+                zk0[] zk0VarArr = f;
+                zk0 zk0Var3 = new zk0(i);
+                zk0VarArr[i] = zk0Var3;
+                zk0Var = zk0Var3;
+            }
+        }
         return zk0Var;
     }
 
-    public final boolean d(int i) {
-        return (this.a[i / 32] & (1 << (i & 31))) != 0;
+    public static boolean d(TLRPC.UserFull userFull) {
+        return (userFull == null || !e(userFull.birthday) || rjc.c(userFull)) ? false : true;
     }
 
-    public final int e() {
-        return (this.b + 7) / 8;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zk0)) {
+    public static boolean e(TL_account.TL_birthday tL_birthday) {
+        if (tL_birthday == null) {
             return false;
         }
-        zk0 zk0Var = (zk0) obj;
-        return this.b == zk0Var.b && Arrays.equals(this.a, zk0Var.a);
+        Calendar calendar = Calendar.getInstance();
+        return tL_birthday.day == calendar.get(5) && tL_birthday.month == calendar.get(2) + 1;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a) + (this.b * 31);
-    }
-
-    public final String toString() {
-        int i = this.b;
-        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if ((i2 & 7) == 0) {
-                sb.append(' ');
-            }
-            sb.append(d(i2) ? 'X' : '.');
+    public final xk0 b() {
+        xk0 xk0Var = this.c;
+        if (xk0Var == null || this.d.contains(xk0Var.a)) {
+            return null;
         }
-        return sb.toString();
+        return this.c;
+    }
+
+    public final boolean c(long j) {
+        xk0 xk0Var = this.c;
+        if (xk0Var != null && xk0Var.a(j)) {
+            return true;
+        }
+        TLRPC.UserFull Y1 = li7.s1(this.a).Y1(j);
+        return (Y1 == null || !e(Y1.birthday) || rjc.c(Y1)) ? false : true;
     }
 }

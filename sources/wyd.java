@@ -1,67 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public abstract class wyd {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
-            }
-            u2Var.b = l2Var2;
-            return true;
-        }
-    }
+public enum wyd {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(uqd.class, uqd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
-            }
-            u2Var.a = obj2;
-            return true;
-        }
-    }
+    public final Class a;
 
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
-        }
-    }
-
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
-        }
-        return l2Var;
-    }
-
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
-        }
-        return t2Var;
-    }
-
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
-    }
-
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
+    wyd(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,44 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v33 implements Runnable {
+public final /* synthetic */ class v33 extends dw4 implements rv4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z33 b;
-    public final /* synthetic */ d33 c;
 
-    public /* synthetic */ v33(z33 z33Var, d33 d33Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v33(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = z33Var;
-        this.c = d33Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        z33 z33Var = this.b;
-        switch (b) {
+    @Override // rv4
+    public final Object invoke(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                p43 p43Var = z33Var.f;
-                if (p43Var != null) {
-                    p43Var.F(obj);
-                    return;
-                } else {
-                    hx5.e("callback");
-                    throw null;
-                }
+                ((r43) this.receiver).getClass();
+                break;
+            case 1:
+                ((r43) this.receiver).getClass();
+                break;
+            case 2:
+                ((r43) this.receiver).getClass();
+                break;
+            case 3:
+                ((r43) this.receiver).getClass();
+                break;
             default:
-                p43 p43Var2 = z33Var.f;
-                if (p43Var2 == null) {
-                    hx5.e("callback");
-                    throw null;
-                }
-                if (obj == null) {
-                    obj = new c33("No provider data returned", (byte) 2);
-                }
-                p43Var2.F(obj);
-                return;
+                ((r43) this.receiver).getClass();
+                break;
         }
+        return r43.b((String) obj, (String) obj2);
     }
 }

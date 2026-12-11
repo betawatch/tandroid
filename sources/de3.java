@@ -1,59 +1,111 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class de3 implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class de3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ je3 c;
+    public final /* synthetic */ zf9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ViewPropertyAnimator f;
+    public final /* synthetic */ iua h;
 
-    public /* synthetic */ de3(je3 je3Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ de3(iua iuaVar, zf9 zf9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.c = je3Var;
-        this.b = arrayList;
+        this.h = iuaVar;
+        this.b = zf9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        ArrayList arrayList = this.b;
-        je3 je3Var = this.c;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
         switch (b) {
             case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ie3 ie3Var = (ie3) obj;
-                    je3Var.C(ie3Var.a, ie3Var);
-                    je3Var.w.add(ie3Var);
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
                 }
-                arrayList.clear();
-                je3Var.u.remove(arrayList);
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                    break;
+                }
                 break;
             default:
-                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((ig9) arrayList.get(size2)).b());
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
                 }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    ig9 ig9Var = (ig9) arrayList.get(size3);
-                    View view = ig9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    je3Var.y.add(ig9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(je3Var.h()).setStartDelay((ig9Var.b() - i2) * je3Var.D).setInterpolator(je3Var.h);
-                    animate.setUpdateListener(new be3(je3Var, ig9Var, (byte) 1));
-                    animate.setListener(new ee3(je3Var, ig9Var, view, animate)).start();
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
                 }
-                arrayList.clear();
-                je3Var.t.remove(arrayList);
+                View view2 = this.b.a;
+                if (!(view2 instanceof xh3)) {
+                    if (view2 instanceof km3) {
+                        ((km3) view2).a = false;
+                        break;
+                    }
+                } else {
+                    ((xh3) view2).setMoving(false);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zf9 zf9Var = this.b;
+        iua iuaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                he3 he3Var = (he3) iuaVar;
+                he3Var.P(zf9Var);
+                he3Var.v(zf9Var);
+                he3Var.z.remove(zf9Var);
+                he3Var.G();
+                he3Var.z(zf9Var);
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                zj3 zj3Var = (zj3) iuaVar;
+                zj3Var.v(zf9Var);
+                zj3Var.w.remove(zf9Var);
+                zj3Var.A();
+                View view = zf9Var.a;
+                if (view instanceof xh3) {
+                    ((xh3) view).setMoving(false);
+                } else if (view instanceof km3) {
+                    ((km3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

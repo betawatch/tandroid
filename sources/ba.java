@@ -10,10 +10,10 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class ba extends c4 {
-    public static final Parcelable.Creator<ba> CREATOR = new xed((byte) 27);
+    public static final Parcelable.Creator<ba> CREATOR = new qed((byte) 27);
     public final String a;
     public final String b;
     public final long c;
@@ -25,10 +25,10 @@ public final class ba extends c4 {
     public final String r;
     public final long s;
     public final String w;
-    public final ulc x;
+    public final llc x;
     public final JSONObject y;
 
-    public ba(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, ulc ulcVar) {
+    public ba(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, llc llcVar) {
         this.a = str;
         this.b = str2;
         this.c = j;
@@ -40,7 +40,7 @@ public final class ba extends c4 {
         this.r = str8;
         this.s = j2;
         this.w = str9;
-        this.x = ulcVar;
+        this.x = llcVar;
         if (TextUtils.isEmpty(str6)) {
             this.y = new JSONObject();
             return;
@@ -60,7 +60,7 @@ public final class ba extends c4 {
         try {
             jSONObject.put("id", this.a);
             long j = this.c;
-            Pattern pattern = bf1.a;
+            Pattern pattern = af1.a;
             jSONObject.put("duration", j / 1000.0d);
             long j2 = this.s;
             if (j2 != -1) {
@@ -98,9 +98,9 @@ public final class ba extends c4 {
             if (str7 != null) {
                 jSONObject.put("hlsSegmentFormat", str7);
             }
-            ulc ulcVar = this.x;
-            if (ulcVar != null) {
-                jSONObject.put("vastAdsRequest", ulcVar.b());
+            llc llcVar = this.x;
+            if (llcVar != null) {
+                jSONObject.put("vastAdsRequest", llcVar.b());
             }
         } catch (JSONException unused) {
         }
@@ -115,7 +115,7 @@ public final class ba extends c4 {
             return false;
         }
         ba baVar = (ba) obj;
-        return bf1.d(this.a, baVar.a) && bf1.d(this.b, baVar.b) && this.c == baVar.c && bf1.d(this.d, baVar.d) && bf1.d(this.e, baVar.e) && bf1.d(this.f, baVar.f) && bf1.d(this.h, baVar.h) && bf1.d(this.n, baVar.n) && bf1.d(this.r, baVar.r) && this.s == baVar.s && bf1.d(this.w, baVar.w) && bf1.d(this.x, baVar.x);
+        return af1.d(this.a, baVar.a) && af1.d(this.b, baVar.b) && this.c == baVar.c && af1.d(this.d, baVar.d) && af1.d(this.e, baVar.e) && af1.d(this.f, baVar.f) && af1.d(this.h, baVar.h) && af1.d(this.n, baVar.n) && af1.d(this.r, baVar.r) && this.s == baVar.s && af1.d(this.w, baVar.w) && af1.d(this.x, baVar.x);
     }
 
     public final int hashCode() {
@@ -124,21 +124,21 @@ public final class ba extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.q(parcel, 4, 8);
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        r7f.l(parcel, 5, this.d);
-        r7f.l(parcel, 6, this.e);
-        r7f.l(parcel, 7, this.f);
-        r7f.l(parcel, 8, this.h);
-        r7f.l(parcel, 9, this.n);
-        r7f.l(parcel, 10, this.r);
-        r7f.q(parcel, 11, 8);
+        i7f.l(parcel, 5, this.d);
+        i7f.l(parcel, 6, this.e);
+        i7f.l(parcel, 7, this.f);
+        i7f.l(parcel, 8, this.h);
+        i7f.l(parcel, 9, this.n);
+        i7f.l(parcel, 10, this.r);
+        i7f.q(parcel, 11, 8);
         parcel.writeLong(this.s);
-        r7f.l(parcel, 12, this.w);
-        r7f.k(parcel, 13, this.x, i);
-        r7f.s(parcel, r);
+        i7f.l(parcel, 12, this.w);
+        i7f.k(parcel, 13, this.x, i);
+        i7f.s(parcel, r);
     }
 }

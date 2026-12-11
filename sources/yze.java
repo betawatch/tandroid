@@ -1,38 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class yze {
-    public static final void a(pac pacVar, String str) {
-        pacVar.l(pacVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+public final class yze extends rfe {
+    private static final yze zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        yze yzeVar = new yze();
+        zzb = yzeVar;
+        rfe.k(yze.class, yzeVar);
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            if (i != -1) {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                String str = i2 <= 0 ? "" : ".....";
-                String str2 = i3 >= charSequence.length() ? "" : ".....";
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length = charSequence.length();
-                if (i3 > length) {
-                    i3 = length;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-            int length2 = charSequence.length() - 60;
-            if (length2 > 0) {
-                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
-            }
+    @Override // rfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return charSequence;
+        if (i2 == 2) {
+            return new ioe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", n4e.g});
+        }
+        if (i2 == 3) {
+            return new yze();
+        }
+        if (i2 == 4) {
+            return new t2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

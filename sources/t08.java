@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t08 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ dv7 b;
-    public final /* synthetic */ zu7[] c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v08 b;
 
-    public /* synthetic */ t08(dv7 dv7Var, zu7[] zu7VarArr) {
-        this.b = dv7Var;
-        this.c = zu7VarArr;
+    public /* synthetic */ t08(v08 v08Var, byte b) {
+        this.a = b;
+        this.b = v08Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zu7[] zu7VarArr = this.c;
-        dv7 dv7Var = this.b;
+        v08 v08Var = this.b;
         switch (b) {
             case 0:
-                zu7 zu7Var = zu7VarArr[0];
-                if (zu7Var != null) {
-                    dv7Var.n(zu7Var, 1);
-                    zu7VarArr[0] = null;
-                    break;
+                EditTextBoldCursor editTextBoldCursor = v08Var.n1;
+                editTextBoldCursor.requestFocus();
+                am.H3(editTextBoldCursor);
+                break;
+            case 1:
+                nza nzaVar = v08Var.j1;
+                if (nzaVar != null) {
+                    nzaVar.run();
                 }
+                v08Var.dismiss();
                 break;
             default:
-                OpusDred.lambda$loadDocument$12(dv7Var, zu7VarArr);
+                int i = v08Var.a;
+                String str = v08Var.h1.slug;
+                HashMap hashMap = b08.a;
+                zk7 a0 = zk7.a0(i);
+                a0.a.b(new fk7(a0, str, (byte) 1));
                 break;
         }
-    }
-
-    public /* synthetic */ t08(zu7[] zu7VarArr, dv7 dv7Var) {
-        this.c = zu7VarArr;
-        this.b = dv7Var;
     }
 }

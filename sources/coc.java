@@ -1,132 +1,46 @@
 // default package
 
-import android.net.Uri;
-import java.io.File;
-import java.net.URLEncoder;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class coc {
-    public int a;
-    public boolean b;
-    public long c;
-    public Uri d;
-    public long e;
-    public Uri f;
-    public TLRPC.Document g;
-    public TLRPC.Document h;
-    public int i;
-    public int j;
-    public long k;
-    public double l;
-    public String m;
+public final /* synthetic */ class coc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qec b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public static Uri a(int i, int i2, TLRPC.Document document) {
-        StringBuilder m = op9.m(i, "?account=", "&id=");
-        m.append(document.id);
-        m.append("&hash=");
-        m.append(document.access_hash);
-        m.append("&dc=");
-        m.append(document.dc_id);
-        m.append("&size=");
-        m.append(document.size);
-        m.append("&mime=");
-        m.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-        m.append("&rid=");
-        m.append(i2);
-        m.append("&name=");
-        m.append(URLEncoder.encode(hf4.C(document), "UTF-8"));
-        m.append("&reference=");
-        byte[] bArr = document.file_reference;
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        m.append(Utilities.f(bArr));
-        return Uri.parse("tg://" + hf4.s(null, document) + m.toString());
+    public /* synthetic */ coc(qec qecVar, int i, long j) {
+        this.b = qecVar;
+        this.d = i;
+        this.c = j;
     }
 
-    public static coc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
-        String str;
-        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
-        String str2;
-        coc cocVar = new coc();
-        int i3 = 0;
-        while (true) {
-            str = null;
-            if (i3 >= document.attributes.size()) {
-                tL_documentAttributeVideo = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        qec qecVar = this.b;
+        switch (b) {
+            case 0:
+                eoc eocVar = (eoc) qecVar.c;
+                String str = nkc.a;
+                lc3 lc3Var = ((v84) eocVar).a.s;
+                nk R = lc3Var.R((b57) lc3Var.d.e);
+                lc3Var.V(R, 1018, new hc3(R, i, j));
                 break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
+            default:
+                eoc eocVar2 = (eoc) qecVar.c;
+                String str2 = nkc.a;
+                lc3 lc3Var2 = ((v84) eocVar2).a.s;
+                nk R2 = lc3Var2.R((b57) lc3Var2.d.e);
+                lc3Var2.V(R2, 1021, new hc3(R2, j, i));
                 break;
-            }
-            i3++;
         }
-        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
-            str = str2.toLowerCase();
-        }
-        cocVar.a = i;
-        cocVar.g = document;
-        cocVar.c = document.id;
-        cocVar.d = a(i, i2, document);
-        if (document2 != null) {
-            cocVar.h = document2;
-            cocVar.e = document2.id;
-            cocVar.f = a(i, i2, document2);
-        }
-        cocVar.m = str;
-        long j = document.size;
-        cocVar.k = j;
-        if (tL_documentAttributeVideo != null) {
-            double d = tL_documentAttributeVideo.duration;
-            cocVar.i = tL_documentAttributeVideo.w;
-            cocVar.j = tL_documentAttributeVideo.h;
-            cocVar.l = j / d;
-        }
-        return cocVar;
     }
 
-    public final boolean b() {
-        Uri uri = this.d;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final boolean c() {
-        Uri uri = this.f;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final void e(boolean z) {
-        if (!b() && this.g != null) {
-            hf4.H(this.a);
-            File L = hf4.L(this.g, null, false, z);
-            if (tf4.e(L)) {
-                this.d = Uri.fromFile(L);
-            } else {
-                hf4.H(this.a);
-                File L2 = hf4.L(this.g, null, true, z);
-                if (tf4.e(L2)) {
-                    this.d = Uri.fromFile(L2);
-                }
-            }
-        }
-        if (c() || this.h == null) {
-            return;
-        }
-        hf4.H(this.a);
-        File L3 = hf4.L(this.h, null, false, z);
-        if (tf4.e(L3)) {
-            this.f = Uri.fromFile(L3);
-            return;
-        }
-        hf4.H(this.a);
-        File L4 = hf4.L(this.h, null, true, z);
-        if (tf4.e(L4)) {
-            this.f = Uri.fromFile(L4);
-        }
+    public /* synthetic */ coc(qec qecVar, long j, int i) {
+        this.b = qecVar;
+        this.c = j;
+        this.d = i;
     }
 }

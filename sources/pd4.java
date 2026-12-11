@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class pd4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final od4 j;
 
-    public pd4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+    public pd4(long j, int i, long j2, float f, float f2, float f3, float f4, od4 od4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = od4Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof pd4) && obj.toString().equals(toString());
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
+    public final String a() {
         StringBuilder sb = new StringBuilder();
-        Long l = this.a;
-        sb.append(l == null ? "-" : l.toString());
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str = this.c;
-        sb.append(str != null ? str : "-");
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        sb.append(j != 0 ? xz6.n(j, "g") : Integer.valueOf(this.e));
         return sb.toString();
     }
 }

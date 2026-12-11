@@ -1,11 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class uub {
-    public final String a;
+import android.graphics.Canvas;
+import android.text.Layout;
 
-    public uub(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public class uub extends xub {
+    public final ofb p0;
+
+    public uub(ofb ofbVar, e83 e83Var) {
+        this.p0 = ofbVar;
+        this.g0 = e83Var;
+    }
+
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int w0 = jwb.w0(jwb.De, this.g0);
+        this.o.setColor(w0);
+        this.p.setColor(w0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override // xub
+    public final void h(int i, bl2 bl2Var, boolean z) {
+        bl2Var.d = this.p0.getStaticTextLayout();
+        bl2Var.b = 0.0f;
+        bl2Var.c = 0.0f;
+        bl2Var.a = 0;
+    }
+
+    @Override // xub
+    public final int j(int i, int i2, int i3, int i4, sub subVar, boolean z) {
+        tub tubVar = (tub) subVar;
+        if (i2 < 0) {
+            i2 = 1;
+        }
+        Layout staticTextLayout = tubVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        bl2 bl2Var = this.a0;
+        Layout layout = (Layout) bl2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - bl2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
+                    break;
+                }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return bl2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override // xub
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

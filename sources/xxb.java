@@ -1,92 +1,15 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xxb implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dzb b;
-
-    public /* synthetic */ xxb(dzb dzbVar, byte b) {
-        this.a = b;
-        this.b = dzbVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final dzb dzbVar = this.b;
-        switch (b) {
-            case 0:
-                dzbVar.getClass();
-                final byte b2 = 1;
-                bm.f3(new Runnable() { // from class: wxb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        dzb dzbVar2 = dzbVar;
-                        switch (b3) {
-                            case 0:
-                                dzbVar2.a1(tLObject2);
-                                break;
-                            default:
-                                dzbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        dzbVar2.Y0 = tL_wallPaper;
-                                        dzbVar2.g1(false);
-                                        dzbVar2.o1();
-                                        dzbVar2.W0.add(0, dzbVar2.Y0);
-                                        bzb bzbVar = dzbVar2.S0;
-                                        if (bzbVar != null) {
-                                            bzbVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                bm.f3(new Runnable() { // from class: wxb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        dzb dzbVar2 = dzbVar;
-                        switch (b32) {
-                            case 0:
-                                dzbVar2.a1(tLObject2);
-                                break;
-                            default:
-                                dzbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        dzbVar2.Y0 = tL_wallPaper;
-                                        dzbVar2.g1(false);
-                                        dzbVar2.o1();
-                                        dzbVar2.W0.add(0, dzbVar2.Y0);
-                                        bzb bzbVar = dzbVar2.S0;
-                                        if (bzbVar != null) {
-                                            bzbVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+public final class xxb extends jva {
+    @Override // jva, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

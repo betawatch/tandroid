@@ -1,33 +1,19 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class f17 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p17 b;
+public final class f17 {
+    public final l07 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public /* synthetic */ f17(p17 p17Var, byte b) {
-        this.a = b;
-        this.b = p17Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        p17 p17Var = this.b;
-        switch (b) {
-            case 0:
-                p17Var.dismiss();
-                break;
-            default:
-                if (p17Var.r.g()) {
-                    p17Var.f.getClass();
-                    d27.j(2);
-                }
-                p17Var.dismiss();
-                break;
-        }
+    public f17(l07 l07Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = l07Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

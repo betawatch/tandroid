@@ -1,39 +1,39 @@
 // default package
 
-import android.widget.SeekBar;
+import android.content.ComponentName;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class o17 implements SeekBar.OnSeekBarChangeListener {
-    public final /* synthetic */ p17 a;
+public final class o17 {
+    public final i17 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final fj4 d;
+    public nr4 e;
 
-    public o17(p17 p17Var) {
-        this.a = p17Var;
+    public o17(i17 i17Var, boolean z) {
+        this.a = i17Var;
+        this.d = (fj4) i17Var.d;
+        this.c = z;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            b27 b27Var = (b27) seekBar.getTag();
-            h17 h17Var = (h17) this.a.M.get(b27Var.c);
-            if (h17Var != null) {
-                h17Var.u(i == 0);
+    public final p17 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            p17 p17Var = (p17) obj;
+            if (p17Var.b.equals(str)) {
+                return p17Var;
             }
-            b27Var.j(i);
         }
+        return null;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        p17 p17Var = this.a;
-        if (p17Var.N != null) {
-            p17Var.I.removeMessages(2);
-        }
-        p17Var.N = (b27) seekBar.getTag();
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
     }
 }

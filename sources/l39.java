@@ -1,52 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class l39 extends gtb {
-    public final j8b a0;
-    public final int b0;
-    public final mk8 c0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class l39 {
+    public static final gl9 a = new gl9();
+    public static final Object b = new Object();
+    public static hm7 c = null;
 
-    public l39(Context context, int i, nz8 nz8Var) {
-        super(context, nz8Var);
-        this.a0 = new j8b(1, 15);
-        this.c0 = new mk8(this, (byte) 28);
-        this.b0 = i == 1 ? nwb.Uk : nwb.Bk;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? j39.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override // gtb, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = be6.e(131072);
-        mk8 mk8Var = this.c0;
-        if (e) {
-            j8b j8bVar = this.a0;
-            j8bVar.d();
-            j8bVar.a(canvas, nwb.x0(null, this.b0, false));
-            hj2.d().a(15, mk8Var);
-        } else {
-            hj2.d().g(mk8Var);
+    public static hm7 b() {
+        hm7 hm7Var = new hm7((byte) 24);
+        c = hm7Var;
+        a.k(hm7Var);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        k39 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
+                }
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = k39.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    k39 k39Var = new k39(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(k39Var)) {
+                        try {
+                            k39Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
+                }
+            }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // gtb, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hj2.d().g(this.c0);
-    }
-
-    @Override // gtb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        la9 la9Var = this.e;
-        float width = (la9Var.getWidth() / 2.0f) + la9Var.getX();
-        float height = ((la9Var.getHeight() / 2.0f) + (la9Var.getY() + la9Var.getPaddingTop())) - bm.M(3.0f);
-        RectF rectF = bm.P;
-        rectF.set(width - bm.M(16.0f), height - bm.M(16.0f), width + bm.M(16.0f), height + bm.M(16.0f));
-        this.a0.g(rectF);
     }
 }

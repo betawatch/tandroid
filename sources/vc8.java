@@ -1,48 +1,43 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vc8 implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ie8 b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class vc8 implements f77 {
+    public final /* synthetic */ zd8 a;
 
-    public /* synthetic */ vc8(ie8 ie8Var, byte b) {
-        this.a = b;
-        this.b = ie8Var;
+    public vc8(zd8 zd8Var) {
+        this.a = zd8Var;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ie8 ie8Var = this.b;
-        switch (b) {
-            case 0:
-                ie8Var.getClass();
-                ie8Var.k3 = ((Long) obj).longValue();
-                bd8 bd8Var = ie8Var.B1;
-                if (bd8Var != null) {
-                    bd8Var.Q(true);
-                    ie8Var.B1.H2();
-                }
-                ie8Var.b0(true);
-                break;
-            default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    ie8Var.i3 = tL_premium_boostsStatus;
-                    xi7.s1(ie8Var.c2).G0().b(ie8Var.b1, tL_premium_boostsStatus, new u75(ie8Var, tL_premium_boostsStatus, (byte) 20));
-                    break;
-                } else {
-                    zkb zkbVar = ie8Var.j0;
-                    if (zkbVar != null) {
-                        zkbVar.k1 = false;
-                        zkbVar.U();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // f77
+    public final void E(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        zd8 zd8Var = this.a;
+        ck.X(zd8Var.c2, zd8Var.b1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
+    }
+
+    @Override // f77
+    public final void I0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.B1.x1(i, i2, charSequence, z);
+    }
+
+    @Override // f77
+    public final void M0(String str) {
+        sc8 sc8Var = this.a.B1;
+        sc8Var.a0();
+        sc8Var.V0.d(str);
+    }
+
+    @Override // f77
+    public final Paint.FontMetricsInt f0() {
+        return this.a.B1.getEditField().getPaint().getFontMetricsInt();
+    }
+
+    @Override // f77
+    public final void u0(TLRPC.TL_document tL_document, String str, Object obj) {
+        zd8 zd8Var = this.a;
+        ck.X(zd8Var.c2, zd8Var.b1, 1, new tv0(this, tL_document, str, obj, (byte) 14));
     }
 }

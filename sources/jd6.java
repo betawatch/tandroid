@@ -1,42 +1,29 @@
 // default package
 
-import java.util.WeakHashMap;
+import android.widget.AbsListView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ld6 b;
+public final class jd6 implements AbsListView.OnScrollListener {
+    public final /* synthetic */ kd6 a;
 
-    public /* synthetic */ jd6(ld6 ld6Var, byte b) {
-        this.a = b;
-        this.b = ld6Var;
+    public jd6(kd6 kd6Var) {
+        this.a = kd6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ld6 ld6Var = this.b;
-        switch (b) {
-            case 0:
-                gu3 gu3Var = ld6Var.c;
-                if (gu3Var != null) {
-                    gu3Var.setListSelectionHidden(true);
-                    gu3Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                gu3 gu3Var2 = ld6Var.c;
-                if (gu3Var2 != null) {
-                    WeakHashMap weakHashMap = aqc.a;
-                    if (gu3Var2.isAttachedToWindow() && ld6Var.c.getCount() > ld6Var.c.getChildCount() && ld6Var.c.getChildCount() <= ld6Var.y) {
-                        ld6Var.P.setInputMethodMode(2);
-                        ld6Var.g();
-                        break;
-                    }
-                }
-                break;
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        kd6 kd6Var = this.a;
+        id6 id6Var = kd6Var.H;
+        mq mqVar = kd6Var.P;
+        if (i != 1 || mqVar.getInputMethodMode() == 2 || mqVar.getContentView() == null) {
+            return;
         }
+        kd6Var.L.removeCallbacks(id6Var);
+        id6Var.run();
+    }
+
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

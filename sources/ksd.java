@@ -1,142 +1,96 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ksd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class ksd extends bkd {
+    public final /* synthetic */ rsd c;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ksd(rsd rsdVar) {
+        super((byte) 1);
+        this.c = rsdVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract btd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
+    @Override // bkd
+    public final void T(us usVar, String str, String str2, boolean z) {
+        rsd rsdVar = this.c;
+        rsdVar.u = usVar;
+        rsdVar.v = str;
+        wmf wmfVar = new wmf(new Status(0, null, null, null), usVar, str, str2, z);
+        synchronized (rsdVar.s) {
+            TaskCompletionSource taskCompletionSource = rsdVar.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(wmfVar);
             }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+            rsdVar.p = null;
         }
-        h(objArr);
-        return objArr;
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    @Override // bkd
+    public final void V(int i) {
+        this.c.i(i);
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
+    @Override // bkd
+    public final void W(int i) {
+        rsd rsdVar = this.c;
+        rsd.g(rsdVar, i);
+        if (rsdVar.E != null) {
+            rsd.k(rsdVar).post(new urd(this, i, (byte) 2));
+        }
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
+    @Override // bkd
+    public final void X(int i) {
+        rsd.g(this.c, i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
+    @Override // bkd
+    public final void Y(qid qidVar) {
+        rsd.k(this.c).post(new gw4((Object) this, (Object) qidVar, (byte) 20));
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // bkd
+    public final void Z(int i) {
+        rsd.g(this.c, i);
+    }
+
+    @Override // bkd
+    public final void b0(int i) {
+        rsd.k(this.c).post(new urd(this, i, (byte) 1));
+    }
+
+    @Override // bkd
+    public final void c0(cjd cjdVar) {
+        rsd.k(this.c).post(new jzd(this, cjdVar, (byte) 17));
+    }
+
+    @Override // bkd
+    public final void d0(int i) {
+        rsd.k(this.c).post(new urd(this, i, (byte) 0));
+    }
+
+    @Override // bkd
+    public final void e0(long j) {
+        rsd.f(this.c, j, 0);
+    }
+
+    @Override // bkd
+    public final void f0(int i, long j) {
+        rsd.f(this.c, j, i);
+    }
+
+    @Override // bkd
+    public final void h0(int i) {
+        rsd.k(this.c).post(new urd(this, i, (byte) 3));
+    }
+
+    @Override // bkd
+    public final void i0(String str, String str2) {
+        rsd.H.b("Receive (type=text, ns=%s) %s", str, str2);
+        rsd.k(this.c).post(new b02(this, str, str2, false, (byte) 5));
     }
 }

@@ -1,53 +1,88 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zuf extends AbstractList implements RandomAccess, ntf {
-    public final ltf a;
+public final class zuf extends h55 {
+    public static final dk6 I = new dk6("CastClientImplCxless", null);
+    public final CastDevice F;
+    public final Bundle G;
+    public final String H;
 
-    public zuf(ltf ltfVar) {
-        this.a = ltfVar;
+    public zuf(Context context, Looper looper, qg4 qg4Var, CastDevice castDevice, Bundle bundle, String str, n55 n55Var, o55 o55Var) {
+        super(10, qg4Var, n55Var, o55Var, context, looper);
+        this.F = castDevice;
+        this.G = bundle;
+        this.H = str;
     }
 
-    @Override // ntf
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof nkd ? (nkd) queryLocalInterface : new nkd(iBinder);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
+    @Override // rh0
+    public final void c() {
+        try {
+            try {
+                ((nkd) k()).Z();
+            } finally {
+                super.c();
+            }
+        } catch (RemoteException | IllegalStateException e) {
+            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new cqd(this);
+    @Override // rh0
+    public final hb4[] f() {
+        return csd.e;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new bde(this, i);
+    @Override // rh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        I.b("getRemoteService()", new Object[0]);
+        CastDevice castDevice = this.F;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        bundle.putString("connectionless_client_record_id", this.H);
+        Bundle bundle2 = this.G;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        return bundle;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
+    @Override // rh0
+    public final int i() {
+        return 19390000;
     }
 
-    @Override // ntf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
     }
 
-    @Override // ntf
-    public final ntf zzd() {
-        return this;
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

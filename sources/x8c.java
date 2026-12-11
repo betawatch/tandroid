@@ -1,104 +1,136 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class x8c extends FrameLayout {
-    public final lf0 a;
-    public final Paint b;
-    public final RectF c;
-    public final gn d;
-    public w8c e;
-    public String f;
-    public qm h;
-    public int n;
-    public boolean r;
-    public final /* synthetic */ z8c s;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class x8c implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final jl7 b;
+    public final PowerManager.WakeLock c;
+    public final v8c d;
+    public final long e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x8c(z8c z8cVar, Context context) {
-        super(context);
-        this.s = z8cVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new gn(this, 0L, 260L, t63.h);
-        setWillNotDraw(false);
-        w7f.a(this);
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        addView(lf0Var, k1f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    public x8c(v8c v8cVar, Context context, jl7 jl7Var, long j) {
+        this.d = v8cVar;
+        this.a = context;
+        this.e = j;
+        this.b = jl7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        boolean z2;
-        w8c w8cVar = this.e;
-        if (w8cVar != null) {
-            long j = w8cVar.a;
-            z8c z8cVar = this.s;
-            if (j == 0 ? w8cVar.b.equals(z8cVar.W) : j == z8cVar.V) {
-                z2 = true;
-                this.r = z2;
-                if (!z) {
-                    this.d.e(true, z2 ? 1.0f : 0.0f);
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = n;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
+            n = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
+    }
+
+    public static boolean b(Context context, String str, Boolean bool) {
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        boolean z = context.checkCallingOrSelfPermission(str) == 0;
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = h;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
+            h = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
+    }
+
+    public final synchronized boolean d() {
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
+        if (activeNetworkInfo != null) {
+            z = activeNetworkInfo.isConnected();
+        }
+        return z;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        v8c v8cVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    v8cVar.c(true);
+                    if (!this.b.e()) {
+                        v8cVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (!a(context) || d()) {
+                            if (v8cVar.d()) {
+                                v8cVar.c(false);
+                            } else {
+                                v8cVar.e(this.e);
+                            }
+                            if (c(context)) {
+                                wakeLock.release();
+                                return;
+                            }
+                            return;
+                        }
+                        new w8c(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    v8cVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
                 }
-                invalidate();
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
             }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
-        z2 = false;
-        this.r = z2;
-        if (!z) {
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        z8c z8cVar = this.s;
-        TextPaint textPaint = z8cVar.l0;
-        iwb iwbVar = z8cVar.e;
-        float e = this.d.e(false, this.r ? 1.0f : 0.0f);
-        int w0 = nwb.w0(nwb.rk, iwbVar);
-        RectF rectF = this.c;
-        rectF.set(bm.M(3.0f), (getHeight() - bm.M(28.0f)) / 2.0f, getWidth() - bm.M(3.0f), (bm.M(28.0f) + getHeight()) / 2.0f);
-        int f = vo2.f(e, nwb.w0(nwb.O5, iwbVar), w0);
-        Paint paint = this.b;
-        paint.setColor(f);
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-        int f2 = vo2.f(e, nwb.w0(nwb.G6, iwbVar), nwb.w0(nwb.uk, iwbVar));
-        qm qmVar = this.h;
-        if (qmVar != null && this.n != f2) {
-            this.n = f2;
-            qmVar.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f2);
-            canvas.drawText(this.f, bm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = bm.M(44.0f);
-        } else {
-            M = bm.M(15.0f) + bm.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
     }
 }

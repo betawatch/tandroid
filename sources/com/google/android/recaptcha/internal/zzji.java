@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzji implements zzjt {
     public static final zzji zza = new zzji();
@@ -12,7 +12,7 @@ public final class zzji implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         boolean z = true;
         if (zzztVarArr.length != 1) {
-            c9d.e(4, 3, null);
+            t8d.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -20,7 +20,7 @@ public final class zzji implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            c9d.e(4, 5, null);
+            t8d.e(4, 5, null);
             return;
         }
         try {
@@ -40,7 +40,7 @@ public final class zzji implements zzjt {
                 }
                 zzc.zze(i, Boolean.valueOf(z));
             } catch (Exception e2) {
-                c9d.e(6, 8, e2);
+                t8d.e(6, 8, e2);
             }
         } catch (zzdm e3) {
             throw e3;

@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ar implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -33,23 +33,23 @@ public final class ar implements PopupWindow.OnDismissListener {
                 }
                 break;
             default:
-                wz5 wz5Var = (wz5) obj2;
-                wz5Var.m = null;
-                wz5Var.w((ViewGroup) obj);
-                View view2 = wz5Var.I0;
+                uz5 uz5Var = (uz5) obj2;
+                uz5Var.m = null;
+                uz5Var.w((ViewGroup) obj);
+                View view2 = uz5Var.I0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    wz5Var.I0 = null;
+                    uz5Var.I0 = null;
                 }
-                if (wz5Var.H0 != null && (view = wz5Var.f) != null) {
+                if (uz5Var.H0 != null && (view = uz5Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                wz5Var.H0 = null;
-                wz5Var.Q();
-                Runnable runnable = wz5Var.p;
+                uz5Var.H0 = null;
+                uz5Var.Q();
+                Runnable runnable = uz5Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    wz5Var.p = null;
+                    uz5Var.p = null;
                     break;
                 }
                 break;

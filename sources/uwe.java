@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class uwe implements sy7 {
-    public static final uwe a = new uwe();
+import android.opengl.EGL14;
+import android.opengl.EGLDisplay;
 
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class uwe {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        zt5 zt5Var = bu5.b;
+        throw new j35(str, dh9.e);
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(String str) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
+        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
+        int eglGetError = EGL14.eglGetError();
+        if (eglGetError == 12288) {
+            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
+            return eglQueryString != null && eglQueryString.contains(str);
         }
-        throw null;
+        throw new j35("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), bu5.u(Integer.valueOf(eglGetError)));
     }
 }

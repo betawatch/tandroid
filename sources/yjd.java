@@ -1,21 +1,37 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yjd {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+public final class yjd extends h55 {
+    @Override // rh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof xid ? (xid) queryLocalInterface : new xid(iBinder);
+    }
 
-    public yjd(m10 m10Var) {
-        this.e = m10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    @Override // rh0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

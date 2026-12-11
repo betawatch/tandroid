@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzll extends lob implements tv4 {
+final class zzll extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzxn zzb;
     final /* synthetic */ zzly zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzll(zzxn zzxnVar, zzly zzlyVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzll(zzxn zzxnVar, zzly zzlyVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzxnVar;
         this.zzc = zzlyVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzll zzllVar = new zzll(this.zzb, this.zzc, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzll zzllVar = new zzll(this.zzb, this.zzc, dz2Var);
         zzllVar.zzd = obj;
         return zzllVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzll) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzll) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0053, code lost:
@@ -45,11 +45,11 @@ final class zzll extends lob implements tv4 {
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
-        Object cm9Var;
+        Object ul9Var;
         int i = this.zza;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         if (i == 0) {
-            f7f.b(obj);
+            w6f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzxn zzxnVar = this.zzb;
             if (zzxnVar.zzV() && zzxnVar.zzT() && zzxnVar.zzS()) {
@@ -63,20 +63,20 @@ final class zzll extends lob implements tv4 {
                 zzmc zzmcVar = zzmc.zzd;
                 this.zza = 1;
             }
-            return c03Var;
+            return zz2Var;
         }
         if (i == 1) {
-            f7f.b(obj);
-            cm9Var = new cm9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null));
-            return new dm9(cm9Var);
+            w6f.b(obj);
+            ul9Var = new ul9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null));
+            return new vl9(ul9Var);
         }
         if (i != 2) {
-            f7f.b(obj);
-            cm9Var = whc.a;
-            return new dm9(cm9Var);
+            w6f.b(obj);
+            ul9Var = mhc.a;
+            return new vl9(ul9Var);
         }
         zzhkVar = (zzhk) this.zzd;
-        f7f.b(obj);
+        w6f.b(obj);
         this.zzd = null;
         this.zza = 3;
     }

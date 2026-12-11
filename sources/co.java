@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.r;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class co extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -57,9 +57,9 @@ public final class co extends AnimatorListenerAdapter {
                 paint.setColor(i);
                 fy0Var.F();
                 fy0Var.f.invalidate();
-                zw zwVar = fy0Var.Z0;
-                if (zwVar != null) {
-                    zwVar.b(bm.B(paint.getColor()) <= 0.721f, false);
+                yw ywVar = fy0Var.Z0;
+                if (ywVar != null) {
+                    ywVar.b(am.B(paint.getColor()) <= 0.721f, false);
                     fy0Var.Z0.setBackgroundColor(paint.getColor());
                 }
                 fy0Var.K();
@@ -74,33 +74,33 @@ public final class co extends AnimatorListenerAdapter {
                     if (onClickListener != null) {
                         onClickListener.onClick(vy0Var, i);
                     }
-                    bm.f3(new ct0(this, (byte) 8));
+                    am.f3(new ct0(this, (byte) 7));
                 }
-                dv7.e().k(dv7.m1, 512);
+                ru7.e().k(ru7.m1, 512);
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                hva hvaVar = chatActivityEnterView.b2;
+                bva bvaVar = chatActivityEnterView.b2;
                 chatActivityEnterView.p4 = false;
                 chatActivityEnterView.q4 = null;
-                xz1 xz1Var = chatActivityEnterView.V0;
-                if (xz1Var != null) {
+                tz1 tz1Var = chatActivityEnterView.V0;
+                if (tz1Var != null) {
                     if (chatActivityEnterView.H7 == null) {
-                        xz1Var.getLayoutParams().height = i;
+                        tz1Var.getLayoutParams().height = i;
                     }
                     chatActivityEnterView.V0.setLayerType(0, null);
                 }
-                if (hvaVar != null) {
-                    hvaVar.requestLayout();
-                    hvaVar.setForeground(null);
-                    hvaVar.setWillNotDraw(false);
+                if (bvaVar != null) {
+                    bvaVar.requestLayout();
+                    bvaVar.setForeground(null);
+                    bvaVar.setWillNotDraw(false);
                 }
                 if (chatActivityEnterView.o3 && chatActivityEnterView.T0()) {
                     chatActivityEnterView.h2(0, chatActivityEnterView.U2, true, true);
                 }
-                xw1 xw1Var = chatActivityEnterView.s0;
-                if (xw1Var != null) {
-                    xw1Var.run();
+                uw1 uw1Var = chatActivityEnterView.s0;
+                if (uw1Var != null) {
+                    uw1Var.run();
                     chatActivityEnterView.s0 = null;
                 }
                 chatActivityEnterView.z4.e();
@@ -114,7 +114,7 @@ public final class co extends AnimatorListenerAdapter {
                     StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
                     cameraFlipElapsedMs = rVar.getCameraFlipElapsedMs();
                     sb.append(cameraFlipElapsedMs);
-                    mf4.b(sb.toString());
+                    lf4.b(sb.toString());
                     rVar.q();
                     break;
                 }
@@ -123,45 +123,45 @@ public final class co extends AnimatorListenerAdapter {
                 ((LaunchActivity) obj).D0(i);
                 break;
             case 6:
-                hw8 hw8Var = (hw8) obj;
-                hw8Var.y = -1;
-                hw8Var.w = i;
-                hw8Var.s = 0.0f;
-                hw8Var.V = null;
-                hw8Var.e();
+                yv8 yv8Var = (yv8) obj;
+                yv8Var.y = -1;
+                yv8Var.w = i;
+                yv8Var.s = 0.0f;
+                yv8Var.V = null;
+                yv8Var.e();
                 break;
             case 7:
-                j19 j19Var = (j19) obj;
-                j19Var.I = null;
-                j19Var.Q.e1.delete(i);
+                z09 z09Var = (z09) obj;
+                z09Var.I = null;
+                z09Var.Q.e1.delete(i);
                 break;
             case 8:
-                le9 le9Var = (le9) ((i52) obj).d;
-                le9Var.b.remove(i);
-                le9Var.d = true;
-                le9Var.a.invalidate();
+                ce9 ce9Var = (ce9) ((e52) obj).d;
+                ce9Var.b.remove(i);
+                ce9Var.d = true;
+                ce9Var.a.invalidate();
                 break;
             case 9:
-                gr9 gr9Var = (gr9) obj;
-                gr9Var.a0 = i;
-                gr9Var.b0 = 0.0f;
-                gr9Var.requestLayout();
-                gr9Var.invalidate();
+                zq9 zq9Var = (zq9) obj;
+                zq9Var.a0 = i;
+                zq9Var.b0 = 0.0f;
+                zq9Var.requestLayout();
+                zq9Var.invalidate();
                 break;
             case 10:
-                os9 os9Var = (os9) obj;
-                os9Var.d0 = i;
-                os9Var.e0 = 0.0f;
-                View view = os9Var.Y;
+                hs9 hs9Var = (hs9) obj;
+                hs9Var.d0 = i;
+                hs9Var.e0 = 0.0f;
+                View view = hs9Var.Y;
                 if (view != null) {
                     view.invalidate();
                     break;
                 }
                 break;
             default:
-                lpa lpaVar = (lpa) obj;
-                lpaVar.e.U1.remove(i);
-                lpaVar.a.invalidate();
+                epa epaVar = (epa) obj;
+                epaVar.e.U1.remove(i);
+                epaVar.a.invalidate();
                 break;
         }
     }

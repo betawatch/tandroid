@@ -1,16 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pua extends cnb {
-    public final /* synthetic */ og3 c;
-
-    public pua(og3 og3Var) {
-        this.c = og3Var;
+public final class pua extends hob implements rv4 {
+    @Override // yg0
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new pua(2, dz2Var);
     }
 
-    @Override // dc3
-    public final void release() {
-        this.c.o(this);
+    @Override // rv4
+    public final Object invoke(Object obj, Object obj2) {
+        pua puaVar = (pua) create((vp4) obj, (dz2) obj2);
+        mhc mhcVar = mhc.a;
+        puaVar.invokeSuspend(mhcVar);
+        return mhcVar;
     }
 }

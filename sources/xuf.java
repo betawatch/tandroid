@@ -1,31 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xuf {
-    public static final xuf e = new xuf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public abstract class xuf extends pmd implements Set {
+    public transient wsf f;
 
-    public xuf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
-    }
-
+    @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (obj == null || !(obj instanceof xuf)) {
-            return false;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        return true;
+        return false;
     }
 
+    @Override // java.util.Collection, java.util.Set
     public final int hashCode() {
-        return 506991;
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
+    }
+
+    public final wsf l() {
+        wsf wsfVar = this.f;
+        if (wsfVar != null) {
+            return wsfVar;
+        }
+        nvf nvfVar = new nvf((sid) this);
+        this.f = nvfVar;
+        return nvfVar;
     }
 }

@@ -1,44 +1,66 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.AttributeSet;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lf9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RecyclerView b;
+public class lf9 extends ViewGroup.MarginLayoutParams {
+    public zf9 a;
+    public final Rect b;
+    public boolean c;
+    public boolean d;
 
-    public /* synthetic */ lf9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    public lf9(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.H) {
-                        recyclerView.requestLayout();
-                        break;
-                    } else if (!recyclerView.M) {
-                        recyclerView.q();
-                        break;
-                    } else {
-                        recyclerView.L = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                rf9 rf9Var = recyclerView.d0;
-                if (rf9Var != null) {
-                    rf9Var.m();
-                }
-                recyclerView.B0 = false;
-                break;
+    public final int a() {
+        zf9 zf9Var = this.a;
+        if (zf9Var == null) {
+            return -1;
         }
+        return zf9Var.b();
+    }
+
+    public final int b() {
+        zf9 zf9Var = this.a;
+        if (zf9Var == null) {
+            return -1;
+        }
+        return zf9Var.c();
+    }
+
+    public lf9(int i, int i2) {
+        super(i, i2);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public lf9(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        super(marginLayoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public lf9(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public lf9(lf9 lf9Var) {
+        super((ViewGroup.LayoutParams) lf9Var);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 }

@@ -2,16 +2,16 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yo2 implements tz2, Serializable {
-    public final tz2 a;
-    public final rz2 b;
+public final class yo2 implements qz2, Serializable {
+    public final qz2 a;
+    public final oz2 b;
 
-    public yo2(rz2 rz2Var, tz2 tz2Var) {
-        tz2Var.getClass();
-        this.a = tz2Var;
-        this.b = rz2Var;
+    public yo2(oz2 oz2Var, qz2 qz2Var) {
+        qz2Var.getClass();
+        this.a = qz2Var;
+        this.b = oz2Var;
     }
 
     public final boolean equals(Object obj) {
@@ -25,8 +25,8 @@ public final class yo2 implements tz2, Serializable {
             yo2 yo2Var2 = yo2Var;
             int i2 = 2;
             while (true) {
-                tz2 tz2Var = yo2Var2.a;
-                yo2Var2 = tz2Var instanceof yo2 ? (yo2) tz2Var : null;
+                qz2 qz2Var = yo2Var2.a;
+                yo2Var2 = qz2Var instanceof yo2 ? (yo2) qz2Var : null;
                 if (yo2Var2 == null) {
                     break;
                 }
@@ -34,8 +34,8 @@ public final class yo2 implements tz2, Serializable {
             }
             yo2 yo2Var3 = this;
             while (true) {
-                tz2 tz2Var2 = yo2Var3.a;
-                yo2Var3 = tz2Var2 instanceof yo2 ? (yo2) tz2Var2 : null;
+                qz2 qz2Var2 = yo2Var3.a;
+                yo2Var3 = qz2Var2 instanceof yo2 ? (yo2) qz2Var2 : null;
                 if (yo2Var3 == null) {
                     break;
                 }
@@ -43,19 +43,19 @@ public final class yo2 implements tz2, Serializable {
             }
             if (i2 == i) {
                 while (true) {
-                    rz2 rz2Var = this.b;
-                    if (!hx5.a(yo2Var.get(rz2Var.getKey()), rz2Var)) {
+                    oz2 oz2Var = this.b;
+                    if (!fx5.a(yo2Var.get(oz2Var.getKey()), oz2Var)) {
                         z = false;
                         break;
                     }
-                    tz2 tz2Var3 = this.a;
-                    if (!(tz2Var3 instanceof yo2)) {
-                        tz2Var3.getClass();
-                        rz2 rz2Var2 = (rz2) tz2Var3;
-                        z = hx5.a(yo2Var.get(rz2Var2.getKey()), rz2Var2);
+                    qz2 qz2Var3 = this.a;
+                    if (!(qz2Var3 instanceof yo2)) {
+                        qz2Var3.getClass();
+                        oz2 oz2Var2 = (oz2) qz2Var3;
+                        z = fx5.a(yo2Var.get(oz2Var2.getKey()), oz2Var2);
                         break;
                     }
-                    this = (yo2) tz2Var3;
+                    this = (yo2) qz2Var3;
                 }
                 if (z) {
                     return true;
@@ -65,24 +65,24 @@ public final class yo2 implements tz2, Serializable {
         return false;
     }
 
-    @Override // tz2
-    public final Object fold(Object obj, tv4 tv4Var) {
-        return tv4Var.invoke(this.a.fold(obj, tv4Var), this.b);
+    @Override // qz2
+    public final Object fold(Object obj, rv4 rv4Var) {
+        return rv4Var.invoke(this.a.fold(obj, rv4Var), this.b);
     }
 
-    @Override // tz2
-    public final rz2 get(sz2 sz2Var) {
-        sz2Var.getClass();
+    @Override // qz2
+    public final oz2 get(pz2 pz2Var) {
+        pz2Var.getClass();
         while (true) {
-            rz2 rz2Var = this.b.get(sz2Var);
-            if (rz2Var != null) {
-                return rz2Var;
+            oz2 oz2Var = this.b.get(pz2Var);
+            if (oz2Var != null) {
+                return oz2Var;
             }
-            tz2 tz2Var = this.a;
-            if (!(tz2Var instanceof yo2)) {
-                return tz2Var.get(sz2Var);
+            qz2 qz2Var = this.a;
+            if (!(qz2Var instanceof yo2)) {
+                return qz2Var.get(pz2Var);
             }
-            this = (yo2) tz2Var;
+            this = (yo2) qz2Var;
         }
     }
 
@@ -90,23 +90,23 @@ public final class yo2 implements tz2, Serializable {
         return this.b.hashCode() + this.a.hashCode();
     }
 
-    @Override // tz2
-    public final tz2 minusKey(sz2 sz2Var) {
-        sz2Var.getClass();
-        rz2 rz2Var = this.b;
-        rz2 rz2Var2 = rz2Var.get(sz2Var);
-        tz2 tz2Var = this.a;
-        if (rz2Var2 != null) {
-            return tz2Var;
+    @Override // qz2
+    public final qz2 minusKey(pz2 pz2Var) {
+        pz2Var.getClass();
+        oz2 oz2Var = this.b;
+        oz2 oz2Var2 = oz2Var.get(pz2Var);
+        qz2 qz2Var = this.a;
+        if (oz2Var2 != null) {
+            return qz2Var;
         }
-        tz2 minusKey = tz2Var.minusKey(sz2Var);
-        return minusKey == tz2Var ? this : minusKey == g54.a ? rz2Var : new yo2(rz2Var, minusKey);
+        qz2 minusKey = qz2Var.minusKey(pz2Var);
+        return minusKey == qz2Var ? this : minusKey == e54.a ? oz2Var : new yo2(oz2Var, minusKey);
     }
 
-    @Override // tz2
-    public final tz2 plus(tz2 tz2Var) {
-        tz2Var.getClass();
-        return tz2Var == g54.a ? this : (tz2) tz2Var.fold(this, new xo2((byte) 1));
+    @Override // qz2
+    public final qz2 plus(qz2 qz2Var) {
+        qz2Var.getClass();
+        return qz2Var == e54.a ? this : (qz2) qz2Var.fold(this, new xo2((byte) 1));
     }
 
     public final String toString() {

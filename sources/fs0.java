@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class fs0 extends xp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ os0 d;
+import android.view.View;
 
-    public /* synthetic */ fs0(os0 os0Var, byte b) {
-        this.c = b;
-        this.d = os0Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fs0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ps0 b;
+
+    public /* synthetic */ fs0(ps0 ps0Var, byte b) {
+        this.a = b;
+        this.b = ps0Var;
     }
 
-    @Override // xp
-    public final int i(int i) {
-        byte b = this.c;
-        os0 os0Var = this.d;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                os0Var.w.getClass();
+                zna znaVar = ps0Var.a0;
+                zdb zdbVar = ps0Var.a;
+                znaVar.a(zdbVar == null ? "" : zdbVar.E);
                 break;
             default:
-                os0Var.w.getClass();
+                ps0Var.a0.b(ps0Var.a.E);
                 break;
         }
-        return 1;
     }
 }

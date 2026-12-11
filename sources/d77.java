@@ -1,50 +1,46 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class d77 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ xi7 c;
-    public final /* synthetic */ ml7 d;
-    public final /* synthetic */ k77 e;
+public final class d77 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ i77 b;
 
-    public d77(k77 k77Var, String str, String str2, xi7 xi7Var, ml7 ml7Var) {
-        this.e = k77Var;
-        this.a = str;
-        this.b = str2;
-        this.c = xi7Var;
-        this.d = ml7Var;
+    public d77(i77 i77Var, e eVar) {
+        this.b = i77Var;
+        this.a = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        k77 k77Var = this.e;
-        if (k77Var.z0 == this) {
-            k77Var.z0 = null;
-            TLRPC.User user = k77Var.x0;
-            if (user != null || k77Var.w0) {
-                if (k77Var.w0) {
-                    return;
-                }
-                k77Var.T(true, user, this.a, "");
+    public final void a(boolean z) {
+        i77 i77Var = this.b;
+        y67 y67Var = i77Var.f;
+        if (i77Var.getNeededLayoutManager() != i77Var.getCurrentLayoutManager() && i77Var.a()) {
+            if (y67Var.N0 > 0) {
+                i77Var.P = true;
+                i77Var.o(false);
                 return;
             }
-            String str = this.b;
-            k77Var.r0 = str;
-            xi7 xi7Var = this.c;
-            TLObject c2 = xi7Var.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                k77Var.R((TLRPC.User) c2);
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = k77Var.r0;
-            k77Var.u0 = ConnectionsManager.getInstance(k77Var.f).sendRequest(tL_contacts_resolveUsername, new jv0((Object) this, str, (Object) xi7Var, (Object) this.d, (byte) 9));
+            i77Var.b.setLayoutManager(i77Var.getNeededLayoutManager());
         }
+        if (z && !i77Var.a()) {
+            z = false;
+        }
+        i77Var.o((!z || y67Var.K() > 0) ? z : false);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        i77 i77Var = this.b;
+        s76 s76Var = i77Var.L;
+        if (i77Var.b.getLayoutManager() == i77Var.d || !i77Var.K) {
+            return;
+        }
+        am.r(s76Var);
+        am.g3(s76Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

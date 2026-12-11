@@ -1,183 +1,170 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public abstract class hib extends ScrollView implements fwb {
-    public final gn E;
-    public final LinearGradient F;
-    public final Paint G;
-    public final Matrix H;
-    public boolean I;
-    public int J;
-    public float K;
-    public int L;
-    public boolean M;
-    public final iwb a;
-    public final n7 b;
-    public final int c;
-    public final yaa d;
-    public final ArrayList e;
-    public mi5 f;
-    public final vhb h;
-    public boolean n;
-    public glc r;
-    public final gn s;
-    public final LinearGradient w;
-    public final Paint x;
-    public final Matrix y;
+public final class hib extends Drawable {
+    public int a;
+    public final View b;
+    public final Paint c;
+    public final Paint d;
+    public final fn g;
+    public boolean h;
+    public Paint i;
+    public int e = ru7.d4;
+    public final float[] f = new float[15];
+    Path j = new Path();
 
-    public hib(Context context, iwb iwbVar, vhb vhbVar) {
-        super(context);
-        this.e = new ArrayList();
-        t63 t63Var = t63.h;
-        this.s = new gn(this, 0L, 300L, t63Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
-        this.w = linearGradient;
+    public hib(View view) {
+        this.b = view;
+        this.g = new fn(350L, view, r63.h);
         Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Matrix();
-        this.E = new gn(this, 0L, 300L, t63Var);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
-        this.F = linearGradient2;
+        this.c = paint;
+        paint.setShadowLayer(am.M(4.0f), 0.0f, 0.0f, 1593835520);
         Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = iwbVar;
-        this.h = vhbVar;
-        setVerticalScrollBarEnabled(false);
-        bm.x3(this, nwb.x0(null, nwb.d6, false));
-        yaa yaaVar = new yaa(this, context);
-        this.d = yaaVar;
-        addView(yaaVar, k1f.c(-2.0f, -1));
-        n7 n7Var = new n7((byte) 8, context, this);
-        this.b = n7Var;
-        if (Build.VERSION.SDK_INT >= 25) {
-            n7Var.setRevealOnFocusHint(false);
-        }
-        n7Var.setTextSize(1, 16.0f);
-        lxb.l(n7Var, 34, nwb.Mi, iwbVar);
-        lxb.X(n7Var, nwb.G6, iwbVar);
-        int i = nwb.Ni;
-        lxb.l(n7Var, 30, i, iwbVar);
-        lxb.l(n7Var, 36, i, iwbVar);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setInputType(n7Var.getInputType() | dv7.F2);
-        n7Var.setSingleLine(true);
-        n7Var.setBackgroundDrawable(null);
-        n7Var.setVerticalScrollBarEnabled(false);
-        n7Var.setHorizontalScrollBarEnabled(false);
-        n7Var.setTextIsSelectable(false);
-        n7Var.setPadding(0, 0, 0, 0);
-        n7Var.setImeOptions(268435462);
-        n7Var.setGravity((kh6.a0 ? 5 : 3) | 16);
-        yaaVar.addView(n7Var);
-        n7Var.setHintText(kh6.M0(2131745500, null));
-        this.c = (int) n7Var.getPaint().measureText(kh6.M0(2131745500, null));
-        n7Var.addTextChangedListener(new sl6(this, (byte) 17));
+        this.d = paint2;
+        paint2.setColor(-1);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float scrollY = getScrollY();
-        canvas.saveLayerAlpha(0.0f, scrollY, getWidth(), getHeight() + r0, dv7.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float d = this.s.d(canScrollVertically(-1));
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(0.0f, scrollY);
-        this.w.setLocalMatrix(matrix);
-        Paint paint = this.x;
-        paint.setAlpha((int) (d * 255.0f));
-        canvas.drawRect(0.0f, scrollY, getWidth(), bm.M(8.0f) + r0, paint);
-        float d2 = this.E.d(canScrollVertically(1));
-        Matrix matrix2 = this.H;
-        matrix2.reset();
-        matrix2.postTranslate(0.0f, (getHeight() + r0) - bm.M(8.0f));
-        this.F.setLocalMatrix(matrix2);
-        Paint paint2 = this.G;
-        paint2.setAlpha((int) (d2 * 255.0f));
-        canvas.drawRect(0.0f, (getHeight() + r0) - bm.M(8.0f), getWidth(), getHeight() + r0, paint2);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(150.0f), TLObject.FLAG_31));
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.I) {
-            this.I = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = op9.w(20.0f, this.J, rect.top);
-        rect.bottom = op9.w(50.0f, this.J, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setContainerHeight(float f) {
-        this.K = f;
-        yaa yaaVar = this.d;
-        if (yaaVar != null) {
-            yaaVar.requestLayout();
+    public final void a() {
+        int i = this.a + 1;
+        this.a = i;
+        if (i >= 2) {
+            this.a = 0;
         }
     }
 
-    public void setOnSearchTextChange(glc glcVar) {
-        this.r = glcVar;
+    public final void b(boolean z, boolean z2) {
+        this.h = z;
+        if (z2) {
+            this.b.invalidate();
+        } else {
+            this.g.e(true, z ? 1.0f : 0.0f);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.n = true;
-        this.b.setText(charSequence);
-        this.n = false;
+    public final void c(float f) {
+        this.c.setShadowLayer(am.M(2.0f) / f, 0.0f, am.O(0.7f) / f, vo2.o(-16777216, 45));
     }
 
-    @Override // fwb
-    public final void updateColors() {
-        iwb iwbVar = this.a;
-        n7 n7Var = this.b;
-        if (n7Var != null) {
-            try {
-                n7Var.setHintColor(nwb.w0(nwb.Mi, iwbVar));
-                int i = nwb.Ni;
-                n7Var.setCursorColor(nwb.w0(i, iwbVar));
-                n7Var.setHandlesColor(nwb.w0(i, iwbVar));
-            } catch (Exception e) {
-                mf4.g(e, true);
-                return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        Paint paint;
+        int i2;
+        int i3;
+        float centerX = getBounds().centerX();
+        float[] fArr = this.f;
+        int i4 = 0;
+        fArr[0] = centerX;
+        int i5 = 1;
+        fArr[1] = getBounds().centerY();
+        int i6 = 2;
+        fArr[2] = getBounds().height() / 2.0f;
+        int i7 = 3;
+        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
+        int i8 = 4;
+        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
+        fArr[5] = getBounds().height() * 0.055f;
+        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
+        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
+        fArr[8] = getBounds().height() * 0.132f;
+        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
+        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
+        fArr[11] = getBounds().height() * 0.055f;
+        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
+        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
+        fArr[14] = getBounds().height() * 0.132f;
+        float e = this.g.e(false, this.h ? 1.0f : 0.0f);
+        int i9 = this.a;
+        Paint paint2 = this.d;
+        if (i9 == 0) {
+            paint2.setColor(-1);
+        } else if (i9 == 1) {
+            if (this.i == null) {
+                Paint paint3 = new Paint(1);
+                this.i = paint3;
+                paint3.setColor(-16777216);
+                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                this.i.setStrokeWidth(am.M(3.0f));
             }
+            paint2.setColor(vo2.o(-16777216, ru7.K1));
         }
-        bm.x3(this, nwb.x0(null, nwb.d6, false));
+        if (this.e != 255 || this.a == 1) {
+            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
+        } else {
+            canvas.save();
+        }
+        this.j.rewind();
+        int i10 = 0;
+        while (i10 < i6) {
+            if (this.a == i5 && i10 == 0) {
+                i2 = i6;
+            } else {
+                if (i10 == 0) {
+                    paint = this.c;
+                    i = i5;
+                } else {
+                    i = i4;
+                    paint = paint2;
+                }
+                int i11 = i4;
+                while (i11 < 5) {
+                    if (i11 == i5 || i11 == i6) {
+                        i3 = i6;
+                        if (e != 1.0f) {
+                            int i12 = i11 * 3;
+                            this.j.addCircle(fArr[i12], fArr[i12 + 1], ((1.0f - e) * fArr[i12 + 2]) - i, Path.Direction.CW);
+                        }
+                    } else if (i11 == i7 || i11 == i8) {
+                        i3 = i6;
+                        if (e != 0.0f) {
+                            int i13 = i11 * 3;
+                            this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * e) - i, Path.Direction.CW);
+                        }
+                    } else {
+                        int i14 = i11 * 3;
+                        i3 = i6;
+                        this.j.addCircle(fArr[i14], fArr[i14 + 1], fArr[i14 + 2] - i, Path.Direction.CW);
+                    }
+                    i11++;
+                    i6 = i3;
+                    i7 = 3;
+                    i5 = 1;
+                    i8 = 4;
+                }
+                i2 = i6;
+                canvas.drawPath(this.j, paint);
+            }
+            i10++;
+            i6 = i2;
+            i7 = 3;
+            i4 = 0;
+            i5 = 1;
+            i8 = 4;
+        }
+        canvas.restore();
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

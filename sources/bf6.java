@@ -1,15 +1,31 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class bf6 extends CharacterStyle {
-    public final float a = 0.75f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class bf6 extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    static {
+        fgc.h(new bf6());
+    }
+
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ((cf6) view).set((hf6) ggcVar.H);
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        cf6 cf6Var = new cf6(i, context, false);
+        cf6Var.setLayoutParams(new lf9(-2, -2));
+        return cf6Var;
+    }
+
+    @Override // fgc
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.H == ggcVar2.H;
     }
 }

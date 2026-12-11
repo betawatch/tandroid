@@ -1,60 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class kvd {
-    public static final int[] a = new int[0];
-    public static final byte[] b = new byte[0];
+public final class kvd extends vsd {
+    public final /* synthetic */ rvd c;
 
-    public static Parcelable a(String str, Bundle bundle) {
-        ClassLoader classLoader = kvd.class.getClassLoader();
-        o5f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            return null;
-        }
-        bundle2.setClassLoader(classLoader);
-        return bundle2.getParcelable(str);
+    public kvd(rvd rvdVar) {
+        this.c = rvdVar;
     }
 
-    public static void b(Bundle bundle, Bundle bundle2) {
-        if (bundle == null || bundle2 == null) {
-            return;
-        }
-        Parcelable a2 = a("MapOptions", bundle);
-        if (a2 != null) {
-            c(bundle2, "MapOptions", a2);
-        }
-        Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
-        if (a3 != null) {
-            c(bundle2, "StreetViewPanoramaOptions", a3);
-        }
-        Parcelable a4 = a("camera", bundle);
-        if (a4 != null) {
-            c(bundle2, "camera", a4);
-        }
-        if (bundle.containsKey("position")) {
-            bundle2.putString("position", bundle.getString("position"));
-        }
-        if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
-            bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
-        }
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        rvd rvdVar = this.c;
+        bef.a(i, rvdVar.e);
+        Object[] objArr = rvdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public static void c(Bundle bundle, String str, Parcelable parcelable) {
-        ClassLoader classLoader = kvd.class.getClassLoader();
-        o5f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            bundle2 = new Bundle();
-        }
-        bundle2.setClassLoader(classLoader);
-        bundle2.putParcelable(str, parcelable);
-        bundle.putBundle("map_state", bundle2);
+    @Override // esd
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

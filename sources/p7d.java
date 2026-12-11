@@ -1,1619 +1,609 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.SurfaceTexture;
-import android.media.AudioManager;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.text.TextUtils;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebSettings;
-import android.widget.ImageView;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
-import org.webrtc.MediaStreamTrack;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.net.Socket;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class p7d extends ViewGroup implements boc, AudioManager.OnAudioFocusChangeListener {
-    public String E;
-    public String F;
-    public String G;
-    public String H;
-    public boolean I;
-    public final boolean J;
-    public boolean K;
-    public boolean L;
-    public long M;
-    public boolean N;
-    public float O;
-    public int P;
-    public boolean Q;
-    public final Paint R;
-    public AsyncTask S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public boolean W;
-    public final doc a;
-    public boolean a0;
-    public final oa8 b;
-    public final RadialProgressView b0;
-    public final ak8 c;
-    public final ImageView c0;
-    public final TextureView d;
-    public final ImageView d0;
-    public final ImageView e;
-    public final ImageView e0;
-    public final ViewGroup f;
-    public AnimatorSet f0;
-    public final l7d g0;
-    public Bitmap h;
-    public int h0;
-    public int i0;
-    public final i7d j0;
-    public final kx5 k0;
-    public final i7d l0;
-    public TextureView n;
-    public byte r;
-    public boolean s;
-    public final m7d w;
-    public boolean x;
-    public String y;
-    public static final Pattern m0 = Pattern.compile("(?:youtube(?:-nocookie)?\\.com/(?:[^/\\n\\s]+/\\S+/|(?:v|e(?:mbed)?)/|\\S*?[?&]v=)|youtu\\.be/)([a-zA-Z0-9_-]{11})");
-    public static final Pattern n0 = Pattern.compile("https?://(?:(?:www|(player))\\.)?vimeo(pro)?\\.com/(?!(?:channels|album)/[^/?#]+/?(?:$|[?#])|[^/]+/review/|ondemand/)(?:.*?/)?(?:(?:play_redirect_hls|moogaloop\\.swf)\\?clip_id=)?(?:videos?/)?([0-9]+)(?:/[\\da-f]+)?/?(?:[?&].*)?(?:[#].*)?$");
-    public static final Pattern o0 = Pattern.compile("(?:coub:|https?://(?:coub\\.com/(?:view|embed|coubs)/|c-cdn\\.coub\\.com/fb-player\\.swf\\?.*\\bcoub(?:ID|id)=))([\\da-z]+)");
-    public static final Pattern p0 = Pattern.compile("^https?://(?:www\\.)?aparat\\.com/(?:v/|video/video/embed/videohash/)([a-zA-Z0-9]+)");
-    public static final Pattern q0 = Pattern.compile("https?://clips\\.twitch\\.tv/(?:[^/]+/)*([^/?#&]+)");
-    public static final Pattern r0 = Pattern.compile("https?://(?:(?:www\\.)?twitch\\.tv/|player\\.twitch\\.tv/\\?.*?\\bchannel=)([^/#?]+)");
-    public static final Pattern s0 = Pattern.compile("fileList\\s*=\\s*JSON\\.parse\\('([^']+)'\\)");
-    public static final Pattern t0 = Pattern.compile("clipInfo\\s*=\\s*(\\{[^']+\\});");
-    public static final Pattern u0 = Pattern.compile("\"sts\"\\s*:\\s*(\\d+)");
-    public static final Pattern v0 = Pattern.compile("\"assets\":.+?\"js\":\\s*(\"[^\"]+\")");
-    public static final Pattern w0 = Pattern.compile("\\.sig\\|\\|([a-zA-Z0-9$]+)\\(");
-    public static final Pattern x0 = Pattern.compile("[\"']signature[\"']\\s*,\\s*([a-zA-Z0-9$]+)\\(");
-    public static final Pattern y0 = Pattern.compile("var\\s");
-    public static final Pattern z0 = Pattern.compile("return(?:\\s+|$)");
-    public static final Pattern A0 = Pattern.compile("[()]");
-    public static final Pattern B0 = Pattern.compile(".*?-([a-zA-Z0-9_-]+)(?:/watch_as3|/html5player(?:-new)?|(?:/[a-z]{2}_[A-Z]{2})?/base)?\\.([a-z]+)$");
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class p7d {
+    public final bwa a;
+    public final k89 b;
+    public final mga c;
+    public final hl4 d;
+    public final vl8 e;
+    public final vl8 f;
+    public lo6 h;
+    public u7d i;
+    public yc9 j;
+    public kcd k;
+    public ArrayList l;
+    public boolean m;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public t7d s;
+    public t7d t;
+    public ee8 u;
+    public final Object g = new Object();
+    public final Object n = new Object();
 
-    public p7d(Activity activity, boolean z, m7d m7dVar) {
-        super(activity);
-        final byte b = 1;
-        this.J = true;
-        Paint paint = new Paint();
-        this.R = paint;
-        final byte b2 = 0;
-        this.j0 = new i7d(this, b2);
-        this.k0 = new kx5(this, (byte) 6);
-        this.l0 = new i7d(this, b);
-        setWillNotDraw(false);
-        this.w = m7dVar;
-        paint.setColor(-16777216);
-        ak8 ak8Var = new ak8((byte) 1, activity, this);
-        this.c = ak8Var;
-        addView(ak8Var, k1f.e(-1, -1, 17));
-        oa8 oa8Var = new oa8(activity, activity);
-        this.b = oa8Var;
-        final j1c j1cVar = new j1c(this, (byte) 20);
-        oa8Var.addJavascriptInterface(new Object(j1cVar) { // from class: org.telegram.ui.Components.WebPlayerView$JavaScriptInterface
-            public final j1c a;
-
-            {
-                this.a = j1cVar;
-            }
-
-            @JavascriptInterface
-            public void returnResultToJava(String str) {
-                p7d p7dVar = (p7d) this.a.b;
-                AsyncTask asyncTask = p7dVar.S;
-                if (asyncTask == null || asyncTask.isCancelled()) {
-                    return;
-                }
-                AsyncTask asyncTask2 = p7dVar.S;
-                if (asyncTask2 instanceof o7d) {
-                    o7d o7dVar = (o7d) asyncTask2;
-                    int i = o7d.f;
-                    String[] strArr = o7dVar.c;
-                    strArr[0] = strArr[0].replace(o7dVar.d, "/signature/" + str);
-                    o7dVar.b.countDown();
-                }
-            }
-        }, "JavaScriptInterface");
-        WebSettings settings = oa8Var.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDefaultTextEncodingName("utf-8");
-        ViewGroup h = m7dVar.h();
-        this.f = h;
-        TextureView textureView = new TextureView(activity);
-        this.d = textureView;
-        textureView.setPivotX(0.0f);
-        textureView.setPivotY(0.0f);
-        if (h != null) {
-            h.addView(textureView);
-            ImageView imageView = new ImageView(activity);
-            this.e = imageView;
-            imageView.setBackgroundColor(-65536);
-            imageView.setPivotX(0.0f);
-            imageView.setPivotY(0.0f);
-            imageView.setVisibility(4);
-            h.addView(imageView);
-        } else {
-            ak8Var.addView(textureView, k1f.e(-1, -1, 17));
-        }
-        doc docVar = new doc();
-        this.a = docVar;
-        docVar.K = this;
-        docVar.z0(textureView);
-        l7d l7dVar = new l7d(this, activity);
-        this.g0 = l7dVar;
-        if (h != null) {
-            h.addView(l7dVar);
-        } else {
-            addView(l7dVar, k1f.c(-1.0f, -1));
-        }
-        RadialProgressView radialProgressView = new RadialProgressView(activity, null);
-        this.b0 = radialProgressView;
-        radialProgressView.setProgressColor(-1);
-        addView(radialProgressView, k1f.e(48, 48, 17));
-        ImageView imageView2 = new ImageView(activity);
-        this.c0 = imageView2;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView2.setScaleType(scaleType);
-        l7dVar.addView(imageView2, k1f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: h7d
-            public final /* synthetic */ p7d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                p7d p7dVar = this.b;
-                switch (b3) {
-                    case 0:
-                        if (p7dVar.x && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                            p7dVar.U = !p7dVar.U;
-                            p7dVar.l(true);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        doc docVar2 = p7dVar.a;
-                        if (p7dVar.x && p7dVar.y != null) {
-                            if (docVar2.d == null) {
-                                p7dVar.i();
-                            }
-                            if (docVar2.c0()) {
-                                docVar2.f0();
-                            } else {
-                                p7dVar.W = false;
-                                docVar2.g0();
-                            }
-                            p7dVar.n();
-                            break;
-                        }
-                        break;
-                    default:
-                        ViewGroup viewGroup = p7dVar.f;
-                        boolean z2 = p7dVar.J;
-                        m7d m7dVar2 = p7dVar.w;
-                        l7d l7dVar2 = p7dVar.g0;
-                        ak8 ak8Var2 = p7dVar.c;
-                        TextureView textureView2 = p7dVar.d;
-                        if (textureView2 != null && m7dVar2.i() && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                            p7dVar.a0 = true;
-                            if (!p7dVar.V) {
-                                p7dVar.U = false;
-                                m7dVar2.a(true, p7dVar.l0, ak8Var2.getAspectRatio(), z2);
-                                break;
-                            } else {
-                                ViewGroup viewGroup2 = (ViewGroup) ak8Var2.getParent();
-                                if (viewGroup2 != p7dVar) {
-                                    if (viewGroup2 != null) {
-                                        viewGroup2.removeView(ak8Var2);
-                                    }
-                                    p7dVar.addView(ak8Var2, 0, k1f.e(-1, -1, 17));
-                                    ak8Var2.measure(View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
-                                }
-                                Bitmap bitmap = p7dVar.h;
-                                if (bitmap != null) {
-                                    bitmap.recycle();
-                                    p7dVar.h = null;
-                                }
-                                p7dVar.T = true;
-                                p7dVar.V = false;
-                                p7dVar.n();
-                                p7dVar.o();
-                                p7dVar.k();
-                                p7dVar.m();
-                                textureView2.setVisibility(4);
-                                if (viewGroup != null) {
-                                    viewGroup.addView(textureView2);
-                                } else {
-                                    ak8Var2.addView(textureView2);
-                                }
-                                ViewGroup viewGroup3 = (ViewGroup) l7dVar2.getParent();
-                                if (viewGroup3 != p7dVar) {
-                                    if (viewGroup3 != null) {
-                                        viewGroup3.removeView(l7dVar2);
-                                    }
-                                    if (viewGroup != null) {
-                                        viewGroup.addView(l7dVar2);
-                                    } else {
-                                        p7dVar.addView(l7dVar2, 1);
-                                    }
-                                }
-                                l7dVar2.d(false, false);
-                                m7dVar2.a(false, null, ak8Var2.getAspectRatio(), z2);
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        });
-        ImageView imageView3 = new ImageView(activity);
-        this.d0 = imageView3;
-        imageView3.setScaleType(scaleType);
-        l7dVar.addView(imageView3, k1f.e(48, 48, 17));
-        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: h7d
-            public final /* synthetic */ p7d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                p7d p7dVar = this.b;
-                switch (b3) {
-                    case 0:
-                        if (p7dVar.x && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                            p7dVar.U = !p7dVar.U;
-                            p7dVar.l(true);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        doc docVar2 = p7dVar.a;
-                        if (p7dVar.x && p7dVar.y != null) {
-                            if (docVar2.d == null) {
-                                p7dVar.i();
-                            }
-                            if (docVar2.c0()) {
-                                docVar2.f0();
-                            } else {
-                                p7dVar.W = false;
-                                docVar2.g0();
-                            }
-                            p7dVar.n();
-                            break;
-                        }
-                        break;
-                    default:
-                        ViewGroup viewGroup = p7dVar.f;
-                        boolean z2 = p7dVar.J;
-                        m7d m7dVar2 = p7dVar.w;
-                        l7d l7dVar2 = p7dVar.g0;
-                        ak8 ak8Var2 = p7dVar.c;
-                        TextureView textureView2 = p7dVar.d;
-                        if (textureView2 != null && m7dVar2.i() && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                            p7dVar.a0 = true;
-                            if (!p7dVar.V) {
-                                p7dVar.U = false;
-                                m7dVar2.a(true, p7dVar.l0, ak8Var2.getAspectRatio(), z2);
-                                break;
-                            } else {
-                                ViewGroup viewGroup2 = (ViewGroup) ak8Var2.getParent();
-                                if (viewGroup2 != p7dVar) {
-                                    if (viewGroup2 != null) {
-                                        viewGroup2.removeView(ak8Var2);
-                                    }
-                                    p7dVar.addView(ak8Var2, 0, k1f.e(-1, -1, 17));
-                                    ak8Var2.measure(View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
-                                }
-                                Bitmap bitmap = p7dVar.h;
-                                if (bitmap != null) {
-                                    bitmap.recycle();
-                                    p7dVar.h = null;
-                                }
-                                p7dVar.T = true;
-                                p7dVar.V = false;
-                                p7dVar.n();
-                                p7dVar.o();
-                                p7dVar.k();
-                                p7dVar.m();
-                                textureView2.setVisibility(4);
-                                if (viewGroup != null) {
-                                    viewGroup.addView(textureView2);
-                                } else {
-                                    ak8Var2.addView(textureView2);
-                                }
-                                ViewGroup viewGroup3 = (ViewGroup) l7dVar2.getParent();
-                                if (viewGroup3 != p7dVar) {
-                                    if (viewGroup3 != null) {
-                                        viewGroup3.removeView(l7dVar2);
-                                    }
-                                    if (viewGroup != null) {
-                                        viewGroup.addView(l7dVar2);
-                                    } else {
-                                        p7dVar.addView(l7dVar2, 1);
-                                    }
-                                }
-                                l7dVar2.d(false, false);
-                                m7dVar2.a(false, null, ak8Var2.getAspectRatio(), z2);
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        });
-        if (z) {
-            ImageView imageView4 = new ImageView(activity);
-            this.e0 = imageView4;
-            imageView4.setScaleType(scaleType);
-            l7dVar.addView(imageView4, k1f.e(56, 48, 53));
-            final byte b3 = 2;
-            imageView4.setOnClickListener(new View.OnClickListener(this) { // from class: h7d
-                public final /* synthetic */ p7d b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b32 = b3;
-                    p7d p7dVar = this.b;
-                    switch (b32) {
-                        case 0:
-                            if (p7dVar.x && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                                p7dVar.U = !p7dVar.U;
-                                p7dVar.l(true);
-                                break;
-                            }
-                            break;
-                        case 1:
-                            doc docVar2 = p7dVar.a;
-                            if (p7dVar.x && p7dVar.y != null) {
-                                if (docVar2.d == null) {
-                                    p7dVar.i();
-                                }
-                                if (docVar2.c0()) {
-                                    docVar2.f0();
-                                } else {
-                                    p7dVar.W = false;
-                                    docVar2.g0();
-                                }
-                                p7dVar.n();
-                                break;
-                            }
-                            break;
-                        default:
-                            ViewGroup viewGroup = p7dVar.f;
-                            boolean z2 = p7dVar.J;
-                            m7d m7dVar2 = p7dVar.w;
-                            l7d l7dVar2 = p7dVar.g0;
-                            ak8 ak8Var2 = p7dVar.c;
-                            TextureView textureView2 = p7dVar.d;
-                            if (textureView2 != null && m7dVar2.i() && !p7dVar.T && !p7dVar.a0 && p7dVar.N) {
-                                p7dVar.a0 = true;
-                                if (!p7dVar.V) {
-                                    p7dVar.U = false;
-                                    m7dVar2.a(true, p7dVar.l0, ak8Var2.getAspectRatio(), z2);
-                                    break;
-                                } else {
-                                    ViewGroup viewGroup2 = (ViewGroup) ak8Var2.getParent();
-                                    if (viewGroup2 != p7dVar) {
-                                        if (viewGroup2 != null) {
-                                            viewGroup2.removeView(ak8Var2);
-                                        }
-                                        p7dVar.addView(ak8Var2, 0, k1f.e(-1, -1, 17));
-                                        ak8Var2.measure(View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(p7dVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
-                                    }
-                                    Bitmap bitmap = p7dVar.h;
-                                    if (bitmap != null) {
-                                        bitmap.recycle();
-                                        p7dVar.h = null;
-                                    }
-                                    p7dVar.T = true;
-                                    p7dVar.V = false;
-                                    p7dVar.n();
-                                    p7dVar.o();
-                                    p7dVar.k();
-                                    p7dVar.m();
-                                    textureView2.setVisibility(4);
-                                    if (viewGroup != null) {
-                                        viewGroup.addView(textureView2);
-                                    } else {
-                                        ak8Var2.addView(textureView2);
-                                    }
-                                    ViewGroup viewGroup3 = (ViewGroup) l7dVar2.getParent();
-                                    if (viewGroup3 != p7dVar) {
-                                        if (viewGroup3 != null) {
-                                            viewGroup3.removeView(l7dVar2);
-                                        }
-                                        if (viewGroup != null) {
-                                            viewGroup.addView(l7dVar2);
-                                        } else {
-                                            p7dVar.addView(l7dVar2, 1);
-                                        }
-                                    }
-                                    l7dVar2.d(false, false);
-                                    m7dVar2.a(false, null, ak8Var2.getAspectRatio(), z2);
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-        }
-        n();
-        k();
-        m();
-        o();
+    public p7d(boolean z, String str, String str2, String str3, bwa bwaVar) {
+        this.a = bwaVar;
+        k89 k89Var = new k89((byte) 6);
+        k89Var.c = 1;
+        k89Var.b = 1;
+        this.b = k89Var;
+        this.c = new mga(str, str2, str3, z);
+        hl4 hl4Var = new hl4();
+        hl4Var.c = new ArrayList();
+        hl4Var.a = true;
+        hl4Var.b = this;
+        this.d = hl4Var;
+        byte b = 16;
+        this.e = new vl8(this, "PingSender", new cl5(b));
+        this.f = new vl8(this, "PongSender", new cl5(b));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0039, code lost:
-    
-        if ((r2.find() ? r2.group(3) : null) != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0052, code lost:
-    
-        if ((r2.find() ? r2.group(1) : null) != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x006b, code lost:
-    
-        if ((r2.find() ? r2.group(1) : null) != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0084, code lost:
-    
-        if ((r2.find() ? r2.group(1) : null) != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x001e, code lost:
-    
-        if ((r2.find() ? r2.group(1) : null) != null) goto L55;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(String str) {
-        if (str == null) {
-            return false;
-        }
-        if (!str.endsWith(".mp4")) {
-            try {
-                Matcher matcher = m0.matcher(str);
-            } catch (Exception e) {
-                mf4.g(e, true);
+    public final void a() {
+        synchronized (this.n) {
+            if (this.m) {
+                return;
             }
-        }
-        try {
-            Matcher matcher2 = p0.matcher(str);
-        } catch (Exception e2) {
-            mf4.g(e2, true);
-        }
-        try {
-            Matcher matcher3 = r0.matcher(str);
-        } catch (Exception e3) {
-            mf4.g(e3, true);
-        }
-        try {
-            Matcher matcher4 = n0.matcher(str);
-        } catch (Exception e4) {
-            mf4.g(e4, true);
-        }
-        try {
-            Matcher matcher5 = q0.matcher(str);
-        } catch (Exception e5) {
-            mf4.g(e5, true);
-        }
-        try {
-            Matcher matcher6 = o0.matcher(str);
-            return (matcher6.find() ? matcher6.group(1) : null) != null;
-        } catch (Exception e6) {
-            mf4.g(e6, true);
-            return false;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x00b6, code lost:
-    
-        r6 = r10;
-        r10 = r10.getInputStream();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x00b9, code lost:
-    
-        r11 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x00ba, code lost:
-    
-        r5 = r10;
-        r10 = r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0131, code lost:
-    
-        r11 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0090, code lost:
-    
-        if (r12 == false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00bd, code lost:
-    
-        r10 = r6.getInputStream();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00c1, code lost:
-    
-        r11 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0139, code lost:
-    
-        if (r6 != null) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x013b, code lost:
-    
-        r11 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x013e, code lost:
-    
-        if (r11 != false) goto L140;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0148, code lost:
-    
-        if (r10 != null) goto L92;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x014d, code lost:
-    
-        r11 = new byte[32768];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x014f, code lost:
-    
-        r12 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0154, code lost:
-    
-        if (r9.isCancelled() == false) goto L138;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0156, code lost:
-    
-        r3 = r10.read(r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x015a, code lost:
-    
-        if (r3 > 0) goto L99;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x015c, code lost:
-    
-        if (r12 == null) goto L100;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x015e, code lost:
-    
-        r12 = new java.lang.StringBuilder();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0164, code lost:
-    
-        r12.append(new java.lang.String(r11, 0, r3, "UTF-8"));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0170, code lost:
-    
-        if (r3 == (-1)) goto L105;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0172, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x0182, code lost:
-    
-        if (r10 != null) goto L130;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x0194, code lost:
-    
-        return r12.toString();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:?, code lost:
-    
-        return null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0184, code lost:
-    
-        r10.close();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x0188, code lost:
-    
-        r9 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x0189, code lost:
-    
-        mf4.g(r9, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0174, code lost:
-    
-        r9 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0175, code lost:
-    
-        mf4.g(r9, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x0179, code lost:
-    
-        r9 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x017d, code lost:
-    
-        mf4.g(r9, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x017b, code lost:
-    
-        r9 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x017c, code lost:
-    
-        r12 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x0181, code lost:
-    
-        r12 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x0140, code lost:
-    
-        r6.getResponseCode();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x0144, code lost:
-    
-        r11 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x0145, code lost:
-    
-        mf4.g(r11, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x013d, code lost:
-    
-        r11 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x018d, code lost:
-    
-        r12 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0092, code lost:
-    
-        r10 = new java.util.zip.GZIPInputStream(r6.getInputStream());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x009c, code lost:
-    
-        r10 = r3.openConnection();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x00a2, code lost:
-    
-        if ((r10 instanceof java.net.HttpURLConnection) != false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x00a4, code lost:
-    
-        r10 = (java.net.HttpURLConnection) r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x00a6, code lost:
-    
-        r10.setInstanceFollowRedirects(false);
-        r10.setConnectTimeout(5000);
-        r10.setReadTimeout(5000);
-        r10.connect();
-     */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:68:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0184 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x018d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String c(AsyncTask asyncTask, String str, HashMap hashMap, boolean z) {
-        HttpURLConnection httpURLConnection;
-        boolean z2 = false;
-        try {
-            URL url = new URL(str);
-            String str2 = null;
-            httpURLConnection = null;
+            this.m = true;
+            ArrayList arrayList = (ArrayList) this.d.u();
+            int size = arrayList.size();
             int i = 0;
-            while (true) {
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                e95 e95Var = (e95) obj;
                 try {
-                    if (!vs5.G(url)) {
-                        break;
-                    }
-                    URLConnection openConnection = url.openConnection();
-                    if (!(openConnection instanceof HttpURLConnection)) {
-                        break;
-                    }
-                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) openConnection;
                     try {
-                        httpURLConnection2.setInstanceFollowRedirects(false);
-                        httpURLConnection2.addRequestProperty("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
-                        if (z) {
-                            httpURLConnection2.addRequestProperty("Accept-Encoding", "gzip, deflate");
-                        }
-                        httpURLConnection2.addRequestProperty("Accept-Language", "en-us,en;q=0.5");
-                        httpURLConnection2.addRequestProperty("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
-                        httpURLConnection2.addRequestProperty("Accept-Charset", "ISO-8859-1,utf-8;q=0.7,*;q=0.7");
-                        if (str2 != null) {
-                            httpURLConnection2.setRequestProperty("Cookie", str2);
-                        }
-                        if (hashMap != null) {
-                            for (Map.Entry entry : hashMap.entrySet()) {
-                                httpURLConnection2.addRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                            }
-                        }
-                        httpURLConnection2.setConnectTimeout(5000);
-                        httpURLConnection2.setReadTimeout(5000);
-                        int responseCode = httpURLConnection2.getResponseCode();
-                        if (responseCode != 302 && responseCode != 301 && responseCode != 303 && responseCode != 307 && responseCode != 308) {
-                            break;
-                        }
-                        i++;
-                        if (i > 5) {
-                            httpURLConnection2.disconnect();
-                            return null;
-                        }
-                        String headerField = httpURLConnection2.getHeaderField("Location");
-                        String headerField2 = httpURLConnection2.getHeaderField("Set-Cookie");
-                        httpURLConnection2.disconnect();
-                        if (TextUtils.isEmpty(headerField)) {
-                            break;
-                        }
-                        URL url2 = new URL(url, headerField);
-                        if (!url.getHost().equalsIgnoreCase(url2.getHost())) {
-                            str2 = null;
-                        } else if (headerField2 != null) {
-                            str2 = headerField2;
-                        }
-                        httpURLConnection = httpURLConnection2;
-                        url = url2;
-                    } catch (Throwable th) {
-                        th = th;
-                        httpURLConnection = httpURLConnection2;
-                        boolean z3 = th instanceof SocketTimeoutException ? false : false;
-                        mf4.g(th, true);
-                        InputStream inputStream = null;
-                        httpURLConnection2 = httpURLConnection;
-                        if (!z3) {
-                        }
-                        if (!z2) {
-                        }
+                        am.f3(new gd7((Object) e95Var, r11.b, e95Var.a, e95Var.b, (byte) 5));
+                    } catch (Throwable unused) {
+                        e95Var.getClass();
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable unused2) {
                 }
             }
-            return null;
-        } catch (Throwable th3) {
-            th = th3;
-            httpURLConnection = null;
         }
-    }
-
-    public static String d(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            try {
-                Matcher matcher = o0.matcher(str);
-                String group = matcher.find() ? matcher.group(1) : null;
-                if (group != null) {
-                    return group;
-                }
-            } catch (Exception e) {
-                mf4.g(e, true);
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public static String e(String str) {
-        if (str == null) {
-            return null;
-        }
-        Matcher matcher = m0.matcher(str);
-        if (matcher.find()) {
-            return matcher.group(1);
-        }
-        return null;
-    }
-
-    private View getControlView() {
-        return this.g0;
-    }
-
-    private View getProgressView() {
-        return this.b0;
     }
 
     public final void b() {
-        this.a.l0();
-        AsyncTask asyncTask = this.S;
-        if (asyncTask != null) {
-            asyncTask.cancel(true);
-            this.S = null;
+        synchronized (this.b) {
+            k89 k89Var = this.b;
+            if (k89Var.b != 1) {
+                throw new q7d(1, "The current state of the WebSocket is not CREATED.");
+            }
+            k89Var.b = 2;
         }
-        this.b.stopLoading();
+        this.d.f();
+        try {
+            bwa bwaVar = this.a;
+            try {
+                bwaVar.a();
+                h(bwaVar.g);
+                ArrayList arrayList = this.l;
+                ee8 ee8Var = null;
+                if (arrayList != null) {
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (true) {
+                        if (i >= size) {
+                            break;
+                        }
+                        Object obj = arrayList.get(i);
+                        i++;
+                        r7d r7dVar = (r7d) obj;
+                        if (r7dVar instanceof ee8) {
+                            ee8Var = (ee8) r7dVar;
+                            break;
+                        }
+                    }
+                }
+                this.u = ee8Var;
+                this.b.b = 3;
+                this.d.f();
+                i();
+            } catch (q7d e) {
+                Socket socket = bwaVar.g;
+                if (socket != null) {
+                    try {
+                        socket.close();
+                    } catch (IOException unused) {
+                    }
+                }
+                throw e;
+            }
+        } catch (q7d e2) {
+            Socket socket2 = this.a.g;
+            if (socket2 != null) {
+                try {
+                    socket2.close();
+                } catch (Throwable unused2) {
+                }
+            }
+            this.b.b = 5;
+            this.d.f();
+            throw e2;
+        }
     }
 
-    public final boolean f() {
-        return this.V || this.a0;
+    public final void c() {
+        synchronized (this.b) {
+            int F = zr8.F(this.b.b);
+            byte b = 1;
+            int i = 4;
+            if (F != 0) {
+                if (F != 2) {
+                    return;
+                }
+                k89 k89Var = this.b;
+                k89Var.b = 4;
+                if (k89Var.c == 1) {
+                    k89Var.c = 3;
+                }
+                g(t7d.a(1000, null));
+                this.d.f();
+                j();
+                return;
+            }
+            uu2 uu2Var = new uu2("FinishThread", this, i, b);
+            hl4 hl4Var = uu2Var.a.d;
+            if (hl4Var != null) {
+                ArrayList arrayList = (ArrayList) hl4Var.u();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    e95 e95Var = (e95) obj;
+                    try {
+                        try {
+                            e95Var.getClass();
+                        } catch (Throwable unused) {
+                            e95Var.getClass();
+                        }
+                    } catch (Throwable unused2) {
+                    }
+                }
+            }
+            uu2Var.start();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x00b2 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0145  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x015a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0188  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0192  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0197  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x024b A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x01ae  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x010c A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00ee A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x00d0 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    public final void d() {
+        this.e.g();
+        this.f.g();
+        Socket socket = this.a.g;
+        if (socket != null) {
+            try {
+                socket.close();
+            } catch (Throwable unused) {
+            }
+        }
+        synchronized (this.b) {
+            this.b.b = 5;
+        }
+        this.d.f();
+        hl4 hl4Var = this.d;
+        t7d t7dVar = this.s;
+        t7d t7dVar2 = this.t;
+        int i = 0;
+        boolean z = this.b.c == 2;
+        ArrayList arrayList = (ArrayList) hl4Var.u();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            e95 e95Var = (e95) obj;
+            try {
+                try {
+                    e95Var.a((p7d) hl4Var.b, t7dVar, t7dVar2, z);
+                } catch (Throwable unused2) {
+                }
+            } catch (Throwable unused3) {
+                e95Var.getClass();
+            }
+        }
+    }
+
+    public final void e() {
+        boolean z;
+        synchronized (this.g) {
+            this.o = true;
+            z = this.p;
+        }
+        a();
+        if (z) {
+            f();
+        }
+    }
+
+    public final void f() {
+        vl8 vl8Var = this.e;
+        synchronized (vl8Var) {
+        }
+        vl8Var.e();
+        this.f.f();
+    }
+
+    public final void finalize() {
+        boolean z;
+        synchronized (this.b) {
+            z = this.b.b == 1;
+        }
+        if (z) {
+            d();
+        }
+        super.finalize();
+    }
+
+    public final void g(t7d t7dVar) {
+        if (t7dVar != null) {
+            synchronized (this.b) {
+                int i = this.b.b;
+                if (i == 3 || i == 4) {
+                    kcd kcdVar = this.k;
+                    if (kcdVar == null) {
+                        return;
+                    }
+                    kcdVar.e(t7dVar);
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:184:0x02f3  */
+    /* JADX WARN: Removed duplicated region for block: B:196:0x0315  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean g(String str, TLRPC.Photo photo, Object obj, String str2, boolean z) {
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        String str7;
-        String str8;
-        AsyncTask asyncTask;
-        l7d l7dVar;
-        AnimatorSet animatorSet;
-        String d = d(str);
-        if (d == null) {
-            d = d(str2);
-        }
-        this.P = -1;
-        if (d != null || str == null) {
-            str3 = null;
-            str4 = null;
-        } else {
-            if (!str.endsWith(".mp4")) {
-                try {
-                    if (str2 != null) {
-                        try {
-                            Uri parse = Uri.parse(str2);
-                            String queryParameter = parse.getQueryParameter("t");
-                            if (queryParameter == null) {
-                                queryParameter = parse.getQueryParameter("time_continue");
-                            }
-                            if (queryParameter != null) {
-                                if (queryParameter.contains("m")) {
-                                    String[] split = queryParameter.split("m");
-                                    this.P = (Utilities.z(split[0]).intValue() * 60) + Utilities.z(split[1]).intValue();
-                                } else {
-                                    this.P = Utilities.z(queryParameter).intValue();
-                                }
-                            }
-                        } catch (Exception e) {
-                            mf4.g(e, true);
-                        }
-                    }
-                    Matcher matcher = m0.matcher(str);
-                    String group = matcher.find() ? matcher.group(1) : null;
-                    if (group == null) {
-                        group = null;
-                    }
-                    str4 = group;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    str4 = null;
+    public final TreeMap h(Socket socket) {
+        int i;
+        r7d r7dVar;
+        r7d r7dVar2;
+        String str;
+        try {
+            byte b = 1;
+            lo6 lo6Var = new lo6(new BufferedInputStream(socket.getInputStream()), b);
+            try {
+                u7d u7dVar = new u7d(new BufferedOutputStream(socket.getOutputStream()));
+                byte[] bArr = new byte[16];
+                xl7.a.nextBytes(bArr);
+                String a = n41.a(bArr);
+                mga mgaVar = this.c;
+                mgaVar.e = a;
+                String y = ah4.y("GET ", (String) mgaVar.d, " HTTP/1.1");
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(new String[]{"Host", (String) mgaVar.c});
+                arrayList.add(mga.h);
+                arrayList.add(mga.n);
+                arrayList.add(mga.r);
+                arrayList.add(new String[]{"Sec-WebSocket-Key", (String) mgaVar.e});
+                String str2 = (String) mgaVar.b;
+                if (str2 != null && str2.length() != 0) {
+                    arrayList.add(new String[]{"Authorization", "Basic " + n41.a(xl7.a(str2))});
                 }
-                if (str4 == null) {
+                StringBuilder l = j10.l(y, "\r\n");
+                int size = arrayList.size();
+                int i2 = 0;
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    String[] strArr = (String[]) obj;
+                    l.append(strArr[0]);
+                    l.append(": ");
+                    l.append(strArr[1]);
+                    l.append("\r\n");
+                }
+                l.append("\r\n");
+                String sb = l.toString();
+                ArrayList arrayList2 = (ArrayList) this.d.u();
+                int size2 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size2) {
+                    Object obj2 = arrayList2.get(i4);
+                    i4++;
+                    e95 e95Var = (e95) obj2;
                     try {
-                        Matcher matcher2 = n0.matcher(str);
-                        String group2 = matcher2.find() ? matcher2.group(3) : null;
-                        if (group2 == null) {
-                            group2 = null;
-                        }
-                        str8 = group2;
-                    } catch (Exception e3) {
-                        mf4.g(e3, true);
-                    }
-                    if (str8 == null) {
                         try {
-                            Matcher matcher3 = p0.matcher(str);
-                            String group3 = matcher3.find() ? matcher3.group(1) : null;
-                            if (group3 == null) {
-                                group3 = null;
-                            }
-                            str7 = group3;
-                        } catch (Exception e4) {
-                            mf4.g(e4, true);
+                            e95Var.getClass();
+                        } catch (Throwable unused) {
+                            e95Var.getClass();
                         }
-                        if (str7 == null) {
-                            try {
-                                Matcher matcher4 = q0.matcher(str);
-                                String group4 = matcher4.find() ? matcher4.group(1) : null;
-                                if (group4 == null) {
-                                    group4 = null;
-                                }
-                                str6 = group4;
-                            } catch (Exception e5) {
-                                mf4.g(e5, true);
-                            }
-                            if (str6 == null) {
+                    } catch (Throwable unused2) {
+                    }
+                }
+                try {
+                    u7dVar.write(xl7.a(sb));
+                    u7dVar.flush();
+                    av4 av4Var = new av4(this);
+                    try {
+                        String b2 = xl7.b(lo6Var);
+                        if (b2 == null || b2.length() == 0) {
+                            throw new q7d(6, "The status line of the opening handshake response is empty.");
+                        }
+                        try {
+                            bo5 bo5Var = new bo5(b2, (byte) 2);
+                            TreeMap treeMap = new TreeMap(String.CASE_INSENSITIVE_ORDER);
+                            StringBuilder sb2 = null;
+                            while (true) {
                                 try {
-                                    Matcher matcher5 = r0.matcher(str);
-                                    String group5 = matcher5.find() ? matcher5.group(1) : null;
-                                    if (group5 == null) {
-                                        group5 = null;
+                                    String b3 = xl7.b(lo6Var);
+                                    if (b3 == null || b3.length() == 0) {
+                                        break;
                                     }
-                                    str5 = group5;
-                                } catch (Exception e6) {
-                                    mf4.g(e6, true);
-                                }
-                                if (str5 == null) {
-                                    try {
-                                        Matcher matcher6 = o0.matcher(str);
-                                        String group6 = matcher6.find() ? matcher6.group(1) : null;
-                                        if (group6 != null) {
-                                            d = group6;
+                                    char charAt = b3.charAt(0);
+                                    if (charAt != ' ' && charAt != '\t') {
+                                        if (sb2 != null) {
+                                            av4.X(sb2.toString(), treeMap);
                                         }
-                                    } catch (Exception e7) {
-                                        mf4.g(e7, true);
+                                        sb2 = new StringBuilder(b3);
+                                    } else if (sb2 != null) {
+                                        sb2.append(b3.replaceAll("^[ \t]+", " "));
+                                    }
+                                } catch (IOException e) {
+                                    throw new q7d(9, "An error occurred while HTTP header section was being read: " + e.getMessage(), e);
+                                }
+                            }
+                            if (sb2 != null) {
+                                av4.X(sb2.toString(), treeMap);
+                            }
+                            if (bo5Var.b != 101) {
+                                try {
+                                    i = Integer.parseInt((String) ((List) treeMap.get("Content-Length")).get(0));
+                                } catch (Exception unused3) {
+                                    i = -1;
+                                }
+                                if (i > 0) {
+                                    try {
+                                        lo6Var.b(i, new byte[i]);
+                                    } catch (Throwable unused4) {
                                     }
                                 }
-                                str3 = null;
-                                this.x = false;
-                                this.W = false;
-                                this.s = z;
-                                this.y = null;
-                                this.F = null;
-                                b();
-                                this.N = false;
-                                this.O = 1.0f;
-                                asyncTask = this.S;
-                                if (asyncTask != null) {
-                                    asyncTask.cancel(true);
-                                    this.S = null;
-                                }
-                                k();
-                                o();
-                                m();
-                                n();
-                                l7dVar = this.g0;
-                                if (photo == null) {
-                                    TLRPC.PhotoSize x = hf4.x(photo.sizes, 80, true, null, false);
-                                    if (x != null) {
-                                        l7dVar.a.Z(null, null, ws5.i(x, photo), "80_80_b", null, 0L, null, obj, 1);
-                                        this.Q = true;
+                                throw new a18(8, "The status code of the opening handshake response is not '101 Switching Protocols'. The status line is: " + bo5Var, bo5Var);
+                            }
+                            List list = (List) treeMap.get("Upgrade");
+                            if (list == null || list.size() == 0) {
+                                throw new a18(10, "The opening handshake response does not contain 'Upgrade' header.", bo5Var);
+                            }
+                            Iterator it = list.iterator();
+                            while (it.hasNext()) {
+                                String[] split = ((String) it.next()).split("\\s*,\\s*");
+                                int length = split.length;
+                                int i5 = 0;
+                                while (i5 < length) {
+                                    if ("websocket".equalsIgnoreCase(split[i5])) {
+                                        List list2 = (List) treeMap.get("Connection");
+                                        if (list2 == null || list2.size() == 0) {
+                                            throw new a18(12, "The opening handshake response does not contain 'Connection' header.", bo5Var);
+                                        }
+                                        Iterator it2 = list2.iterator();
+                                        while (it2.hasNext()) {
+                                            String[] split2 = ((String) it2.next()).split("\\s*,\\s*");
+                                            int length2 = split2.length;
+                                            int i6 = 0;
+                                            while (i6 < length2) {
+                                                if ("Upgrade".equalsIgnoreCase(split2[i6])) {
+                                                    List list3 = (List) treeMap.get("Sec-WebSocket-Accept");
+                                                    if (list3 == null) {
+                                                        throw new a18(14, "The opening handshake response does not contain 'Sec-WebSocket-Accept' header.", bo5Var);
+                                                    }
+                                                    try {
+                                                        if (!n41.a(MessageDigest.getInstance("SHA-1").digest(xl7.a(ah4.o(a, "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")))).equals((String) list3.get(0))) {
+                                                            throw new a18(15, "The value of 'Sec-WebSocket-Accept' header is different from the expected one.", bo5Var);
+                                                        }
+                                                    } catch (Exception unused5) {
+                                                    }
+                                                    List list4 = (List) treeMap.get("Sec-WebSocket-Extensions");
+                                                    if (list4 != null && list4.size() != 0) {
+                                                        ArrayList arrayList3 = new ArrayList();
+                                                        Iterator it3 = list4.iterator();
+                                                        while (it3.hasNext()) {
+                                                            String[] split3 = ((String) it3.next()).split("\\s*,\\s*");
+                                                            if (split3.length > 0) {
+                                                                String str3 = split3[0];
+                                                                if (str3 != null) {
+                                                                    String[] split4 = str3.trim().split("\\s*;\\s*");
+                                                                    if (split4.length != 0) {
+                                                                        String str4 = split4[0];
+                                                                        if (n9f.a(str4)) {
+                                                                            if ("permessage-deflate".equals(str4)) {
+                                                                                ee8 ee8Var = new ee8(str4);
+                                                                                ee8Var.c = 32768;
+                                                                                r7dVar2 = ee8Var;
+                                                                            } else {
+                                                                                r7dVar2 = new r7d(str4);
+                                                                            }
+                                                                            int i7 = b;
+                                                                            while (i7 < split4.length) {
+                                                                                String[] split5 = split4[i7].split("\\s*=\\s*", 2);
+                                                                                if (split5.length != 0 && split5[0].length() != 0) {
+                                                                                    String str5 = split5[0];
+                                                                                    if (n9f.a(str5)) {
+                                                                                        if (split5.length != 2 || (str = split5[b]) == null) {
+                                                                                            str = null;
+                                                                                        } else {
+                                                                                            int length3 = str.length();
+                                                                                            if (length3 >= 2 && str.charAt(0) == '\"') {
+                                                                                                int i8 = length3 - 1;
+                                                                                                if (str.charAt(i8) == '\"') {
+                                                                                                    str = str.substring(b, i8);
+                                                                                                    if (str.indexOf(92) >= 0) {
+                                                                                                        int length4 = str.length();
+                                                                                                        StringBuilder sb3 = new StringBuilder();
+                                                                                                        boolean z = false;
+                                                                                                        for (int i9 = 0; i9 < length4; i9++) {
+                                                                                                            char charAt2 = str.charAt(i9);
+                                                                                                            if (charAt2 != '\\' || z) {
+                                                                                                                sb3.append(charAt2);
+                                                                                                                z = false;
+                                                                                                            } else {
+                                                                                                                z = true;
+                                                                                                            }
+                                                                                                        }
+                                                                                                        str = sb3.toString();
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                        if (str == null || n9f.a(str)) {
+                                                                                            if (!n9f.a(str5)) {
+                                                                                                ih6.i("'key' is not a valid token.");
+                                                                                                return null;
+                                                                                            }
+                                                                                            if (str != null && !n9f.a(str)) {
+                                                                                                ih6.i("'value' is not a valid token.");
+                                                                                                return null;
+                                                                                            }
+                                                                                            r7dVar2.b.put(str5, str);
+                                                                                        }
+                                                                                    } else {
+                                                                                        continue;
+                                                                                    }
+                                                                                }
+                                                                                i7++;
+                                                                                b = 1;
+                                                                            }
+                                                                            r7dVar = r7dVar2;
+                                                                            if (r7dVar != null) {
+                                                                                throw new a18(16, j10.i("The value in 'Sec-WebSocket-Extensions' failed to be parsed: ", str3), bo5Var);
+                                                                            }
+                                                                            String str6 = r7dVar.a;
+                                                                            mga mgaVar2 = ((p7d) av4Var.a).c;
+                                                                            if (str6 == null) {
+                                                                                mgaVar2.getClass();
+                                                                            }
+                                                                            throw new a18(17, j10.i("The extension contained in the Sec-WebSocket-Extensions header is not supported: ", str6), bo5Var);
+                                                                        }
+                                                                    }
+                                                                }
+                                                                r7dVar = null;
+                                                                if (r7dVar != null) {
+                                                                }
+                                                            }
+                                                        }
+                                                        int size3 = arrayList3.size();
+                                                        r7d r7dVar3 = null;
+                                                        while (i2 < size3) {
+                                                            Object obj3 = arrayList3.get(i2);
+                                                            i2++;
+                                                            r7d r7dVar4 = (r7d) obj3;
+                                                            if (r7dVar4 instanceof ee8) {
+                                                                if (r7dVar3 != null) {
+                                                                    throw new a18(18, j10.j("'", r7dVar3.a, "' extension and '", r7dVar4.a, "' extension conflict with each other."), bo5Var);
+                                                                }
+                                                                r7dVar3 = r7dVar4;
+                                                            }
+                                                        }
+                                                        ((p7d) av4Var.a).l = arrayList3;
+                                                    }
+                                                    av4Var.k0(bo5Var, treeMap);
+                                                    this.h = lo6Var;
+                                                    this.i = u7dVar;
+                                                    return treeMap;
+                                                }
+                                                i6++;
+                                                b = 1;
+                                            }
+                                        }
+                                        throw new a18(13, "'Upgrade' was not found in 'Connection' header.", bo5Var);
                                     }
-                                } else {
-                                    this.Q = false;
+                                    i5++;
+                                    b = 1;
                                 }
-                                animatorSet = this.f0;
-                                if (animatorSet != null) {
-                                    animatorSet.cancel();
-                                    this.f0 = null;
-                                }
-                                l7dVar.c(0);
-                                if (str4 != null) {
-                                    this.H = str4;
-                                    str4 = null;
-                                }
-                                if (str3 == null) {
-                                    this.x = true;
-                                    this.y = str3;
-                                    this.E = "other";
-                                    if (this.s) {
-                                        i();
-                                    }
-                                    j(false, false);
-                                    l7dVar.d(true, true);
-                                } else {
-                                    if (str4 != null) {
-                                        o7d o7dVar = new o7d(this, str4);
-                                        o7dVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = o7dVar;
-                                    } else if (str8 != null) {
-                                        j7d j7dVar = new j7d(this, str8, (byte) 4);
-                                        j7dVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = j7dVar;
-                                    } else if (d != null) {
-                                        j7d j7dVar2 = new j7d(this, d, (byte) 1);
-                                        j7dVar2.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = j7dVar2;
-                                        this.I = true;
-                                    } else if (str7 != null) {
-                                        j7d j7dVar3 = new j7d(this, str7, (byte) 0);
-                                        j7dVar3.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = j7dVar3;
-                                    } else if (str6 != null) {
-                                        j7d j7dVar4 = new j7d(this, str, (byte) 2);
-                                        j7dVar4.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = j7dVar4;
-                                    } else if (str5 != null) {
-                                        j7d j7dVar5 = new j7d(this, str5, (byte) 3);
-                                        j7dVar5.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                                        this.S = j7dVar5;
-                                        this.I = true;
-                                    }
-                                    l7dVar.d(false, false);
-                                    j(true, false);
-                                }
-                                if (str4 != null && str8 == null && d == null && str7 == null && str3 == null && str6 == null && str5 == null) {
-                                    l7dVar.setVisibility(8);
-                                    return false;
-                                }
-                                l7dVar.setVisibility(0);
-                                return true;
                             }
-                            str5 = null;
-                            if (str5 == null) {
-                            }
-                            str3 = null;
-                            this.x = false;
-                            this.W = false;
-                            this.s = z;
-                            this.y = null;
-                            this.F = null;
-                            b();
-                            this.N = false;
-                            this.O = 1.0f;
-                            asyncTask = this.S;
-                            if (asyncTask != null) {
-                            }
-                            k();
-                            o();
-                            m();
-                            n();
-                            l7dVar = this.g0;
-                            if (photo == null) {
-                            }
-                            animatorSet = this.f0;
-                            if (animatorSet != null) {
-                            }
-                            l7dVar.c(0);
-                            if (str4 != null) {
-                            }
-                            if (str3 == null) {
-                            }
-                            if (str4 != null) {
-                            }
-                            l7dVar.setVisibility(0);
-                            return true;
+                            throw new a18(11, "'websocket' was not found in 'Upgrade' header.", bo5Var);
+                        } catch (Exception unused6) {
+                            throw new q7d(7, "The status line of the opening handshake response is badly formatted. The status line is: ".concat(b2));
                         }
-                        str6 = null;
-                        if (str6 == null) {
-                        }
-                        str5 = null;
-                        if (str5 == null) {
-                        }
-                        str3 = null;
-                        this.x = false;
-                        this.W = false;
-                        this.s = z;
-                        this.y = null;
-                        this.F = null;
-                        b();
-                        this.N = false;
-                        this.O = 1.0f;
-                        asyncTask = this.S;
-                        if (asyncTask != null) {
-                        }
-                        k();
-                        o();
-                        m();
-                        n();
-                        l7dVar = this.g0;
-                        if (photo == null) {
-                        }
-                        animatorSet = this.f0;
-                        if (animatorSet != null) {
-                        }
-                        l7dVar.c(0);
-                        if (str4 != null) {
-                        }
-                        if (str3 == null) {
-                        }
-                        if (str4 != null) {
-                        }
-                        l7dVar.setVisibility(0);
-                        return true;
+                    } catch (IOException e2) {
+                        throw new q7d(5, "Failed to read an opening handshake response from the server: " + e2.getMessage(), e2);
                     }
-                    str7 = null;
-                    if (str7 == null) {
-                    }
-                    str6 = null;
-                    if (str6 == null) {
-                    }
-                    str5 = null;
-                    if (str5 == null) {
-                    }
-                    str3 = null;
-                    this.x = false;
-                    this.W = false;
-                    this.s = z;
-                    this.y = null;
-                    this.F = null;
-                    b();
-                    this.N = false;
-                    this.O = 1.0f;
-                    asyncTask = this.S;
-                    if (asyncTask != null) {
-                    }
-                    k();
-                    o();
-                    m();
-                    n();
-                    l7dVar = this.g0;
-                    if (photo == null) {
-                    }
-                    animatorSet = this.f0;
-                    if (animatorSet != null) {
-                    }
-                    l7dVar.c(0);
-                    if (str4 != null) {
-                    }
-                    if (str3 == null) {
-                    }
-                    if (str4 != null) {
-                    }
-                    l7dVar.setVisibility(0);
-                    return true;
+                } catch (IOException e3) {
+                    throw new q7d(4, "Failed to send an opening handshake request to the server: " + e3.getMessage(), e3);
                 }
-                str8 = null;
-                if (str8 == null) {
-                }
-                str7 = null;
-                if (str7 == null) {
-                }
-                str6 = null;
-                if (str6 == null) {
-                }
-                str5 = null;
-                if (str5 == null) {
-                }
-                str3 = null;
-                this.x = false;
-                this.W = false;
-                this.s = z;
-                this.y = null;
-                this.F = null;
-                b();
-                this.N = false;
-                this.O = 1.0f;
-                asyncTask = this.S;
-                if (asyncTask != null) {
-                }
-                k();
-                o();
-                m();
-                n();
-                l7dVar = this.g0;
-                if (photo == null) {
-                }
-                animatorSet = this.f0;
-                if (animatorSet != null) {
-                }
-                l7dVar.c(0);
-                if (str4 != null) {
-                }
-                if (str3 == null) {
-                }
-                if (str4 != null) {
-                }
-                l7dVar.setVisibility(0);
-                return true;
+            } catch (IOException e4) {
+                throw new q7d(3, "Failed to get the output stream from the raw socket: " + e4.getMessage(), e4);
             }
-            str3 = str;
-            str4 = null;
+        } catch (IOException e5) {
+            throw new q7d(2, "Failed to get the input stream of the raw socket: " + e5.getMessage(), e5);
         }
-        str8 = str4;
-        str7 = str8;
-        str6 = str7;
-        str5 = str6;
-        this.x = false;
-        this.W = false;
-        this.s = z;
-        this.y = null;
-        this.F = null;
-        b();
-        this.N = false;
-        this.O = 1.0f;
-        asyncTask = this.S;
-        if (asyncTask != null) {
-        }
-        k();
-        o();
-        m();
-        n();
-        l7dVar = this.g0;
-        if (photo == null) {
-        }
-        animatorSet = this.f0;
-        if (animatorSet != null) {
-        }
-        l7dVar.c(0);
-        if (str4 != null) {
-        }
-        if (str3 == null) {
-        }
-        if (str4 != null) {
-        }
-        l7dVar.setVisibility(0);
-        return true;
-    }
-
-    public View getAspectRatioView() {
-        return this.c;
-    }
-
-    public View getControlsView() {
-        return this.g0;
-    }
-
-    public ImageView getTextureImageView() {
-        return this.e;
-    }
-
-    public TextureView getTextureView() {
-        return this.d;
-    }
-
-    public String getYoutubeId() {
-        return this.H;
-    }
-
-    public final void h() {
-        l7d l7dVar = this.g0;
-        if (l7dVar.getParent() != this) {
-            l7dVar.setVisibility(8);
-        }
-        this.w.e();
     }
 
     public final void i() {
-        String str = this.y;
-        if (str != null) {
-            String str2 = this.F;
-            doc docVar = this.a;
-            if (str2 != null) {
-                docVar.k0(Uri.parse(str), this.E, Uri.parse(this.F), this.G);
-            } else {
-                docVar.i0(Uri.parse(str), this.E);
-            }
-            docVar.t0(this.s);
-            long U = docVar.U();
-            l7d l7dVar = this.g0;
-            if (U != -9223372036854775807L) {
-                l7dVar.b((int) (docVar.U() / 1000));
-            } else {
-                l7dVar.b(0);
-            }
-            k();
-            o();
-            m();
-            l7dVar.invalidate();
-            if (this.P != -1) {
-                docVar.p0(r8 * 1000, false);
-            }
+        yc9 yc9Var = new yc9(this);
+        kcd kcdVar = new kcd(this);
+        synchronized (this.g) {
+            this.j = yc9Var;
+            this.k = kcdVar;
         }
-    }
-
-    public final void j(boolean z, boolean z2) {
-        RadialProgressView radialProgressView = this.b0;
-        if (!z2) {
-            radialProgressView.setAlpha(z ? 1.0f : 0.0f);
-            return;
-        }
-        AnimatorSet animatorSet = this.f0;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f0 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(radialProgressView, "alpha", z ? 1.0f : 0.0f));
-        this.f0.setDuration(150L);
-        this.f0.addListener(new mvc(this, (byte) 9));
-        this.f0.start();
-    }
-
-    public final void k() {
-        b94 b94Var = this.a.d;
-        ImageView imageView = this.c0;
-        if (b94Var == null || this.V) {
-            imageView.setVisibility(8);
-            return;
-        }
-        imageView.setVisibility(0);
-        if (this.U) {
-            imageView.setImageResource(R.drawable.ic_outfullscreen);
-            imageView.setLayoutParams(k1f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 1.0f));
-        } else {
-            imageView.setImageResource(R.drawable.ic_gofullscreen);
-            imageView.setLayoutParams(k1f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
-        }
-    }
-
-    public final void l(boolean z) {
-        ViewGroup viewGroup;
-        TextureView textureView = this.d;
-        if (textureView == null) {
-            return;
-        }
-        k();
-        ViewGroup viewGroup2 = this.f;
-        ak8 ak8Var = this.c;
-        if (viewGroup2 != null) {
-            if (this.U) {
-                ViewGroup viewGroup3 = (ViewGroup) ak8Var.getParent();
-                if (viewGroup3 != null) {
-                    viewGroup3.removeView(ak8Var);
-                }
-            } else {
-                ViewGroup viewGroup4 = (ViewGroup) ak8Var.getParent();
-                if (viewGroup4 != this) {
-                    if (viewGroup4 != null) {
-                        viewGroup4.removeView(ak8Var);
+        hl4 hl4Var = yc9Var.a.d;
+        int i = 0;
+        if (hl4Var != null) {
+            ArrayList arrayList = (ArrayList) hl4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                e95 e95Var = (e95) obj;
+                try {
+                    try {
+                        e95Var.getClass();
+                    } catch (Throwable unused) {
+                        e95Var.getClass();
                     }
-                    addView(ak8Var, 0);
-                }
-            }
-            this.w.b(this.g0, this.U, ak8Var.getAspectRatio(), ak8Var.getVideoRotation(), z);
-            return;
-        }
-        this.T = true;
-        if (!this.U) {
-            if (viewGroup2 != null) {
-                viewGroup2.addView(textureView);
-            } else {
-                ak8Var.addView(textureView);
-            }
-        }
-        boolean z2 = this.U;
-        l7d l7dVar = this.g0;
-        if (z2) {
-            ViewGroup viewGroup5 = (ViewGroup) l7dVar.getParent();
-            if (viewGroup5 != null) {
-                viewGroup5.removeView(l7dVar);
-            }
-        } else {
-            ViewGroup viewGroup6 = (ViewGroup) l7dVar.getParent();
-            if (viewGroup6 != this) {
-                if (viewGroup6 != null) {
-                    viewGroup6.removeView(l7dVar);
-                }
-                if (viewGroup2 != null) {
-                    viewGroup2.addView(l7dVar);
-                } else {
-                    addView(l7dVar, 1);
+                } catch (Throwable unused2) {
                 }
             }
         }
-        TextureView b = this.w.b(this.g0, this.U, ak8Var.getAspectRatio(), ak8Var.getVideoRotation(), z);
-        this.n = b;
-        b.setVisibility(4);
-        if (this.U && this.n != null && (viewGroup = (ViewGroup) textureView.getParent()) != null) {
-            viewGroup.removeView(textureView);
-        }
-        int i = l7d.J;
-        l7dVar.a();
-    }
-
-    public final void m() {
-        ImageView imageView = this.e0;
-        if (imageView == null) {
-            return;
-        }
-        imageView.setImageResource(this.V ? R.drawable.ic_goinline : R.drawable.ic_outinline);
-        imageView.setVisibility(this.a.d != null ? 0 : 8);
-        if (this.V) {
-            imageView.setLayoutParams(k1f.e(40, 40, 53));
-        } else {
-            imageView.setLayoutParams(k1f.e(56, 50, 53));
-        }
-    }
-
-    public final void n() {
-        l7d l7dVar = this.g0;
-        int i = l7d.J;
-        l7dVar.a();
-        bm.r(this.j0);
-        if (this.a.c0()) {
-            this.d0.setImageResource(this.V ? R.drawable.ic_pauseinline : R.drawable.ic_pause);
-            bm.g3(this.j0, 500L);
-            if (this.K) {
-                return;
-            }
-            AudioManager audioManager = (AudioManager) a.b.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-            this.K = true;
-            audioManager.requestAudioFocus(this, 3, 1);
-            return;
-        }
-        boolean z = this.W;
-        ImageView imageView = this.d0;
-        boolean z2 = this.V;
-        if (z) {
-            imageView.setImageResource(z2 ? R.drawable.ic_againinline : R.drawable.ic_again);
-        } else {
-            imageView.setImageResource(z2 ? R.drawable.ic_playinline : R.drawable.ic_play);
-        }
-    }
-
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        bm.f3(new xkc(this, i, (byte) 8));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(10.0f), this.R);
-    }
-
-    @Override // boc
-    public final void onError(doc docVar, Exception exc) {
-        mf4.g(exc, true);
-        h();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        ak8 ak8Var = this.c;
-        int measuredWidth = (i5 - ak8Var.getMeasuredWidth()) / 2;
-        int i6 = i4 - i2;
-        int M = ((i6 - bm.M(10.0f)) - ak8Var.getMeasuredHeight()) / 2;
-        ak8Var.layout(measuredWidth, M, ak8Var.getMeasuredWidth() + measuredWidth, ak8Var.getMeasuredHeight() + M);
-        l7d l7dVar = this.g0;
-        if (l7dVar.getParent() == this) {
-            l7dVar.layout(0, 0, l7dVar.getMeasuredWidth(), l7dVar.getMeasuredHeight());
-        }
-        RadialProgressView radialProgressView = this.b0;
-        int measuredWidth2 = (i5 - radialProgressView.getMeasuredWidth()) / 2;
-        int measuredHeight = (i6 - radialProgressView.getMeasuredHeight()) / 2;
-        radialProgressView.layout(measuredWidth2, measuredHeight, radialProgressView.getMeasuredWidth() + measuredWidth2, radialProgressView.getMeasuredHeight() + measuredHeight);
-        l7dVar.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(10.0f));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2 - bm.M(10.0f), TLObject.FLAG_30));
-        l7d l7dVar = this.g0;
-        if (l7dVar.getParent() == this) {
-            l7dVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        }
-        this.b0.measure(View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, size2);
-    }
-
-    @Override // boc
-    public final void onRenderedFirstFrame() {
-        this.N = true;
-        this.M = System.currentTimeMillis();
-        this.g0.invalidate();
-    }
-
-    @Override // boc
-    public final void onStateChanged(boolean z, int i) {
-        l7d l7dVar = this.g0;
-        doc docVar = this.a;
-        if (i != 2) {
-            if (docVar.U() != -9223372036854775807L) {
-                l7dVar.b((int) (docVar.U() / 1000));
-            } else {
-                l7dVar.b(0);
-            }
-        }
-        m7d m7dVar = this.w;
-        if (i == 4 || i == 1 || !docVar.c0()) {
-            m7dVar.g(this, false);
-        } else {
-            m7dVar.g(this, true);
-        }
-        if (docVar.c0() && i != 4) {
-            n();
-            return;
-        }
-        if (i == 4) {
-            this.W = true;
-            docVar.f0();
-            docVar.p0(0L, false);
-            n();
-            l7dVar.d(true, true);
-        }
-    }
-
-    @Override // boc
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.T) {
-            this.T = false;
-            if (this.U || this.V) {
-                if (this.V) {
-                    this.r = (byte) 1;
-                }
-                this.n.setSurfaceTexture(surfaceTexture);
-                this.n.setSurfaceTextureListener(this.k0);
-                this.n.setVisibility(0);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // boc
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        if (this.r == 2) {
-            ImageView imageView = this.e;
-            if (imageView != null) {
-                imageView.setVisibility(4);
-                imageView.setImageDrawable(null);
-                Bitmap bitmap = this.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    this.h = null;
+        hl4 hl4Var2 = kcdVar.a.d;
+        if (hl4Var2 != null) {
+            ArrayList arrayList2 = (ArrayList) hl4Var2.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                e95 e95Var2 = (e95) obj2;
+                try {
+                    try {
+                        e95Var2.getClass();
+                    } catch (Throwable unused3) {
+                        e95Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
                 }
             }
-            this.a0 = false;
-            int i = this.h0;
-            int i2 = this.i0;
-            this.c.getVideoRotation();
-            this.w.f(this.g0, false, i, i2, this.J);
-            this.r = (byte) 0;
         }
+        yc9Var.start();
+        kcdVar.start();
     }
 
-    @Override // boc
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        ak8 ak8Var = this.c;
-        if (ak8Var != null) {
-            float f2 = i * f;
-            this.h0 = (int) f2;
-            this.i0 = i2;
-            float f3 = i2 == 0 ? 1.0f : f2 / i2;
-            ak8Var.a(f3, 0);
-            if (this.U) {
-                this.w.d(f3);
-            }
+    public final void j() {
+        yc9 yc9Var;
+        kcd kcdVar;
+        synchronized (this.g) {
+            yc9Var = this.j;
+            kcdVar = this.k;
+            this.j = null;
+            this.k = null;
         }
-    }
-
-    @Override // boc
-    public final void onRenderedFirstFrame(ok okVar) {
-    }
-
-    public final void o() {
-    }
-
-    @Override // boc
-    public final void onSeekFinished(ok okVar) {
-    }
-
-    @Override // boc
-    public final void onSeekStarted(ok okVar) {
+        if (yc9Var != null) {
+            yc9Var.h();
+        }
+        if (kcdVar != null) {
+            kcdVar.f();
+        }
     }
 }

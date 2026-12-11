@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class tf0 extends xg0 {
     @Override // xg0
@@ -30,14 +30,14 @@ public final class tf0 extends xg0 {
         float f6;
         int i3;
         Canvas canvas2 = canvas;
-        am1 am1Var = this.i0;
-        if (am1Var == null) {
+        xl1 xl1Var = this.i0;
+        if (xl1Var == null) {
             return;
         }
         float f7 = this.G0;
-        gm1 gm1Var = this.h0;
-        float f8 = gm1Var.l;
-        float f9 = gm1Var.k;
+        dm1 dm1Var = this.h0;
+        float f8 = dm1Var.l;
+        float f9 = dm1Var.k;
         float f10 = f7 / (f8 - f9);
         float f11 = (f9 * f10) - xg0.l1;
         int i4 = 1;
@@ -45,8 +45,8 @@ public final class tf0 extends xg0 {
         int i6 = 0;
         int i7 = i5 < 0 ? 0 : i5;
         int i8 = this.H + 1;
-        if (i8 > ((zl1) am1Var.d.get(0)).a.length - 1) {
-            i8 = ((zl1) this.i0.d.get(0)).a.length - 1;
+        if (i8 > ((wl1) xl1Var.d.get(0)).a.length - 1) {
+            i8 = ((wl1) this.i0.d.get(0)).a.length - 1;
         }
         int i9 = i8;
         canvas2.save();
@@ -60,14 +60,14 @@ public final class tf0 extends xg0 {
         if (b == 2) {
             this.g0 = true;
             this.w0 = 0.0f;
-            lbc lbcVar = this.A0;
-            float f15 = lbcVar.f;
+            fbc fbcVar = this.A0;
+            float f15 = fbcVar.f;
             f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, lbcVar.d, lbcVar.e);
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, fbcVar.d, fbcVar.e);
         } else if (b == 1) {
-            lbc lbcVar2 = this.A0;
-            f2 = lbcVar2.f;
-            canvas2.scale(f2, 1.0f, lbcVar2.d, lbcVar2.e);
+            fbc fbcVar2 = this.A0;
+            f2 = fbcVar2.f;
+            canvas2.scale(f2, 1.0f, fbcVar2.d, fbcVar2.e);
         } else {
             f = 1.0f;
             i = 0;
@@ -142,7 +142,7 @@ public final class tf0 extends xg0 {
                         paint2.setStrokeWidth(f17);
                         paint2.setAlpha(i16);
                         canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(dv7.d4);
+                        paint2.setAlpha(ru7.d4);
                     }
                 } else {
                     i2 = i;
@@ -200,8 +200,8 @@ public final class tf0 extends xg0 {
                 super.onDraw(canvas);
                 return;
             } else {
-                l(canvas, (dm1) arrayList.get(i2));
-                p(canvas, (dm1) arrayList.get(this.o0));
+                l(canvas, (am1) arrayList.get(i2));
+                p(canvas, (am1) arrayList.get(this.o0));
                 i = this.o0 + 1;
             }
         }

@@ -1,123 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class e6c extends LinearLayout implements fwb {
-    public final iwb a;
-    public final lf0 b;
-    public final ic6 c;
-    public final ic6 d;
-    public int e;
-    public int f;
+public final class e6c extends e9a {
+    public boolean f2;
+    public final /* synthetic */ f6c g2;
 
-    public e6c(Context context, iwb iwbVar) {
-        super(context);
-        this.e = 90;
-        this.a = iwbVar;
-        setOrientation(1);
-        lf0 lf0Var = new lf0(context);
-        this.b = lf0Var;
-        lf0Var.getImageReceiver().N(1);
-        lf0Var.getImageReceiver().M(1);
-        lf0Var.setOnClickListener(new lra(this, (byte) 25));
-        addView(lf0Var, k1f.t(90, 90, 17, 0, 9, 0, 9));
-        ic6 ic6Var = new ic6(context, null);
-        this.c = ic6Var;
-        ic6Var.setTextSize(1, 20.0f);
-        ic6Var.setGravity(17);
-        ic6Var.setTypeface(bm.o());
-        ic6Var.setTextAlignment(4);
-        addView(ic6Var, k1f.t(-1, -2, 17, 48, 0, 48, 10));
-        ic6 ic6Var2 = new ic6(context, null);
-        this.d = ic6Var2;
-        ic6Var2.setTextSize(1, 14.0f);
-        ic6Var2.setGravity(17);
-        ic6Var2.setTextAlignment(4);
-        addView(ic6Var2, k1f.t(-1, -2, 17, 48, 0, 48, 17));
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e6c(f6c f6cVar, f6c f6cVar2, Activity activity) {
+        super(f6cVar2, activity, false, null, 3, null);
+        this.g2 = f6cVar;
+        this.f2 = true;
     }
 
-    public final void a(CharSequence charSequence, CharSequence charSequence2) {
-        ic6 ic6Var = this.c;
-        ic6Var.setText(charSequence);
-        ic6Var.setVisibility(0);
-        ic6 ic6Var2 = this.d;
-        ic6Var2.setText(charSequence2);
-        ic6Var2.setMaxWidth(yl5.a(charSequence2, ic6Var2.getPaint()));
-        ic6Var2.requestLayout();
-        updateColors();
-    }
-
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.G6));
-        hashSet.add(Integer.valueOf(nwb.Xc));
-        hashSet.add(Integer.valueOf(nwb.B6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setEmoji(int i) {
-        if (this.f != i) {
-            this.f = i;
-            ia9 ia9Var = new ia9(i, bm.M(90.0f), bm.M(90.0f));
-            lf0 lf0Var = this.b;
-            lf0Var.setImageDrawable(ia9Var);
-            lf0Var.getImageReceiver().M(2);
+    @Override // e9a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        f6c f6cVar = this.g2;
+        i = ((e) f6cVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(djc.h(i).f0)) {
+            rx6 mediaDataController = f6cVar.getMediaDataController();
+            i2 = ((e) f6cVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(djc.h(i2).f0);
+            if ((o0 == null ? 0L : o0.set.id) == rx6.r0(document)) {
+                z = true;
+            }
         }
+        f6cVar.h0(l, z);
     }
 
-    public void setEmojiSize(int i) {
-        if (this.e != i) {
-            this.e = i;
-            updateColors();
+    @Override // e9a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.f.r(null);
         }
-    }
-
-    public void setEmojiStatic(int i) {
-        if (this.f != i) {
-            lf0 lf0Var = this.b;
-            lf0Var.c();
-            this.f = i;
-            lf0Var.setImageResource(i);
-        }
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c.setVisibility(8);
-        ic6 ic6Var = this.d;
-        ic6Var.setText(charSequence);
-        ic6Var.setMaxWidth(yl5.a(charSequence, ic6Var.getPaint()));
-        ic6Var.requestLayout();
-        updateColors();
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        int i = nwb.G6;
-        iwb iwbVar = this.a;
-        int w0 = nwb.w0(i, iwbVar);
-        ic6 ic6Var = this.c;
-        ic6Var.setTextColor(w0);
-        int i2 = nwb.Xc;
-        ic6Var.setLinkTextColor(nwb.w0(i2, iwbVar));
-        if (ic6Var.getVisibility() != 0) {
-            i = nwb.B6;
-        }
-        int w02 = nwb.w0(i, iwbVar);
-        ic6 ic6Var2 = this.d;
-        ic6Var2.setTextColor(w02);
-        ic6Var2.setLinkTextColor(nwb.w0(i2, iwbVar));
-        int i3 = this.e;
-        this.b.setLayoutParams(k1f.t(i3, i3, 17, 0, ic6Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

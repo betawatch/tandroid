@@ -1,18 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zmb implements Comparable {
-    public final long a;
-    public final byte[] b;
+public interface zmb {
+    public static final psf B = new psf(26);
 
-    public zmb(long j, byte[] bArr) {
-        this.a = j;
-        this.b = bArr;
-    }
+    int A(sr4 sr4Var);
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((zmb) obj).a);
-    }
+    boolean j(sr4 sr4Var);
+
+    bnb v(sr4 sr4Var);
 }

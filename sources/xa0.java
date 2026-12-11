@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class xa0 {
     public final Integer a;
     public final Object b;
-    public final su8 c;
+    public final ju8 c;
     public final rb0 d;
 
-    public xa0(Integer num, Object obj, su8 su8Var, rb0 rb0Var) {
+    public xa0(Integer num, Object obj, ju8 ju8Var, rb0 rb0Var) {
         this.a = num;
         if (obj == null) {
-            c9d.i("Null payload");
+            t8d.i("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = su8Var;
+        this.c = ju8Var;
         this.d = rb0Var;
     }
 
     public static xa0 a(Object obj) {
-        return new xa0(null, obj, su8.a, null);
+        return new xa0(null, obj, ju8.a, null);
     }
 
     public final boolean equals(Object obj) {

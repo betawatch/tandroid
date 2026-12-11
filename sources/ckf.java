@@ -1,56 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ckf {
-    public static String a(srf srfVar) {
-        StringBuilder sb = new StringBuilder(srfVar.j());
-        for (int i = 0; i < srfVar.j(); i++) {
-            byte h = srfVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class ckf extends isf {
+    private static final ckf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private qsf zzh = euf.d;
+
+    static {
+        ckf ckfVar = new ckf();
+        zzb = ckfVar;
+        isf.e(ckf.class, ckfVar);
+    }
+
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return sb.toString();
+        if (i2 == 2) {
+            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", akf.class});
+        }
+        if (i2 == 3) {
+            return new ckf();
+        }
+        if (i2 == 4) {
+            return new ime(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

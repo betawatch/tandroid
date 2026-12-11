@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class y4f implements sy7 {
-    public static final y4f a = new y4f();
+public final class y4f {
+    public final Long a;
+    public final l6f b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ y4f(ao2 ao2Var) {
+        this.a = (Long) ao2Var.b;
+        this.b = (l6f) ao2Var.c;
+        this.c = (Boolean) ao2Var.d;
+        this.d = (Boolean) ao2Var.e;
+        this.e = (Boolean) ao2Var.f;
     }
 }

@@ -1,63 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lif extends qsf {
-    private static final lif zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class lif extends tkf {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ tkf r;
 
-    static {
-        lif lifVar = new lif();
-        zzb = lifVar;
-        qsf.e(lif.class, lifVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lif(tkf tkfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = tkfVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static jif l() {
-        return (jif) zzb.j();
+    @Override // java.util.List
+    public final Object get(int i) {
+        mff.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public static /* synthetic */ void m(lif lifVar, int i) {
-        lifVar.zzd |= 2;
-        lifVar.zzf = i;
+    @Override // pmd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    public static /* synthetic */ void n(lif lifVar, int i) {
-        lifVar.zzd |= 4;
-        lifVar.zzg = i;
+    @Override // pmd
+    public final int j() {
+        return this.r.j() + this.h;
     }
 
-    public static /* synthetic */ void o(lif lifVar, int i) {
-        lifVar.zzd |= 8;
-        lifVar.zzh = i;
+    @Override // pmd
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    public static /* synthetic */ void p(lif lifVar, int i) {
-        lifVar.zze = i - 1;
-        lifVar.zzd |= 1;
+    @Override // tkf, java.util.List
+    /* renamed from: l */
+    public final tkf subList(int i, int i2) {
+        mff.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
-    @Override // qsf
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new nuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", dl5.x, "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new lif();
-        }
-        if (i2 == 4) {
-            return new jif(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

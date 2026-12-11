@@ -1,46 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jc4 extends rgc {
-    public static final /* synthetic */ int b = 0;
+public final class jc4 {
+    public final View a;
+    public final Bitmap b;
+    public boolean c;
+    public final Paint d = new Paint(2);
+    public float e;
 
-    static {
-        rgc.h(new jc4());
+    public jc4(View view, Bitmap bitmap) {
+        this.a = view;
+        this.b = bitmap;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        qc4 qc4Var = (qc4) view;
-        qc4Var.b0 = z;
-        qc4Var.setHost(gicVar instanceof mc4 ? (mc4) gicVar : null);
-        if (qc4Var.J0 != 0.0f) {
-            qc4Var.J0 = 0.0f;
-            qc4Var.invalidate();
+    public static jc4 a(View view) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return null;
         }
-        qc4Var.setScrimHidden(false);
-        qc4Var.x((pa7) sgcVar.H, (ArrayList) sgcVar.I);
-        qc4Var.invalidate();
-    }
-
-    @Override // rgc
-    public final boolean c(sgc sgcVar, sgc sgcVar2) {
-        return sgcVar.H == sgcVar2.H && Objects.equals(sgcVar.I, sgcVar2.I) && sgcVar.j == sgcVar2.j;
-    }
-
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        return new qc4(i, iwbVar, context);
-    }
-
-    @Override // rgc
-    public final boolean e(sgc sgcVar, sgc sgcVar2) {
-        return sgcVar.d == sgcVar2.d && sgcVar.C == sgcVar2.C;
+        int width = view.getWidth();
+        int height = view.getHeight();
+        if (width <= 0 || height <= 0 || width * height > 4000000) {
+            return null;
+        }
+        try {
+            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            float alpha = view.getAlpha();
+            view.setAlpha(1.0f);
+            view.draw(canvas);
+            view.setAlpha(alpha);
+            return new jc4(view, createBitmap);
+        } catch (Throwable unused) {
+            return null;
+        }
     }
 }

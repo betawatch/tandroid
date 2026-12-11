@@ -1,95 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class j6a implements zec {
-    public final i6a a;
-    public final z58 b = new z58(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashMap;
+import java.util.WeakHashMap;
 
-    public j6a(i6a i6aVar) {
-        this.a = i6aVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class j6a extends View.AccessibilityDelegate {
+    public static final String c = "android.widget.SeekBar";
+    public final HashMap a = new HashMap(4);
+    public final hd b = new hd(this, 17);
+
+    public boolean a() {
+        return true;
     }
 
-    @Override // zec
-    public final void a(int i, z58 z58Var) {
-        boolean z = (i & 1) != 0;
-        int A = z ? z58Var.b + z58Var.A() : -1;
-        if (this.f) {
-            if (!z) {
-                return;
-            }
-            this.f = false;
-            z58Var.N(A);
-            this.d = 0;
+    public boolean b() {
+        return true;
+    }
+
+    public abstract void c(boolean z);
+
+    public CharSequence d() {
+        return null;
+    }
+
+    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        accessibilityNodeInfo.setClassName(c);
+        CharSequence d = d();
+        if (!TextUtils.isEmpty(d)) {
+            accessibilityNodeInfo.setText(d);
         }
-        while (z58Var.a() > 0) {
-            int i2 = this.d;
-            z58 z58Var2 = this.b;
-            if (i2 < 3) {
-                if (i2 == 0) {
-                    int A2 = z58Var.A();
-                    z58Var.N(z58Var.b - 1);
-                    if (A2 == 255) {
-                        this.f = true;
-                        return;
-                    }
-                }
-                int min = Math.min(z58Var.a(), 3 - this.d);
-                z58Var.k(this.d, min, z58Var2.a);
-                int i3 = this.d + min;
-                this.d = i3;
-                if (i3 == 3) {
-                    z58Var2.N(0);
-                    z58Var2.M(3);
-                    z58Var2.O(1);
-                    int A3 = z58Var2.A();
-                    int A4 = z58Var2.A();
-                    this.e = (A3 & 128) != 0;
-                    int i4 = (((A3 & 15) << 8) | A4) + 3;
-                    this.c = i4;
-                    byte[] bArr = z58Var2.a;
-                    if (bArr.length < i4) {
-                        z58Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
-                    }
-                }
-            } else {
-                int min2 = Math.min(z58Var.a(), this.c - this.d);
-                z58Var.k(this.d, min2, z58Var2.a);
-                int i5 = this.d + min2;
-                this.d = i5;
-                int i6 = this.c;
-                if (i5 != i6) {
-                    continue;
+        if (a()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        }
+        if (b()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
+        }
+    }
+
+    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
+        e(null, accessibilityNodeInfo);
+    }
+
+    public boolean g(View view, int i, Bundle bundle) {
+        if (i != 4096 && i != 8192) {
+            return false;
+        }
+        c(i == 8192);
+        if (view != null) {
+            WeakHashMap weakHashMap = qpc.a;
+            if (view.isAttachedToWindow()) {
+                HashMap hashMap = this.a;
+                Runnable runnable = (Runnable) hashMap.get(view);
+                if (runnable == null) {
+                    runnable = new nx9((Object) this, (Object) view, (byte) 12);
+                    hashMap.put(view, runnable);
+                    view.addOnAttachStateChangeListener(this.b);
                 } else {
-                    if (!this.e) {
-                        z58Var2.M(i6);
-                    } else {
-                        if (wkc.p(0, i6, -1, z58Var2.a) != 0) {
-                            this.f = true;
-                            return;
-                        }
-                        z58Var2.M(this.c - 4);
-                    }
-                    z58Var2.N(0);
-                    this.a.b(z58Var2);
-                    this.d = 0;
+                    view.removeCallbacks(runnable);
                 }
+                view.postDelayed(runnable, 400L);
             }
         }
+        return true;
     }
 
-    @Override // zec
-    public final void c(i1c i1cVar, oa4 oa4Var, yec yecVar) {
-        this.a.c(i1cVar, oa4Var, yecVar);
-        this.f = true;
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        e(view, accessibilityNodeInfo);
     }
 
-    @Override // zec
-    public final void d() {
-        this.f = true;
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (super.performAccessibilityAction(view, i, bundle)) {
+            return true;
+        }
+        return g(view, i, bundle);
     }
 }

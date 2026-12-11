@@ -1,62 +1,82 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class s3d extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class s3d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public s3d(int i, boolean z) {
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ s3d(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                t3d t3dVar = (t3d) obj;
+                EditText editText = t3dVar.a;
+                TextView[] textViewArr = t3dVar.O;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    t3dVar.a();
+                    t3dVar.a();
+                    Runnable runnable = t3dVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        break;
+                    }
+                }
+                break;
+            default:
+                qic qicVar = (qic) obj;
+                int i2 = qicVar.b.i.q;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        File g = a.a.g();
+                        if (g != null) {
+                            am.v2(g, "Telegram.apk", "application/vnd.android.package-archive", qicVar.d, null, false);
+                            break;
+                        }
+                    } else {
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        yi0 e = yi0.e();
+                        if (e.j) {
+                            HttpGetFileTask httpGetFileTask = e.l;
+                            if (httpGetFileTask != null) {
+                                httpGetFileTask.cancel(false);
+                            }
+                            e.j = false;
+                            ru7.e().k(ru7.V4, new Object[0]);
+                        }
+                        qicVar.updateAppUpdateViews(i, true);
+                        break;
+                    }
+                } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    yi0.e().b(false);
+                    qicVar.updateAppUpdateViews(i, true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

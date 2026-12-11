@@ -2,25 +2,25 @@
 
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public abstract class so {
     public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
     public static final qo b = new qo("alpha", (byte) 0);
-    public static final pn c;
+    public static final on c;
     public static final qo d;
     public static final qo e;
-    public static final pn f;
-    public static final pn g;
-    public static final pn h;
+    public static final on f;
+    public static final on g;
+    public static final on h;
 
     static {
         new qo("color", (byte) 1);
-        c = new pn("currentAlpha", (byte) 1);
+        c = new on("currentAlpha", (byte) 1);
         d = new qo("alpha", (byte) 2);
         e = new qo("alpha", (byte) 3);
-        f = new pn("animationProgress", (byte) 2);
-        g = new pn("animationValue", (byte) 3);
-        h = new pn("clipProgress", (byte) 4);
+        f = new on("animationProgress", (byte) 2);
+        g = new on("animationValue", (byte) 3);
+        h = new on("clipProgress", (byte) 4);
     }
 }

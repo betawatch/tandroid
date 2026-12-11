@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class ese {
-    public static final Class a;
-    public static final boolean b;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public abstract class ese {
+    public static float[] a;
+
+    public static int a(int i, boolean z) {
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
         }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f = fArr3[1];
+        if (f > 0.1f && f <= 0.95f) {
+            if (f <= 0.5f) {
+                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
+            } else if (f > 0.8f) {
+                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
+            }
         }
-        b = cls2 != null;
+        return Color.HSVToColor(a);
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

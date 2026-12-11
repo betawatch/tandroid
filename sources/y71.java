@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class y71 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ pu c;
+    public final /* synthetic */ f6a c;
     public final /* synthetic */ long[] d;
     public final /* synthetic */ z71 e;
 
-    public /* synthetic */ y71(boolean[] zArr, pu puVar, long[] jArr, z71 z71Var, byte b) {
+    public /* synthetic */ y71(boolean[] zArr, f6a f6aVar, long[] jArr, z71 z71Var, byte b) {
         this.a = b;
         this.b = zArr;
-        this.c = puVar;
+        this.c = f6aVar;
         this.d = jArr;
         this.e = z71Var;
     }
@@ -21,7 +21,7 @@ public final /* synthetic */ class y71 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                bm.f3(new y71(this.b, this.c, this.d, this.e, (byte) 1));
+                am.f3(new y71(this.b, this.c, this.d, this.e, (byte) 1));
                 break;
             default:
                 this.b[0] = true;
@@ -33,7 +33,7 @@ public final /* synthetic */ class y71 implements Runnable {
                     z71Var.dismiss();
                     break;
                 } else {
-                    bm.g3(new ct0(z71Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    am.g3(new ct0(z71Var, (byte) 16), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
                     break;
                 }
         }

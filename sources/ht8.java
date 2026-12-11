@@ -1,32 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ht8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lt8 b;
+public final class ht8 extends xt8 {
+    public final /* synthetic */ it8 O;
 
-    public /* synthetic */ ht8(lt8 lt8Var, byte b) {
-        this.a = b;
-        this.b = lt8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ht8(it8 it8Var, Context context) {
+        super(context);
+        this.O = it8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lt8 lt8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lt8Var.E2.getLayoutParams().height = bm.X1(floatValue, lt8Var.F2[0].getHeight(), lt8Var.F2[1].getHeight());
-                lt8Var.E2.requestLayout();
-                break;
-            default:
-                lt8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lt8Var.c.invalidate();
-                break;
+    @Override // xt8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        jt8 jt8Var = this.O.d;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = am.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            jt8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, jt8Var.n.P);
+            canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), jt8Var.n.o0.f);
         }
+        super.dispatchDraw(canvas);
     }
 }

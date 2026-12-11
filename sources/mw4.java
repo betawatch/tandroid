@@ -1,55 +1,76 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mw4 implements ValueAnimator.AnimatorUpdateListener {
+public final class mw4 implements GestureDetector.OnGestureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ rw4 b;
 
-    public /* synthetic */ mw4(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public mw4(rw4 rw4Var, int i) {
+        this.b = rw4Var;
+        this.a = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jw4 jw4Var = ((tw4) obj).b;
-                jw4Var.d = f3 * floatValue;
-                jw4Var.e = f2 * floatValue;
-                jw4Var.i = floatValue * f;
-                break;
-            case 1:
-                zg5 zg5Var = (zg5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zg5Var.z0 = bh4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                zg5Var.s0 = f2 * floatValue2;
-                zg5Var.t0 = f * floatValue2;
-                zg5Var.invalidate();
-                break;
-            default:
-                etc etcVar = (etc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                etcVar.f1 = bh4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                etcVar.Y0 = f2 * floatValue3;
-                etcVar.Z0 = f * floatValue3;
-                etcVar.s.invalidate();
-                break;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        rw4 rw4Var = this.b;
+        ValueAnimator valueAnimator = rw4Var.d0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            rw4Var.d0.cancel();
+            rw4Var.d0 = null;
         }
+        AnimatorSet animatorSet = rw4Var.e0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            rw4Var.e0.cancel();
+            rw4Var.e0 = null;
+        }
+        am.r(rw4Var.f0);
+        rw4Var.a = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        hw4 hw4Var = this.b.b;
+        if (this.a == 4) {
+            hw4Var.d -= f * 0.5f;
+            hw4Var.i -= f2 * 0.05f;
+            return true;
+        }
+        hw4Var.d = (f * 0.5f) + hw4Var.d;
+        hw4Var.i = (f2 * 0.05f) + hw4Var.i;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        am.g3(new lw4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

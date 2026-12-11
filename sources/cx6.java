@@ -1,67 +1,89 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cx6 implements RequestDelegate {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cx6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dy6 b;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cx6(dy6 dy6Var, int i, byte b) {
-        this.a = b;
-        this.b = dy6Var;
+    public /* synthetic */ cx6(s3a s3aVar, int i, boolean z) {
+        this.a = (byte) 2;
+        this.d = s3aVar;
         this.c = i;
+        this.b = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 2;
-        byte b2 = 7;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        boolean z = this.b;
+        byte b2 = this.c;
+        Object obj = this.d;
+        switch (b) {
             case 0:
-                dy6 dy6Var = this.b;
-                Long[] lArr = dy6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b3 = this.c;
-                lArr[b3] = valueOf;
-                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
-                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                        dy6Var.E0[b3] = tL_emojiStatuses.hash;
-                        dy6Var.F0[b3] = tL_emojiStatuses.statuses;
-                        dy6Var.getMessagesStorage().a.b(new cf4(dy6Var, b3, tL_emojiStatuses, b2));
-                        bm.f3(new cv6(dy6Var, b));
-                        break;
-                    }
+                rx6 rx6Var = (rx6) obj;
+                if (z) {
+                    i = 2;
                 } else {
-                    dy6Var.I0[b3] = false;
-                    break;
+                    i = 3;
+                    if (b2 != 0) {
+                        if (b2 == 1) {
+                            i = 4;
+                        } else if (b2 == 3) {
+                            i = 6;
+                        } else {
+                            i = 7;
+                            if (b2 != 5) {
+                                i = b2 == 7 ? 8 : 5;
+                            }
+                        }
+                    }
                 }
-                break;
+                try {
+                    SQLiteCursor queryFinalized = rx6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    while (queryFinalized.next()) {
+                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
+                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                arrayList.add(TLdeserialize);
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                    am.f3(new ix6(rx6Var, z, arrayList, b2));
+                    break;
+                } catch (Throwable th) {
+                    rx6Var.getMessagesStorage().p(th, true);
+                    return;
+                }
             case 1:
-                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                ((fl8) obj).a.b.M2(b2, z);
                 break;
             default:
-                byte b4 = this.c;
-                if (b4 == 3 || b4 == 7) {
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                    }
-                } else if (b4 == 2) {
-                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                }
-                this.b.A1(b4, r2, false, 0, true);
+                s3a s3aVar = (s3a) obj;
+                s3aVar.o = null;
+                s3aVar.c(b2, z, true);
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cx6(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

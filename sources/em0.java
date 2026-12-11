@@ -2,68 +2,110 @@
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class em0 implements Runnable {
-    public boolean a;
-    public int b;
-    public int c;
-    public final /* synthetic */ fm0 d;
+public abstract class em0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public em0(fm0 fm0Var) {
-        this.d = fm0Var;
+    public static void a(ko5 ko5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(ko5Var, canvas, rectF, view, viewGroup, ru7.d4);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        fm0 fm0Var = this.d;
-        Paint paint = fm0Var.w;
-        if (fm0Var.f == null) {
-            fm0Var.f = new Bitmap[2];
-            fm0Var.i = new Canvas[2];
+    public static void b(ko5 ko5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || ko5Var == null) {
+            return;
         }
-        int i = (int) (this.b / 15.0f);
-        int i2 = 0;
-        while (i2 < 2) {
-            int i3 = (int) ((i2 == 0 ? fm0Var.s : this.c) / 15.0f);
-            Bitmap bitmap2 = fm0Var.f[i2];
-            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || fm0Var.f[i2].getWidth() != i) && (bitmap = fm0Var.f[i2]) != null)) {
-                bitmap.recycle();
-                fm0Var.f[i2] = null;
+        RectF rectF2 = c;
+        if (frc.c(view, viewGroup, rectF2)) {
+            float f2 = rectF2.left;
+            float f3 = rectF2.top;
+            RectF rectF3 = b;
+            rectF3.set(rectF);
+            rectF3.offset(-f2, -f3);
+            boolean z = (f2 == 0.0f && f3 == 0.0f) ? false : true;
+            boolean z2 = i != 255;
+            if (z) {
+                canvas.save();
+                canvas.translate(f2, f3);
             }
-            System.currentTimeMillis();
-            Bitmap[] bitmapArr = fm0Var.f;
-            if (bitmapArr[i2] == null) {
-                try {
-                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
-                    fm0Var.i[i2] = new Canvas(fm0Var.f[i2]);
-                    fm0Var.i[i2].scale(i / fm0Var.e[i2].getWidth(), i3 / fm0Var.e[i2].getHeight());
-                } catch (Throwable th) {
-                    mf4.g(th, true);
+            if (z2) {
+                canvas.saveLayerAlpha(rectF3, i);
+            }
+            ko5Var.f(canvas, rectF3);
+            if (z2) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
+            }
+        }
+    }
+
+    public static void c(Canvas canvas, RectF rectF, View view, o22 o22Var) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return;
+        }
+        int i = f;
+        ArrayList arrayList = d;
+        if (i == arrayList.size()) {
+            arrayList.add(new RectF());
+        }
+        int i2 = f;
+        f = i2 + 1;
+        RectF rectF2 = (RectF) arrayList.get(i2);
+        int save = canvas.save();
+        try {
+            canvas.translate(view.getLeft(), view.getTop());
+            rectF2.set(rectF);
+            rectF2.offset(-view.getLeft(), -view.getTop());
+            Matrix matrix = view.getMatrix();
+            if (!matrix.isIdentity()) {
+                canvas.concat(matrix);
+                Matrix matrix2 = e;
+                if (matrix.invert(matrix2)) {
+                    matrix2.mapRect(rectF2);
                 }
             }
-            Bitmap[] bitmapArr2 = fm0Var.f;
-            if (i2 == 1) {
-                bitmapArr2[i2].eraseColor(nwb.w0(nwb.d6, fm0Var.y));
-            } else {
-                bitmapArr2[i2].eraseColor(0);
+            int scrollX = view.getScrollX();
+            int scrollY = view.getScrollY();
+            if (scrollX != 0 || scrollY != 0) {
+                canvas.translate(-scrollX, -scrollY);
+                rectF2.offset(scrollX, scrollY);
             }
-            paint.setAlpha(dv7.d4);
-            Utilities.stackBlurBitmap(fm0Var.e[i2], 15);
-            Canvas canvas = fm0Var.i[i2];
-            if (canvas != null) {
-                canvas.drawBitmap(fm0Var.e[i2], 0.0f, 0.0f, paint);
+            float alpha = view.getAlpha();
+            if (alpha < 1.0f) {
+                canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
             }
-            if (this.a) {
-                return;
-            } else {
-                i2++;
-            }
+            o22Var.a(canvas, rectF2);
+        } finally {
+            canvas.restoreToCount(save);
+            f--;
         }
-        bm.f3(new bz(this, (byte) 14));
+    }
+
+    public static void d(r45 r45Var, View view) {
+        Bitmap bitmap;
+        if (r45Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = r45Var.d) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+            return;
+        }
+        Matrix matrix = a;
+        matrix.reset();
+        matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+        r45Var.b.set(matrix);
+    }
+
+    public static dm0 e(rm0 rm0Var, int i, int i2) {
+        return new dm0(i, i2, rm0Var);
     }
 }

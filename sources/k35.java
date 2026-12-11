@@ -7,7 +7,7 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class k35 {
     public final RenderNode e;
@@ -36,26 +36,26 @@ public final class k35 {
     public final RectF r = new RectF();
 
     public k35(int i) {
-        hm1.n();
+        em1.n();
         RenderNode renderNode = new RenderNode("cap-" + i);
         this.e = renderNode;
         renderNode.setUseCompositingLayer(true, null);
-        hm1.n();
+        em1.n();
         RenderNode renderNode2 = new RenderNode("glass-" + i);
         this.f = renderNode2;
-        renderNode2.setRenderEffect(gz.o());
-        hm1.n();
+        renderNode2.setRenderEffect(ez.o());
+        em1.n();
         this.g = new RenderNode("glass-frosted-" + i);
-        hm1.n();
+        em1.n();
         RenderNode renderNode3 = new RenderNode("filtered-" + i);
         this.h = renderNode3;
         renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(m35.v));
-        hm1.n();
+        em1.n();
         this.i = new RenderNode("frosted-filtered-" + i);
     }
 
     public final RenderNode a(int i) {
-        int F = js8.F(i);
+        int F = zr8.F(i);
         if (F == 0) {
             return this.e;
         }
@@ -68,7 +68,7 @@ public final class k35 {
         if (F == 3) {
             return this.i;
         }
-        jh6.j("Unknown source index: ".concat(bh4.B(i)));
+        ih6.i("Unknown source index: ".concat(ah4.B(i)));
         return null;
     }
 
@@ -76,14 +76,14 @@ public final class k35 {
     public final void b(int i, int i2, int i3) {
         if (this.o != i) {
             this.o = i;
-            float O = bm.O(7.0f);
+            float O = am.O(7.0f);
             float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
             this.s = max;
             this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
         }
         if (this.p != i2) {
             this.p = i2;
-            float O2 = bm.O(36.0f);
+            float O2 = am.O(36.0f);
             float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
             this.t = max2;
             RenderNode renderNode = this.g;

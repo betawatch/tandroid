@@ -1,40 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zzb implements vl7 {
-    public final long a;
+public final class zzb implements o0a {
+    public final o0a a;
+    public final long b;
 
-    public zzb(long j) {
-        this.a = j;
+    public zzb(o0a o0aVar, long j) {
+        this.a = o0aVar;
+        this.b = j;
     }
 
-    @Override // vl7
-    public final ur4 a() {
-        return null;
+    @Override // o0a
+    public final int a() {
+        return this.a.a();
     }
 
-    @Override // vl7
-    public final byte[] c() {
-        return null;
+    @Override // o0a
+    public final void f() {
+        this.a.f();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // o0a
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override // o0a
+    public final int n(long j) {
+        return this.a.n(j - this.b);
+    }
+
+    @Override // o0a
+    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
+        int r = this.a.r(bq4Var, zb3Var, i);
+        if (r == -4) {
+            zb3Var.e += this.b;
         }
-        return obj != null && zzb.class == obj.getClass() && this.a == ((zzb) obj).a;
-    }
-
-    public final int hashCode() {
-        return i2f.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // vl7
-    public final void b(ez6 ez6Var) {
+        return r;
     }
 }

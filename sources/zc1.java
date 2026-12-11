@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class zc1 extends Drawable {
     public final Paint a;
@@ -20,7 +20,7 @@ public final class zc1 extends Drawable {
     public final yc1 c;
     public final yc1 d;
     public boolean e;
-    public final gn f;
+    public final fn f;
     private final Path g;
     public final byte h;
     public float i;
@@ -49,9 +49,9 @@ public final class zc1 extends Drawable {
         yc1 yc1Var2 = new yc1(this, (byte) 1);
         this.d = yc1Var2;
         this.e = false;
-        ct0 ct0Var = new ct0(this, (byte) 23);
-        t63 t63Var = t63.h;
-        this.f = new gn(ct0Var, 350L, t63Var, 0);
+        ct0 ct0Var = new ct0(this, (byte) 22);
+        r63 r63Var = r63.h;
+        this.f = new fn(ct0Var, 350L, r63Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -61,15 +61,15 @@ public final class zc1 extends Drawable {
         this.w = 1831565813;
         this.h = i;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.66f));
+        paint.setStrokeWidth(am.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        yc1Var.n(0.3f, 250L, t63Var);
-        yc1Var.x(bm.q1("fonts/num.otf"));
-        yc1Var.w(bm.O(12.0f));
+        yc1Var.n(0.3f, 250L, r63Var);
+        yc1Var.x(am.q1("fonts/num.otf"));
+        yc1Var.w(am.O(12.0f));
         yc1Var.b = 17;
-        yc1Var2.n(0.3f, 250L, t63Var);
-        yc1Var2.x(bm.q1("fonts/num.otf"));
-        yc1Var2.w(bm.O(12.0f));
+        yc1Var2.n(0.3f, 250L, r63Var);
+        yc1Var2.x(am.q1("fonts/num.otf"));
+        yc1Var2.w(am.O(12.0f));
         yc1Var2.b = 17;
         g(-1, -15033089, -1);
     }
@@ -128,14 +128,14 @@ public final class zc1 extends Drawable {
                     yc1Var = yc1Var5;
                     f7 = 0.0f;
                     this.q = 0L;
-                    float O = bm.O(this.i) / 2.0f;
+                    float O = am.O(this.i) / 2.0f;
                     d = this.f.d(this.e);
                     if (d > f7) {
                         paint.setAlpha((int) (f * f6 * d));
-                        canvas2.drawCircle(this.n, this.o, bm.O(f5) * d, paint);
+                        canvas2.drawCircle(this.n, this.o, am.O(f5) * d, paint);
                     }
                     paint2.setAlpha((int) ((1.0f - d) * Color.alpha(this.l) * f));
-                    RectF rectF = bm.P;
+                    RectF rectF = am.P;
                     float f13 = this.n;
                     float f14 = this.o;
                     rectF.set(f13 - O, f14 - O, f13 + O, f14 + O);
@@ -145,19 +145,19 @@ public final class zc1 extends Drawable {
                     float f17 = (f4 / f15) * f3;
                     float f18 = f17;
                     for (i = 0; i < b; i++) {
-                        canvas.drawArc(bm.P, f18 + f2, f16, false, paint2);
+                        canvas.drawArc(am.P, f18 + f2, f16, false, paint2);
                         f18 += f16 + f17;
                     }
                     canvas.save();
                     canvas.translate(this.j + f7, this.k);
-                    Rect rect = bm.Q;
-                    rect.set((int) (this.n - bm.M(20.0f)), (int) (this.o - bm.M(20.0f)), (int) (this.n + bm.M(20.0f)), (int) (this.o + bm.M(20.0f)));
+                    Rect rect = am.Q;
+                    rect.set((int) (this.n - am.M(20.0f)), (int) (this.o - am.M(20.0f)), (int) (this.n + am.M(20.0f)), (int) (this.o + am.M(20.0f)));
                     yc1Var.setBounds(rect);
                     yc1Var.C = (int) (Color.alpha(this.l) * f);
                     yc1Var.draw(canvas);
                     if (d > f7) {
                         this.g.rewind();
-                        this.g.addCircle(this.n, this.o + bm.M(1.0f), bm.O(f5) * d, Path.Direction.CW);
+                        this.g.addCircle(this.n, this.o + am.M(1.0f), am.O(f5) * d, Path.Direction.CW);
                         canvas.clipPath(this.g);
                         yc1Var4.setBounds(rect);
                         yc1Var4.C = (int) (f * f6);
@@ -165,11 +165,11 @@ public final class zc1 extends Drawable {
                     }
                     canvas.restore();
                 }
-                float O2 = bm.O(this.i) / 2.0f;
-                float O3 = bm.O(11.33f);
+                float O2 = am.O(this.i) / 2.0f;
+                float O3 = am.O(11.33f);
                 float f19 = uptimeMillis;
                 float a3 = a(f19 / 320.0f);
-                float interpolation = t63.h.getInterpolation(a3);
+                float interpolation = r63.h.getInterpolation(a3);
                 if (this.r) {
                     float f20 = a3 - 1.0f;
                     f8 = (((1.9f * f20 * f20) + (2.9f * f20 * f20 * f20) + 1.0f) * 0.45f) + 0.55f;
@@ -229,7 +229,7 @@ public final class zc1 extends Drawable {
                     canvas2.rotate(f23, this.n, this.o);
                     canvas2.scale(f24, f24, this.n, this.o);
                     paint2.setAlpha((int) (Color.alpha(this.l) * a2 * f));
-                    RectF rectF2 = bm.P;
+                    RectF rectF2 = am.P;
                     float f31 = this.n;
                     float f32 = this.o;
                     rectF2.set(f31 - f10, f32 - f10, f31 + f10, f32 + f10);
@@ -240,7 +240,7 @@ public final class zc1 extends Drawable {
                     float f35 = (1.5f / f33) * 180.0f;
                     float f36 = f35;
                     for (int i4 = 0; i4 < b; i4++) {
-                        canvas.drawArc(bm.P, f36 + 270.0f, f34, false, paint2);
+                        canvas.drawArc(am.P, f36 + 270.0f, f34, false, paint2);
                         f36 += f34 + f35;
                     }
                     canvas2 = canvas;
@@ -252,8 +252,8 @@ public final class zc1 extends Drawable {
                 canvas2.save();
                 canvas2.translate(this.j, this.k);
                 canvas2.scale(sin, sin, this.n, this.o);
-                Rect rect2 = bm.Q;
-                rect2.set((int) (this.n - bm.M(20.0f)), (int) (this.o - bm.M(20.0f)), (int) (this.n + bm.M(20.0f)), (int) (this.o + bm.M(20.0f)));
+                Rect rect2 = am.Q;
+                rect2.set((int) (this.n - am.M(20.0f)), (int) (this.o - am.M(20.0f)), (int) (this.n + am.M(20.0f)), (int) (this.o + am.M(20.0f)));
                 yc1Var3.setBounds(rect2);
                 yc1Var3.C = (int) (Color.alpha(this.l) * f * (1.0f - a));
                 yc1Var3.draw(canvas2);
@@ -274,12 +274,12 @@ public final class zc1 extends Drawable {
         f5 = 11.33f;
         f6 = 255.0f;
         f7 = 0.0f;
-        float O4 = bm.O(this.i) / 2.0f;
+        float O4 = am.O(this.i) / 2.0f;
         d = this.f.d(this.e);
         if (d > f7) {
         }
         paint2.setAlpha((int) ((1.0f - d) * Color.alpha(this.l) * f));
-        RectF rectF3 = bm.P;
+        RectF rectF3 = am.P;
         float f132 = this.n;
         float f142 = this.o;
         rectF3.set(f132 - O4, f142 - O4, f132 + O4, f142 + O4);
@@ -292,8 +292,8 @@ public final class zc1 extends Drawable {
         }
         canvas.save();
         canvas.translate(this.j + f7, this.k);
-        Rect rect3 = bm.Q;
-        rect3.set((int) (this.n - bm.M(20.0f)), (int) (this.o - bm.M(20.0f)), (int) (this.n + bm.M(20.0f)), (int) (this.o + bm.M(20.0f)));
+        Rect rect3 = am.Q;
+        rect3.set((int) (this.n - am.M(20.0f)), (int) (this.o - am.M(20.0f)), (int) (this.n + am.M(20.0f)), (int) (this.o + am.M(20.0f)));
         yc1Var.setBounds(rect3);
         yc1Var.C = (int) (Color.alpha(this.l) * f);
         yc1Var.draw(canvas);
@@ -324,22 +324,22 @@ public final class zc1 extends Drawable {
     }
 
     public final void e(float f) {
-        this.d.w(bm.O(f));
-        this.c.w(bm.O(f));
+        this.d.w(am.O(f));
+        this.c.w(am.O(f));
     }
 
     public final void f(int i, boolean z, boolean z2) {
         this.c.t(String.valueOf(i), z2, true);
         this.d.t(String.valueOf(i), z2, true);
         boolean z3 = this.p;
-        gn gnVar = this.f;
+        fn fnVar = this.f;
         if (!z3 || !z2 || z == this.e) {
             if (z3 && !z2) {
                 this.q = 0L;
             }
             this.e = z;
             if (!z2) {
-                gnVar.f(z, true);
+                fnVar.f(z, true);
             }
             invalidateSelf();
             return;
@@ -349,13 +349,13 @@ public final class zc1 extends Drawable {
         if (z) {
             for (int i2 = 0; i2 < 12; i2++) {
                 this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
-                this.t[i2] = bm.O((c() * 5.0f) + 7.0f);
-                this.u[i2] = bm.O((c() * 0.8f) + 1.0f) / 2.0f;
+                this.t[i2] = am.O((c() * 5.0f) + 7.0f);
+                this.u[i2] = am.O((c() * 0.8f) + 1.0f) / 2.0f;
                 this.v[i2] = (i2 & 1) == 1;
             }
         }
         this.e = z;
-        gnVar.f(z, true);
+        fnVar.f(z, true);
         invalidateSelf();
     }
 
@@ -369,12 +369,12 @@ public final class zc1 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

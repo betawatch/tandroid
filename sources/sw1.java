@@ -1,72 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class sw1 extends FrameLayout {
-    public final rw1 a;
-    public final jq5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public abstract class sw1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    public sw1(Context context, jq5 jq5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = jq5Var;
-        rw1 rw1Var = new rw1(this, bundle);
-        this.a = rw1Var;
-        rw1Var.ob = true;
-    }
-
-    public void a() {
-        int i;
-        rw1 rw1Var = this.a;
-        if (rw1Var.onFragmentCreate()) {
-            this.c = rw1Var.fragmentView;
-            rw1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = rw1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    rw1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            hs1 hs1Var = rw1Var.A0;
-            if (hs1Var != null && (i = this.d) != 0) {
-                hs1Var.setPadding(0, i, 0, 0);
-            }
-            rw1Var.Ga();
-            addView(this.c, k1f.c(-1.0f, -1));
-            if (this.e) {
-                rw1Var.onResume();
-            }
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
     }
 
-    public void setTopPadding(int i) {
-        this.d = i;
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
     }
 
-    public void b(boolean z) {
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.setVisibility(z ? 8 : 0);
+        }
+        Space space = this.c;
+        if (space != null) {
+            space.setVisibility(z ? 8 : 0);
+        }
     }
 }

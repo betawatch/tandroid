@@ -1,66 +1,23 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ez6 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public cu5 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public za9 i;
-    public za9 j;
-    public byte[] k;
-    public u41 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+public interface ez6 extends aga {
+    long c(m94[] m94VarArr, boolean[] zArr, o0a[] o0aVarArr, boolean[] zArr2, long j);
 
-    public ez6() {
-        au5 au5Var = cu5.b;
-        this.K = mh9.e;
-    }
+    void d();
 
-    public final void a(int i, byte[] bArr) {
-        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
-            this.k = (byte[]) bArr.clone();
-            this.l = null;
-            this.m = Integer.valueOf(i);
-        }
-    }
+    long i(long j, r6a r6aVar);
 
-    public final void b(byte[] bArr, Integer num) {
-        this.k = bArr == null ? null : (byte[]) bArr.clone();
-        this.l = null;
-        this.m = num;
-    }
+    void k();
+
+    long l(long j);
+
+    void m(long j);
+
+    long o();
+
+    void p(dz6 dz6Var, long j);
+
+    aac q();
 }

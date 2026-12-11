@@ -1,27 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.app.Activity;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class no4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mwb b;
+    public final /* synthetic */ so4 b;
 
-    public /* synthetic */ no4(mwb mwbVar, byte b) {
+    public /* synthetic */ no4(so4 so4Var, byte b) {
         this.a = b;
-        this.b = mwbVar;
+        this.b = so4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        mwb mwbVar = this.b;
+        so4 so4Var = this.b;
         switch (b) {
             case 0:
-                dv7.e().k(dv7.y4, mwbVar, Boolean.TRUE, null, -1);
+                uma.J();
+                Toast.makeText(so4Var.getContext(), jh6.M0(uma.E0 ? 2131751577 : 2131751578, null), 0).show();
+                break;
+            case 1:
+                ProfileActivity.x3((Activity) so4Var.getContext(), false);
                 break;
             default:
-                mwbVar.r();
-                break;
+                so4Var.n = true;
+                try {
+                    so4Var.performHapticFeedback(0);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

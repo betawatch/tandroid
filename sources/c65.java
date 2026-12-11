@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c65 {
     public final /* synthetic */ ao2 a;
-    public final /* synthetic */ vv2 b;
+    public final /* synthetic */ tv2 b;
 
-    public /* synthetic */ c65(ao2 ao2Var, vv2 vv2Var) {
+    public /* synthetic */ c65(ao2 ao2Var, tv2 tv2Var) {
         this.a = ao2Var;
-        this.b = vv2Var;
+        this.b = tv2Var;
     }
 }

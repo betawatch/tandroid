@@ -1,32 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rk3 extends an0 {
-    @Override // an0
-    public final int G1() {
-        return bm.M(48.0f);
+public final class rk3 extends pa6 {
+    public final /* synthetic */ zl3 I;
+    public final /* synthetic */ sk3 J;
+
+    public rk3(sk3 sk3Var, zl3 zl3Var) {
+        this.J = sk3Var;
+        this.I = zl3Var;
     }
 
-    @Override // hf9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // an0, hf9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    @Override // pa6
+    public final int Q0() {
+        zl3 zl3Var = this.I;
+        return (zl3Var.s == 0 && this.J.a0.y3() && zl3Var.w == 2) ? 1 : 0;
     }
 }

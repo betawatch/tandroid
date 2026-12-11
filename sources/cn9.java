@@ -1,60 +1,52 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class cn9 implements zub {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ en9 d;
+public final class cn9 extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    public cn9(en9 en9Var, Layout layout, int i, int i2) {
-        this.d = en9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    static {
+        fgc.h(new cn9());
     }
 
-    @Override // zub
-    public final Layout a() {
-        return this.a;
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        dn9 dn9Var = (dn9) view;
+        wl0 wl0Var = (wl0) ggcVar.H;
+        kp9 kp9Var = (kp9) ggcVar.I;
+        pn9 pn9Var = dn9Var.d;
+        boolean z2 = dn9Var.f != wl0Var;
+        dn9Var.f = wl0Var;
+        dn9Var.h = kp9Var;
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            dn9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
+            SpannableStringBuilder r = zt9.r(pageblockdetails.title, null, true);
+            if (!wl0Var.s) {
+                wl0Var.s = true;
+                wl0Var.r = r.length() == 0 || (zt9.q(0, r.length(), r) & 1) != 0;
+            }
+            pn9Var.setAutoBold(wl0Var.r);
+            if (z2 || !String.valueOf(pn9Var.getText()).equals(zt9.l(pageblockdetails.title))) {
+                pn9Var.setTextSilently(r);
+                pn9Var.f();
+            }
+        }
     }
 
-    @Override // zub
-    public final Rect c() {
-        return null;
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new dn9(context, ewbVar);
     }
 
-    @Override // zub
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // zub
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // zub
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        vl0 Y0 = this.d.c.Y0();
-        return (Y0 == null || (pageBlock = Y0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : hu9.r(richText, null, true);
-    }
-
-    @Override // zub
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // zub
-    public final int getY() {
-        return this.c;
+    @Override // fgc
+    public final boolean f() {
+        return false;
     }
 }

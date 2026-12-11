@@ -1,72 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nv6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dy6 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ rx6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
     public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ int n;
 
-    public /* synthetic */ nv6(dy6 dy6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = dy6Var;
-        this.c = arrayList;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nv6(rx6 rx6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = rx6Var;
+        this.b = j;
+        this.c = z;
         this.d = i;
         this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        dy6 dy6Var = this.b;
-        switch (b) {
-            case 0:
-                dy6Var.z1(i2, i, arrayList, true);
-                break;
-            default:
-                try {
-                    if (arrayList != null) {
-                        dy6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        break;
-                    } else {
-                        SQLitePreparedStatement executeFast2 = dy6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                        executeFast2.requery();
-                        executeFast2.bindLong(1, i);
-                        executeFast2.step();
-                        executeFast2.dispose();
-                        break;
-                    }
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
-                }
+        long j = this.b;
+        boolean B = fi3.B(j);
+        boolean z = this.c;
+        int i = this.d;
+        byte b = this.e;
+        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
+        rx6 rx6Var = this.a;
+        long j2 = this.h;
+        if (z2 || (this.f == 1 && !B)) {
+            rx6Var.f0(b, this.n, j, j2, false);
         }
+        if (z2) {
+            return;
+        }
+        if (!z) {
+            rx6Var.L1(b, i, j, j2);
+        }
+        rx6Var.getNotificationCenter().k(ru7.Y, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

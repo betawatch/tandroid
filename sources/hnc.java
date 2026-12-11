@@ -1,38 +1,72 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hnc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+public final class hnc {
+    public final Context a;
+    public boolean b;
+    public enc c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public /* synthetic */ hnc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public hnc(Context context) {
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                break;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                mu6 mu6Var = MediaController.z().b0;
-                if (mu6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(mu6Var);
-                    break;
-                }
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
+            return;
         }
+        this.g = 0.0f;
+        ksa.x(this.e, 0.0f);
+    }
+
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
+    }
+
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
+            return;
+        }
+        if (this.d) {
+            float f2 = this.f;
+            if (f2 != -1.0f) {
+                f = f2 * this.h;
+                if (z && this.g == f) {
+                    return;
+                }
+                this.g = f;
+                ksa.x(this.e, f);
+            }
+        }
+        f = 0.0f;
+        if (z) {
+        }
+        this.g = f;
+        ksa.x(this.e, f);
     }
 }

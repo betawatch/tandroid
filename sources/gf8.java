@@ -1,18 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class gf8 extends d6 {
-    public final /* synthetic */ lf8 a;
+public interface gf8 {
+    void F();
 
-    public gf8(lf8 lf8Var) {
-        this.a = lf8Var;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
-    }
+    void i(ArrayList arrayList);
 }

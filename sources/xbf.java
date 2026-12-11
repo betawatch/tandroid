@@ -1,29 +1,37 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class xbf {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
-        }
+public final /* synthetic */ class xbf implements v49 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mdc b;
+
+    public /* synthetic */ xbf(mdc mdcVar, byte b) {
+        this.a = b;
+        this.b = mdcVar;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return 0;
-        }
-        try {
-            return str.getBytes("UTF-8").length;
-        } catch (UnsupportedEncodingException unused) {
-            throw new RuntimeException();
+    @Override // v49
+    public final Object get() {
+        byte b = this.a;
+        mdc mdcVar = this.b;
+        switch (b) {
+            case 0:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("json"), wcf.y);
+            case 1:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("proto"), hm7.x);
+            case 2:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("json"), rrf.y);
+            case 3:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("proto"), wff.E);
+            case 4:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("json"), cl5.E);
+            case 5:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("proto"), pl2.E);
+            case 6:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("json"), rje.y);
+            default:
+                return mdcVar.a("FIREBASE_ML_SDK", new x54("proto"), hm7.E);
         }
     }
 }

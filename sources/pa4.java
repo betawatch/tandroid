@@ -1,10 +1,18 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface pa4 {
-    ma4[] g(Uri uri, Map map);
+public final class pa4 {
+    public final int a;
+    public final List b;
+    public final List c;
+
+    public pa4(int i, q46[] q46VarArr, rrf[] rrfVarArr) {
+        this.a = i;
+        this.b = Arrays.asList(q46VarArr);
+        this.c = Arrays.asList(rrfVarArr);
+    }
 }

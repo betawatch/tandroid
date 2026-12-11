@@ -2,78 +2,130 @@
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ub4 extends uh0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+public final class ub4 extends fgc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        fgc.h(new ub4());
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ub4(int i, iwb iwbVar, Context context) {
-        super(context, iwbVar);
-        SparseIntArray sparseIntArray;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.f = i;
-        ArrayList arrayList2 = new ArrayList();
-        xi7 s1 = xi7.s1(njc.t0);
-        if (i == 0) {
-            arrayList2.add(new sb4(R.drawable.msg_stories_order, 20, kh6.M0(2131746607, null), kh6.M0(2131746606, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_stealth, 15, kh6.M0(2131746601, null), kh6.M0(2131746600, null)));
-            arrayList2.add(new sb4(R.drawable.menu_quality_hd, 25, kh6.M0(2131746605, null), kh6.M0(2131746604, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_views, 16, kh6.M0(2131746599, null), kh6.M0(2131746598, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_timer, 17, kh6.M0(2131746611, null), kh6.M0(2131746610, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_save, 18, kh6.M0(2131746603, null), kh6.M0(2131746602, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_caption, 21, kh6.M0(2131746613, null), kh6.M0(2131746612, null)));
-            arrayList2.add(new sb4(R.drawable.msg_stories_link, 19, kh6.M0(2131746609, null), kh6.M0(2131746608, null)));
-        } else if (i == 1) {
-            sparseIntArray = s1.H0;
-            arrayList2.add(new sb4(R.drawable.menu_premium_location, 29, kh6.M0(2131746721, null), kh6.M0(2131746720, null)));
-            arrayList2.add(new sb4(R.drawable.menu_premium_clock, 30, kh6.M0(2131746719, null), kh6.M0(2131746718, null)));
-            arrayList2.add(new sb4(R.drawable.menu_quickreply, 31, kh6.M0(2131746717, null), kh6.M0(2131746716, null)));
-            arrayList2.add(new sb4(R.drawable.menu_feature_status, 32, kh6.M0(2131746725, null), kh6.M0(2131746724, null)));
-            arrayList2.add(new sb4(R.drawable.menu_premium_away, 33, kh6.M0(2131746732, null), kh6.M0(2131746731, null)));
-            arrayList2.add(new sb4(R.drawable.menu_premium_chatbot, 34, kh6.M0(2131746727, null), kh6.M0(2131746726, null)));
-            arrayList2.add(new sb4(R.drawable.menu_feature_intro, 36, kh6.M0(2131746723, null), kh6.M0(2131746722, null)));
-            arrayList2.add(new sb4(R.drawable.menu_premium_chatlink, 37, kh6.M0(2131746730, null), kh6.M0(2131746729, null)));
-            if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new s01(sparseIntArray, (byte) 5));
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        boolean z2;
+        TLRPC.Document document;
+        TLRPC.Photo photo;
+        boolean z3;
+        vs5 vs5Var;
+        int i;
+        yb4 yb4Var = (yb4) view;
+        yb4Var.N = z;
+        Bitmap bitmap = null;
+        yb4Var.setHost(whcVar instanceof wb4 ? (wb4) whcVar : null);
+        yb4Var.setScrimHidden(false);
+        yb4Var.setAlpha(1.0f);
+        yb4Var.setCollapse(0.0f);
+        ns7 ns7Var = (ns7) ggcVar.H;
+        xb4 xb4Var = (xb4) ggcVar.I;
+        ImageReceiver imageReceiver = yb4Var.b;
+        boolean z4 = yb4Var.J == ns7Var;
+        yb4Var.J = ns7Var;
+        yb4Var.K = xb4Var;
+        if (!z4) {
+            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = ns7Var.b;
+            zc0 zc0Var = new zc0((ewb) null);
+            zc0Var.j(ns7Var.a, ns7Var.c, null, null);
+            TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
+            TLRPC.PhotoSize x = photo2 != null ? gf4.x(photo2.sizes, am.M(48.0f), true, null, true) : null;
+            if (x != null) {
+                TLRPC.PhotoSize x2 = gf4.x(tL_sponsoredMessage.photo.sizes, 40, false, null, false);
+                z2 = true;
+                imageReceiver.Z(vs5.i(x, tL_sponsoredMessage.photo), "48_48", (x2 == null || x2 == x) ? null : vs5.i(x2, tL_sponsoredMessage.photo), "48_48_b", zc0Var, 0L, null, tL_sponsoredMessage, 0);
+            } else {
+                z2 = true;
+                imageReceiver.g0(zc0Var);
             }
-            arrayList.add(new sb4(0));
-            arrayList.addAll(arrayList2);
-            arrayList.add(new sb4(2));
-            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-            this.e = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{nwb.x0(null, nwb.Ak, false), nwb.x0(null, nwb.Bk, false), nwb.x0(null, nwb.Ck, false), nwb.x0(null, nwb.Dk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
+            TLRPC.MessageMedia messageMedia = tL_sponsoredMessage.media;
+            ImageReceiver imageReceiver2 = yb4Var.c;
+            if (messageMedia != null) {
+                photo = messageMedia.photo;
+                document = messageMedia.document;
+            } else {
+                document = null;
+                photo = null;
+            }
+            ArrayList<TLRPC.PhotoSize> arrayList = photo != null ? photo.sizes : document != null ? document.thumbs : null;
+            TLRPC.PhotoSize x3 = arrayList != null ? gf4.x(arrayList, am.a1(false), false, null, false) : null;
+            if (x3 == null || (x3 instanceof TLRPC.TL_photoStrippedSize)) {
+                imageReceiver2.g0(null);
+                z3 = false;
+            } else {
+                int i2 = x3.w;
+                int i3 = x3.h;
+                if (document != null) {
+                    ArrayList<TLRPC.DocumentAttribute> arrayList2 = document.attributes;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.DocumentAttribute documentAttribute = arrayList2.get(i4);
+                        i4++;
+                        TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                        if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize)) {
+                            int i5 = documentAttribute2.w;
+                            if (i5 > 0 && (i = documentAttribute2.h) > 0) {
+                                i3 = i;
+                                i2 = i5;
+                            }
+                        }
+                    }
+                }
+                yb4Var.L = (i2 <= 0 || i3 <= 0) ? 1.5f : i2 / i3;
+                BitmapDrawable i6 = us5.i(arrayList);
+                TLRPC.PhotoSize x4 = gf4.x(arrayList, 40, false, null, false);
+                vs5 i7 = photo != null ? vs5.i(x3, photo) : vs5.c(x3, document);
+                if (x4 == null || x4 == x3) {
+                    vs5Var = null;
+                } else {
+                    vs5Var = photo != null ? vs5.i(x4, photo) : vs5.c(x4, document);
+                }
+                imageReceiver2.Z(i7, null, vs5Var, "b", i6, 0L, null, tL_sponsoredMessage, 0);
+                z3 = z2;
+                bitmap = null;
+            }
+            yb4Var.M = z3;
+            yb4Var.R = bitmap;
         }
-        sparseIntArray = null;
-        if (sparseIntArray != null) {
-        }
-        arrayList.add(new sb4(0));
-        arrayList.addAll(arrayList2);
-        arrayList.add(new sb4(2));
-        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-        this.e = createBitmap2;
-        Canvas canvas2 = new Canvas(createBitmap2);
-        Paint paint2 = new Paint();
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{nwb.x0(null, nwb.Ak, false), nwb.x0(null, nwb.Bk, false), nwb.x0(null, nwb.Ck, false), nwb.x0(null, nwb.Dk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
+        yb4Var.e.setTypeface(xb4Var.d ? am.o() : Typeface.DEFAULT);
+        ns7Var.getClass();
+        yb4Var.a0 = new CharSequence[0];
+        yb4Var.setContentDescription(xb4Var.c + ", " + ns7Var.c + ", " + ns7Var.d);
+        yb4Var.p();
+        yb4Var.requestLayout();
+        yb4Var.invalidate();
+    }
+
+    @Override // fgc
+    public final boolean c(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.H == ggcVar2.H && Objects.equals(ggcVar.I, ggcVar2.I) && ggcVar.j == ggcVar2.j;
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new yb4(context, ewbVar);
+    }
+
+    @Override // fgc
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.d == ggcVar2.d;
     }
 }

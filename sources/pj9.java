@@ -1,34 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sj9 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ pj9(sj9 sj9Var, byte b) {
-        this.a = b;
-        this.b = sj9Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class pj9 extends rj9 implements q83 {
+    public final z6a f;
+
+    public pj9(sr4 sr4Var, bu5 bu5Var, z6a z6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(sr4Var, bu5Var, z6aVar, arrayList, arrayList2, arrayList3);
+        this.f = z6aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sj9 sj9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = sj9Var.a;
-                tj9 tj9Var = sj9Var.w;
-                if (i != 0) {
-                    tj9Var.onBackPressed();
-                    break;
-                } else {
-                    tj9Var.dismiss();
-                    break;
-                }
-            default:
-                bm.H3(sj9Var.n.d);
-                break;
+    @Override // q83
+    public final long D(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override // q83
+    public final boolean J() {
+        return this.f.j();
+    }
+
+    @Override // q83
+    public final long P() {
+        return this.f.d;
+    }
+
+    @Override // q83
+    public final long S(long j) {
+        return this.f.e(j);
+    }
+
+    @Override // q83
+    public final long U(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override // q83
+    public final long e(long j) {
+        return this.f.h(j);
+    }
+
+    @Override // q83
+    public final long j(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override // q83
+    public final long l(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override // q83
+    public final long o(long j, long j2) {
+        z6a z6aVar = this.f;
+        if (z6aVar.f != null) {
+            return -9223372036854775807L;
         }
+        long c = z6aVar.c(j, j2) + z6aVar.d(j, j2);
+        return (z6aVar.f(c, j) + z6aVar.h(c)) - z6aVar.i;
+    }
+
+    @Override // q83
+    public final la9 r(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override // rj9
+    public final q83 b() {
+        return this;
     }
 }

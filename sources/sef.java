@@ -1,29 +1,32 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class sef implements lef {
-    public final ArrayList a;
-
-    public sef(Context context, gef gefVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        gefVar.getClass();
-        arrayList.add(new pff(context, gefVar));
-    }
-
-    @Override // lef
-    public final void a(vec vecVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((lef) obj).a(vecVar);
+public abstract class sef {
+    public static boolean a(yia yiaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof psd) {
+            collection = ((psd) collection).zza();
         }
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= yiaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= yiaVar.remove(it.next());
+            }
+            return z;
+        }
+        Iterator<E> it2 = yiaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 }

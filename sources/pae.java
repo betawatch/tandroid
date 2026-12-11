@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class pae implements sy7 {
-    public static final pae a = new pae();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class pae extends c4 {
+    public static final Parcelable.Creator<pae> CREATOR = new g3e((byte) 28);
+    public final int a;
+    public final String b;
+
+    public pae(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

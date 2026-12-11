@@ -1,61 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nmd extends c4 {
-    public static final Parcelable.Creator<nmd> CREATOR = new rid(26);
-    public final String a;
-    public final ArrayList b;
+public final class nmd implements w54 {
+    public final /* synthetic */ byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    public nmd(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        o5f.h(str);
-        o5f.h(arrayList);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public nmd(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
         }
-        if (obj == null || nmd.class != obj.getClass()) {
-            return false;
+    }
+
+    @Override // w54
+    public final /* bridge */ /* synthetic */ w54 a(Class cls, fy7 fy7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 0:
+                hashMap2.put(cls, fy7Var);
+                hashMap.remove(cls);
+                break;
+            case 1:
+                hashMap2.put(cls, fy7Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, fy7Var);
+                hashMap.remove(cls);
+                break;
         }
-        nmd nmdVar = (nmd) obj;
-        String str = nmdVar.a;
-        String str2 = this.a;
-        if (str2 != null) {
-            if (!str2.equals(str)) {
-                return false;
-            }
-        } else if (str != null) {
-            return false;
-        }
-        ArrayList arrayList = nmdVar.b;
-        ArrayList arrayList2 = this.b;
-        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
-        ArrayList arrayList = this.b;
-        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return k10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.p(parcel, 3, this.b);
-        r7f.s(parcel, r);
+        return this;
     }
 }

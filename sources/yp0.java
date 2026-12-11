@@ -1,372 +1,124 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp0 implements blc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class yp0 extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final ewb c;
+    public final ysb d;
+    public final ysb e;
+    public final Drawable f;
+    public final Drawable g;
+    public int h;
+    public int i;
+    public final Paint j;
+    public int k;
 
-    public /* synthetic */ yp0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public yp0(int i, ewb ewbVar, Context context) {
+        Paint paint = new Paint(1);
+        this.j = paint;
+        this.b = i;
+        this.c = ewbVar;
+        ysb ysbVar = new ysb(jh6.M0(2131753055, null), 14.0f, am.o());
+        this.d = ysbVar;
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        ysbVar.a();
+        ysb ysbVar2 = new ysb("", 13.0f, null);
+        this.e = ysbVar2;
+        ysbVar2.l(4);
+        ysbVar2.a();
+        this.f = context.getResources().getDrawable(R.drawable.filled_topic_new_24).mutate();
+        Drawable e = j10.e(context, R.drawable.arrow_more);
+        this.g = e;
+        e.setAlpha(ru7.i2);
+        paint.setColor(-16777216);
+        paint.setAlpha(30);
     }
 
-    @Override // blc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        String str;
-        String str2;
-        String str3;
-        long j;
-        long j2;
-        kjb kjbVar;
-        long j3 = 0;
-        str = "NULL_ERROR";
-        String str4 = null;
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                cq0 cq0Var = (cq0) this.b;
-                zkc zkcVar = (zkc) this.c;
-                Boolean bool = (Boolean) obj;
-                pk0 pk0Var = (pk0) obj2;
-                qk0 qk0Var = (qk0) obj3;
-                cq0Var.getClass();
-                if (pk0Var != null) {
-                    try {
-                        if (Build.VERSION.SDK_INT >= 30) {
-                            qk0Var = cq0Var.g(true);
-                        }
-                        String str5 = cq0Var.g;
-                        if (qk0Var != null) {
-                            str4 = !TextUtils.isEmpty(str5) ? new String(qk0Var.b.doFinal(Utilities.v(cq0Var.g)), StandardCharsets.UTF_8) : cq0Var.g;
-                        } else if (!TextUtils.isEmpty(str5)) {
-                            throw new RuntimeException("No cryptoObject found");
-                        }
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        bool = Boolean.FALSE;
-                    }
-                }
-                zkcVar.a(bool, str4);
-                return;
-            case 1:
-                eb2 eb2Var = (eb2) this.b;
-                View view = (View) this.c;
-                eb2Var.getClass();
-                eb2Var.F0 = ((Boolean) obj).booleanValue();
-                eb2Var.H0 = ((Boolean) obj2).booleanValue();
-                eb2Var.I0 = ((Boolean) obj3).booleanValue();
-                uc0 uc0Var = eb2Var.e;
-                int M = bm.M(eb2Var.F0 ? 16.0f : 32.0f);
-                if (uc0Var.getRoundRadius()[0] != M) {
-                    ValueAnimator valueAnimator = uc0Var.y;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    ValueAnimator ofInt = ValueAnimator.ofInt(uc0Var.getRoundRadius()[0], M);
-                    uc0Var.y = ofInt;
-                    ofInt.addUpdateListener(new kf0(uc0Var, (byte) 0));
-                    uc0Var.y.setDuration(200L);
-                    uc0Var.y.start();
-                }
-                ((gtb) view).setChecked(eb2Var.F0);
-                eb2Var.u0(false, true);
-                if (eb2Var.O0) {
-                    return;
-                }
-                TLRPC.Chat chat = eb2Var.x0;
-                if (chat.forum == eb2Var.F0 && chat.forum_tabs == eb2Var.H0 && chat.forum_sidebar == eb2Var.I0) {
-                    return;
-                }
-                if (!we2.T(chat) && eb2Var.F0) {
-                    Context parentActivity = eb2Var.getParentActivity();
-                    if (parentActivity == null) {
-                        parentActivity = LaunchActivity.H1;
-                    }
-                    if (parentActivity == null) {
-                        parentActivity = a.b;
-                    }
-                    if (parentActivity != null) {
-                        de deVar = new de(3, null, parentActivity);
-                        eb2Var.O0 = true;
-                        deVar.r(250L);
-                        eb2Var.getMessagesController().R(eb2Var.getParentActivity(), eb2Var.w0, eb2Var, new n92(eb2Var, deVar, r6), null);
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat chat2 = eb2Var.x0;
-                boolean z = chat2.forum_tabs != eb2Var.H0;
-                r6 = chat2.forum_sidebar == eb2Var.I0 ? (byte) 0 : (byte) 1;
-                eb2Var.getMessagesController().p5(eb2Var.w0, eb2Var.F0, eb2Var.H0, eb2Var.I0);
-                TLRPC.Chat chat3 = eb2Var.x0;
-                chat3.forum = eb2Var.F0;
-                chat3.forum_tabs = eb2Var.H0;
-                chat3.forum_sidebar = eb2Var.I0;
-                if (z || r6 != 0) {
-                    eb2Var.v0(z);
-                    return;
-                }
-                return;
-            case 2:
-                final c cVar = (c) this.b;
-                zkc zkcVar2 = (zkc) this.c;
-                TL_wallet.secretPhraseParts secretphraseparts = (TL_wallet.secretPhraseParts) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (secretphraseparts == null) {
-                    if (tL_error == null || (str2 = tL_error.text) == null) {
-                        str2 = "NULL_ERROR";
-                    }
-                    c.m("getSecretPhrase: no secret parts: ".concat(str2));
-                    if (tL_error != null && (str3 = tL_error.text) != null) {
-                        str = str3;
-                    }
-                    zkcVar2.a(null, str);
-                    return;
-                }
-                final n75 n75Var = new n75(zkcVar2, (byte) 0);
-                ArrayList<Integer> arrayList = secretphraseparts.dcs;
-                if (arrayList.size() <= 0) {
-                    c.m("getSecretPhrase: no secret parts, zero dcs");
-                    n75Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
-                    return;
-                }
-                final de deVar2 = new de(3, null, c.C());
-                deVar2.r(500L);
-                final long key_generate_temporary_private_key = ConferenceCall.key_generate_temporary_private_key();
-                byte[] key_to_public_key = ConferenceCall.key_to_public_key(key_generate_temporary_private_key);
-                final boolean[] zArr = new boolean[arrayList.size()];
-                final TL_wallet.encryptedSecretPhrasePart[] encryptedsecretphrasepartArr = new TL_wallet.encryptedSecretPhrasePart[arrayList.size()];
-                final TLRPC.TL_error[] tL_errorArr = new TLRPC.TL_error[arrayList.size()];
-                for (final int i = 0; i < arrayList.size(); i++) {
-                    final int intValue = arrayList.get(i).intValue();
-                    c.S("getSecretPhrase: requesting " + i + " part from dc" + intValue);
-                    TL_wallet.fetchEncryptedSecretPhrasePart fetchencryptedsecretphrasepart = new TL_wallet.fetchEncryptedSecretPhrasePart();
-                    fetchencryptedsecretphrasepart.token = secretphraseparts.token;
-                    fetchencryptedsecretphrasepart.public_key = key_to_public_key;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(fetchencryptedsecretphrasepart, new tc(b), new zkc() { // from class: t75
-                        @Override // zkc
-                        public final void a(Object obj4, Object obj5) {
-                            c cVar2 = c.this;
-                            boolean[] zArr2 = zArr;
-                            int i2 = i;
-                            TL_wallet.encryptedSecretPhrasePart[] encryptedsecretphrasepartArr2 = encryptedsecretphrasepartArr;
-                            TLRPC.TL_error[] tL_errorArr2 = tL_errorArr;
-                            int i3 = intValue;
-                            long j4 = key_generate_temporary_private_key;
-                            n75 n75Var2 = n75Var;
-                            de deVar3 = deVar2;
-                            boolean z2 = true;
-                            zArr2[i2] = true;
-                            encryptedsecretphrasepartArr2[i2] = (TL_wallet.encryptedSecretPhrasePart) obj4;
-                            tL_errorArr2[i2] = (TLRPC.TL_error) obj5;
-                            c.S("getSecretPhrase: received " + i2 + " part from dc" + i3);
-                            for (int i4 = 0; i4 < zArr2.length; i4++) {
-                                if (!zArr2[i4]) {
-                                    z2 = false;
-                                }
-                            }
-                            if (z2) {
-                                c.S("getSecretPhrase: received all parts");
-                                p pVar = new p(cVar2, deVar3, n75Var2, (byte) 19);
-                                for (int i5 = 0; i5 < encryptedsecretphrasepartArr2.length; i5++) {
-                                    TL_wallet.encryptedSecretPhrasePart encryptedsecretphrasepart = encryptedsecretphrasepartArr2[i5];
-                                    if (encryptedsecretphrasepart == null) {
-                                        TLRPC.TL_error tL_error2 = tL_errorArr2[i5];
-                                        StringBuilder m = op9.m(i5, "getSecretPhrase: part ", ": ");
-                                        String str6 = tL_error2.text;
-                                        if (str6 == null) {
-                                            str6 = "NULL_ERROR";
-                                        }
-                                        m.append(str6);
-                                        c.m(m.toString());
-                                        String str7 = tL_error2.text;
-                                        pVar.a(null, str7 != null ? str7 : "NULL_ERROR");
-                                        return;
-                                    }
-                                    if (encryptedsecretphrasepart.data.length < 33) {
-                                        StringBuilder m2 = op9.m(i5, "getSecretPhrase: part ", " length < 33 (len=");
-                                        m2.append(encryptedsecretphrasepartArr2[i5].data.length);
-                                        m2.append(")");
-                                        c.m(m2.toString());
-                                        pVar.a(null, "WALLET_PART_" + i5 + "_INVALID");
-                                        return;
-                                    }
-                                }
-                                Utilities.d.b(new eg7((Object) cVar2, (Object) encryptedsecretphrasepartArr2, j4, (Object) pVar, (byte) 8));
-                            }
-                        }
-                    }, intValue, 0);
-                }
-                return;
-            case 3:
-                c cVar2 = (c) this.b;
-                z1d z1dVar = (z1d) this.c;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 == null) {
-                    cVar2.C0(walletState);
-                    z1dVar.a(null);
-                    return;
-                }
-                String str6 = tL_error2.text;
-                if (str6 == null) {
-                    str6 = "NULL_ERROR";
-                }
-                c.m("failed to disable backup: ".concat(str6));
-                String str7 = tL_error2.text;
-                z1dVar.a(str7 != null ? str7 : "NULL_ERROR");
-                return;
-            case 4:
-                c cVar3 = (c) this.b;
-                jp9 jp9Var = (jp9) this.c;
-                TL_wallet.WalletState walletState2 = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (tL_error3 != null) {
-                    String str8 = tL_error3.text;
-                    jp9Var.a(str8 != null ? str8 : "NULL_ERROR");
-                    return;
-                } else {
-                    cVar3.C0(walletState2);
-                    cVar3.c0();
-                    jp9Var.a(null);
-                    return;
-                }
-            case 5:
-                wc8 wc8Var = (wc8) this.b;
-                if6 if6Var = (if6) this.c;
-                Boolean bool2 = (Boolean) obj;
-                Boolean bool3 = (Boolean) obj3;
-                int i2 = wc8Var.O;
-                if (((Boolean) obj2).booleanValue()) {
-                    TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
-                    deletegroupcallparticipantmessages.call = wc8Var.P;
-                    deletegroupcallparticipantmessages.participant = xi7.s1(i2).j1(if6Var.c);
-                    deletegroupcallparticipantmessages.report_spam = bool2.booleanValue();
-                    ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallparticipantmessages, null);
-                    long j4 = if6Var.c;
-                    ArrayList arrayList2 = wc8Var.r;
-                    ArrayList arrayList3 = wc8Var.s;
-                    int i3 = 0;
-                    boolean z2 = false;
-                    while (i3 < arrayList2.size()) {
-                        if (((if6) arrayList2.get(i3)).c == j4) {
-                            if6 if6Var2 = (if6) arrayList2.get(i3);
-                            j2 = j3;
-                            int i4 = 0;
-                            while (true) {
-                                if (i4 < arrayList3.size()) {
-                                    if (((jf6) arrayList3.get(i4)).f.contains(if6Var2)) {
-                                        ((jf6) arrayList3.get(i4)).f.remove(if6Var2);
-                                        if (((jf6) arrayList3.get(i4)).f.isEmpty()) {
-                                            arrayList3.remove(i4);
-                                            z2 = true;
-                                        } else {
-                                            wc8Var.l();
-                                        }
-                                    } else {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            arrayList2.remove(i3);
-                            wc8Var.e.O(true);
-                            i3--;
-                        } else {
-                            j2 = j3;
-                        }
-                        i3++;
-                        j3 = j2;
-                    }
-                    j = j3;
-                    if (z2) {
-                        ConnectionsManager.getInstance(i2).getCurrentTime();
-                        Collections.sort(arrayList3, new l23(wc8Var));
-                        wc8Var.n.O(true);
-                        wc8Var.s();
-                    }
-                } else {
-                    j = 0;
-                    TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
-                    deletegroupcallmessages.call = wc8Var.P;
-                    deletegroupcallmessages.messages.add(Integer.valueOf(if6Var.a));
-                    ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallmessages, null);
-                    wc8Var.b(if6Var.a);
-                }
-                if (bool3.booleanValue()) {
-                    if (wc8Var.N >= j) {
-                        xi7.s1(i2).u(wc8Var.N);
-                        return;
-                    } else {
-                        xi7.s1(i2).c0(-wc8Var.N, xi7.s1(i2).j1(if6Var.c), true, null);
-                        return;
-                    }
-                }
-                return;
-            default:
-                wjb wjbVar = (wjb) this.b;
-                hd1 hd1Var = (hd1) this.c;
-                File file = (File) obj;
-                String str9 = (String) obj2;
-                Long l = (Long) obj3;
-                gkb gkbVar = wjbVar.S1;
-                vjb vjbVar = gkbVar.Y0;
-                if (vjbVar != null) {
-                    vjbVar.P = false;
-                    vjbVar.b();
-                    vjb vjbVar2 = gkbVar.Y0;
-                    vjbVar2.m(0L);
-                    y0c y0cVar = vjbVar2.G;
-                    if (y0cVar != null) {
-                        y0cVar.setProgress(0L);
-                    }
-                }
-                pgb pgbVar = gkbVar.L1;
-                if (pgbVar != null) {
-                    pgbVar.o0 = file;
-                    pgbVar.p0 = str9;
-                    pgbVar.q0 = l.longValue();
-                    pgb pgbVar2 = gkbVar.L1;
-                    pgbVar2.s0 = 0.0f;
-                    pgbVar2.t0 = 1.0f;
-                    pgbVar2.r0 = 0L;
-                    pgbVar2.u0 = 1.0f;
-                    gkbVar.t();
-                    if (gkbVar.Y0 == null || (kjbVar = gkbVar.w1) == null) {
-                        hd1Var.a(false);
-                        return;
-                    }
-                    nx9 d0 = kjbVar.d0(gkbVar.L1.p0, true);
-                    wjbVar.setHasRoundVideo(true);
-                    gkbVar.Y0.s(gkbVar.L1, d0, true);
-                    bm.r(hd1Var.h);
-                    hd1Var.a.destroy(true, null);
-                    d0.setDraw(false);
-                    hd1Var.post(new hj9(hd1Var, d0, (byte) 27));
-                    return;
-                }
-                return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        int i2;
+        ewb ewbVar = this.c;
+        if (jwb.i1(ewbVar)) {
+            int w0 = jwb.w0(jwb.Fa, ewbVar);
+            i = jwb.w0(jwb.Ga, ewbVar);
+            i2 = w0;
+        } else {
+            i = -1;
+            i2 = -1;
         }
+        int i3 = this.k;
+        Drawable drawable = this.g;
+        Drawable drawable2 = this.f;
+        if (i3 != i || drawable2.getColorFilter() == null) {
+            this.k = i;
+            int i4 = this.k;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
+        }
+        Paint V0 = jwb.V0("paintChatActionBackground", ewbVar);
+        float M = am.M(16.0f);
+        float M2 = am.M(16.0f);
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, M, M2, V0);
+        if (ewbVar != null ? ewbVar.h() : jwb.d1()) {
+            canvas.drawRoundRect(rectF, am.M(16.0f), am.M(16.0f), jwb.V0("paintChatActionBackgroundDarken", ewbVar));
+        }
+        canvas.save();
+        canvas.translate(0.0f, rectF.top + am.M(17.0f));
+        canvas.drawCircle(rectF.centerX(), am.M(35.0f), am.M(35.0f), this.j);
+        int centerX = (int) (rectF.centerX() - am.M(20.0f));
+        int M3 = am.M(15.0f);
+        drawable2.setBounds(centerX, M3, am.M(40.0f) + centerX, am.M(40.0f) + M3);
+        drawable2.draw(canvas);
+        canvas.translate(0.0f, am.M(70.0f));
+        canvas.translate(0.0f, am.M(14.0f));
+        float centerX2 = rectF.centerX();
+        ysb ysbVar = this.d;
+        this.d.c(centerX2 - (ysbVar.j() / 2.0f), ysbVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, ysbVar.h());
+        canvas.translate(0.0f, am.M(4.0f));
+        float centerX3 = rectF.centerX();
+        ysb ysbVar2 = this.e;
+        this.e.c(centerX3 - (ysbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, ysbVar2.h());
+        canvas.translate(0.0f, am.M(2.0f));
+        drawable.setBounds((int) (rectF.centerX() - am.M(10.0f)), 0, (int) (rectF.centerX() + am.M(10.0f)), am.M(20.0f));
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.set(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

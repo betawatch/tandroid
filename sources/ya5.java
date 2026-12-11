@@ -1,9 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public interface ya5 {
-    void a();
+import android.os.SystemClock;
 
-    void b();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class ya5 {
+    public final hq7 a;
+    public final wa5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public t23 h;
+
+    public ya5(hq7 hq7Var, wa5 wa5Var) {
+        this.a = hq7Var;
+        this.b = wa5Var;
+    }
+
+    public final boolean a() {
+        return SystemClock.uptimeMillis() - this.c < 700;
+    }
 }

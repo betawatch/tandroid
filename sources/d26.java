@@ -1,255 +1,269 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.util.List;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class d26 extends LinearLayout {
-    public final zk5 a;
-    public final ktb b;
-    public final ktb c;
-    public final wtb d;
-    public final wtb e;
-    public boolean f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public ValueAnimator r;
-    public float s;
-    public final int w;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class d26 implements la4 {
+    public na4 b;
+    public byte c;
+    public int d;
+    public int e;
+    public an7 g;
+    public kd3 h;
+    public xi2 i;
+    public ln7 j;
+    public final o58 a = new o58(2);
+    public long f = -1;
 
-    public d26(Context context, TLRPC.Chat chat) {
-        super(context);
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
-        this.w = -2146483649;
-        this.n = chat;
-        this.f = chat.join_to_send;
-        this.h = chat.join_request;
-        final byte b = 1;
-        setOrientation(1);
-        zk5 zk5Var = new zk5(context, 20);
-        this.a = zk5Var;
-        zk5Var.setText(kh6.M0(2131752259, null));
-        lxb.h(nwb.d6, null, zk5Var);
-        addView(zk5Var);
-        ktb ktbVar = new ktb(context, 20);
-        this.b = ktbVar;
-        String M0 = kh6.M0(2131752258, null);
-        boolean z = this.f;
-        ktbVar.f(M0, z, z);
-        ktbVar.setEnabled(chat.creator || ((tL_chatAdminRights2 = chat.admin_rights) != null && tL_chatAdminRights2.ban_users));
-        ktbVar.setOnClickListener(new View.OnClickListener(this) { // from class: a26
-            public final /* synthetic */ d26 b;
-
-            {
-                this.b = this;
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0189  */
+    @Override // la4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(ma4 ma4Var, e31 e31Var) {
+        String v;
+        xi2 xi2Var;
+        dh9 dh9Var;
+        int i;
+        an7 an7Var;
+        long j;
+        byte b = this.c;
+        long j2 = -1;
+        o58 o58Var = this.a;
+        if (b == 0) {
+            o58Var.K(2);
+            ((kd3) ma4Var).c(o58Var.a, 0, 2, false);
+            int H = o58Var.H();
+            this.d = H;
+            if (H == 65498) {
+                if (this.f != -1) {
+                    this.c = (byte) 4;
+                    return 0;
+                }
+                g();
+                return 0;
             }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = r2;
-                d26 d26Var = this.b;
-                byte b3 = 0;
-                switch (b2) {
-                    case 0:
-                        boolean z2 = d26Var.f;
-                        boolean z3 = !z2;
-                        if (d26Var.b(z3, new c26(d26Var, d26Var.h, z2, b3))) {
-                            d26Var.setJoinRequest(false);
-                            d26Var.setJoinToSend(z3);
-                            break;
+            if ((H < 65488 || H > 65497) && H != 65281) {
+                this.c = (byte) 1;
+            }
+            return 0;
+        }
+        if (b == 1) {
+            o58Var.K(2);
+            ((kd3) ma4Var).d(o58Var.a, 0, 2, false);
+            this.e = o58Var.H() - 2;
+            ((kd3) ma4Var).l(2, false);
+            this.c = (byte) 2;
+            return 0;
+        }
+        if (b != 2) {
+            if (b != 4) {
+                if (b != 5) {
+                    if (b == 6) {
+                        return -1;
+                    }
+                    xpb.b();
+                    return 0;
+                }
+                if (this.i == null || ma4Var != this.h) {
+                    kd3 kd3Var = (kd3) ma4Var;
+                    this.h = kd3Var;
+                    this.i = new xi2(kd3Var, this.f);
+                }
+                ln7 ln7Var = this.j;
+                ln7Var.getClass();
+                int b2 = ln7Var.b(this.i, e31Var);
+                if (b2 == 1) {
+                    e31Var.a += this.f;
+                }
+                return b2;
+            }
+            long j3 = ((kd3) ma4Var).d;
+            long j4 = this.f;
+            if (j3 != j4) {
+                e31Var.a = j4;
+                return 1;
+            }
+            kd3 kd3Var2 = (kd3) ma4Var;
+            if (!kd3Var2.d(o58Var.a, 0, 1, true)) {
+                g();
+                return 0;
+            }
+            kd3Var2.f = 0;
+            if (this.j == null) {
+                this.j = new ln7(zmb.B, 8);
+            }
+            xi2 xi2Var2 = new xi2(kd3Var2, this.f);
+            this.i = xi2Var2;
+            if (!this.j.c(xi2Var2)) {
+                g();
+                return 0;
+            }
+            ln7 ln7Var2 = this.j;
+            long j5 = this.f;
+            na4 na4Var = this.b;
+            na4Var.getClass();
+            ln7Var2.f(new xi2(j5, na4Var, (byte) 8));
+            an7 an7Var2 = this.g;
+            an7Var2.getClass();
+            na4 na4Var2 = this.b;
+            na4Var2.getClass();
+            dac o0 = na4Var2.o0(1024, 4);
+            rr4 rr4Var = new rr4();
+            rr4Var.r = tl7.n("image/jpeg");
+            rr4Var.l = new kl7(an7Var2);
+            gwb.v(rr4Var, o0);
+            this.c = (byte) 5;
+            return 0;
+        }
+        if (this.d == 65505) {
+            o58 o58Var2 = new o58(this.e);
+            ((kd3) ma4Var).c(o58Var2.a, 0, this.e, false);
+            if (this.g == null && "http://ns.adobe.com/xap/1.0/".equals(o58Var2.v()) && (v = o58Var2.v()) != null) {
+                long j6 = ((kd3) ma4Var).c;
+                if (j6 != -1) {
+                    try {
+                        xi2Var = mrd.a(v);
+                    } catch (NumberFormatException | XmlPullParserException | r58 unused) {
+                        hod.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        xi2Var = null;
+                    }
+                    if (xi2Var != null && (i = (dh9Var = (dh9) xi2Var.c).d) >= 2) {
+                        int i2 = i - 1;
+                        long j7 = -1;
+                        long j8 = -1;
+                        long j9 = -1;
+                        long j10 = -1;
+                        while (i2 >= 0) {
+                            ym7 ym7Var = (ym7) dh9Var.get(i2);
+                            String str = ym7Var.a;
+                            boolean z = str.equals("video/mp4") || str.equals("video/quicktime");
+                            long j11 = j2;
+                            if (i2 == 0) {
+                                j6 -= ym7Var.d;
+                                j = 0;
+                            } else {
+                                j = j6 - ym7Var.c;
+                            }
+                            long j12 = j6;
+                            j6 = j;
+                            if (z && j6 != j12) {
+                                j10 = j12 - j6;
+                                j9 = j6;
+                            }
+                            if (i2 == 0) {
+                                j8 = j12;
+                                j7 = j6;
+                            }
+                            i2--;
+                            j2 = j11;
                         }
-                        break;
-                    default:
-                        boolean z4 = d26Var.h;
-                        boolean z5 = !z4;
-                        if (d26Var.a(z5, new b26(d26Var, z4, b3))) {
-                            d26Var.setJoinRequest(z5);
-                            break;
+                        long j13 = j2;
+                        if (j9 != j13 && j10 != j13 && j7 != j13 && j8 != j13) {
+                            an7Var = new an7(j7, j8, xi2Var.b, j9, j10);
+                            this.g = an7Var;
+                            if (an7Var != null) {
+                                this.f = an7Var.d;
+                            }
                         }
-                        break;
+                    }
+                }
+                an7Var = null;
+                this.g = an7Var;
+                if (an7Var != null) {
                 }
             }
-        });
-        addView(ktbVar);
-        ktb ktbVar2 = new ktb(context, 20);
-        this.c = ktbVar2;
-        ktbVar2.f(kh6.M0(2131752263, null), this.h, false);
-        ktbVar2.setPivotY(0.0f);
-        ktbVar2.setEnabled(chat.creator || ((tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.ban_users));
-        ktbVar2.setOnClickListener(new View.OnClickListener(this) { // from class: a26
-            public final /* synthetic */ d26 b;
+        } else {
+            ((kd3) ma4Var).l(this.e, false);
+        }
+        this.c = (byte) 0;
+        return 0;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                d26 d26Var = this.b;
-                byte b3 = 0;
-                switch (b2) {
-                    case 0:
-                        boolean z2 = d26Var.f;
-                        boolean z3 = !z2;
-                        if (d26Var.b(z3, new c26(d26Var, d26Var.h, z2, b3))) {
-                            d26Var.setJoinRequest(false);
-                            d26Var.setJoinToSend(z3);
-                            break;
+    @Override // la4
+    public final boolean c(ma4 ma4Var) {
+        String v;
+        o58 o58Var = this.a;
+        o58Var.K(2);
+        ((kd3) ma4Var).d(o58Var.a, 0, 2, false);
+        if (o58Var.H() == 65496) {
+            while (true) {
+                kd3 kd3Var = (kd3) ma4Var;
+                o58Var.K(2);
+                kd3Var.d(o58Var.a, 0, 2, false);
+                int H = o58Var.H();
+                this.d = H;
+                if (H == 65498) {
+                    break;
+                }
+                o58Var.K(2);
+                kd3Var.d(o58Var.a, 0, 2, false);
+                int H2 = o58Var.H() - 2;
+                if (H2 < 0) {
+                    break;
+                }
+                if (this.d != 65505) {
+                    kd3Var.a(H2, false);
+                } else {
+                    o58Var.K(H2);
+                    kd3Var.d(o58Var.a, 0, H2, false);
+                    if (Objects.equals(o58Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = o58Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(mrd.a[i] + "=\"1\"")) {
+                                return true;
+                            }
                         }
-                        break;
-                    default:
-                        boolean z4 = d26Var.h;
-                        boolean z5 = !z4;
-                        if (d26Var.a(z5, new b26(d26Var, z4, b3))) {
-                            d26Var.setJoinRequest(z5);
-                            break;
-                        }
-                        break;
+                    }
                 }
             }
-        });
-        addView(ktbVar2);
-        wtb wtbVar = new wtb(12, null, context);
-        this.d = wtbVar;
-        wtbVar.setText(kh6.M0(2131752257, null));
-        addView(wtbVar);
-        wtb wtbVar2 = new wtb(12, null, context);
-        this.e = wtbVar2;
-        wtbVar2.setText(kh6.M0(2131752262, null));
-        addView(wtbVar2);
-        boolean z2 = this.f;
-        this.s = z2 ? 1.0f : 0.0f;
-        ktbVar2.setVisibility(z2 ? (byte) 0 : (byte) 8);
-        d(this.s);
-    }
-
-    public abstract boolean a(boolean z, b26 b26Var);
-
-    public boolean b(boolean z, c26 c26Var) {
-        return true;
-    }
-
-    public final void c(boolean z) {
-        this.a.setVisibility(z ? 0 : 8);
-        this.b.setVisibility(z ? 0 : 8);
-        if (!z) {
-            this.f = true;
-            this.c.setVisibility(0);
-            d(1.0f);
         }
-        requestLayout();
+        return false;
     }
 
-    public final void d(float f) {
-        this.s = f;
-        ktb ktbVar = this.c;
-        ktbVar.setAlpha(f);
-        float f2 = 1.0f - f;
-        ktbVar.setTranslationY((-bm.M(16.0f)) * f2);
-        ktbVar.setScaleY(1.0f - (0.1f * f2));
-        int M = ktbVar.getMeasuredHeight() <= 0 ? bm.M(50.0f) : ktbVar.getMeasuredHeight();
-        wtb wtbVar = this.d;
-        wtbVar.setAlpha(f2);
-        float f3 = (-M) * f2;
-        wtbVar.setTranslationY(((-bm.M(4.0f)) * f) + f3);
-        wtb wtbVar2 = this.e;
-        wtbVar2.setAlpha(f);
-        wtbVar2.setTranslationY((bm.M(4.0f) * f2) + f3);
-        requestLayout();
-    }
-
-    public float getBottomInfoMargin() {
-        return (this.e.getAlpha() * r2.getHeight()) + (this.d.getAlpha() * r0.getHeight());
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        ktb ktbVar = this.b;
-        if (ktbVar.getVisibility() == 0) {
-            int i6 = i3 - i;
-            zk5 zk5Var = this.a;
-            int measuredHeight = zk5Var.getMeasuredHeight();
-            zk5Var.layout(0, 0, i6, measuredHeight);
-            i5 = ktbVar.getMeasuredHeight() + measuredHeight;
-            ktbVar.layout(0, measuredHeight, i6, i5);
-        } else {
-            i5 = 0;
+    @Override // la4
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            ln7 ln7Var = this.j;
+            ln7Var.getClass();
+            ln7Var.d(j, j2);
         }
-        int i7 = i3 - i;
-        ktb ktbVar2 = this.c;
-        int measuredHeight2 = ktbVar2.getMeasuredHeight() + i5;
-        ktbVar2.layout(0, i5, i7, measuredHeight2);
-        wtb wtbVar = this.d;
-        wtbVar.layout(0, measuredHeight2, i7, wtbVar.getMeasuredHeight() + measuredHeight2);
-        wtb wtbVar2 = this.e;
-        wtbVar2.layout(0, measuredHeight2, i7, wtbVar2.getMeasuredHeight() + measuredHeight2);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float measuredHeight;
-        zk5 zk5Var = this.a;
-        int i3 = this.w;
-        zk5Var.measure(i, i3);
-        ktb ktbVar = this.b;
-        ktbVar.measure(i, i3);
-        ktb ktbVar2 = this.c;
-        ktbVar2.measure(i, i3);
-        this.d.measure(i, i3);
-        this.e.measure(i, i3);
-        if (ktbVar.getVisibility() == 0) {
-            measuredHeight = (ktbVar2.getMeasuredHeight() * this.s) + ktbVar.getMeasuredHeight() + zk5Var.getMeasuredHeight();
-        } else {
-            measuredHeight = ktbVar2.getMeasuredHeight();
+    @Override // la4
+    public final List e() {
+        zt5 zt5Var = bu5.b;
+        return dh9.e;
+    }
+
+    @Override // la4
+    public final void f(na4 na4Var) {
+        this.b = na4Var;
+    }
+
+    public final void g() {
+        na4 na4Var = this.b;
+        na4Var.getClass();
+        na4Var.B();
+        this.b.Q0(new yd0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override // la4
+    public final void release() {
+        ln7 ln7Var = this.j;
+        if (ln7Var != null) {
+            ln7Var.getClass();
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (measuredHeight + bm.X1(this.s, r3.getMeasuredHeight(), r4.getMeasuredHeight())), TLObject.FLAG_30));
     }
 
-    public void setChat(TLRPC.Chat chat) {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
-        this.n = chat;
-        boolean z = true;
-        this.b.setEnabled(chat.creator || ((tL_chatAdminRights2 = chat.admin_rights) != null && tL_chatAdminRights2.ban_users));
-        TLRPC.Chat chat2 = this.n;
-        if (!chat2.creator && ((tL_chatAdminRights = chat2.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
-            z = false;
-        }
-        this.c.setEnabled(z);
-    }
-
-    public void setJoinRequest(boolean z) {
-        this.h = z;
-        this.c.setChecked(z);
-    }
-
-    public void setJoinToSend(boolean z) {
-        this.f = z;
-        ktb ktbVar = this.b;
-        ktbVar.setChecked(z);
-        ktbVar.setDivider(this.f);
-        boolean z2 = this.h;
-        ktb ktbVar2 = this.c;
-        ktbVar2.setChecked(z2);
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, this.f ? 1.0f : 0.0f);
-        this.r = ofFloat;
-        ofFloat.setDuration(200L);
-        this.r.setInterpolator(t63.f);
-        this.r.addUpdateListener(new gc4((Object) this, (byte) 28));
-        this.r.addListener(new cx4((Object) this, (byte) 15));
-        ktbVar2.setVisibility(0);
-        this.r.start();
+    @Override // la4
+    public final la4 a() {
+        return this;
     }
 }

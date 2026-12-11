@@ -1,23 +1,26 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public abstract class y0f {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
-            }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
+    public static boolean a(x76 x76Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(x76Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && x76Var == x76.h);
+    }
+
+    public static void b(x76 x76Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        x76[] values = x76.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            x76 x76Var2 = values[i];
+            packageManager.setComponentEnabledSetting(x76Var2.a(context), x76Var2 == x76Var ? 1 : 2, 1);
         }
     }
 }

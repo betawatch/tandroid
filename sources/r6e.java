@@ -1,17 +1,19 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class r6e {
-    public static final k6e a;
-    public static final k6e b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        k6e k6eVar = null;
-        try {
-            k6eVar = (k6e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = k6eVar;
-        b = new k6e();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class r6e implements IInterface {
+    public final IBinder a;
+
+    public r6e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

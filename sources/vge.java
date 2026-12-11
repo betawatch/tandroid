@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vge implements sy7 {
+public final class vge implements fy7 {
     public static final vge a = new vge();
-    public static final ce4 b = new ce4("logEventKey", k10.n(kwb.p(dwd.class, new xtd(1))));
-    public static final ce4 c = new ce4("eventCount", k10.n(kwb.p(dwd.class, new xtd(2))));
-    public static final ce4 d = new ce4("inferenceDurationStats", k10.n(kwb.p(dwd.class, new xtd(3))));
+    public static final be4 b = new be4("errorCode", j10.n(gwb.p(wvd.class, new rtd(1))));
+    public static final be4 c = new be4("isColdCall", j10.n(gwb.p(wvd.class, new rtd(2))));
+    public static final be4 d = new be4("imageInfo", j10.n(gwb.p(wvd.class, new rtd(3))));
+    public static final be4 e = new be4("subjectSegmenterOptions", j10.n(gwb.p(wvd.class, new rtd(4))));
 
-    @Override // x54
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        o6e o6eVar = (o6e) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, o6eVar.a);
-        ty7Var.a(c, o6eVar.b);
-        ty7Var.a(d, o6eVar.c);
+        x5e x5eVar = (x5e) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, x5eVar.a);
+        gy7Var.a(c, x5eVar.b);
+        gy7Var.a(d, null);
+        gy7Var.a(e, x5eVar.c);
     }
 }

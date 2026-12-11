@@ -1,48 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class emc extends dmc {
-    public l98[] a;
-    public String b;
-    public int c;
+public final class emc {
+    public final byte a;
+    public final byte b;
 
-    public emc(emc emcVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = emcVar.b;
-        this.a = x4f.e(emcVar.a);
+    public emc(int i) {
+        this.a = (byte) (i & ru7.A3);
+        this.b = (byte) (i & 31);
     }
 
-    public l98[] getPathData() {
-        return this.a;
-    }
-
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(l98[] l98VarArr) {
-        if (!x4f.a(this.a, l98VarArr)) {
-            this.a = x4f.e(l98VarArr);
-            return;
-        }
-        l98[] l98VarArr2 = this.a;
-        for (int i = 0; i < l98VarArr.length; i++) {
-            l98VarArr2[i].a = l98VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = l98VarArr[i].b;
-                if (i2 < fArr.length) {
-                    l98VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
-            }
-        }
-    }
-
-    public emc() {
-        this.a = null;
-        this.c = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public emc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

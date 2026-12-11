@@ -1,591 +1,510 @@
 // default package
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.util.Pair;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.Map;
+import android.view.animation.LinearInterpolator;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class raa extends wz0 {
-    public final l61 O1;
-    public final qaa P1;
-    public final bb5 Q1;
-    public final uaa R1;
-    public final Paint S1;
-    public final ArrayList T1;
-    public final ArrayList U1;
-    public final HashSet V1;
-    public final HashSet W1;
-    public final ArrayList X1;
-    public final ArrayList Y1;
-    public final HashMap Z1;
-    public final ArrayList a2;
-    public final ArrayList b2;
-    public final LinkedHashMap c2;
-    public final gn d2;
-    public String e2;
-    public laa f2;
-    public int g2;
-    public final TLRPC.Chat h2;
-    public byte i2;
-    public ho0 j2;
-    public int k2;
-    public ko0 l2;
-    public final va7 m2;
+public final class raa extends ViewGroup {
+    public final /* synthetic */ byte a = 1;
+    public AnimatorSet b;
+    public boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final /* synthetic */ ScrollView n;
 
-    public raa(e eVar, long j) {
-        super(eVar, false);
-        this.S1 = new Paint(1);
-        this.T1 = new ArrayList();
-        ArrayList arrayList = new ArrayList();
-        this.U1 = arrayList;
-        this.V1 = new HashSet();
-        this.W1 = new HashSet();
-        this.X1 = new ArrayList();
-        this.Y1 = new ArrayList();
-        this.Z1 = new HashMap();
-        this.a2 = new ArrayList();
-        this.b2 = new ArrayList();
-        this.c2 = new LinkedHashMap();
-        this.g2 = bm.M(134.0f);
-        this.m2 = new va7(this, (byte) 27);
-        this.s0 = 0;
-        this.h2 = xi7.s1(this.a).M0(Long.valueOf(-j));
-        ((ViewGroup) this.k1.getParent()).removeView(this.k1);
-        ViewGroup viewGroup = this.b;
-        t63 t63Var = t63.h;
-        this.d2 = new gn(viewGroup, 0L, 350L, t63Var);
-        uaa uaaVar = new uaa(getContext(), this.H0);
-        this.R1 = uaaVar;
-        uaaVar.setOnCloseClickListener(new maa(this, (byte) 7));
-        uaaVar.setText(E0());
-        uaaVar.setCloseImageVisible(true);
-        uaaVar.f.c(false, 0.0f);
-        qaa qaaVar = new qaa(this, getContext(), this.H0);
-        this.P1 = qaaVar;
-        int i = nwb.h5;
-        lxb.h(i, this.H0, qaaVar);
-        qaaVar.setOnSearchTextChange(new oaa(this, (byte) 0));
-        this.Q1 = new bb5(getContext(), this.H0);
-        e1();
-        ViewGroup viewGroup2 = this.b;
-        int i2 = this.s0;
-        viewGroup2.addView(uaaVar, k1f.f(-2.0f, -1, 55, i2, 0, i2, 0));
-        ViewGroup viewGroup3 = this.b;
-        int i3 = this.s0;
-        viewGroup3.addView(qaaVar, k1f.f(-2.0f, -1, 55, i3, 0, i3, 0));
-        ls0 ls0Var = new ls0(getContext(), this.H0, (hf9) null);
-        ls0Var.setClickable(true);
-        ls0Var.setOrientation(1);
-        ls0Var.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(10.0f));
-        lxb.h(i, this.H0, ls0Var);
-        l61 l61Var = new l61(this.H0, getContext(), true);
-        this.O1 = l61Var;
-        l61Var.setOnClickListener(new naa(this, (byte) 1));
-        ls0Var.addView(l61Var, k1f.r(-1, 48, 87));
-        ViewGroup viewGroup4 = this.b;
-        int i4 = this.s0;
-        viewGroup4.addView(ls0Var, k1f.f(-2.0f, -1, 87, i4, 0, i4, 0));
-        laa laaVar = this.f2;
-        hf9 hf9Var = this.j1;
-        laaVar.n = arrayList;
-        laaVar.f = hf9Var;
-        int i5 = this.s0;
-        hf9Var.setPadding(i5, 0, i5, bm.M(60.0f));
-        this.j1.j(new no7(this, (byte) 22));
-        this.j1.setOnItemClickListener(new qj9(this, (byte) 26));
-        je3 je3Var = new je3();
-        je3Var.n(350L);
-        je3Var.o(t63Var);
-        je3Var.C = false;
-        je3Var.m = false;
-        this.j1.setItemAnimator(je3Var);
-        this.j1.i(new js(this, (byte) 9));
-        d1(false, true);
-        V0(1, null, true);
-        V0(3, null, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public raa(saa saaVar, Context context) {
+        super(context);
+        this.n = saaVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    public static boolean W0(TLRPC.TL_help_country tL_help_country, String str) {
-        if (TextUtils.isEmpty(str)) {
-            return true;
-        }
-        if (!js8.A(tL_help_country)) {
-            return false;
-        }
-        String lowerCase = bm.L3(tL_help_country.default_name).toLowerCase();
-        if (lowerCase.startsWith(str) || op9.t(" ", str, lowerCase)) {
-            return true;
-        }
-        String lowerCase2 = bm.L3(tL_help_country.iso2).toLowerCase();
-        return lowerCase2.startsWith(str) || op9.t(" ", str, lowerCase2);
-    }
-
-    @Override // wz0
-    public final gf9 B0(hf9 hf9Var) {
-        laa laaVar = new laa(this.H0, getContext(), true);
-        this.f2 = laaVar;
-        return laaVar;
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        byte b = this.i2;
-        return b != 1 ? b != 2 ? b != 3 ? "" : kh6.M0(2131753274, null) : kh6.M0(2131753589, null) : kh6.M0(2131749453, null);
-    }
-
-    @Override // vy0
-    public final void F() {
-        super.F();
-        bm.r(this.m2);
-    }
-
-    @Override // wz0
-    public final void H0(Canvas canvas, int i) {
-        this.k2 = i;
-        float f = bm.m;
-        uaa uaaVar = this.R1;
-        uaaVar.setTranslationY(Math.max(i, (((uaaVar.getMeasuredHeight() - bm.m) - bm.M(40.0f)) / 2.0f) + f));
-        float translationY = uaaVar.getTranslationY() + uaaVar.getMeasuredHeight();
-        this.P1.setTranslationY(translationY);
-        this.j1.setTranslationY((r2.getMeasuredHeight() + uaaVar.getMeasuredHeight()) - bm.M(16.0f));
-        int w0 = nwb.w0(nwb.h5, this.H0);
-        Paint paint = this.S1;
-        paint.setColor(w0);
-        int max = Math.max(0, i);
-        boolean z = max < bm.m;
-        gn gnVar = this.d2;
-        int X1 = bm.X1(gnVar.d(z), max, 0);
-        RectF rectF = bm.P;
-        rectF.set(this.s0, X1, this.b.getWidth() - this.s0, bm.M(14.0f) + this.b.getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-    }
-
-    public final void T0() {
-        if (TextUtils.isEmpty(this.e2)) {
-            return;
-        }
-        this.e2 = null;
-        this.P1.setText("");
-        bm.r(this.m2);
-        ArrayList arrayList = this.X1;
+    public final void a() {
+        bib bibVar = (bib) this.n;
+        byte b = 1;
+        bibVar.I = true;
+        ArrayList arrayList = bibVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
         arrayList.clear();
-        arrayList.addAll(wo0.f(this.h2.id));
-        d1(false, false);
-        d1(true, true);
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((li5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        this.c = false;
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.b = animatorSet;
+        animatorSet.addListener(new aib(this, arrayList2, b));
+        ArrayList arrayList4 = this.f;
+        arrayList4.clear();
+        ArrayList arrayList5 = this.d;
+        arrayList5.clear();
+        this.e.clear();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            li5 li5Var = (li5) arrayList2.get(i2);
+            arrayList5.add(li5Var);
+            arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.SCALE_X, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.ALPHA, 1.0f, 0.0f));
+        }
+        requestLayout();
     }
 
-    public final /* synthetic */ void U0(boolean z, Pair pair) {
+    public final void b(boolean z) {
+        saa saaVar = (saa) this.n;
+        byte b = 1;
+        saaVar.I = true;
+        ArrayList arrayList = saaVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((li5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
         if (z) {
-            Map map = (Map) pair.first;
-            HashMap hashMap = this.Z1;
-            hashMap.putAll(map);
-            this.a2.addAll((Collection) pair.second);
-            Map.-EL.forEach(hashMap, new u03(this, (byte) 1));
+            this.c = false;
+            AnimatorSet animatorSet = new AnimatorSet();
+            this.b = animatorSet;
+            animatorSet.addListener(new qaa(this, arrayList2, b));
+            ArrayList arrayList4 = this.f;
+            arrayList4.clear();
+            ArrayList arrayList5 = this.d;
+            arrayList5.clear();
+            this.e.clear();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                li5 li5Var = (li5) arrayList2.get(i2);
+                arrayList5.add(li5Var);
+                arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.SCALE_X, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(li5Var, (Property<li5, Float>) View.ALPHA, 1.0f, 0.0f));
+            }
+        } else {
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                removeView((View) arrayList2.get(i3));
+            }
+            arrayList3.clear();
+            this.b = null;
+            this.c = false;
+            saaVar.b.setAllowDrawCursor(true);
         }
-        if (this.i2 == 3) {
-            d1(true, true);
-            Z0(true);
+        requestLayout();
+    }
+
+    public final void c() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.e;
+        int i = 0;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((View) arrayList.get(i2)).setScaleX(1.0f);
+                    ((View) arrayList.get(i2)).setScaleY(1.0f);
+                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                break;
+            default:
+                AnimatorSet animatorSet2 = this.b;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ((View) arrayList.get(i3)).setScaleX(1.0f);
+                    ((View) arrayList.get(i3)).setScaleY(1.0f);
+                    ((View) arrayList.get(i3)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                break;
         }
     }
 
-    public final void V0(int i, String str, boolean z) {
-        byte b = 2;
-        TLRPC.Chat chat = this.h2;
-        byte b2 = 1;
-        if (i == 1) {
-            long j = chat.id;
-            paa paaVar = new paa(this, z, (byte) 0);
-            xi7 s1 = xi7.s1(njc.t0);
-            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(njc.t0);
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-            tL_channels_getParticipants.channel = s1.h1(j);
-            TLRPC.ChannelParticipantsFilter tL_channelParticipantsRecent = str == null ? new TLRPC.TL_channelParticipantsRecent() : new TLRPC.TL_channelParticipantsSearch();
-            tL_channels_getParticipants.filter = tL_channelParticipantsRecent;
-            if (str == null) {
-                str = "";
-            }
-            tL_channelParticipantsRecent.q = str;
-            tL_channels_getParticipants.offset = 0;
-            tL_channels_getParticipants.limit = 50;
-            connectionsManager.sendRequest(tL_channels_getParticipants, new km(s1, paaVar, b));
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                }
+                break;
+            default:
+                int childCount2 = getChildCount();
+                for (int i6 = 0; i6 < childCount2; i6++) {
+                    View childAt2 = getChildAt(i6);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+                }
+                break;
         }
-        if (i != 2) {
-            if (i != 3) {
-                return;
-            }
-            paa paaVar2 = new paa(this, z, (byte) 1);
-            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(njc.t0);
-            TLRPC.TL_help_getCountriesList tL_help_getCountriesList = new TLRPC.TL_help_getCountriesList();
-            tL_help_getCountriesList.lang_code = kh6.D0().B != null ? kh6.D0().B.c() : Locale.getDefault().getCountry();
-            connectionsManager2.sendRequest(tL_help_getCountriesList, new tf(paaVar2, (byte) 4));
-            return;
-        }
-        long j2 = chat.id;
-        oaa oaaVar = new oaa(this, b2);
-        xi7 s12 = xi7.s1(njc.t0);
-        ConnectionsManager connectionsManager3 = ConnectionsManager.getInstance(njc.t0);
-        TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-        tL_contacts_search.q = str;
-        tL_contacts_search.limit = 50;
-        connectionsManager3.sendRequest(tL_contacts_search, new pe7((Object) s12, j2, (Object) oaaVar, (byte) 1));
-    }
-
-    @Override // vy0
-    public final void W(Configuration configuration) {
-        c1(false, true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void X0(int i, ArrayList arrayList) {
-        this.i2 = i;
-        this.e2 = null;
-        HashSet hashSet = this.W1;
-        hashSet.clear();
-        HashSet hashSet2 = this.V1;
-        hashSet2.clear();
-        ArrayList arrayList2 = this.X1;
-        arrayList2.clear();
-        LinkedHashMap linkedHashMap = this.c2;
-        linkedHashMap.clear();
-        if (i == 1) {
-            arrayList2.addAll(this.Y1);
-        } else if (i == 2) {
-            arrayList2.addAll(wo0.f(this.h2.id));
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                TLObject tLObject = (TLObject) obj;
-                long j = tLObject instanceof TLRPC.TL_inputPeerChat ? -((TLRPC.TL_inputPeerChat) tLObject).chat_id : 0L;
-                if (tLObject instanceof TLRPC.TL_inputPeerChannel) {
-                    j = -((TLRPC.TL_inputPeerChannel) tLObject).channel_id;
-                }
-                if (tLObject instanceof TLRPC.Chat) {
-                    j = -((TLRPC.Chat) tLObject).id;
-                }
-                if (tLObject instanceof TLRPC.User) {
-                    j = ((TLRPC.User) tLObject).id;
-                }
-                if (tLObject instanceof TLRPC.TL_help_country) {
-                    j = ((TLRPC.TL_help_country) tLObject).default_name.hashCode();
-                }
-                hashSet2.add(Long.valueOf(j));
-                linkedHashMap.put(Long.valueOf(j), tLObject);
-            }
-        }
-        hashSet.addAll(hashSet2);
-        qaa qaaVar = this.P1;
-        qaaVar.setText("");
-        qaaVar.d.b(false);
-        qaaVar.b(false, hashSet2, new maa(this, (byte) 5), this.b2);
-        e1();
-        d1(false, true);
-        this.R1.setText(E0());
-        b1(false);
-        Z0(false);
-    }
-
-    public final void Y0(boolean z) {
-        HashSet hashSet = this.V1;
-        if (hashSet.size() != 0 || z) {
-            byte b = this.i2;
-            LinkedHashMap linkedHashMap = this.c2;
-            if (b == 1) {
-                ArrayList arrayList = new ArrayList();
-                for (TLObject tLObject : linkedHashMap.values()) {
-                    if (tLObject instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) tLObject;
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(user);
+    /* JADX WARN: Removed duplicated region for block: B:118:0x033e  */
+    /* JADX WARN: Type inference failed for: r8v2 */
+    /* JADX WARN: Type inference failed for: r8v3, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r8v4 */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int E;
+        int i3;
+        ?? r8;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        char c;
+        int E2;
+        int i8;
+        int i9;
+        boolean z;
+        int i10;
+        int i11;
+        float f;
+        byte b = this.a;
+        ScrollView scrollView = this.n;
+        ArrayList arrayList = this.f;
+        ArrayList arrayList2 = this.h;
+        Property property = View.TRANSLATION_X;
+        Property property2 = View.TRANSLATION_Y;
+        switch (b) {
+            case 0:
+                saa saaVar = (saa) scrollView;
+                n7 n7Var = saaVar.b;
+                int childCount = getChildCount();
+                int size = View.MeasureSpec.getSize(i);
+                int M = size - am.M(28.0f);
+                int M2 = am.M(10.0f);
+                int M3 = am.M(10.0f);
+                int i12 = 0;
+                int i13 = 0;
+                int i14 = 0;
+                while (i12 < childCount) {
+                    View childAt = getChildAt(i12);
+                    int i15 = childCount;
+                    if (childAt instanceof li5) {
+                        i4 = i12;
+                        int i16 = i13;
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30));
+                        boolean contains = arrayList2.contains(childAt);
+                        if (contains || childAt.getMeasuredWidth() + i16 <= M) {
+                            i5 = i16;
+                        } else {
+                            M2 = gp9.w(4.0f, childAt.getMeasuredHeight(), M2);
+                            i5 = 0;
                         }
-                    }
-                }
-                ko0 ko0Var = this.l2;
-                if (ko0Var != null) {
-                    ko0Var.c.h1.E(0);
-                    ip0 ip0Var = ko0Var.a;
-                    ArrayList arrayList2 = ip0Var.U1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    if (arrayList.isEmpty()) {
-                        int i = xo0.w;
-                        ip0Var.Z1 = 0;
+                        if (childAt.getMeasuredWidth() + i14 > M) {
+                            M3 = gp9.w(4.0f, childAt.getMeasuredHeight(), M3);
+                            i14 = 0;
+                        }
+                        int M4 = am.M(14.0f) + i5;
+                        if (!this.c) {
+                            if (contains) {
+                                childAt.setTranslationX(am.M(14.0f) + i14);
+                                childAt.setTranslationY(M3);
+                            } else {
+                                if (arrayList2.isEmpty()) {
+                                    i6 = M;
+                                    childAt.setTranslationX(M4);
+                                    childAt.setTranslationY(M2);
+                                } else {
+                                    float f2 = M4;
+                                    i6 = M;
+                                    if (childAt.getTranslationX() != f2) {
+                                        i7 = 1;
+                                        c = 0;
+                                        arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, f2));
+                                    } else {
+                                        i7 = 1;
+                                        c = 0;
+                                    }
+                                    float f3 = M2;
+                                    if (childAt.getTranslationY() != f3) {
+                                        float[] fArr = new float[i7];
+                                        fArr[c] = f3;
+                                        arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, fArr));
+                                    }
+                                }
+                                if (!contains) {
+                                    i5 = gp9.w(6.0f, childAt.getMeasuredWidth(), i5);
+                                }
+                                i14 = gp9.w(6.0f, childAt.getMeasuredWidth(), i14);
+                                i13 = i5;
+                            }
+                        }
+                        i6 = M;
+                        if (!contains) {
+                        }
+                        i14 = gp9.w(6.0f, childAt.getMeasuredWidth(), i14);
+                        i13 = i5;
                     } else {
-                        int i2 = xo0.w;
-                        ip0Var.Z1 = 1;
+                        i6 = M;
+                        i4 = i12;
                     }
-                    ip0Var.e2 = 0;
-                    ip0Var.a1(false, true);
-                    ip0Var.Z0(true);
-                    ip0Var.R0();
-                    return;
+                    i12 = i4 + 1;
+                    childCount = i15;
+                    M = i6;
                 }
-                return;
-            }
-            if (b == 2) {
-                ArrayList arrayList3 = new ArrayList();
-                for (TLObject tLObject2 : linkedHashMap.values()) {
-                    if (tLObject2 instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                        if (hashSet.contains(Long.valueOf(-chat.id))) {
-                            arrayList3.add(chat);
+                int i17 = M;
+                int i18 = i13;
+                if (am.R1()) {
+                    E = am.M(376.0f) / 3;
+                } else {
+                    Point point = am.q;
+                    E = zr8.E(154.0f, Math.min(point.x, point.y), 3);
+                }
+                if (i17 - i18 < E) {
+                    M2 += am.M(36.0f);
+                    i3 = 0;
+                } else {
+                    i3 = i18;
+                }
+                if (i17 - i14 < E) {
+                    M3 += am.M(36.0f);
+                }
+                n7Var.measure(View.MeasureSpec.makeMeasureSpec(i17 - i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30));
+                n7Var.u(n7Var.getMeasuredWidth() > saaVar.c, true);
+                if (!this.c) {
+                    int M5 = am.M(38.0f) + M3;
+                    int M6 = am.M(16.0f) + i3;
+                    saaVar.J = M2;
+                    if (this.b != null) {
+                        int M7 = am.M(38.0f) + M2;
+                        float f4 = saaVar.K;
+                        float f5 = M7;
+                        if (f4 != f5) {
+                            r8 = 0;
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f5);
+                            ofFloat.addUpdateListener(new oaa(saaVar, 0 == true ? 1 : 0));
+                            arrayList.add(ofFloat);
+                        } else {
+                            r8 = 0;
+                        }
+                        float f6 = M6;
+                        if (n7Var.getTranslationX() != f6) {
+                            float[] fArr2 = new float[1];
+                            fArr2[r8] = f6;
+                            arrayList.add(ObjectAnimator.ofFloat(n7Var, (Property<n7, Float>) property, fArr2));
+                        }
+                        float translationY = n7Var.getTranslationY();
+                        float f7 = saaVar.J;
+                        if (translationY != f7) {
+                            float[] fArr3 = new float[1];
+                            fArr3[r8] = f7;
+                            arrayList.add(ObjectAnimator.ofFloat(n7Var, (Property<n7, Float>) property2, fArr3));
+                        }
+                        n7Var.setAllowDrawCursor(r8);
+                        this.b.playTogether(arrayList);
+                        this.b.setDuration(180L);
+                        this.b.setInterpolator(new LinearInterpolator());
+                        this.b.start();
+                        this.c = true;
+                    } else {
+                        saaVar.K = M5;
+                        n7Var.setTranslationX(M6);
+                        n7Var.setTranslationY(saaVar.J);
+                    }
+                } else if (this.b != null && !saaVar.I && arrayList2.isEmpty()) {
+                    n7Var.bringPointIntoView(n7Var.getSelectionStart());
+                }
+                setMeasuredDimension(size, (int) saaVar.K);
+                break;
+            default:
+                bib bibVar = (bib) scrollView;
+                qhb qhbVar = bibVar.h;
+                n7 n7Var2 = bibVar.b;
+                int childCount2 = getChildCount();
+                int size2 = View.MeasureSpec.getSize(i);
+                int M8 = size2 - am.M(14.0f);
+                int M9 = am.M(10.0f);
+                int M10 = am.M(10.0f);
+                int i19 = M9;
+                int i20 = 0;
+                int i21 = 0;
+                int i22 = 0;
+                while (i20 < childCount2) {
+                    View childAt2 = getChildAt(i20);
+                    qhb qhbVar2 = qhbVar;
+                    if (childAt2 instanceof li5) {
+                        i8 = childCount2;
+                        childAt2.measure(View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30));
+                        boolean contains2 = arrayList2.contains(childAt2);
+                        if (contains2 || childAt2.getMeasuredWidth() + i21 <= M8) {
+                            i9 = i21;
+                        } else {
+                            i19 = gp9.w(4.0f, childAt2.getMeasuredHeight(), i19);
+                            i9 = 0;
+                        }
+                        if (childAt2.getMeasuredWidth() + i22 > M8) {
+                            z = contains2;
+                            M10 = gp9.w(4.0f, childAt2.getMeasuredHeight(), M10);
+                            i10 = 0;
+                        } else {
+                            z = contains2;
+                            i10 = i22;
+                        }
+                        int M11 = am.M(7.0f) + i9;
+                        i11 = M8;
+                        if (!this.c) {
+                            if (z) {
+                                childAt2.setTranslationX(am.M(7.0f) + i10);
+                                childAt2.setTranslationY(M10);
+                            } else if (arrayList2.isEmpty()) {
+                                childAt2.setTranslationX(M11);
+                                childAt2.setTranslationY(i19);
+                            } else {
+                                float f8 = M11;
+                                if (childAt2.getTranslationX() != f8) {
+                                    arrayList.add(ObjectAnimator.ofFloat(childAt2, (Property<View, Float>) property, f8));
+                                }
+                                float f9 = i19;
+                                if (childAt2.getTranslationY() != f9) {
+                                    arrayList.add(ObjectAnimator.ofFloat(childAt2, (Property<View, Float>) property2, f9));
+                                }
+                            }
+                        }
+                        if (z) {
+                            f = 4.0f;
+                        } else {
+                            f = 4.0f;
+                            i9 = gp9.w(4.0f, childAt2.getMeasuredWidth(), i9);
+                        }
+                        i22 = gp9.w(f, childAt2.getMeasuredWidth(), i10);
+                        i21 = i9;
+                    } else {
+                        i8 = childCount2;
+                        i11 = M8;
+                    }
+                    i20++;
+                    qhbVar = qhbVar2;
+                    childCount2 = i8;
+                    M8 = i11;
+                }
+                qhb qhbVar3 = qhbVar;
+                int i23 = M8;
+                if (am.R1()) {
+                    E2 = am.M(394.0f) / 3;
+                } else {
+                    Point point2 = am.q;
+                    E2 = zr8.E(136.0f, Math.min(point2.x, point2.y), 3);
+                }
+                if (i23 - i21 < E2) {
+                    i19 += am.M(36.0f);
+                    i21 = 0;
+                }
+                if (i23 - i22 < E2) {
+                    M10 += am.M(36.0f);
+                }
+                n7Var2.measure(View.MeasureSpec.makeMeasureSpec(i23 - i21, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30));
+                n7Var2.u(n7Var2.getMeasuredWidth() > bibVar.c, true);
+                if (!this.c) {
+                    int M12 = am.M(38.0f) + M10;
+                    int M13 = am.M(16.0f) + i21;
+                    bibVar.J = i19;
+                    if (this.b != null) {
+                        int M14 = am.M(38.0f) + i19;
+                        bibVar.L = M14;
+                        float f10 = bibVar.K;
+                        float f11 = M14;
+                        if (f10 != f11) {
+                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f10, f11);
+                            ofFloat2.addUpdateListener(new oaa(bibVar, (byte) 29));
+                            arrayList.add(ofFloat2);
+                        }
+                        float f12 = M13;
+                        if (n7Var2.getTranslationX() != f12) {
+                            arrayList.add(ObjectAnimator.ofFloat(n7Var2, (Property<n7, Float>) property, f12));
+                        }
+                        float translationY2 = n7Var2.getTranslationY();
+                        float f13 = bibVar.J;
+                        if (translationY2 != f13) {
+                            arrayList.add(ObjectAnimator.ofFloat(n7Var2, (Property<n7, Float>) property2, f13));
+                        }
+                        n7Var2.setAllowDrawCursor(false);
+                        this.b.playTogether(arrayList);
+                        this.b.setDuration(180L);
+                        this.b.setInterpolator(new LinearInterpolator());
+                        this.b.start();
+                        this.c = true;
+                        if (qhbVar3 != null) {
+                            qhbVar3.run();
+                        }
+                    } else {
+                        bibVar.L = M12;
+                        bibVar.K = M12;
+                        n7Var2.setTranslationX(M13);
+                        n7Var2.setTranslationY(bibVar.J);
+                        if (qhbVar3 != null) {
+                            qhbVar3.run();
+                        }
+                        if (bibVar.M) {
+                            post(new lab((Object) this, (byte) 16));
+                            bibVar.M = false;
                         }
                     }
-                }
-                ko0 ko0Var2 = this.l2;
-                if (ko0Var2 != null) {
-                    lo0 lo0Var = ko0Var2.c;
-                    lo0Var.h1.E(0);
-                    ip0 ip0Var2 = ko0Var2.a;
-                    boolean z2 = !lo0Var.d;
-                    ArrayList arrayList4 = ip0Var2.T1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    ip0Var2.a1(z2, true);
-                    return;
-                }
-                return;
-            }
-            if (b == 3) {
-                ArrayList arrayList5 = new ArrayList();
-                ArrayList arrayList6 = this.b2;
-                int size = arrayList6.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj = arrayList6.get(i3);
-                    i3++;
-                    TLRPC.TL_help_country tL_help_country = (TLRPC.TL_help_country) obj;
-                    if (hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()))) {
-                        arrayList5.add(tL_help_country);
+                } else if (this.b != null) {
+                    if (!bibVar.I && arrayList2.isEmpty()) {
+                        n7Var2.bringPointIntoView(n7Var2.getSelectionStart());
+                    }
+                    if (bibVar.M) {
+                        bibVar.fullScroll(ru7.N1);
+                        bibVar.M = false;
                     }
                 }
-                ko0 ko0Var3 = this.l2;
-                if (ko0Var3 != null) {
-                    ko0Var3.c.h1.E(0);
-                    ip0 ip0Var3 = ko0Var3.a;
-                    ArrayList arrayList7 = ip0Var3.V1;
-                    arrayList7.clear();
-                    arrayList7.addAll(arrayList5);
-                    ip0Var3.a1(false, true);
-                }
-            }
+                setMeasuredDimension(size2, (int) bibVar.K);
+                break;
         }
     }
 
-    public final void Z0(boolean z) {
-        hf9 hf9Var = this.j1;
-        if (!z) {
-            hf9Var.z0(0);
-            return;
-        }
-        ta6 ta6Var = new ta6(getContext(), 2, 0.6f);
-        ta6Var.a = 1;
-        ta6Var.p = bm.M(38.0f);
-        hf9Var.getLayoutManager().v0(ta6Var);
-    }
-
-    public final void a1() {
-        byte b = this.i2;
-        String G = b != 1 ? b != 2 ? b != 3 ? "" : kh6.G((int) wo0.i(), "BoostingSelectUpToWarningCountriesPlural", new Object[0]) : kh6.G((int) wo0.g(), "BoostingSelectUpToWarningChannelsGroupsPlural", new Object[0]) : kh6.M0(2131753258, null);
-        ko0 ko0Var = this.l2;
-        if (ko0Var != null) {
-            new m41(ko0Var.c.c, ko0Var.b).Q(R.raw.chats_infotip, 36, G).k(true);
-        }
-    }
-
-    public final void b1(boolean z) {
-        l61 l61Var = this.O1;
-        l61Var.setShowZero(false);
-        byte b = this.i2;
-        l61Var.i(b != 1 ? (b == 2 || b == 3) ? kh6.M0(2131745610, null) : "" : kh6.M0(2131753275, null), z, true);
-        HashSet hashSet = this.V1;
-        l61Var.c(hashSet.size(), z);
-        l61Var.setEnabled(hashSet.size() > 0);
-    }
-
-    public final void c1(boolean z, boolean z2) {
-        int i;
-        laa laaVar;
-        ArrayList arrayList = this.T1;
-        arrayList.clear();
-        ArrayList arrayList2 = this.U1;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        if (this.i2 == 1) {
-            String M0 = kh6.M0(2131749307, null);
-            kaa kaaVar = new kaa(9, false);
-            kaaVar.h = (byte) 1;
-            kaaVar.i = R.drawable.menu_random;
-            kaaVar.f = M0;
-            arrayList2.add(kaaVar);
-        }
-        kaa kaaVar2 = new kaa(10, false);
-        bb5 bb5Var = this.Q1;
-        kaaVar2.p = bb5Var;
-        arrayList2.add(kaaVar2);
-        byte b = this.i2;
-        HashSet hashSet = this.V1;
-        if (b == 3) {
-            ArrayList arrayList3 = this.a2;
-            int size = arrayList3.size();
-            i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                String str = (String) obj;
-                ArrayList arrayList4 = new ArrayList();
-                for (TLRPC.TL_help_country tL_help_country : (List) this.Z1.get(str)) {
-                    if (TextUtils.isEmpty(this.e2) || W0(tL_help_country, bm.L3(this.e2).toLowerCase())) {
-                        i += bm.M(44.0f);
-                        boolean contains = hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()));
-                        kaa kaaVar3 = new kaa(6, true);
-                        kaaVar3.e = tL_help_country;
-                        kaaVar3.j = contains;
-                        arrayList4.add(kaaVar3);
-                        arrayList3 = arrayList3;
-                    }
-                }
-                ArrayList arrayList5 = arrayList3;
-                if (!arrayList4.isEmpty()) {
-                    int M = bm.M(32.0f) + i;
-                    String upperCase = str.toUpperCase();
-                    kaa kaaVar4 = new kaa(7, false);
-                    kaaVar4.f = upperCase;
-                    arrayList2.add(kaaVar4);
-                    arrayList2.addAll(arrayList4);
-                    i = M;
-                }
-                arrayList3 = arrayList5;
-            }
-        } else {
-            i = 0;
-        }
-        ArrayList arrayList6 = this.X1;
-        int size2 = arrayList6.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList6.get(i3);
-            i3++;
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-            i += bm.M(56.0f);
-            boolean contains2 = hashSet.contains(Long.valueOf(gi3.m(inputPeer)));
-            kaa kaaVar5 = new kaa(3, true);
-            kaaVar5.d = inputPeer;
-            kaaVar5.c = null;
-            kaaVar5.j = contains2;
-            arrayList2.add(kaaVar5);
-        }
-        if (arrayList2.isEmpty()) {
-            arrayList2.add(new kaa(5, false));
-            i += bm.M(150.0f);
-        }
-        byte b2 = 0;
-        int max = Math.max(0, ((int) (bm.q.y * 0.6f)) - i);
-        kaa kaaVar6 = new kaa(-1, false);
-        kaaVar6.k = max;
-        arrayList2.add(kaaVar6);
-        if (hashSet.size() > 0 && this.i2 != 3) {
-            bb5Var.a(kh6.M0(2131743218, null), new naa(this, b2));
-        } else if (z) {
-            bb5Var.setRightText(null);
-        } else {
-            mj mjVar = bb5Var.b;
-            mjVar.c(null, false, true);
-            mjVar.setOnClickListener(null);
-            mjVar.setVisibility(0);
-        }
-        if (!z2 || (laaVar = this.f2) == null) {
-            return;
-        }
-        if (z) {
-            laaVar.E(arrayList, arrayList2);
-        } else {
-            laaVar.f();
-        }
-    }
-
-    public final void d1(boolean z, boolean z2) {
-        c1(z, z2);
-        int i = 0;
-        while (true) {
-            hf9 hf9Var = this.j1;
-            if (i >= hf9Var.getChildCount()) {
-                b1(z);
-                return;
-            }
-            View childAt = hf9Var.getChildAt(i);
-            if (childAt instanceof cba) {
-                int S = RecyclerView.S(childAt) - 1;
-                if (S >= 0) {
-                    ArrayList arrayList = this.U1;
-                    if (S < arrayList.size()) {
-                        kaa kaaVar = (kaa) arrayList.get(S);
-                        cba cbaVar = (cba) childAt;
-                        cbaVar.c(kaaVar.j, z);
-                        cbaVar.i(z, 1.0f);
-                    }
-                }
-                i++;
-            }
-            if (childAt instanceof taa) {
-                ((taa) childAt).c(this.V1.contains(Long.valueOf(r0.getCountry().default_name.hashCode())), true);
-            }
-            i++;
-        }
-    }
-
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, ih0
-    public final void dismiss() {
-        ho0 ho0Var = this.j2;
-        if (ho0Var != null) {
-            ho0Var.run();
-        }
-    }
-
-    public final void e1() {
-        String H;
-        byte b = this.i2;
-        bb5 bb5Var = this.Q1;
-        if (b == 1) {
-            TLRPC.Chat chat = this.h2;
-            H = kh6.H(',', we2.V(chat) ? "Subscribers" : "Members", Math.max(0, this.f2.F(chat) - 1));
-            bb5Var.setLayerHeight(32);
-        } else if (b == 2) {
-            H = kh6.G((int) wo0.g(), "BoostingSelectUpToGroupChannelPlural", new Object[0]);
-            bb5Var.setLayerHeight(32);
-        } else if (b != 3) {
-            H = "";
-        } else {
-            H = kh6.G((int) wo0.i(), "BoostingSelectUpToCountriesPlural", new Object[0]);
-            bb5Var.setLayerHeight(1);
-        }
-        bb5Var.setText(H);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public raa(bib bibVar, Context context) {
+        super(context);
+        this.n = bibVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 }

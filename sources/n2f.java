@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class n2f {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(gp9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+        }
     }
 }

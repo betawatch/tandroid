@@ -1,66 +1,30 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class qh2 implements th2 {
-    public final /* synthetic */ ai2 a;
+public final class qh2 implements yh5 {
+    public final /* synthetic */ ei5 a;
+    public final /* synthetic */ zh2 b;
 
-    public qh2(ai2 ai2Var) {
-        this.a = ai2Var;
+    public qh2(zh2 zh2Var, ei5 ei5Var) {
+        this.b = zh2Var;
+        this.a = ei5Var;
     }
 
-    @Override // th2
-    public final void a(TLRPC.User user) {
-        this.a.w0(user);
+    @Override // yh5
+    public final void g(TLRPC.User user) {
+        this.b.y0(user.id, null, null, null, "", true, 0, false);
     }
 
-    @Override // th2
-    public final void b(long j) {
-        ai2 ai2Var = this.a;
-        xi7 messagesController = ai2Var.getMessagesController();
-        ArrayList arrayList = ai2Var.F;
-        wn6 wn6Var = ai2Var.K;
-        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
-        if (X1 != null) {
-            bm.g3(new dc2(this, X1, (byte) 16), 200L);
+    @Override // yh5
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
-        if (wn6Var.f(j) == null) {
-            uh2 A0 = ai2Var.A0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = X1.id;
-            tL_channelParticipantAdmin.date = ai2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = njc.h(ai2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            wn6Var.k(X1.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new wa((byte) 26));
-            ai2Var.D0(A0);
-        }
-    }
-
-    @Override // th2
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            ai2 ai2Var = this.a;
-            wn6 wn6Var = ai2Var.K;
-            ArrayList arrayList = ai2Var.F;
-            if (wn6Var.f(j) == null) {
-                uh2 A0 = ai2Var.A0();
-                arrayList.add(tLObject);
-                ai2Var.K.k(j, tLObject);
-                Collections.sort(arrayList, new wa((byte) 26));
-                ai2Var.D0(A0);
-            }
-        }
-    }
-
-    @Override // th2
-    public final void d(long j) {
+        zh2 zh2Var = this.b;
+        zh2Var.getMessagesController().l(zh2Var.n, zh2Var, arrayList, i, new cx(this, (byte) 6), new j62((byte) 1), null);
     }
 }

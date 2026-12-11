@@ -1,34 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class o0e {
-    public static final int a(qt qtVar, Object obj, int i) {
-        int i2 = qtVar.c;
-        if (i2 == 0) {
-            return -1;
+public final class o0e extends cwd {
+    public final transient Object s;
+
+    public o0e(Object obj) {
+        super((byte) 4);
+        this.s = obj;
+    }
+
+    @Override // cwd
+    public final nvd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            ttd ttdVar = nvd.n;
+            if (objArr[i] == null) {
+                t8d.i(gp9.k(i, "at index "));
+                return null;
+            }
         }
-        try {
-            int a = at3.a(i2, i, qtVar.a);
-            if (a < 0 || hx5.a(obj, qtVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && qtVar.a[i3] == i) {
-                if (hx5.a(obj, qtVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && qtVar.a[i4] == i; i4--) {
-                if (hx5.a(obj, qtVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            vg.b();
-            return 0;
-        }
+        return nvd.A(1, objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // cwd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new wxd(this.s);
+    }
+
+    @Override // zcd
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return ah4.y("[", this.s.toString(), "]");
+    }
+
+    @Override // zcd
+    public final bic u() {
+        return new wxd(this.s);
     }
 }

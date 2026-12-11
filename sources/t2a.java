@@ -1,27 +1,29 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class t2a {
-    public static final t2a a;
     public static final t2a b;
-    public static final /* synthetic */ t2a[] c;
+    public final nu5 a;
 
     static {
-        t2a t2aVar = new t2a("LINE", 0);
-        a = t2aVar;
-        t2a t2aVar2 = new t2a("TAB", 1);
-        b = t2aVar2;
-        c = new t2a[]{t2aVar, t2aVar2};
+        fu8 fu8Var = new fu8((byte) 11);
+        fu8Var.b = nu5.p(2, 1, 5);
+        b = new t2a(fu8Var);
     }
 
-    public static t2a valueOf(String str) {
-        return (t2a) Enum.valueOf(t2a.class, str);
+    public t2a(fu8 fu8Var) {
+        this.a = (nu5) fu8Var.b;
     }
 
-    public static t2a[] values() {
-        return (t2a[]) c.clone();
+    public final boolean equals(Object obj) {
+        return (obj instanceof t2a) && this.a.equals(((t2a) obj).a);
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

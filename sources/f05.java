@@ -9,7 +9,7 @@ import android.graphics.Shader;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class f05 extends View {
     public final Paint a;
@@ -36,6 +36,6 @@ public final class f05 extends View {
         float height = getHeight();
         RectF rectF = this.b;
         rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
     }
 }

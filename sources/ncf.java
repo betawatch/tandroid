@@ -1,21 +1,25 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class ncf {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            ssa.u(window);
-        } else if (i >= 30) {
-            ssa.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            lf4.g(e, true);
+            return true;
         }
+    }
+
+    public static boolean b() {
+        return !TextUtils.isEmpty(am.m1("ro.miui.ui.version.name"));
     }
 }

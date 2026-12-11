@@ -1,58 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fe implements gz7, bta {
+public final class fe extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ ie b;
 
-    public /* synthetic */ fe(FrameLayout frameLayout, byte b) {
+    public /* synthetic */ fe(ie ieVar, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = ieVar;
     }
 
-    @Override // bta
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        FrameLayout frameLayout = this.b;
+        ie ieVar = this.b;
         switch (b) {
-            case 1:
-                hf9 hf9Var = (hf9) recyclerView;
-                dm0.a(hf9Var, canvas, rectF, hf9Var, frameLayout);
+            case 0:
+                DialogInterface.OnShowListener onShowListener = ieVar.q1;
+                if (onShowListener != null) {
+                    onShowListener.onShow(ieVar);
+                    break;
+                }
                 break;
             default:
-                hf9 hf9Var2 = (hf9) recyclerView;
-                dm0.a(hf9Var2, canvas, rectF, hf9Var2, frameLayout);
+                ieVar.u().removeView(ieVar.n1);
+                DialogInterface.OnDismissListener onDismissListener = ieVar.r1;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(ieVar);
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        pbd pbdVar = sbdVar.a;
-        if (i >= 30) {
-            yv5 f = pbdVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
-        } else {
-            rect.set(pbdVar.i().a, pbdVar.i().b, pbdVar.i().c, pbdVar.i().d);
-        }
-        int i2 = rect.left;
-        int i3 = rect.top;
-        int i4 = rect.right;
-        int i5 = rect.bottom + bm.n;
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(i2, i3, i4, i5);
-        frameLayout.requestLayout();
-        return sbdVar;
     }
 }

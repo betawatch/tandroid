@@ -1,20 +1,15 @@
 // default package
 
-import android.util.FloatProperty;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class qi8 extends FloatProperty {
-    public qi8() {
-        super("progress");
+public final class qi8 extends nk8 {
+    @Override // nk8, uk8
+    public final boolean Q() {
+        return true;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        return Float.valueOf(((jl8) obj).a);
-    }
-
-    public final void setValue(Object obj, float f) {
-        ((jl8) obj).b(f);
+    @Override // nk8, uk8
+    public final boolean y() {
+        return false;
     }
 }

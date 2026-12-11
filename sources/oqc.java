@@ -1,27 +1,141 @@
 // default package
 
-import android.graphics.Outline;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class oqc extends ViewOutlineProvider {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ float b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class oqc extends crc {
+    public boolean W;
+    private final Path a0;
+    public final /* synthetic */ pqc b0;
 
-    public oqc(int i, float f) {
-        this.a = i;
-        this.b = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oqc(pqc pqcVar, Context context) {
+        super(context, null);
+        this.b0 = pqcVar;
+        this.a0 = new Path();
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        int height = view.getHeight() - i;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, height, f);
+    @Override // crc
+    public final boolean d(MotionEvent motionEvent) {
+        Object d0 = ((bp6) this.b0).d0();
+        if (d0 instanceof ap6) {
+            return ((ap6) d0).X(motionEvent, false);
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            this.a0.rewind();
+            float O = am.O(24.0f);
+            RectF rectF = am.P;
+            rectF.set(0.0f, am.m, getWidth(), getHeight());
+            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.a0);
+        }
+        super.dispatchDraw(canvas);
+        if (this.W) {
+            canvas.restore();
+        }
+    }
+
+    @Override // crc
+    public final boolean g(MotionEvent motionEvent) {
+        Object d0 = ((bp6) this.b0).d0();
+        if (d0 instanceof ap6) {
+            return ((ap6) d0).X(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override // crc
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override // crc
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // crc
+    public final void q(View view, View view2, int i, int i2) {
+        this.b0.a0();
+    }
+
+    @Override // crc
+    public final void s() {
+        am3 am3Var;
+        pqc pqcVar = this.b0;
+        bp6 bp6Var = (bp6) pqcVar;
+        if (bp6Var.J != null) {
+            bp6Var.v0(bp6Var.c.getCurrentPosition(), true);
+            bp6Var.w0(false, 0.0f);
+        }
+        bp6Var.e0();
+        oqc oqcVar = bp6Var.c;
+        if (oqcVar != null) {
+            int currentPosition = oqcVar.getCurrentPosition();
+            bp6Var.j0(true);
+            if (currentPosition != 3) {
+                bp6Var.c0(3);
+            }
+            Integer num = bp6Var.M;
+            if (num != null && currentPosition == bp6Var.w && (am3Var = bp6Var.N) != null) {
+                am3Var.R4(num.intValue());
+                bp6Var.M = null;
+            }
+        }
+        if (bp6Var.y) {
+            bp6Var.y = false;
+            am.f3(new wo6(bp6Var, (byte) 7));
+        }
+        pqcVar.a0();
+    }
+
+    @Override // android.view.View
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.W == z) {
+            return;
+        }
+        this.W = z;
+        invalidate();
+    }
+
+    @Override // crc
+    public final void u(boolean z) {
+        pqc pqcVar = this.b0;
+        bp6 bp6Var = (bp6) pqcVar;
+        boolean z2 = !z;
+        if (bp6Var.J != null) {
+            float positionAnimated = bp6Var.c.getPositionAnimated();
+            bp6Var.w0(z2, positionAnimated);
+            if (!z) {
+                bp6Var.v0(Math.round(positionAnimated), true);
+            }
+        }
+        bp6Var.k0();
+        bp6Var.e0();
+        bp6Var.b.invalidate();
+        pqcVar.a0();
+        pqcVar.checkSystemBarColors();
     }
 }

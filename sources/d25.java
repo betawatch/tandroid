@@ -24,12 +24,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class d25 extends wz0 implements zu7 {
+public final class d25 extends wz0 implements nu7 {
     public static d25 o2;
     public final boolean O1;
-    public final wk0 P1;
+    public final xk0 P1;
     public final z15 Q1;
     public final b25 R1;
     public zo2 S1;
@@ -44,19 +44,19 @@ public final class d25 extends wz0 implements zu7 {
     public final ArrayList b2;
     public final ArrayList c2;
     public final ArrayList d2;
-    public bic e2;
+    public rhc e2;
     public final boolean f2;
     public String g2;
     public int h2;
     public boolean i2;
     public int j2;
     public int k2;
-    public final xta l2;
+    public final qta l2;
     public final e45 m2;
     public final s15 n2;
 
-    public d25(Context context, int i, boolean z, wk0 wk0Var, z15 z15Var, b25 b25Var, iwb iwbVar) {
-        super(context, null, true, false, iwbVar);
+    public d25(Context context, int i, boolean z, xk0 xk0Var, z15 z15Var, b25 b25Var, ewb ewbVar) {
+        super(context, null, true, false, ewbVar);
         boolean z2;
         boolean z3;
         LinkedHashMap linkedHashMap = new LinkedHashMap();
@@ -76,80 +76,80 @@ public final class d25 extends wz0 implements zu7 {
         this.n2 = new s15(this, (byte) 0);
         this.a = i;
         this.O1 = z;
-        this.P1 = z15Var != null ? null : wk0Var;
+        this.P1 = z15Var != null ? null : xk0Var;
         this.Q1 = z15Var;
         this.R1 = b25Var;
         this.q1 = 0.35f;
-        int i2 = nwb.a7;
+        int i2 = jwb.a7;
         p0(i2);
-        I(i2);
-        bm.E2(this.k1);
+        H(i2);
+        am.E2(this.k1);
         this.r1 = false;
-        nh0 nh0Var = new nh0(this.V0, new nw3(this, (byte) 29));
-        hf9 hf9Var = this.j1;
+        oh0 oh0Var = new oh0(this.V0, new lw3(this, (byte) 29));
+        ye9 ye9Var = this.j1;
         int i3 = this.s0;
-        hf9Var.setPadding(i3, 0, i3, 0);
+        ye9Var.setPadding(i3, 0, i3, 0);
         this.j1.y1();
-        je3 je3Var = new je3();
-        je3Var.m = false;
-        je3Var.C = false;
-        je3Var.o(t63.h);
-        je3Var.n(350L);
-        this.j1.setItemAnimator(je3Var);
-        this.j1.setOnScrollListener(new qq2(this, (byte) 15));
-        this.j1.addOnLayoutChangeListener(new bm1(this, (byte) 4));
+        he3 he3Var = new he3();
+        he3Var.m = false;
+        he3Var.C = false;
+        he3Var.o(r63.h);
+        he3Var.n(350L);
+        this.j1.setItemAnimator(he3Var);
+        this.j1.setOnScrollListener(new pq2(this, (byte) 15));
+        this.j1.addOnLayoutChangeListener(new yl1(this, (byte) 4));
         this.j1.setOnItemClickListener(new hs((Object) this, (Object) b25Var, (Object) z15Var, (byte) 1));
-        xta xtaVar = new xta(context, iwbVar);
-        this.l2 = xtaVar;
-        xtaVar.setBackButtonImage(R.drawable.ic_ab_back);
-        xtaVar.setTitle(E0());
+        qta qtaVar = new qta(context, ewbVar);
+        this.l2 = qtaVar;
+        qtaVar.setBackButtonImage(R.drawable.ic_ab_back);
+        qtaVar.setTitle(E0());
         if (z15Var != null) {
-            xtaVar.setSubtitle(null);
+            qtaVar.setSubtitle(null);
         }
-        xtaVar.setActionBarMenuOnItemClick(new op2(this, (byte) 19));
-        eua a = xtaVar.E().a(2, R.drawable.outline_header_search);
-        a.setContentDescription(kh6.M0(2131745500, null));
+        qtaVar.setActionBarMenuOnItemClick(new ii2(this, (byte) 20));
+        xta a = qtaVar.D().a(2, R.drawable.outline_header_search);
+        a.setContentDescription(jh6.M0(2131745492, null));
         a.N();
-        a.E0 = new z20(this, (byte) 11);
-        xtaVar.setSearchFieldHint(kh6.M0(2131745500, null));
-        nh0Var.j((FrameLayout) this.b, this.j1, xtaVar, iwbVar);
+        a.E0 = new y20(this, (byte) 11);
+        qtaVar.setSearchFieldHint(jh6.M0(2131745492, null));
+        oh0Var.j((FrameLayout) this.b, this.j1, qtaVar, ewbVar);
         int i4 = this.s0;
-        bm.y3(xtaVar, i4, 0, i4, 0);
-        e45 b = nh0Var.b(xtaVar);
+        am.y3(qtaVar, i4, 0, i4, 0);
+        e45 b = oh0Var.b(qtaVar);
         this.m2 = b;
-        xtaVar.setBackground(b);
+        qtaVar.setBackground(b);
         this.V0.i(this.b);
         if (z15Var != null) {
-            int M = bm.M(72.0f);
-            hf9 hf9Var2 = this.j1;
+            int M = am.M(72.0f);
+            ye9 ye9Var2 = this.j1;
             int i5 = this.s0;
-            hf9Var2.setPadding(i5, 0, i5, M);
+            ye9Var2.setPadding(i5, 0, i5, M);
             this.j1.setClipToPadding(false);
-            t02 t02Var = new t02(context);
-            t02Var.setupColorKey(i2);
-            t02Var.setFadeZoneBottom(M);
-            t02Var.setFadeHeightBottom(bm.M(24.0f));
+            q02 q02Var = new q02(context);
+            q02Var.setupColorKey(i2);
+            q02Var.setFadeZoneBottom(M);
+            q02Var.setFadeHeightBottom(am.M(24.0f));
             ViewGroup viewGroup = this.b;
             int i6 = this.s0;
-            viewGroup.addView(t02Var, k1f.f(72.0f, -1, 80, i6, 0, i6, 0));
-            l61 i7 = kwb.i(24, iwbVar, context, true);
+            viewGroup.addView(q02Var, b1f.f(72.0f, -1, 80, i6, 0, i6, 0));
+            l61 i7 = gwb.i(24, ewbVar, context, true);
             this.W1 = i7;
             i7.setShowZero(false);
             i7.i(z15Var.b, false, true);
-            i7.setOnClickListener(new kh3(this, (byte) 27));
-            this.b.addView(i7, k1f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
+            i7.setOnClickListener(new jh3(this, (byte) 27));
+            this.b.addView(i7, b1f.f(48.0f, -1, 80, am.M(12.0f) + this.s0, 0, am.M(12.0f) + this.s0, am.M(12.0f)));
             i7.c(linkedHashMap.size(), false);
             i7.setEnabled(!linkedHashMap.isEmpty());
         }
-        arrayList.addAll(sx2.r(i).f0);
-        hashMap.putAll(sx2.r(i).h0);
-        arrayList2.addAll(sx2.r(i).i0);
-        arrayList3.addAll(dy6.d0(i).j1);
+        arrayList.addAll(px2.r(i).f0);
+        hashMap.putAll(px2.r(i).h0);
+        arrayList2.addAll(px2.r(i).i0);
+        arrayList3.addAll(rx6.d0(i).j1);
         if (!z && z15Var == null && b25Var == null) {
             z2 = true;
-            wo0.l(i, null, new t15(this, 1 == true ? 1 : 0));
+            xo0.l(i, null, new t15(this, 1 == true ? 1 : 0));
             z3 = false;
-            s5b.v(i, false).U();
+            o5b.v(i, false).U();
         } else {
             z2 = true;
             z3 = false;
@@ -180,7 +180,7 @@ public final class d25 extends wz0 implements zu7 {
         return false;
     }
 
-    public static d25 Z0(e eVar, boolean z, wk0 wk0Var, z15 z15Var) {
+    public static d25 Z0(e eVar, boolean z, xk0 xk0Var, z15 z15Var) {
         if (eVar == null || eVar.getContext() == null) {
             return null;
         }
@@ -188,8 +188,8 @@ public final class d25 extends wz0 implements zu7 {
         if (d25Var != null) {
             return d25Var;
         }
-        d25 d25Var2 = new d25(eVar.getContext(), eVar.getCurrentAccount(), z, wk0Var, z15Var, null, eVar.getResourceProvider());
-        if (!bm.R1() && !bm.v1(eVar)) {
+        d25 d25Var2 = new d25(eVar.getContext(), eVar.getCurrentAccount(), z, xk0Var, z15Var, null, eVar.getResourceProvider());
+        if (!am.R1() && !am.v1(eVar)) {
             d25Var2.U(eVar);
         }
         eVar.showDialog(d25Var2);
@@ -197,35 +197,46 @@ public final class d25 extends wz0 implements zu7 {
         return d25Var2;
     }
 
-    public static d25 a1(boolean z, wk0 wk0Var) {
-        return Z0(LaunchActivity.Q(), z, wk0Var, null);
+    public static d25 a1(boolean z, xk0 xk0Var) {
+        return Z0(LaunchActivity.Q(), z, xk0Var, null);
     }
 
-    public static void b1(wk0 wk0Var) {
-        a1(true, wk0Var);
+    public static void b1(xk0 xk0Var) {
+        a1(true, xk0Var);
     }
 
     public static int d1(String str, ArrayList arrayList) {
         int i;
         if (arrayList.size() > 1) {
-            arrayList.add(sgc.D(null));
-            i = bm.M(12.0f);
+            arrayList.add(ggc.D(null));
+            i = am.M(12.0f);
         } else {
             i = 0;
         }
         if (str == null) {
             return i;
         }
-        arrayList.add(sgc.v(str));
-        return bm.M(40.0f) + i;
+        arrayList.add(ggc.v(str));
+        return am.M(40.0f) + i;
     }
 
     @Override // wz0
-    public final gf9 B0(hf9 hf9Var) {
-        bic bicVar = new bic(hf9Var, getContext(), this.a, 0, false, new sx4((Object) this, (byte) 2), this.H0);
-        this.e2 = bicVar;
-        bicVar.r = false;
-        return bicVar;
+    public final xe9 B0(ye9 ye9Var) {
+        rhc rhcVar = new rhc(ye9Var, getContext(), this.a, 0, false, new qx4((Object) this, (byte) 2), this.H0);
+        this.e2 = rhcVar;
+        rhcVar.r = false;
+        return rhcVar;
+    }
+
+    @Override // vy0
+    public final void E() {
+        super.E();
+        o2 = null;
+        am.r(this.n2);
+        if (this.h2 > 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.h2, true);
+        }
+        this.h2 = -1;
     }
 
     @Override // wz0
@@ -238,18 +249,7 @@ public final class d25 extends wz0 implements zu7 {
         if (b25Var != null) {
             return b25Var.a;
         }
-        return kh6.M0(this.O1 ? 2131749362 : 2131749356, null);
-    }
-
-    @Override // vy0
-    public final void F() {
-        super.F();
-        o2 = null;
-        bm.r(this.n2);
-        if (this.h2 > 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.h2, true);
-        }
-        this.h2 = -1;
+        return jh6.M0(this.O1 ? 2131749354 : 2131749348, null);
     }
 
     @Override // wz0
@@ -271,17 +271,17 @@ public final class d25 extends wz0 implements zu7 {
     }
 
     public final void T0(ArrayList arrayList, HashSet hashSet) {
-        xi7 s1 = xi7.s1(this.a);
+        li7 s1 = li7.s1(this.a);
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            long n = gi3.n((TLRPC.Peer) obj);
+            long n = fi3.n((TLRPC.Peer) obj);
             if (n != 0 && hashSet.add(Long.valueOf(n))) {
                 if (n < 0) {
                     TLRPC.Chat M0 = s1.M0(Long.valueOf(-n));
-                    if (this.R1 != null && M0 != null && we2.V(M0)) {
+                    if (this.R1 != null && M0 != null && ve2.V(M0)) {
                         this.c2.add(M0);
                     }
                 } else {
@@ -304,7 +304,7 @@ public final class d25 extends wz0 implements zu7 {
             Object obj = arrayList2.get(i3);
             i3++;
             TLRPC.User user = (TLRPC.User) obj;
-            if (user != null && !user.bot && !bkc.C(user.id) && ((z15Var = this.Q1) == null || (!user.self && !bkc.z(user)))) {
+            if (user != null && !user.bot && !rjc.C(user.id) && ((z15Var = this.Q1) == null || (!user.self && !rjc.z(user)))) {
                 if (z) {
                     i2 += d1(str, arrayList);
                     z = false;
@@ -312,24 +312,24 @@ public final class d25 extends wz0 implements zu7 {
                 if (z15Var != null) {
                     boolean containsKey = this.V1.containsKey(Long.valueOf(user.id));
                     int i4 = y15.b;
-                    sgc L = sgc.L(y15.class);
+                    ggc L = ggc.L(y15.class);
                     L.d = i;
                     L.y = user.id;
                     L.H = user;
                     L.e = containsKey;
                     arrayList.add(L);
                 } else {
-                    tg3 tg3Var = (str2 == null && this.R1 == null) ? new tg3(this, user, (byte) 23) : null;
+                    sg3 sg3Var = (str2 == null && this.R1 == null) ? new sg3(this, user, (byte) 23) : null;
                     int i5 = c25.b;
-                    sgc L2 = sgc.L(c25.class);
+                    ggc L2 = ggc.L(c25.class);
                     L2.d = i;
                     L2.y = user.id;
                     L2.H = user;
                     L2.n = str2;
-                    L2.E = tg3Var;
+                    L2.E = sg3Var;
                     arrayList.add(L2);
                 }
-                i2 += bm.M(56.0f);
+                i2 += am.M(56.0f);
             }
         }
         return i2;
@@ -338,9 +338,9 @@ public final class d25 extends wz0 implements zu7 {
     public final zo2 V0(int i, int i2) {
         Drawable mutate = getContext().getResources().getDrawable(i).mutate();
         mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        zo2 zo2Var = new zo2(nwb.K(bm.M(40.0f), i2), mutate);
-        int M = bm.M(24.0f);
-        int M2 = bm.M(24.0f);
+        zo2 zo2Var = new zo2(jwb.K(am.M(40.0f), i2), mutate);
+        int M = am.M(24.0f);
+        int M2 = am.M(24.0f);
         zo2Var.e = M;
         zo2Var.f = M2;
         return zo2Var;
@@ -355,14 +355,14 @@ public final class d25 extends wz0 implements zu7 {
         float f = Float.MAX_VALUE;
         int i = 0;
         while (true) {
-            hf9 hf9Var = this.j1;
-            if (i >= hf9Var.getChildCount()) {
+            ye9 ye9Var = this.j1;
+            if (i >= ye9Var.getChildCount()) {
                 return f;
             }
-            View childAt = hf9Var.getChildAt(i);
+            View childAt = ye9Var.getChildAt(i);
             int S = RecyclerView.S(childAt);
             if (S == 1) {
-                return hf9Var.getY() + childAt.getY();
+                return ye9Var.getY() + childAt.getY();
             }
             if (S > 1) {
                 f = -3.4028235E38f;
@@ -377,7 +377,7 @@ public final class d25 extends wz0 implements zu7 {
         }
         this.g2 = str;
         s15 s15Var = this.n2;
-        bm.r(s15Var);
+        am.r(s15Var);
         if (this.h2 > 0) {
             ConnectionsManager.getInstance(this.a).cancelRequest(this.h2, true);
         }
@@ -386,29 +386,29 @@ public final class d25 extends wz0 implements zu7 {
         this.c2.clear();
         if (!TextUtils.isEmpty(this.g2)) {
             this.h2 = 0;
-            bm.g3(s15Var, 350L);
+            am.g3(s15Var, 350L);
         }
         this.e2.O(true);
     }
 
     public final void c1(long j) {
-        bm.w1(this.l2);
-        glc glcVar = this.R1.e;
-        if (glcVar != null) {
-            glcVar.a(Long.valueOf(j));
+        am.w1(this.l2);
+        xkc xkcVar = this.R1.e;
+        if (xkcVar != null) {
+            xkcVar.a(Long.valueOf(j));
         }
     }
 
-    @Override // zu7
+    @Override // nu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.V2) {
+        if (i == ru7.V2) {
             dismiss();
             return;
         }
-        if (i == dv7.N) {
+        if (i == ru7.N) {
             ArrayList arrayList = this.X1;
             if (arrayList.isEmpty()) {
-                sx2 r = sx2.r(this.a);
+                px2 r = px2.r(this.a);
                 arrayList.addAll(r.f0);
                 this.Y1.putAll(r.h0);
                 this.Z1.addAll(r.i0);
@@ -417,22 +417,22 @@ public final class d25 extends wz0 implements zu7 {
             }
             return;
         }
-        if (i != dv7.U0) {
-            if (i == dv7.G0) {
+        if (i != ru7.U0) {
+            if (i == ru7.G0) {
                 this.e2.O(true);
             }
         } else {
             ArrayList arrayList2 = this.a2;
             if (arrayList2.isEmpty()) {
-                arrayList2.addAll(dy6.d0(this.a).j1);
+                arrayList2.addAll(rx6.d0(this.a).j1);
                 this.e2.O(true);
             }
         }
     }
 
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, ih0
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
     public final void dismiss() {
-        bm.w1(this.l2);
+        am.w1(this.l2);
         super.dismiss();
     }
 
@@ -441,9 +441,9 @@ public final class d25 extends wz0 implements zu7 {
         if (W0 == Float.MAX_VALUE) {
             W0 = this.j1.getHeight();
         }
-        float max = Math.max(0.0f, W0 - bm.m);
+        float max = Math.max(0.0f, W0 - am.m);
         this.l2.setTranslationY(max);
-        this.m2.setAlpha((int) (Utilities.l(1.0f - (max / bm.M(24.0f))) * 255.0f));
+        this.m2.setAlpha((int) (Utilities.l(1.0f - (max / am.M(24.0f))) * 255.0f));
     }
 
     @Override // vy0
@@ -461,11 +461,11 @@ public final class d25 extends wz0 implements zu7 {
     @Override // android.app.Dialog, android.view.Window.Callback
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        dv7 f = dv7.f(this.a);
-        f.b(this, dv7.V2);
-        f.b(this, dv7.G0);
-        f.b(this, dv7.N);
-        f.b(this, dv7.U0);
+        ru7 f = ru7.f(this.a);
+        f.b(this, ru7.V2);
+        f.b(this, ru7.G0);
+        f.b(this, ru7.N);
+        f.b(this, ru7.U0);
     }
 
     @Override // vy0, android.app.Dialog
@@ -479,10 +479,10 @@ public final class d25 extends wz0 implements zu7 {
     @Override // android.app.Dialog, android.view.Window.Callback
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dv7 f = dv7.f(this.a);
-        f.n(this, dv7.V2);
-        f.n(this, dv7.G0);
-        f.n(this, dv7.N);
-        f.n(this, dv7.U0);
+        ru7 f = ru7.f(this.a);
+        f.n(this, ru7.V2);
+        f.n(this, ru7.G0);
+        f.n(this, ru7.N);
+        f.n(this, ru7.U0);
     }
 }

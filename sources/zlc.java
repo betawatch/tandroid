@@ -1,257 +1,740 @@
 // default package
 
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class zlc extends Drawable implements ym, kz, zu7 {
-    public final r65 a;
-    public final byte b;
-    public float c;
-    public final boolean d;
-    public ImageReceiver e;
-    public final HashSet f;
-    public final qm h;
-    public final ylc n;
-    public final ImageReceiver r;
-    public final int s;
-    public boolean w;
-    public final TLRPC.TL_videoSizeStickerMarkup x;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class zlc extends qr2 {
+    public static final PorterDuff.Mode w = PorterDuff.Mode.SRC_IN;
+    public xlc c;
+    public PorterDuffColorFilter d;
+    public ColorFilter e;
+    public boolean f;
+    public boolean h;
+    public final float[] n;
+    public final Matrix r;
+    public final Rect s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zlc(TLRPC.VideoSize videoSize, boolean z, int i) {
-        r65 r65Var = new r65();
-        this.a = r65Var;
-        this.f = new HashSet();
-        this.r = new ImageReceiver(null);
-        this.s = njc.t0;
-        this.b = i;
-        this.d = z;
-        r65Var.d(vo2.o(videoSize.background_colors.get(0).intValue(), dv7.d4), videoSize.background_colors.size() > 1 ? vo2.o(videoSize.background_colors.get(1).intValue(), dv7.d4) : 0, videoSize.background_colors.size() > 2 ? vo2.o(videoSize.background_colors.get(2).intValue(), dv7.d4) : 0, videoSize.background_colors.size() > 3 ? vo2.o(videoSize.background_colors.get(3).intValue(), dv7.d4) : 0);
-        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
-            qm qmVar = new qm((i == 1 && z) ? 7 : i == 2 ? 15 : 8, njc.t0, ((TLRPC.TL_videoSizeEmojiMarkup) videoSize).emoji_id);
-            this.h = qmVar;
-            qmVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            return;
+    public zlc() {
+        this.h = true;
+        this.n = new float[9];
+        this.r = new Matrix();
+        this.s = new Rect();
+        xlc xlcVar = new xlc();
+        xlcVar.c = null;
+        xlcVar.d = w;
+        xlcVar.b = new wlc();
+        this.c = xlcVar;
+    }
+
+    public static zlc c(Resources resources, int i, Resources.Theme theme) {
+        int next;
+        if (Build.VERSION.SDK_INT >= 24) {
+            zlc zlcVar = new zlc();
+            ThreadLocal threadLocal = ml9.a;
+            zlcVar.b = resources.getDrawable(i, theme);
+            new ylc(((Drawable) zlcVar.b).getConstantState());
+            return zlcVar;
         }
-        if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
-            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
-            ylc ylcVar = new ylc(this);
-            this.n = ylcVar;
-            ylcVar.K0 = true;
-            if (i == 1) {
-                ylcVar.N(2);
-            }
-            d();
+        try {
+            XmlResourceParser xml = resources.getXml(i);
+            AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
+            do {
+                next = xml.next();
+                if (next == 2) {
+                    zlc zlcVar2 = new zlc();
+                    zlcVar2.inflate(resources, xml, asAttributeSet, theme);
+                    return zlcVar2;
+                }
+            } while (next != 1);
+            throw new XmlPullParserException("No start tag found");
+        } catch (IOException e) {
+            Log.e("VectorDrawableCompat", "parser error", e);
+            return null;
+        } catch (XmlPullParserException e2) {
+            Log.e("VectorDrawableCompat", "parser error", e2);
+            return null;
         }
     }
 
-    @Override // kz
-    public final void b(ImageReceiver imageReceiver) {
-        HashSet hashSet = this.f;
-        hashSet.remove(imageReceiver);
-        if (hashSet.isEmpty()) {
-            qm qmVar = this.h;
-            if (qmVar != null) {
-                qmVar.n(this);
-            }
-            ylc ylcVar = this.n;
-            if (ylcVar != null) {
-                ylcVar.K();
-            }
-            ImageReceiver imageReceiver2 = this.r;
-            if (imageReceiver2 != null) {
-                imageReceiver2.K();
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final boolean canApplyTheme() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable == null) {
+            return false;
         }
-        if (this.x != null) {
-            dv7.f(this.s).n(this, dv7.D0);
-        }
+        drawable.canApplyTheme();
+        return false;
     }
 
-    @Override // kz
-    public final void c(ImageReceiver imageReceiver) {
-        if (imageReceiver != null) {
-            this.c = imageReceiver.X0[0];
-            HashSet hashSet = this.f;
-            if (hashSet.isEmpty()) {
-                qm qmVar = this.h;
-                if (qmVar != null) {
-                    qmVar.a(this);
-                }
-                ylc ylcVar = this.n;
-                if (ylcVar != null) {
-                    ylcVar.I();
-                }
-                ImageReceiver imageReceiver2 = this.r;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.I();
-                }
-            }
-            hashSet.add(imageReceiver);
-            if (this.x != null) {
-                dv7.f(this.s).b(this, dv7.D0);
-            }
+    public final PorterDuffColorFilter d(ColorStateList colorStateList, PorterDuff.Mode mode) {
+        if (colorStateList == null || mode == null) {
+            return null;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        TLRPC.Document document;
-        String str;
-        String str2;
-        String str3;
-        dy6 d0 = dy6.d0(this.s);
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = this.x;
-        TLRPC.TL_messages_stickerSet n0 = d0.n0(tL_videoSizeStickerMarkup.stickerset, false);
-        if (n0 != null) {
-            this.w = true;
-            for (int i = 0; i < n0.documents.size(); i++) {
-                if (n0.documents.get(i).id == tL_videoSizeStickerMarkup.sticker_id) {
-                    TLRPC.Document document2 = n0.documents.get(i);
-                    boolean z = this.d;
-                    byte b = this.b;
-                    if (z && b == 1) {
-                        str3 = "50_50";
-                    } else {
-                        if (b != 2) {
-                            document = null;
-                            str = null;
-                            str2 = "50_50_firstframe";
-                            this.n.Y(ws5.b(document2), str2, ws5.b(document), str, null, null, vr3.f(document2, nwb.m6, 0.2f, null), 0L, "tgs", document2, 0);
-                            if (b != 3) {
-                                this.r.Z(ws5.b(document2), "100_100", null, null, null, 0L, "tgs", document2, 0);
-                                return;
-                            }
-                            return;
-                        }
-                        str3 = "100_100";
-                    }
-                    str2 = str3;
-                    str = "50_50_firstframe";
-                    document = document2;
-                    this.n.Y(ws5.b(document2), str2, ws5.b(document), str, null, null, vr3.f(document2, nwb.m6, 0.2f, null), 0L, "tgs", document2, 0);
-                    if (b != 3) {
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != dv7.D0 || this.w) {
-            return;
-        }
-        d();
+        return new PorterDuffColorFilter(colorStateList.getColorForState(getState(), 0), mode);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        float f = getBounds().left;
-        float f2 = getBounds().top;
-        float f3 = getBounds().right;
-        float f4 = getBounds().bottom;
-        r65 r65Var = this.a;
-        r65Var.b(f, f2, f3, f4);
-        Paint paint = r65Var.c;
-        if (this.e != null) {
-            this.c = r1.X0[0];
+        Paint paint;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.draw(canvas);
+            return;
         }
-        float f5 = this.c;
-        if (f5 == 0.0f) {
-            canvas.drawRect(getBounds(), paint);
-        } else {
-            canvas.drawRoundRect(r65Var.h, f5, f5, paint);
+        Rect rect = this.s;
+        copyBounds(rect);
+        if (rect.width() <= 0 || rect.height() <= 0) {
+            return;
         }
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
-        qm qmVar = this.h;
-        if (qmVar != null) {
-            hm hmVar = qmVar.k;
-            if (hmVar != null) {
-                hmVar.q0((int) ((width << 1) * 0.13f));
+        ColorFilter colorFilter = this.e;
+        if (colorFilter == null) {
+            colorFilter = this.d;
+        }
+        Matrix matrix = this.r;
+        canvas.getMatrix(matrix);
+        float[] fArr = this.n;
+        matrix.getValues(fArr);
+        float abs = Math.abs(fArr[0]);
+        float abs2 = Math.abs(fArr[4]);
+        float abs3 = Math.abs(fArr[1]);
+        float abs4 = Math.abs(fArr[3]);
+        if (abs3 != 0.0f || abs4 != 0.0f) {
+            abs = 1.0f;
+            abs2 = 1.0f;
+        }
+        int width = (int) (rect.width() * abs);
+        int min = Math.min(2048, width);
+        int min2 = Math.min(2048, (int) (rect.height() * abs2));
+        if (min <= 0 || min2 <= 0) {
+            return;
+        }
+        int save = canvas.save();
+        canvas.translate(rect.left, rect.top);
+        if (isAutoMirrored() && getLayoutDirection() == 1) {
+            canvas.translate(rect.width(), 0.0f);
+            canvas.scale(-1.0f, 1.0f);
+        }
+        rect.offsetTo(0, 0);
+        xlc xlcVar = this.c;
+        Bitmap bitmap = xlcVar.f;
+        if (bitmap == null || min != bitmap.getWidth() || min2 != xlcVar.f.getHeight()) {
+            xlcVar.f = Bitmap.createBitmap(min, min2, Bitmap.Config.ARGB_8888);
+            xlcVar.k = true;
+        }
+        boolean z = this.h;
+        xlc xlcVar2 = this.c;
+        if (!z) {
+            xlcVar2.f.eraseColor(0);
+            Canvas canvas2 = new Canvas(xlcVar2.f);
+            wlc wlcVar = xlcVar2.b;
+            wlcVar.a(wlcVar.g, wlc.p, canvas2, min, min2);
+        } else if (xlcVar2.k || xlcVar2.g != xlcVar2.c || xlcVar2.h != xlcVar2.d || xlcVar2.j != xlcVar2.e || xlcVar2.i != xlcVar2.b.getRootAlpha()) {
+            xlc xlcVar3 = this.c;
+            xlcVar3.f.eraseColor(0);
+            Canvas canvas3 = new Canvas(xlcVar3.f);
+            wlc wlcVar2 = xlcVar3.b;
+            wlcVar2.a(wlcVar2.g, wlc.p, canvas3, min, min2);
+            xlc xlcVar4 = this.c;
+            xlcVar4.g = xlcVar4.c;
+            xlcVar4.h = xlcVar4.d;
+            xlcVar4.i = xlcVar4.b.getRootAlpha();
+            xlcVar4.j = xlcVar4.e;
+            xlcVar4.k = false;
+        }
+        xlc xlcVar5 = this.c;
+        if (xlcVar5.b.getRootAlpha() < 255 || colorFilter != null) {
+            if (xlcVar5.l == null) {
+                Paint paint2 = new Paint();
+                xlcVar5.l = paint2;
+                paint2.setFilterBitmap(true);
             }
-            qmVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
-            qmVar.draw(canvas);
+            xlcVar5.l.setAlpha(xlcVar5.b.getRootAlpha());
+            xlcVar5.l.setColorFilter(colorFilter);
+            paint = xlcVar5.l;
+        } else {
+            paint = null;
         }
-        ylc ylcVar = this.n;
-        if (ylcVar != null) {
-            float f6 = width << 1;
-            ylcVar.q0((int) (0.13f * f6));
-            ylcVar.i0(centerX - width, centerY - width, f6, f6);
-            ylcVar.h(canvas, null);
+        canvas.drawBitmap(xlcVar5.f, (Rect) null, rect, paint);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getAlpha() : this.c.b.getRootAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getChangingConfigurations() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getChangingConfigurations() : super.getChangingConfigurations() | this.c.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getColorFilter() : this.e;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        if (((Drawable) this.b) != null && Build.VERSION.SDK_INT >= 24) {
+            return new ylc(((Drawable) this.b).getConstantState());
+        }
+        this.c.a = getChangingConfigurations();
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicHeight() : (int) this.c.b.i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicWidth() : (int) this.c.b.h;
+    }
+
+    @Override // qr2, android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.getOpacity();
+        }
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        int i;
+        int i2;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+            return;
+        }
+        xlc xlcVar = this.c;
+        xlcVar.b = new wlc();
+        TypedArray d = abf.d(resources, theme, attributeSet, ze0.b);
+        xlc xlcVar2 = this.c;
+        wlc wlcVar = xlcVar2.b;
+        int i3 = !abf.c(xmlPullParser, "tintMode") ? -1 : d.getInt(6, -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        if (i3 == 3) {
+            mode = PorterDuff.Mode.SRC_OVER;
+        } else if (i3 != 5) {
+            if (i3 != 9) {
+                switch (i3) {
+                    case 14:
+                        mode = PorterDuff.Mode.MULTIPLY;
+                        break;
+                    case 15:
+                        mode = PorterDuff.Mode.SCREEN;
+                        break;
+                    case 16:
+                        mode = PorterDuff.Mode.ADD;
+                        break;
+                }
+            } else {
+                mode = PorterDuff.Mode.SRC_ATOP;
+            }
+        }
+        xlcVar2.d = mode;
+        ColorStateList colorStateList = null;
+        int i4 = 1;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "tint") != null) {
+            TypedValue typedValue = new TypedValue();
+            d.getValue(1, typedValue);
+            int i5 = typedValue.type;
+            if (i5 == 2) {
+                throw new UnsupportedOperationException("Failed to resolve attribute at index 1: " + typedValue);
+            }
+            if (i5 < 28 || i5 > 31) {
+                Resources resources2 = d.getResources();
+                int resourceId = d.getResourceId(1, 0);
+                ThreadLocal threadLocal = uo2.a;
+                try {
+                    colorStateList = uo2.a(resources2, resources2.getXml(resourceId), theme);
+                } catch (Exception e) {
+                    Log.e("CSLCompat", "Failed to inflate ColorStateList.", e);
+                }
+            } else {
+                colorStateList = ColorStateList.valueOf(typedValue.data);
+            }
+        }
+        ColorStateList colorStateList2 = colorStateList;
+        if (colorStateList2 != null) {
+            xlcVar2.c = colorStateList2;
+        }
+        boolean z = xlcVar2.e;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "autoMirrored") != null) {
+            z = d.getBoolean(5, z);
+        }
+        xlcVar2.e = z;
+        float f = wlcVar.j;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "viewportWidth") != null) {
+            f = d.getFloat(7, f);
+        }
+        wlcVar.j = f;
+        float f2 = wlcVar.k;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "viewportHeight") != null) {
+            f2 = d.getFloat(8, f2);
+        }
+        wlcVar.k = f2;
+        if (wlcVar.j <= 0.0f) {
+            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires viewportWidth > 0");
+        }
+        if (f2 <= 0.0f) {
+            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires viewportHeight > 0");
+        }
+        wlcVar.h = d.getDimension(3, wlcVar.h);
+        float dimension = d.getDimension(2, wlcVar.i);
+        wlcVar.i = dimension;
+        if (wlcVar.h <= 0.0f) {
+            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires width > 0");
+        }
+        if (dimension <= 0.0f) {
+            throw new XmlPullParserException(d.getPositionDescription() + "<vector> tag requires height > 0");
+        }
+        float alpha = wlcVar.getAlpha();
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "alpha") != null) {
+            alpha = d.getFloat(4, alpha);
+        }
+        wlcVar.setAlpha(alpha);
+        String string = d.getString(0);
+        if (string != null) {
+            wlcVar.m = string;
+            wlcVar.o.put(string, wlcVar);
+        }
+        d.recycle();
+        xlcVar.a = getChangingConfigurations();
+        xlcVar.k = true;
+        xlc xlcVar3 = this.c;
+        wlc wlcVar2 = xlcVar3.b;
+        ArrayDeque arrayDeque = new ArrayDeque();
+        tlc tlcVar = wlcVar2.g;
+        ot otVar = wlcVar2.o;
+        arrayDeque.push(tlcVar);
+        int eventType = xmlPullParser.getEventType();
+        int depth = xmlPullParser.getDepth() + 1;
+        boolean z2 = true;
+        while (eventType != i4 && (xmlPullParser.getDepth() >= depth || eventType != 3)) {
+            if (eventType == 2) {
+                String name = xmlPullParser.getName();
+                tlc tlcVar2 = (tlc) arrayDeque.peek();
+                i = depth;
+                if ("path".equals(name)) {
+                    slc slcVar = new slc();
+                    slcVar.e = 0.0f;
+                    slcVar.g = 1.0f;
+                    slcVar.h = 1.0f;
+                    slcVar.i = 0.0f;
+                    slcVar.j = 1.0f;
+                    slcVar.k = 0.0f;
+                    Paint.Cap cap = Paint.Cap.BUTT;
+                    slcVar.l = cap;
+                    Paint.Join join = Paint.Join.MITER;
+                    slcVar.m = join;
+                    slcVar.n = 4.0f;
+                    TypedArray d2 = abf.d(resources, theme, attributeSet, ze0.d);
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
+                        String string2 = d2.getString(0);
+                        if (string2 != null) {
+                            slcVar.b = string2;
+                        }
+                        String string3 = d2.getString(2);
+                        if (string3 != null) {
+                            slcVar.a = o4f.c(string3);
+                        }
+                        slcVar.f = abf.a(d2, xmlPullParser, theme, "fillColor", 1);
+                        float f3 = slcVar.h;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fillAlpha") != null) {
+                            f3 = d2.getFloat(12, f3);
+                        }
+                        slcVar.h = f3;
+                        int i6 = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeLineCap") != null ? d2.getInt(8, -1) : -1;
+                        slcVar.l = i6 != 0 ? i6 != 1 ? i6 != 2 ? slcVar.l : Paint.Cap.SQUARE : Paint.Cap.ROUND : cap;
+                        int i7 = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeLineJoin") != null ? d2.getInt(9, -1) : -1;
+                        slcVar.m = i7 != 0 ? i7 != 1 ? i7 != 2 ? slcVar.m : Paint.Join.BEVEL : Paint.Join.ROUND : join;
+                        float f4 = slcVar.n;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeMiterLimit") != null) {
+                            f4 = d2.getFloat(10, f4);
+                        }
+                        slcVar.n = f4;
+                        slcVar.d = abf.a(d2, xmlPullParser, theme, "strokeColor", 3);
+                        float f5 = slcVar.g;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeAlpha") != null) {
+                            f5 = d2.getFloat(11, f5);
+                        }
+                        slcVar.g = f5;
+                        float f6 = slcVar.e;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeWidth") != null) {
+                            f6 = d2.getFloat(4, f6);
+                        }
+                        slcVar.e = f6;
+                        float f7 = slcVar.j;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathEnd") != null) {
+                            f7 = d2.getFloat(6, f7);
+                        }
+                        slcVar.j = f7;
+                        float f8 = slcVar.k;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathOffset") != null) {
+                            f8 = d2.getFloat(7, f8);
+                        }
+                        slcVar.k = f8;
+                        float f9 = slcVar.i;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "trimPathStart") != null) {
+                            f9 = d2.getFloat(5, f9);
+                        }
+                        slcVar.i = f9;
+                        int i8 = slcVar.c;
+                        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fillType") != null) {
+                            i8 = d2.getInt(13, i8);
+                        }
+                        slcVar.c = i8;
+                    }
+                    d2.recycle();
+                    tlcVar2.b.add(slcVar);
+                    if (slcVar.getPathName() != null) {
+                        otVar.put(slcVar.getPathName(), slcVar);
+                    }
+                    xlcVar3.a = xlcVar3.a;
+                    z2 = false;
+                } else if ("clip-path".equals(name)) {
+                    rlc rlcVar = new rlc();
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
+                        TypedArray d3 = abf.d(resources, theme, attributeSet, ze0.e);
+                        String string4 = d3.getString(0);
+                        if (string4 != null) {
+                            rlcVar.b = string4;
+                        }
+                        String string5 = d3.getString(1);
+                        if (string5 != null) {
+                            rlcVar.a = o4f.c(string5);
+                        }
+                        rlcVar.c = !abf.c(xmlPullParser, "fillType") ? 0 : d3.getInt(2, 0);
+                        d3.recycle();
+                    }
+                    tlcVar2.b.add(rlcVar);
+                    if (rlcVar.getPathName() != null) {
+                        otVar.put(rlcVar.getPathName(), rlcVar);
+                    }
+                    xlcVar3.a = xlcVar3.a;
+                } else if ("group".equals(name)) {
+                    tlc tlcVar3 = new tlc();
+                    TypedArray d4 = abf.d(resources, theme, attributeSet, ze0.c);
+                    float f10 = tlcVar3.c;
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "rotation") != null) {
+                        f10 = d4.getFloat(5, f10);
+                    }
+                    tlcVar3.c = f10;
+                    tlcVar3.d = d4.getFloat(1, tlcVar3.d);
+                    tlcVar3.e = d4.getFloat(2, tlcVar3.e);
+                    float f11 = tlcVar3.f;
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "scaleX") != null) {
+                        f11 = d4.getFloat(3, f11);
+                    }
+                    tlcVar3.f = f11;
+                    float f12 = tlcVar3.g;
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "scaleY") != null) {
+                        f12 = d4.getFloat(4, f12);
+                    }
+                    tlcVar3.g = f12;
+                    float f13 = tlcVar3.h;
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "translateX") != null) {
+                        f13 = d4.getFloat(6, f13);
+                    }
+                    tlcVar3.h = f13;
+                    float f14 = tlcVar3.i;
+                    if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "translateY") != null) {
+                        f14 = d4.getFloat(7, f14);
+                    }
+                    tlcVar3.i = f14;
+                    String string6 = d4.getString(0);
+                    if (string6 != null) {
+                        tlcVar3.k = string6;
+                    }
+                    tlcVar3.c();
+                    d4.recycle();
+                    tlcVar2.b.add(tlcVar3);
+                    arrayDeque.push(tlcVar3);
+                    if (tlcVar3.getGroupName() != null) {
+                        otVar.put(tlcVar3.getGroupName(), tlcVar3);
+                    }
+                    xlcVar3.a = xlcVar3.a;
+                }
+                i2 = 1;
+            } else {
+                i = depth;
+                i2 = 1;
+                if (eventType == 3 && "group".equals(xmlPullParser.getName())) {
+                    arrayDeque.pop();
+                }
+            }
+            eventType = xmlPullParser.next();
+            i4 = i2;
+            depth = i;
+        }
+        if (z2) {
+            throw new XmlPullParserException("no path defined");
+        }
+        this.d = d(xlcVar.c, xlcVar.d);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.invalidateSelf();
+        } else {
+            super.invalidateSelf();
         }
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
-        if (this == obj) {
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isAutoMirrored() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.isAutoMirrored() : this.c.e;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.isStateful();
+        }
+        if (super.isStateful()) {
             return true;
         }
-        if (obj == null || zlc.class != obj.getClass()) {
+        xlc xlcVar = this.c;
+        if (xlcVar == null) {
             return false;
         }
-        zlc zlcVar = (zlc) obj;
-        qm qmVar = zlcVar.h;
-        if (this.b != zlcVar.b) {
-            return false;
+        wlc wlcVar = xlcVar.b;
+        Boolean bool = wlcVar.n;
+        if (bool == null) {
+            bool = Boolean.valueOf(wlcVar.g.a());
+            wlcVar.n = bool;
         }
-        r65 r65Var = this.a;
-        int i = r65Var.d;
-        r65 r65Var2 = zlcVar.a;
-        if (i != r65Var2.d || r65Var.e != r65Var2.e || r65Var.f != r65Var2.f || r65Var.g != r65Var2.g) {
-            return false;
+        if (bool.booleanValue()) {
+            return true;
         }
-        qm qmVar2 = this.h;
-        if (qmVar2 != null && qmVar != null) {
-            return qmVar2.h() == qmVar.h();
-        }
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
-        return tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = zlcVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id;
+        ColorStateList colorStateList = this.c.c;
+        return colorStateList != null && colorStateList.isStateful();
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    public final Drawable mutate() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.mutate();
+            return this;
+        }
+        if (!this.f && super.mutate() == this) {
+            xlc xlcVar = this.c;
+            xlc xlcVar2 = new xlc();
+            xlcVar2.c = null;
+            xlcVar2.d = w;
+            if (xlcVar != null) {
+                xlcVar2.a = xlcVar.a;
+                wlc wlcVar = new wlc(xlcVar.b);
+                xlcVar2.b = wlcVar;
+                if (xlcVar.b.e != null) {
+                    wlcVar.e = new Paint(xlcVar.b.e);
+                }
+                if (xlcVar.b.d != null) {
+                    xlcVar2.b.d = new Paint(xlcVar.b.d);
+                }
+                xlcVar2.c = xlcVar.c;
+                xlcVar2.d = xlcVar.d;
+                xlcVar2.e = xlcVar.e;
+            }
+            this.c = xlcVar2;
+            this.f = true;
+        }
+        return this;
     }
 
-    @Override // ym
-    public final void invalidate() {
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((ImageReceiver) it.next()).invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setBounds(rect);
         }
     }
 
     @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        boolean z;
+        PorterDuff.Mode mode;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.setState(iArr);
+        }
+        xlc xlcVar = this.c;
+        ColorStateList colorStateList = xlcVar.c;
+        if (colorStateList == null || (mode = xlcVar.d) == null) {
+            z = false;
+        } else {
+            this.d = d(colorStateList, mode);
+            invalidateSelf();
+            z = true;
+        }
+        wlc wlcVar = xlcVar.b;
+        Boolean bool = wlcVar.n;
+        if (bool == null) {
+            bool = Boolean.valueOf(wlcVar.g.a());
+            wlcVar.n = bool;
+        }
+        if (bool.booleanValue()) {
+            boolean b = xlcVar.b.g.b(iArr);
+            xlcVar.k |= b;
+            if (b) {
+                invalidateSelf();
+                return true;
+            }
+        }
+        return z;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void scheduleSelf(Runnable runnable, long j) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.scheduleSelf(runnable, j);
+        } else {
+            super.scheduleSelf(runnable, j);
+        }
+    }
+
+    @Override // qr2, android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.a.c.setAlpha(i);
-        qm qmVar = this.h;
-        if (qmVar != null) {
-            qmVar.setAlpha(i);
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        } else if (this.c.b.getRootAlpha() != i) {
+            this.c.b.setRootAlpha(i);
+            invalidateSelf();
         }
     }
 
-    @Override // kz
-    public final void a(la9 la9Var) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAutoMirrored(boolean z) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAutoMirrored(z);
+        } else {
+            this.c.e = z;
+        }
+    }
+
+    @Override // qr2, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        } else {
+            this.e = colorFilter;
+            invalidateSelf();
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void setTint(int i) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTint(i);
+        } else {
+            setTintList(ColorStateList.valueOf(i));
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintList(ColorStateList colorStateList) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintList(colorStateList);
+            return;
+        }
+        xlc xlcVar = this.c;
+        if (xlcVar.c != colorStateList) {
+            xlcVar.c = colorStateList;
+            this.d = d(colorStateList, xlcVar.d);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintMode(PorterDuff.Mode mode) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintMode(mode);
+            return;
+        }
+        xlc xlcVar = this.c;
+        if (xlcVar.d != mode) {
+            xlcVar.d = mode;
+            this.d = d(xlcVar.c, mode);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setVisible(boolean z, boolean z2) {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.setVisible(z, z2) : super.setVisible(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void unscheduleSelf(Runnable runnable) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.unscheduleSelf(runnable);
+        } else {
+            super.unscheduleSelf(runnable);
+        }
+    }
+
+    public zlc(xlc xlcVar) {
+        this.h = true;
+        this.n = new float[9];
+        this.r = new Matrix();
+        this.s = new Rect();
+        this.c = xlcVar;
+        this.d = d(xlcVar.c, xlcVar.d);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.inflate(resources, xmlPullParser, attributeSet);
+        } else {
+            inflate(resources, xmlPullParser, attributeSet, null);
+        }
     }
 }

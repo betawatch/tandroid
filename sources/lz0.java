@@ -8,9 +8,9 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class lz0 extends v94 {
+public final class lz0 extends u94 {
     public final /* synthetic */ byte o = 0;
     public final Rect p;
     public final /* synthetic */ View q;
@@ -22,7 +22,7 @@ public final class lz0 extends v94 {
         this.p = new Rect();
     }
 
-    @Override // v94
+    @Override // u94
     public final int g(float f, float f2) {
         byte b = this.o;
         View view = this.q;
@@ -40,7 +40,7 @@ public final class lz0 extends v94 {
                             RectF rectF = oz0Var.a;
                             if (Math.abs(f3) < 0.4f && rectF.contains(f, f2)) {
                                 Rect bounds = oz0Var.d.l.getBounds();
-                                if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) ((f2 - rectF.top) - bm.M(24.0f)))) {
+                                if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) ((f2 - rectF.top) - am.M(24.0f)))) {
                                     break;
                                 } else {
                                     break;
@@ -54,10 +54,10 @@ public final class lz0 extends v94 {
                 }
                 break;
             default:
-                zd9 zd9Var = (zd9) view;
-                if (Math.abs(f - zd9Var.l0) > bm.M(30.0f) || Math.abs(f2 - zd9Var.k0) > bm.M(30.0f) || zd9Var.b() || zd9Var.v0) {
-                    if (Math.abs(f - zd9Var.m0) > bm.M(30.0f) || Math.abs(f2 - zd9Var.k0) > bm.M(30.0f) || zd9Var.b() || zd9Var.v0) {
-                        if (Math.abs(f - zd9Var.j0) > bm.M(60.0f) || Math.abs(f2 - zd9Var.k0) > bm.M(60.0f)) {
+                qd9 qd9Var = (qd9) view;
+                if (Math.abs(f - qd9Var.l0) > am.M(30.0f) || Math.abs(f2 - qd9Var.k0) > am.M(30.0f) || qd9Var.b() || qd9Var.v0) {
+                    if (Math.abs(f - qd9Var.m0) > am.M(30.0f) || Math.abs(f2 - qd9Var.k0) > am.M(30.0f) || qd9Var.b() || qd9Var.v0) {
+                        if (Math.abs(f - qd9Var.j0) > am.M(60.0f) || Math.abs(f2 - qd9Var.k0) > am.M(60.0f)) {
                         }
                     }
                 }
@@ -66,7 +66,7 @@ public final class lz0 extends v94 {
         return 1;
     }
 
-    @Override // v94
+    @Override // u94
     public final void h(ArrayList arrayList) {
         byte b = this.o;
         View view = this.q;
@@ -92,12 +92,12 @@ public final class lz0 extends v94 {
                 }
                 break;
             default:
-                zd9 zd9Var = (zd9) view;
-                if (!zd9Var.b() && !zd9Var.v0) {
+                qd9 qd9Var = (qd9) view;
+                if (!qd9Var.b() && !qd9Var.v0) {
                     arrayList.add(0);
                 }
                 arrayList.add(1);
-                if (!zd9Var.b() && !zd9Var.v0) {
+                if (!qd9Var.b() && !qd9Var.v0) {
                     arrayList.add(2);
                     break;
                 }
@@ -105,7 +105,7 @@ public final class lz0 extends v94 {
         }
     }
 
-    @Override // v94
+    @Override // u94
     public final boolean k(int i, int i2) {
         int i3;
         boolean z;
@@ -148,45 +148,45 @@ public final class lz0 extends v94 {
                 }
                 break;
             default:
-                zd9 zd9Var = (zd9) view;
-                if (zd9Var.a != null && !zd9Var.v0 && i2 == 16) {
+                qd9 qd9Var = (qd9) view;
+                if (qd9Var.a != null && !qd9Var.v0 && i2 == 16) {
                     if (i != 0) {
                         if (i != 1) {
-                            if (i == 2 && !zd9Var.b()) {
-                                zd9Var.d(180.0f);
-                                ((gjb) zd9Var.a).b();
+                            if (i == 2 && !qd9Var.b()) {
+                                qd9Var.d(180.0f);
+                                ((bjb) qd9Var.a).b();
                             }
-                        } else if (zd9Var.b()) {
-                            ((gjb) zd9Var.a).a();
-                        } else if (zd9Var.s0) {
-                            zd9Var.s0 = false;
-                            zd9Var.A0 = false;
-                            zd9Var.w0 = SystemClock.elapsedRealtime();
-                            zd9Var.v0 = true;
-                            ((gjb) zd9Var.a).e(false);
-                            zd9Var.invalidate();
+                        } else if (qd9Var.b()) {
+                            ((bjb) qd9Var.a).a();
+                        } else if (qd9Var.s0) {
+                            qd9Var.s0 = false;
+                            qd9Var.A0 = false;
+                            qd9Var.w0 = SystemClock.elapsedRealtime();
+                            qd9Var.v0 = true;
+                            ((bjb) qd9Var.a).e(false);
+                            qd9Var.invalidate();
                         } else {
-                            boolean z2 = zd9Var.p0;
-                            yd9 yd9Var = zd9Var.a;
+                            boolean z2 = qd9Var.p0;
+                            pd9 pd9Var = qd9Var.a;
                             if (!z2) {
-                                ((gjb) yd9Var).d();
-                            } else if (((gjb) yd9Var).a.Z()) {
-                                zd9Var.S = 0L;
-                                zd9Var.R = System.currentTimeMillis();
-                                zd9Var.B0 = false;
-                                ((gjb) zd9Var.a).f(new o39(this, (byte) 12), false);
+                                ((bjb) pd9Var).d();
+                            } else if (((bjb) pd9Var).a.Z()) {
+                                qd9Var.S = 0L;
+                                qd9Var.R = System.currentTimeMillis();
+                                qd9Var.B0 = false;
+                                ((bjb) qd9Var.a).f(new b59(this, (byte) 10), false);
                             }
                         }
-                    } else if (!zd9Var.b()) {
-                        if (zd9Var.s0 && zd9Var.B0) {
-                            zd9Var.A0 = false;
-                            zd9Var.H0.e(true, 1.0f);
-                            ul5 ul5Var = ((gjb) zd9Var.a).a.U0;
-                            ul5Var.a.t(kh6.M0(2131744248, null), true, true);
-                            ul5Var.invalidate();
-                            zd9Var.invalidate();
+                    } else if (!qd9Var.b()) {
+                        if (qd9Var.s0 && qd9Var.B0) {
+                            qd9Var.A0 = false;
+                            qd9Var.H0.e(true, 1.0f);
+                            tl5 tl5Var = ((bjb) qd9Var.a).a.U0;
+                            tl5Var.a.t(jh6.M0(2131744234, null), true, true);
+                            tl5Var.invalidate();
+                            qd9Var.invalidate();
                         } else {
-                            ((gjb) zd9Var.a).c();
+                            ((bjb) qd9Var.a).c();
                         }
                     }
                     break;
@@ -196,7 +196,7 @@ public final class lz0 extends v94 {
         return false;
     }
 
-    @Override // v94
+    @Override // u94
     public final void l(int i, v4 v4Var) {
         int i2;
         boolean z;
@@ -236,13 +236,13 @@ public final class lz0 extends v94 {
                         if (!z) {
                             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                             v4Var.h(rect);
-                            v4Var.j(TextUtils.isEmpty(str) ? kh6.M0(2131747483, null) : k10.k(new StringBuilder(kh6.M0(2131747483, null)), ", ", str));
+                            v4Var.j(TextUtils.isEmpty(str) ? jh6.M0(2131747475, null) : j10.k(new StringBuilder(jh6.M0(2131747475, null)), ", ", str));
                             break;
                         } else {
                             Rect bounds = oz0Var.d.l.getBounds();
-                            rect.set((int) (rectF.left + bounds.left), (int) (rectF.top + bm.M(24.0f) + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.top + bm.M(24.0f) + bounds.bottom));
+                            rect.set((int) (rectF.left + bounds.left), (int) (rectF.top + am.M(24.0f) + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.top + am.M(24.0f) + bounds.bottom));
                             v4Var.h(rect);
-                            v4Var.j(TextUtils.isEmpty(str) ? kh6.M0(2131751999, null) : k10.k(new StringBuilder(kh6.M0(2131751999, null)), ", ", str));
+                            v4Var.j(TextUtils.isEmpty(str) ? jh6.M0(2131752000, null) : j10.k(new StringBuilder(jh6.M0(2131752000, null)), ", ", str));
                             break;
                         }
                     } else {
@@ -260,50 +260,50 @@ public final class lz0 extends v94 {
                         v4Var.p(false);
                     }
                     v4Var.h(rect);
-                    v4Var.j(kh6.M0(2131753085, null));
+                    v4Var.j(jh6.M0(2131753086, null));
                     break;
                 }
                 break;
             default:
                 AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                zd9 zd9Var = (zd9) view;
+                qd9 qd9Var = (qd9) view;
                 v4Var.i("android.widget.Button");
                 if (i == 0) {
-                    int M = bm.M(22.0f);
-                    float f = zd9Var.l0;
+                    int M = am.M(22.0f);
+                    float f = qd9Var.l0;
                     float f2 = M;
-                    float f3 = zd9Var.k0;
+                    float f3 = qd9Var.k0;
                     rect.set((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
                     v4Var.h(rect);
-                    v4Var.j((zd9Var.s0 && zd9Var.B0) ? kh6.M0(2131754841, null) : kh6.M0(2131754908, null));
-                    z2 = (zd9Var.v0 || zd9Var.b()) ? false : true;
+                    v4Var.j((qd9Var.s0 && qd9Var.B0) ? jh6.M0(2131754841, null) : jh6.M0(2131754908, null));
+                    z2 = (qd9Var.v0 || qd9Var.b()) ? false : true;
                     accessibilityNodeInfo.setEnabled(z2);
                     if (z2) {
                         v4Var.b(s4.e);
                         break;
                     }
                 } else if (i == 1) {
-                    int M2 = bm.M(40.0f);
-                    float f4 = zd9Var.j0;
+                    int M2 = am.M(40.0f);
+                    float f4 = qd9Var.j0;
                     float f5 = M2;
-                    float f6 = zd9Var.k0;
+                    float f6 = qd9Var.k0;
                     rect.set((int) (f4 - f5), (int) (f6 - f5), (int) (f4 + f5), (int) (f6 + f5));
                     v4Var.h(rect);
-                    v4Var.j(zd9Var.b() ? kh6.M0(2131745304, null) : zd9Var.s0 ? kh6.M0(2131754749, null) : zd9Var.p0 ? kh6.M0(2131754753, null) : kh6.M0(2131754742, null));
-                    accessibilityNodeInfo.setEnabled(!zd9Var.v0);
-                    if (!zd9Var.v0) {
+                    v4Var.j(qd9Var.b() ? jh6.M0(2131745290, null) : qd9Var.s0 ? jh6.M0(2131754749, null) : qd9Var.p0 ? jh6.M0(2131754753, null) : jh6.M0(2131754742, null));
+                    accessibilityNodeInfo.setEnabled(!qd9Var.v0);
+                    if (!qd9Var.v0) {
                         v4Var.b(s4.e);
                         break;
                     }
                 } else if (i == 2) {
-                    int M3 = bm.M(22.0f);
-                    float f7 = zd9Var.m0;
+                    int M3 = am.M(22.0f);
+                    float f7 = qd9Var.m0;
                     float f8 = M3;
-                    float f9 = zd9Var.k0;
+                    float f9 = qd9Var.k0;
                     rect.set((int) (f7 - f8), (int) (f9 - f8), (int) (f7 + f8), (int) (f9 + f8));
                     v4Var.h(rect);
-                    v4Var.j(kh6.M0(2131754747, null));
-                    z2 = (zd9Var.v0 || zd9Var.b()) ? false : true;
+                    v4Var.j(jh6.M0(2131754747, null));
+                    z2 = (qd9Var.v0 || qd9Var.b()) ? false : true;
                     accessibilityNodeInfo.setEnabled(z2);
                     if (z2) {
                         v4Var.b(s4.e);
@@ -321,9 +321,9 @@ public final class lz0 extends v94 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lz0(zd9 zd9Var, zd9 zd9Var2) {
-        super(zd9Var2);
-        this.q = zd9Var;
+    public lz0(qd9 qd9Var, qd9 qd9Var2) {
+        super(qd9Var2);
+        this.q = qd9Var;
         this.p = new Rect();
     }
 }

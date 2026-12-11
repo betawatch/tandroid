@@ -1,30 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class k3d {
+    public static dr3 a;
+    public static final int[] b = new int[ru7.M1];
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class k3d extends FrameLayout {
-    public final /* synthetic */ m3d a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k3d(m3d m3dVar, Context context) {
-        super(context);
-        this.a = m3dVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        c3d c3dVar = this.a.j;
-        c3dVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (c3dVar.d()) {
-            postInvalidateOnAnimation();
+    static {
+        int i = 0;
+        while (true) {
+            int[] iArr = b;
+            if (i >= 129) {
+                return;
+            }
+            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
+            i++;
         }
     }
 }

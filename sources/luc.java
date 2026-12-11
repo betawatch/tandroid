@@ -1,35 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class luc implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class luc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ muc b;
 
-    public /* synthetic */ luc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
+    public /* synthetic */ luc(muc mucVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = updates;
-        this.d = j;
+        this.b = mucVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.Updates updates = this.c;
-        VoIPService voIPService = this.b;
+        muc mucVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$49(updates, j);
+                mucVar.b.setVisibility(8);
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$41(updates, j);
+                mucVar.c.setVisibility(8);
                 break;
         }
     }

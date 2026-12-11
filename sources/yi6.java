@@ -1,33 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yi6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ej6 b;
-    public final /* synthetic */ Integer c;
+    public final /* synthetic */ dj6 b;
+    public final /* synthetic */ cj6 c;
 
-    public /* synthetic */ yi6(ej6 ej6Var, Integer num, byte b) {
+    public /* synthetic */ yi6(dj6 dj6Var, cj6 cj6Var, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = num;
+        this.b = dj6Var;
+        this.c = cj6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        Integer num = this.c;
-        ej6 ej6Var = this.b;
+        cj6 cj6Var = this.c;
+        dj6 dj6Var = this.b;
         switch (b) {
             case 0:
-                if (!ej6Var.b.isEmpty()) {
-                    bm.f3(new yi6(ej6Var, num, b2));
-                    break;
+                ArrayList arrayList = dj6Var.J;
+                arrayList.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList.isEmpty()) {
+                    dj6.s();
                 }
+                ru7.e().k(ru7.I4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = dj6Var.J;
+                arrayList2.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList2.isEmpty()) {
+                    dj6.s();
+                }
+                ru7.e().k(ru7.I4, new Object[0]);
                 break;
             default:
-                ej6Var.getNotificationCenter().k(79, num);
+                ArrayList arrayList3 = dj6Var.J;
+                arrayList3.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList3.isEmpty()) {
+                    dj6.s();
+                }
+                ru7.e().k(ru7.I4, new Object[0]);
                 break;
         }
     }

@@ -1,99 +1,51 @@
 // default package
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class shd {
-    public ng6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile ly g;
-    public volatile ly h;
-    public final Semaphore i;
-    public final Set j;
+public final class shd extends thd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ thd w;
 
-    public shd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public shd(thd thdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = thdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public final void a() {
-        if (this.h != null || this.g == null) {
-            return;
-        }
-        this.g.getClass();
-        if (this.f == null) {
-            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-        }
-        ly lyVar = this.g;
-        Executor executor = this.f;
-        if (lyVar.b == 1) {
-            lyVar.b = 2;
-            executor.execute(lyVar.a);
-            return;
-        }
-        int F = js8.F(lyVar.b);
-        if (F == 1) {
-            bqb.d("Cannot execute task: the task is already running.");
-        } else if (F != 2) {
-            bqb.d("We should never reach this state");
-        } else {
-            bqb.d("Cannot execute task: the task has already been executed (a task can be executed only once)");
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        ycf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
-            }
-        }
-        ly lyVar = this.h;
-        ly lyVar2 = this.g;
-        if (lyVar != null) {
-            lyVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        lyVar2.getClass();
-        ly lyVar3 = this.g;
-        lyVar3.c.set(true);
-        boolean cancel = lyVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
+    @Override // zcd
+    public final int m() {
+        return this.w.n() + this.r + this.s;
     }
 
-    public final void c() {
-        b();
-        this.g = new ly(this);
-        a();
+    @Override // zcd
+    public final int n() {
+        return this.w.n() + this.r;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+    @Override // zcd
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // thd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final thd subList(int i, int i2) {
+        ycf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

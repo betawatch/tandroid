@@ -1,208 +1,83 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Level;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ScrollView;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kq7 implements x63 {
-    public final /* synthetic */ byte a;
-    public final ArrayList b;
+public final class kq7 extends r4 {
+    @Override // r4
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        accessibilityEvent.setClassName(ScrollView.class.getName());
+        accessibilityEvent.setScrollable(nestedScrollView.getScrollRange() > 0);
+        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
+        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
+    }
 
-    public kq7(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new ArrayList();
-                break;
-            case 3:
-                this.b = new ArrayList();
-                break;
-            default:
-                File file = new File(System.getProperty("java.io.tmpdir"));
-                if (!file.exists()) {
-                    file.mkdirs();
-                }
-                this.b = new ArrayList();
-                break;
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        int scrollRange;
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        v4Var.i("android.widget.ScrollView");
+        if (!nestedScrollView.isEnabled() || (scrollRange = nestedScrollView.getScrollRange()) <= 0) {
+            return;
+        }
+        accessibilityNodeInfo.setScrollable(true);
+        if (nestedScrollView.getScrollY() > 0) {
+            v4Var.b(s4.g);
+            v4Var.b(s4.h);
+        }
+        if (nestedScrollView.getScrollY() < scrollRange) {
+            v4Var.b(s4.f);
+            v4Var.b(s4.i);
         }
     }
 
-    @Override // x63
-    public final long a(long j) {
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return Long.MIN_VALUE;
-        }
-        if (j < ((y63) arrayList.get(0)).b) {
-            return ((y63) arrayList.get(0)).b;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((y63) arrayList.get(i)).b;
-            if (j < j2) {
-                long j3 = ((y63) arrayList.get(i - 1)).d;
-                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
-            }
-        }
-        long j4 = ((y63) nze.b(arrayList)).d;
-        if (j4 == -9223372036854775807L || j >= j4) {
-            return Long.MIN_VALUE;
-        }
-        return j4;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
-    @Override // x63
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x003e, code lost:
+    
+        if (r5 != 16908346) goto L29;
+     */
+    @Override // r4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(y63 y63Var, long j) {
-        boolean z;
-        int size;
-        long j2 = y63Var.b;
-        p5f.f(j2 != -9223372036854775807L);
-        if (j2 <= j) {
-            long j3 = y63Var.d;
-            if (j3 == -9223372036854775807L || j < j3) {
-                z = true;
-                ArrayList arrayList = this.b;
-                for (size = arrayList.size() - 1; size >= 0; size--) {
-                    if (j2 >= ((y63) arrayList.get(size)).b) {
-                        arrayList.add(size + 1, y63Var);
-                        return z;
-                    }
-                    if (((y63) arrayList.get(size)).b <= j) {
-                        z = false;
-                    }
-                }
-                arrayList.add(0, y63Var);
-                return z;
+    public final boolean d(View view, int i, Bundle bundle) {
+        if (super.d(view, i, bundle)) {
+            return true;
+        }
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        if (nestedScrollView.isEnabled()) {
+            int height = nestedScrollView.getHeight();
+            Rect rect = new Rect();
+            if (nestedScrollView.getMatrix().isIdentity() && nestedScrollView.getGlobalVisibleRect(rect)) {
+                height = rect.height();
             }
-        }
-        z = false;
-        ArrayList arrayList2 = this.b;
-        while (size >= 0) {
-        }
-        arrayList2.add(0, y63Var);
-        return z;
-    }
-
-    @Override // x63
-    public final cu5 c(long j) {
-        int f = f(j);
-        if (f == 0) {
-            au5 au5Var = cu5.b;
-            return mh9.e;
-        }
-        y63 y63Var = (y63) this.b.get(f - 1);
-        long j2 = y63Var.d;
-        if (j2 == -9223372036854775807L || j < j2) {
-            return y63Var.a;
-        }
-        au5 au5Var2 = cu5.b;
-        return mh9.e;
-    }
-
-    @Override // x63
-    public final void clear() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (obj != null) {
-                        ffc.d();
-                        return;
-                    }
-                    try {
-                        throw null;
-                        break;
-                    } catch (Exception e) {
-                        pq7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+            if (i != 4096) {
+                if (i == 8192 || i == 16908344) {
+                    int max = Math.max(nestedScrollView.getScrollY() - ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), 0);
+                    if (max != nestedScrollView.getScrollY()) {
+                        nestedScrollView.z(0 - nestedScrollView.getScrollX(), max - nestedScrollView.getScrollY(), true);
+                        return true;
                     }
                 }
-                arrayList.clear();
-                return;
-            default:
-                arrayList.clear();
-                return;
-        }
-    }
-
-    @Override // x63
-    public final long d(long j) {
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty() || j < ((y63) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((y63) arrayList.get(i)).b;
-            if (j == j2) {
-                return j2;
             }
-            if (j < j2) {
-                y63 y63Var = (y63) arrayList.get(i - 1);
-                long j3 = y63Var.d;
-                return (j3 == -9223372036854775807L || j3 > j) ? y63Var.b : j3;
+            int min = Math.min(nestedScrollView.getScrollY() + ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), nestedScrollView.getScrollRange());
+            if (min != nestedScrollView.getScrollY()) {
+                nestedScrollView.z(0 - nestedScrollView.getScrollX(), min - nestedScrollView.getScrollY(), true);
+                return true;
             }
         }
-        y63 y63Var2 = (y63) nze.b(arrayList);
-        long j4 = y63Var2.d;
-        return (j4 == -9223372036854775807L || j < j4) ? y63Var2.b : j4;
-    }
-
-    @Override // x63
-    public final void e(long j) {
-        int f = f(j);
-        if (f == 0) {
-            return;
-        }
-        ArrayList arrayList = this.b;
-        long j2 = ((y63) arrayList.get(f - 1)).d;
-        if (j2 == -9223372036854775807L || j2 >= j) {
-            f--;
-        }
-        arrayList.subList(0, f).clear();
-    }
-
-    public final int f(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return arrayList.size();
-            }
-            if (j < ((y63) arrayList.get(i)).b) {
-                return i;
-            }
-            i++;
-        }
-    }
-
-    public final synchronized List g() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
-    }
-
-    public kq7(JSONArray jSONArray) {
-        this.a = (byte) 1;
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new vw8(optJSONObject));
-                }
-            }
-        }
-        this.b = arrayList;
+        return false;
     }
 }

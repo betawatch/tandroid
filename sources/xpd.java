@@ -1,61 +1,72 @@
 // default package
 
 import android.os.Parcel;
+import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xpd implements vh9 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ xsd b;
+public final /* synthetic */ class xpd implements mh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rsd b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ yh9 d;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ xpd(xsd xsdVar, yh9 yh9Var, String str) {
-        this.b = xsdVar;
-        this.d = yh9Var;
+    public /* synthetic */ xpd(rsd rsdVar, String str, String str2, byte b) {
+        this.a = b;
+        this.b = rsdVar;
         this.c = str;
+        this.d = str2;
     }
 
-    @Override // vh9
+    @Override // mh9
     public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        yh9 yh9Var = this.d;
-        String str = this.c;
-        xsd xsdVar = this.b;
-        hvf hvfVar = (hvf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                o5f.j("Not active connection", xsdVar.G != 1);
-                if (yh9Var != null) {
-                    vkd vkdVar = (vkd) hvfVar.k();
-                    Parcel R = vkdVar.R();
-                    R.writeString(str);
-                    vkdVar.W(R, 12);
+                rsd rsdVar = this.b;
+                String str = this.c;
+                String str2 = this.d;
+                zuf zufVar = (zuf) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                f5f.j("Not connected to device", rsdVar.G == 2);
+                nkd nkdVar = (nkd) zufVar.k();
+                Parcel R = nkdVar.R();
+                R.writeString(str);
+                R.writeString(str2);
+                int i = ztd.a;
+                R.writeInt(0);
+                nkdVar.W(R, 14);
+                synchronized (rsdVar.s) {
+                    if (rsdVar.p != null) {
+                        rsdVar.i(2477);
+                    }
+                    rsdVar.p = taskCompletionSource;
                 }
-                taskCompletionSource.setResult(null);
-                break;
+                return;
             default:
-                o5f.j("Not active connection", xsdVar.G != 1);
-                vkd vkdVar2 = (vkd) hvfVar.k();
-                Parcel R2 = vkdVar2.R();
-                R2.writeString(str);
-                vkdVar2.W(R2, 12);
-                if (yh9Var != null) {
-                    vkd vkdVar3 = (vkd) hvfVar.k();
-                    Parcel R3 = vkdVar3.R();
-                    R3.writeString(str);
-                    vkdVar3.W(R3, 11);
+                rsd rsdVar2 = this.b;
+                String str3 = this.c;
+                String str4 = this.d;
+                zuf zufVar2 = (zuf) obj;
+                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
+                HashMap hashMap = rsdVar2.C;
+                long incrementAndGet = rsdVar2.r.incrementAndGet();
+                f5f.j("Not connected to device", rsdVar2.G == 2);
+                try {
+                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
+                    nkd nkdVar2 = (nkd) zufVar2.k();
+                    Parcel R2 = nkdVar2.R();
+                    R2.writeString(str3);
+                    R2.writeString(str4);
+                    R2.writeLong(incrementAndGet);
+                    nkdVar2.W(R2, 9);
+                    return;
+                } catch (RemoteException e) {
+                    hashMap.remove(Long.valueOf(incrementAndGet));
+                    taskCompletionSource2.setException(e);
+                    return;
                 }
-                taskCompletionSource.setResult(null);
-                break;
         }
-    }
-
-    public /* synthetic */ xpd(xsd xsdVar, String str, yh9 yh9Var) {
-        this.b = xsdVar;
-        this.c = str;
-        this.d = yh9Var;
     }
 }

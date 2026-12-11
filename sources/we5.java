@@ -5,7 +5,7 @@ import android.graphics.Shader;
 import java.security.SecureRandom;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class we5 {
     public float c;
@@ -26,15 +26,15 @@ public final class we5 {
     public final void a() {
         byte b = this.i;
         if (xe5.c1(b)) {
-            this.a = j07.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.a = xz6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
             this.b = 1.0f;
         } else if (b == 1) {
             SecureRandom secureRandom = Utilities.b;
-            this.a = j07.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = j07.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+            this.a = xz6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = xz6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
         } else {
             SecureRandom secureRandom2 = Utilities.b;
-            this.a = k10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.a = j10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
             this.b = secureRandom2.nextInt(100) / 100.0f;
         }
     }
@@ -45,7 +45,7 @@ public final class we5 {
         }
         float f2 = this.e;
         if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(dv7.d3) + 1500;
+            this.e = Utilities.b.nextInt(ru7.d3) + 1500;
             this.f = 0.0f;
             if (this.a == -1.0f) {
                 a();
@@ -63,7 +63,7 @@ public final class we5 {
             this.f = f6;
             f5 = f6;
         }
-        float interpolation = t63.g.getInterpolation(f5 / f6);
+        float interpolation = r63.g.getInterpolation(f5 / f6);
         float f7 = i3;
         float f8 = this.c;
         float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
@@ -73,7 +73,7 @@ public final class we5 {
         if (!xe5.c1(b)) {
             f4 = b == 1 ? 4.0f : 2.5f;
         }
-        float M = (bm.M(122.0f) / 400.0f) * f4;
+        float M = (am.M(122.0f) / 400.0f) * f4;
         Matrix matrix = this.h;
         matrix.reset();
         matrix.postTranslate(f9, f11);

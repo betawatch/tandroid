@@ -1,78 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kt8 extends zs8 {
-    public final /* synthetic */ byte r = 1;
-    public final /* synthetic */ gf9 s;
+public final class kt8 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kt8(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
-    }
-
-    @Override // zs8, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        iwb iwbVar;
-        boolean o;
-        iwb iwbVar2;
-        byte b = this.r;
-        gf9 gf9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                lt8 lt8Var = (lt8) ((wy0) gf9Var).d;
-                lt8Var.g2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, lt8Var.V1);
-                canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), lt8Var.g2.f);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                float M = bm.M(10.0f);
-                RectF rectF2 = bm.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) gf9Var).c;
-                premiumPreviewFragment.T.reset();
-                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                iwbVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (iwbVar != null) {
-                    iwbVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = iwbVar2.b();
-                } else {
-                    o = nwb.I.o();
-                }
-                if (o) {
-                    float M2 = bm.M(1.0f);
-                    premiumPreviewFragment.R.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kt8(wy0 wy0Var, Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        this.s = wy0Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kt8(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
     }
 }

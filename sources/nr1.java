@@ -1,31 +1,67 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class nr1 implements zu7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ av6 b;
-    public final /* synthetic */ kw1 c;
-    public final /* synthetic */ kw1 d;
+public final class nr1 extends u11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ td2 f;
+    public final /* synthetic */ hw1 g;
 
-    public nr1(kw1 kw1Var, int i, av6 av6Var, kw1 kw1Var2) {
-        this.d = kw1Var;
-        this.a = i;
-        this.b = av6Var;
-        this.c = kw1Var2;
+    public /* synthetic */ nr1(hw1 hw1Var, int i, td2 td2Var, byte b) {
+        this.d = b;
+        this.g = hw1Var;
+        this.e = i;
+        this.f = td2Var;
     }
 
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = dv7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            bm.g3(new mr1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            dv7.f(i3).n(this, i4);
+    @Override // u11
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    am.g3(new ae((Object) this, this.e, (byte) 17), 240L);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    am.g3(new ae((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    am.g3(new ae((Object) this, this.e, (byte) 20), 240L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // u11
+    public final void d() {
+        byte b = this.d;
+        td2 td2Var = this.f;
+        int i = this.e;
+        hw1 hw1Var = this.g;
+        switch (b) {
+            case 0:
+                hw1Var.yc = i;
+                hw1Var.zc = 6;
+                td2Var.invalidate();
+                break;
+            case 1:
+                hw1Var.yc = i;
+                hw1Var.zc = 5;
+                hw1Var.Bc = null;
+                td2Var.invalidate();
+                break;
+            default:
+                hw1Var.yc = i;
+                hw1Var.zc = 7;
+                td2Var.invalidate();
+                break;
         }
     }
 }

@@ -1,75 +1,84 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.util.Property;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yx1 implements bk, w46, rfc {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ zu7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class yx1 extends Property {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ yx1(kw1 kw1Var, pa7 pa7Var, qfa qfaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = qfaVar;
-        this.b = z;
-        this.d = pa7Var;
-        this.a = keyboardButtonProto;
-        this.e = twoStepVerificationActivity;
-        this.f = kw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        super(Float.class, "attach_scale");
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_alpha");
+                break;
+            case 2:
+                this.b = chatActivityEnterView;
+                super(Float.class, "attach_layout_translation_x");
+                break;
+            case 3:
+                this.b = chatActivityEnterView;
+                super(Float.class, "message_text_translation_x");
+                break;
+            case 4:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_scale");
+                break;
+            default:
+                this.b = chatActivityEnterView;
+                break;
+        }
     }
 
-    @Override // bk
-    public final void A(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        String str = (String) this.a;
-        la7 la7Var = (la7) this.f;
-        int i3 = ChatActivityEnterView.W7;
-        chatActivityEnterView.e(document, str, this.e, la7Var, this.b, z, i, i2);
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                return Float.valueOf(chatActivityEnterView.F);
+            case 1:
+                return Float.valueOf(chatActivityEnterView.n);
+            case 2:
+                return Float.valueOf(chatActivityEnterView.y);
+            case 3:
+                return Float.valueOf(chatActivityEnterView.H);
+            default:
+                return Float.valueOf(chatActivityEnterView.h);
+        }
     }
 
-    @Override // w46
-    public final void a(String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        String[] strArr = (String[]) this.d;
-        boolean[] zArr = (boolean[]) this.e;
-        String str2 = (String) this.a;
-        ou ouVar = (ou) this.f;
-        RectF rectF = ProfileActivity.s7;
-        strArr[0] = str;
-        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !am9.c0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || we2.t0(chat)) && ("uk".equals(str) || "ru".equals(str)))));
-        ouVar.run();
-    }
-
-    @Override // rfc
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((qfa) this.c).m0(this.b, (pa7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (kw1) this.f);
-    }
-
-    public /* synthetic */ yx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z) {
-        this.c = chatActivityEnterView;
-        this.d = document;
-        this.a = str;
-        this.e = obj;
-        this.f = la7Var;
-        this.b = z;
-    }
-
-    public /* synthetic */ yx1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, ou ouVar) {
-        this.c = profileActivity;
-        this.d = strArr;
-        this.e = zArr;
-        this.a = str;
-        this.b = z;
-        this.f = ouVar;
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.F = ((Float) obj2).floatValue();
+                chatActivityEnterView.q2();
+                break;
+            case 1:
+                chatActivityEnterView.n = ((Float) obj2).floatValue();
+                chatActivityEnterView.v2();
+                break;
+            case 2:
+                chatActivityEnterView.y = ((Float) obj2).floatValue();
+                chatActivityEnterView.q2();
+                break;
+            case 3:
+                chatActivityEnterView.H = ((Float) obj2).floatValue();
+                chatActivityEnterView.z2();
+                break;
+            default:
+                chatActivityEnterView.h = ((Float) obj2).floatValue();
+                chatActivityEnterView.v2();
+                break;
+        }
     }
 }

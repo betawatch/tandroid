@@ -1,236 +1,65 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.drawable.GradientDrawable;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class zd implements iwb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class zd extends Drawable implements bwb {
+    public final ca9 a;
+    public final GradientDrawable b;
+    public final int c;
+    public final int d;
+    public final ewb e;
 
-    public /* synthetic */ zd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zd(ca9 ca9Var, int i, int i2, int i3, ewb ewbVar) {
+        this.a = ca9Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = ewbVar;
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(am.M(128.0f));
     }
 
-    @Override // iwb
-    public final boolean b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return nwb.I.o();
-            case 3:
-                return ((bc8) obj).T;
-            case 4:
-                return ((zyb) obj).f.a.b();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int width = this.a.getWidth();
+        int i = this.c;
+        GradientDrawable gradientDrawable = this.b;
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((r0.getHeight() - i) / 2.0f), (int) ((r0.getWidth() + i) / 2.0f), (int) ((r0.getHeight() + i) / 2.0f));
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        int i = this.d;
+        if (i >= 0) {
+            this.b.setColor(jwb.w0(i, this.e));
+            invalidateSelf();
         }
     }
 
-    @Override // iwb
-    public final void c(float f, float f2, int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            default:
-                nwb.q(f, f2, i, i2);
-                break;
-            case 4:
-                eyb eybVar = ((zyb) this.b).f.a;
-                if (eybVar == null) {
-                    nwb.q(f, f2, i, i2);
-                    break;
-                } else {
-                    eybVar.c(f, f2, i, i2);
-                    break;
-                }
-        }
-    }
-
-    @Override // iwb
-    public final ColorFilter d() {
-        byte b = this.a;
-        return nwb.v3;
-    }
-
-    @Override // iwb
-    public final Paint e(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return nwb.U0(str);
-            case 3:
-                return nwb.U0(str);
-            case 4:
-                return ((zyb) this.b).f.a.e(str);
-        }
-    }
-
-    @Override // iwb
-    public final boolean f() {
-        byte b = this.a;
-        return bna.C0;
-    }
-
-    @Override // iwb
-    public final int g(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((de) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((kw1) obj).getThemedColor(i);
-            case 3:
-                return j(i);
-            case 4:
-                return ((zyb) obj).f.a.j(i);
-            default:
-                return ((bic) obj).I(i);
-        }
-    }
-
-    @Override // iwb
-    public final Drawable getDrawable(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            case 3:
-                bc8 bc8Var = (bc8) obj;
-                if (str.equals("drawableMsgIn")) {
-                    return bc8Var.x;
-                }
-                if (str.equals("drawableMsgInSelected")) {
-                    return bc8Var.y;
-                }
-                iwb iwbVar = bc8Var.s;
-                return iwbVar != null ? iwbVar.getDrawable(str) : nwb.Q0(str);
-            case 4:
-                dzb dzbVar = ((zyb) obj).f;
-                if (str.equals("drawableMsgOut")) {
-                    return dzbVar.T;
-                }
-                if (str.equals("drawableMsgOutSelected")) {
-                    return dzbVar.U;
-                }
-                if (str.equals("drawableMsgOutMedia")) {
-                    return dzbVar.V;
-                }
-                if (str.equals("drawableMsgOutMediaSelected")) {
-                    return dzbVar.W;
-                }
-                eyb eybVar = dzbVar.a;
-                return eybVar != null ? eybVar.getDrawable(str) : nwb.Q0(str);
-            default:
-                return null;
-        }
-    }
-
-    @Override // iwb
-    public final boolean h() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return false;
-            case 4:
-                return ((zyb) this.b).f.a.h();
-            default:
-                return false;
-        }
-    }
-
-    @Override // iwb
-    public final iwb i() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // iwb
-    public final int j(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((de) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((kw1) obj).getThemedColor(i);
-            case 3:
-                bc8 bc8Var = (bc8) obj;
-                SparseIntArray sparseIntArray = bc8Var.w;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                iwb iwbVar = bc8Var.s;
-                return iwbVar != null ? iwbVar.j(i) : nwb.x0(null, i, false);
-            case 4:
-                return ((zyb) obj).f.a.j(i);
-            default:
-                return ((bic) obj).I(i);
-        }
-    }
-
-    @Override // iwb
-    public final void k(int i, int i2) {
-        byte b = this.a;
-    }
-
-    @Override // iwb
-    public final int l(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((de) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((kw1) obj).getThemedColor(i);
-            case 3:
-                return j(i);
-            case 4:
-                return ((zyb) obj).f.a.l(i);
-            default:
-                return ((bic) obj).I(i);
-        }
-    }
-
-    private final void a(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
-    }
-
-    private final void n(int i, int i2) {
-    }
-
-    private final void o(int i, int i2) {
-    }
-
-    private final void p(int i, int i2) {
-    }
-
-    private final void q(int i, int i2) {
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

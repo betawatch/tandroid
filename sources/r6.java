@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class r6 {
     public s6 a;
@@ -13,7 +13,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public iwb h;
+    public ewb h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -44,9 +44,9 @@ public final class r6 {
                     i2++;
                 }
             }
-            t7 f = s6Var.f(childCount, this.b, this.c, null, this.e, this.f, this.g, null, this.h);
-            this.m = f;
-            f.setVisibility(this.l);
+            t7 e = s6Var.e(childCount, this.b, this.c, null, this.e, this.f, this.g, null, this.h);
+            this.m = e;
+            e.setVisibility(this.l);
             String str = this.d;
             if (str != null) {
                 this.m.setContentDescription(str);
@@ -66,17 +66,17 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((glc) obj).a(this.m);
+                    ((xkc) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(tm1 tm1Var) {
+    public final void b(qm1 qm1Var) {
         t7 t7Var = this.m;
         if (t7Var != null) {
-            tm1Var.a(t7Var);
+            qm1Var.a(t7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -84,7 +84,7 @@ public final class r6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(tm1Var);
+        arrayList.add(qm1Var);
     }
 
     public final void c() {

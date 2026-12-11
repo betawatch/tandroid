@@ -3,9 +3,9 @@
 import android.content.Context;
 import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class hd1 extends mw9 {
+public final class hd1 extends cw9 {
     public final /* synthetic */ jd1 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,9 +14,9 @@ public final class hd1 extends mw9 {
         this.G = jd1Var;
     }
 
-    @Override // mw9
+    @Override // cw9
     public final void c() {
-        bm.r(this.h);
+        am.r(this.h);
         if (this.c <= 0) {
             a(true);
         } else {
@@ -24,7 +24,7 @@ public final class hd1 extends mw9 {
         }
         jd1 jd1Var = this.G;
         if (jd1Var.O1) {
-            jd1Var.z(true, false);
+            jd1Var.A(true, false);
         }
     }
 }

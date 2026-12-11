@@ -1,11 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.graphics.Canvas;
+import android.view.View;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public interface vkb {
-    void h(boolean z);
+public abstract class vkb {
+    public abstract void a(Canvas canvas, float f);
 
-    boolean o(long j, int i, int i2, int i3, wkb wkbVar);
+    public abstract void b(boolean z);
 
-    void p(long j, int i, rd8 rd8Var);
+    public abstract void c(View view);
 }

@@ -1,45 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class b3b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
+public final class b3b extends yy0 {
+    public ArrayList R1;
+    public LimitPreviewView S1;
 
-    public /* synthetic */ b3b(d3b d3bVar, byte b) {
-        this.a = b;
-        this.b = d3bVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        d3b d3bVar = this.b;
-        switch (b) {
-            case 0:
-                d3bVar.l0 = false;
-                break;
-            case 1:
-                d3bVar.l0 = false;
-                break;
-            case 2:
-                d3bVar.Q.setVisibility(4);
-                break;
-            case 3:
-                d3bVar.A0 = d3bVar.z0;
-                d3bVar.d(d3bVar.c0);
-                break;
-            default:
-                d3bVar.B0 = 1.0f;
-                FrameLayout frameLayout = d3bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(d3bVar.B0);
-                d3bVar.invalidate();
-                break;
+    public final void T0(long j) {
+        ArrayList arrayList = this.R1;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
         }
+        this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) j10.g(1, arrayList));
     }
 }

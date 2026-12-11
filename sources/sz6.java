@@ -1,63 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.widget.SeekBar;
+import j$.util.DesugarCollections;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class sz6 {
-    public final n57 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
+public final class sz6 extends k17 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cq b;
 
-    public sz6(n57 n57Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5 = true;
-        p5f.f(!z4 || z2);
-        p5f.f(!z3 || z2);
-        if (z && (z2 || z3 || z4)) {
-            z5 = false;
-        }
-        p5f.f(z5);
-        this.a = n57Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
+    public /* synthetic */ sz6(cq cqVar, byte b) {
+        this.a = b;
+        this.b = cqVar;
     }
 
-    public final sz6 a(long j) {
-        if (j == this.d) {
-            return this;
+    @Override // k17
+    public final void d(p17 p17Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((vz6) cqVar).f();
+                break;
+            case 2:
+                ((s07) cqVar).e();
+                break;
+            case 3:
+                ((d17) cqVar).n();
+                break;
         }
-        return new sz6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
     }
 
-    public final sz6 b(long j, long j2) {
-        if (j == this.b && j2 == this.c) {
-            return this;
+    @Override // k17
+    public final void e(p17 p17Var) {
+        w64 b;
+        f17 f17Var;
+        byte b2 = this.a;
+        cq cqVar = this.b;
+        switch (b2) {
+            case 0:
+                ((vz6) cqVar).f();
+                break;
+            case 1:
+                ((i07) cqVar).q(true);
+                break;
+            case 2:
+                ((s07) cqVar).e();
+                break;
+            default:
+                d17 d17Var = (d17) cqVar;
+                if (p17Var == d17Var.r && p17.a() != null) {
+                    o17 o17Var = p17Var.a;
+                    r17.b();
+                    for (p17 p17Var2 : DesugarCollections.unmodifiableList(o17Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(d17Var.r.v).contains(p17Var2) && (b = d17Var.r.b(p17Var2)) != null && (f17Var = (f17) b.b) != null && f17Var.d && !d17Var.w.contains(p17Var2)) {
+                            d17Var.o();
+                            d17Var.l();
+                            break;
+                        }
+                    }
+                }
+                d17Var.n();
+                break;
         }
-        return new sz6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // k17
+    public final void f(p17 p17Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((vz6) cqVar).f();
+                break;
+            case 2:
+                ((s07) cqVar).e();
+                break;
+            case 3:
+                ((d17) cqVar).n();
+                break;
         }
-        if (obj == null || sz6.class != obj.getClass()) {
-            return false;
-        }
-        sz6 sz6Var = (sz6) obj;
-        return this.b == sz6Var.b && this.d == sz6Var.d && this.e == sz6Var.e && this.f == sz6Var.f && this.g == sz6Var.g && this.h == sz6Var.h && this.i == sz6Var.i && this.a.equals(sz6Var.a);
     }
 
-    public final int hashCode() {
-        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
+    @Override // k17
+    public final void g(p17 p17Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((vz6) cqVar).dismiss();
+                break;
+            case 2:
+                ((s07) cqVar).dismiss();
+                break;
+            case 3:
+                d17 d17Var = (d17) cqVar;
+                d17Var.r = p17Var;
+                d17Var.o();
+                d17Var.l();
+                break;
+        }
+    }
+
+    @Override // k17
+    public final void i() {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 1:
+                ((i07) cqVar).q(false);
+                break;
+            case 3:
+                ((d17) cqVar).n();
+                break;
+        }
+    }
+
+    @Override // k17
+    public final void k(p17 p17Var) {
+        v07 v07Var;
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 1:
+                i07 i07Var = (i07) cqVar;
+                SeekBar seekBar = (SeekBar) i07Var.i0.get(p17Var);
+                int i = p17Var.p;
+                short s = i07.G0;
+                if (seekBar != null && i07Var.d0 != p17Var) {
+                    seekBar.setProgress(i);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = d17.k0;
+                d17 d17Var = (d17) cqVar;
+                if (d17Var.N != p17Var && (v07Var = (v07) d17Var.M.get(p17Var.c)) != null) {
+                    int i3 = v07Var.v.p;
+                    v07Var.u(i3 == 0);
+                    v07Var.x.setProgress(i3);
+                    break;
+                }
+                break;
+        }
     }
 }

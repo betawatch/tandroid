@@ -1,51 +1,40 @@
 // default package
 
 import java.util.Iterator;
-import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xvd extends ttd {
-    public final transient dld c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class xvd extends ntd {
+    public final transient gwd c;
+    public final transient awd d;
 
-    public xvd(dld dldVar, Object[] objArr, int i) {
-        this.c = dldVar;
-        this.d = objArr;
-        this.e = i;
+    public xvd(gwd gwdVar, awd awdVar) {
+        this.c = gwdVar;
+        this.d = awdVar;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
-        }
-        return false;
+        return this.c.get(obj) != null;
     }
 
-    @Override // ksd
+    @Override // esd
     public final int h(Object[] objArr) {
-        return k().h(objArr);
+        return this.d.h(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
+        return this.d.listIterator(0);
     }
 
-    @Override // ttd
-    public final btd n() {
-        return new qvd(this);
+    @Override // ntd, esd
+    public final vsd k() {
+        return this.d;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.e;
+        return this.c.h;
     }
 }

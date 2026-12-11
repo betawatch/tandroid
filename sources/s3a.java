@@ -1,147 +1,309 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s3a implements ve9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ FrameLayout c;
+public final class s3a extends Drawable {
+    public final Paint b;
+    public boolean f;
+    public byte j;
+    public boolean m;
+    public cx6 o;
+    public float p;
+    public float q;
+    public float r;
+    public int a = ru7.d4;
+    private Path c = new Path();
+    public final RectF d = new RectF();
+    public long e = -1;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public final float[] i = new float[2];
+    public byte k = 0;
+    public boolean l = false;
+    public final fn n = new fn(1.0f, new mw9(this, 10), 0, 350, r63.h);
 
-    public /* synthetic */ s3a(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+    public s3a() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(am.M(1.333f));
     }
 
-    @Override // ve9
-    public final void d(int i, View view) {
-        bd9 bd9Var;
-        TLRPC.Document document;
-        byte b = this.a;
-        int i2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                y3a y3aVar = (y3a) frameLayout;
-                e eVar = y3aVar.H;
-                wy0 wy0Var = y3aVar.c;
-                pa7 E = wy0Var.E(i);
-                if (E != null) {
-                    if (!y3aVar.J.x()) {
-                        if (view instanceof v3a) {
-                            dna dnaVar = ((v3a) view).a;
-                            pa7 message = dnaVar.getMessage();
-                            TLRPC.Document F0 = message.F0();
-                            if (dnaVar.H) {
-                                if (message.h4() || pa7.R4(message.k)) {
-                                    MediaController.z().V(message);
-                                    break;
-                                } else {
-                                    boolean x = message.x();
-                                    if (!x) {
-                                        TLRPC.Message message2 = message.k;
-                                        boolean z = message2 != null && message2.noforwards;
-                                        TLRPC.Chat M0 = E.k.peer_id.channel_id != 0 ? xi7.s1(njc.t0).M0(Long.valueOf(E.k.peer_id.channel_id)) : null;
-                                        if (M0 == null) {
-                                            M0 = E.k.peer_id.chat_id != 0 ? xi7.s1(njc.t0).M0(Long.valueOf(E.k.peer_id.chat_id)) : null;
-                                        }
-                                        if (M0 != null) {
-                                            z = M0.noforwards;
-                                        }
-                                        x = x || z;
-                                    }
-                                    if (x) {
-                                        PhotoViewer.r0().T1(null, eVar, null);
-                                        ArrayList arrayList = new ArrayList();
-                                        arrayList.add(message);
-                                        PhotoViewer.r0().T1(null, eVar, null);
-                                        PhotoViewer.r0().n1(arrayList, 0, 0L, 0L, 0L, new xk8());
-                                        break;
-                                    } else {
-                                        bm.t2(message, y3aVar.G, eVar);
-                                    }
-                                }
-                            } else if (dnaVar.G) {
-                                hf4.H(k5.a(njc.t0).a).g(F0);
-                                dnaVar.f(true);
-                            } else {
-                                E.P = true;
-                                hf4.H(k5.a(njc.t0).a).Z(F0, E, 0, 0);
-                                dnaVar.f(true);
-                                ws3.q(i2).y();
-                            }
-                            y3aVar.d(true);
-                        }
-                        if (view instanceof yma) {
-                            ((yma) view).a();
-                            break;
-                        }
-                    } else {
-                        y3aVar.J.n(E, view, 0);
-                        ck4 ck4Var = y3aVar.K;
-                        int f1 = E.f1();
-                        ck4Var.a = pa7.B0(E.k);
-                        ck4Var.b = f1;
-                        wy0Var.g(i);
-                        if (!y3aVar.J.x()) {
-                            wy0Var.m(0, ((y3a) wy0Var.d).r);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                m9a m9aVar = (m9a) frameLayout;
-                try {
-                    if (!(view instanceof u8a)) {
-                        if (!(view instanceof ImageView)) {
-                            if (!(view instanceof p8a)) {
-                                if (view != null) {
-                                    view.callOnClick();
-                                    break;
-                                }
-                            } else {
-                                m9aVar.h(i, (p8a) view);
-                                if (i2 != 1 && i2 != 11) {
-                                    m9aVar.performHapticFeedback(3, 1);
-                                }
-                            }
-                        } else {
-                            m9aVar.n(view, null);
-                            if (i2 != 1 && i2 != 11) {
-                                m9aVar.performHapticFeedback(3, 1);
-                            }
-                        }
-                    } else {
-                        u8a u8aVar = (u8a) view;
-                        if (u8aVar.s || (((bd9Var = u8aVar.y) != null && bd9Var.a) || i2 == 13 || i2 == 14)) {
-                            m9aVar.k();
-                            m9aVar.q(u8aVar, u8aVar.y);
-                        } else if (!u8aVar.R || (document = u8aVar.d) == null) {
-                            m9aVar.n(u8aVar, u8aVar.e);
-                        } else if (m9aVar.a0 == 6) {
-                            m9aVar.o(u8aVar, Long.valueOf(document.id), document, u8aVar.w, null);
-                        } else {
-                            m9aVar.o(u8aVar, null, document, u8aVar.w, null);
-                        }
-                        if (i2 != 1 && i2 != 11) {
-                            m9aVar.performHapticFeedback(3, 1);
-                        }
-                    }
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
+    public final void a(int i) {
+        Paint paint = this.b;
+        paint.setColor(i);
+        this.a = paint.getAlpha();
+        paint.setAlpha(ru7.d4);
+    }
+
+    public final void b(int i) {
+        c(i, true, false);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, boolean z, boolean z2) {
+        if (this.k == i) {
+            if (i != 2) {
+                am.r(this.o);
+                this.o = null;
+                return;
+            }
+            return;
         }
+        if (!z2 && i == 2) {
+            if (this.o == null) {
+                cx6 cx6Var = new cx6(this, i, z);
+                this.o = cx6Var;
+                am.g3(cx6Var, 65L);
+                return;
+            }
+            return;
+        }
+        cx6 cx6Var2 = this.o;
+        if (cx6Var2 != null) {
+            am.r(cx6Var2);
+        }
+        fn fnVar = this.n;
+        boolean z3 = false;
+        if (fnVar.c < 1.0f && z) {
+            c(this.k, false, false);
+        }
+        if (i == 2) {
+            this.g = 180.0f;
+            this.e = -1L;
+        } else if (this.k == 2) {
+            if (i == 0) {
+                this.h = -45.0f;
+            } else {
+                this.h = 0.0f;
+            }
+        }
+        if (z) {
+            byte b = this.k;
+            this.j = b;
+            this.k = i;
+            if (b == 2 && i != 2) {
+                z3 = true;
+            }
+            this.l = z3;
+            fnVar.e(true, 0.0f);
+        } else {
+            this.k = i;
+            this.j = i;
+            this.l = false;
+            fnVar.e(true, 1.0f);
+        }
+        invalidateSelf();
+    }
+
+    public final float d(float f) {
+        return xz6.B(0.5f, f, this.p, this.q);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r19v0 */
+    /* JADX WARN: Type inference failed for: r19v1 */
+    /* JADX WARN: Type inference failed for: r19v3 */
+    /* JADX WARN: Type inference failed for: r19v4 */
+    /* JADX WARN: Type inference failed for: r23v0 */
+    /* JADX WARN: Type inference failed for: r23v1 */
+    /* JADX WARN: Type inference failed for: r23v2 */
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        ?? r19;
+        float f;
+        ?? r23;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        boolean z;
+        Rect bounds = getBounds();
+        this.p = Math.min(bounds.width(), bounds.height());
+        this.q = bounds.centerX();
+        this.r = bounds.centerY();
+        int i = this.a;
+        if (i < 255) {
+            float f6 = bounds.left;
+            float f7 = bounds.top;
+            float f8 = bounds.right;
+            float f9 = bounds.bottom;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(f6, f7, f8, f9, i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float e = this.n.e(false, this.l ? 0.0f : 1.0f);
+        byte b = this.k;
+        byte b2 = this.j;
+        float f10 = b == 0 ? b2 == 0 ? 1.0f : e : b2 == 0 ? 1.0f - e : 0.0f;
+        float f11 = b == 1 ? b2 == 1 ? 1.0f : e : b2 == 1 ? 1.0f - e : 0.0f;
+        float f12 = b == 2 ? b2 == 2 ? 1.0f : e : b2 == 2 ? 1.0f - e : 0.0f;
+        Paint paint = this.b;
+        if (f10 > 0.0f) {
+            boolean z2 = true;
+            float U1 = am.U1(d(0.25f), d(0.444f), f10);
+            float U12 = am.U1(e(0.5f), e(0.444f), f10);
+            float U13 = am.U1(0.0f, this.p * 0.208f, f10);
+            r19 = z2;
+            if (U13 >= this.p * 0.075f) {
+                canvas2.drawCircle(U1, U12, U13, paint);
+                r19 = z2;
+            }
+        } else {
+            r19 = 1;
+        }
+        if (f10 > 0.0f || f11 > 0.0f) {
+            canvas2.save();
+            f = 45.0f;
+            canvas2.rotate(f10 * 45.0f, this.q, this.r);
+            float d = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.7638f) * f11) + (d(0.914f) * f10);
+            float e2 = e(0.5f);
+            r23 = 0;
+            float d2 = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.2409f) * f11) + (d(0.658f) * f10);
+            float e3 = e(0.5f);
+            if (e2f.a(d, e2, d2, e3) <= this.p * 0.075f) {
+                f2 = f12;
+                f3 = 0.0f;
+                f4 = 0.5f;
+                f5 = 0.25f;
+            } else {
+                f2 = f12;
+                f3 = 0.0f;
+                f4 = 0.5f;
+                f5 = 0.25f;
+                canvas2.drawLine(d, e2, d2, e3, paint);
+            }
+            canvas2.restore();
+        } else {
+            f = 45.0f;
+            f3 = 0.0f;
+            r23 = 0;
+            f5 = 0.25f;
+            f2 = f12;
+            f4 = 0.5f;
+        }
+        if (f11 > f3) {
+            float U14 = this.j == 2 ? am.U1(d(0.75f), d(0.2409f), f11) : d(0.2409f);
+            canvas2.save();
+            canvas2.rotate(f10 * f, this.q, this.r);
+            float d3 = (d(0.2452f) * f11) + U14;
+            float U15 = am.U1(e(f4), e(f5), f11);
+            float e4 = e(f4);
+            float d4 = (d(0.2452f) * f11) + U14;
+            float U16 = am.U1(e(f4), e(0.75f), f11);
+            if (Math.max(e2f.a(d3, U15, U14, e4), e2f.a(d4, U16, U14, e4)) > this.p * 0.075f) {
+                this.c.rewind();
+                this.c.moveTo(d3, U15);
+                this.c.lineTo(U14, e4);
+                this.c.lineTo(d4, U16);
+                canvas2.drawPath(this.c, paint);
+            }
+            canvas2.restore();
+        }
+        if (f2 > f3) {
+            long j = this.e;
+            if (j < 0 && f2 > 0.8f) {
+                j = System.currentTimeMillis();
+                this.e = j;
+                this.m = this.l;
+            }
+            if (j > 0) {
+                float[] fArr = this.i;
+                bk2.a((System.currentTimeMillis() - this.e) % 5400.0f, fArr);
+                float f13 = fArr[r23];
+                float f14 = fArr[r19];
+                if (this.k != 2 && !this.l) {
+                    float max = Math.max(f3, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
+                    f14 = Math.min(f14, this.h + max);
+                    f13 = am.U1(f14, Math.min(f13, max + this.h), f2);
+                }
+                float f15 = this.h;
+                float f16 = this.g;
+                float f17 = f16 + f13;
+                float f18 = f16 + f14;
+                float f19 = f17 % 360.0f;
+                if (f19 < 0.0f) {
+                    f19 += 360.0f;
+                }
+                float f20 = f18 % 360.0f;
+                if (f20 < 0.0f) {
+                    f20 += 360.0f;
+                }
+                boolean z3 = (f19 <= f20 ? f15 < f19 || f15 > f20 : f15 < f19 && f15 > f20) ? r23 : r19;
+                boolean z4 = this.l;
+                if (z4 && !this.m) {
+                    this.m = z4;
+                    this.f = z3;
+                }
+                boolean z5 = this.f;
+                if (!z5 || z3) {
+                    z = r23;
+                } else {
+                    z = r23;
+                    this.f = z;
+                    z5 = z;
+                }
+                if (z4 && z3 && !z5) {
+                    this.l = z;
+                }
+                float d5 = d(f5);
+                float e5 = e(f5);
+                float d6 = d(0.75f);
+                float e6 = e(0.75f);
+                float f21 = f13;
+                RectF rectF = this.d;
+                rectF.set(d5, e5, d6, e6);
+                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
+                invalidateSelf();
+            }
+        }
+        if (this.a < 255) {
+            canvas.restore();
+        }
+        if (e < 1.0f) {
+            invalidateSelf();
+        }
+    }
+
+    public final float e(float f) {
+        return xz6.B(0.5f, f, this.p, this.r);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return am.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return am.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

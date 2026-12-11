@@ -2,25 +2,25 @@
 
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d65 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pu b;
+    public final /* synthetic */ f6a b;
 
-    public /* synthetic */ d65(pu puVar, byte b) {
+    public /* synthetic */ d65(f6a f6aVar, byte b) {
         this.a = b;
-        this.b = puVar;
+        this.b = f6aVar;
     }
 
     public final Boolean a(MotionEvent motionEvent) {
         byte b = this.a;
-        pu puVar = this.b;
+        f6a f6aVar = this.b;
         switch (b) {
             case 0:
-                return puVar.c(motionEvent);
+                return f6aVar.c(motionEvent);
             default:
-                return puVar.d(motionEvent);
+                return f6aVar.d(motionEvent);
         }
     }
 }

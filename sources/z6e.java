@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class z6e {
-    public static final zo a = new zo("AppDataSearch.LIGHTWEIGHT_API", new ex5((byte) 15), new xo());
+public final class z6e extends k43 {
+    public final zl7 b;
+
+    public z6e(zl7 zl7Var) {
+        super((byte) 4);
+        this.b = zl7Var;
+    }
+
+    @Override // k43
+    public final Object a(Object obj) {
+        xr5 xr5Var = (xr5) obj;
+        Context b = this.b.b();
+        m55.b.getClass();
+        return new xpe(xr5Var, f65.a(b) >= 204700000 ? new bxc(b, xr5Var) : new z41(b, xr5Var), zif.c());
+    }
 }

@@ -3,22 +3,22 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bw0 extends bm3 {
+public final class bw0 extends am3 {
     public final /* synthetic */ boolean[] J4;
-    public final /* synthetic */ xw0 K4;
+    public final /* synthetic */ ww0 K4;
     public final /* synthetic */ zw0 L4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bw0(zw0 zw0Var, Bundle bundle, boolean[] zArr, xw0 xw0Var) {
+    public bw0(zw0 zw0Var, Bundle bundle, boolean[] zArr, ww0 ww0Var) {
         super(bundle);
         this.L4 = zw0Var;
         this.J4 = zArr;
-        this.K4 = xw0Var;
+        this.K4 = ww0Var;
     }
 
-    @Override // bm3, org.telegram.ui.ActionBar.e
+    @Override // am3, org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         JSONObject jSONObject;
         super.onFragmentDestroy();

@@ -1,42 +1,53 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class grc extends sa6 {
-    public final /* synthetic */ nh2 r;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class grc {
+    public final WeakReference a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public grc(nh2 nh2Var, Context context) {
-        super(context);
-        this.r = nh2Var;
+    public grc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((bm.M(21.0f) + r6.getRight()) > ((lrc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // sa6, eg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, dg9 dg9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
-            j += bm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= bm.M(60.0f);
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
         }
-        int k = k(p(), view);
-        int max = Math.max(dv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            dg9Var.b(-j, -k, max, this.j);
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(jrc jrcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (jrcVar != null) {
+                view.animate().setListener(new hj8((Object) jrcVar, view, (byte) 22));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

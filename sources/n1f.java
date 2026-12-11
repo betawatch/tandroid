@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class n1f {
-    public static a86 a(dv4 dv4Var) {
-        dl5 dl5Var = dl5.d;
-        o0a o0aVar = new o0a();
-        o0aVar.a = dv4Var;
-        o0aVar.b = dl5Var;
-        return o0aVar;
+public final class n1f implements fy7 {
+    public static final n1f a = new n1f();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
-    public static gpb b(dv4 dv4Var) {
-        dv4Var.getClass();
-        return new gpb(dv4Var);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

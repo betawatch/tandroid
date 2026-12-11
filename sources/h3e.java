@@ -1,119 +1,62 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h3e extends LinkedHashMap {
-    public static final h3e b;
-    public boolean a = true;
+public abstract class h3e {
+    public static final StringBuilder a;
 
     static {
-        h3e h3eVar = new h3e();
-        b = h3eVar;
-        h3eVar.a = false;
+        Locale locale = Locale.ROOT;
+        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
+        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
+        a = new StringBuilder(33);
     }
 
-    public static int c(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof cle)) {
-                return obj.hashCode();
-            }
-            c9d.b();
-            return 0;
-        }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = bxd.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
-    }
-
-    public final void b() {
-        if (this.a) {
+    public static void a(long j, StringBuilder sb) {
+        if (j == 0) {
+            sb.append("0s");
             return;
         }
-        c9d.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
+        sb.ensureCapacity(sb.length() + 27);
+        boolean z = false;
+        if (j < 0) {
+            sb.append("-");
+            if (j != Long.MIN_VALUE) {
+                j = -j;
+            } else {
+                j = Long.MAX_VALUE;
+                z = true;
             }
         }
-        return true;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += c(entry.getKey()) ^ c(entry.getValue());
+        if (j >= 86400000) {
+            sb.append(j / 86400000);
+            sb.append("d");
+            j %= 86400000;
         }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = bxd.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = bxd.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        if (true == z) {
+            j = 25975808;
         }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+        if (j >= 3600000) {
+            sb.append(j / 3600000);
+            sb.append("h");
+            j %= 3600000;
+        }
+        if (j >= 60000) {
+            sb.append(j / 60000);
+            sb.append("m");
+            j %= 60000;
+        }
+        if (j >= 1000) {
+            sb.append(j / 1000);
+            sb.append("s");
+            j %= 1000;
+        }
+        if (j > 0) {
+            sb.append(j);
+            sb.append("ms");
+        }
     }
 }

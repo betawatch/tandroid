@@ -1,23 +1,61 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class l64 extends jv5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l64 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p64 b;
 
-    @Override // jv5
-    public final vo6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(qn5.a(a));
-        }
-        return null;
+    public /* synthetic */ l64(p64 p64Var, byte b) {
+        this.a = b;
+        this.b = p64Var;
     }
 
-    @Override // jv5
-    public final char c() {
-        return '&';
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p64 p64Var = this.b;
+        switch (b) {
+            case 0:
+                p64Var.g(am.c2(p64Var.N, p64Var.k0, p64Var.S.getAnimatedFraction()));
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p64Var.p0 = floatValue;
+                p64Var.setAlpha(floatValue);
+                o64 o64Var = p64Var.J;
+                if (o64Var != null) {
+                    o64Var.setScaleX(Utilities.i(p64Var.p0 * 1.25f, 1.0f, 0.0f) * am.U1(0.9f, 1.0f, p64Var.l0));
+                    p64Var.J.setScaleY(Utilities.i(p64Var.p0 * 1.25f, 1.0f, 0.0f) * am.U1(0.9f, 1.0f, p64Var.l0));
+                    p64Var.J.setAlpha(Math.max(0.0f, p64Var.p0 - 0.8f) * p64Var.l0 * 5.0f);
+                }
+                p64Var.invalidate();
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p64Var.l0 = floatValue2;
+                o64 o64Var2 = p64Var.J;
+                if (o64Var2 != null) {
+                    o64Var2.setScaleX(Utilities.i(p64Var.p0 * 1.25f, 1.0f, 0.0f) * am.U1(0.9f, 1.0f, floatValue2));
+                    p64Var.J.setScaleY(Utilities.i(p64Var.p0 * 1.25f, 1.0f, 0.0f) * am.U1(0.9f, 1.0f, p64Var.l0));
+                    p64Var.J.setAlpha(Math.max(0.0f, p64Var.p0 - 0.8f) * p64Var.l0 * 5.0f);
+                    break;
+                }
+                break;
+            case 3:
+                p64Var.k();
+                break;
+            case 4:
+                p64Var.k();
+                break;
+            default:
+                float c2 = am.c2(p64Var.k0, p64Var.N, valueAnimator.getAnimatedFraction());
+                p64Var.Q = c2;
+                p64Var.g(c2);
+                break;
+        }
     }
 }

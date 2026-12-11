@@ -1,8 +1,76 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class la6 extends LinearLayout.LayoutParams {
+public final class la6 {
+    public zt2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+
+    public final void a() {
+        boolean z = this.d;
+        zt2 zt2Var = this.a;
+        this.c = z ? zt2Var.f() : zt2Var.j();
+    }
+
+    public final void b(int i, View view) {
+        zt2 zt2Var = this.a;
+        int k = Integer.MIN_VALUE == zt2Var.a ? 0 : zt2Var.k() - zt2Var.a;
+        if (k >= 0) {
+            boolean z = this.d;
+            zt2 zt2Var2 = this.a;
+            if (z) {
+                int a = zt2Var2.a(view);
+                zt2 zt2Var3 = this.a;
+                this.c = (Integer.MIN_VALUE != zt2Var3.a ? zt2Var3.k() - zt2Var3.a : 0) + a;
+            } else {
+                this.c = zt2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        zt2 zt2Var4 = this.a;
+        if (!z2) {
+            int d = zt2Var4.d(view);
+            int j = d - this.a.j();
+            this.c = d;
+            if (j > 0) {
+                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+                if (f < 0) {
+                    this.c -= Math.min(j, -f);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int f2 = (zt2Var4.f() - k) - this.a.a(view);
+        this.c = this.a.f() - f2;
+        if (f2 > 0) {
+            int b = this.c - this.a.b(view);
+            int j2 = this.a.j();
+            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
+            if (min < 0) {
+                this.c = Math.min(f2, -min) + this.c;
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = TLObject.FLAG_31;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    }
 }

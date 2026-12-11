@@ -1,10 +1,64 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.view.View;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public abstract class do5 {
-    public static final Pattern a = Pattern.compile("bytes (\\d+)-(\\d+)/(?:\\d+|\\*)");
-    public static final Pattern b = Pattern.compile("bytes (?:(?:\\d+-\\d+)|\\*)/(\\d+)");
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
+
+    public static void a() {
+        wy2 wy2Var = us5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) wy2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            wy2Var.c = null;
+        }
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        a.clear();
+    }
+
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
+        }
+        return b;
+    }
+
+    public static boolean c(View... viewArr) {
+        Boolean bool = h;
+        if (bool == null) {
+            bool = Boolean.valueOf(uma.o() != 2);
+            h = bool;
+        }
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
+    }
+
+    public static boolean d() {
+        return b || e || g;
+    }
 }

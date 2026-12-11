@@ -1,331 +1,140 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dq6 {
-    public final xo3 a;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-    public dq6(ccd ccdVar, ecd ecdVar, ks8 ks8Var) {
-        this.a = new xo3((Object) ccdVar, (Object) ecdVar, (Object) ks8Var, (byte) 16);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dq6 extends LinkedHashMap {
+    public static final dq6 b;
+    public boolean a = true;
+
+    static {
+        dq6 dq6Var = new dq6();
+        b = dq6Var;
+        dq6Var.a = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0127  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0142  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x014b  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0166  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x019a  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x01b2  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x01c0  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x01c8  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x01d5  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x01e1  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01ed  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x01f5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(xo3 xo3Var, Object obj, Object obj2) {
-        int i;
-        int size;
-        int h;
-        ecd ecdVar;
-        int size2;
-        int h2;
-        ccd ccdVar = (ccd) xo3Var.b;
-        int i2 = de4.c;
-        int i3 = 1;
-        int g = xm2.g(1);
-        dcd dcdVar = gcd.d;
-        if (ccdVar == dcdVar) {
-            g <<= 1;
+    public final void b() {
+        if (this.a) {
+            return;
         }
-        switch (ccdVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                int i4 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                    g2 <<= 1;
-                }
-                switch (ecdVar.ordinal()) {
-                    case 0:
-                        ((Double) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 1:
-                        ((Float) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 2:
-                        i3 = xm2.i(((Long) obj2).longValue());
-                        break;
-                    case 3:
-                        i3 = xm2.i(((Long) obj2).longValue());
-                        break;
-                    case 4:
-                        i3 = xm2.i(((Integer) obj2).intValue());
-                        break;
-                    case 5:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 6:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 7:
-                        ((Boolean) obj2).getClass();
-                        break;
-                    case 8:
-                        if (obj2 instanceof w61) {
-                            size2 = ((w61) obj2).size();
-                            h2 = xm2.h(size2);
-                            i3 = h2 + size2;
-                            break;
-                        } else {
-                            i3 = xm2.f((String) obj2);
-                        }
-                    case 9:
-                        i3 = ((ly4) ((p3) obj2)).a(null);
-                        break;
-                    case 10:
-                        size2 = ((ly4) ((p3) obj2)).a(null);
-                        h2 = xm2.h(size2);
-                        i3 = h2 + size2;
-                        break;
-                    case 11:
-                        if (obj2 instanceof w61) {
-                            size2 = ((w61) obj2).size();
-                            h2 = xm2.h(size2);
-                        } else {
-                            size2 = ((byte[]) obj2).length;
-                            h2 = xm2.h(size2);
-                        }
-                        i3 = h2 + size2;
-                        break;
-                    case 12:
-                        i3 = xm2.h(((Integer) obj2).intValue());
-                        break;
-                    case 13:
-                        i3 = xm2.i(((Integer) obj2).intValue());
-                        break;
-                    case 14:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 15:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 16:
-                        int intValue = ((Integer) obj2).intValue();
-                        i3 = xm2.h((intValue << 1) ^ (intValue >> 31));
-                        break;
-                    case 17:
-                        long longValue = ((Long) obj2).longValue();
-                        i3 = xm2.i((longValue << 1) ^ (longValue >> 63));
-                        break;
-                    default:
-                        ul4.j("There is no way to get here, but the compiler thinks otherwise.");
-                        break;
-                }
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                int i42 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 2:
-                i = xm2.i(((Long) obj).longValue());
-                int i422 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 3:
-                i = xm2.i(((Long) obj).longValue());
-                int i4222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 4:
-                i = xm2.i(((Integer) obj).intValue());
-                int i42222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                int i422222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 7:
-                ((Boolean) obj).getClass();
-                i = 1;
-                int i42222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 8:
-                if (obj instanceof w61) {
-                    size = ((w61) obj).size();
-                    h = xm2.h(size);
-                    i = size + h;
-                    int i422222222 = i + g;
-                    ecdVar = (ecd) xo3Var.c;
-                    int g222222222 = xm2.g(2);
-                    if (ecdVar == dcdVar) {
-                    }
-                    switch (ecdVar.ordinal()) {
-                    }
-                } else {
-                    i = xm2.f((String) obj);
-                    int i4222222222 = i + g;
-                    ecdVar = (ecd) xo3Var.c;
-                    int g2222222222 = xm2.g(2);
-                    if (ecdVar == dcdVar) {
-                    }
-                    switch (ecdVar.ordinal()) {
-                    }
-                }
-            case 9:
-                i = ((ly4) ((p3) obj)).a(null);
-                int i42222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 10:
-                size = ((ly4) ((p3) obj)).a(null);
-                h = xm2.h(size);
-                i = size + h;
-                int i422222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 11:
-                if (obj instanceof w61) {
-                    size = ((w61) obj).size();
-                    h = xm2.h(size);
-                } else {
-                    size = ((byte[]) obj).length;
-                    h = xm2.h(size);
-                }
-                i = size + h;
-                int i4222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 12:
-                i = xm2.h(((Integer) obj).intValue());
-                int i42222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 13:
-                i = xm2.i(((Integer) obj).intValue());
-                int i422222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g222222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2222222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                int i42222222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g22222222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 16:
-                int intValue2 = ((Integer) obj).intValue();
-                i = xm2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                int i422222222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g222222222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            case 17:
-                long longValue2 = ((Long) obj).longValue();
-                i = xm2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                int i4222222222222222222 = i + g;
-                ecdVar = (ecd) xo3Var.c;
-                int g2222222222222222222 = xm2.g(2);
-                if (ecdVar == dcdVar) {
-                }
-                switch (ecdVar.ordinal()) {
-                }
-            default:
-                ul4.j("There is no way to get here, but the compiler thinks otherwise.");
-                break;
+        t8d.b();
+    }
+
+    public final dq6 c() {
+        if (isEmpty()) {
+            return new dq6();
         }
-        return 0;
+        dq6 dq6Var = new dq6(this);
+        dq6Var.a = true;
+        return dq6Var;
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
+        }
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
+        }
+        if (size() != map.size()) {
+            return false;
+        }
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = ax5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = ax5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = ax5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = ax5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

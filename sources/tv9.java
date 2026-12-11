@@ -1,118 +1,48 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Size;
-import java.util.concurrent.CountDownLatch;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vv9 b;
-    public final /* synthetic */ Size c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ RuntimeException[] f;
-    public final /* synthetic */ CountDownLatch h;
+public final class tv9 extends zd0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public /* synthetic */ tv9(vv9 vv9Var, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = vv9Var;
-        this.c = size;
-        this.d = i;
-        this.e = z;
-        this.f = runtimeExceptionArr;
-        this.h = countDownLatch;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.h;
-        RuntimeException[] runtimeExceptionArr = this.f;
-        boolean z = this.e;
-        int i = this.d;
-        Size size = this.c;
-        vv9 vv9Var = this.b;
-        switch (b) {
-            case 0:
-                vv9Var.getClass();
-                try {
-                    try {
-                        vv9Var.c = size;
-                        vv9Var.l = i;
-                        vv9Var.o = z;
-                        SurfaceTexture surfaceTexture = vv9Var.x;
-                        if (surfaceTexture != null) {
-                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        int i2 = vv9Var.E;
-                        if (i2 != 0) {
-                            vv9Var.k(i2, i);
-                        }
-                        qv9 qv9Var = vv9Var.i;
-                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
-                        sb.append(size);
-                        sb.append(", crop=");
-                        sb.append(i);
-                        sb.append(", filter=");
-                        sb.append(i == vv9Var.g ? "NEAREST" : "LINEAR");
-                        sb.append(", timestampRealtime=");
-                        sb.append(z);
-                        qv9Var.b(sb.toString());
-                    } finally {
-                    }
-                } catch (RuntimeException e) {
-                    runtimeExceptionArr[0] = e;
-                }
-                return;
-            default:
-                try {
-                    try {
-                        vv9Var.a = size;
-                        vv9Var.b = size;
-                        vv9Var.c = size;
-                        vv9Var.j = i;
-                        vv9Var.k = i;
-                        vv9Var.l = i;
-                        vv9Var.m = z;
-                        vv9Var.n = z;
-                        vv9Var.o = z;
-                        SurfaceTexture surfaceTexture2 = vv9Var.v;
-                        if (surfaceTexture2 != null) {
-                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        SurfaceTexture surfaceTexture3 = vv9Var.x;
-                        if (surfaceTexture3 != null) {
-                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        vv9Var.k(vv9Var.D, vv9Var.k);
-                        int i3 = vv9Var.E;
-                        if (i3 != 0) {
-                            vv9Var.k(i3, vv9Var.l);
-                        }
-                        fw9 fw9Var = vv9Var.N;
-                        if (fw9Var != null) {
-                            fw9Var.c = size;
-                            fw9Var.d = i;
-                            fw9Var.v();
-                            fw9Var.B = false;
-                            fw9Var.A = 0L;
-                        }
-                        qv9 qv9Var2 = vv9Var.i;
-                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
-                        sb2.append(size);
-                        sb2.append(", crop=");
-                        sb2.append(i);
-                        sb2.append(", filter=");
-                        sb2.append(vv9Var.j == vv9Var.g ? "NEAREST" : "LINEAR");
-                        qv9Var2.b(sb2.toString());
-                    } catch (RuntimeException e2) {
-                        runtimeExceptionArr[0] = e2;
-                    }
-                    return;
-                } finally {
-                }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tv9(boolean z, boolean z2) {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
+        String replace;
+        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
+        if (z2) {
+            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
+        } else {
+            replace = str.replace("sampleOldMip", "texture2D");
+        }
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
+        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
+        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
+        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
+        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
+        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
+        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
+        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
+        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
+        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
+        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
+        GLES20.glUniform1i(glGetUniformLocation2, 2);
+        GLES20.glUniform1i(glGetUniformLocation3, 3);
+        if (z) {
+            GLES20.glUniform1i(glGetUniformLocation4, 4);
+            GLES20.glUniform1i(glGetUniformLocation5, 5);
+            GLES20.glUniform1i(glGetUniformLocation6, 6);
         }
     }
 }

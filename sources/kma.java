@@ -1,322 +1,201 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kma extends gf9 {
-    public int H;
-    public jma I;
-    public int K;
-    public final /* synthetic */ nma L;
-    public final Context c;
-    public final ima e;
-    public gma f;
-    public gma h;
-    public String n;
-    public int r;
-    public int s;
-    public int w;
-    public ArrayList d = new ArrayList();
-    public int x = -1;
-    public int y = -1;
-    public int E = -1;
-    public int F = -1;
-    public int G = -1;
-    public boolean J = false;
-
-    public kma(nma nmaVar, Context context) {
-        this.L = nmaVar;
-        this.c = context;
-        ima imaVar = new ima(false);
-        this.e = imaVar;
-        imaVar.a = new wl8((Object) this, (byte) 17);
-    }
-
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        return (i == 1 || i == 4) ? false : true;
-    }
-
-    public final void E(String str) {
-        if (str == null || !str.equals(this.n)) {
-            this.n = str;
-            if (this.f != null) {
-                Utilities.g.a(this.f);
-                this.f = null;
-            }
-            gma gmaVar = this.h;
-            if (gmaVar != null) {
-                bm.r(gmaVar);
-                this.h = null;
-            }
-            this.d.clear();
-            this.e.f(null, null);
-            this.e.g(null, true, true, true, true, 0L, false, 0, 0);
-            f();
-            this.L.y0(true);
-            byte b = 0;
-            if (TextUtils.isEmpty(str)) {
-                this.L.C0();
-                this.r = -1;
-                this.J = false;
-            } else {
-                this.J = true;
-                int i = this.r + 1;
-                this.r = i;
-                this.L.H1.e(true, true);
-                dr3 dr3Var = Utilities.g;
-                gma gmaVar2 = new gma(this, str, i, b);
-                this.f = gmaVar2;
-                dr3Var.c(gmaVar2, 300L);
-            }
-            this.L.y0(false);
-        }
-    }
-
-    @Override // mf9
-    public final int b() {
-        this.H = 0;
-        this.x = -1;
-        this.y = -1;
-        this.F = -1;
-        this.G = -1;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        int i = this.H;
-        if (!isEmpty) {
-            int i2 = i + 1;
-            this.H = i2;
-            this.E = i;
-            int size = this.e.d.size() + this.d.size() + i2;
-            this.H = size;
-            if (size == 1) {
-                this.E = -1;
-                this.H = 0;
-                this.K = 0;
-                return 0;
-            }
-            int i3 = size + 1;
-            this.H = i3;
-            this.G = size;
-            this.K = i3;
-            return i3;
-        }
-        this.E = i;
-        this.H = i + 2;
-        this.x = i + 1;
-        nma nmaVar = this.L;
-        if (nmaVar.v2.size() > 0) {
-            int i4 = this.H;
-            int i5 = i4 + 1;
-            this.H = i5;
-            this.y = i4;
-            this.F = i5;
-            this.H = nmaVar.v2.size() + i5;
-        }
-        int i6 = this.H;
-        int i7 = i6 + 1;
-        this.H = i7;
-        this.G = i6;
-        this.K = i7;
-        return i7;
-    }
-
-    @Override // mf9
-    public final int d(int i) {
-        if (i == this.G) {
-            return 4;
-        }
-        if (i == this.E) {
-            return 1;
-        }
-        if (i == this.x) {
-            return 2;
-        }
-        if (i == this.y) {
-            return 3;
-        }
-        return TextUtils.isEmpty(this.n) ? 0 : 5;
-    }
+public final class kma extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v8, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v1, types: [android.text.SpannableStringBuilder] */
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        long j;
-        String str;
-        String str2;
-        long j2;
-        int B1;
-        TLObject tLObject;
-        CharSequence charSequence;
-        TLRPC.TL_encryptedChat tL_encryptedChat;
-        long j3;
-        int B12;
-        nma nmaVar = this.L;
-        wn6 wn6Var = nmaVar.L1;
-        int i2 = ig9Var.f;
-        View view = ig9Var.a;
-        if (i2 != 0 && i2 != 5) {
-            if (i2 == 2) {
-                ((hf9) view).getAdapter().f();
-                return;
-            }
-            return;
-        }
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        TLObject tLObject2 = null;
-        String m = null;
-        ima imaVar = this.e;
-        TLRPC.TL_encryptedChat tL_encryptedChat2 = null;
-        if (!isEmpty) {
-            int i3 = i - 1;
-            int size = this.d.size();
-            ArrayList arrayList = this.d;
-            if (i3 < size) {
-                bma bmaVar = (bma) arrayList.get(i3);
-                j2 = bmaVar.a.id;
-                str2 = bmaVar.d;
-            } else {
-                i3 -= arrayList.size();
-                tLObject2 = (TLObject) imaVar.d.get(i3);
-                if (tLObject2 instanceof TLRPC.User) {
-                    TLRPC.User user = (TLRPC.User) tLObject2;
-                    j = user.id;
-                    str = sx2.m(0, user.first_name, user.last_name);
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                    j = -chat.id;
-                    str = chat.title;
-                }
-                String str3 = imaVar.c;
-                if (TextUtils.isEmpty(str3) || str == null || (B1 = bm.B1(str.toString(), str3)) == -1) {
-                    str2 = str;
-                } else {
-                    ?? spannableStringBuilder = new SpannableStringBuilder(str);
-                    spannableStringBuilder.setSpan(new rr4(nwb.q6, nmaVar.H0), B1, str3.length() + B1, 33);
-                    str2 = spannableStringBuilder;
-                }
-                j2 = j;
-            }
-            TLObject tLObject3 = tLObject2;
-            if (view instanceof m39) {
-                m39 m39Var = (m39) view;
-                m39Var.x(tLObject3, null, str2, null, false, false);
-                m39Var.M = i3 < b() + (-2);
-                return;
-            } else {
-                String str4 = str2;
-                if (view instanceof qma) {
-                    ((qma) view).c(j2, wn6Var.h(j2) >= 0, str4);
-                    return;
-                }
-                return;
-            }
-        }
-        int i4 = this.F;
-        if (i4 < 0 || i < i4) {
-            tLObject = null;
-            charSequence = null;
-            tL_encryptedChat = null;
-            j3 = 0;
+    public kma(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = j10.e(context, R.drawable.filled_extend_location);
+            this.d = j10.e(context, R.drawable.smallanimationpinleft);
+            this.e = j10.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = j10.e(context, R.drawable.filled_stop_location);
+            this.d = j10.e(context, R.drawable.smallanimationpinleft);
+            this.e = j10.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = j10.e(context, R.drawable.smallanimationpin);
+            this.d = j10.e(context, R.drawable.smallanimationpinleft);
+            this.e = j10.e(context, R.drawable.smallanimationpinright);
         } else {
-            TLObject tLObject4 = ((yn3) nmaVar.v2.get(i - i4)).a;
-            if (tLObject4 instanceof TLRPC.User) {
-                TLRPC.User user2 = (TLRPC.User) tLObject4;
-                j3 = user2.id;
-                m = sx2.m(0, user2.first_name, user2.last_name);
-            } else if (tLObject4 instanceof TLRPC.Chat) {
-                TLRPC.Chat chat2 = (TLRPC.Chat) tLObject4;
-                j3 = -chat2.id;
-                m = chat2.title;
-            } else {
-                if (tLObject4 instanceof TLRPC.TL_encryptedChat) {
-                    tL_encryptedChat2 = (TLRPC.TL_encryptedChat) tLObject4;
-                    TLRPC.User X1 = xi7.s1(nmaVar.a).X1(Long.valueOf(tL_encryptedChat2.user_id));
-                    if (X1 != null) {
-                        j3 = X1.id;
-                        m = sx2.m(0, X1.first_name, X1.last_name);
-                    }
-                }
-                j3 = 0;
-            }
-            String str5 = imaVar.c;
-            if (TextUtils.isEmpty(str5) || m == null || (B12 = bm.B1(m.toString(), str5)) == -1) {
-                tLObject = tLObject4;
-                charSequence = m;
-            } else {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(m);
-                spannableStringBuilder2.setSpan(new rr4(nwb.q6, nmaVar.H0), B12, str5.length() + B12, 33);
-                tLObject = tLObject4;
-                charSequence = spannableStringBuilder2;
-            }
-            tL_encryptedChat = tL_encryptedChat2;
-        }
-        if (view instanceof m39) {
-            m39 m39Var2 = (m39) view;
-            m39Var2.x(tLObject, tL_encryptedChat, charSequence, null, false, false);
-            m39Var2.M = i < b() + (-2);
-        } else {
-            CharSequence charSequence2 = charSequence;
-            if (view instanceof qma) {
-                ((qma) view).c(j3, wn6Var.h(j3) >= 0, charSequence2);
-            }
+            this.c = j10.e(context, R.drawable.animationpin);
+            this.d = j10.e(context, R.drawable.animationpinleft);
+            this.e = j10.e(context, R.drawable.animationpinright);
         }
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        nma nmaVar = this.L;
-        Context context = this.c;
-        if (i != 0) {
-            if (i == 2) {
-                dxb dxbVar = new dxb(context, nmaVar.H0, (byte) 11);
-                dxbVar.setItemAnimator(null);
-                dxbVar.setLayoutAnimation(null);
-                xs xsVar = new xs((byte) 17);
-                xsVar.i1(0);
-                dxbVar.setLayoutManager(xsVar);
-                jma jmaVar = new jma(this, context, nmaVar.a, nmaVar.H0);
-                this.I = jmaVar;
-                dxbVar.setAdapter(jmaVar);
-                dxbVar.setOnItemClickListener(new lb9(this, (byte) 9));
-                view2 = dxbVar;
-            } else if (i == 3) {
-                bb5 bb5Var = new bb5(context, nmaVar.H0);
-                bb5Var.setTextColor(nwb.f7);
-                lxb.h(nwb.e7, nmaVar.H0, bb5Var);
-                bb5Var.setText(kh6.M0(2131746036, null));
-                view = bb5Var;
-            } else if (i == 4) {
-                view2 = new uy8((byte) 7, context, this);
-            } else if (i != 5) {
-                View view3 = new View(context);
-                view3.setLayoutParams(new uf9(-1, bm.M((!nmaVar.Y1 || nmaVar.f2[1] == null) ? 56.0f : 109.0f)));
-                view = view3;
-            } else {
-                View qmaVar = new qma(0, nmaVar.H0, context);
-                qmaVar.setLayoutParams(new uf9(-1, bm.M(100.0f)));
-                view = qmaVar;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int A;
+        int i;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? am.M(24.0f) : b5 == 3 ? am.M(44.0f) : b5 == 2 ? am.M(32.0f) : b5 == 1 ? am.M(30.0f) : am.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
             }
-            view = view2;
-        } else {
-            m39 m39Var = new m39(context, nmaVar.H0);
-            m39Var.F0 = true;
-            m39Var.m0 = true;
-            view = m39Var;
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = am.M(2.5f * f2);
+                    M2 = am.M(f2 * 6.5f);
+                    int M7 = am.M(fArr[i4] * 6.0f);
+                    M3 = (am.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - am.M(2.0f);
+                    A = j10.A(3.0f, i3, M7);
+                } else {
+                    if (b5 == b) {
+                        M5 = am.M(5.0f * f2);
+                        M2 = am.M(f2 * 18.0f);
+                        int M8 = am.M(fArr[i4] * 15.0f);
+                        M3 = (am.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - am.M(7.0f);
+                        i2 = j10.A(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = am.M(5.0f * f2);
+                        M2 = am.M(f2 * 18.0f);
+                        int M9 = am.M(fArr[i4] * 15.0f);
+                        M3 = (am.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = j10.A(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = am.M(2.5f * f2);
+                        M2 = am.M(f2 * 6.5f);
+                        int M10 = am.M(fArr[i4] * 6.0f);
+                        M3 = (am.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        A = j10.A(7.0f, i3, M10);
+                    } else {
+                        M5 = am.M(5.0f * f2);
+                        M2 = am.M(f2 * 18.0f);
+                        int M11 = am.M(fArr[i4] * 15.0f);
+                        M3 = (am.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - am.M(7.0f);
+                        i2 = j10.A(42.0f, i3, M11);
+                    }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int x = (int) ((f3 >= 0.5f ? f3 / 0.5f : ah4.x(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(x);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(x);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
+                }
+                int i7 = A;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int x2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : ah4.x(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(x2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(x2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
+            }
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
         }
-        return new re9(view);
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
+            }
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
+            }
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? am.M(42.0f) : b == 3 ? am.M(100.0f) : b == 2 ? am.M(74.0f) : b == 1 ? am.M(40.0f) : am.M(180.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? am.M(42.0f) : b == 3 ? am.M(100.0f) : b == 2 ? am.M(74.0f) : b == 1 ? am.M(40.0f) : am.M(120.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

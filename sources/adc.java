@@ -1,27 +1,12 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class adc implements w46, v46 {
-    public final /* synthetic */ ndc a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ ldc c;
-
-    public /* synthetic */ adc(ndc ndcVar, TL_stories.StoryItem storyItem, ldc ldcVar) {
-        this.a = ndcVar;
-        this.b = storyItem;
-        this.c = ldcVar;
-    }
-
-    @Override // w46
-    public final void a(String str) {
-        bm.f3(new x0b((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
-    }
-
-    @Override // v46
-    public final void l(Exception exc) {
-        bm.f3(new izb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 7));
-    }
+public final class adc {
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

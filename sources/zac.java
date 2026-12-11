@@ -1,36 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zac implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pa7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ zac(pa7 pa7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = pa7Var;
-        this.c = j;
-        this.d = str;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class zac extends Drawable {
+    public final z99 a;
+    public int b;
+    public final TextPaint c;
+
+    public zac(TextPaint textPaint) {
+        jo joVar = new jo(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        z99 z99Var = new z99(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = z99Var;
+        z99Var.setCallback(joVar);
+        z99Var.G(1);
+        z99Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        z99Var.F(true);
+        z99Var.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        pa7 pa7Var = this.b;
-        switch (b) {
-            case 0:
-                dv7 f = dv7.f(pa7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(dv7.C1, pa7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                gbc.h(pa7Var, j, str);
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        z99 z99Var = this.a;
+        if (color != i) {
+            z99Var.a0 = true;
+            z99Var.M(color, "Comp 1");
+            z99Var.j();
+            z99Var.F(true);
+            z99Var.R(0L);
+            this.b = color;
         }
+        z99Var.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

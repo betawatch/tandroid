@@ -1,22 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yg3 {
-    public final etb a;
-    public final char b;
-    public final boolean c;
-    public final boolean d;
-    public yg3 e;
-    public yg3 f;
-    public int g = 1;
-    public int h = 1;
+public interface yg3 {
+    void a(zsb zsbVar, zsb zsbVar2, int i);
 
-    public yg3(etb etbVar, char c, boolean z, boolean z2, yg3 yg3Var) {
-        this.a = etbVar;
-        this.b = c;
-        this.c = z;
-        this.d = z2;
-        this.e = yg3Var;
-    }
+    char b();
+
+    int c();
+
+    int d(xg3 xg3Var, xg3 xg3Var2);
+
+    char e();
 }

@@ -1,32 +1,15 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class du2 extends zt2 {
+    public float d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class du2 {
-    public final String a;
-    public String b;
-    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
-
-    public du2(String str) {
-        this.a = str;
-    }
-
-    public final void a(Runnable runnable) {
-        this.c.addIfAbsent(runnable);
-    }
-
-    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
-
-    public abstract boolean c(SharedPreferences.Editor editor);
-
-    public abstract void d(SharedPreferences sharedPreferences);
-
-    public final String e() {
-        String str = this.b;
-        return str != null ? str : this.a;
+    public final eu2 u(nu2 nu2Var) {
+        float f = this.d;
+        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
+        eu2 eu2Var = new eu2(s(), this.a, this.d);
+        q(nu2Var, eu2Var);
+        return eu2Var;
     }
 }

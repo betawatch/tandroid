@@ -1,97 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.ArrayList;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class vvb extends TextureView {
-    public static Boolean f;
-    public tvb a;
-    public final no b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
-
-    public vvb(Context context, Runnable runnable) {
-        super(context);
-        this.b = new no(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new kx5(this, (byte) 5));
-    }
-
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
+public final class vvb implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (a.x || !a.w) {
             return;
         }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            bm.f3(runnable);
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            jwb.h = 1.0f;
         } else {
-            runnable.run();
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            jwb.h = ceil;
         }
-    }
-
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(xi7.e1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
+        if (ceil > jwb.q) {
+            if (jwb.k) {
+                jwb.k = false;
+                am.r(jwb.m);
             }
-            uvb uvbVar = (uvb) arrayList.get(i2);
-            if (uvbVar.a == view) {
-                Runnable runnable = uvbVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    uvbVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            return;
-        }
-        tvb tvbVar = this.a;
-        ArrayList arrayList2 = tvbVar.X;
-        if (tvbVar.b.get()) {
-            Handler handler = tvbVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
+            if (jwb.j) {
                 return;
             }
-            while (i < arrayList2.size()) {
-                svb svbVar = (svb) arrayList2.get(i);
-                if (svbVar.a.contains(view)) {
-                    Runnable runnable2 = svbVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        svbVar.f = null;
-                    }
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
+            jwb.j = true;
+            am.g3(jwb.l, Math.abs(jwb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
+        }
+        MediaController y = MediaController.y();
+        if (y.J) {
+            if (y.J()) {
+                return;
+            }
+            ca7 ca7Var = y.v0;
+            if (ca7Var != null && (ca7.R4(ca7Var.k) || y.v0.h4())) {
+                return;
             }
         }
+        if (jwb.j) {
+            jwb.j = false;
+            am.r(jwb.l);
+        }
+        if (jwb.k) {
+            return;
+        }
+        jwb.k = true;
+        am.g3(jwb.m, Math.abs(jwb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

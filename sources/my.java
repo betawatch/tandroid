@@ -1,44 +1,27 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class my implements MediaCodec.OnFrameRenderedListener {
+public final /* synthetic */ class my implements vnb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ws6 b;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ my(fs6 fs6Var, ws6 ws6Var, byte b) {
+    public /* synthetic */ my(int i, byte b) {
         this.a = b;
-        this.b = ws6Var;
+        this.b = i;
     }
 
-    @Override // android.media.MediaCodec.OnFrameRenderedListener
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+    @Override // vnb
+    public final Object get() {
         byte b = this.a;
-        ws6 ws6Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                Handler handler = ws6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    ws6Var.a(j);
-                    break;
-                } else {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
+                return new HandlerThread(oy.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
             default:
-                Handler handler2 = ws6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    ws6Var.a(j);
-                    break;
-                } else {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
+                return new HandlerThread(oy.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
         }
     }
 }

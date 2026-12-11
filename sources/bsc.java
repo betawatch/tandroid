@@ -1,158 +1,47 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bsc {
-    public final dq a;
-    public final dq b;
-    public dq c;
-    public dq d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+public final class bsc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ dsc c;
 
-    public bsc() {
-        dq dqVar = new dq(80, 80);
-        this.a = dqVar;
-        dq dqVar2 = new dq(80, 80);
-        this.b = dqVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        dqVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        dqVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(dv7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) dqVar2.a).setAlpha(dv7.J2);
+    public bsc(dsc dscVar, float f, float f2) {
+        this.c = dscVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        dsc dscVar = this.c;
+        if (dscVar.Q) {
+            dscVar.N = false;
+            dscVar.requestLayout();
+            return false;
         }
-    }
-
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.j(f4, f5, this.f - f, this.g - f2);
-    }
-
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: asc
-                public final /* synthetic */ bsc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    bsc bscVar = this.b;
-                    bscVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            bscVar.l.setAlpha(i);
-                            bscVar.k.setAlpha((int) (floatValue * 102.0f));
-                            bscVar.j.setAlpha(i);
-                            bscVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) bscVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) bscVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            bscVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new tcb(this, (byte) 25));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: asc
-                public final /* synthetic */ bsc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    bsc bscVar = this.b;
-                    bscVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            bscVar.l.setAlpha(i);
-                            bscVar.k.setAlpha((int) (floatValue * 102.0f));
-                            bscVar.j.setAlpha(i);
-                            bscVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) bscVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) bscVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            bscVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
+        ValueAnimator valueAnimator = dscVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        c();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(dscVar.K, 0.0f);
+        dscVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(dscVar.f0);
+        dscVar.e0.setDuration(300L);
+        dscVar.e0.start();
+        float measuredWidth = this.a - ((dscVar.getMeasuredWidth() - (dscVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((dscVar.getMeasuredHeight() - (dscVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        dscVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        dscVar.setTranslationX(measuredWidth);
+        dscVar.setTranslationY(measuredHeight);
+        dscVar.setScaleX(0.23f);
+        dscVar.setScaleY(0.23f);
+        dscVar.animate().setListener(null).cancel();
+        dscVar.animate().setListener(new ocb(this, (byte) 25)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(r63.f).start();
+        return false;
     }
 }

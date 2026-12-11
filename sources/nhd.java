@@ -1,41 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nhd extends k55 {
-    public static final zo m = new zo("Auth.Api.Identity.SignIn.API", new ex5(8), new xo());
-    public final String l;
+public final class nhd extends h55 {
+    public final mhd F;
 
-    public nhd(Context context, hid hidVar) {
-        super(context, m, hidVar, j55.c);
-        this.l = phd.a();
+    public nhd(Context context, Looper looper, qg4 qg4Var, mhd mhdVar, n55 n55Var, o55 o55Var) {
+        super(68, qg4Var, n55Var, o55Var, context, looper);
+        mhdVar = mhdVar == null ? mhd.c : mhdVar;
+        qec qecVar = new qec((byte) 10, false);
+        qecVar.b = Boolean.FALSE;
+        mhd mhdVar2 = mhd.c;
+        mhdVar.getClass();
+        qecVar.b = Boolean.valueOf(mhdVar.a);
+        qecVar.c = mhdVar.b;
+        qecVar.c = hhd.a();
+        this.F = new mhd(qecVar);
     }
 
-    public static eta f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new ap(status);
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : s7f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new ap(Status.r);
-        }
-        if (!status2.b()) {
-            throw new ap(status2);
-        }
-        Parcelable.Creator<eta> creator2 = eta.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        eta etaVar = (eta) (byteArrayExtra2 != null ? s7f.a(byteArrayExtra2, creator2) : null);
-        if (etaVar != null) {
-            return etaVar;
-        }
-        throw new ap(status);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        return queryLocalInterface instanceof phd ? (phd) queryLocalInterface : new phd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        mhd mhdVar = this.F;
+        mhdVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", mhdVar.a);
+        bundle.putString("log_session_id", mhdVar.b);
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

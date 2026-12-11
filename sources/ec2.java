@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ec2 implements ji5 {
-    public final /* synthetic */ mc2 a;
-
-    public ec2(mc2 mc2Var) {
-        this.a = mc2Var;
-    }
-
-    @Override // ji5
-    public final void a(ki5 ki5Var, long j) {
-        mc2 mc2Var = this.a;
-        mc2Var.d0(mc2Var.getMessagesController().M0(Long.valueOf(j)), ki5Var);
+public final class ec2 extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

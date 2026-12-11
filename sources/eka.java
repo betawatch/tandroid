@@ -1,178 +1,27 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class eka extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public byte e;
-
-    public eka(Context context) {
-        super(context);
-        int i;
-        float f;
-        int i2;
-        float f2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        lxb.X(textView, nwb.G6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(kh6.a0 ? 5 : 3);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = kh6.a0;
-        if (z) {
-            f = 16.0f;
-            i = 5;
-        } else {
-            i = 3;
-            f = 71.0f;
-        }
-        addView(textView, k1f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        lxb.X(textView2, nwb.z6, null);
-        js8.w(textView2, 1, 13.0f, 1, 1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(kh6.a0 ? 5 : 3);
-        boolean z2 = kh6.a0;
-        if (z2) {
-            f2 = 16.0f;
-            i2 = 5;
-        } else {
-            i2 = 3;
-            f2 = 71.0f;
-        }
-        addView(textView2, k1f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        lxb.s(imageView, nwb.m6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, k1f.d(48, 48.0f, kh6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
+public final class eka extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return am.X(LaunchActivity.I1);
     }
 
-    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
-        TextView textView = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        TextView textView2 = this.b;
-        if (z) {
-            textView2.setText(charSequence);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i = 0; i < strArr.length; i++) {
-                if (i != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    lxb.x(this, mutate, nwb.G6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new dka(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i]);
-            }
-            textView.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-        } else {
-            textView.setText(charSequence);
-            if (strArr != null) {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                for (int i2 = 0; i2 < strArr.length; i2++) {
-                    if (i2 != 0) {
-                        spannableStringBuilder2.append((CharSequence) " > ");
-                        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                        lxb.x(this, mutate2, nwb.z6, null, PorterDuff.Mode.MULTIPLY);
-                        spannableStringBuilder2.setSpan(new dka(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
-                    }
-                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
-                }
-                textView2.setText(spannableStringBuilder2);
-                textView2.setVisibility(0);
-                layoutParams.topMargin = bm.M(10.0f);
-            } else {
-                layoutParams.topMargin = bm.M(21.0f);
-                textView2.setVisibility(8);
-            }
-        }
-        int M = bm.M(16.0f);
-        layoutParams.rightMargin = M;
-        layoutParams.leftMargin = M;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M2 = bm.M(16.0f);
-        layoutParams2.rightMargin = M2;
-        layoutParams2.leftMargin = M2;
-        this.c.setVisibility(8);
-        this.d = z2;
-        setWillNotDraw(!z2);
-        this.e = (byte) 16;
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
     }
 
-    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.leftMargin = bm.M(kh6.a0 ? 16.0f : 71.0f);
-        layoutParams.rightMargin = bm.M(kh6.a0 ? 71.0f : 16.0f);
-        TextView textView2 = this.b;
-        if (strArr != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < strArr.length; i2++) {
-                if (i2 != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    lxb.x(this, mutate, nwb.z6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new dka(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i2]);
-            }
-            textView2.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            layoutParams2.leftMargin = bm.M(kh6.a0 ? 16.0f : 71.0f);
-            layoutParams2.rightMargin = bm.M(kh6.a0 ? 71.0f : 16.0f);
-        } else {
-            layoutParams.topMargin = bm.M(21.0f);
-            textView2.setVisibility(8);
-        }
-        ImageView imageView = this.c;
-        if (i != 0) {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        this.e = (byte) 69;
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(this.e), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(this.e) : 0), getMeasuredHeight() - 1, nwb.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    @Override // org.telegram.ui.ActionBar.e, jw5
+    public final Activity getParentActivity() {
+        Activity X = am.X(a.b);
+        return X == null ? LaunchActivity.I1 : X;
     }
 }

@@ -1,51 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u48 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x48 b;
+    public final /* synthetic */ ny c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class u48 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ w48 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u48(w48 w48Var, Context context) {
-        super(context);
-        this.b = w48Var;
-        this.a = new Path();
+    public /* synthetic */ u48(x48 x48Var, ny nyVar, byte b) {
+        this.a = b;
+        this.b = x48Var;
+        this.c = nyVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        w48 w48Var = this.b;
-        if (w48Var.h != null) {
-            if (w48Var.f) {
-                if (view == w48Var.d) {
-                    f = w48Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == w48Var.c) {
-                f = 1.0f - w48Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ny nyVar = this.c;
+        x48 x48Var = this.b;
+        switch (b) {
+            case 0:
+                x48Var.p(nyVar, true);
+                break;
+            default:
+                x48Var.f.f(new u48(x48Var, nyVar, (byte) 0));
+                break;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

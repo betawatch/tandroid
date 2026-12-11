@@ -1,34 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k29 b;
-    public final /* synthetic */ int c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ w19(k29 k29Var, int i, byte b) {
-        this.a = b;
-        this.b = k29Var;
-        this.c = i;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class w19 extends xz5 {
+    public final /* synthetic */ aoa e;
+    public final /* synthetic */ z19 f;
+
+    public w19(z19 z19Var, aoa aoaVar) {
+        this.f = z19Var;
+        this.e = aoaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        k29 k29Var = this.b;
-        switch (b) {
-            case 0:
-                k29Var.f.scrollBy(0, i);
-                break;
-            default:
-                za zaVar = k29Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    break;
-                }
-                break;
+    public static TL_stars.SavedStarGift v(zf9 zf9Var) {
+        View view = zf9Var.a;
+        if (view instanceof u25) {
+            return ((u25) view).getSavedGift();
         }
+        return null;
+    }
+
+    @Override // xz5
+    public final void a(RecyclerView recyclerView, zf9 zf9Var) {
+        super.a(recyclerView, zf9Var);
+        zf9Var.a.setPressed(false);
+    }
+
+    @Override // xz5
+    public final int f(RecyclerView recyclerView, zf9 zf9Var) {
+        return u(v(zf9Var)) ? xz5.m(15, 0) : xz5.m(0, 0);
+    }
+
+    @Override // xz5
+    public final boolean k() {
+        return this.f.h;
+    }
+
+    @Override // xz5
+    public final boolean l() {
+        return this.f.h;
+    }
+
+    @Override // xz5
+    public final boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2) {
+        f29 f29Var;
+        z19 z19Var = this.f;
+        ya yaVar = z19Var.f;
+        if (z19Var.e == null || !z19Var.h || !u(v(zf9Var)) || !u(v(zf9Var2))) {
+            return false;
+        }
+        int b = zf9Var.b();
+        int b2 = zf9Var2.b();
+        int indexOf = z19Var.e.l.indexOf(v(zf9Var));
+        int indexOf2 = z19Var.e.l.indexOf(v(zf9Var2));
+        if (indexOf < 0 || indexOf2 < 0) {
+            return false;
+        }
+        boolean z = z19Var.d;
+        f5b f5bVar = z19Var.e;
+        aoa aoaVar = this.e;
+        if (z) {
+            f5bVar.o(indexOf, indexOf2);
+            aoaVar.e.o(z19Var.e.d);
+        } else {
+            if (f5bVar.q == null) {
+                f5bVar.q = f5bVar.i();
+            }
+            f5bVar.o(indexOf, indexOf2);
+        }
+        yaVar.h3.j(b, b2);
+        yaVar.h3.T();
+        if (z19Var.d) {
+            HashMap hashMap = d29.a0;
+            aoaVar.f(true);
+        }
+        e eVar = aoaVar.a;
+        if ((eVar instanceof ProfileActivity) && (f29Var = ((ProfileActivity) eVar).w0) != null) {
+            f29Var.c();
+        }
+        return true;
+    }
+
+    @Override // xz5
+    public final void q(zf9 zf9Var, int i) {
+        if (i != 0) {
+            ya yaVar = this.f.f;
+            if (yaVar != null) {
+                yaVar.N0(false);
+            }
+            if (zf9Var != null) {
+                zf9Var.a.setPressed(true);
+            }
+        }
+    }
+
+    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
+        z19 z19Var = this.f;
+        if (!z19Var.h) {
+            return false;
+        }
+        if (z19Var.e == this.e.d) {
+            return savedStarGift != null && savedStarGift.pinned_to_top;
+        }
+        return true;
+    }
+
+    @Override // xz5
+    public final void r(zf9 zf9Var) {
     }
 }

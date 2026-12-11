@@ -13,9 +13,9 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class cq extends rs2 {
+public abstract class cq extends qs2 {
     public aq d;
     public final bq e;
 
@@ -34,8 +34,8 @@ public abstract class cq extends rs2 {
         } else {
             i2 = i;
         }
-        this.e = new f36() { // from class: bq
-            @Override // f36
+        this.e = new d36() { // from class: bq
+            @Override // d36
             public final boolean i(KeyEvent keyEvent) {
                 return cq.this.d(keyEvent);
             }
@@ -50,7 +50,7 @@ public abstract class cq extends rs2 {
         c.a();
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         aq aqVar = (aq) c();
         aqVar.k();
@@ -98,7 +98,7 @@ public abstract class cq extends rs2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return j0f.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return a0f.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -117,7 +117,7 @@ public abstract class cq extends rs2 {
         }
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public void onCreate(Bundle bundle) {
         aq aqVar = (aq) c();
         LayoutInflater from = LayoutInflater.from(aqVar.e);
@@ -130,18 +130,18 @@ public abstract class cq extends rs2 {
         c().a();
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public final void onStop() {
-        src srcVar;
+        irc ircVar;
         super.onStop();
-        wad p = ((aq) c()).p();
-        if (p == null || (srcVar = p.s) == null) {
+        oad p = ((aq) c()).p();
+        if (p == null || (ircVar = p.s) == null) {
             return;
         }
-        srcVar.a();
+        ircVar.a();
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public final void setContentView(int i) {
         aq aqVar = (aq) c();
         aqVar.k();
@@ -163,8 +163,8 @@ public abstract class cq extends rs2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        wad wadVar = aqVar.n;
-        if (wadVar == null) {
+        oad oadVar = aqVar.n;
+        if (oadVar == null) {
             TextView textView = aqVar.L;
             if (textView != null) {
                 textView.setText(string);
@@ -172,21 +172,21 @@ public abstract class cq extends rs2 {
             }
             return;
         }
-        y5c y5cVar = (y5c) wadVar.e;
-        if (y5cVar.g) {
+        s5c s5cVar = (s5c) oadVar.e;
+        if (s5cVar.g) {
             return;
         }
-        Toolbar toolbar = y5cVar.a;
-        y5cVar.h = string;
-        if ((y5cVar.b & 8) != 0) {
+        Toolbar toolbar = s5cVar.a;
+        s5cVar.h = string;
+        if ((s5cVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (y5cVar.g) {
-                aqc.m(toolbar.getRootView(), string);
+            if (s5cVar.g) {
+                qpc.m(toolbar.getRootView(), string);
             }
         }
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public final void setContentView(View view) {
         aq aqVar = (aq) c();
         aqVar.k();
@@ -196,7 +196,7 @@ public abstract class cq extends rs2 {
         aqVar.h.a(aqVar.f.getCallback());
     }
 
-    @Override // rs2, android.app.Dialog
+    @Override // qs2, android.app.Dialog
     public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         aq aqVar = (aq) c();
         aqVar.k();
@@ -216,18 +216,18 @@ public abstract class cq extends rs2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        wad wadVar = aqVar.n;
-        if (wadVar != null) {
-            y5c y5cVar = (y5c) wadVar.e;
-            if (y5cVar.g) {
+        oad oadVar = aqVar.n;
+        if (oadVar != null) {
+            s5c s5cVar = (s5c) oadVar.e;
+            if (s5cVar.g) {
                 return;
             }
-            Toolbar toolbar = y5cVar.a;
-            y5cVar.h = charSequence;
-            if ((y5cVar.b & 8) != 0) {
+            Toolbar toolbar = s5cVar.a;
+            s5cVar.h = charSequence;
+            if ((s5cVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (y5cVar.g) {
-                    aqc.m(toolbar.getRootView(), charSequence);
+                if (s5cVar.g) {
+                    qpc.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

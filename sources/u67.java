@@ -1,101 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class u67 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ KeyEvent.Callback d;
+public final class u67 implements Runnable {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ vn6 e;
+    public final /* synthetic */ li7 f;
+    public final /* synthetic */ y67 h;
 
-    public /* synthetic */ u67(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public u67(y67 y67Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, vn6 vn6Var, li7 li7Var) {
+        this.h = y67Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = vn6Var;
+        this.f = li7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    break;
-                }
-                break;
-            default:
-                u2a u2aVar = (u2a) callback;
-                bxb bxbVar = u2aVar.e;
-                u2aVar.i0 = null;
-                u2aVar.j0 = z ? 1.0f : 0.0f;
-                for (int i = 0; i < bxbVar.getChildCount(); i++) {
-                    bxbVar.getChildAt(i).invalidate();
-                }
-                bxbVar.invalidate();
-                u2aVar.p();
-                if (!z) {
-                    float childCount = u2aVar.l0 * bxbVar.getChildCount();
-                    float scrollX = u2aVar.getScrollX();
-                    float f = this.c;
-                    float childCount2 = (scrollX + f) / (u2aVar.k0 * bxbVar.getChildCount());
-                    float measuredWidth = (childCount - u2aVar.getMeasuredWidth()) / childCount;
-                    if (childCount2 > measuredWidth) {
-                        f = 0.0f;
-                        childCount2 = measuredWidth;
-                    }
-                    float f2 = childCount * childCount2;
-                    if (f2 - f < 0.0f) {
-                        f2 = f;
-                    }
-                    u2aVar.m0 = (u2aVar.getScrollX() + f) - f2;
-                    int i2 = (int) (f2 - f);
-                    u2aVar.n0 = i2;
-                    if (i2 < 0) {
-                        u2aVar.n0 = 0;
-                    }
-                    for (int i3 = 0; i3 < bxbVar.getChildCount(); i3++) {
-                        View childAt = bxbVar.getChildAt(i3);
-                        if (childAt instanceof gcb) {
-                            ((gcb) childAt).setExpanded(false);
-                        }
-                        childAt.getLayoutParams().width = bm.M(33.0f);
-                    }
-                    u2aVar.h0 = false;
-                    u2aVar.getLayoutParams().height = bm.M(36.0f);
-                    bxbVar.requestLayout();
-                    break;
-                }
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        y67 y67Var = this.h;
+        if (y67Var.F != this) {
+            return;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                v67 v67Var = ((w67) this.d).E;
-                v67Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    v67Var.setScaleX(f);
-                    v67Var.setScaleY(f);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = li7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
         }
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = y67Var.j0 + 1;
+        y67Var.j0 = i2;
+        y67Var.k0 = ConnectionsManager.getInstance(y67Var.f).sendRequest(tL_channels_getParticipants, new nv0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
     }
 }

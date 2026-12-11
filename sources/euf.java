@@ -1,33 +1,109 @@
 // default package
 
-import java.util.AbstractMap;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class euf extends blf {
-    public final /* synthetic */ quf h;
+public final class euf extends yqf implements RandomAccess {
+    public static final euf d = new euf(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public euf(quf qufVar) {
-        super((byte) 2);
-        this.h = qufVar;
+    public euf(Object[] objArr, int i, boolean z) {
+        super(z);
+        this.b = objArr;
+        this.c = i;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        quf qufVar = this.h;
-        uff.a(i, qufVar.r ? 1 : 0);
-        Object[] objArr = qufVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            fu3.g(j10.h(i, this.c, "Index:", ", Size:"));
+            return;
+        }
+        int i3 = i + 1;
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i3, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[xz6.y(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i3, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            fu3.g(j10.h(i, this.c, "Index:", ", Size:"));
+        }
+    }
+
+    @Override // yqf, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.c;
+    }
+
+    @Override // qsf
+    public final /* bridge */ /* synthetic */ qsf zzg(int i) {
+        if (i >= this.c) {
+            return new euf(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        dc8.i();
+        return null;
+    }
+
+    @Override // yqf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

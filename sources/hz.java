@@ -1,48 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.graphics.RectF;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class hz {
-    public static final hz j = new hz(0, 0, 0, 0, 0, 0, 0, 0, false);
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
+    public float B;
+    public int C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public int K;
+    public Object M;
+    public Object N;
+    public int a;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public float j;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public boolean r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public int w;
+    public boolean x;
+    public float z;
+    public final int[] b = new int[2];
+    public final float[] k = new float[2];
+    public final RectF y = new RectF();
+    public final RectF A = new RectF();
+    public float[] I = new float[48];
+    public float[] J = new float[48];
+    public int L = -1;
 
-    public hz(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SheetInsets{");
-        sb.append(this.b);
-        sb.append(",");
-        sb.append(this.c);
-        sb.append(",");
-        sb.append(this.d);
-        sb.append(",");
-        sb.append(this.e);
-        sb.append(" nav=");
-        sb.append(this.f);
-        sb.append(" ime=");
-        sb.append(this.g);
-        sb.append(" corners=");
-        sb.append(this.h);
-        sb.append(",");
-        sb.append(this.i);
-        return k10.k(sb, this.a ? "" : " none", "}");
+    public final void a(float f) {
+        int i = this.K;
+        float[] fArr = this.I;
+        if (i == fArr.length) {
+            this.I = Arrays.copyOf(fArr, i << 1);
+            this.J = Arrays.copyOf(this.J, this.K << 1);
+        }
+        float[] fArr2 = this.I;
+        int i2 = this.K;
+        this.K = i2 + 1;
+        fArr2[i2] = f;
     }
 }

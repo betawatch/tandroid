@@ -10,7 +10,7 @@ import android.os.Process;
 import android.util.Log;
 import java.io.File;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         if (intent != null) {
             String action = intent.getAction();
             if ("androidx.profileinstaller.action.INSTALL_PROFILE".equals(action)) {
-                hqd.b(context, new tc((byte) 1), new cv4(this), true);
+                aqd.b(context, new sc((byte) 1), new av4(this), true);
                 return;
             }
             if ("androidx.profileinstaller.action.SKIP_FILE".equals(action)) {
@@ -35,26 +35,26 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                         }
                         return;
                     }
-                    cv4 cv4Var = new cv4(this);
+                    av4 av4Var = new av4(this);
                     try {
-                        hqd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
-                        cv4Var.h(10, null);
+                        aqd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
+                        av4Var.h(10, null);
                         return;
                     } catch (PackageManager.NameNotFoundException e) {
-                        cv4Var.h(7, e);
+                        av4Var.h(7, e);
                         return;
                     }
                 }
                 return;
             }
             if ("androidx.profileinstaller.action.SAVE_PROFILE".equals(action)) {
-                cv4 cv4Var2 = new cv4(this);
+                av4 av4Var2 = new av4(this);
                 if (Build.VERSION.SDK_INT < 24) {
-                    cv4Var2.h(13, null);
+                    av4Var2.h(13, null);
                     return;
                 } else {
                     Process.sendSignal(Process.myPid(), 10);
-                    cv4Var2.h(12, null);
+                    av4Var2.h(12, null);
                     return;
                 }
             }
@@ -62,15 +62,15 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                 return;
             }
             String string2 = extras.getString("EXTRA_BENCHMARK_OPERATION");
-            cv4 cv4Var3 = new cv4(this);
+            av4 av4Var3 = new av4(this);
             if (!"DROP_SHADER_CACHE".equals(string2)) {
-                cv4Var3.h(16, null);
+                av4Var3.h(16, null);
                 return;
             }
-            if (b2e.a(Build.VERSION.SDK_INT >= 24 ? ti0.h(context) : context.getCodeCacheDir())) {
-                cv4Var3.h(14, null);
+            if (u1e.a(Build.VERSION.SDK_INT >= 24 ? ui0.h(context) : context.getCodeCacheDir())) {
+                av4Var3.h(14, null);
             } else {
-                cv4Var3.h(15, null);
+                av4Var3.h(15, null);
             }
         }
     }

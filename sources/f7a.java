@@ -1,98 +1,95 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class f7a extends k7a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+public final class f7a {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final dac[] c;
+    public final ay4 d;
 
-    public f7a(ua9 ua9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(ua9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public f7a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new dac[list.size()];
+                ay4 ay4Var = new ay4(new cyb(this, (byte) 8));
+                this.d = ay4Var;
+                ay4Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new dac[list.size()];
+                this.d = new ay4(new hj9(this, (byte) 25));
+                break;
+        }
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
+    public final void a(long j, o58 o58Var) {
+        if (o58Var.a() >= 9) {
+            int m = o58Var.m();
+            int m2 = o58Var.m();
+            int A = o58Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, o58Var);
             }
         }
-        return j3;
     }
 
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((i7a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
+    public final void b(na4 na4Var, tec tecVar) {
+        byte b = this.a;
+        List list = this.b;
+        dac[] dacVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < dacVarArr.length; i++) {
+                    tecVar.a();
+                    tecVar.b();
+                    dac o0 = na4Var.o0(tecVar.d, 3);
+                    sr4 sr4Var = (sr4) list.get(i);
+                    String str = sr4Var.t;
+                    g5f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = sr4Var.a;
+                    if (str2 == null) {
+                        tecVar.b();
+                        str2 = tecVar.e;
                     }
+                    rr4 rr4Var = new rr4();
+                    rr4Var.a = str2;
+                    rr4Var.r = tl7.n("video/mp2t");
+                    rr4Var.s = tl7.n(str);
+                    rr4Var.e = sr4Var.e;
+                    rr4Var.d = sr4Var.d;
+                    rr4Var.S = sr4Var.T;
+                    rr4Var.v = sr4Var.w;
+                    gwb.v(rr4Var, o0);
+                    dacVarArr[i] = o0;
                 }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
-            }
+                break;
+            default:
+                for (int i2 = 0; i2 < dacVarArr.length; i2++) {
+                    tecVar.a();
+                    tecVar.b();
+                    dac o02 = na4Var.o0(tecVar.d, 3);
+                    sr4 sr4Var2 = (sr4) list.get(i2);
+                    String str3 = sr4Var2.t;
+                    g5f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    rr4 rr4Var2 = new rr4();
+                    tecVar.b();
+                    rr4Var2.a = tecVar.e;
+                    rr4Var2.r = tl7.n("video/mp2t");
+                    rr4Var2.s = tl7.n(str3);
+                    rr4Var2.e = sr4Var2.e;
+                    rr4Var2.d = sr4Var2.d;
+                    rr4Var2.S = sr4Var2.T;
+                    rr4Var2.v = sr4Var2.w;
+                    gwb.v(rr4Var2, o02);
+                    dacVarArr[i2] = o02;
+                }
+                break;
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((i7a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = wkc.a;
-        return wkc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract ua9 i(yj9 yj9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
     }
 }

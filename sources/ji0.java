@@ -1,6 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ji0 {
+public final class ji0 extends zb3 {
+    public long r;
+    public int s;
+    public byte w;
+
+    @Override // zb3, f21
+    public final void clear() {
+        super.clear();
+        this.s = 0;
+    }
+
+    public final boolean d(zb3 zb3Var) {
+        ByteBuffer byteBuffer;
+        g5f.f(!zb3Var.getFlag(TLObject.FLAG_30));
+        g5f.f(!zb3Var.hasSupplementalData());
+        g5f.f(!zb3Var.isEndOfStream());
+        if (e()) {
+            if (this.s >= this.w) {
+                return false;
+            }
+            ByteBuffer byteBuffer2 = zb3Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
+            }
+        }
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = zb3Var.e;
+            if (zb3Var.isKeyFrame()) {
+                setFlags(1);
+            }
+        }
+        ByteBuffer byteBuffer3 = zb3Var.c;
+        if (byteBuffer3 != null) {
+            b(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = zb3Var.e;
+        return true;
+    }
+
+    public final boolean e() {
+        return this.s > 0;
+    }
 }

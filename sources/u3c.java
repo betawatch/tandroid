@@ -1,66 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum u3c extends g5c {
+public enum u3c extends a5c {
     public u3c() {
-        super("BeforeAttributeValue", 36);
+        super("SelfClosingStartTag", 41);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        y3c y3cVar = g5c.d0;
-        if (d == 0) {
-            q2cVar.m(this);
-            q2cVar.i.v((char) 65533);
-            q2cVar.c = y3cVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == '\"') {
-                q2cVar.c = g5c.b0;
-                return;
-            }
-            if (d != '`') {
-                b3c b3cVar = g5c.a;
-                if (d == 65535) {
-                    q2cVar.l(this);
-                    q2cVar.k();
-                    q2cVar.c = b3cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                if (d == '&') {
-                    ul1Var.q();
-                    q2cVar.c = y3cVar;
-                    return;
-                }
-                if (d == '\'') {
-                    q2cVar.c = g5c.c0;
-                    return;
-                }
-                switch (d) {
-                    case dv7.w0 /* 60 */:
-                    case dv7.x0 /* 61 */:
-                        break;
-                    case dv7.y0 /* 62 */:
-                        q2cVar.m(this);
-                        q2cVar.k();
-                        q2cVar.c = b3cVar;
-                        break;
-                    default:
-                        ul1Var.q();
-                        q2cVar.c = y3cVar;
-                        break;
-                }
-                return;
-            }
-            q2cVar.m(this);
-            q2cVar.i.v(d);
-            q2cVar.c = y3cVar;
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        v2c v2cVar = a5c.a;
+        if (d == '>') {
+            k2cVar.i.l = true;
+            k2cVar.k();
+            k2cVar.c = v2cVar;
+        } else if (d == 65535) {
+            k2cVar.l(this);
+            k2cVar.c = v2cVar;
+        } else {
+            k2cVar.m(this);
+            rl1Var.q();
+            k2cVar.c = a5c.X;
         }
     }
 }

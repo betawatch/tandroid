@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class m71 extends e {
     public k71 a;
-    public hf9 b;
+    public ye9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -23,7 +23,7 @@ public class m71 extends e {
         this.d = new ArrayList();
     }
 
-    public final void Z() {
+    public final void a0() {
         ArrayList arrayList;
         boolean z = this.isPaused;
         ArrayList arrayList2 = this.c;
@@ -66,29 +66,29 @@ public class m71 extends e {
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new oe0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 13));
-        this.simpleActionBar.setTitle(kh6.M0(2131747578, null));
-        hf9 hf9Var = new hf9(context, null);
-        this.b = hf9Var;
-        hf9Var.y1();
+        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 14));
+        this.simpleActionBar.setTitle(jh6.M0(2131747570, null));
+        ye9 ye9Var = new ye9(context, null);
+        this.b = ye9Var;
+        ye9Var.y1();
         this.b.setSectionsDrawBackground(true);
-        je3 je3Var = new je3();
-        je3Var.C = false;
-        je3Var.m = false;
-        this.b.setItemAnimator(je3Var);
-        this.b.setLayoutManager(new ra6());
-        hf9 hf9Var2 = this.b;
+        he3 he3Var = new he3();
+        he3Var.C = false;
+        he3Var.m = false;
+        this.b.setItemAnimator(he3Var);
+        this.b.setLayoutManager(new pa6());
+        ye9 ye9Var2 = this.b;
         k71 k71Var = new k71(this);
         this.a = k71Var;
-        hf9Var2.setAdapter(k71Var);
-        this.b.setOnItemClickListener(new lh0(this, (byte) 20));
+        ye9Var2.setAdapter(k71Var);
+        this.b.setOnItemClickListener(new mh0(this, (byte) 20));
         frameLayout.addView(this.b);
-        Z();
+        a0();
         return this.fragmentView;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final hf9 getListViewForSimpleGlass() {
+    public final ye9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -100,7 +100,7 @@ public class m71 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
-        Z();
+        a0();
         return super.onFragmentCreate();
     }
 

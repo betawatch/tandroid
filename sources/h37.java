@@ -1,64 +1,34 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h37 implements Parcelable {
-    public static final Parcelable.Creator<h37> CREATOR = new e37(2);
-    public final MediaSession.Token b;
-    public aq5 c;
-    public final Object a = new Object();
-    public rmc d = null;
+public final /* synthetic */ class h37 implements v37 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w37 b;
+    public final /* synthetic */ long c;
 
-    public h37(MediaSession.Token token, x27 x27Var) {
-        this.b = token;
-        this.c = x27Var;
+    public /* synthetic */ h37(w37 w37Var, long j, byte b) {
+        this.a = b;
+        this.b = w37Var;
+        this.c = j;
     }
 
-    public final aq5 a() {
-        aq5 aq5Var;
-        synchronized (this.a) {
-            aq5Var = this.c;
+    @Override // v37
+    public final void a(d27 d27Var) {
+        byte b = this.a;
+        long j = this.c;
+        w37 w37Var = this.b;
+        switch (b) {
+            case 0:
+                e37 e37Var = w37Var.j;
+                e37Var.t();
+                e37Var.t.W((int) j);
+                break;
+            default:
+                e37 e37Var2 = w37Var.j;
+                e37Var2.t();
+                e37Var2.t.e(j);
+                break;
         }
-        return aq5Var;
-    }
-
-    public final void b(aq5 aq5Var) {
-        synchronized (this.a) {
-            this.c = aq5Var;
-        }
-    }
-
-    public final void c(rmc rmcVar) {
-        synchronized (this.a) {
-            this.d = rmcVar;
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof h37) {
-            return this.b.equals(((h37) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.b, i);
     }
 }

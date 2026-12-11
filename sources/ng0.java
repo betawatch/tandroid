@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ng0 extends qua {
+public final class ng0 extends kua {
     public final /* synthetic */ byte O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,33 +13,33 @@ public final class ng0 extends qua {
         this.O0 = b;
     }
 
-    @Override // qua
+    @Override // kua
     public final boolean k(CharSequence charSequence) {
         switch (this.O0) {
             case 0:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 4:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             default:
                 return super.k(charSequence);
         }
     }
 
-    @Override // qua
+    @Override // kua
     public final boolean l(CharSequence charSequence, boolean z) {
         switch (this.O0) {
             case 1:
-                return super.l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }
     }
 
-    @Override // qua, android.view.View
+    @Override // kua, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.O0) {
             case 3:

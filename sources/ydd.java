@@ -1,6 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ydd extends add implements aed {
+public final class ydd extends c4 {
+    public static final Parcelable.Creator<ydd> CREATOR = new s27((byte) 25);
+    public final String a;
+
+    public ydd(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.s(parcel, r);
+    }
 }

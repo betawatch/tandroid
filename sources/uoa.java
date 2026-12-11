@@ -1,62 +1,37 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class uoa extends kw1 {
-    public boolean Vd;
-    public final /* synthetic */ int Wd;
-    public final /* synthetic */ kra Xd;
+public final class uoa extends rma {
+    public final /* synthetic */ era m0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uoa(kra kraVar, Bundle bundle, int i) {
-        super(bundle);
-        this.Xd = kraVar;
-        this.Wd = i;
-        this.Vd = true;
+    public uoa(era eraVar, Context context, ewb ewbVar) {
+        super(0, ewbVar, context);
+        this.m0 = eraVar;
     }
 
-    @Override // kw1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        kra kraVar = this.Xd;
-        wqa wqaVar = kraVar.V;
-        if (this.Vd) {
-            if (this.k0 != null) {
-                Ba("");
-                this.k0.P(wqaVar.x, false);
-            }
-            kt1 kt1Var = this.D1;
-            if (kt1Var != null) {
-                kt1Var.e(wqaVar.y, false);
-            }
-            dy6 mediaDataController = kraVar.y1.getMediaDataController();
-            int classGuid = getClassGuid();
-            bd9 bd9Var = wqaVar.y;
-            String str = wqaVar.x;
-            ArrayList arrayList = wqaVar.n;
-            ArrayList arrayList2 = wqaVar.h;
-            int i = wqaVar.w;
-            boolean z3 = wqaVar.s;
-            mediaDataController.R0 = bd9Var;
-            mediaDataController.e1 = str;
-            boolean[] zArr = mediaDataController.Y0;
-            zArr[0] = z3;
-            zArr[1] = true;
-            ArrayList arrayList3 = mediaDataController.a1;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            mediaDataController.b1.clear();
-            mediaDataController.b1.addAll(arrayList);
-            mediaDataController.n2();
-            int[] iArr = mediaDataController.X0;
-            iArr[0] = i;
-            iArr[1] = 0;
-            mediaDataController.f1 = this.Wd;
-            mediaDataController.getNotificationCenter().k(dv7.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
-            this.Vd = false;
+    @Override // rma
+    public final boolean d(ca7 ca7Var) {
+        long playlistTopicId;
+        era eraVar = this.m0;
+        tqa[] tqaVarArr = eraVar.w1;
+        if (ca7.R4(ca7Var.k) || ca7Var.h4()) {
+            boolean R = MediaController.y().R(ca7Var);
+            MediaController.y().r0(R ? tqaVarArr[4].a : null, false);
+            return R;
         }
-        super.onTransitionAnimationStart(z, z2);
+        if (!ca7Var.J3()) {
+            return false;
+        }
+        MediaController y = MediaController.y();
+        ArrayList arrayList = tqaVarArr[4].a;
+        long j = eraVar.f1;
+        playlistTopicId = eraVar.getPlaylistTopicId();
+        return y.n0(arrayList, ca7Var, j, true, null, playlistTopicId);
     }
 }

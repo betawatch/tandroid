@@ -1,54 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class n1a implements r1a {
-    public final np a;
-    public boolean b;
-    public Bundle c;
-    public final gpb d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n1a implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r1a b;
 
-    public n1a(np npVar, kqc kqcVar) {
-        npVar.getClass();
-        this.a = npVar;
-        this.d = new gpb(new lg4(kqcVar, (byte) 3));
+    public /* synthetic */ n1a(r1a r1aVar, byte b) {
+        this.a = b;
+        this.b = r1aVar;
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        r1a r1aVar = this.b;
+        switch (b) {
+            case 0:
+                q1a q1aVar = (q1a) obj;
+                r1aVar.I = null;
+                r1aVar.F = q1aVar;
+                r1aVar.E = q1aVar != null;
+                r1aVar.a();
+                r1aVar.invalidate();
+                jib jibVar = r1aVar.b;
+                if (jibVar != null) {
+                    jibVar.run();
+                    break;
+                }
+                break;
+            default:
+                e eVar = (e) obj;
+                q1a q1aVar2 = r1aVar.F;
+                if (q1aVar2 != null || eVar == null) {
+                    q1aVar2.c(eVar);
+                    break;
+                }
         }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
-    }
-
-    @Override // r1a
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((o1a) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((l1a) entry.getValue()).e.c();
-            if (!hx5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
     }
 }

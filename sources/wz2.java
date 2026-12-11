@@ -1,64 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class wz2 extends d2 implements rz2 {
-    public static final vz2 b = new vz2(pl2.b, new uz2((byte) 0));
+public final class wz2 {
+    public static final wz2 a;
+    public static final wz2 b;
+    public static final wz2 c;
+    public static final wz2 d;
+    public static final wz2 e;
+    public static final /* synthetic */ wz2[] f;
 
-    public wz2() {
-        super(pl2.b);
+    static {
+        wz2 wz2Var = new wz2("CPU_ACQUIRED", 0);
+        a = wz2Var;
+        wz2 wz2Var2 = new wz2("BLOCKING", 1);
+        b = wz2Var2;
+        wz2 wz2Var3 = new wz2("PARKING", 2);
+        c = wz2Var3;
+        wz2 wz2Var4 = new wz2("DORMANT", 3);
+        d = wz2Var4;
+        wz2 wz2Var5 = new wz2("TERMINATED", 4);
+        e = wz2Var5;
+        f = new wz2[]{wz2Var, wz2Var2, wz2Var3, wz2Var4, wz2Var5};
     }
 
-    public void c(tz2 tz2Var, Runnable runnable) {
-        ae3.d.c(tz2Var, runnable);
+    public static wz2 valueOf(String str) {
+        return (wz2) Enum.valueOf(wz2.class, str);
     }
 
-    public boolean d(tz2 tz2Var) {
-        return !(this instanceof ghc);
-    }
-
-    public wz2 e(int i) {
-        v1f.a(i);
-        return new ga6(this, i);
-    }
-
-    @Override // d2, tz2
-    public final rz2 get(sz2 sz2Var) {
-        rz2 rz2Var;
-        sz2Var.getClass();
-        if (!(sz2Var instanceof vz2)) {
-            if (pl2.b == sz2Var) {
-                return this;
-            }
-            return null;
-        }
-        vz2 vz2Var = (vz2) sz2Var;
-        sz2 sz2Var2 = this.a;
-        if ((sz2Var2 == vz2Var || vz2Var.b == sz2Var2) && (rz2Var = (rz2) vz2Var.a.invoke(this)) != null) {
-            return rz2Var;
-        }
-        return null;
-    }
-
-    @Override // d2, tz2
-    public final tz2 minusKey(sz2 sz2Var) {
-        sz2Var.getClass();
-        if (sz2Var instanceof vz2) {
-            vz2 vz2Var = (vz2) sz2Var;
-            sz2 sz2Var2 = this.a;
-            if (sz2Var2 != vz2Var && vz2Var.b != sz2Var2) {
-                return this;
-            }
-            if (((rz2) vz2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (pl2.b != sz2Var) {
-            return this;
-        }
-        return g54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + ub3.a(this);
+    public static wz2[] values() {
+        return (wz2[]) f.clone();
     }
 }

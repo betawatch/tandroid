@@ -1,19 +1,89 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rf8 extends View {
-    public int a;
+public final class rf8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public lt5 c;
+    public qf8 d;
+    public boolean e;
+    public boolean f;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(js8.B(2.0f, this.a, TLObject.FLAG_30), js8.B(2.0f, this.a, TLObject.FLAG_30));
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(jh6.M0(2131751657, null));
+        this.actionBar.setActionBarMenuOnItemClick(new px5(this, (byte) 19));
+        this.actionBar.x().g(1, R.drawable.ic_ab_done, am.M(56.0f), jh6.M0(2131751313, null));
+        qf8 qf8Var = new qf8(this, context);
+        this.d = qf8Var;
+        this.fragmentView = qf8Var;
+        qf8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!kq1.u(string)) {
+                return false;
+            }
+            if (am.R1()) {
+                max = am.M(520.0f);
+            } else {
+                Point point = am.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = us5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
+        }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

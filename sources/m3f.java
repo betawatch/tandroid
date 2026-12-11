@@ -1,33 +1,51 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class m3f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((kac) obj).a.g.t;
-            if (gm7.m(str2)) {
-                return "video/mp4";
-            }
-            if (gm7.i(str2)) {
-                z = true;
-            } else if (gm7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+public final class m3f extends rfe {
+    private static final m3f zzb;
+    private int zzd;
+    private swe zze;
+    private long zzf;
+
+    static {
+        m3f m3fVar = new m3f();
+        zzb = m3fVar;
+        rfe.k(m3f.class, m3fVar);
+    }
+
+    public static /* synthetic */ void n(m3f m3fVar, swe sweVar) {
+        m3fVar.zze = sweVar;
+        m3fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void o(m3f m3fVar, long j) {
+        m3fVar.zzd |= 2;
+        m3fVar.zzf = j;
+    }
+
+    public static b3f p() {
+        return (b3f) zzb.f();
+    }
+
+    @Override // rfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return z ? "audio/mp4" : str != null ? str : "application/mp4";
+        if (i2 == 2) {
+            return new ioe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new m3f();
+        }
+        if (i2 == 4) {
+            return new b3f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

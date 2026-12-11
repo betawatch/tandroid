@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.p;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class e7 extends ImageView {
     public final /* synthetic */ byte a;
@@ -87,7 +87,7 @@ public final class e7 extends ImageView {
             case 4:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(((fgc) this.b).n.getTransformationMethod() == null);
+                accessibilityNodeInfo.setChecked(((tfc) this.b).n.getTransformationMethod() == null);
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
@@ -133,16 +133,16 @@ public final class e7 extends ImageView {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((yl5) obj).setTranslationY(f);
+                        ((xl5) obj).setTranslationY(f);
                     }
                 }
-                ij8 ij8Var = photoViewer.h1;
-                if (ij8Var != null) {
-                    ij8Var.setTranslationY(f);
+                zi8 zi8Var = photoViewer.h1;
+                if (zi8Var != null) {
+                    zi8Var.setTranslationY(f);
                 }
-                of6 of6Var = photoViewer.g1;
-                if (of6Var != null) {
-                    of6Var.setTranslationY(f);
+                nf6 nf6Var = photoViewer.g1;
+                if (nf6Var != null) {
+                    nf6Var.setTranslationY(f);
                     break;
                 }
                 break;

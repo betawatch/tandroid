@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class kt extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class kt extends AbstractSet {
                 if (contains(entry)) {
                     return false;
                 }
-                ((yva) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                ((sva) this.b).put((Comparable) entry.getKey(), entry.getValue());
                 return true;
             default:
                 return super.add(obj);
@@ -34,7 +34,7 @@ public final class kt extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((yva) this.b).clear();
+                ((sva) this.b).clear();
                 break;
             default:
                 super.clear();
@@ -47,7 +47,7 @@ public final class kt extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((yva) this.b).get(entry.getKey());
+                Object obj2 = ((sva) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
@@ -63,7 +63,7 @@ public final class kt extends AbstractSet {
             case 0:
                 return new nt((ot) map);
             default:
-                return new awa((yva) map);
+                return new uva((sva) map);
         }
     }
 
@@ -75,7 +75,7 @@ public final class kt extends AbstractSet {
                 if (!contains(entry)) {
                     return false;
                 }
-                ((yva) this.b).remove(entry.getKey());
+                ((sva) this.b).remove(entry.getKey());
                 return true;
             default:
                 return super.remove(obj);
@@ -90,7 +90,7 @@ public final class kt extends AbstractSet {
             case 0:
                 return ((ot) map).c;
             default:
-                return ((yva) map).size();
+                return ((sva) map).size();
         }
     }
 }

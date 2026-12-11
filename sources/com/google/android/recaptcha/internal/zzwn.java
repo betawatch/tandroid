@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzwn extends zzsn implements zztt {
     private static final zzwn zzb;
@@ -194,7 +194,7 @@ public final class zzwn extends zzsn implements zztt {
             case 29:
                 i = 31;
                 break;
-            case dv7.S /* 30 */:
+            case ru7.S /* 30 */:
                 i = 32;
                 break;
             case 31:

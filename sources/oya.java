@@ -1,8 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.graphics.Paint;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class oya extends am1 {
-    public long[] l;
-    public kt4 m;
+public class oya extends ga6 {
+    public oya(wl1 wl1Var) {
+        super(wl1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (xg0.B1) {
+            this.c.setAntiAlias(false);
+        }
+    }
 }

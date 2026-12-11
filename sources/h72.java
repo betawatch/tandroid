@@ -1,153 +1,119 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class h72 extends yf9 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+public abstract class h72 extends nk8 {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    public h72(kzc kzcVar) {
-        this.a = (byte) 1;
-        this.c = kzcVar;
-        this.b = false;
+    public h72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // yf9
-    public final void a(RecyclerView recyclerView, int i) {
-        re9 re9Var;
-        int topScrollOffset;
-        int topScrollOffset2;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                b72 b72Var = chatAttachAlertPhotoLayout.Q;
-                f32 f32Var = chatAttachAlertPhotoLayout.d;
-                if (i == 0) {
-                    int q0 = f32Var.q0();
-                    int i2 = f32Var.s;
-                    if (((f32Var.f3.b[0] - i2) - q0) + i2 < f32Var.N0() && (re9Var = (re9) b72Var.L(0)) != null) {
-                        View view = re9Var.a;
-                        int top = view.getTop();
-                        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                        if (top > topScrollOffset) {
-                            int top2 = view.getTop();
-                            topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                            b72Var.A0(0, top2 - topScrollOffset2, null);
+    @Override // nk8, uk8
+    public final int D(int i, wmc wmcVar) {
+        boolean z;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        y62 y62Var = chatAttachAlertPhotoLayout.K;
+        y62 y62Var2 = chatAttachAlertPhotoLayout.Q;
+        b32 b32Var = chatAttachAlertPhotoLayout.d;
+        if (b32Var.W2 < 0 || ChatAttachAlertPhotoLayout.L1.size() < b32Var.W2 || w(i)) {
+            boolean z2 = ChatAttachAlertPhotoLayout.J1;
+            vt6 t0 = chatAttachAlertPhotoLayout.t0(i);
+            if (t0 != null && !chatAttachAlertPhotoLayout.m0(t0)) {
+                if (ChatAttachAlertPhotoLayout.L1.size() + 1 <= chatAttachAlertPhotoLayout.y0()) {
+                    int e0 = chatAttachAlertPhotoLayout.e0(t0, -1);
+                    if (e0 == -1) {
+                        e0 = ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
+                        z = true;
+                    } else {
+                        t0.s = null;
+                        z = false;
+                    }
+                    t0.s = wmcVar;
+                    int childCount = y62Var2.getChildCount();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= childCount) {
                             break;
                         }
+                        View childAt = y62Var2.getChildAt(i2);
+                        if (!(childAt instanceof of8) || ((Integer) childAt.getTag()).intValue() != i) {
+                            i2++;
+                        } else if ((b32Var.k1 instanceof hw1) && b32Var.X2) {
+                            ((of8) childAt).c(e0, z, false);
+                        } else {
+                            ((of8) childAt).c(-1, z, false);
+                        }
                     }
-                }
-                break;
-            case 1:
-                if (i == 0 && this.b) {
-                    this.b = false;
-                    ((kzc) obj).g();
-                    break;
-                }
-                break;
-            default:
-                fib fibVar = (fib) obj;
-                hf9 hf9Var = fibVar.f;
-                if (i == 1) {
-                    kib kibVar = fibVar.a0;
-                    int i3 = kib.T1;
-                    if (kibVar.d && fibVar.y != null) {
-                        kibVar.A0();
+                    int childCount2 = y62Var.getChildCount();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= childCount2) {
+                            break;
+                        }
+                        View childAt2 = y62Var.getChildAt(i3);
+                        if (!(childAt2 instanceof of8) || ((Integer) childAt2.getTag()).intValue() != i) {
+                            i3++;
+                        } else if ((b32Var.k1 instanceof hw1) && b32Var.X2) {
+                            ((of8) childAt2).c(e0, z, false);
+                        } else {
+                            ((of8) childAt2).c(-1, z, false);
+                        }
                     }
+                    b32Var.m1(z ? 1 : 2);
+                    return e0;
                 }
-                if (i == 0) {
-                    fibVar.T = !hf9Var.canScrollVertically(-1);
-                    hf9Var.canScrollVertically(1);
-                } else {
-                    z = true;
-                }
-                fibVar.N = z;
-                break;
+            }
         }
+        return -1;
     }
 
-    @Override // yf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                q72 q72Var = chatAttachAlertPhotoLayout.S;
-                f32 f32Var = chatAttachAlertPhotoLayout.d;
-                b72 b72Var = chatAttachAlertPhotoLayout.Q;
-                if (b72Var.getChildCount() > 0) {
-                    f32Var.q1(chatAttachAlertPhotoLayout, i2);
-                    if (q72Var.b() > 30) {
-                        boolean z = this.b;
-                        boolean z2 = f32Var.S0;
-                        if (z != z2) {
-                            this.b = z2;
-                            float f = z2 ? 1.0f : 0.0f;
-                            ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.A1;
-                            if (objectAnimator != null) {
-                                objectAnimator.cancel();
-                            }
-                            oe9 fastScroll = b72Var.getFastScroll();
-                            if (f > 0.0f) {
-                                fastScroll.setIsVisible(q72Var.E(b72Var));
-                            }
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, (Property<oe9, Float>) View.ALPHA, fastScroll.getAlpha(), f);
-                            chatAttachAlertPhotoLayout.A1 = ofFloat;
-                            ofFloat.setDuration(100L);
-                            chatAttachAlertPhotoLayout.A1.start();
-                        }
-                    } else {
-                        ObjectAnimator objectAnimator2 = chatAttachAlertPhotoLayout.A1;
-                        if (objectAnimator2 != null) {
-                            objectAnimator2.cancel();
-                        }
-                        b72Var.getFastScroll().setAlpha(0.0f);
-                    }
-                    if (i2 != 0) {
-                        chatAttachAlertPhotoLayout.k0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (i != 0 || i2 != 0) {
-                    this.b = true;
-                    break;
-                }
-            default:
-                fib fibVar = (fib) obj;
-                kib kibVar = fibVar.a0;
-                hf9 hf9Var = fibVar.f;
-                boolean canScrollVertically = hf9Var.canScrollVertically(1);
-                if (canScrollVertically != this.b) {
-                    fibVar.r.invalidate();
-                    this.b = canScrollVertically;
-                }
-                fibVar.e.invalidate();
-                int i3 = kib.T1;
-                kibVar.b.invalidate();
-                if (fibVar.a == 6 && hf9Var.getChildCount() > 0 && RecyclerView.S(hf9Var.getChildAt(0)) >= xi7.s1(kibVar.a).O1().L.size()) {
-                    xi7.s1(kibVar.a).O1().R();
-                    break;
-                }
-                break;
-        }
+    @Override // nk8, uk8
+    public final int G() {
+        return ChatAttachAlertPhotoLayout.L1.size();
     }
 
-    public /* synthetic */ h72(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.c = frameLayout;
+    @Override // nk8, uk8
+    public final boolean O() {
+        b32 b32Var = this.a.d;
+        return b32Var != null && b32Var.o1;
+    }
+
+    @Override // nk8, uk8
+    public final int S(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        vt6 t0 = this.a.t0(i);
+        if (t0 == null) {
+            return -1;
+        }
+        return ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
+    }
+
+    @Override // nk8, uk8
+    public final ArrayList d() {
+        return ChatAttachAlertPhotoLayout.M1;
+    }
+
+    @Override // nk8, uk8
+    public final void m() {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        this.a.O0();
+    }
+
+    @Override // nk8, uk8
+    public final HashMap u() {
+        return ChatAttachAlertPhotoLayout.L1;
+    }
+
+    @Override // nk8, uk8
+    public final boolean w(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        vt6 t0 = this.a.t0(i);
+        return t0 != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(t0.C));
     }
 }

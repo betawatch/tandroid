@@ -1,174 +1,66 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tic {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final sic c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+public final /* synthetic */ class tic implements bpb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rz9 b;
 
-    static {
-        Unsafe unsafe;
-        sic sicVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
-        } catch (Throwable unused) {
-            unsafe = null;
+    public /* synthetic */ tic(rz9 rz9Var, byte b) {
+        this.a = b;
+        this.b = rz9Var;
+    }
+
+    @Override // bpb
+    public final Object j() {
+        SQLiteDatabase a;
+        byte b = this.a;
+        rz9 rz9Var = this.b;
+        switch (b) {
+            case 0:
+                rz9Var.getClass();
+                int i = gl2.e;
+                k7d k7dVar = new k7d();
+                k7dVar.a = null;
+                k7dVar.b = new ArrayList();
+                k7dVar.c = null;
+                k7dVar.d = "";
+                HashMap hashMap = new HashMap();
+                a = rz9Var.a();
+                a.beginTransaction();
+                try {
+                    gl2 gl2Var = (gl2) rz9.h(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new zb8(rz9Var, hashMap, k7dVar, (byte) 10));
+                    a.setTransactionSuccessful();
+                    return gl2Var;
+                } finally {
+                }
+            default:
+                long d = rz9Var.b.d() - rz9Var.d.d;
+                a = rz9Var.a();
+                a.beginTransaction();
+                try {
+                    String[] strArr = {String.valueOf(d)};
+                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
+                    while (rawQuery.moveToNext()) {
+                        try {
+                            rz9Var.e(rawQuery.getInt(0), xj6.c, rawQuery.getString(1));
+                        } catch (Throwable th) {
+                            rawQuery.close();
+                            throw th;
+                        }
+                    }
+                    rawQuery.close();
+                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
+                    a.setTransactionSuccessful();
+                    a.endTransaction();
+                    return Integer.valueOf(delete);
+                } finally {
+                }
         }
-        a = unsafe;
-        b = rk.a;
-        boolean d2 = d(Long.TYPE);
-        boolean d3 = d(Integer.TYPE);
-        if (unsafe != null) {
-            if (!rk.a()) {
-                sicVar = new ric(unsafe);
-            } else if (d2) {
-                sicVar = new qic(unsafe, (byte) 1);
-            } else if (d3) {
-                sicVar = new qic(unsafe, (byte) 0);
-            }
-        }
-        c = sicVar;
-        d = sicVar == null ? false : sicVar.i();
-        e = sicVar == null ? false : sicVar.h();
-        f = a(byte[].class);
-        a(boolean[].class);
-        b(boolean[].class);
-        a(int[].class);
-        b(int[].class);
-        a(long[].class);
-        b(long[].class);
-        a(float[].class);
-        b(float[].class);
-        a(double[].class);
-        b(double[].class);
-        a(Object[].class);
-        b(Object[].class);
-        Field c2 = c();
-        if (c2 != null && sicVar != null) {
-            sicVar.a.objectFieldOffset(c2);
-        }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-    }
-
-    public static int a(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void b(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static Field c() {
-        Field field;
-        Field field2;
-        if (rk.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
-        }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean d(Class cls) {
-        if (!rk.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static boolean e(long j, Object obj) {
-        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & dv7.d4)) != 0;
-    }
-
-    public static int f(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object h(long j, Object obj) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void i(Throwable th) {
-        Logger.getLogger(tic.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
-    }
-
-    public static void j(byte[] bArr, long j, byte b2) {
-        c.e(f + j, bArr, b2);
-    }
-
-    public static void k(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int f2 = f(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        m(j2, obj, (f2 & (~(dv7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void l(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        m(j2, obj, (f(j2, obj) & (~(dv7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void m(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void n(Object obj, long j, long j2) {
-        c.a.putLong(obj, j, j2);
-    }
-
-    public static void o(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
     }
 }

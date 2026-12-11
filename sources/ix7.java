@@ -1,18 +1,47 @@
 // default package
 
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ix7 implements v26 {
+    public final v26 a;
+    public final hga b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ix7 extends je3 {
-    public final /* synthetic */ NotificationsCustomSettingsActivity F;
-
-    public ix7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.F = notificationsCustomSettingsActivity;
+    public ix7(v26 v26Var) {
+        v26Var.getClass();
+        this.a = v26Var;
+        this.b = new hga(v26Var.d());
     }
 
-    @Override // je3
-    public final void P(ig9 ig9Var) {
-        this.F.a.invalidate();
+    @Override // v26
+    public final void b(k40 k40Var, Object obj) {
+        if (obj != null) {
+            k40Var.j(this.a, obj);
+        } else {
+            k40Var.g();
+        }
+    }
+
+    @Override // v26
+    public final Object c(vtf vtfVar) {
+        if (vtfVar.i()) {
+            return vtfVar.l(this.a);
+        }
+        return null;
+    }
+
+    @Override // v26
+    public final gga d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && ix7.class == obj.getClass() && fx5.a(this.a, ((ix7) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

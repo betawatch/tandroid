@@ -1,29 +1,39 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class itf extends add implements ktf {
-    public final gtf Z(uy7 uy7Var, qtf qtfVar) {
-        gtf gtfVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = sud.a;
-        obtain.writeStrongBinder(uy7Var);
-        obtain.writeInt(1);
-        qtfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            gtfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            gtfVar = queryLocalInterface instanceof gtf ? (gtf) queryLocalInterface : new gtf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
-        }
-        T.recycle();
-        return gtfVar;
+public final class itf extends c4 {
+    public static final Parcelable.Creator<itf> CREATOR = new ktf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public itf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

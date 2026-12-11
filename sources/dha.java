@@ -1,26 +1,60 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dha {
+    public static final cha Companion = new cha();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class dha implements View.OnClickListener {
-    public final /* synthetic */ m02 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ fha c;
-
-    public dha(fha fhaVar, m02 m02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = fhaVar;
-        this.a = m02Var;
-        this.b = tL_authorization;
+    public /* synthetic */ dha(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            b5f.a(i, 31, bha.a.d());
+            throw null;
+        }
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dha)) {
+            return false;
+        }
+        dha dhaVar = (dha) obj;
+        return fx5.a(this.a, dhaVar.a) && fx5.a(this.b, dhaVar.b) && fx5.a(this.c, dhaVar.c) && fx5.a(this.d, dhaVar.d) && fx5.a(this.e, dhaVar.e);
+    }
+
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public dha(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

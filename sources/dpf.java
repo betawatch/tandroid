@@ -1,42 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dpf extends qsf {
-    private static final usf zzb = new wjd();
-    private static final dpf zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private tsf zzh = rsf.d;
-    private ysf zzj = muf.d;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-    static {
-        dpf dpfVar = new dpf();
-        zzd = dpfVar;
-        qsf.e(dpf.class, dpfVar);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dpf extends fif {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public dpf(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // qsf
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new nuf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", yje.x, "zzg", pl2.r, "zzh", um7.y, "zzi", um7.n, "zzj", sof.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new dpf();
-        }
-        if (i2 == 4) {
-            return new rmf(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+    @Override // fif
+    public final cpf a(ipf ipfVar) {
+        return (cpf) this.d.getAndSet(ipfVar, cpf.d);
+    }
+
+    @Override // fif
+    public final gpf b(ipf ipfVar) {
+        return (gpf) this.c.getAndSet(ipfVar, gpf.c);
+    }
+
+    @Override // fif
+    public final void c(gpf gpfVar, gpf gpfVar2) {
+        this.b.lazySet(gpfVar, gpfVar2);
+    }
+
+    @Override // fif
+    public final void d(gpf gpfVar, Thread thread) {
+        this.a.lazySet(gpfVar, thread);
+    }
+
+    @Override // fif
+    public final boolean e(ipf ipfVar, cpf cpfVar, cpf cpfVar2) {
+        return hif.a(this.d, ipfVar, cpfVar, cpfVar2);
+    }
+
+    @Override // fif
+    public final boolean f(ipf ipfVar, Object obj, Object obj2) {
+        return hif.a(this.e, ipfVar, obj, obj2);
+    }
+
+    @Override // fif
+    public final boolean g(ipf ipfVar, gpf gpfVar, gpf gpfVar2) {
+        return hif.a(this.c, ipfVar, gpfVar, gpfVar2);
     }
 }

@@ -1,65 +1,134 @@
 // default package
 
-import android.view.View;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ap0 implements bk, jva, fa2, i64 {
-    public final /* synthetic */ ip0 a;
+public final /* synthetic */ class ap0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp0 b;
 
-    public /* synthetic */ ap0(ip0 ip0Var) {
-        this.a = ip0Var;
+    public /* synthetic */ ap0(jp0 jp0Var, byte b) {
+        this.a = b;
+        this.b = jp0Var;
     }
 
-    @Override // bk
-    public final void A(int i, int i2, boolean z) {
-        ip0 ip0Var = this.a;
-        ip0Var.d2 = i * 1000;
-        ip0Var.a1(false, true);
-    }
-
-    @Override // jva
-    public final void k(int i) {
-        ip0 ip0Var = this.a;
-        int i2 = ip0Var.Y1;
-        int i3 = xo0.w;
-        if (i2 == 2) {
-            ip0Var.e2 = i;
-        } else {
-            ip0Var.f2 = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final jp0 jp0Var = this.b;
+        switch (b) {
+            case 0:
+                am.w1(jp0Var.j1);
+                break;
+            case 1:
+                ru7.f(djc.t0).k(ru7.Y2, jp0Var.S1, Boolean.TRUE);
+                break;
+            case 2:
+                ru7.f(djc.t0).k(ru7.Y2, jp0Var.S1, Boolean.FALSE);
+                break;
+            case 3:
+                bt8 bt8Var = new bt8(jp0Var.n1, jp0Var.a, null, jp0Var.H0);
+                bt8Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: dp0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b4) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                bt8Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: ep0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b4) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                bt8Var.show();
+                break;
+            default:
+                bt8 bt8Var2 = new bt8(jp0Var.n1, jp0Var.a, null, jp0Var.H0);
+                bt8Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: dp0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b4) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                bt8Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: ep0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b4) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                bt8Var2.show();
+                break;
         }
-        ip0Var.h2.a.c(ip0Var.V0(), true);
-        if (ip0Var.Y1 == 3) {
-            ip0Var.a1(true, true);
-        } else {
-            ip0Var.a1(false, false);
-        }
-        sn0 sn0Var = ip0Var.X1;
-        int V0 = ip0Var.V0();
-        for (int i4 = 0; i4 < sn0Var.f.getChildCount(); i4++) {
-            View childAt = sn0Var.f.getChildAt(i4);
-            if (childAt instanceof hnb) {
-                io ioVar = ((hnb) childAt).r;
-                String G = V0 <= 0 ? "" : kh6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
-                ioVar.a();
-                ioVar.c(G, true, true);
-            }
-            if (childAt instanceof ga2) {
-                ga2 ga2Var = (ga2) childAt;
-                int F = sn0Var.F(ga2Var.getChat());
-                boolean V = we2.V(ga2Var.x);
-                if (ga2Var.y) {
-                    ga2Var.setSubtitle(F >= 1 ? kh6.G(F, V ? "Subscribers" : "Members", new Object[0]) : kh6.M0(V ? 2131751348 : 2131754872, null));
-                } else {
-                    ga2Var.setSubtitle(kh6.G(V0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
-                }
-            }
-        }
-        sn0Var.g(8);
-        sn0Var.m(sn0Var.e.size() - 12, 12);
-    }
-
-    @Override // jva
-    public final void n() {
     }
 }

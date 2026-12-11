@@ -1,47 +1,82 @@
 // default package
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class n4f {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return false;
         }
-        return i;
+        char charAt = charSequence.charAt(i);
+        switch (charAt) {
+            case '!':
+            case '\"':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '(':
+            case ')':
+            case '*':
+            case '+':
+            case ',':
+            case '-':
+            case '.':
+            case '/':
+                return true;
+            default:
+                switch (charAt) {
+                    case ru7.u0 /* 58 */:
+                    case ru7.v0 /* 59 */:
+                    case ru7.w0 /* 60 */:
+                    case ru7.x0 /* 61 */:
+                    case ru7.y0 /* 62 */:
+                    case ru7.z0 /* 63 */:
+                    case '@':
+                        return true;
+                    default:
+                        switch (charAt) {
+                            case ru7.b1 /* 91 */:
+                            case ru7.c1 /* 92 */:
+                            case ru7.d1 /* 93 */:
+                            case ru7.e1 /* 94 */:
+                            case ru7.f1 /* 95 */:
+                            case '`':
+                                return true;
+                            default:
+                                switch (charAt) {
+                                    case '{':
+                                    case ru7.H1 /* 124 */:
+                                    case ru7.I1 /* 125 */:
+                                    case ru7.J1 /* 126 */:
+                                        return true;
+                                    default:
+                                        return false;
+                                }
+                        }
+                }
+        }
     }
 
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
-                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new xy7(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
-            } catch (BufferUnderflowException unused) {
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
             }
+            i++;
         }
-        return arrayList;
+        return i2;
+    }
+
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
+        }
+        return i2;
     }
 }

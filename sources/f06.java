@@ -1,18 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class f06 extends v2 {
-    public static final f06 e = new f06(new Object[0]);
-    public final Object[] d;
+public final class f06 extends bic {
+    public final Object b;
+    public boolean c;
 
-    public f06(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+    public f06(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d[i];
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.c) {
+            pb5.n();
+            return null;
+        }
+        this.c = true;
+        return this.b;
     }
 }

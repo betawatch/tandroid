@@ -1,29 +1,13 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wz9 extends bh0 {
-    public int d;
+public abstract class wz9 {
+    public static final tv4 a;
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = lze.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && wz9.class == obj.getClass() && this.d == ((wz9) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    static {
+        vz9 vz9Var = vz9.a;
+        vfc.a(3, vz9Var);
+        a = vz9Var;
     }
 }

@@ -1,37 +1,18 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class irb extends ViewGroup.MarginLayoutParams {
-    public krb a;
-    public krb b;
+public interface irb {
+    brb c(TL_iv.pageTableCell pagetablecell, int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public irb() {
-        super(-2, -2);
-        krb krbVar = krb.e;
-        this.a = krbVar;
-        this.b = krbVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = krbVar;
-        this.b = krbVar;
-    }
+    Paint getHeaderPaint();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || irb.class != obj.getClass()) {
-            return false;
-        }
-        irb irbVar = (irb) obj;
-        return this.b.equals(irbVar.b) && this.a.equals(irbVar.a);
-    }
+    Paint getLinePaint();
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    Paint getStripPaint();
+
+    void k(brb brbVar, int i);
 }

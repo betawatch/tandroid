@@ -1,29 +1,143 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class o8d extends d6 {
-    public final /* synthetic */ q8d a;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-    public o8d(q8d q8dVar) {
-        this.a = q8dVar;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class o8d {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    @Override // d6
-    public final void b(int i) {
-        q8d q8dVar = this.a;
-        pa7 pa7Var = q8dVar.n;
-        if (i == -1) {
-            q8dVar.finishFragment();
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final s63 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
         }
-        if (i != 1) {
-            if (i == 2) {
-                q8d.a0(q8dVar.d, pa7Var, q8dVar.getParentActivity(), q8dVar.r, q8dVar.e);
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
+                        }
+                    }
+                }
+                i = 2;
             }
-        } else if (pa7Var != null) {
-            pa7Var.k.with_my_score = false;
-            q8dVar.showDialog(nma.B0(q8dVar.getParentActivity(), pa7Var, null, false, q8dVar.h));
+            i = 0;
         }
+        s63 s63Var = new s63();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            j10.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            }
+            s63Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                s63Var.e = f3;
+                s63Var.f = z ? 1 : 0;
+                s63Var.g = this.g;
+                s63Var.h = f2;
+                s63Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    xpb.d(String.valueOf(i));
+                    return null;
+                }
+                s63Var.l = Math.min(f4, f2);
+                s63Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    s63Var.a = charSequence;
+                    s63Var.b = null;
+                }
+                return s63Var;
+            }
+            f3 = 1.0f;
+            s63Var.e = f3;
+            s63Var.f = z ? 1 : 0;
+            s63Var.g = this.g;
+            s63Var.h = f2;
+            s63Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            s63Var.l = Math.min(f42, f2);
+            s63Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return s63Var;
+        }
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        s63Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
+        }
+        if (f == -3.4028235E38f) {
+        }
+        s63Var.e = f3;
+        s63Var.f = z2 ? 1 : 0;
+        s63Var.g = this.g;
+        s63Var.h = f2;
+        s63Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        s63Var.l = Math.min(f422, f2);
+        s63Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return s63Var;
     }
 }

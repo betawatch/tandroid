@@ -1,254 +1,232 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kta extends mg0 {
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public byte[] n;
-    public int o;
-    public int p;
-    public byte[] q;
+public abstract class kta {
+    public static String a(TelephonyManager telephonyManager, int i) {
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                String simOperatorName = telephonyManager.createForSubscriptionId(i).getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName)) {
+                    return null;
+                }
+                return simOperatorName;
+            }
+            String simOperatorName2 = telephonyManager.getSimOperatorName();
+            if (TextUtils.isEmpty(simOperatorName2)) {
+                return null;
+            }
+            return simOperatorName2;
+        } catch (Throwable unused) {
+            return null;
+        }
+    }
 
-    @Override // x30
-    public final void d(ByteBuffer byteBuffer) {
-        int limit;
-        int position;
-        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
-            boolean z = this.k;
-            if (!z) {
-                int limit2 = byteBuffer.limit();
-                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
-                int limit3 = byteBuffer.limit() - 1;
-                while (true) {
-                    if (limit3 < byteBuffer.position()) {
-                        position = byteBuffer.position();
-                        break;
+    public static TL_account.inputSimBindDiagnosticSubscription b(TelephonyManager telephonyManager, int i, int i2, int i3) {
+        TL_account.inputSimBindDiagnosticSubscription inputsimbinddiagnosticsubscription = new TL_account.inputSimBindDiagnosticSubscription();
+        inputsimbinddiagnosticsubscription.subscription_id = i;
+        if (i2 >= 0 && i2 <= 7) {
+            inputsimbinddiagnosticsubscription.slot_index = i2;
+            inputsimbinddiagnosticsubscription.flags |= 1;
+        }
+        if (i3 >= 0) {
+            inputsimbinddiagnosticsubscription.sim_state = i3;
+            inputsimbinddiagnosticsubscription.flags |= 2;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
+                if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
+                    inputsimbinddiagnosticsubscription.home_mcc_mnc = simOperator;
+                }
+            } catch (Throwable unused) {
+            }
+        }
+        return inputsimbinddiagnosticsubscription;
+    }
+
+    public static void c(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
+        String a;
+        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                List<SubscriptionInfo> activeSubscriptionInfoList = subscriptionManager != null ? subscriptionManager.getActiveSubscriptionInfoList() : null;
+                if (activeSubscriptionInfoList != null) {
+                    for (SubscriptionInfo subscriptionInfo : activeSubscriptionInfoList) {
+                        int subscriptionId = subscriptionInfo.getSubscriptionId();
+                        if (!arrayList.contains(Integer.valueOf(subscriptionId))) {
+                            arrayList.add(Integer.valueOf(subscriptionId));
+                            CharSequence carrierName = subscriptionInfo.getCarrierName();
+                            if (carrierName != null) {
+                                a = carrierName.toString();
+                                if (TextUtils.isEmpty(a)) {
+                                    a = null;
+                                }
+                            } else {
+                                a = a(telephonyManager, subscriptionId);
+                            }
+                            arrayList2.add(a);
+                        }
                     }
-                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
-                        int i = this.i;
-                        position = ((limit3 / i) * i) + i;
-                        break;
+                }
+            } catch (Throwable th) {
+                lf4.g(th, true);
+            }
+        }
+    }
+
+    /*  JADX ERROR: JadxRuntimeException in pass: IfRegionVisitor
+        jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r3v6 java.lang.String, still in use, count: 2, list:
+          (r3v6 java.lang.String) from 0x010b: INVOKE (r3v6 java.lang.String) STATIC call: android.text.TextUtils.isEmpty(java.lang.CharSequence):boolean A[Catch: all -> 0x0118, MD:(java.lang.CharSequence):boolean (c), WRAPPED] (LINE:268)
+          (r3v6 java.lang.String) from 0x0112: PHI (r3v5 java.lang.String) = (r3v4 java.lang.String), (r3v6 java.lang.String), (r3v7 java.lang.String) binds: [B:71:0x0111, B:70:0x010f, B:66:0x0104] A[DONT_GENERATE, DONT_INLINE]
+        	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+        	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+        	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:125)
+        	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:62)
+        	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:45)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:67)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:19)
+        	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:35)
+        	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:34)
+        	at jadx.core.dex.visitors.regions.IfRegionVisitor.visit(IfRegionVisitor.java:30)
+        */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x00e9 A[Catch: all -> 0x0118, LOOP:1: B:61:0x00e7->B:62:0x00e9, LOOP_END, TryCatch #1 {all -> 0x0118, blocks: (B:11:0x001c, B:13:0x0026, B:15:0x0030, B:17:0x0036, B:18:0x003f, B:19:0x004c, B:21:0x0052, B:23:0x0058, B:25:0x0067, B:27:0x0091, B:30:0x006d, B:32:0x0073, B:34:0x0079, B:36:0x0083, B:43:0x005f, B:47:0x0096, B:49:0x009c, B:51:0x00a1, B:53:0x00a7, B:55:0x00ad, B:57:0x00b3, B:60:0x00da, B:62:0x00e9, B:66:0x0104, B:67:0x0112, B:69:0x0107, B:72:0x00c5, B:76:0x00cb, B:81:0x003b), top: B:10:0x001c }] */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0102  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static e58 d(android.content.Context r13) {
+        /*
+            Method dump skipped, instructions count: 294
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kta.d(android.content.Context):e58");
+    }
+
+    public static ArrayList e(Context context, int[] iArr) {
+        boolean z;
+        int simState;
+        iArr[0] = 0;
+        ArrayList arrayList = new ArrayList();
+        try {
+            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
+        } catch (Exception unused) {
+            z = false;
+        }
+        if (z) {
+            try {
+                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+                if (telephonyManager != null) {
+                    int activeModemCount = Build.VERSION.SDK_INT >= 30 ? telephonyManager.getActiveModemCount() : telephonyManager.getPhoneCount();
+                    int i = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        if (i >= Math.max(1, activeModemCount)) {
+                            break;
+                        }
+                        int i2 = Build.VERSION.SDK_INT;
+                        if (i2 >= 26) {
+                            simState = telephonyManager.getSimState(i);
+                        } else {
+                            if (i == 0) {
+                                simState = telephonyManager.getSimState();
+                            }
+                            z2 = true;
+                            i++;
+                        }
+                        if (simState == 5) {
+                            iArr[0] = iArr[0] + 1;
+                            int f = i2 >= 29 ? f(context, i) : -1;
+                            if (f >= 0) {
+                                arrayList.add(b(telephonyManager, f, i, simState));
+                            }
+                            z2 = true;
+                        }
+                        i++;
                     }
-                    limit3 -= 2;
-                }
-                if (position == byteBuffer.position()) {
-                    this.k = true;
-                } else {
-                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
-                    l(byteBuffer.remaining()).put(byteBuffer).flip();
-                }
-                byteBuffer.limit(limit2);
-            } else {
-                if (!z) {
-                    bqb.b();
-                    return;
-                }
-                p5f.p(this.o < this.n.length);
-                int limit4 = byteBuffer.limit();
-                int position2 = byteBuffer.position() + 1;
-                while (true) {
-                    if (position2 >= byteBuffer.limit()) {
-                        limit = byteBuffer.limit();
-                        break;
+                    if (z2 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                        List<SubscriptionInfo> activeSubscriptionInfoList = subscriptionManager != null ? subscriptionManager.getActiveSubscriptionInfoList() : null;
+                        if (activeSubscriptionInfoList != null) {
+                            arrayList.clear();
+                            for (SubscriptionInfo subscriptionInfo : activeSubscriptionInfoList) {
+                                int simSlotIndex = subscriptionInfo.getSimSlotIndex();
+                                arrayList.add(b(telephonyManager, subscriptionInfo.getSubscriptionId(), simSlotIndex, (Build.VERSION.SDK_INT < 26 || simSlotIndex < 0) ? -1 : telephonyManager.getSimState(simSlotIndex)));
+                            }
+                            iArr[0] = Math.max(iArr[0], arrayList.size());
+                            z2 = false;
+                        }
                     }
-                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
-                        int i2 = this.i;
-                        limit = (position2 / i2) * i2;
-                        break;
+                    while (arrayList.size() > 8) {
+                        arrayList.remove(arrayList.size() - 1);
                     }
-                    position2 += 2;
-                }
-                int position3 = limit - byteBuffer.position();
-                int i3 = this.o;
-                int i4 = this.p;
-                int i5 = i3 + i4;
-                byte[] bArr = this.n;
-                if (i5 < bArr.length) {
-                    i3 = bArr.length;
-                } else {
-                    i5 = i4 - (bArr.length - i3);
-                }
-                int i6 = i3 - i5;
-                boolean z2 = limit < limit4;
-                int min = Math.min(position3, i6);
-                byteBuffer.limit(byteBuffer.position() + min);
-                byteBuffer.get(this.n, i5, min);
-                int i7 = this.p + min;
-                this.p = i7;
-                p5f.p(i7 <= this.n.length);
-                boolean z3 = z2 && position3 < i6;
-                n(z3);
-                if (z3) {
-                    this.k = false;
-                    this.m = 0;
-                }
-                byteBuffer.limit(limit4);
-            }
-        }
-    }
-
-    @Override // mg0
-    public final void i() {
-        if (isActive()) {
-            int i = this.b.b << 1;
-            this.i = i;
-            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
-            if (this.n.length != i2) {
-                this.n = new byte[i2];
-                this.q = new byte[i2];
-            }
-        }
-        this.k = false;
-        this.l = 0L;
-        this.m = 0;
-        this.o = 0;
-        this.p = 0;
-    }
-
-    @Override // mg0, x30
-    public final boolean isActive() {
-        return super.isActive() && this.j;
-    }
-
-    @Override // mg0
-    public final void j() {
-        if (this.p > 0) {
-            n(true);
-            this.m = 0;
-        }
-    }
-
-    @Override // mg0
-    public final void k() {
-        this.j = false;
-        byte[] bArr = wkc.b;
-        this.n = bArr;
-        this.q = bArr;
-    }
-
-    public final int m(int i) {
-        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
-        p5f.p(length >= 0);
-        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
-        int i2 = this.i;
-        return (min / i2) * i2;
-    }
-
-    public final void n(boolean z) {
-        int length;
-        int m;
-        int i = this.p;
-        byte[] bArr = this.n;
-        if (i == bArr.length || z) {
-            if (this.m == 0) {
-                if (z) {
-                    o(i, 3);
-                    length = i;
-                } else {
-                    p5f.p(i >= bArr.length / 2);
-                    length = this.n.length / 2;
-                    o(length, 0);
-                }
-                m = length;
-            } else if (z) {
-                int length2 = i - (bArr.length / 2);
-                int length3 = (bArr.length / 2) + length2;
-                int m2 = m(length2) + (this.n.length / 2);
-                o(m2, 2);
-                m = m2;
-                length = length3;
-            } else {
-                length = i - (bArr.length / 2);
-                m = m(length);
-                o(m, 1);
-            }
-            if (!(length % this.i == 0)) {
-                bqb.d(t8f.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
-                return;
-            }
-            p5f.p(i >= m);
-            this.p -= length;
-            int i2 = this.o + length;
-            this.o = i2;
-            this.o = i2 % this.n.length;
-            this.m = (m / this.i) + this.m;
-            this.l += (length - m) / r2;
-        }
-    }
-
-    public final void o(int i, int i2) {
-        if (i == 0) {
-            return;
-        }
-        p5f.f(this.p >= i);
-        int i3 = this.o;
-        if (i2 == 2) {
-            int i4 = this.p;
-            int i5 = i3 + i4;
-            byte[] bArr = this.n;
-            if (i5 <= bArr.length) {
-                System.arraycopy(bArr, i5 - i, this.q, 0, i);
-            } else {
-                int length = i4 - (bArr.length - i3);
-                byte[] bArr2 = this.q;
-                if (length >= i) {
-                    System.arraycopy(bArr, length - i, bArr2, 0, i);
-                } else {
-                    int i6 = i - length;
-                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
-                    System.arraycopy(this.n, 0, this.q, i6, length);
-                }
-            }
-        } else {
-            int i7 = i3 + i;
-            byte[] bArr3 = this.n;
-            int length2 = bArr3.length;
-            byte[] bArr4 = this.q;
-            if (i7 <= length2) {
-                System.arraycopy(bArr3, i3, bArr4, 0, i);
-            } else {
-                int length3 = bArr3.length - i3;
-                System.arraycopy(bArr3, i3, bArr4, 0, length3);
-                System.arraycopy(this.n, 0, this.q, length3, i - length3);
-            }
-        }
-        p5f.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
-        p5f.p(this.o < this.n.length);
-        byte[] bArr5 = this.q;
-        p5f.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
-        if (i2 != 3) {
-            int i8 = (i / this.i) - 1;
-            for (int i9 = 0; i9 < i; i9 += 2) {
-                int i10 = i9 + 1;
-                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
-                int i12 = 10;
-                if (i2 == 0) {
-                    int i13 = i9 / this.i;
-                    if (i8 != 0) {
-                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    iArr[0] = Math.min(iArr[0], 8);
+                    if (z2) {
                     }
-                } else if (i2 == 2) {
-                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
                 }
-                int i14 = (i11 * i12) / 100;
-                if (i14 >= 32767) {
-                    bArr5[i9] = -1;
-                    bArr5[i10] = Byte.MAX_VALUE;
-                } else if (i14 <= -32768) {
-                    bArr5[i9] = 0;
-                    bArr5[i10] = Byte.MIN_VALUE;
-                } else {
-                    bArr5[i9] = (byte) (i14 & dv7.d4);
-                    bArr5[i10] = (byte) (i14 >> 8);
-                }
+                return null;
+            } catch (Throwable th) {
+                lf4.g(th, true);
+                return null;
             }
         }
-        l(i).put(bArr5, 0, i).flip();
+        return arrayList;
+    }
+
+    public static int f(Context context, int i) {
+        int[] subscriptionIds;
+        if (Build.VERSION.SDK_INT >= 34) {
+            int subscriptionId = SubscriptionManager.getSubscriptionId(i);
+            if (SubscriptionManager.isValidSubscriptionId(subscriptionId)) {
+                return subscriptionId;
+            }
+            return -1;
+        }
+        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+        if (subscriptionManager != null && (subscriptionIds = subscriptionManager.getSubscriptionIds(i)) != null && subscriptionIds.length > 0) {
+            return subscriptionIds[0];
+        }
+        return -1;
     }
 }

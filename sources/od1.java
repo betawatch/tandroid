@@ -2,9 +2,9 @@
 
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class od1 implements a0d {
+public final /* synthetic */ class od1 implements szc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ TextPaint b;
 
@@ -21,7 +21,7 @@ public final /* synthetic */ class od1 implements a0d {
         return textPaint.measureText(charSequence, 0, charSequence.length());
     }
 
-    @Override // a0d
+    @Override // szc
     public final void c(float f, float f2, int i) {
         this.b.setShadowLayer(f, 0.0f, f2, i);
     }

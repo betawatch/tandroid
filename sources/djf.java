@@ -1,96 +1,308 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class djf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final tgf e;
-    public ComponentName f;
-    public final /* synthetic */ fnf h;
+public enum djf implements jvd {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(11),
+    n(12),
+    r(13),
+    s(14),
+    w(21),
+    x(22),
+    y(23),
+    E(24),
+    F(ru7.W1),
+    G(ru7.X1),
+    H(ru7.Y1),
+    I(ru7.Z1),
+    J(ru7.g2),
+    K(ru7.h2),
+    L(ru7.i2),
+    M(ru7.j2),
+    N(ru7.k2),
+    O(ru7.q2),
+    P(ru7.r2),
+    Q(ru7.t2),
+    R(ru7.s2),
+    S(ru7.A2),
+    T(ru7.B2),
+    U(ru7.C2),
+    V(ru7.D2),
+    W(ru7.E2),
+    X(ru7.P3),
+    Y(ru7.Q3),
+    Z(ru7.R3),
+    a0(ru7.S3),
+    b0(ru7.T3),
+    c0(ru7.U2),
+    d0(ru7.V2),
+    e0(ru7.W2),
+    f0(ru7.X2),
+    g0(ru7.h5),
+    h0(ru7.i5),
+    i0(ru7.j5),
+    j0(ru7.k5),
+    k0(ru7.l5),
+    l0(ru7.r5),
+    m0(ru7.s5),
+    n0(ru7.t5),
+    o0(ru7.u5),
+    p0(ru7.v5),
+    q0(ru7.B5),
+    r0(ru7.C5),
+    s0(ru7.D5),
+    t0(ru7.E5),
+    u0(ru7.L5),
+    v0(ru7.M5),
+    w0(ru7.N5),
+    x0(ru7.O5),
+    y0(ru7.V5),
+    z0(ru7.W5),
+    A0(ru7.X5),
+    B0(ru7.Y5),
+    C0(31),
+    D0(32),
+    E0(33),
+    F0(41),
+    G0(42),
+    H0(43),
+    I0(51),
+    J0(52),
+    K0(53),
+    L0(61),
+    M0(62),
+    N0(63),
+    O0(71),
+    P0(72),
+    Q0(73),
+    R0(81),
+    S0(82),
+    T0(83),
+    U0(91),
+    V0(92),
+    W0(93),
+    X0(ru7.v1),
+    Y0(ru7.w1),
+    Z0(ru7.x1),
+    a1(ru7.F1),
+    b1(ru7.G1),
+    c1(123),
+    d1(ru7.O1),
+    e1(ru7.P1),
+    f1(ru7.Q1),
+    g1(ru7.m1),
+    h1(ru7.n1),
+    i1(ru7.o1),
+    j1(ru7.p1),
+    k1(ru7.K2),
+    l1(ru7.L2),
+    m1(ru7.M2),
+    n1(ru7.N2),
+    o1(100),
+    p1(101),
+    q1(ru7.Z3),
+    r1(ru7.a4),
+    s1(ru7.i4),
+    t1(ru7.j4),
+    u1(ru7.d3),
+    v1(ru7.e3),
+    w1(ru7.f3),
+    x1(203),
+    y1(ru7.h3),
+    z1(ru7.i3),
+    A1(ru7.j3),
+    B1(ru7.k3),
+    C1(ru7.l3),
+    D1(ru7.m3),
+    E1(ru7.n3),
+    F1(ru7.o3),
+    G1(212),
+    H1(ru7.p3),
+    I1(ru7.q3),
+    J1(ru7.r3),
+    K1(ru7.s3),
+    L1(ru7.t3),
+    M1(ru7.u3),
+    N1(ru7.v3),
+    O1(ru7.w3),
+    P1(ru7.t4),
+    Q1(ru7.u4),
+    R1(ru7.v4),
+    S1(ru7.D4),
+    T1(ru7.N4),
+    U1(ru7.O4),
+    V1(ru7.P4),
+    W1(ru7.X4),
+    X1(ru7.Y4),
+    Y1(361),
+    Z1(371),
+    a2(381),
+    b2(391),
+    c2(401),
+    d2(402),
+    e2(403),
+    f2(404),
+    g2(405),
+    h2(411),
+    i2(412),
+    j2(413),
+    k2(414),
+    l2(415),
+    m2(421),
+    n2(422),
+    o2(423),
+    p2(424),
+    q2(441),
+    r2(461),
+    s2(462),
+    t2(463),
+    u2(464),
+    v2(431),
+    w2(432),
+    x2(442),
+    y2(443),
+    z2(471),
+    A2(472),
+    B2(473),
+    C2(474),
+    D2(475),
+    E2(451),
+    F2(452),
+    G2(453),
+    H2(454),
+    I2(481),
+    J2(482),
+    K2(483),
+    L2(484),
+    M2(491),
+    N2(492),
+    O2(501),
+    P2(502),
+    Q2(503),
+    R2(504),
+    S2(511),
+    T2(512),
+    U2(513),
+    V2(514),
+    W2(521),
+    X2(522),
+    Y2(523),
+    Z2(524),
+    a3(531),
+    b3(532),
+    c3(533),
+    d3(534),
+    e3(541),
+    f3(542),
+    g3(543),
+    h3(544),
+    i3(551),
+    j3(552),
+    k3(553),
+    l3(554),
+    m3(561),
+    n3(562),
+    o3(563),
+    p3(564),
+    q3(571),
+    r3(572),
+    s3(573),
+    t3(574),
+    u3(581),
+    v3(582),
+    w3(583),
+    x3(584),
+    y3(591),
+    z3(592),
+    A3(593),
+    B3(594),
+    C3(601),
+    D3(602),
+    E3(603),
+    F3(604),
+    G3(605),
+    H3(611),
+    I3(612),
+    J3(613),
+    K3(614),
+    L3(621),
+    M3(622),
+    N3(623),
+    O3(624),
+    P3(631),
+    Q3(632),
+    R3(633),
+    S3(634),
+    T3(641),
+    U3(642),
+    V3(643),
+    W3(644),
+    X3(651),
+    Y3(652),
+    Z3(659),
+    a4(653),
+    b4(654),
+    c4(655),
+    d4(656),
+    e4(657),
+    f4(658),
+    g4(671),
+    h4(672),
+    i4(673),
+    j4(681),
+    k4(682),
+    l4(683),
+    m4(684),
+    n4(691),
+    o4(692),
+    p4(693),
+    q4(694),
+    r4(701),
+    s4(702),
+    t4(703),
+    u4(704),
+    v4(711),
+    w4(712),
+    x4(713),
+    y4(714),
+    z4(721),
+    A4(722),
+    B4(723),
+    C4(724),
+    D4(725),
+    E4(731),
+    F4(732),
+    G4(733),
+    H4(734),
+    I4(735),
+    J4(741),
+    K4(742),
+    L4(743),
+    M4(744),
+    N4(745),
+    O4(751),
+    P4(752),
+    Q4(753),
+    R4(754),
+    S4(761),
+    T4(762),
+    U4(763),
+    V4(764);
 
-    public djf(fnf fnfVar, tgf tgfVar) {
-        this.h = fnfVar;
-        this.e = tgfVar;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    djf(int i) {
+        this.a = i;
     }
 
-    public final bv2 a(String str) {
-        try {
-            Intent a = xkd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(dvd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                fnf fnfVar = this.h;
-                ev2 ev2Var = fnfVar.d;
-                Context context = fnfVar.b;
-                tgf tgfVar = this.e;
-                boolean c = ev2Var.c(context, str, a, this, 4225);
-                this.c = c;
-                if (c) {
-                    fnfVar.c.sendMessageDelayed(fnfVar.c.obtainMessage(1, tgfVar), fnfVar.f);
-                    return bv2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    fnfVar.d.b(fnfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new bv2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (mkd e) {
-            return e.a;
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        fnf fnfVar = this.h;
-        synchronized (fnfVar.a) {
-            fnfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        fnf fnfVar = this.h;
-        synchronized (fnfVar.a) {
-            fnfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
-        }
+    @Override // jvd
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,46 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class s1e extends p0e {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class s1e implements fy7 {
+    public static final s1e a = new s1e();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // p0e
-    public final void b(swd swdVar, swd swdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) qde.l(j, swdVar2);
-        int size = list.size();
-        List list2 = (List) qde.l(j, swdVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof k0e ? new zzd(size) : new ArrayList(size);
-            qde.d(j, swdVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof ade) {
-                ade adeVar = (ade) list2;
-                zzd zzdVar = new zzd(adeVar.a.size() + size);
-                zzdVar.addAll(adeVar);
-                arrayList = zzdVar;
-            }
-            qde.d(j, swdVar, arrayList);
-            list2 = arrayList;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        qde.d(j, swdVar, list);
+        throw null;
     }
 }

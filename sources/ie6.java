@@ -1,241 +1,246 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.os.Build;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Switch;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ie6 extends FrameLayout {
-    public final /* synthetic */ je6 E;
-    public final ImageView a;
-    public final LinearLayout b;
-    public final ac c;
-    public final io d;
-    public final ImageView e;
-    public final Switch f;
-    public final mi2 h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public int x;
-    public int y;
+public final class ie6 extends e {
+    public FrameLayout a;
+    public ye9 b;
+    public pa6 c;
+    public cb3 d;
+    public e41 e;
+    public int f;
+    public final fm3 h;
+    public final boolean[] n;
+    public final ArrayList r;
+    public final ArrayList s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ie6(je6 je6Var, Context context) {
-        super(context);
-        this.E = je6Var;
-        setImportantForAccessibility(1);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i = nwb.m6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        lxb.s(imageView, i, null, mode);
-        imageView.setVisibility(8);
-        addView(imageView, k1f.d(24, 24.0f, (kh6.a0 ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
-        ac acVar = new ac(context, (byte) 23);
-        this.c = acVar;
-        acVar.setLines(1);
-        acVar.setSingleLine(true);
-        acVar.setEllipsize(TextUtils.TruncateAt.END);
-        acVar.setTextSize(1, 16.0f);
-        int i2 = nwb.G6;
-        lxb.X(acVar, i2, null);
-        acVar.setGravity(kh6.a0 ? 5 : 3);
-        acVar.setImportantForAccessibility(2);
-        io ioVar = new io(context, false, true, true);
-        this.d = ioVar;
-        ioVar.b(0.35f, 200L, t63.h);
-        ioVar.setTypeface(bm.o());
-        ioVar.setTextSize(bm.M(14.0f));
-        lxb.U(ioVar, i2, null);
-        ioVar.setImportantForAccessibility(2);
-        ImageView imageView2 = new ImageView(context);
-        this.e = imageView2;
-        imageView2.setVisibility(8);
-        lxb.s(imageView2, i2, null, mode);
-        imageView2.setImageResource(R.drawable.arrow_more);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(kh6.a0 ? 5 : 3);
-        if (kh6.a0) {
-            linearLayout.addView(imageView2, k1f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(ioVar, k1f.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(acVar, k1f.p(-2, -2, 1.0f, 16));
-        } else {
-            linearLayout.addView(acVar, k1f.p(-2, -2, 1.0f, 16));
-            linearLayout.addView(ioVar, k1f.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
-            linearLayout.addView(imageView2, k1f.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
-        }
-        addView(linearLayout, k1f.d(-1, -2.0f, (kh6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 8.0f, 0.0f));
-        Switch r3 = new Switch(context, null);
-        this.f = r3;
-        r3.setVisibility(8);
-        int i3 = nwb.M6;
-        int i4 = nwb.N6;
-        int i5 = nwb.d6;
-        r3.d(i3, i4, i5, i5);
-        r3.setImportantForAccessibility(2);
-        addView(r3, k1f.d(37, 50.0f, (kh6.a0 ? 3 : 5) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
-        mi2 mi2Var = new mi2(21, null, context);
-        this.h = mi2Var;
-        mi2Var.b(nwb.h7, nwb.j7, nwb.k7);
-        mi2Var.setDrawUnchecked(true);
-        mi2Var.a(true, false);
-        mi2Var.setDrawBackgroundAsArc(10);
-        mi2Var.setVisibility(8);
-        mi2Var.setImportantForAccessibility(2);
-        boolean z = kh6.a0;
-        addView(mi2Var, k1f.d(21, 21.0f, (z ? 5 : 3) | 16, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
-        setFocusable(true);
+    public ie6() {
+        super(null);
+        this.h = new fm3(this, (byte) 23);
+        this.n = new boolean[3];
+        this.r = new ArrayList();
+        this.s = new ArrayList();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001e, code lost:
-    
-        if ((r3 & org.telegram.tgnet.TLObject.FLAG_14) > 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0031, code lost:
-    
-        r0 = r0 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x002f, code lost:
-    
-        if ((r3 & 4) > 0) goto L21;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int a(int i) {
-        boolean p = this.E.getUserConfig().p();
-        int bitCount = Integer.bitCount(i);
-        if (p) {
-            if ((i & TLObject.FLAG_12) > 0) {
-                bitCount--;
-            }
-            if ((i & TLObject.FLAG_13) > 0) {
-                bitCount--;
-            }
-        } else {
-            if ((i & 16) > 0) {
-                bitCount--;
-            }
-            if ((i & 8) > 0) {
-                bitCount--;
-            }
+    public final int a0(int i) {
+        if (i == 3) {
+            return 0;
         }
-        if (!bna.e() && (i & 256) > 0) {
-            bitCount--;
+        if (i == 28700) {
+            return 1;
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (bna.o() < 1) {
-                boolean z = o21.a;
-            }
-            return (vvb.c() || (i & 65536) <= 0) ? bitCount : bitCount - 1;
-        }
-        if ((262144 & i) > 0) {
-            bitCount--;
-        }
-        if (vvb.c()) {
-            return bitCount;
-        }
+        return i == this.f ? 2 : -1;
     }
 
-    public final void b(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            mi2 mi2Var = this.h;
-            Switch r1 = this.f;
-            LinearLayout linearLayout = this.b;
-            ImageView imageView = this.a;
-            if (z2) {
-                imageView.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
-                linearLayout.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
-                r1.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
-                js8.s(mi2Var.animate(), z ? 0.5f : 1.0f, 220L);
-            } else {
-                imageView.setAlpha(z ? 0.5f : 1.0f);
-                linearLayout.setAlpha(z ? 0.5f : 1.0f);
-                r1.setAlpha(z ? 0.5f : 1.0f);
-                mi2Var.setAlpha(z ? 0.5f : 1.0f);
-            }
-            setEnabled(!z);
-        }
-    }
-
-    public final void c(de6 de6Var, boolean z) {
-        int d = be6.d(true);
-        int i = de6Var.e;
-        this.x = a(d & i);
-        this.y = a(i);
-        boolean z2 = false;
-        String format = String.format("%d/%d", Integer.valueOf(this.x), Integer.valueOf(this.y));
-        if (z && !kh6.a0) {
-            z2 = true;
-        }
-        this.d.c(format, z2, true);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        boolean z = kh6.a0;
-        boolean z2 = this.r;
-        ac acVar = this.c;
-        if (z) {
-            if (z2) {
-                float M = bm.M(75.0f);
-                canvas.drawRect(M - bm.M(0.66f), (getMeasuredHeight() - bm.M(20.0f)) / 2.0f, M, (bm.M(20.0f) + getMeasuredHeight()) / 2.0f, nwb.j0);
-            }
-            if (this.n) {
-                canvas.drawLine((getMeasuredWidth() - bm.M(64.0f)) + (acVar.getTranslationX() < 0.0f ? bm.M(-32.0f) : 0), getMeasuredHeight() - 1, 0.0f, getMeasuredHeight() - 1, nwb.j0);
+    public final void b0(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.s;
+            if (i2 >= arrayList.size()) {
                 return;
             }
+            if (((ce6) arrayList.get(i2)).e == i) {
+                this.b.j1(new ph((Object) this, i2, (byte) 11));
+                return;
+            }
+            i2++;
+        }
+    }
+
+    public final void c0(int i) {
+        int a0 = a0(i);
+        if (a0 == -1) {
             return;
         }
-        if (z2) {
-            float measuredWidth = getMeasuredWidth() - bm.M(75.0f);
-            canvas.drawRect(measuredWidth - bm.M(0.66f), (getMeasuredHeight() - bm.M(20.0f)) / 2.0f, measuredWidth, (bm.M(20.0f) + getMeasuredHeight()) / 2.0f, nwb.j0);
+        this.n[a0] = true;
+        e0();
+        d0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(jh6.M0(2131746726, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new px5(this, (byte) 3));
+        iq5 iq5Var = this.parentLayout;
+        if (iq5Var != null && ((ActionBarLayout) iq5Var).U0) {
+            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
         }
-        if (this.n) {
-            canvas.drawLine(acVar.getTranslationX() + bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, nwb.j0);
+        this.a = new FrameLayout(context);
+        ye9 ye9Var = new ye9(context, null);
+        this.b = ye9Var;
+        ye9Var.y1();
+        ye9 ye9Var2 = this.b;
+        pa6 pa6Var = new pa6();
+        this.c = pa6Var;
+        ye9Var2.setLayoutManager(pa6Var);
+        ye9 ye9Var3 = this.b;
+        cb3 cb3Var = new cb3(this, b);
+        this.d = cb3Var;
+        ye9Var3.setAdapter(cb3Var);
+        this.b.setSectionsDrawBackground(true);
+        he3 he3Var = new he3();
+        he3Var.n(350L);
+        he3Var.o(r63.h);
+        he3Var.C = false;
+        he3Var.m = false;
+        this.b.setItemAnimator(he3Var);
+        this.a.addView(this.b, b1f.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new c35((Object) this, (byte) 26));
+        this.fragmentView = this.a;
+        this.f = am.R1() ? 360864 : 360928;
+        d0();
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        ArrayList arrayList2 = this.s;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new ce6(1, 0, 0, 0, null));
+        arrayList2.add(new ce6(2, 0, 0, 0, ae6.c() <= 0 ? jh6.M0(2131748598, null) : ae6.c() >= 100 ? jh6.M0(2131748597, null) : jh6.a0(null, null, 2131748599, String.format("%d%%", Integer.valueOf(ae6.c())))));
+        arrayList2.add(new ce6(0, 0, 0, 0, jh6.M0(2131748575, null)));
+        arrayList2.add(ce6.c(R.drawable.msg2_sticker, 3, jh6.M0(2131748577, null)));
+        boolean[] zArr = this.n;
+        if (zArr[0]) {
+            arrayList2.add(ce6.b(1, jh6.M0(2131748589, null)));
+            arrayList2.add(ce6.b(2, jh6.M0(2131748591, null)));
+        }
+        arrayList2.add(ce6.c(R.drawable.msg2_smile_status, 28700, jh6.M0(2131748582, null)));
+        if (zArr[1]) {
+            arrayList2.add(ce6.b(16388, jh6.M0(2131748589, null)));
+            arrayList2.add(ce6.b(8200, jh6.M0(2131748588, null)));
+            arrayList2.add(ce6.b(4112, jh6.M0(2131748591, null)));
+        }
+        arrayList2.add(ce6.c(R.drawable.msg2_ask_question, this.f, jh6.M0(2131748583, null)));
+        if (zArr[2]) {
+            arrayList2.add(ce6.b(32, jh6.N0("LiteOptionsBackground")));
+            if (!am.R1()) {
+                arrayList2.add(ce6.b(64, jh6.N0("LiteOptionsTopics")));
+            }
+            arrayList2.add(ce6.b(128, jh6.N0("LiteOptionsSpoiler")));
+            if (uma.e()) {
+                arrayList2.add(ce6.b(256, jh6.N0("LiteOptionsBlur2")));
+            }
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (uma.o() < 1) {
+                    boolean z = o21.a;
+                } else {
+                    arrayList2.add(ce6.b(262144, jh6.N0("LiteOptionsLiquidGlass")));
+                }
+            }
+            arrayList2.add(ce6.b(32768, jh6.N0("LiteOptionsScale")));
+            if (rvb.c()) {
+                arrayList2.add(ce6.b(65536, jh6.N0("LiteOptionsThanos")));
+            }
+        }
+        arrayList2.add(ce6.c(R.drawable.msg2_call_earpiece, 512, jh6.M0(2131748584, null)));
+        arrayList2.add(ce6.c(R.drawable.msg2_videocall, 1024, jh6.M0(2131748587, null)));
+        arrayList2.add(ce6.c(R.drawable.msg2_gif, 2048, jh6.M0(2131748590, null)));
+        arrayList2.add(ce6.c(R.drawable.photo_star, 131072, jh6.M0(2131748580, null)));
+        arrayList2.add(new ce6(2, 0, 0, 0, ""));
+        arrayList2.add(new ce6(5, 0, 0, 1, jh6.M0(2131748573, null)));
+        arrayList2.add(new ce6(2, 0, 0, 0, jh6.N0("LiteSmoothTransitionsInfo")));
+        this.d.E(arrayList, arrayList2);
+    }
+
+    public final void e0() {
+        if (this.b != null) {
+            for (int i = 0; i < this.b.getChildCount(); i++) {
+                View childAt = this.b.getChildAt(i);
+                if (childAt != null) {
+                    this.b.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= 0) {
+                        ArrayList arrayList = this.s;
+                        if (S < arrayList.size()) {
+                            ce6 ce6Var = (ce6) arrayList.get(S);
+                            int i2 = ce6Var.a;
+                            if (i2 == 3 || i2 == 4) {
+                                he6 he6Var = (he6) childAt;
+                                ImageView imageView = he6Var.e;
+                                ie6 ie6Var = he6Var.E;
+                                int i3 = ce6Var.e;
+                                if (i2 == 3) {
+                                    boolean z = Integer.bitCount(i3) > 1;
+                                    he6Var.w = z;
+                                    if (z) {
+                                        he6Var.c(ce6Var, true);
+                                        int a0 = ie6Var.a0(i3);
+                                        imageView.clearAnimation();
+                                        zr8.t(imageView.animate().rotation((a0 < 0 || !ie6Var.n[a0]) ? 0.0f : 180.0f), r63.h, 240L);
+                                    }
+                                    he6Var.f.c(ae6.e(i3), true);
+                                } else {
+                                    he6Var.h.a(ae6.e(i3), true);
+                                }
+                                he6Var.b(ae6.f(), true);
+                            } else if (i2 == 1) {
+                                ((ge6) childAt).a();
+                            }
+                        }
+                    }
+                }
+            }
+            if (this.e == null || ae6.f()) {
+                return;
+            }
+            this.e.b();
+            this.e = null;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        mi2 mi2Var = this.h;
-        accessibilityNodeInfo.setClassName(mi2Var.getVisibility() == 0 ? "android.widget.CheckBox" : "android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setEnabled(true);
-        if (mi2Var.getVisibility() == 0) {
-            accessibilityNodeInfo.setChecked(mi2Var.a.q);
-        } else {
-            accessibilityNodeInfo.setChecked(this.f.h);
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c.getText());
-        if (this.w) {
-            sb.append('\n');
-            sb.append(kh6.a0("Of", null, 2131747495, Integer.valueOf(this.x), Integer.valueOf(this.y)));
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
+    @Override // org.telegram.ui.ActionBar.e
+    public final ye9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        super.onBecomeFullyHidden();
+        HashSet hashSet = ae6.n;
+        if (hashSet != null) {
+            hashSet.remove(this.h);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        ae6.a(this.h);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ae6.k();
+        pm.t();
+        jwb.u1(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

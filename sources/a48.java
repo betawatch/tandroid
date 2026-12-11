@@ -1,66 +1,114 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y48 b;
+public final class a48 extends kz3 {
+    public final /* synthetic */ m48 A1;
+    public final /* synthetic */ int z1;
 
-    public /* synthetic */ a48(y48 y48Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a48(m48 m48Var, Context context, gq5 gq5Var, int i) {
+        super(gq5Var, context, false, false);
+        this.A1 = m48Var;
+        this.z1 = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                b58 b58Var = y48Var.D0;
-                if (b58Var != null) {
-                    b58Var.invalidate();
+    @Override // kz3
+    public final boolean A0(Runnable runnable) {
+        bkb bkbVar = ((fjb) this.A1).e2;
+        Activity activity = bkbVar.b;
+        if (activity == null) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
+                return true;
+            }
+            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, ru7.z1);
+            bkbVar.z2 = (t23) runnable;
+            return false;
+        }
+        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
+            return true;
+        }
+        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, ru7.z1);
+        bkbVar.z2 = (t23) runnable;
+        return false;
+    }
+
+    @Override // vy0
+    public final void g0() {
+        this.A1.L0(this.z1);
+    }
+
+    @Override // kz3
+    public final boolean y0(Integer num) {
+        g48 g48Var = this.A1.r0;
+        if (num.intValue() == 3) {
+            byte b = 0;
+            int i = 0;
+            for (int i2 = 0; i2 < g48Var.getChildCount(); i2++) {
+                if (g48Var.getChildAt(i2) instanceof qb9) {
+                    i++;
+                }
+            }
+            int f = li7.s1(this.a).n4.H1.f();
+            my0 my0Var = this.c;
+            if (i >= f && !djc.h(this.a).p()) {
+                String G = jh6.G(li7.s1(this.a).n4.I1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    my0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new m41(my0Var, this.H0).I(R.raw.star_premium_2, jh6.M0(2131748929, null), am.Q2(G, jwb.Xc, 0, new fy3(this, b), this.H0)).k(true);
+                return false;
+            }
+            if (i >= li7.s1(this.a).n4.I1.f()) {
+                try {
+                    my0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new m41(my0Var, this.H0).I(R.raw.chats_infotip, jh6.M0(2131748705, "LimitReached"), jh6.G(li7.s1(this.a).n4.I1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
+    @Override // kz3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean z0(Integer num) {
+        qd1 qd1Var;
+        m48 m48Var = this.A1;
+        g48 g48Var = m48Var.r0;
+        boolean z = false;
+        if (m48Var.x1) {
+            return num.intValue() == 2;
+        }
+        if (num.intValue() == 5) {
+            int i = 0;
+            while (true) {
+                if (i >= g48Var.getChildCount()) {
                     break;
                 }
-                break;
-            case 1:
-                new ys8((e) new zv0(y48Var, (byte) 8), 14, true).show();
-                break;
-            case 2:
-                b58 b58Var2 = y48Var.D0;
-                if (b58Var2 != null) {
-                    b58Var2.invalidate();
+                if (g48Var.getChildAt(i) instanceof t5d) {
+                    z = true;
                     break;
                 }
-                break;
-            case 3:
-                y48Var.s0(false);
-                break;
-            default:
-                boolean z = ue8.e(y48Var.f1).k;
-                int i = 0;
-                while (true) {
-                    List list = d21.c;
-                    if (i >= list.size()) {
-                        break;
-                    } else {
-                        d21 d21Var = (d21) list.get(i);
-                        int l = z ? d21Var.l() : d21Var.d();
-                        String m = d21Var.m();
-                        yb5 yb5Var = new yb5(y48Var, d21Var, l, (byte) 23);
-                        w48 w48Var = new w48(y48Var, y48Var.getContext());
-                        w48Var.setIcon(l);
-                        w48Var.setText(m);
-                        w48Var.setSelected(false);
-                        w48Var.setOnClickListener(new sc7(yb5Var, (byte) 5));
-                        w48Var.setOnLongClickListener(new xt(y48Var, (byte) 6));
-                        y48Var.i1.a(w48Var, k1f.o(-1, 48));
-                        i++;
-                    }
-                }
+                i++;
+            }
+            return !z;
+        }
+        if (num.intValue() != 6 || ((qd1Var = m48Var.K1) != null && qd1Var.c())) {
         }
     }
 }

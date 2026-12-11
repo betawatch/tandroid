@@ -18,7 +18,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class dd0 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -29,15 +29,15 @@ public final class dd0 extends FrameLayout {
     public Object f;
     public Object h;
 
-    public dd0(Context context, iwb iwbVar) {
+    public dd0(Context context, ewb ewbVar) {
         super(context);
-        this.b = bm.M(64.0f);
+        this.b = am.M(64.0f);
         lf0 lf0Var = new lf0(context);
         this.d = lf0Var;
         lf0Var.setAspectFit(true);
-        lf0Var.setRoundRadius(bm.M(12.0f));
-        addView(lf0Var, k1f.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, iwbVar);
+        lf0Var.setRoundRadius(am.M(12.0f));
+        addView(lf0Var, b1f.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, ewbVar);
         this.e = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);
@@ -57,7 +57,7 @@ public final class dd0 extends FrameLayout {
                 if (this.c) {
                     Drawable t = ((lf0) this.d).getImageReceiver().t();
                     final byte b3 = 1;
-                    if ((t instanceof fn) && ((fn) t).d[4] > 0) {
+                    if ((t instanceof en) && ((en) t).d[4] > 0) {
                         ValueAnimator valueAnimator = (ValueAnimator) this.h;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
@@ -138,18 +138,18 @@ public final class dd0 extends FrameLayout {
                 break;
             default:
                 Paint paint = (Paint) obj;
-                dzb dzbVar = (dzb) this.h;
-                eyb eybVar = dzbVar.a;
+                zyb zybVar = (zyb) this.h;
+                ayb aybVar = zybVar.a;
                 if (this.c) {
-                    RectF rectF = bm.P;
+                    RectF rectF = am.P;
                     rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), dv7.d4, 31);
-                    nwb.s(this, dzbVar.z0, eybVar);
-                    Paint e = eybVar.e("paintChatActionBackground");
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ru7.d4, 31);
+                    jwb.s(this, zybVar.z0, aybVar);
+                    Paint e = aybVar.e("paintChatActionBackground");
                     ColorFilter colorFilter = e.getColorFilter();
                     e.setColorFilter((ColorMatrixColorFilter) this.f);
-                    tyb tybVar = dzbVar.z0;
-                    if (tybVar != null && (tybVar.getBackground() instanceof kn7) && dzbVar.n1 < 0.0f) {
+                    pyb pybVar = zybVar.z0;
+                    if (pybVar != null && (pybVar.getBackground() instanceof xm7) && zybVar.n1 < 0.0f) {
                         f = 0.33f;
                     }
                     int alpha = e.getAlpha();
@@ -157,10 +157,10 @@ public final class dd0 extends FrameLayout {
                     canvas.drawRect(rectF, e);
                     e.setAlpha(alpha);
                     e.setColorFilter(colorFilter);
-                    if (dzbVar.O1) {
-                        float f2 = dzbVar.p1;
+                    if (zybVar.O1) {
+                        float f2 = zybVar.p1;
                         if (f2 > 0.0f) {
-                            canvas.drawColor(vo2.o(-16777216, (int) (f2 * 255.0f * dzbVar.q1)));
+                            canvas.drawColor(vo2.o(-16777216, (int) (f2 * 255.0f * zybVar.q1)));
                         }
                     }
                     canvas.save();
@@ -204,8 +204,8 @@ public final class dd0 extends FrameLayout {
                 super.onMeasure(i, i2);
                 for (int i3 = 0; i3 < getChildCount(); i3++) {
                     View childAt = getChildAt(i3);
-                    if (childAt.getMeasuredWidth() > bm.M(420.0f)) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(bm.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
+                    if (childAt.getMeasuredWidth() > am.M(420.0f)) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(am.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
                     }
                 }
                 break;
@@ -216,16 +216,16 @@ public final class dd0 extends FrameLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dd0(dzb dzbVar, Context context, boolean z) {
+    public dd0(zyb zybVar, Context context, boolean z) {
         super(context);
-        this.h = dzbVar;
+        this.h = zybVar;
         this.c = z;
         Paint paint = new Paint(3);
         this.e = paint;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         ColorMatrix colorMatrix = new ColorMatrix();
-        bm.i(colorMatrix, 0.4f);
-        bm.o2(colorMatrix, 0.65f);
+        am.i(colorMatrix, 0.4f);
+        am.o2(colorMatrix, 0.65f);
         this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 }

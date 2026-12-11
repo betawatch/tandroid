@@ -1,32 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hk6 implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nn6 b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ hk6(nn6 nn6Var, byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hk6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ nn6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
+
+    public /* synthetic */ hk6(nn6 nn6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
         this.b = nn6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        nn6 nn6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                nn6Var.b[nn6Var.a].d();
-                nn6Var.y1(true, true);
+                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                nn6Var.o0 = true;
-                if (nn6Var.a != 0) {
-                    nn6Var.K1(0, true, null, true);
-                    break;
-                }
+                this.b.v1(this.c, this.d, this.e, this.f, (h0a) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ hk6(nn6 nn6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = nn6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

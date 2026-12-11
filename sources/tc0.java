@@ -11,11 +11,11 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class tc0 extends View {
     public rc0 a;
-    public final gn b;
+    public final fn b;
     public boolean c;
     public boolean d;
     public final r65 e;
@@ -31,10 +31,10 @@ public final class tc0 extends View {
     public tc0(wc0 wc0Var, Context context) {
         super(context);
         this.x = wc0Var;
-        gn gnVar = new gn(400L, bm.H);
-        this.b = gnVar;
+        fn fnVar = new fn(400L, am.H);
+        this.b = fnVar;
         this.e = new r65();
-        gnVar.a = this;
+        fnVar.a = this;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
@@ -49,8 +49,8 @@ public final class tc0 extends View {
         Paint paint;
         super.onDraw(canvas);
         float f = this.c ? 1.0f : 0.0f;
-        gn gnVar = this.b;
-        gnVar.e(false, f);
+        fn fnVar = this.b;
+        fnVar.e(false, f);
         float measuredWidth = getMeasuredWidth() / 2.0f;
         float measuredHeight = getMeasuredHeight() / 2.0f;
         rc0 rc0Var = this.a;
@@ -67,18 +67,18 @@ public final class tc0 extends View {
             if (this.s == null) {
                 Paint paint2 = new Paint(1);
                 this.s = paint2;
-                paint2.setColor(nwb.x0(null, nwb.zf, false));
+                paint2.setColor(jwb.x0(null, jwb.zf, false));
             }
             paint = this.s;
         }
-        if (gnVar.c == 0.0f) {
-            canvas.drawCircle(measuredWidth, measuredHeight, bm.M(15.0f), paint);
+        if (fnVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, am.M(15.0f), paint);
         } else {
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(bm.M(2.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, bm.O(13.5f), paint);
+            paint.setStrokeWidth(am.M(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, am.O(13.5f), paint);
             paint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(measuredWidth, measuredHeight, bh4.A(1.0f, gnVar.c, bm.M(5.0f), bm.M(10.0f)), paint);
+            canvas.drawCircle(measuredWidth, measuredHeight, ah4.A(1.0f, fnVar.c, am.M(5.0f), am.M(10.0f)), paint);
         }
         if (this.w) {
             if (this.h != null) {
@@ -86,9 +86,9 @@ public final class tc0 extends View {
             this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
             boolean z = this.d && this.a == null;
             this.n = z;
-            this.h.setColorFilter(new PorterDuffColorFilter(z ? nwb.x0(null, nwb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? jwb.x0(null, jwb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
             this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
-            float U1 = bm.U1(1.05f, 0.92f, gnVar.c);
+            float U1 = am.U1(1.05f, 0.92f, fnVar.c);
             canvas.save();
             canvas.scale(U1, U1, measuredWidth, measuredHeight);
             this.h.draw(canvas);
@@ -100,7 +100,7 @@ public final class tc0 extends View {
                 if (this.f == null) {
                     Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
                     this.f = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, nwb.Bf, false), PorterDuff.Mode.MULTIPLY));
+                    drawable.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, jwb.Bf, false), PorterDuff.Mode.MULTIPLY));
                 }
                 this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
                 this.f.draw(canvas);
@@ -111,15 +111,15 @@ public final class tc0 extends View {
                 this.r = paint3;
                 paint3.setColor(-1);
             }
-            this.r.setAlpha(Math.round(Utilities.i(gnVar.c, 1.0f, 0.0f) * 255.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, bm.M(1.5f), this.r);
-            canvas.drawCircle(measuredWidth - (bm.M(5.0f) * gnVar.c), measuredHeight, bm.M(1.5f), this.r);
-            canvas.drawCircle((bm.M(5.0f) * gnVar.c) + measuredWidth, measuredHeight, bm.M(1.5f), this.r);
+            this.r.setAlpha(Math.round(Utilities.i(fnVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, am.M(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (am.M(5.0f) * fnVar.c), measuredHeight, am.M(1.5f), this.r);
+            canvas.drawCircle((am.M(5.0f) * fnVar.c) + measuredWidth, measuredHeight, am.M(1.5f), this.r);
         }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.P, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
     }
 }

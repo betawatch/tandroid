@@ -1,62 +1,99 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class i56 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i56 implements ul3 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ int e;
 
-    public i56(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public /* synthetic */ i56(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
-    public static i56 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (i56.class) {
-                        try {
-                            if (!e) {
-                                JLatexMathAndroid.init(a.b);
-                                e = true;
-                            }
-                        } finally {
-                        }
-                    }
+    @Override // ul3
+    public final boolean F() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // ul3
+    public final boolean t(am3 am3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z7c z7cVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.D1;
+                long j = ((yk7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = li7.s1(i3).q1(user);
+                ifa.B(i3).o0(li7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle k = ku2.k("scrollToTopOnResume", true);
+                if (fi3.B(j)) {
+                    k.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (fi3.D(j)) {
+                    k.putLong("user_id", j);
+                } else {
+                    k.putLong("chat_id", -j);
                 }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        try {
-                            i = build.icon().getIconDepth();
-                        } catch (Throwable th) {
-                            mf4.g(th, true);
-                        }
-                    }
-                    return new i56(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                if (li7.s1(i3).C(k, am3Var, null, null)) {
+                    ru7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).T(new hw1(k), true, false);
+                    break;
                 }
-            } catch (Throwable th2) {
-                mf4.g(th2, true);
-            }
+                break;
+            default:
+                String str3 = LaunchActivity.D1;
+                long j2 = ((yk7) arrayList.get(0)).a;
+                Bundle k2 = ku2.k("scrollToTopOnResume", true);
+                if (fi3.B(j2)) {
+                    k2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (fi3.D(j2)) {
+                    k2.putLong("user_id", j2);
+                } else {
+                    k2.putLong("chat_id", -j2);
+                }
+                k2.putString("attach_bot", rjc.p(user));
+                if (str != null) {
+                    k2.putString("attach_bot_start_command", str);
+                }
+                if (li7.s1(i3).C(k2, am3Var, null, null)) {
+                    ru7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).T(new hw1(k2), true, false);
+                    break;
+                }
+                break;
         }
-        return null;
+        return true;
+    }
+
+    @Override // ul3
+    public final boolean u(am3 am3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public /* synthetic */ i56(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+        this.b = launchActivity;
+        this.c = user;
+        this.d = str;
+        this.e = i;
     }
 }

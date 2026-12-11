@@ -1,31 +1,105 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class my8 extends lz8 {
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hm hmVar;
-        super.dispatchDraw(canvas);
-        qm qmVar = this.e;
-        if (qmVar == null || (hmVar = qmVar.k) == null) {
-            return;
-        }
-        hmVar.w0(false);
+public final class my8 implements um0 {
+    public final /* synthetic */ ProfileActivity a;
+
+    public my8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-            return;
+    @Override // um0
+    public final float B0() {
+        return a().B0();
+    }
+
+    @Override // jm0
+    public final int F0() {
+        int F0 = a().F0();
+        RectF rectF = ProfileActivity.s7;
+        return vo2.f(this.a.g2(), F0, 352321535);
+    }
+
+    @Override // jm0
+    public final int F1() {
+        int F1 = a().F1();
+        RectF rectF = ProfileActivity.s7;
+        return jwb.r1(1.0f - this.a.g2(), F1);
+    }
+
+    @Override // jm0
+    public final float H0() {
+        return -1.0f;
+    }
+
+    @Override // jm0
+    public final float J0() {
+        return -1.0f;
+    }
+
+    @Override // jm0
+    public final int U() {
+        int U = a().U();
+        RectF rectF = ProfileActivity.s7;
+        return vo2.f(this.a.g2(), U, 553648127);
+    }
+
+    @Override // um0
+    public final float W() {
+        return ((xm0) a()).h;
+    }
+
+    public final um0 a() {
+        ProfileActivity profileActivity = this.a;
+        xm0 xm0Var = profileActivity.d6;
+        if (xm0Var != null) {
+            return xm0Var;
         }
-        accessibilityNodeInfo.setText(kh6.M0(2131754793, null));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(2131747483, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, kh6.M0(2131754813, null)));
+        xm0 l = o2e.l(profileActivity.A0);
+        profileActivity.d6 = l;
+        return l;
+    }
+
+    @Override // jm0
+    public final int b2() {
+        xm0 xm0Var = (xm0) a();
+        int a = xm0Var.a(xm0Var.e);
+        RectF rectF = ProfileActivity.s7;
+        return jwb.r1(1.0f - this.a.g2(), a);
+    }
+
+    @Override // um0
+    public final float e0() {
+        ((xm0) a()).getClass();
+        return 0.0f;
+    }
+
+    @Override // um0
+    public final float i1() {
+        return a().i1();
+    }
+
+    @Override // um0
+    public final float l0() {
+        return ((xm0) a()).f;
+    }
+
+    @Override // jm0
+    public final float r1() {
+        return 0.0f;
+    }
+
+    @Override // jm0
+    public final int s1() {
+        return 0;
+    }
+
+    @Override // jm0
+    public final int t0() {
+        return 0;
     }
 }

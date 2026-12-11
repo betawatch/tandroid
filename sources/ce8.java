@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ce8 extends zc7 {
-    @Override // org.telegram.ui.ActionBar.e
-    public final iwb getResourceProvider() {
-        return new g83();
-    }
+import com.google.android.gms.common.api.Status;
 
-    @Override // zc7, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface ce8 {
+    void a(Status status);
 }

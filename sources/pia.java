@@ -1,32 +1,64 @@
 // default package
 
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pia implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
+public final class pia implements vb1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final /* synthetic */ SessionsActivity c;
 
-    public /* synthetic */ pia(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    public pia(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.p0(z);
-                break;
-            default:
-                sessionsActivity.p0(z);
-                break;
+    @Override // vb1
+    public final void A(String str) {
+        TLObject tLObject = this.a;
+        byte b = 0;
+        if (!(tLObject instanceof TLRPC.TL_authorization)) {
+            if (this.b != null) {
+                am.f3(new oia(this, b));
+                return;
+            }
+            return;
         }
+        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+        boolean z = tL_authorization.password_pending;
+        SessionsActivity sessionsActivity = this.c;
+        if (z) {
+            sessionsActivity.e.add(0, tL_authorization);
+            sessionsActivity.V = 4;
+            sessionsActivity.q0(false);
+        } else {
+            sessionsActivity.d.add(0, tL_authorization);
+        }
+        sessionsActivity.s0();
+        sessionsActivity.a.f();
+        sessionsActivity.r.m(0L, this.a, 11);
+    }
+
+    @Override // vb1
+    public final boolean K(String str, ob1 ob1Var) {
+        this.a = null;
+        this.b = null;
+        am.g3(new ep9((Object) this, str, (Object) ob1Var, (byte) 20), 750L);
+        return true;
+    }
+
+    @Override // vb1
+    public final String d0() {
+        return null;
+    }
+
+    @Override // vb1
+    public final void onDismiss() {
+    }
+
+    @Override // vb1
+    public final void w0(rn7 rn7Var) {
     }
 }

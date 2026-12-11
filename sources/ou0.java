@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ou0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -15,12 +15,12 @@ public final /* synthetic */ class ou0 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ ou0(de deVar, long j, k5 k5Var, dl7 dl7Var) {
+    public /* synthetic */ ou0(ce ceVar, long j, k5 k5Var, qk7 qk7Var) {
         this.a = (byte) 2;
-        this.d = deVar;
+        this.d = ceVar;
         this.b = j;
         this.c = k5Var;
-        this.e = dl7Var;
+        this.e = qk7Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
@@ -31,19 +31,19 @@ public final /* synthetic */ class ou0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new gg7((tu0) obj3, (de) obj2, tLObject, this.b, (glc) obj));
+                am.f3(new tf7((tu0) obj3, (ce) obj2, tLObject, this.b, (xkc) obj));
                 break;
             case 1:
-                bm.f3(new zn1(obj3, (Object) tLObject, obj2, (TLObject) tL_error, obj, this.b, (byte) 2));
+                am.f3(new wn1(obj3, (Object) tLObject, obj2, (TLObject) tL_error, obj, this.b, (byte) 2));
                 break;
             case 2:
-                bm.f3(new gg7(obj2, (Object) tLObject, this.b, obj3, obj, (byte) 8));
+                am.f3(new tf7(obj2, (Object) tLObject, this.b, obj3, obj, (byte) 8));
                 break;
             case 3:
-                bm.f3(new gg7(obj3, (Object) tLObject, this.b, obj2, obj, (byte) 10));
+                am.f3(new tf7(obj3, (Object) tLObject, this.b, obj2, obj, (byte) 10));
                 break;
             case 4:
-                xi7 xi7Var = (xi7) obj3;
+                li7 li7Var = (li7) obj3;
                 int[] iArr = (int[]) obj2;
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tL_error == null) {
@@ -51,36 +51,36 @@ public final /* synthetic */ class ou0 implements RequestDelegate {
                     int i = tL_messages_affectedHistory.offset;
                     long j = this.b;
                     if (i > 0) {
-                        xi7Var.g0(j, iArr[0], inputPeer);
+                        li7Var.g0(j, iArr[0], inputPeer);
                     }
-                    xi7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    ml7 messagesStorage = xi7Var.getMessagesStorage();
-                    messagesStorage.a.b(new nk7(messagesStorage, j, (byte) 4));
+                    li7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    zk7 messagesStorage = li7Var.getMessagesStorage();
+                    messagesStorage.a.b(new ak7(messagesStorage, j, (byte) 4));
                     break;
                 }
                 break;
             case 5:
-                bm.f3(new zn1(obj3, (Object) tLObject, obj2, (TLObject) obj, (Object) tL_error, this.b, (byte) 4));
+                am.f3(new wn1(obj3, (Object) tLObject, obj2, (TLObject) obj, (Object) tL_error, this.b, (byte) 4));
                 break;
             case 6:
-                bm.f3(new gg7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 17));
+                am.f3(new tf7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 17));
                 break;
             default:
-                f7c f7cVar = (f7c) obj3;
+                z6c z6cVar = (z6c) obj3;
                 e eVar = (e) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                f7cVar.getClass();
+                z6cVar.getClass();
                 if (tL_error != null) {
                     boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
                     long j2 = this.b;
                     if (!equals) {
                         if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                            bm.f3(new dr2((Object) f7cVar, j2, false, (byte) 4));
+                            am.f3(new cr2((Object) z6cVar, j2, false, (byte) 4));
                             break;
                         }
                     } else if (eVar != null) {
-                        f7cVar.a(j2, arrayList, true);
-                        bm.f3(new ug2(f7cVar, eVar, (byte) 14));
+                        z6cVar.a(j2, arrayList, true);
+                        am.f3(new tg2(z6cVar, eVar, (byte) 14));
                         break;
                     }
                 }
@@ -88,9 +88,9 @@ public final /* synthetic */ class ou0 implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ ou0(xi7 xi7Var, long j, Object obj, TLObject tLObject, byte b) {
+    public /* synthetic */ ou0(li7 li7Var, long j, Object obj, TLObject tLObject, byte b) {
         this.a = b;
-        this.c = xi7Var;
+        this.c = li7Var;
         this.b = j;
         this.d = obj;
         this.e = tLObject;

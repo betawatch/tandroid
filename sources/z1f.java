@@ -1,23 +1,25 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class z1f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        s5e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(jze.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static long[] a(long[]... jArr) {
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
+        }
+        int i = (int) j;
+        g5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    public static AbstractList b(List list, pv4 pv4Var) {
-        return list instanceof RandomAccess ? new zd6(list, pv4Var) : new ae6(list, pv4Var);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

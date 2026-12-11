@@ -1,14 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class uef {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                c9d.i(op9.k(i2, "at index "));
-                return;
+    public static Context a;
+    public static x6e b;
+
+    public static x6e a(Context context) {
+        x6e x6eVar;
+        f5f.h(context);
+        Log.d("uef", "preferredRenderer: null");
+        x6e x6eVar2 = b;
+        if (x6eVar2 != null) {
+            return x6eVar2;
+        }
+        int i = f65.e;
+        int c = f65.c(context, 13400000);
+        if (c != 0) {
+            throw new e65(c);
+        }
+        Log.i("uef", "Making Creator dynamically");
+        ClassLoader classLoader = b(context).getClassLoader();
+        try {
+            f5f.h(classLoader);
+            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
+            try {
+                try {
+                    IBinder iBinder = (IBinder) loadClass.newInstance();
+                    if (iBinder == null) {
+                        x6eVar = null;
+                    } else {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
+                        x6eVar = queryLocalInterface instanceof x6e ? (x6e) queryLocalInterface : new x6e(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
+                    }
+                    b = x6eVar;
+                    try {
+                        Context b2 = b(context);
+                        b2.getClass();
+                        hy7 hy7Var = new hy7(b2.getResources());
+                        Parcel R = x6eVar.R();
+                        iud.c(R, hy7Var);
+                        R.writeInt(12451000);
+                        x6eVar.V(R, 6);
+                        return b;
+                    } catch (RemoteException e) {
+                        t8d.j(e);
+                        return null;
+                    }
+                } catch (InstantiationException unused) {
+                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
+                }
+            } catch (IllegalAccessException unused2) {
+                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
+            }
+        } catch (ClassNotFoundException unused3) {
+            xpb.d("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
+            return null;
+        }
+    }
+
+    public static Context b(Context context) {
+        Context context2;
+        Context context3 = a;
+        if (context3 != null) {
+            return context3;
+        }
+        context.getApplicationContext();
+        try {
+            context2 = fv3.c(context, fv3.b, "com.google.android.gms.maps_dynamite").a;
+        } catch (Exception e) {
+            try {
+                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
+                    Log.e("uef", "Failed to load maps module, use pre-Chimera", e);
+                    int i = f65.e;
+                    context2 = context.createPackageContext("com.google.android.gms", 3);
+                } else {
+                    try {
+                        Log.d("uef", "Attempting to load maps_dynamite again.");
+                        context2 = fv3.c(context, fv3.b, "com.google.android.gms.maps_dynamite").a;
+                    } catch (Exception e2) {
+                        Log.e("uef", "Failed to load maps module, use pre-Chimera", e2);
+                        int i2 = f65.e;
+                        context2 = context.createPackageContext("com.google.android.gms", 3);
+                    }
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                context2 = null;
             }
         }
+        a = context2;
+        return context2;
     }
 }

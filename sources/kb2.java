@@ -1,44 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kb2 extends d6 {
+public final class kb2 implements ab6 {
     public final /* synthetic */ Context a;
-    public final /* synthetic */ tb2 b;
+    public final /* synthetic */ rb2 b;
 
-    public kb2(tb2 tb2Var, Context context) {
-        this.b = tb2Var;
+    public kb2(rb2 rb2Var, Context context) {
+        this.b = rb2Var;
         this.a = context;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        tb2 tb2Var = this.b;
-        if (i == -1) {
-            tb2Var.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            aua auaVar = tb2Var.r;
-            if (auaVar == null || !auaVar.y.f) {
-                String K = we2.K(tb2Var.Y, false);
-                if (!tb2Var.W || TextUtils.isEmpty(K)) {
-                    tb2Var.e0();
-                    return;
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.getResourceProvider(), this.a);
-                String M0 = kh6.M0(tb2Var.b0 ? 2131748437 : 2131748435, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = bm.V2(kh6.a0(null, null, tb2Var.b0 ? 2131748438 : 2131748436, j07.o(tb2Var.getMessagesController().P2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(kh6.M0(2131751729, null), new cf1(this, (byte) 22));
-                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-                tb2Var.showDialog(deVar);
-            }
-        }
+    @Override // ab6
+    public final void e() {
+        this.b.e0(true);
+    }
+
+    @Override // ab6
+    public final void f() {
+        rb2 rb2Var = this.b;
+        ny5 ny5Var = new ny5(this.a, rb2Var.m0, rb2Var.Z, rb2Var.p0, rb2Var, rb2Var.a0, true, ve2.T(rb2Var.Y));
+        rb2Var.q0 = ny5Var;
+        ny5Var.show();
+    }
+
+    @Override // ab6
+    public final void a() {
+    }
+
+    @Override // ab6
+    public final void h() {
     }
 }

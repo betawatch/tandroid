@@ -1,7 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface x54 {
-    void a(Object obj, Object obj2);
+public final class x54 {
+    public final String a;
+
+    public x54(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            t8d.i("name is null");
+            throw null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof x54)) {
+            return false;
+        }
+        return this.a.equals(((x54) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
+    }
+
+    public final String toString() {
+        return j10.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+    }
 }

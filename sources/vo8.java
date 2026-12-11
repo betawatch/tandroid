@@ -1,247 +1,115 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class vo8 implements oga, h91 {
-    public final String a;
-    public final my4 b;
-    public final byte c;
-    public int d = -1;
-    public final String[] e;
-    public final List[] f;
-    public final boolean[] g;
-    public Map h;
-    public final a86 i;
-    public final a86 j;
-    public final a86 k;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class vo8 extends qo8 implements Drawable.Callback, za4 {
+    public final String b;
+    public final Drawable d;
+    public final bk2 f;
+    public po8 h;
+    public TLRPC.WebPage n;
+    public final on0 r;
+    public final on0 s;
+    public final jq c = new jq((byte) 11, false);
+    public final Paint e = new Paint(1);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vo8(String str, my4 my4Var, int i) {
-        this.a = str;
-        this.b = my4Var;
-        this.c = i;
-        String[] strArr = new String[i];
-        final byte b = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            strArr[i2] = "[UNINITIALIZED]";
+    public vo8(String str) {
+        bk2 bk2Var = new bk2(-1);
+        this.f = bk2Var;
+        r63 r63Var = r63.h;
+        this.r = new on0(0, this, r63Var, 320L, false);
+        this.s = new on0(0, this, r63Var, 320L, false);
+        this.b = str;
+        this.a.q0(am.M(7.0f));
+        this.d = j10.e(a.b, R.drawable.media_link_24);
+        bk2Var.setCallback(this);
+        bk2Var.b(jwb.x0(null, jwb.o7, false));
+        bk2Var.a = am.M(15.0f);
+    }
+
+    @Override // qo8
+    public final void a(View view) {
+        super.a(view);
+        this.h = (po8) view;
+    }
+
+    @Override // qo8
+    public final void b() {
+        super.b();
+        this.h = null;
+    }
+
+    @Override // qo8
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        imageReceiver.h(canvas, null);
+        bk2 bk2Var = this.f;
+        bk2Var.setBounds(0, 0, i, i2);
+        int x0 = jwb.x0(null, jwb.a7, false);
+        on0 on0Var = this.s;
+        int f3 = vo2.f(on0Var.e, x0, TLObject.FLAG_30);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, am.M(7.0f), am.M(7.0f), paint);
+        int f4 = vo2.f(on0Var.e, jwb.x0(null, jwb.o7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        jq jqVar = this.c;
+        jqVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) jqVar.c;
+        if (porterDuffColorFilter == null || jqVar.b != f4 || ((PorterDuff.Mode) jqVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            jqVar.c = porterDuffColorFilter;
+            jqVar.b = f4;
+            jqVar.d = mode;
         }
-        this.e = strArr;
-        int i3 = this.c;
-        this.f = new List[i3];
-        this.g = new boolean[i3];
-        this.h = k54.a;
-        this.i = n1f.a(new dv4(this) { // from class: to8
-            public final /* synthetic */ vo8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // dv4
-            public final Object invoke() {
-                byte b2 = b;
-                vo8 vo8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return vo8Var.b.a();
-                    default:
-                        oga[] ogaVarArr = (oga[]) vo8Var.j.getValue();
-                        ogaVarArr.getClass();
-                        int hashCode = (vo8Var.a().hashCode() * 31) + Arrays.hashCode(ogaVarArr);
-                        int f = vo8Var.f();
-                        int i4 = 1;
-                        while (true) {
-                            int i5 = 0;
-                            if (f > 0) {
-                                int i6 = f - 1;
-                                int i7 = i4 * 31;
-                                String a = vo8Var.i(vo8Var.f() - f).a();
-                                if (a != null) {
-                                    i5 = a.hashCode();
-                                }
-                                i4 = i7 + i5;
-                                f = i6;
-                            } else {
-                                int f2 = vo8Var.f();
-                                int i8 = 1;
-                                while (true) {
-                                    if (!(f2 > 0)) {
-                                        return Integer.valueOf((((hashCode * 31) + i4) * 31) + i8);
-                                    }
-                                    int i9 = f2 - 1;
-                                    int i10 = i8 * 31;
-                                    b8f e = vo8Var.i(vo8Var.f() - f2).e();
-                                    i8 = i10 + (e != null ? e.hashCode() : 0);
-                                    f2 = i9;
-                                }
-                            }
-                        }
-                }
-            }
-        });
-        this.j = n1f.a(new uo8(this));
-        final byte b2 = 1;
-        this.k = n1f.a(new dv4(this) { // from class: to8
-            public final /* synthetic */ vo8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // dv4
-            public final Object invoke() {
-                byte b22 = b2;
-                vo8 vo8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return vo8Var.b.a();
-                    default:
-                        oga[] ogaVarArr = (oga[]) vo8Var.j.getValue();
-                        ogaVarArr.getClass();
-                        int hashCode = (vo8Var.a().hashCode() * 31) + Arrays.hashCode(ogaVarArr);
-                        int f = vo8Var.f();
-                        int i4 = 1;
-                        while (true) {
-                            int i5 = 0;
-                            if (f > 0) {
-                                int i6 = f - 1;
-                                int i7 = i4 * 31;
-                                String a = vo8Var.i(vo8Var.f() - f).a();
-                                if (a != null) {
-                                    i5 = a.hashCode();
-                                }
-                                i4 = i7 + i5;
-                                f = i6;
-                            } else {
-                                int f2 = vo8Var.f();
-                                int i8 = 1;
-                                while (true) {
-                                    if (!(f2 > 0)) {
-                                        return Integer.valueOf((((hashCode * 31) + i4) * 31) + i8);
-                                    }
-                                    int i9 = f2 - 1;
-                                    int i10 = i8 * 31;
-                                    b8f e = vo8Var.i(vo8Var.f() - f2).e();
-                                    i8 = i10 + (e != null ? e.hashCode() : 0);
-                                    f2 = i9;
-                                }
-                            }
-                        }
-                }
-            }
-        });
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        kt3.e(this.d, f / 2.0f, f2 / 2.0f, am.M(24.0f), am.M(24.0f), 17);
+        on0 on0Var2 = this.r;
+        kt3.b(canvas, drawable, 1.0f - on0Var2.e);
+        kt3.b(canvas, bk2Var, on0Var2.e);
     }
 
-    @Override // oga
-    public final String a() {
-        return this.a;
-    }
-
-    @Override // h91
-    public final Set b() {
-        return this.h.keySet();
-    }
-
-    @Override // oga
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // oga
-    public final int d(String str) {
-        str.getClass();
-        Integer num = (Integer) this.h.get(str);
-        if (num != null) {
-            return num.intValue();
-        }
-        return -3;
-    }
-
-    @Override // oga
-    public final b8f e() {
-        return hmb.b;
-    }
-
-    public final boolean equals(Object obj) {
-        int i;
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof vo8) {
-            oga ogaVar = (oga) obj;
-            if (this.a.equals(ogaVar.a()) && Arrays.equals((oga[]) this.j.getValue(), (oga[]) ((vo8) obj).j.getValue())) {
-                int f = ogaVar.f();
-                byte b = this.c;
-                if (b == f) {
-                    for (0; i < b; i + 1) {
-                        i = (hx5.a(i(i).a(), ogaVar.i(i).a()) && hx5.a(i(i).e(), ogaVar.i(i).e())) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // oga
-    public final int f() {
-        return this.c;
-    }
-
-    @Override // oga
-    public final String g(int i) {
-        return this.e[i];
-    }
-
-    @Override // oga
-    public final List getAnnotations() {
-        return j54.a;
-    }
-
-    @Override // oga
-    public final List h(int i) {
-        List list = this.f[i];
-        return list == null ? j54.a : list;
-    }
-
-    public final int hashCode() {
-        return ((Number) this.k.getValue()).intValue();
-    }
-
-    @Override // oga
-    public final oga i(int i) {
-        return ((x26[]) this.i.getValue())[i].d();
-    }
-
-    @Override // oga
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final void j(String str, boolean z) {
-        int i = this.d + 1;
-        this.d = i;
-        String[] strArr = this.e;
-        strArr[i] = str;
-        this.g[i] = z;
-        this.f[i] = null;
-        if (i == this.c - 1) {
-            HashMap hashMap = new HashMap();
-            int length = strArr.length;
-            for (int i2 = 0; i2 < length; i2++) {
-                hashMap.put(strArr[i2], Integer.valueOf(i2));
-            }
-            this.h = hashMap;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        po8 po8Var = this.h;
+        if (po8Var != null) {
+            po8Var.invalidate();
         }
     }
 
-    public final String toString() {
-        return sn2.f(s6f.a(0, this.c), ", ", this.a.concat("("), ")", new a2((Object) this, (byte) 7), 24);
+    @Override // za4
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        po8 po8Var = this.h;
+        if (po8Var != null) {
+            po8Var.invalidate();
+        }
+    }
+
+    @Override // za4
+    public final void I(float f, int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

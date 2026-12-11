@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class xl2 extends nm2 {
     public final /* synthetic */ int i2;
@@ -17,18 +17,18 @@ public final class xl2 extends nm2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new fya(this, nm2.e2);
-        this.S1 = new fya(this, nm2.f2);
-        this.T1 = new fya(this, nm2.g2);
-        this.U1 = new fya(this, nm2.h2);
+        this.R1 = new zxa(this, nm2.e2);
+        this.S1 = new zxa(this, nm2.f2);
+        this.T1 = new zxa(this, nm2.g2);
+        this.U1 = new zxa(this, nm2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        lxb.X(this, nwb.G6, null);
+        hxb.X(this, jwb.G6, null);
         setMovementMethod(null);
-        addTextChangedListener(new d7(this, (byte) 14));
+        addTextChangedListener(new d7(this, (byte) 13));
     }
 
     @Override // android.view.View

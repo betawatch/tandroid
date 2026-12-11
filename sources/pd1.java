@@ -2,30 +2,30 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public interface pd1 {
-    long A();
+    long D();
 
-    FrameLayout J();
+    FrameLayout G();
+
+    long J();
 
     long M();
 
-    long O();
+    void N(vd1 vd1Var);
 
-    void P(vd1 vd1Var);
+    void Q(long j);
 
-    void T(long j);
+    void S(p64 p64Var);
 
-    void V(r64 r64Var);
+    void k(boolean z);
 
-    void j(boolean z);
+    FrameLayout l();
 
-    FrameLayout k();
+    ewb o();
 
-    iwb o();
+    vd1 r();
 
-    vd1 p();
-
-    vd1 v();
+    vd1 z();
 }

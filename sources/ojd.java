@@ -1,37 +1,26 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ojd extends fvf {
-    public final transient akd h;
-    public final transient qjd n;
+public final /* synthetic */ class ojd implements Continuation, ebc, msf {
+    public static final /* synthetic */ ojd a = new ojd();
 
-    public ojd(akd akdVar, qjd qjdVar) {
-        super((byte) 3);
-        this.h = akdVar;
-        this.n = qjdVar;
+    @Override // ebc
+    public final Object apply(Object obj) {
+        return ((g2f) obj).a();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // wmd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new ul2(intent);
+        }
+        return null;
     }
 }

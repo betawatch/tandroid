@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class xp {
     public Object a;
@@ -17,10 +17,10 @@ public abstract class xp {
     }
 
     public final void c() {
-        uk ukVar = (uk) this.a;
-        if (ukVar != null) {
+        tk tkVar = (tk) this.a;
+        if (tkVar != null) {
             try {
-                ((aq) this.b).e.unregisterReceiver(ukVar);
+                ((aq) this.b).e.unregisterReceiver(tkVar);
             } catch (IllegalArgumentException unused) {
             }
             this.a = null;
@@ -32,22 +32,22 @@ public abstract class xp {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof hob)) {
+        if (!(menuItem instanceof dob)) {
             return menuItem;
         }
-        hob hobVar = (hob) menuItem;
-        hua huaVar = (hua) this.b;
-        if (huaVar == null) {
-            huaVar = new hua(0);
-            this.b = huaVar;
+        dob dobVar = (dob) menuItem;
+        aua auaVar = (aua) this.b;
+        if (auaVar == null) {
+            auaVar = new aua(0);
+            this.b = auaVar;
         }
-        MenuItem menuItem2 = (MenuItem) huaVar.get(hobVar);
+        MenuItem menuItem2 = (MenuItem) auaVar.get(dobVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        g87 g87Var = new g87((Context) this.a, hobVar);
-        ((hua) this.b).put(hobVar, g87Var);
-        return g87Var;
+        u77 u77Var = new u77((Context) this.a, dobVar);
+        ((aua) this.b).put(dobVar, u77Var);
+        return u77Var;
     }
 
     public final int g(int i, int i2) {
@@ -102,12 +102,12 @@ public abstract class xp {
         if (d.countActions() == 0) {
             return;
         }
-        uk ukVar = (uk) this.a;
-        if (ukVar == null) {
-            ukVar = new uk(this, (byte) 1);
-            this.a = ukVar;
+        tk tkVar = (tk) this.a;
+        if (tkVar == null) {
+            tkVar = new tk(this, (byte) 1);
+            this.a = tkVar;
         }
-        ((aq) this.b).e.registerReceiver(ukVar, d);
+        ((aq) this.b).e.registerReceiver(tkVar, d);
     }
 
     public xp(Context context) {

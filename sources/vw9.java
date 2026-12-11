@@ -1,41 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dk9 b;
-    public final /* synthetic */ Exception c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class vw9 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-    public /* synthetic */ vw9(dk9 dk9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = dk9Var;
-        this.c = exc;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        dk9 dk9Var = this.b;
-        switch (b) {
-            case 0:
-                ((fx9) dk9Var.b).h(exc);
-                break;
-            default:
-                fx9 fx9Var = (fx9) dk9Var.b;
-                fx9Var.m.a("recording segment interrupted in state=".concat(op9.A(fx9Var.b0)), exc);
-                int i = fx9Var.b0;
-                if (i != 3) {
-                    if (i == 2) {
-                        fx9Var.E = true;
-                        break;
-                    }
-                } else {
-                    fx9Var.q();
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
+    public vw9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 }

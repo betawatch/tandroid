@@ -1,31 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class wx4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final xi2 e;
+import java.lang.ref.WeakReference;
 
-    public wx4(String str, String str2, String str3, String str4, xi2 xi2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = xi2Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class wx4 implements yx4 {
+    public final /* synthetic */ WeakReference a;
+    public final /* synthetic */ xx4 b;
+
+    public wx4(WeakReference weakReference, xx4 xx4Var) {
+        this.a = weakReference;
+        this.b = xx4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wx4)) {
-            return false;
+    @Override // yx4
+    public final void a(vx4 vx4Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            zx4.a().c(this);
+        } else {
+            this.b.c(obj, vx4Var, iArr);
         }
-        wx4 wx4Var = (wx4) obj;
-        return this.a.equals(wx4Var.a) && this.b.equals(wx4Var.b) && this.c.equals(wx4Var.c) && this.d.equals(wx4Var.d) && this.e == wx4Var.e;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

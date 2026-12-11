@@ -1,40 +1,55 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class g54 implements tz2, Serializable {
+public final class g54 implements ListIterator {
     public static final g54 a = new g54();
 
-    @Override // tz2
-    public final rz2 get(sz2 sz2Var) {
-        sz2Var.getClass();
-        return null;
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final int hashCode() {
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
         return 0;
     }
 
-    @Override // tz2
-    public final tz2 minusKey(sz2 sz2Var) {
-        sz2Var.getClass();
-        return this;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        throw new NoSuchElementException();
     }
 
-    @Override // tz2
-    public final tz2 plus(tz2 tz2Var) {
-        tz2Var.getClass();
-        return tz2Var;
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return -1;
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // tz2
-    public final Object fold(Object obj, tv4 tv4Var) {
-        return obj;
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

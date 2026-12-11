@@ -4,29 +4,29 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ra1 extends rgc {
+public final class ra1 extends fgc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        rgc.h(new ra1());
+        fgc.h(new ra1());
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
         sa1 sa1Var = (sa1) view;
-        TLRPC.Chat chat = (TLRPC.Chat) sgcVar.H;
-        View.OnClickListener onClickListener = sgcVar.E;
+        TLRPC.Chat chat = (TLRPC.Chat) ggcVar.H;
+        View.OnClickListener onClickListener = ggcVar.E;
         sa1Var.c = chat;
-        f49 f49Var = sa1Var.b;
-        f49Var.setTag(Long.valueOf(chat.id));
-        sa1Var.a.x(chat, null, null, (!we2.T(chat) || chat.megagroup) ? chat.has_geo ? kh6.M0(2131748377, null) : !we2.t0(chat) ? kh6.M0(2131748376, null).toLowerCase() : kh6.M0(2131748373, null).toLowerCase() : !we2.t0(chat) ? kh6.M0(2131752292, null).toLowerCase() : kh6.M0(2131752281, null).toLowerCase(), false, false);
-        f49Var.setOnClickListener(onClickListener);
+        u39 u39Var = sa1Var.b;
+        u39Var.setTag(Long.valueOf(chat.id));
+        sa1Var.a.x(chat, null, null, (!ve2.T(chat) || chat.megagroup) ? chat.has_geo ? jh6.M0(2131748369, null) : !ve2.t0(chat) ? jh6.M0(2131748368, null).toLowerCase() : jh6.M0(2131748365, null).toLowerCase() : !ve2.t0(chat) ? jh6.M0(2131752293, null).toLowerCase() : jh6.M0(2131752282, null).toLowerCase(), false, false);
+        u39Var.setOnClickListener(onClickListener);
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
         return new sa1(context);
     }
 }

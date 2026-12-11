@@ -7,12 +7,12 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class rd0 extends View {
     public final qd0 a;
-    public bt8 b;
-    public dtb c;
+    public rs8 b;
+    public ysb c;
     public Paint d;
 
     public rd0(Context context, boolean z) {
@@ -45,10 +45,10 @@ public class rd0 extends View {
         super.onDraw(canvas);
         this.a.g(canvas);
         if (this.c != null) {
-            RectF rectF = bm.P;
-            rectF.set(getWidth() - bm.M(22.0f), getHeight() - bm.M(22.0f), getWidth() - bm.M(0.0f), getHeight() - bm.M(0.0f));
+            RectF rectF = am.P;
+            rectF.set(getWidth() - am.M(22.0f), getHeight() - am.M(22.0f), getWidth() - am.M(0.0f), getHeight() - am.M(0.0f));
             this.b.e(rectF);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + bm.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + am.M(1.33f), this.d);
             canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
             this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
         }

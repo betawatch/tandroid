@@ -1,23 +1,21 @@
 // default package
 
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class op7 extends m43 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public op7(m43 m43Var) {
-        super((byte) 0);
-        m43Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) m43Var.a);
-    }
+public final class op7 {
+    public final bu5 a;
+    public final int[] b;
 
-    @Override // m43
-    public final Object b(l43 l43Var) {
-        return ((LinkedHashMap) this.a).get(l43Var);
-    }
-
-    public op7() {
-        this(k43.b);
+    public op7(dh9 dh9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = bu5.q(dh9Var);
+                this.b = iArr;
+                break;
+            default:
+                this.a = bu5.q(dh9Var);
+                this.b = iArr;
+                break;
+        }
     }
 }

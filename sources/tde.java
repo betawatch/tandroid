@@ -1,19 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tde implements sy7 {
-    public static final tde a = new tde();
+public abstract class tde implements Cloneable {
+    public final rfe a;
+    public rfe b;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+    public tde(rfe rfeVar) {
+        this.a = rfeVar;
+        if (rfeVar.m()) {
+            ih6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (rfe) rfeVar.d(4);
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final rfe a() {
+        boolean m = this.b.m();
+        rfe rfeVar = this.b;
+        if (m) {
+            rfeVar.getClass();
+            wne.c.a(rfeVar.getClass()).zzf(rfeVar);
+            rfeVar.j();
+            rfeVar = this.b;
         }
-        throw null;
+        rfeVar.getClass();
+        if (rfe.c(rfeVar, true)) {
+            return rfeVar;
+        }
+        throw new ire();
+    }
+
+    public final void b() {
+        if (this.b.m()) {
+            return;
+        }
+        rfe rfeVar = (rfe) this.a.d(4);
+        wne.c.a(rfeVar.getClass()).zzg(rfeVar, this.b);
+        this.b = rfeVar;
+    }
+
+    public final Object clone() {
+        tde tdeVar = (tde) this.a.d(5);
+        boolean m = this.b.m();
+        rfe rfeVar = this.b;
+        if (m) {
+            rfeVar.getClass();
+            wne.c.a(rfeVar.getClass()).zzf(rfeVar);
+            rfeVar.j();
+            rfeVar = this.b;
+        }
+        tdeVar.b = rfeVar;
+        return tdeVar;
     }
 }

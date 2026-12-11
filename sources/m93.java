@@ -1,42 +1,7 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m93 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ DataSettingsActivity a;
-    public final /* synthetic */ SharedPreferences b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ m93(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
-            }
-        } else {
-            i2 = 0;
-        }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.V = true;
-        }
-        a40 a40Var = dataSettingsActivity.a;
-        if (a40Var != null) {
-            a40Var.g(this.c);
-        }
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface m93 {
+    o93 createDataSource();
 }

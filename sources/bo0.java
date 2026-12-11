@@ -1,29 +1,38 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bo0 implements vd, gz7, v35 {
-    public final /* synthetic */ vy0 a;
+public final /* synthetic */ class bo0 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLRPC.Chat b;
 
-    public /* synthetic */ bo0(vy0 vy0Var) {
-        this.a = vy0Var;
+    public /* synthetic */ bo0(d3b d3bVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        return this.a.V(sbdVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    LaunchActivity.Q().showAsSheet(new up0(-chat.id), kh0Var);
+                    break;
+                }
+                break;
+            default:
+                d3b.d2(cab.f0(chat, true));
+                break;
+        }
     }
 
-    @Override // v35
-    public final int g() {
-        return nwb.w0(nwb.h5, this.a.H0);
-    }
-
-    @Override // vd
-    public final void m(de deVar, int i) {
-        this.a.dismiss();
-        d25.a1(false, null);
+    public /* synthetic */ bo0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

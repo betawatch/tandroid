@@ -1,95 +1,20 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class i7d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p7d b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class i7d implements RequestTimeDelegate {
+    public final /* synthetic */ k7d a;
+    public final /* synthetic */ j7d b;
 
-    public /* synthetic */ i7d(p7d p7dVar, byte b) {
-        this.a = b;
-        this.b = p7dVar;
+    public /* synthetic */ i7d(k7d k7dVar, j7d j7dVar) {
+        this.a = k7dVar;
+        this.b = j7dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p7d p7dVar = this.b;
-        switch (b) {
-            case 0:
-                l7d l7dVar = p7dVar.g0;
-                doc docVar = p7dVar.a;
-                if (docVar != null && docVar.c0()) {
-                    l7dVar.c((int) (docVar.S() / 1000));
-                    l7dVar.x = (int) (docVar.N() / 1000);
-                    l7dVar.invalidate();
-                    bm.g3(p7dVar.j0, 1000L);
-                    break;
-                }
-                break;
-            default:
-                l7d l7dVar2 = p7dVar.g0;
-                ImageView imageView = p7dVar.e;
-                TextureView textureView = p7dVar.d;
-                p7dVar.a0 = false;
-                Bitmap bitmap = p7dVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    p7dVar.h = null;
-                }
-                p7dVar.T = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = wd1.a(width, height);
-                        p7dVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = p7dVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            p7dVar.h = null;
-                        }
-                        mf4.g(th, true);
-                    }
-                    if (p7dVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(p7dVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                p7dVar.V = true;
-                p7dVar.n();
-                p7dVar.o();
-                p7dVar.k();
-                p7dVar.m();
-                ViewGroup viewGroup = (ViewGroup) l7dVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(l7dVar2);
-                }
-                m7d m7dVar = p7dVar.w;
-                l7d l7dVar3 = p7dVar.g0;
-                boolean z = p7dVar.V;
-                int i = p7dVar.h0;
-                int i2 = p7dVar.i0;
-                p7dVar.c.getVideoRotation();
-                TextureView f = m7dVar.f(l7dVar3, z, i, i2, p7dVar.J);
-                p7dVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                l7dVar2.d(false, false);
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        am.f3(new tdb((Object) this.a, (Object) this.b, j, (byte) 15));
     }
 }

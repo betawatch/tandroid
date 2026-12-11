@@ -9,17 +9,17 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class ep extends c4 {
-    public static final Parcelable.Creator<ep> CREATOR = new xed((byte) 6);
+    public static final Parcelable.Creator<ep> CREATOR = new qed((byte) 6);
     public final ArrayList a;
     public final boolean b;
     public final String c;
     public final String d;
 
     public ep(ArrayList arrayList, boolean z, String str, String str2) {
-        o5f.h(arrayList);
+        f5f.h(arrayList);
         this.a = arrayList;
         this.b = z;
         this.c = str;
@@ -27,10 +27,10 @@ public final class ep extends c4 {
     }
 
     public static ep b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(g07.h);
+        TreeSet treeSet = new TreeSet(uz6.h);
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            Collections.addAll(treeSet, ((q18) it.next()).a());
+            Collections.addAll(treeSet, ((f18) it.next()).a());
         }
         return new ep(new ArrayList(treeSet), z, null, null);
     }
@@ -40,7 +40,7 @@ public final class ep extends c4 {
             return false;
         }
         ep epVar = (ep) obj;
-        return this.b == epVar.b && m4f.a(this.a, epVar.a) && m4f.a(this.c, epVar.c) && m4f.a(this.d, epVar.d);
+        return this.b == epVar.b && d4f.a(this.a, epVar.a) && d4f.a(this.c, epVar.c) && d4f.a(this.d, epVar.d);
     }
 
     public final int hashCode() {
@@ -49,12 +49,12 @@ public final class ep extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.p(parcel, 1, this.a);
-        r7f.q(parcel, 2, 4);
+        int r = i7f.r(parcel, 20293);
+        i7f.p(parcel, 1, this.a);
+        i7f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        r7f.l(parcel, 3, this.c);
-        r7f.l(parcel, 4, this.d);
-        r7f.s(parcel, r);
+        i7f.l(parcel, 3, this.c);
+        i7f.l(parcel, 4, this.d);
+        i7f.s(parcel, r);
     }
 }

@@ -17,13 +17,13 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kg5 extends FrameLayout implements zu7, VoIPService.StateListener {
+public final class kg5 extends FrameLayout implements nu7, VoIPService.StateListener {
     public float E;
     public final int F;
-    public final la9 G;
-    public final ia9 H;
+    public final ca9 G;
+    public final z99 H;
     public boolean I;
     public final jg5[] J;
     public boolean K;
@@ -32,8 +32,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public final OvershootInterpolator N;
     public float O;
     public final Paint a;
-    public final pl0 b;
-    public final pl0 c;
+    public final ql0 b;
+    public final ql0 c;
     public float d;
     public float e;
     public float f;
@@ -48,8 +48,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public kg5(Context context, int i) {
         super(context);
         this.a = new Paint(1);
-        this.b = new pl0(8);
-        this.c = new pl0(9);
+        this.b = new ql0(8);
+        this.c = new ql0(9);
         this.r = 1.0f;
         this.y = new Matrix();
         this.E = 0.0f;
@@ -59,21 +59,21 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         for (int i2 = 0; i2 < 4; i2++) {
             this.J[i2] = new jg5(i2);
         }
-        this.b.b = bm.M(37.0f);
-        this.b.a = bm.M(32.0f);
-        this.c.b = bm.M(37.0f);
-        this.c.a = bm.M(32.0f);
+        this.b.b = am.M(37.0f);
+        this.b.a = am.M(32.0f);
+        this.c.b = am.M(37.0f);
+        this.c.a = am.M(32.0f);
         this.b.b();
         this.c.b();
-        ia9 ia9Var = new ia9(R.raw.voice_outlined, bm.M(22.0f), bm.M(30.0f), true, null);
-        this.H = ia9Var;
+        z99 z99Var = new z99(R.raw.voice_outlined, am.M(22.0f), am.M(30.0f), true, null);
+        this.H = z99Var;
         setWillNotDraw(false);
-        la9 la9Var = new la9(context);
-        this.G = la9Var;
-        la9Var.setAnimation(ia9Var);
-        la9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(la9Var);
-        this.x = new LinearGradient(0.0f, 0.0f, bm.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
+        ca9 ca9Var = new ca9(context);
+        this.G = ca9Var;
+        ca9Var.setAnimation(z99Var);
+        ca9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(ca9Var);
+        this.x = new LinearGradient(0.0f, 0.0f, am.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
     private void setAmplitude(double d) {
@@ -94,7 +94,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
             return;
         }
         TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || we2.w(14, sharedInstance.getChat())) {
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ve2.w(14, sharedInstance.getChat())) {
             setState(sharedInstance.isMicMute() ? 1 : 0);
             return;
         }
@@ -109,11 +109,11 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         }
     }
 
-    @Override // zu7
+    @Override // nu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.S4) {
+        if (i == ru7.S4) {
             setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
-        } else if (i == dv7.x2) {
+        } else if (i == ru7.x2) {
             a();
         }
     }
@@ -122,16 +122,16 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         setAmplitude(0.0d);
-        dv7.e().b(this, dv7.S4);
-        dv7.f(this.F).b(this, dv7.x2);
+        ru7.e().b(this, ru7.S4);
+        ru7.f(this.F).b(this, ru7.x2);
         boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().registerStateListener(this);
         }
         int i = z ? 13 : 24;
-        ia9 ia9Var = this.H;
-        ia9Var.L(i);
-        ia9Var.J(ia9Var.f - 1, false, true);
+        z99 z99Var = this.H;
+        z99Var.L(i);
+        z99Var.J(z99Var.f - 1, false, true);
         a();
     }
 
@@ -139,12 +139,12 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public final void onAudioSettingsChanged() {
         boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
         int i = z ? 13 : 24;
-        ia9 ia9Var = this.H;
-        if (ia9Var.L(i)) {
+        z99 z99Var = this.H;
+        if (z99Var.L(i)) {
             if (z) {
-                ia9Var.I(0);
+                z99Var.I(0);
             } else {
-                ia9Var.I(12);
+                z99Var.I(12);
             }
         }
         this.G.d();
@@ -154,8 +154,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.S4);
-        dv7.f(this.F).n(this, dv7.x2);
+        ru7.e().n(this, ru7.S4);
+        ru7.f(this.F).n(this, ru7.x2);
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().unregisterStateListener(this);
         }
@@ -205,11 +205,11 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                     f4 = 0.0f;
                 }
             }
-            float interpolation = t63.f.getInterpolation(f4) * 0.1f;
+            float interpolation = r63.f.getInterpolation(f4) * 0.1f;
             float f5 = interpolation + 1.0f;
-            la9 la9Var = this.G;
-            la9Var.setScaleY(f5);
-            la9Var.setScaleX(f5);
+            ca9 ca9Var = this.G;
+            ca9Var.setScaleY(f5);
+            ca9Var.setScaleX(f5);
             float f6 = this.e;
             float f7 = this.d;
             if (f6 != f7) {
@@ -277,13 +277,13 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
             }
             float interpolation2 = (this.N.getInterpolation(f14) * 0.35f) + 0.65f;
             float f15 = this.d;
-            pl0 pl0Var = this.b;
+            ql0 ql0Var = this.b;
             float f16 = 1.0f;
-            pl0Var.e(f15, 0.8f);
+            ql0Var.e(f15, 0.8f);
             float f17 = this.d;
             float f18 = 0.0f;
-            pl0 pl0Var2 = this.c;
-            pl0Var2.e(f17, 0.8f);
+            ql0 ql0Var2 = this.c;
+            ql0Var2.e(f17, 0.8f);
             int i7 = 0;
             while (i7 < i5) {
                 Paint paint = this.a;
@@ -300,14 +300,14 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                             jg5 jg5Var2 = this.n;
                             if (jg5Var2.i == i6) {
                                 paint.setShader(r10);
-                                paint.setColor(nwb.x0(r10, nwb.Qh, false));
+                                paint.setColor(jwb.x0(r10, jwb.Qh, false));
                             } else {
                                 paint.setShader(jg5Var2.g);
                             }
-                            pl0Var.b = bm.M(40.0f);
-                            pl0Var.a = bm.M(32.0f);
-                            pl0Var2.b = bm.M(38.0f);
-                            pl0Var2.a = bm.M(33.0f);
+                            ql0Var.b = am.M(40.0f);
+                            ql0Var.a = am.M(32.0f);
+                            ql0Var2.b = am.M(38.0f);
+                            ql0Var2.a = am.M(33.0f);
                             float f19 = this.w;
                             float f20 = 76.0f * f;
                             if (i7 != i6) {
@@ -318,15 +318,15 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                             if (this.E != 0.0f) {
                                 f3 = 32.0f;
                                 f2 = f16;
-                                float min = Math.min((f2 - this.M) * lu2.g(this.d, 0.3f, f2, interpolation), 1.3f) * interpolation2;
+                                float min = Math.min((f2 - this.M) * ku2.g(this.d, 0.3f, f2, interpolation), 1.3f) * interpolation2;
                                 canvas.save();
                                 canvas.scale(min, min, measuredWidth, measuredHeight);
-                                pl0Var.a(measuredWidth, measuredHeight, canvas, paint);
+                                ql0Var.a(measuredWidth, measuredHeight, canvas, paint);
                                 canvas.restore();
-                                float min2 = Math.min((f2 - this.M) * lu2.g(this.d, 0.26f, f2, interpolation), 1.3f) * interpolation2;
+                                float min2 = Math.min((f2 - this.M) * ku2.g(this.d, 0.26f, f2, interpolation), 1.3f) * interpolation2;
                                 canvas.save();
                                 canvas.scale(min2, min2, measuredWidth, measuredHeight);
-                                pl0Var2.a(measuredWidth, measuredHeight, canvas, paint);
+                                ql0Var2.a(measuredWidth, measuredHeight, canvas, paint);
                                 canvas.restore();
                             } else {
                                 f3 = 32.0f;
@@ -341,12 +341,12 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                                 if (i7 == 1) {
                                     paint.setAlpha((int) (f * 255.0f));
                                 } else {
-                                    paint.setAlpha(dv7.d4);
+                                    paint.setAlpha(ru7.d4);
                                 }
                             }
                             canvas.save();
                             canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                            canvas.drawCircle(measuredWidth, measuredHeight, bm.M(f3), paint);
+                            canvas.drawCircle(measuredWidth, measuredHeight, am.M(f3), paint);
                             canvas.restore();
                         }
                         i = i6;
@@ -364,15 +364,15 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                         jg5 jg5Var4 = this.h;
                         if (jg5Var4.i == i6) {
                             paint.setShader(r10);
-                            paint.setColor(nwb.x0(r10, nwb.Qh, false));
+                            paint.setColor(jwb.x0(r10, jwb.Qh, false));
                         } else {
                             paint.setShader(jg5Var4.g);
                         }
                         f = f21;
-                        pl0Var.b = bm.M(40.0f);
-                        pl0Var.a = bm.M(32.0f);
-                        pl0Var2.b = bm.M(38.0f);
-                        pl0Var2.a = bm.M(33.0f);
+                        ql0Var.b = am.M(40.0f);
+                        ql0Var.a = am.M(32.0f);
+                        ql0Var2.b = am.M(38.0f);
+                        ql0Var2.a = am.M(33.0f);
                         float f192 = this.w;
                         float f202 = 76.0f * f;
                         if (i7 != i6) {
@@ -384,7 +384,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                         }
                         canvas.save();
                         canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                        canvas.drawCircle(measuredWidth, measuredHeight, bm.M(f3), paint);
+                        canvas.drawCircle(measuredWidth, measuredHeight, am.M(f3), paint);
                         canvas.restore();
                     }
                     i = i6;
@@ -395,16 +395,16 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                         paint.setColor(-65536);
                         Matrix matrix = this.y;
                         matrix.reset();
-                        matrix.postTranslate((f16 - this.w) * (-bm.M(250.0f)), f18);
+                        matrix.postTranslate((f16 - this.w) * (-am.M(250.0f)), f18);
                         matrix.postRotate(this.O, measuredWidth, measuredHeight);
                         LinearGradient linearGradient = this.x;
                         linearGradient.setLocalMatrix(matrix);
                         paint.setShader(linearGradient);
                         f = f16;
-                        pl0Var.b = bm.M(40.0f);
-                        pl0Var.a = bm.M(32.0f);
-                        pl0Var2.b = bm.M(38.0f);
-                        pl0Var2.a = bm.M(33.0f);
+                        ql0Var.b = am.M(40.0f);
+                        ql0Var.a = am.M(32.0f);
+                        ql0Var2.b = am.M(38.0f);
+                        ql0Var2.a = am.M(33.0f);
                         float f1922 = this.w;
                         float f2022 = 76.0f * f;
                         if (i7 != i6) {
@@ -416,7 +416,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                         }
                         canvas.save();
                         canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                        canvas.drawCircle(measuredWidth, measuredHeight, bm.M(f3), paint);
+                        canvas.drawCircle(measuredWidth, measuredHeight, am.M(f3), paint);
                         canvas.restore();
                     }
                     i = i6;
@@ -443,7 +443,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         fg5 fg5Var = fg5.f0;
         if (fg5Var != null) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(fg5Var.y ? 2131754897 : 2131754811, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(fg5Var.y ? 2131754897 : 2131754811, null)));
         }
     }
 
@@ -482,18 +482,18 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
                 this.E = f;
             }
             VoIPService sharedInstance = VoIPService.getSharedInstance();
-            String M0 = (sharedInstance == null || !we2.W(sharedInstance.getChat())) ? kh6.M0(2131742891, null) : kh6.M0(2131743032, null);
+            String M0 = (sharedInstance == null || !ve2.W(sharedInstance.getChat())) ? jh6.M0(2131742877, null) : jh6.M0(2131743018, null);
             if (i == 0) {
-                StringBuilder l = k10.l(M0, ", ");
-                l.append(kh6.M0(2131742818, null));
+                StringBuilder l = j10.l(M0, ", ");
+                l.append(jh6.M0(2131742804, null));
                 M0 = l.toString();
             } else if (i == 2) {
-                StringBuilder l2 = k10.l(M0, ", ");
-                l2.append(kh6.M0(2131751767, null));
+                StringBuilder l2 = j10.l(M0, ", ");
+                l2.append(jh6.M0(2131751768, null));
                 M0 = l2.toString();
             } else if (i == 3) {
-                StringBuilder l3 = k10.l(M0, ", ");
-                l3.append(kh6.M0(2131742877, null));
+                StringBuilder l3 = j10.l(M0, ", ");
+                l3.append(jh6.M0(2131742863, null));
                 M0 = l3.toString();
             }
             setContentDescription(M0);

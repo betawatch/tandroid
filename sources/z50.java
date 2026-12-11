@@ -9,7 +9,7 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class z50 extends BiometricPrompt$AuthenticationCallback {
     public final /* synthetic */ c60 a;
@@ -23,37 +23,37 @@ public final class z50 extends BiometricPrompt$AuthenticationCallback {
     }
 
     public void onAuthenticationFailed() {
-        WeakReference weakReference = ((tk0) this.a).a;
-        if (weakReference.get() == null || !((vk0) weakReference.get()).l) {
+        WeakReference weakReference = ((uk0) this.a).a;
+        if (weakReference.get() == null || !((wk0) weakReference.get()).l) {
             return;
         }
-        vk0 vk0Var = (vk0) weakReference.get();
-        qp7 qp7Var = vk0Var.s;
-        if (qp7Var == null) {
-            qp7Var = new qp7();
-            vk0Var.s = qp7Var;
+        wk0 wk0Var = (wk0) weakReference.get();
+        dp7 dp7Var = wk0Var.s;
+        if (dp7Var == null) {
+            dp7Var = new dp7();
+            wk0Var.s = dp7Var;
         }
-        vk0.f(qp7Var, Boolean.TRUE);
+        wk0.f(dp7Var, Boolean.TRUE);
     }
 
     public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
         BiometricPrompt.CryptoObject cryptoObject;
         IdentityCredential b;
-        qk0 qk0Var = null;
+        rk0 rk0Var = null;
         if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = r63.d(cryptoObject);
+            Cipher d = p63.d(cryptoObject);
             if (d != null) {
-                qk0Var = new qk0(d);
+                rk0Var = new rk0(d);
             } else {
-                Signature f = r63.f(cryptoObject);
+                Signature f = p63.f(cryptoObject);
                 if (f != null) {
-                    qk0Var = new qk0(f);
+                    rk0Var = new rk0(f);
                 } else {
-                    Mac e = r63.e(cryptoObject);
+                    Mac e = p63.e(cryptoObject);
                     if (e != null) {
-                        qk0Var = new qk0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = s63.b(cryptoObject)) != null) {
-                        qk0Var = new qk0(b);
+                        rk0Var = new rk0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = q63.b(cryptoObject)) != null) {
+                        rk0Var = new rk0(b);
                     }
                 }
             }
@@ -67,7 +67,7 @@ public final class z50 extends BiometricPrompt$AuthenticationCallback {
         } else if (i != 29) {
             i2 = 2;
         }
-        this.a.b(new pk0(qk0Var, i2));
+        this.a.b(new qk0(rk0Var, i2));
     }
 
     public void onAuthenticationHelp(int i, CharSequence charSequence) {

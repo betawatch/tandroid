@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class tue implements sy7 {
-    public static final tue a = new tue();
+import java.util.Arrays;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class tue {
+    public static kl7 a(kd3 kd3Var, boolean z, boolean z2) {
+        kl7 Y = new av4((byte) 6).Y(kd3Var, !z ? ir5.b : z2 ? ir5.c : null, 0);
+        if (Y == null || Y.a.length == 0) {
+            return null;
+        }
+        return Y;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static w27 b(o58 o58Var) {
+        o58Var.O(1);
+        int D = o58Var.D();
+        long j = o58Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
+            }
+            long u = o58Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = o58Var.u();
+            o58Var.O(2);
+            i2++;
         }
-        throw null;
+        o58Var.O((int) (j - o58Var.b));
+        return new w27(jArr, jArr2, false, (byte) 27);
     }
 }

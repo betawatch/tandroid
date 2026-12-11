@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d implements w46 {
+public final /* synthetic */ class d implements t46 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class d implements w46 {
         this.b = b1Var;
     }
 
-    @Override // w46
+    @Override // t46
     public final void a(String str) {
         byte b = this.a;
         b1 b1Var = this.b;

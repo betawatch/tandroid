@@ -1,6 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class vc3 {
+public final class vc3 extends ai0 {
+    public final uc3 d;
+
+    public vc3(uc3 uc3Var, long j, long j2) {
+        super(j, j2);
+        this.d = uc3Var;
+    }
+
+    @Override // bs6
+    public final long a() {
+        b();
+        return this.d.e(this.c);
+    }
+
+    @Override // bs6
+    public final long c() {
+        b();
+        return this.d.d(this.c);
+    }
 }

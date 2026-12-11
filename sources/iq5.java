@@ -1,26 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class iq5 {
-    public final mwb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public fh h;
-    public cw1 i;
-    public cw1 j;
-    public fw1 k;
-    public iw1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-    public iq5(mwb mwbVar, int i, boolean z, boolean z2) {
-        this.a = mwbVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public interface iq5 {
+    e getBackgroundFragment();
+
+    vy0 getBottomSheet();
+
+    List getFragmentStack();
+
+    e getLastFragment();
+
+    b97 getMessageDrawableOutMediaStart();
+
+    b97 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(eq5 eq5Var);
+
+    void setDrawerLayoutContainer(mt3 mt3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

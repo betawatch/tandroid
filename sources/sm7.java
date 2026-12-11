@@ -1,30 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum sm7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+public final class sm7 extends pm7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    sm7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public sm7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    public final int a(omc omcVar) {
-        byte b = omcVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+    @Override // pm7, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.g(this);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        pec pecVar = new pec(Executors.callable(runnable, null));
+        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rm7 rm7Var = new rm7(runnable);
+        return new qm7(rm7Var, this.b.scheduleAtFixedRate(rm7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rm7 rm7Var = new rm7(runnable);
+        return new qm7(rm7Var, this.b.scheduleWithFixedDelay(rm7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        pec pecVar = new pec(callable);
+        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
     }
 }

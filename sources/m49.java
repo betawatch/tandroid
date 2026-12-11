@@ -1,28 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class m49 {
-    public final int a;
-    public final boolean b;
+    public static final m49 a;
+    public static final /* synthetic */ m49[] b;
 
-    public m49(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        m49 m49Var = new m49("DEFAULT", 0);
+        a = m49Var;
+        b = new m49[]{m49Var, new m49("SIGNED", 1), new m49("FIXED", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || m49.class != obj.getClass()) {
-            return false;
-        }
-        m49 m49Var = (m49) obj;
-        return this.a == m49Var.a && this.b == m49Var.b;
+    public static m49 valueOf(String str) {
+        return (m49) Enum.valueOf(m49.class, str);
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+    public static m49[] values() {
+        return (m49[]) b.clone();
     }
 }

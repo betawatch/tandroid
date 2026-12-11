@@ -5,28 +5,22 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class v20 extends la9 {
-    public final u20 E;
-    public final u20 F;
-    public long G;
-    public final /* synthetic */ float H;
-    public final /* synthetic */ q30 I;
+public final class v20 extends ca9 {
+    public final /* synthetic */ p30 E;
     public float r;
     public float s;
-    public int w;
-    public long x;
-    public long y;
+    public boolean w;
+    public final p1 x;
+    public final /* synthetic */ float y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v20(q30 q30Var, Activity activity, float f) {
+    public v20(p30 p30Var, Activity activity, float f) {
         super(activity);
-        this.I = q30Var;
-        this.H = f;
-        this.w = 0;
-        this.E = new u20(this, (byte) 0);
-        this.F = new u20(this, (byte) 1);
+        this.E = p30Var;
+        this.y = f;
+        this.x = new p1(this, (byte) 4);
     }
 
     @Override // android.view.View
@@ -35,30 +29,29 @@ public final class v20 extends la9 {
         accessibilityNodeInfo.addAction(16);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
     
-        if (r6 != 3) goto L19;
+        if (r5 != 3) goto L19;
      */
     @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        q30 q30Var = this.I;
-        v20 v20Var = q30Var.z1;
-        if (q30Var.I1.x || q30Var.w2 == 1) {
+        p30 p30Var = this.E;
+        v20 v20Var = p30Var.A1;
+        if (p30Var.I1.x || p30Var.w2 == -1) {
             return false;
         }
         float rawX = motionEvent.getRawX();
         float rawY = motionEvent.getRawY();
         int action = motionEvent.getAction();
-        u20 u20Var = this.E;
+        p1 p1Var = this.x;
         if (action == 0) {
+            this.w = false;
             this.r = rawX;
             this.s = rawY;
-            this.G = System.currentTimeMillis();
-            q30Var.w2 = 0;
-            bm.g3(u20Var, 300L);
+            am.g3(p1Var, 300L);
             if (getBackground() != null) {
                 getBackground().setHotspot(this.r, this.s);
             }
@@ -70,31 +63,31 @@ public final class v20 extends la9 {
                 float f = rawX - this.r;
                 float f2 = rawY - this.s;
                 float f3 = (f2 * f2) + (f * f);
-                float f4 = this.H;
-                if (f3 > f4 * f4 && q30Var.w2 == 0) {
-                    bm.r(u20Var);
+                float f4 = this.y;
+                if (f3 > f4 * f4 && !this.w) {
+                    am.r(p1Var);
                     setPressed(false);
                 }
             }
             return true;
         }
-        bm.r(u20Var);
-        u20 u20Var2 = this.F;
-        bm.r(u20Var2);
-        if (q30Var.w2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
-            MediaController.z().Y();
+        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
+            MediaController.y().T(false);
             v20Var.setProgress(0.0f);
             v20Var.d();
         }
-        if (this.w > 0) {
-            this.y = 0L;
-            u20Var2.run();
-            MediaController.z().e0();
+        am.r(p1Var);
+        if (p30Var.y2 > 0) {
+            MediaController.y().l0(true, 1.0f);
+            if (MediaController.y().H()) {
+                p30Var.A2 = 0L;
+                p30Var.D2.run();
+            }
         }
-        q30Var.x2 = -1.0f;
+        p30Var.w2 = 0;
         setPressed(false);
-        q30Var.w2 = 0;
-        this.w = 0;
+        p30Var.y2 = 0;
+        p30Var.x2 = -1.0f;
         return true;
     }
 }

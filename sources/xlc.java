@@ -1,35 +1,40 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xlc implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ OutputSerializedData b;
+public final class xlc extends Drawable.ConstantState {
+    public int a;
+    public wlc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
 
-    public /* synthetic */ xlc(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                break;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                break;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                break;
-            default:
-                outputSerializedData.writeString((String) obj);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        return new zlc(this);
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        return new zlc(this);
     }
 }

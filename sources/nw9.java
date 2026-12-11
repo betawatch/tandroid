@@ -1,16 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class nw9 {
-    public final short a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import java.io.File;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nw9(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class nw9 {
+    public final Context a;
+    public final fw5 b;
+    public File c;
+    public pw9 d;
+    public uw9 e;
+    public qw9 f;
+    public rw9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public dd3 k;
+    public qsb l;
+    public c35 m;
+
+    public nw9(Context context, fw5 fw5Var) {
+        this.a = context;
+        this.b = fw5Var;
     }
 }

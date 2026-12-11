@@ -1,57 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class t94 extends LinearLayout {
-    public final ImageView a;
-    public final ic6 b;
-    public final ic6 c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class t94 extends no6 {
+    public final /* synthetic */ u94 e;
 
-    public t94(int i, iwb iwbVar, Context context) {
-        super(context);
-        setOrientation(0);
-        setPadding(bm.M(i == 1 ? 11.0f : 32.0f), 0, bm.M(i == 1 ? 11.0f : 32.0f), bm.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = nwb.G6;
-        lxb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, k1f.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        ic6 ic6Var = new ic6(context, null);
-        this.b = ic6Var;
-        ic6Var.setTypeface(bm.o());
-        ic6Var.setTextSize(1, 14.0f);
-        lxb.X(ic6Var, i2, iwbVar);
-        int i3 = nwb.Xc;
-        lxb.G(ic6Var, i3, iwbVar);
-        linearLayout.addView(ic6Var, k1f.t(-1, -2, 7, 0, 0, 0, 3));
-        ic6 ic6Var2 = new ic6(context, null);
-        this.c = ic6Var2;
-        ic6Var2.setTextSize(1, 14.0f);
-        lxb.X(ic6Var2, nwb.z6, iwbVar);
-        lxb.G(ic6Var2, i3, iwbVar);
-        linearLayout.addView(ic6Var2, k1f.r(-1, -2, 7));
-        addView(linearLayout, k1f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t94(u94 u94Var) {
+        super((byte) 2);
+        this.e = u94Var;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    @Override // no6
+    public final v4 N0(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    @Override // no6
+    public final v4 O0(int i) {
+        u94 u94Var = this.e;
+        int i2 = i == 2 ? u94Var.k : u94Var.l;
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
+        }
+        return N0(i2);
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // no6
+    public final boolean S0(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        u94 u94Var = this.e;
+        View view = u94Var.i;
+        if (i == -1) {
+            WeakHashMap weakHashMap = qpc.a;
+            return view.performAccessibilityAction(i2, bundle);
+        }
+        if (i2 != 1) {
+            if (i2 == 2) {
+                if (u94Var.l != i) {
+                    return false;
+                }
+                u94Var.l = TLObject.FLAG_31;
+                u94Var.m(i, 8);
+                return true;
+            }
+            if (i2 != 64) {
+                if (i2 != 128) {
+                    return u94Var.k(i, i2);
+                }
+                if (u94Var.k != i) {
+                    return false;
+                }
+                u94Var.k = TLObject.FLAG_31;
+                view.invalidate();
+                u94Var.m(i, 65536);
+                return true;
+            }
+            AccessibilityManager accessibilityManager = u94Var.h;
+            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = u94Var.k) != i) {
+                if (i4 != Integer.MIN_VALUE) {
+                    u94Var.k = TLObject.FLAG_31;
+                    view.invalidate();
+                    u94Var.m(i4, 65536);
+                }
+                u94Var.k = i;
+                view.invalidate();
+                u94Var.m(i, 32768);
+                return true;
+            }
+        } else if ((view.isFocused() || view.requestFocus()) && (i3 = u94Var.l) != i) {
+            if (i3 != Integer.MIN_VALUE) {
+                u94Var.l = TLObject.FLAG_31;
+                u94Var.m(i3, 8);
+            }
+            u94Var.l = i;
+            u94Var.m(i, 8);
+            return true;
+        }
+        return false;
     }
 }

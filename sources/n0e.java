@@ -1,15 +1,10 @@
 // default package
 
-import java.io.IOException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class n0e {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            bqb.f(e);
-        }
-    }
+public interface n0e extends Future {
+    void c(Runnable runnable, Executor executor);
 }

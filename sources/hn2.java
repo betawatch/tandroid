@@ -4,8 +4,8 @@ import android.view.KeyEvent;
 import android.view.TextureView;
 import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class hn2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
@@ -31,14 +31,14 @@ public final /* synthetic */ class hn2 implements Runnable {
         switch (b) {
             case 0:
                 jn2 jn2Var = (jn2) ((in2) obj).b;
-                pgb pgbVar = jn2Var.n;
-                if (pgbVar != null) {
-                    if (pgbVar.k0 == i3 && pgbVar.l0 == i2 && pgbVar.Q == i) {
+                kgb kgbVar = jn2Var.n;
+                if (kgbVar != null) {
+                    if (kgbVar.k0 == i3 && kgbVar.l0 == i2 && kgbVar.Q == i) {
                         return;
                     }
-                    pgbVar.k0 = i3;
-                    pgbVar.l0 = i2;
-                    pgbVar.Q = i;
+                    kgbVar.k0 = i3;
+                    kgbVar.l0 = i2;
+                    kgbVar.Q = i;
                     TextureView textureView = jn2Var.e;
                     if (textureView != null) {
                         textureView.requestLayout();
@@ -48,18 +48,18 @@ public final /* synthetic */ class hn2 implements Runnable {
                 }
                 return;
             case 1:
-                ml7 ml7Var = (ml7) obj;
+                zk7 zk7Var = (zk7) obj;
                 SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLitePreparedStatement = ml7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement = zk7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindInteger(1, i3);
                         sQLitePreparedStatement.bindInteger(2, i2);
                         sQLitePreparedStatement.bindInteger(3, i);
                         sQLitePreparedStatement.step();
                     } catch (Exception e) {
-                        ml7Var.p(e, true);
+                        zk7Var.p(e, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -73,15 +73,15 @@ public final /* synthetic */ class hn2 implements Runnable {
                     throw th;
                 }
             case 2:
-                jq9 jq9Var = (jq9) obj;
-                KeyEvent.Callback J4 = jq9Var.J4(i3);
-                if (J4 instanceof oub) {
-                    jq9Var.w3.a0(i2, i, (oub) J4);
+                cq9 cq9Var = (cq9) obj;
+                KeyEvent.Callback J4 = cq9Var.J4(i3);
+                if (J4 instanceof kub) {
+                    cq9Var.w3.a0(i2, i, (kub) J4);
                     return;
                 }
                 return;
             default:
-                ((zp9) obj).b.F4(i3, i2, i);
+                ((sp9) obj).b.F4(i3, i2, i);
                 return;
         }
     }

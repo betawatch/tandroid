@@ -1,92 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.Display;
-import android.view.Gravity;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class l87 {
-    public final Context a;
-    public final y77 b;
-    public final boolean c;
-    public final int d;
-    public View e;
-    public boolean g;
-    public r87 h;
-    public i87 i;
-    public j87 j;
-    public int f = 8388611;
-    public final j87 k = new j87(this);
+public final class l87 implements v63 {
+    public static final ot2 b = new ot2(new m61(new y41((byte) 14), eq7.b), new m61(new y41((byte) 15), eq7.c));
+    public final ArrayList a = new ArrayList();
 
-    public l87(Context context, y77 y77Var, View view, boolean z, int i, int i2) {
-        this.a = context;
-        this.b = y77Var;
-        this.e = view;
-        this.c = z;
-        this.d = i;
-    }
-
-    public final i87 a() {
-        i87 i87Var = this.i;
-        if (i87Var == null) {
-            Context context = this.a;
-            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            Point point = new Point();
-            k87.a(defaultDisplay, point);
-            int min = Math.min(point.x, point.y);
-            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
-            Context context2 = this.a;
-            if (min >= dimensionPixelSize) {
-                i87Var = new qe1(context2, this.e, this.d, this.c);
+    @Override // v63
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            long j3 = ((w63) arrayList.get(i)).b;
+            long j4 = ((w63) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
             } else {
-                i87Var = new fza(context2, this.b, this.e, this.d, this.c);
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
             }
-            i87Var.l(this.b);
-            i87Var.r(this.k);
-            i87Var.n(this.e);
-            i87Var.h(this.h);
-            i87Var.o(this.g);
-            i87Var.p(this.f);
-            this.i = i87Var;
         }
-        return i87Var;
-    }
-
-    public final boolean b() {
-        i87 i87Var = this.i;
-        return i87Var != null && i87Var.a();
-    }
-
-    public void c() {
-        this.i = null;
-        j87 j87Var = this.j;
-        if (j87Var != null) {
-            j87Var.onDismiss();
+        if (j2 != -9223372036854775807L) {
+            return j2;
         }
+        return Long.MIN_VALUE;
     }
 
-    public final void d(int i, int i2, boolean z, boolean z2) {
-        i87 a = a();
-        a.s(z2);
-        if (z) {
-            int i3 = this.f;
-            View view = this.e;
-            WeakHashMap weakHashMap = aqc.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i -= this.e.getWidth();
+    @Override // v63
+    public final boolean b(w63 w63Var, long j) {
+        long j2 = w63Var.b;
+        g5f.f(j2 != -9223372036854775807L);
+        g5f.f(w63Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < w63Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((w63) arrayList.get(size)).b) {
+                arrayList.add(size + 1, w63Var);
+                return z;
             }
-            a.q(i);
-            a.t(i2);
-            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
-            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
         }
-        a.g();
+        arrayList.add(0, w63Var);
+        return z;
+    }
+
+    @Override // v63
+    public final bu5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((w63) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    w63 w63Var = (w63) arrayList.get(i);
+                    if (j >= w63Var.b && j < w63Var.d) {
+                        arrayList2.add(w63Var);
+                    }
+                    if (j < w63Var.b) {
+                        break;
+                    }
+                }
+                dh9 w = bu5.w(b, arrayList2);
+                yt5 p = bu5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((w63) w.get(i2)).a);
+                }
+                return p.f();
+            }
+        }
+        zt5 zt5Var = bu5.b;
+        return dh9.e;
+    }
+
+    @Override // v63
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // v63
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
+        }
+        if (j < ((w63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((w63) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((w63) arrayList.get(i)).b;
+            long j4 = ((w63) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
+                    break;
+                }
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
+            }
+        }
+        return j2;
+    }
+
+    @Override // v63
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            long j2 = ((w63) arrayList.get(i)).b;
+            if (j > j2 && j > ((w63) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
+        }
     }
 }

@@ -1,32 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qy9 implements vd, gz7 {
-    public final /* synthetic */ dz9 a;
+public final class qy9 extends rm0 {
+    public final RectF l0;
 
-    public /* synthetic */ qy9(dz9 dz9Var) {
-        this.a = dz9Var;
+    public qy9(ry9 ry9Var) {
+        super(ry9Var, ry9Var, ry9Var);
+        this.l0 = new RectF();
     }
 
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        yv5 g = sbdVar.a.g(647);
-        dz9 dz9Var = this.a;
-        dz9Var.R = g;
-        dz9Var.f.requestLayout();
-        return sbd.b;
-    }
-
-    @Override // vd
-    public final void m(de deVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
+    @Override // rm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.T.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
         }
-        this.a.dismiss();
-        dv7.e().k(dv7.w2, new Object[0]);
+        RectF rectF = this.l0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        e79.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

@@ -1,0 +1,48 @@
+// default package
+
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class an1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw1 b;
+
+    public /* synthetic */ an1(hw1 hw1Var, byte b) {
+        this.a = b;
+        this.b = hw1Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hw1 hw1Var = this.b;
+        switch (b) {
+            case 0:
+                hw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1Var.Wc();
+                break;
+            case 1:
+                hw1Var.hb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1Var.O7();
+                break;
+            case 2:
+                hw1Var.hb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1Var.O7();
+                break;
+            case 3:
+                hw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1Var.Wc();
+                break;
+            default:
+                hw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vu1 vu1Var = hw1Var.m1;
+                if (vu1Var != null) {
+                    vu1Var.invalidate();
+                    hw1Var.A0.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+}

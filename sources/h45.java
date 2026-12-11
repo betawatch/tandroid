@@ -5,47 +5,47 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class h45 implements h87 {
-    public final nh0 a;
-    public final im0 b;
-    public final iwb c;
+public final class h45 implements v77 {
+    public final oh0 a;
+    public final jm0 b;
+    public final ewb c;
     public final int d;
     public FrameLayout e;
     public View f;
-    public gua h;
+    public zta h;
     public boolean n;
 
-    public h45(nh0 nh0Var, im0 im0Var, iwb iwbVar, int i) {
-        this.a = nh0Var;
-        this.b = im0Var;
-        this.c = iwbVar;
+    public h45(oh0 oh0Var, jm0 jm0Var, ewb ewbVar, int i) {
+        this.a = oh0Var;
+        this.b = jm0Var;
+        this.c = ewbVar;
         this.d = i;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean a() {
         return false;
     }
 
-    @Override // h87
-    public final void b(gua guaVar, t7 t7Var) {
-        boolean z = guaVar != null;
+    @Override // v77
+    public final void b(zta ztaVar, t7 t7Var) {
+        boolean z = ztaVar != null;
         this.n = z;
         this.e.setVisibility(z ? 4 : 0);
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean c(t7 t7Var, RectF rectF) {
         int i = this.d;
         rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
         return true;
     }
 
-    public final boolean d(FrameLayout frameLayout, View view, gua guaVar, wz5 wz5Var) {
+    public final boolean d(FrameLayout frameLayout, View view, zta ztaVar, uz5 uz5Var) {
         FrameLayout frameLayout2;
-        if (guaVar == null || guaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(wz5Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+        if (ztaVar == null || ztaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(uz5Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
             return false;
         }
         if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
@@ -53,119 +53,129 @@ public final class h45 implements h87 {
         }
         this.e = frameLayout;
         this.f = view;
-        this.h = guaVar;
-        wz5Var.p = new ky0(guaVar, (byte) 2);
-        guaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) wz5Var.H);
+        this.h = ztaVar;
+        uz5Var.p = new ky0(ztaVar, (byte) 2);
+        ztaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) uz5Var.H);
         return true;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean e() {
         return true;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean f(t7 t7Var) {
         return false;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean g() {
         return true;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getButtonsGlassBackgroundColor() {
-        return this.b.Z1();
+        return this.b.b2();
     }
 
-    @Override // h87
-    public final im0 getButtonsGlassColorProvider() {
+    @Override // v77
+    public final jm0 getButtonsGlassColorProvider() {
         return this.b;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getMenuAnchorTint() {
         return 0;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getMenuDimAlpha() {
         return -1;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getMenuExtraBelow() {
         return 0;
     }
 
-    @Override // h87
-    public final im0 getMenuGlassColorProvider() {
+    @Override // v77
+    public final jm0 getMenuGlassColorProvider() {
         return this.b;
     }
 
-    @Override // h87
+    @Override // v77
     public final View getMenuHostView() {
         return this.e;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getMenuMaxHeight() {
         return 0;
     }
 
-    @Override // h87
-    public final iwb getMenuResourcesProvider() {
+    @Override // v77
+    public final ewb getMenuResourcesProvider() {
         return this.c;
     }
 
-    @Override // h87
+    @Override // v77
     public final int getMenuRise() {
-        return bm.M(8.0f);
+        return am.M(8.0f);
     }
 
-    @Override // h87
+    @Override // v77
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override // v77
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override // v77
     public final View getMenuView() {
         return this.f;
     }
 
-    @Override // h87
-    public final gua getOpenMenuOverlay() {
+    @Override // v77
+    public final zta getOpenMenuOverlay() {
         if (this.n) {
             return this.h;
         }
         return null;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean h() {
         return true;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean i() {
         return false;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean j(t7 t7Var) {
         return true;
     }
 
-    @Override // h87
-    public final qm0 k(gua guaVar) {
-        qm0 c = this.a.e.c(guaVar, null, false);
+    @Override // v77
+    public final rm0 k(zta ztaVar) {
+        rm0 c = this.a.e.c(ztaVar, null, false);
         c.q(this.b);
-        js8.r(c, bm.M(23.0f), 6.0f);
+        zr8.r(c, am.M(23.0f), 6.0f);
         return c;
     }
 
-    @Override // h87
+    @Override // v77
     public final boolean l() {
         return false;
     }
 
-    @Override // h87
+    @Override // v77
     public final void setMenuGlassFrostedProgress(float f) {
         t45 t45Var = this.a.f;
         if (t45Var != null) {

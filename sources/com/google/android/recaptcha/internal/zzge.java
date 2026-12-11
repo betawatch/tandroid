@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzge implements zzdw {
     private final zzfp zza;
@@ -17,12 +17,12 @@ public final class zzge implements zzdw {
     }
 
     @Override // com.google.android.recaptcha.internal.zzdw
-    public final Object zza(String str, RecaptchaAction recaptchaAction, long j, gz2 gz2Var) {
+    public final Object zza(String str, RecaptchaAction recaptchaAction, long j, dz2 dz2Var) {
         return new zzhg(new zzgc(this, j, str, recaptchaAction, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzdw
-    public final Object zzb(long j, gz2 gz2Var) {
+    public final Object zzb(long j, dz2 dz2Var) {
         return new zzhg(new zzgd(this, j, null));
     }
 }

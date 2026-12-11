@@ -1,6 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class f03 extends Error {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class f03 {
+    public final e03 a;
+    public long b;
+    public boolean c;
+    public final je2 d = new je2(this, (byte) 19);
+
+    public f03(e03 e03Var) {
+        this.a = e03Var;
+    }
+
+    public final void a(long j) {
+        if (this.c && this.b == j) {
+            return;
+        }
+        this.b = j;
+        if (j <= 0) {
+            b();
+            return;
+        }
+        this.c = true;
+        je2 je2Var = this.d;
+        am.r(je2Var);
+        am.g3(je2Var, 1000L);
+    }
+
+    public final void b() {
+        this.c = false;
+        am.r(this.d);
+    }
 }

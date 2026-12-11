@@ -1,43 +1,61 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jb7 extends vd2 {
-    public final /* synthetic */ is Nd;
+public final class jb7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jb7(is isVar, Context context, int i, j37 j37Var, iwb iwbVar) {
-        super(context, i, false, j37Var, iwbVar);
-        this.Nd = isVar;
+    public jb7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // vd2, android.view.View, wub
-    public final void invalidate() {
-        super.invalidate();
-        ((lb7) this.Nd.d).f.invalidate();
-    }
-
-    @Override // vd2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        lb7 lb7Var = (lb7) this.Nd.d;
-        int i5 = lb7.e0;
-        lb7Var.h(this);
-    }
-
-    @Override // vd2
-    public final void w3(pa7 pa7Var, ka7 ka7Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.w3(pa7Var, ka7Var, z, z2, z3, z4);
-        lb7 lb7Var = (lb7) this.Nd.d;
-        int i = lb7.e0;
-        lb7Var.h(this);
-    }
-
-    @Override // vd2, android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((lb7) this.Nd.d).f.invalidate();
+    public final CharSequence a(Context context, ewb ewbVar) {
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && am.p == this.d) {
+            if (this.b != jwb.w0(i, ewbVar)) {
+                Drawable drawable = this.c;
+                int w0 = jwb.w0(i, ewbVar);
+                this.b = w0;
+                drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        }
+        if (context == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+        this.d = am.p;
+        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+        this.c = mutate;
+        int w02 = jwb.w0(i, ewbVar);
+        this.b = w02;
+        mutate.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
+        int i2 = this.g;
+        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : am.M(i2);
+        int i3 = this.h;
+        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : am.M(i3);
+        int M = am.M(this.i);
+        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
+        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new vh3(am.M(2.0f)), 1, 2, 33);
+        this.a = spannableStringBuilder2;
+        return spannableStringBuilder2;
     }
 }

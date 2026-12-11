@@ -1,34 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ni4 extends io {
-    public final Paint s;
-    public final /* synthetic */ oi4 w;
+public final class ni4 extends yk5 {
+    public final lj r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ni4(oi4 oi4Var, Context context) {
-        super(context, false, true, true);
-        this.w = oi4Var;
-        this.s = new Paint(1);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        oi4 oi4Var = this.w;
-        int a = oi4Var.x.a(oi4Var.w, false);
-        setTextColor(a);
-        int r1 = nwb.r1(nwb.I.o() ? 0.2f : 0.1f, a);
-        Paint paint = this.s;
-        paint.setColor(r1);
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    public ni4(Context context, ewb ewbVar) {
+        super(context);
+        lj ljVar = new lj(context, true, true, true, (byte) 1);
+        this.r = ljVar;
+        ljVar.setGravity(jh6.a0 ? 3 : 5);
+        hxb.U(ljVar, jwb.L6, ewbVar);
+        ljVar.setTextSize(am.O(15.0f));
+        addView(ljVar, b1f.d(-1, 18.0f, (jh6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        n7f.b(ljVar, 0.04f, 1.2f);
     }
 }

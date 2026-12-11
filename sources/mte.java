@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mte implements sy7 {
-    public static final mte a = new mte();
-
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class mte {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = g06.a;
+            if (num == null || num.intValue() >= 19) {
+                th.addSuppressed(th2);
+                return;
+            }
+            Method method = wm8.a;
+            if (method != null) {
+                method.invoke(th, th2);
+            }
         }
-        throw null;
     }
 }

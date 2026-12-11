@@ -1,122 +1,53 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class use extends sic {
-    public final /* synthetic */ byte b;
+public final class use extends fte {
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ use(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public use(String str) {
+        this.a = str;
     }
 
-    @Override // sic
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        fte fteVar = (fte) obj;
+        int zza = fteVar.zza();
+        int c = fte.c((byte) 96);
+        if (c != zza) {
+            return c - fteVar.zza();
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        String str = ((use) fteVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
+        }
+        return str2.length() - str.length();
     }
 
-    @Override // sic
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        if (obj == null || use.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((use) obj).a);
     }
 
-    @Override // sic
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ite.g) {
-                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!ite.g) {
-                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(fte.c((byte) 96)), this.a});
     }
 
-    @Override // sic
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ite.g) {
-                    ite.d(obj, j, b);
-                    break;
-                } else {
-                    ite.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!ite.g) {
-                    ite.d(obj, j, b);
-                    break;
-                } else {
-                    ite.c(obj, j, b);
-                    break;
-                }
-        }
+    public final String toString() {
+        return j10.k(new StringBuilder("\""), this.a, "\"");
     }
 
-    @Override // sic
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // sic
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // sic
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!ite.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!ite.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return ite.k(obj, j);
+    @Override // fte
+    public final int zza() {
+        return fte.c((byte) 96);
     }
 }

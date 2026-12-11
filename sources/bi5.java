@@ -3,18 +3,18 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bi5 extends kbb {
+public final class bi5 extends gbb {
     public final /* synthetic */ byte L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bi5(Context context, View view, int i, iwb iwbVar, byte b) {
-        super(context, view, i, iwbVar);
+    public /* synthetic */ bi5(Context context, View view, int i, ewb ewbVar, byte b) {
+        super(context, view, i, ewbVar);
         this.L = b;
     }
 
-    @Override // kbb, android.view.ViewGroup, android.view.View
+    @Override // gbb, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         switch (this.L) {
             case 0:
@@ -31,7 +31,7 @@ public final class bi5 extends kbb {
         }
     }
 
-    @Override // kbb, android.view.View
+    @Override // gbb, android.view.View
     public final void setVisibility(int i) {
         switch (this.L) {
             case 2:

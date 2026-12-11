@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tt0 extends pa7 {
+public final class tt0 extends ca7 {
     public TL_iv.RichMessage u3;
     public final /* synthetic */ boolean v3;
     public final /* synthetic */ TLRPC.BotInlineResult w3;
@@ -17,7 +17,7 @@ public final class tt0 extends pa7 {
         this.w3 = botInlineResult;
     }
 
-    @Override // pa7
+    @Override // ca7
     public final TL_iv.RichMessage E0() {
         if (!this.v3) {
             return super.E0();
@@ -26,17 +26,17 @@ public final class tt0 extends pa7 {
         if (richMessage != null) {
             return richMessage;
         }
-        TL_iv.RichMessage n = s9d.n(s9d.w(this.K1, this.w3));
+        TL_iv.RichMessage n = j9d.n(j9d.w(this.K1, this.w3));
         this.u3 = n;
         return n;
     }
 
-    @Override // pa7
+    @Override // ca7
     public final boolean O3() {
         return false;
     }
 
-    @Override // pa7
+    @Override // ca7
     public final boolean P3() {
         return false;
     }

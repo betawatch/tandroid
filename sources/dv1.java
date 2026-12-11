@@ -1,68 +1,38 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dv1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv1 b;
+    public final /* synthetic */ rv1 b;
+    public final /* synthetic */ TLRPC.Chat c;
 
-    public /* synthetic */ dv1(uv1 uv1Var, byte b) {
+    public /* synthetic */ dv1(rv1 rv1Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = uv1Var;
+        this.b = rv1Var;
+        this.c = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        uv1 uv1Var = this.b;
+        TLRPC.Chat chat = this.c;
+        rv1 rv1Var = this.b;
         switch (b) {
             case 0:
-                kw1 kw1Var = uv1Var.a;
-                kw1Var.v5 = null;
-                kw1Var.w5 = null;
+                m41.b0(rv1Var.a).Q(R.raw.contact_check, 36, jh6.a0(null, null, 2131742313, chat.title)).k(true);
                 break;
             case 1:
-                kw1 kw1Var2 = uv1Var.a;
-                new ys8((e) kw1Var2, 8, true).show();
-                kw1Var2.getMessagesController().P3();
+                rv1Var.l(chat);
                 break;
             case 2:
-                kw1 kw1Var3 = uv1Var.a;
-                new ys8((e) kw1Var3, 8, true).show();
-                kw1Var3.getMessagesController().P3();
-                break;
-            case 3:
-                kw1 kw1Var4 = uv1Var.a;
-                new ys8((e) kw1Var4, 8, true).show();
-                kw1Var4.getMessagesController().P3();
-                break;
-            case 4:
-                uv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                break;
-            case 5:
-                kw1 kw1Var5 = uv1Var.a;
-                kw1Var5.v5 = null;
-                kw1Var5.w5 = null;
-                break;
-            case 6:
-                uv1Var.a.a0.n1();
-                break;
-            case 7:
-                uv1Var.a.a0.n1();
-                break;
-            case 8:
-                kw1 kw1Var6 = uv1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.U0 = true;
-                kw1Var6.presentFragment(themeActivity);
+                rv1Var.a(chat);
                 break;
             default:
-                kw1 kw1Var7 = uv1Var.a;
-                kw1Var7.showDialog(new ys8((e) kw1Var7, 39, false));
+                rv1Var.a.Ba(chat);
                 break;
         }
     }

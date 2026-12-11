@@ -1,59 +1,53 @@
 // default package
 
-import java.util.Map;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class oh9 extends ou5 {
-    public final transient gu5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public oh9(gu5 gu5Var, Object[] objArr, int i, int i2) {
-        this.d = gu5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+public abstract class oh9 {
+    public void a() {
     }
 
-    @Override // wt5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    public void c() {
     }
 
-    @Override // wt5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    public void d() {
     }
 
-    @Override // wt5
-    public final boolean m() {
-        return true;
+    public void e() {
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final lic iterator() {
-        return h().listIterator(0);
+    public void f() {
     }
 
-    @Override // ou5
-    public final cu5 r() {
-        return new nh9(this);
+    public void g() {
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(lz6[] lz6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

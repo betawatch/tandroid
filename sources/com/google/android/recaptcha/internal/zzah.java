@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzah extends lob implements tv4 {
+final class zzah extends hob implements rv4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -15,21 +15,21 @@ final class zzah extends lob implements tv4 {
     final /* synthetic */ zzhk zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zze = zzxnVar;
         this.zzf = zzajVar;
         this.zzg = zzhkVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzah(this.zze, this.zzf, this.zzg, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzah(this.zze, this.zzf, this.zzg, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzah) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
@@ -46,16 +46,16 @@ final class zzah extends lob implements tv4 {
         Iterator it2;
         zzhk zzhkVar;
         int i = this.zzd;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         if (i == 0) {
-            f7f.b(obj);
+            w6f.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,23 +66,23 @@ final class zzah extends lob implements tv4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                f7f.b(obj);
+                w6f.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
                 this.zzd = 2;
-                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != c03Var) {
+                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != zz2Var) {
                     it = it2;
                     zzk = zzxpVar;
                 }
-                return c03Var;
+                return zz2Var;
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            f7f.b(obj);
+            w6f.b(obj);
         }
         if (!it.hasNext()) {
-            return new dm9(whc.a);
+            return new vl9(mhc.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;
@@ -91,7 +91,7 @@ final class zzah extends lob implements tv4 {
         this.zzc = zzhkVar2;
         this.zzd = 1;
         obj = zzarVar.zzd(zzk, this);
-        if (obj != c03Var) {
+        if (obj != zz2Var) {
             zzxp zzxpVar2 = zzk;
             it2 = it;
             zzhkVar = zzhkVar2;
@@ -100,9 +100,9 @@ final class zzah extends lob implements tv4 {
             this.zzb = it2;
             this.zzc = null;
             this.zzd = 2;
-            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != c03Var) {
+            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != zz2Var) {
             }
         }
-        return c03Var;
+        return zz2Var;
     }
 }

@@ -1,72 +1,55 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class doa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ de[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public final class doa extends g39 {
+    public final /* synthetic */ era y;
 
-    public /* synthetic */ doa(de[] deVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = deVarArr;
-        this.c = i;
-        this.d = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public doa(era eraVar, Context context, beb bebVar, coa coaVar, ewb ewbVar) {
+        super(context, bebVar, coaVar, ewbVar);
+        this.y = eraVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        de[] deVarArr = this.b;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ina
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
+    @Override // g39
+    public final void c() {
+        hoa hoaVar;
+        int measuredWidth = getMeasuredWidth();
+        int visualHeight = (int) getVisualHeight();
+        Rect rect = this.w;
+        rect.set(0, 0, measuredWidth, visualHeight);
+        setClipBounds(rect);
+        invalidate();
+        era eraVar = this.y;
+        ypa[] ypaVarArr = eraVar.n0;
+        if (ypaVarArr != null) {
+            for (ypa ypaVar : ypaVarArr) {
+                if (ypaVar != null && (hoaVar = ypaVar.h) != null) {
+                    int paddingTop = hoaVar.getPaddingTop();
+                    hoa hoaVar2 = ypaVar.h;
+                    int paddingLeft = hoaVar2.getPaddingLeft();
+                    int V = eraVar.V(ypaVar.F);
+                    int paddingRight = ypaVar.h.getPaddingRight();
+                    hoa hoaVar3 = ypaVar.h;
+                    int U = eraVar.U(eraVar.w0());
+                    hoaVar3.j3 = U;
+                    hoaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                    int paddingTop2 = paddingTop - ypaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        am.K(ypaVar.h, new gna(ypaVar, paddingTop2, (byte) 2));
+                    }
                 }
-                break;
-            default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    final byte b3 = 1;
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ina
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
+                if (ypaVar != null && ypaVar.s != null) {
+                    eraVar.N1(ypaVar);
                 }
-                break;
+            }
+        }
+        dm3 dm3Var = eraVar.S0;
+        if (dm3Var != null) {
+            dm3Var.setTranslationY(eraVar.Q1);
         }
     }
 }

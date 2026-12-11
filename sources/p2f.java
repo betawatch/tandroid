@@ -1,75 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.widget.ProgressBar;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p2f extends yfe {
-    private static final p2f zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private hze zzg;
-    private tze zzh;
-
-    static {
-        p2f p2fVar = new p2f();
-        zzb = p2fVar;
-        yfe.k(p2f.class, p2fVar);
+public abstract class p2f {
+    public static ContextThemeWrapper a(Context context, boolean z) {
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
+        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
     }
 
-    public static /* synthetic */ void n(p2f p2fVar, ave aveVar) {
-        p2fVar.zzf = aveVar;
-        p2fVar.zze = 2;
+    public static int b(Context context) {
+        return vo2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
     }
 
-    public static /* synthetic */ void o(p2f p2fVar, awe aweVar) {
-        p2fVar.zzf = aweVar;
-        p2fVar.zze = 3;
-    }
-
-    public static /* synthetic */ void p(p2f p2fVar, qxe qxeVar) {
-        qxeVar.getClass();
-        p2fVar.zzf = qxeVar;
-        p2fVar.zze = 7;
-    }
-
-    public static /* synthetic */ void q(p2f p2fVar, hze hzeVar) {
-        hzeVar.getClass();
-        p2fVar.zzg = hzeVar;
-        p2fVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void r(p2f p2fVar, v3f v3fVar) {
-        p2fVar.zzf = v3fVar;
-        p2fVar.zze = 8;
-    }
-
-    public static /* synthetic */ void s(p2f p2fVar, k4f k4fVar) {
-        p2fVar.zzf = k4fVar;
-        p2fVar.zze = 4;
-    }
-
-    public static h2f t() {
-        return (h2f) zzb.f();
-    }
-
-    @Override // yfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static float c(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
+            return typedValue.getFloat();
         }
-        if (i2 == 2) {
-            return new qoe(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", ave.class, awe.class, k4f.class, rye.class, "zzh", qxe.class, v3f.class});
+        return 0.5f;
+    }
+
+    public static Drawable d(Context context, int i) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
+        Drawable a = b0e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        if (h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
-        if (i2 == 3) {
-            return new p2f();
+        obtainStyledAttributes.recycle();
+        return a;
+    }
+
+    public static int e(Context context) {
+        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
+    }
+
+    public static int f(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(i, typedValue, true);
+        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
+    }
+
+    public static int g(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return typedValue.resourceId;
         }
-        if (i2 == 4) {
-            return new h2f(zzb);
+        return 0;
+    }
+
+    public static boolean h(Context context) {
+        TypedValue typedValue = new TypedValue();
+        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
+    }
+
+    public static void i(Context context, ProgressBar progressBar) {
+        if (progressBar.isIndeterminate()) {
+            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

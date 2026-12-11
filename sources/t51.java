@@ -7,23 +7,23 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class t51 extends EditTextBoldCursor {
-    public final fm N1;
+    public final em N1;
     public int O1;
     public final ho P1;
-    public final /* synthetic */ iwb Q1;
+    public final /* synthetic */ ewb Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t51(Activity activity, iwb iwbVar) {
+    public t51(Activity activity, ewb ewbVar) {
         super(activity);
-        this.Q1 = iwbVar;
-        this.N1 = new fm(this);
+        this.Q1 = ewbVar;
+        this.N1 = new em(this);
         ho hoVar = new ho(false, true, true);
         this.P1 = hoVar;
-        hoVar.n(0.2f, 160L, t63.h);
-        hoVar.w(bm.M(15.33f));
+        hoVar.n(0.2f, 160L, r63.h);
+        hoVar.w(am.M(15.33f));
         hoVar.setCallback(this);
         hoVar.b = 5;
     }
@@ -31,7 +31,7 @@ public final class t51 extends EditTextBoldCursor {
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        int a = this.N1.a(nwb.w0(this.O1 < 0 ? nwb.p7 : nwb.P5, this.Q1), false);
+        int a = this.N1.a(jwb.w0(this.O1 < 0 ? jwb.p7 : jwb.P5, this.Q1), false);
         ho hoVar = this.P1;
         hoVar.u(a);
         hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
@@ -40,10 +40,10 @@ public final class t51 extends EditTextBoldCursor {
 
     @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(36.0f), TLObject.FLAG_30));
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, ow3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, mw3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
         ho hoVar = this.P1;

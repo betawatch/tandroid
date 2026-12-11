@@ -1,37 +1,51 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gvf extends oqf {
-    public final transient wvf h;
-    public final transient pvf n;
+public final class gvf extends wsf {
+    public static final gvf r = new gvf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public gvf(wvf wvfVar, pvf pvfVar) {
-        super((byte) 2);
-        this.h = wvfVar;
-        this.n = pvfVar;
+    public gvf(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        fhf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // wmd
+    @Override // wsf, pmd
     public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
+    @Override // pmd
+    public final int i() {
+        return this.n;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // pmd
+    public final int j() {
+        return 0;
+    }
+
+    @Override // pmd
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        this.h.getClass();
-        return 1;
+        return this.n;
     }
 }

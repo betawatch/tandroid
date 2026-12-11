@@ -1,38 +1,57 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class rba extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tba b;
+public final class rba extends yaa {
+    public final /* synthetic */ ukb O;
+    public final /* synthetic */ xba P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rba(tba tbaVar, Context context, byte b) {
+    public rba(xba xbaVar, ukb ukbVar, Context context) {
         super(context);
-        this.a = b;
-        this.b = tbaVar;
+        this.P = xbaVar;
+        this.O = ukbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new waa(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, vo2.o(-16777216, ru7.p2)});
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        tba tbaVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(tbaVar.d.e), TLObject.FLAG_30));
-                break;
-            default:
-                xba xbaVar = tbaVar.d;
-                int i3 = xbaVar.y.J;
-                if (i3 >= xbaVar.r.getPaddingTop() && !xbaVar.S) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
-                break;
+    @Override // yaa
+    public final void b(int i) {
+        qkb qkbVar;
+        xba xbaVar = this.P;
+        sba sbaVar = xbaVar.F;
+        if (xbaVar.x) {
+            return;
+        }
+        if (sbaVar.getCurrentItem() != i) {
+            try {
+                sbaVar.x(i, false);
+            } catch (Throwable th) {
+                lf4.g(th, true);
+                sbaVar.getAdapter().g();
+                sbaVar.x(i, false);
+            }
+        }
+        ukb ukbVar = this.O;
+        if (ukbVar.O0 == null || (qkbVar = ukbVar.u0) == null) {
+            return;
+        }
+        if (i < 10) {
+            qkbVar.h(false);
+        } else if (i >= this.F.size() - 10) {
+            ukbVar.u0.h(true);
         }
     }
 }

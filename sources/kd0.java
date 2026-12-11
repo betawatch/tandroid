@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kd0 implements vv2 {
+public final /* synthetic */ class kd0 implements tv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class kd0 implements vv2 {
         this.c = obj2;
     }
 
-    @Override // vv2
+    @Override // tv2
     public final void accept(Object obj) {
         boolean z;
         byte b = this.a;
@@ -41,33 +41,33 @@ public final /* synthetic */ class kd0 implements vv2 {
                 }
                 break;
             case 1:
-                glc glcVar = (glc) obj2;
-                if (((pj0) obj3).a == 0) {
-                    bm.f3(new ro0(glcVar, b2));
+                xkc xkcVar = (xkc) obj2;
+                if (((qj0) obj3).a == 0) {
+                    am.f3(new so0(xkcVar, b2));
                     break;
                 }
                 break;
             case 2:
-                bp0 bp0Var = (bp0) obj2;
-                if (((pj0) obj3).a == 0) {
-                    bm.f3(new bz(bp0Var, (byte) 19));
+                cp0 cp0Var = (cp0) obj2;
+                if (((qj0) obj3).a == 0) {
+                    am.f3(new tz(cp0Var, (byte) 18));
                     break;
                 }
                 break;
             case 3:
-                ((kjb) obj3).p0((ue8) obj2, (Integer) obj);
+                ((fjb) obj3).p0((le8) obj2, (Integer) obj);
                 break;
             case 4:
-                kz4 kz4Var = (kz4) obj2;
-                int i = ((pj0) obj3).a;
+                iz4 iz4Var = (iz4) obj2;
+                int i = ((qj0) obj3).a;
                 z = i == 0;
-                bm.f3(new ox6((Object) kz4Var, z, (Object) (z ? null : lj0.i(i)), (byte) 27));
+                am.f3(new jx6((Object) iz4Var, z, (Object) (z ? null : mj0.i(i)), (byte) 26));
                 break;
             default:
-                pg2 pg2Var = (pg2) obj2;
-                int i2 = ((pj0) obj3).a;
+                og2 og2Var = (og2) obj2;
+                int i2 = ((qj0) obj3).a;
                 z = i2 == 0;
-                bm.f3(new ox6((Object) pg2Var, z, (Object) (z ? null : lj0.i(i2)), (byte) 28));
+                am.f3(new jx6((Object) og2Var, z, (Object) (z ? null : mj0.i(i2)), (byte) 27));
                 break;
         }
     }

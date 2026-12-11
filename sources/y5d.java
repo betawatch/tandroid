@@ -1,91 +1,16 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class y5d extends z5d {
+    public final /* synthetic */ su d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y5d implements Runnable {
-    public final /* synthetic */ xi7 a;
-    public final /* synthetic */ TLRPC.User[] b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ ConnectionsManager f;
-    public final /* synthetic */ x62 h;
-    public final /* synthetic */ String n;
-
-    public /* synthetic */ y5d(xi7 xi7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, x62 x62Var, String str) {
-        this.a = xi7Var;
-        this.b = userArr;
-        this.c = d;
-        this.d = d2;
-        this.e = iArr;
-        this.f = connectionsManager;
-        this.h = x62Var;
-        this.n = str;
+    public y5d(su suVar) {
+        this.d = suVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
-        tL_messages_getInlineBotResults.query = "";
-        tL_messages_getInlineBotResults.offset = "";
-        tL_messages_getInlineBotResults.flags |= 1;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
-        final double d = this.c;
-        tL_inputGeoPoint.lat = d;
-        final double d2 = this.d;
-        tL_inputGeoPoint._long = d2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        final int[] iArr = this.e;
-        final x62 x62Var = this.h;
-        final String str = this.n;
-        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() { // from class: x5d
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final int[] iArr2 = iArr;
-                final x62 x62Var2 = x62Var;
-                final double d3 = d;
-                final double d4 = d2;
-                final String str2 = str;
-                bm.f3(new Runnable() { // from class: w5d
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        iArr2[0] = 0;
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
-                        x62 x62Var3 = x62Var2;
-                        if (z) {
-                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
-                            if (!messages_botresults.results.isEmpty()) {
-                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
-                                String str3 = botInlineResult.title;
-                                try {
-                                    float parseFloat = Float.parseFloat(botInlineResult.description);
-                                    a6d a6dVar = new a6d();
-                                    a6dVar.a = d3;
-                                    a6dVar.b = d4;
-                                    a6dVar.c = str3;
-                                    a6dVar.d = parseFloat;
-                                    b6d.a = str2;
-                                    b6d.b = a6dVar;
-                                    x62Var3.a(a6dVar);
-                                    return;
-                                } catch (Exception unused) {
-                                    x62Var3.a(null);
-                                    return;
-                                }
-                            }
-                        }
-                        x62Var3.a(null);
-                    }
-                });
-            }
-        });
+    public final void a() {
+        invalidateSelf();
+        this.d.P.setContentDescription(jh6.M0(2131750541, null));
     }
 }

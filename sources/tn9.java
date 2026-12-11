@@ -1,39 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tn9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yn9 b;
+import android.view.View;
 
-    public /* synthetic */ tn9(yn9 yn9Var, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tn9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vy0 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ tn9(vy0 vy0Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = yn9Var;
+        this.b = vy0Var;
+        this.c = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        yn9 yn9Var = this.b;
+        Runnable runnable = this.c;
+        vy0 vy0Var = this.b;
         switch (b) {
             case 0:
-                xq9 xq9Var = yn9Var.M2;
-                if (xq9Var != null && yn9Var.g2 != null) {
-                    yn9Var.N2 = true;
-                    xq9Var.b().a.n(false);
-                    try {
-                        yn9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((ip9) yn9Var.g2).a(yn9Var, yn9Var.M2, true);
-                    break;
-                }
+                vy0Var.dismiss();
+                runnable.run();
                 break;
             case 1:
-                yn9Var.L();
+                vy0Var.dismiss();
+                runnable.run();
                 break;
             default:
-                yn9Var.Q();
+                vy0Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
         }
     }

@@ -1,202 +1,237 @@
 // default package
 
-import java.io.EOFException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Random;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ve3 implements ez7 {
-    public final dz7 a;
-    public final long b;
-    public final long c;
-    public final ilb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
+public final class ve3 {
+    public static final t50 h = new t50((byte) 2);
+    public static final Random i = new Random();
+    public cz6 d;
+    public String f;
+    public final i0c a = new i0c();
+    public final g0c b = new g0c();
+    public final HashMap c = new HashMap();
+    public j0c e = j0c.a;
+    public long g = -1;
 
-    public ve3(ilb ilbVar, long j, long j2, long j3, long j4, boolean z) {
-        p5f.f(j >= 0 && j2 > j);
-        this.d = ilbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 == j2 - j || z) {
-            this.f = j4;
-            this.e = (byte) 4;
-        } else {
-            this.e = (byte) 0;
+    public final void a(ue3 ue3Var) {
+        long j = ue3Var.c;
+        if (j != -1 && ue3Var.e) {
+            this.g = j;
         }
-        this.a = new dz7();
+        this.f = null;
     }
 
-    @Override // ez7
-    public final w6a C() {
-        if (this.f != 0) {
-            return new ue3(this);
+    public final synchronized void b(nk nkVar) {
+        cz6 cz6Var;
+        String str = this.f;
+        if (str != null) {
+            ue3 ue3Var = (ue3) this.c.get(str);
+            ue3Var.getClass();
+            a(ue3Var);
         }
-        return null;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            ue3 ue3Var2 = (ue3) it.next();
+            it.remove();
+            if (ue3Var2.e && (cz6Var = this.d) != null) {
+                cz6Var.p(nkVar, ue3Var2.a);
+            }
+        }
     }
 
-    @Override // ez7
-    public final void f0(long j) {
-        this.n = wkc.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
-    /* JADX WARN: Type inference failed for: r14v0 */
-    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    @Override // ez7
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0048, code lost:
+    
+        if (r12 == (-1)) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x009d A[ADDED_TO_REGION, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long o(md3 md3Var) {
+    public final ue3 c(int i2, b57 b57Var) {
         long j;
-        dz7 dz7Var;
-        ?? r14;
         long j2;
         long j3;
-        dz7 dz7Var2;
-        long j4;
-        long j5;
-        byte b = this.e;
-        long j6 = this.c;
-        dz7 dz7Var3 = this.a;
-        if (b == 0) {
-            j = 0;
-            dz7Var = dz7Var3;
-            long j7 = md3Var.d;
-            this.h = j7;
-            this.e = (byte) 1;
-            long j8 = j6 - 65307;
-            if (j8 > j7) {
-                return j8;
-            }
-            r14 = 0;
-        } else if (b != 1) {
-            if (b == 2) {
-                long j9 = this.r;
-                long j10 = this.s;
-                if (j9 == j10) {
-                    dz7Var2 = dz7Var3;
-                    j5 = -1;
-                    j4 = -1;
-                } else {
-                    long j11 = md3Var.d;
-                    if (dz7Var3.b(md3Var, j10)) {
-                        dz7Var3.a(md3Var, false);
-                        md3Var.f = 0;
-                        long j12 = this.n;
-                        long j13 = dz7Var3.b;
-                        long j14 = j12 - j13;
-                        j3 = 2;
-                        int i = dz7Var3.d + dz7Var3.e;
-                        if (0 > j14 || j14 >= 72000) {
-                            if (j14 < 0) {
-                                this.s = j11;
-                                this.x = j13;
-                            } else {
-                                this.r = md3Var.d + i;
-                                this.w = j13;
-                            }
-                            long j15 = this.s;
-                            long j16 = this.r;
-                            if (j15 - j16 < 100000) {
-                                this.s = j16;
-                                dz7Var2 = dz7Var3;
-                                j4 = -1;
-                                j5 = j16;
-                            } else {
-                                dz7Var2 = dz7Var3;
-                                j4 = -1;
-                                j5 = wkc.j((((j15 - j16) * j14) / (this.x - this.w)) + (md3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
-                            }
-                        } else {
-                            dz7Var2 = dz7Var3;
-                            j5 = -1;
-                            j4 = -1;
-                        }
-                        if (j5 == j4) {
-                            return j5;
-                        }
-                        this.e = (byte) 3;
-                    } else {
-                        j5 = this.r;
-                        if (j5 == j11) {
-                            hu3.d("No ogg page can be found.");
-                            return 0L;
-                        }
-                        dz7Var2 = dz7Var3;
-                        j4 = -1;
-                    }
+        HashMap hashMap = this.c;
+        ue3 ue3Var = null;
+        long j4 = Long.MAX_VALUE;
+        for (ue3 ue3Var2 : hashMap.values()) {
+            long j5 = ue3Var2.c;
+            b57 b57Var2 = ue3Var2.d;
+            if (j5 == -1 && i2 == ue3Var2.b && b57Var != null) {
+                long j6 = b57Var.d;
+                ve3 ve3Var = ue3Var2.g;
+                j = -1;
+                ue3 ue3Var3 = (ue3) ve3Var.c.get(ve3Var.f);
+                if (ue3Var3 != null) {
+                    j3 = ue3Var3.c;
                 }
-                j3 = 2;
-                if (j5 == j4) {
+                j3 = ve3Var.g + 1;
+                if (j6 >= j3) {
+                    ue3Var2.c = j6;
                 }
             } else {
-                if (b != 3) {
-                    if (b == 4) {
-                        return -1L;
+                j = -1;
+            }
+            if (b57Var != null) {
+                long j7 = b57Var.d;
+                if (j7 != j) {
+                    if (b57Var2 == null) {
+                        if (!b57Var.c() && j7 == ue3Var2.c) {
+                            j2 = ue3Var2.c;
+                            if (j2 == j || j2 < j4) {
+                                ue3Var = ue3Var2;
+                                j4 = j2;
+                            } else if (j2 == j4) {
+                                String str = nkc.a;
+                                if (ue3Var.d != null && b57Var2 != null) {
+                                    ue3Var = ue3Var2;
+                                }
+                            }
+                        }
+                    } else if (j7 == b57Var2.d && b57Var.b == b57Var2.b && b57Var.c == b57Var2.c) {
+                        j2 = ue3Var2.c;
+                        if (j2 == j) {
+                        }
+                        ue3Var = ue3Var2;
+                        j4 = j2;
                     }
-                    bqb.b();
-                    return 0L;
                 }
-                dz7Var2 = dz7Var3;
-                j4 = -1;
-                j3 = 2;
             }
-            dz7 dz7Var4 = dz7Var2;
-            long j17 = j4;
-            while (true) {
-                dz7Var4.b(md3Var, j17);
-                dz7Var4.a(md3Var, false);
-                if (dz7Var4.b > this.n) {
-                    md3Var.f = 0;
-                    this.e = (byte) 4;
-                    return -(this.w + j3);
+            if (i2 == ue3Var2.b) {
+                j2 = ue3Var2.c;
+                if (j2 == j) {
                 }
-                md3Var.l(dz7Var4.d + dz7Var4.e, false);
-                this.r = md3Var.d;
-                this.w = dz7Var4.b;
-                j17 = -1;
-            }
-        } else {
-            j = 0;
-            dz7Var = dz7Var3;
-            r14 = 0;
-        }
-        dz7Var.a = r14;
-        dz7Var.b = j;
-        dz7Var.c = r14;
-        dz7Var.d = r14;
-        dz7Var.e = r14;
-        if (!dz7Var.b(md3Var, -1L)) {
-            throw new EOFException();
-        }
-        dz7Var.a(md3Var, r14);
-        md3Var.l(dz7Var.d + dz7Var.e, r14);
-        while (true) {
-            j2 = dz7Var.b;
-            if ((dz7Var.a & 4) == 4 || !dz7Var.b(md3Var, -1L) || md3Var.d >= j6 || !dz7Var.a(md3Var, true)) {
-                break;
-            }
-            try {
-                md3Var.l(dz7Var.d + dz7Var.e, false);
-            } catch (EOFException unused) {
+                ue3Var = ue3Var2;
+                j4 = j2;
             }
         }
-        this.f = j2;
-        this.e = (byte) 4;
-        return this.h;
+        if (ue3Var != null) {
+            return ue3Var;
+        }
+        String str2 = (String) h.get();
+        ue3 ue3Var4 = new ue3(this, str2, i2, b57Var);
+        hashMap.put(str2, ue3Var4);
+        return ue3Var4;
+    }
+
+    public final synchronized String d(j0c j0cVar, b57 b57Var) {
+        return c(j0cVar.g(b57Var.a, this.b).c, b57Var).a;
+    }
+
+    public final void e(nk nkVar) {
+        b57 b57Var;
+        j0c j0cVar = nkVar.b;
+        int i2 = nkVar.c;
+        b57 b57Var2 = nkVar.d;
+        boolean p = j0cVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                ue3 ue3Var = (ue3) hashMap.get(str);
+                ue3Var.getClass();
+                a(ue3Var);
+                return;
+            }
+            return;
+        }
+        ue3 ue3Var2 = (ue3) hashMap.get(str);
+        this.f = c(i2, b57Var2).a;
+        f(nkVar);
+        if (b57Var2 != null) {
+            long j = b57Var2.d;
+            if (b57Var2.c()) {
+                if (ue3Var2 != null && ue3Var2.c == j && (b57Var = ue3Var2.d) != null && b57Var.b == b57Var2.b && b57Var.c == b57Var2.c) {
+                    return;
+                }
+                c(i2, new b57(j, b57Var2.a));
+                this.d.getClass();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x002c, code lost:
+    
+        if (r4 == (-1)) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void f(nk nkVar) {
+        long j;
+        this.d.getClass();
+        if (nkVar.b.p()) {
+            return;
+        }
+        b57 b57Var = nkVar.d;
+        if (b57Var != null) {
+            long j2 = b57Var.d;
+            if (j2 != -1) {
+                ue3 ue3Var = (ue3) this.c.get(this.f);
+                if (ue3Var != null) {
+                    j = ue3Var.c;
+                }
+                j = this.g + 1;
+                if (j2 < j) {
+                    return;
+                }
+            }
+            ue3 ue3Var2 = (ue3) this.c.get(this.f);
+            if (ue3Var2 != null && ue3Var2.c == -1 && ue3Var2.b != nkVar.c) {
+                return;
+            }
+        }
+        ue3 c = c(nkVar.c, nkVar.d);
+        if (this.f == null) {
+            this.f = c.a;
+        }
+        b57 b57Var2 = nkVar.d;
+        if (b57Var2 != null && b57Var2.c()) {
+            b57 b57Var3 = nkVar.d;
+            ue3 c2 = c(nkVar.c, new b57(b57Var3.a, b57Var3.d, b57Var3.b));
+            if (!c2.e) {
+                c2.e = true;
+                nkVar.b.g(nkVar.d.a, this.b);
+                this.b.d(nkVar.d.b);
+                String str = nkc.a;
+                this.d.getClass();
+            }
+        }
+        if (!c.e) {
+            c.e = true;
+            this.d.getClass();
+        }
+        if (c.a.equals(this.f) && !c.f) {
+            c.f = true;
+            this.d.o(nkVar, c.a);
+        }
+    }
+
+    public final synchronized void g(nk nkVar, int i2) {
+        this.d.getClass();
+        boolean z = i2 == 0;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            ue3 ue3Var = (ue3) it.next();
+            if (ue3Var.a(nkVar)) {
+                it.remove();
+                boolean equals = ue3Var.a.equals(this.f);
+                if (equals) {
+                    a(ue3Var);
+                }
+                if (ue3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = ue3Var.f;
+                    }
+                    this.d.p(nkVar, ue3Var.a);
+                }
+            }
+        }
+        e(nkVar);
     }
 }

@@ -1,17 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cwe {
-    public final x6f a;
-    public final eve b;
-    public final que c;
-    public final d2f d;
+public abstract class cwe {
+    public final /* synthetic */ byte a = 1;
 
-    public /* synthetic */ cwe(t7d t7dVar) {
-        this.a = (x6f) t7dVar.a;
-        this.b = (eve) t7dVar.b;
-        this.c = (que) t7dVar.c;
-        this.d = (d2f) t7dVar.d;
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
     }
 }

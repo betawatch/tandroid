@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class bo2 {
     public static final bo2 h = new bo2(1, 2, 3, null, -1, -1);
@@ -21,7 +21,7 @@ public final class bo2 {
     public int g;
 
     static {
-        String str = wkc.a;
+        String str = nkc.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,15 +40,15 @@ public final class bo2 {
     }
 
     public static String a(int i2) {
-        return i2 != -1 ? i2 != 1 ? i2 != 2 ? op9.k(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
+        return i2 != -1 ? i2 != 1 ? i2 != 2 ? gp9.k(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
     }
 
     public static String b(int i2) {
-        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? op9.k(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
+        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? gp9.k(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
     }
 
     public static String c(int i2) {
-        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? op9.k(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
+        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? gp9.k(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
     }
 
     public static boolean e(bo2 bo2Var) {
@@ -142,9 +142,9 @@ public final class bo2 {
         sb.append(this.d != null);
         sb.append(", ");
         int i2 = this.e;
-        sb.append(i2 != -1 ? nq1.p(i2, "bit Luma") : "NA");
+        sb.append(i2 != -1 ? kq1.p(i2, "bit Luma") : "NA");
         sb.append(", ");
         int i3 = this.f;
-        return k10.k(sb, i3 != -1 ? nq1.p(i3, "bit Chroma") : "NA", ")");
+        return j10.k(sb, i3 != -1 ? kq1.p(i3, "bit Chroma") : "NA", ")");
     }
 }

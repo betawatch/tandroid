@@ -1,49 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nd8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eib b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class nd8 implements mc9 {
-    public final /* synthetic */ ie8 a;
-
-    public nd8(ie8 ie8Var) {
-        this.a = ie8Var;
+    public /* synthetic */ nd8(eib eibVar, byte b) {
+        this.a = b;
+        this.b = eibVar;
     }
 
-    @Override // mc9
-    public final void m(View view, bd9 bd9Var, boolean z, boolean z2) {
-        sj7 sj7Var = new sj7(this, bd9Var, view, (byte) 29);
-        if (z) {
-            sj7Var.run();
-        } else {
-            this.a.X(sj7Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eib eibVar = this.b;
+        switch (b) {
+            case 0:
+                eibVar.dismiss();
+                break;
+            case 1:
+                eibVar.dismiss();
+                break;
+            default:
+                eibVar.onBackPressed();
+                break;
         }
-    }
-
-    @Override // mc9
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // mc9
-    public final boolean o() {
-        ((qkb) this.a.q1).b(false);
-        return false;
-    }
-
-    @Override // mc9
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // mc9
-    public final void s() {
-    }
-
-    @Override // mc9
-    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

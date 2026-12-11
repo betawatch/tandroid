@@ -1,110 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class uq7 extends vy0 {
-    public final ts1 h1;
-    public final ArrayList i1;
-    public boolean j1;
-    public FrameLayout k1;
-    public Integer l1;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class uq7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ uq7[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq7(Context context, iwb iwbVar, View... viewArr) {
-        super(1, iwbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        sq7 sq7Var = new sq7(this, context);
-        this.b = sq7Var;
-        ts1 ts1Var = new ts1((byte) 3, context, this);
-        this.h1 = ts1Var;
-        int i = this.s0;
-        ts1Var.setPadding(i, 0, i, bm.n);
-        sq7Var.addView(ts1Var, k1f.e(-1, -1, dv7.D1));
+    /* JADX INFO: Fake field, exist only in values array */
+    uq7 EF0;
+
+    static {
+        uq7 uq7Var = new uq7("MOBILE", 0);
+        uq7 uq7Var2 = new uq7("WIFI", 1);
+        uq7 uq7Var3 = new uq7("MOBILE_MMS", 2);
+        uq7 uq7Var4 = new uq7("MOBILE_SUPL", 3);
+        uq7 uq7Var5 = new uq7("MOBILE_DUN", 4);
+        uq7 uq7Var6 = new uq7("MOBILE_HIPRI", 5);
+        uq7 uq7Var7 = new uq7("WIMAX", 6);
+        uq7 uq7Var8 = new uq7("BLUETOOTH", 7);
+        uq7 uq7Var9 = new uq7("DUMMY", 8);
+        uq7 uq7Var10 = new uq7("ETHERNET", 9);
+        uq7 uq7Var11 = new uq7("MOBILE_FOTA", 10);
+        uq7 uq7Var12 = new uq7("MOBILE_IMS", 11);
+        uq7 uq7Var13 = new uq7("MOBILE_CBS", 12);
+        uq7 uq7Var14 = new uq7("WIFI_P2P", 13);
+        uq7 uq7Var15 = new uq7("MOBILE_IA", 14);
+        uq7 uq7Var16 = new uq7("MOBILE_EMERGENCY", 15);
+        uq7 uq7Var17 = new uq7("PROXY", 16);
+        uq7 uq7Var18 = new uq7("VPN", 17);
+        uq7 uq7Var19 = new uq7("NONE", 18);
+        b = new uq7[]{uq7Var, uq7Var2, uq7Var3, uq7Var4, uq7Var5, uq7Var6, uq7Var7, uq7Var8, uq7Var9, uq7Var10, uq7Var11, uq7Var12, uq7Var13, uq7Var14, uq7Var15, uq7Var16, uq7Var17, uq7Var18, uq7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, uq7Var);
+        sparseArray.put(1, uq7Var2);
+        sparseArray.put(2, uq7Var3);
+        sparseArray.put(3, uq7Var4);
+        sparseArray.put(4, uq7Var5);
+        sparseArray.put(5, uq7Var6);
+        sparseArray.put(6, uq7Var7);
+        sparseArray.put(7, uq7Var8);
+        sparseArray.put(8, uq7Var9);
+        sparseArray.put(9, uq7Var10);
+        sparseArray.put(10, uq7Var11);
+        sparseArray.put(11, uq7Var12);
+        sparseArray.put(12, uq7Var13);
+        sparseArray.put(13, uq7Var14);
+        sparseArray.put(14, uq7Var15);
+        sparseArray.put(15, uq7Var16);
+        sparseArray.put(16, uq7Var17);
+        sparseArray.put(17, uq7Var18);
+        sparseArray.put(-1, uq7Var19);
     }
 
-    @Override // vy0
-    public final boolean A() {
-        return this.h1.getCurrentPosition() == 0;
+    public static uq7 valueOf(String str) {
+        return (uq7) Enum.valueOf(uq7.class, str);
     }
 
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.k1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.k1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, k1f.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.k1.addView(linearLayout, k1f.e(-1, -2, 80));
-        ts1 ts1Var = this.h1;
-        int i = this.s0;
-        ts1Var.setPadding(i, 0, i, 0);
-        ((sq7) this.b).requestLayout();
-    }
-
-    @Override // vy0
-    public final boolean E(MotionEvent motionEvent) {
-        return this.h1.getCurrentPosition() == 0;
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void onBackPressed() {
-        ts1 ts1Var = this.h1;
-        if (ts1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : ts1Var.getViewPages()) {
-            if (view != null) {
-                bm.w1(view);
-            }
-        }
-        ts1Var.E(ts1Var.getCurrentPosition() - 1);
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        if (!this.j1) {
-            this.j1 = true;
-            this.h1.setAdapter(new mo2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.l1;
-        if (num != null) {
-            t0(num.intValue());
-        }
-    }
-
-    public final void y0(tq7 tq7Var) {
-        this.i1.add(tq7Var);
-        if (this.j1) {
-            ts1 ts1Var = this.h1;
-            ts1Var.D(false);
-            ts1Var.l(false);
-        }
-    }
-
-    public final void z0(int i) {
-        this.l1 = Integer.valueOf(i);
-        o0(i);
-        H(i);
-        ((sq7) this.b).invalidate();
+    public static uq7[] values() {
+        return (uq7[]) b.clone();
     }
 }

@@ -1,88 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class oj0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-
-    public oj0(Context context, lj0 lj0Var, vec vecVar) {
-        this.a = context;
-        this.c = lj0Var;
-        this.d = vecVar;
-        this.e = new cpf(this, true);
-        this.f = new cpf(this, false);
-    }
-
-    public final void a() {
-        this.a = null;
-        if (((jda) this.f) != null) {
-            Utilities.e.a((jda) this.f);
-        }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(zs5 zs5Var) {
-        if (zs5Var == null) {
-            return null;
-        }
-        return c(zs5Var.c, zs5Var.a, zs5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
-            }
-            if (((jda) this.f) != null) {
-                return null;
-            }
-        }
-        if (((jda) this.f) != null) {
-            Utilities.e.a((jda) this.f);
-        }
-        this.a = str;
-        dr3 dr3Var = Utilities.e;
-        jda jdaVar = new jda(this, bitmap, i, i2, str, z);
-        this.f = jdaVar;
-        dr3Var.b(jdaVar);
-        return (Bitmap) this.c;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
-    }
+    public byte a;
+    public Object b;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public oj0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ oj0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
+    }
+
+    public final String a(vkf vkfVar) {
+        bwd bwdVar = (bwd) this.b;
+        byte b = this.a;
+        try {
+            if (bwdVar.E == null) {
+                throw null;
+            }
+            rnd rndVar = bwdVar.E;
+            String packageName = bwdVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            lvd lvdVar = new lvd(vkfVar);
+            vmd vmdVar = (vmd) rndVar;
+            Parcel X = vmdVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = tmd.a;
+            X.writeStrongBinder(lvdVar);
+            try {
+                vmdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
+            }
+        } catch (Exception e) {
+            bwdVar.F(95, 28, gxd.p);
+            nud.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            vkfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
+        }
     }
 }

@@ -3,7 +3,7 @@
 import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class v51 {
     public TL_account.TL_businessChatLink a;
@@ -15,7 +15,7 @@ public final class v51 {
         }
         if (obj != null && v51.class == obj.getClass()) {
             TL_account.TL_businessChatLink tL_businessChatLink2 = ((v51) obj).a;
-            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && dy6.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && rx6.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
                 return true;
             }
         }

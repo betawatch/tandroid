@@ -1,36 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fyb extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ dzb c;
+public final class fyb extends AnimatorListenerAdapter {
+    public final /* synthetic */ zyb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fyb(dzb dzbVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = dzbVar;
-        this.a = i;
-        this.b = rect;
+    public fyb(zyb zybVar) {
+        this.a = zybVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        dzb dzbVar = this.c;
-        Drawable drawable = dzbVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(dzbVar.X.getLeft() - rect.left, 0, dzbVar.X.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
-        }
-        dzbVar.r.draw(canvas);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        zyb zybVar = this.a;
+        zybVar.L0[zybVar.Y0 != null ? (char) 0 : (char) 2].setVisibility(4);
     }
 }

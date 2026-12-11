@@ -1,31 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class tm9 extends rgc {
-    public static final /* synthetic */ int b = 0;
+public final class tm9 implements vub {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ vm9 d;
 
-    static {
-        rgc.h(new tm9());
+    public tm9(vm9 vm9Var, Layout layout, int i, int i2) {
+        this.d = vm9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ((um9) view).i((vl0) sgcVar.H, (dq9) sgcVar.I);
+    @Override // vub
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        um9 um9Var = new um9(i, iwbVar, context);
-        um9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
-        return um9Var;
+    @Override // vub
+    public final Rect c() {
+        return null;
     }
 
-    @Override // rgc
-    public final boolean f() {
-        return false;
+    @Override // vub
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // vub
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // vub
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        wl0 V0 = this.d.c.V0();
+        return (V0 == null || (pageBlock = V0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : zt9.r(richText, null, true);
+    }
+
+    @Override // vub
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // vub
+    public final int getY() {
+        return this.c;
     }
 }

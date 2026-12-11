@@ -5,14 +5,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class tc5 extends zg5 {
     public final /* synthetic */ xe5 R0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tc5(xe5 xe5Var, LaunchActivity launchActivity, ge5 ge5Var, pc5 pc5Var, ArrayList arrayList, ue2 ue2Var, xe5 xe5Var2) {
-        super(launchActivity, ge5Var, pc5Var, arrayList, ue2Var, xe5Var2);
+    public tc5(xe5 xe5Var, LaunchActivity launchActivity, ge5 ge5Var, pc5 pc5Var, ArrayList arrayList, te2 te2Var, xe5 xe5Var2) {
+        super(launchActivity, ge5Var, pc5Var, arrayList, te2Var, xe5Var2);
         this.R0 = xe5Var;
     }
 
@@ -90,7 +90,7 @@ public final class tc5 extends zg5 {
         xe5 xe5Var = this.R0;
         float f = xe5Var.J3;
         tc5 tc5Var = xe5Var.P3;
-        xe5Var.F0 = bm.T0(Math.max(f, tc5Var == null ? 0.0f : tc5Var.c), 1.0f, nwb.x0(null, nwb.Yg, false), nwb.x0(null, nwb.Vg, false));
+        xe5Var.F0 = am.T0(Math.max(f, tc5Var == null ? 0.0f : tc5Var.c), 1.0f, jwb.x0(null, jwb.Yg, false), jwb.x0(null, jwb.Vg, false));
         xe5Var.b.invalidate();
         xe5Var.p1(xe5Var.J3);
     }

@@ -1,19 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zze implements sy7 {
-    public static final zze a = new zze();
+public abstract class zze {
+    public static final Logger a = Logger.getLogger(ywe.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static eye a() {
+        String str;
+        ClassLoader classLoader = zze.class.getClassLoader();
+        if (eye.class.equals(eye.class)) {
+            str = b;
+        } else {
+            if (!eye.class.getPackage().equals(zze.class.getPackage())) {
+                ih6.i(eye.class.getName());
+                return null;
+            }
+            str = eye.class.getPackage().getName() + ".BlazeGenerated" + eye.class.getSimpleName() + "Loader";
         }
-        throw null;
+        try {
+            try {
+                try {
+                    ku2.t(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new zze[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = eye.class.getSimpleName();
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", simpleName.length() != 0 ? "Unable to load ".concat(simpleName) : new String("Unable to load "), (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (eye) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (eye) eye.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    sma.l(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    sma.l(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    sma.l(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        }
     }
 }

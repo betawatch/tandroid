@@ -1,79 +1,97 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.TextView;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h7c implements e6, ji7, y02, gz7, ye9 {
-    public final /* synthetic */ f8c a;
+public final class h7c implements le2 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ z7c b;
 
-    public /* synthetic */ h7c(f8c f8cVar) {
-        this.a = f8cVar;
+    public h7c(z7c z7cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = z7cVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // ji7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.K0(tL_error);
+    @Override // le2
+    public final void dismiss() {
+        this.b.finishPreviewFragment();
     }
 
-    @Override // ye9
-    public final boolean c(float f, float f2, int i, View view) {
-        return this.a.J0(view, f);
-    }
-
-    @Override // y02
-    public final void e(boolean z, boolean z2) {
-        f8c f8cVar = this.a;
-        f8cVar.V0.j(f8cVar.S0.b(), z, z2);
-    }
-
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        int i = sbdVar.a.f(519).d;
-        f8c f8cVar = this.a;
-        f8cVar.h1 = i;
-        b8c b8cVar = f8cVar.s0;
-        if (b8cVar != null) {
-            b8cVar.setPadding(0, 0, 0, i);
+    @Override // le2
+    public final void m() {
+        int i;
+        int i2;
+        z7c z7cVar = this.b;
+        z7cVar.finishPreviewFragment();
+        li7 messagesController = z7cVar.getMessagesController();
+        long j = z7cVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        boolean p2 = messagesController.p2(-j, tL_forumTopic.id, null);
+        z7cVar.getNotificationsController().G(-j, tL_forumTopic.id, !p2);
+        if (m41.a(z7cVar)) {
+            if (p2) {
+                i = 4;
+                i2 = 0;
+            } else {
+                i = 3;
+                i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            }
+            m41.z(z7cVar, i, i2, z7cVar.getResourceProvider()).j();
         }
-        j6c j6cVar = f8cVar.n;
-        if (j6cVar != null) {
-            ((TextView) j6cVar.d).setTranslationY((-f8cVar.h1) - f8cVar.g1);
-        }
-        f8cVar.h.setTranslationY(((-f8cVar.Y0) - f8cVar.h1) - f8cVar.g1);
-        f8cVar.C0();
-        return sbd.b;
     }
 
-    @Override // e6
-    public final void l(Canvas canvas, float f, Rect rect, Paint paint) {
-        if (bna.f()) {
-            f8c f8cVar = this.a;
-            if (f8cVar.j1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                f8cVar.j1.J(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(dv7.H2);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
+    @Override // le2
+    public final void n() {
+        this.b.finishPreviewFragment();
+        am.g3(new nqb(this, this.a, (byte) 12), 500L);
+    }
+
+    @Override // le2
+    public final void q() {
+        int i;
+        z7c z7cVar = this.b;
+        i = ((e) z7cVar).currentAccount;
+        SharedPreferences sharedPreferences = li7.s1(i).Z3;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = z7cVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        sb.append(pw7.p(-j, tL_forumTopic.id, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + pw7.p(-j, tL_forumTopic.id, false), z2).apply();
+        z7cVar.finishPreviewFragment();
+        if (m41.a(z7cVar)) {
+            m41.S(z ? 1 : 0, z7cVar.getResourceProvider(), z7cVar).j();
+        }
+    }
+
+    @Override // le2
+    public final void s(int i) {
+        z7c z7cVar = this.b;
+        long j = z7cVar.a;
+        z7cVar.finishPreviewFragment();
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (i != 0) {
+            z7cVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
+            if (m41.a(z7cVar)) {
+                m41.z(z7cVar, 5, i, z7cVar.getResourceProvider()).j();
                 return;
             }
+            return;
         }
-        canvas.drawRect(rect, paint);
+        if (z7cVar.getMessagesController().p2(-j, tL_forumTopic.id, null)) {
+            z7cVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
+        }
+        if (m41.a(z7cVar)) {
+            m41.z(z7cVar, 4, i, z7cVar.getResourceProvider()).j();
+        }
     }
 
-    @Override // ye9
-    public final void j() {
-    }
-
-    @Override // ye9
-    public final void o(float f) {
+    @Override // le2
+    public final void h() {
     }
 }

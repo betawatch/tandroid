@@ -1,18 +1,19 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tre {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+public final class tre implements fy7 {
+    public static final tre a = new tre();
+
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
-        }
-        return true;
+        throw null;
     }
 }

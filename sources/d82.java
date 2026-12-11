@@ -1,28 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d82 implements ValueAnimator.AnimatorUpdateListener {
+public final class d82 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x82 b;
+    public final /* synthetic */ v82 b;
 
-    public /* synthetic */ d82(x82 x82Var, byte b) {
+    public /* synthetic */ d82(v82 v82Var, byte b) {
         this.a = b;
-        this.b = x82Var;
+        this.b = v82Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        x82 x82Var = this.b;
+        v82 v82Var = this.b;
         switch (b) {
             case 0:
-                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                v82Var.Q.setTranslationY(0.0f);
+                break;
+            case 1:
+                v82Var.Q.setTranslationY(0.0f);
                 break;
             default:
-                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                v82Var.r1 = false;
+                v82Var.Q.setTranslationY(0.0f);
+                v82Var.o0();
                 break;
         }
     }

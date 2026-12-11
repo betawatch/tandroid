@@ -1,119 +1,68 @@
 // default package
 
-import android.util.Log;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class yha {
-    public static final double f = Math.random();
-    public static final /* synthetic */ int g = 0;
-    public final sl4 a;
-    public final bm4 b;
-    public final bja c;
-    public final h74 d;
-    public final tz2 e;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final lha d;
 
-    public yha(sl4 sl4Var, bm4 bm4Var, bja bjaVar, h74 h74Var, tz2 tz2Var) {
-        sl4Var.getClass();
-        bm4Var.getClass();
-        bjaVar.getClass();
-        h74Var.getClass();
-        tz2Var.getClass();
-        this.a = sl4Var;
-        this.b = bm4Var;
-        this.c = bjaVar;
-        this.d = h74Var;
-        this.e = tz2Var;
+    static {
+        String str = nkc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0079, code lost:
-    
-        if (r6.b(r0) == r5) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x007b, code lost:
-    
-        return r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0044, code lost:
-    
-        if (r7 != r5) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0039  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0026  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(hz2 hz2Var) {
-        xha xhaVar;
-        int i;
-        Collection values;
-        Iterator it;
-        if (hz2Var instanceof xha) {
-            xhaVar = (xha) hz2Var;
-            int i2 = xhaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                xhaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = xhaVar.a;
-                i = xhaVar.c;
-                bja bjaVar = this.c;
-                c03 c03Var = c03.a;
-                if (i != 0) {
-                    f7f.b(obj);
-                    wm4 wm4Var = wm4.a;
-                    xhaVar.c = 1;
-                    obj = wm4Var.b(xhaVar);
-                } else {
-                    if (i != 1) {
-                        if (i != 2) {
-                            bqb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        f7f.b(obj);
-                        Boolean b = bjaVar.a.b();
-                        if (!((b == null && (b = bjaVar.b.b()) == null) ? true : b.booleanValue())) {
-                            Log.d("FirebaseSessions", "Sessions SDK disabled through settings API. Events will not be sent.");
-                            return Boolean.FALSE;
-                        }
-                        if (f <= bjaVar.a()) {
-                            return Boolean.TRUE;
-                        }
-                        Log.d("FirebaseSessions", "Sessions SDK has dropped this session due to sampling.");
-                        return Boolean.FALSE;
-                    }
-                    f7f.b(obj);
-                }
-                values = ((Map) obj).values();
-                if ((values instanceof Collection) || !values.isEmpty()) {
-                    it = values.iterator();
-                    while (it.hasNext()) {
-                        if (((a13) it.next()).a.a()) {
-                            xhaVar.c = 2;
-                        }
-                    }
-                }
-                Log.d("FirebaseSessions", "Sessions SDK disabled through data collection. Events will not be sent.");
-                return Boolean.FALSE;
+    public yha(int i, Bundle bundle, long j, lha lhaVar) {
+        boolean z = true;
+        if (lhaVar != null && i >= 0 && i != 1) {
+            z = false;
+        }
+        g5f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (lhaVar == null && i < 0) {
+            lhaVar = new lha(i);
+        }
+        this.d = lhaVar;
+    }
+
+    public static yha a(Bundle bundle) {
+        lha lhaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = nkc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(lha.d, 1000);
+            String string = bundle2.getString(lha.e, "");
+            Bundle o2 = nkc.o(bundle2.getBundle(lha.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
             }
+            lhaVar = new lha(string, i2, o2);
+        } else {
+            lhaVar = i != 0 ? new lha(i) : null;
         }
-        xhaVar = new xha(this, hz2Var);
-        Object obj2 = xhaVar.a;
-        i = xhaVar.c;
-        bja bjaVar2 = this.c;
-        c03 c03Var2 = c03.a;
-        if (i != 0) {
+        lha lhaVar2 = lhaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
         }
-        values = ((Map) obj2).values();
-        if (values instanceof Collection) {
-        }
-        it = values.iterator();
-        while (it.hasNext()) {
-        }
-        Log.d("FirebaseSessions", "Sessions SDK disabled through data collection. Events will not be sent.");
-        return Boolean.FALSE;
+        return new yha(i, o, j, lhaVar2);
+    }
+
+    public yha(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

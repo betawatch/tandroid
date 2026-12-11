@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
 public interface cs6 {
-    public static final egf z = new egf((byte) 21);
+    void c(fn8 fn8Var);
 
-    long a();
+    fn8 j();
 
-    long i();
+    long k();
 
-    boolean next();
+    boolean l();
 }

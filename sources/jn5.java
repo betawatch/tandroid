@@ -1,24 +1,31 @@
 // default package
 
 import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jn5 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+public final class jn5 implements il7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public jn5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public jn5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    }
+
+    @Override // il7
+    public final sr4 a() {
+        return null;
+    }
+
+    @Override // il7
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
@@ -27,7 +34,7 @@ public final class jn5 {
         }
         if (obj != null && jn5.class == obj.getClass()) {
             jn5 jn5Var = (jn5) obj;
-            if (this.a == jn5Var.a && this.b == jn5Var.b && TextUtils.equals(this.c, jn5Var.c) && TextUtils.equals(this.d, jn5Var.d) && TextUtils.equals(this.e, jn5Var.e) && TextUtils.equals(this.f, jn5Var.f)) {
+            if (TextUtils.equals(this.a, jn5Var.a) && TextUtils.equals(this.b, jn5Var.b) && this.c.equals(jn5Var.c)) {
                 return true;
             }
         }
@@ -35,14 +42,18 @@ public final class jn5 {
     }
 
     public final int hashCode() {
-        int i = ((this.a * 31) + this.b) * 31;
-        String str = this.c;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.d;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.e;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.f;
-        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    }
+
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? j10.k(zr8.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // il7
+    public final void b(sy6 sy6Var) {
     }
 }

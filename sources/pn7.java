@@ -1,164 +1,69 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pn7 extends h2 {
-    public static final /* synthetic */ so4 J;
-    public static final /* synthetic */ so4 K;
-    public static final /* synthetic */ so4 L;
-    public static final /* synthetic */ so4 M;
-    public static final /* synthetic */ so4 N;
-    public static final /* synthetic */ so4 O;
-    public static final /* synthetic */ so4 P;
-    public static final /* synthetic */ so4 Q;
-    public static final /* synthetic */ so4 R;
-    public static final /* synthetic */ so4 S;
-    public static final /* synthetic */ so4 T;
-    public static final /* synthetic */ so4 U;
-    public static final /* synthetic */ so4 V;
-    public static final /* synthetic */ so4 W;
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public double r;
-    public float s;
-    public lr6 w;
-    public long x;
-    public int y;
+public final class pn7 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-    static {
-        cb4 cb4Var = new cb4(pn7.class, "MovieHeaderBox.java");
-        J = cb4Var.e(cb4Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        K = cb4Var.e(cb4Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        S = cb4Var.e(cb4Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
-        T = cb4Var.e(cb4Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
-        U = cb4Var.e(cb4Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
-        cb4Var.e(cb4Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
-        cb4Var.e(cb4Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
-        V = cb4Var.e(cb4Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        W = cb4Var.e(cb4Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
-        cb4Var.e(cb4Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        cb4Var.e(cb4Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
-        cb4Var.e(cb4Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        L = cb4Var.e(cb4Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        cb4Var.e(cb4Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
-        cb4Var.e(cb4Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        cb4Var.e(cb4Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
-        cb4Var.e(cb4Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        cb4Var.e(cb4Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
-        cb4Var.e(cb4Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        cb4Var.e(cb4Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
-        cb4Var.e(cb4Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        cb4Var.e(cb4Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
-        M = cb4Var.e(cb4Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        N = cb4Var.e(cb4Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
-        O = cb4Var.e(cb4Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
-        cb4Var.e(cb4Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        P = cb4Var.e(cb4Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        Q = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
-        R = cb4Var.e(cb4Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = dre.b(lze.h(byteBuffer));
-            this.f = dre.b(lze.h(byteBuffer));
-            this.h = lze.g(byteBuffer);
-            this.n = lze.h(byteBuffer);
-        } else {
-            this.e = dre.b(lze.g(byteBuffer));
-            this.f = dre.b(lze.g(byteBuffer));
-            this.h = lze.g(byteBuffer);
-            this.n = lze.g(byteBuffer);
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return false;
         }
-        this.r = lze.d(byteBuffer);
-        this.s = lze.e(byteBuffer);
-        lze.f(byteBuffer);
-        lze.g(byteBuffer);
-        lze.g(byteBuffer);
-        this.w = lr6.a(byteBuffer);
-        this.y = byteBuffer.getInt();
-        this.E = byteBuffer.getInt();
-        this.F = byteBuffer.getInt();
-        this.G = byteBuffer.getInt();
-        this.H = byteBuffer.getInt();
-        this.I = byteBuffer.getInt();
-        this.x = lze.g(byteBuffer);
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(dre.a(date));
-            byteBuffer.putLong(dre.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) dre.a(date));
-            byteBuffer.putInt((int) dre.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
+        this.a = i2;
+        this.b = ood.a[3 - i3];
+        int i6 = ood.b[i5];
+        this.d = i6;
+        if (i2 == 2) {
+            i6 /= 2;
+            this.d = i6;
+        } else if (i2 == 0) {
+            i6 /= 4;
+            this.d = i6;
         }
-        mze.b(byteBuffer, this.r);
-        mze.c(byteBuffer, this.s);
-        mze.d(0, byteBuffer);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        this.w.b(byteBuffer);
-        byteBuffer.putInt(this.y);
-        byteBuffer.putInt(this.E);
-        byteBuffer.putInt(this.F);
-        byteBuffer.putInt(this.G);
-        byteBuffer.putInt(this.H);
-        byteBuffer.putInt(this.I);
-        byteBuffer.putInt((int) this.x);
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (e() == 1 ? 32L : 20L) + 80;
-    }
-
-    public final String toString() {
-        uga b = cb4.b(Q, this, this);
-        gk9.a().getClass();
-        gk9.b(b);
-        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
-        nq1.s(cb4.b(J, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        nq1.s(cb4.b(K, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        nq1.s(cb4.b(L, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        nq1.s(cb4.b(M, this, this));
-        sb.append(this.n);
-        sb.append(";rate=");
-        nq1.s(cb4.b(N, this, this));
-        sb.append(this.r);
-        sb.append(";volume=");
-        nq1.s(cb4.b(O, this, this));
-        sb.append(this.s);
-        sb.append(";matrix=");
-        sb.append(this.w);
-        sb.append(";nextTrackId=");
-        nq1.s(cb4.b(P, this, this));
-        return j07.p(sb, this.x, "]");
+        int i7 = (i >>> 9) & 1;
+        int i8 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 != 3) {
+                    dc8.i();
+                    return false;
+                }
+                i8 = 384;
+            }
+        } else if (i2 != 3) {
+            i8 = 576;
+        }
+        this.g = i8;
+        if (i3 == 3) {
+            int i9 = i2 == 3 ? ood.c[i4 - 1] : ood.d[i4 - 1];
+            this.f = i9;
+            this.c = xz6.y(i9, 12, i6, i7) << 2;
+        } else {
+            int i10 = ru7.Z1;
+            if (i2 == 3) {
+                int i11 = i3 == 2 ? ood.e[i4 - 1] : ood.f[i4 - 1];
+                this.f = i11;
+                this.c = xz6.y(i11, ru7.Z1, i6, i7);
+            } else {
+                int i12 = ood.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i10 = 72;
+                }
+                this.c = xz6.y(i10, i12, i6, i7);
+            }
+        }
+        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
+        return true;
     }
 }

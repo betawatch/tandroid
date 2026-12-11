@@ -1,15 +1,13 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class aca extends dw4 implements rv4 {
+    public static final aca a = new aca(2, cca.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class aca extends xba {
-    public final /* synthetic */ bca d0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aca(bca bcaVar, zkb zkbVar, Context context, lba lbaVar, xx9 xx9Var) {
-        super(zkbVar, context, lbaVar, xx9Var);
-        this.d0 = bcaVar;
+    @Override // rv4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = cca.a;
+        return new dca(((Number) obj).longValue(), (dca) obj2, 0);
     }
 }

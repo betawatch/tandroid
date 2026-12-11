@@ -1,78 +1,173 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class iz6 implements Parcelable {
-    public static final Parcelable.Creator<iz6> CREATOR;
-    public static final ot c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+public final class iz6 {
+    public long b;
+    public final ph9 c;
+    public final qof f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final dk6 a = new dk6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final vg9 i = new vg9(Looper.getMainLooper(), (byte) 3);
+    public final gz3 j = new gz3(this, 4);
 
-    static {
-        ot otVar = new ot(0);
-        c = otVar;
-        otVar.put("android.media.metadata.TITLE", 1);
-        otVar.put("android.media.metadata.ARTIST", 1);
-        otVar.put("android.media.metadata.DURATION", 0);
-        otVar.put("android.media.metadata.ALBUM", 1);
-        otVar.put("android.media.metadata.AUTHOR", 1);
-        otVar.put("android.media.metadata.WRITER", 1);
-        otVar.put("android.media.metadata.COMPOSER", 1);
-        otVar.put("android.media.metadata.COMPILATION", 1);
-        otVar.put("android.media.metadata.DATE", 1);
-        otVar.put("android.media.metadata.YEAR", 0);
-        otVar.put("android.media.metadata.GENRE", 1);
-        otVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        otVar.put("android.media.metadata.NUM_TRACKS", 0);
-        otVar.put("android.media.metadata.DISC_NUMBER", 0);
-        otVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        otVar.put("android.media.metadata.ART", 2);
-        otVar.put("android.media.metadata.ART_URI", 1);
-        otVar.put("android.media.metadata.ALBUM_ART", 2);
-        otVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        otVar.put("android.media.metadata.USER_RATING", 3);
-        otVar.put("android.media.metadata.RATING", 3);
-        otVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        otVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        otVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        otVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        otVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        otVar.put("android.media.metadata.MEDIA_ID", 1);
-        otVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        otVar.put("android.media.metadata.MEDIA_URI", 1);
-        otVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        otVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new p41((byte) 28);
+    public iz6(ph9 ph9Var) {
+        this.c = ph9Var;
+        ph9Var.p(new pof(this, (byte) 1));
+        this.f = new qof(this);
+        this.b = d();
+        c();
     }
 
-    public iz6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = i37.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public static /* bridge */ /* synthetic */ void a(iz6 iz6Var) {
+        SparseIntArray sparseIntArray = iz6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < iz6Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) iz6Var.d.get(i)).intValue(), i);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        f5f.e("Must be called from the main thread.");
+        if (this.b == 0 || (basePendingResult = this.l) != null) {
+            return;
+        }
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult3 = this.k;
+        if (basePendingResult3 != null) {
+            basePendingResult3.c();
+            this.k = null;
+        }
+        ph9 ph9Var = this.c;
+        ph9Var.getClass();
+        f5f.e("Must be called from the main thread.");
+        if (ph9Var.w()) {
+            njd njdVar = new njd(ph9Var);
+            ph9.x(njdVar);
+            basePendingResult2 = njdVar;
+        } else {
+            basePendingResult2 = ph9.t();
+        }
+        this.l = basePendingResult2;
+        basePendingResult2.i(new yif(this, (byte) 0));
     }
 
-    public iz6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(i37.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    public final long d() {
+        p57 e = this.c.e();
+        if (e == null) {
+            return 0L;
+        }
+        MediaInfo mediaInfo = e.a;
+        int i = mediaInfo == null ? -1 : mediaInfo.b;
+        int i2 = e.e;
+        int i3 = e.f;
+        int i4 = e.x;
+        if (i2 == 1) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        return 0L;
+                    }
+                } else if (i != 2) {
+                    return 0L;
+                }
+            }
+            if (i4 == 0) {
+                return 0L;
+            }
+        }
+        return e.b;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
     }
 }

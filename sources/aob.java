@@ -1,44 +1,44 @@
 // default package
 
-import java.io.Serializable;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class aob implements znb, Serializable {
-    public final transient Object a = new Object();
-    public final znb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class aob implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Object c;
 
-    public aob(znb znbVar) {
-        this.b = znbVar;
+    public aob(u77 u77Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = u77Var;
+        this.b = onMenuItemClickListener;
     }
 
-    @Override // znb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    xpb.f(e);
                 }
-            }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((u77) this.c).f(menuItem));
         }
-        return this.d;
     }
 
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public /* synthetic */ aob() {
     }
 }

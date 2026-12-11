@@ -1,46 +1,32 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c46 extends kw1 {
-    public final /* synthetic */ o46 Vd;
+public final class c46 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l46 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c46(o46 o46Var) {
-        super(null);
-        this.Vd = o46Var;
+    public /* synthetic */ c46(l46 l46Var, byte b) {
+        this.a = b;
+        this.b = l46Var;
     }
 
-    @Override // kw1
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override // kw1, u02
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, lw5
-    public final Activity getParentActivity() {
-        return bm.X(this.Vd.getContext());
-    }
-
-    @Override // kw1, org.telegram.ui.ActionBar.e
-    public final iwb getResourceProvider() {
-        return this.Vd.q1;
-    }
-
-    @Override // kw1, u02
-    public final TLRPC.User i() {
-        return njc.h(this.currentAccount).f();
-    }
-
-    @Override // kw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l46 l46Var = this.b;
+        switch (b) {
+            case 0:
+                l46Var.J1.setTranslationY(0.0f);
+                break;
+            default:
+                l46Var.M1 = false;
+                l46Var.J1.setTranslationY(0.0f);
+                l46Var.d0();
+                break;
+        }
     }
 }

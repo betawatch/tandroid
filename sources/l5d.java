@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface l5d {
-    boolean a(md3 md3Var, long j);
-
-    void b(long j);
-
-    void c(int i, long j);
+public abstract class l5d {
+    public static final zo a = new zo("Wearable.API", new cx5((byte) 18), new xo());
 }

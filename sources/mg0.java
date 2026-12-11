@@ -3,72 +3,72 @@
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class mg0 implements x30 {
-    public t30 b;
-    public t30 c;
-    public t30 d;
-    public t30 e;
+public abstract class mg0 implements w30 {
+    public s30 b;
+    public s30 c;
+    public s30 d;
+    public s30 e;
     public ByteBuffer f;
     public ByteBuffer g;
     public boolean h;
 
     public mg0() {
-        ByteBuffer byteBuffer = x30.a;
+        ByteBuffer byteBuffer = w30.a;
         this.f = byteBuffer;
         this.g = byteBuffer;
-        t30 t30Var = t30.e;
-        this.d = t30Var;
-        this.e = t30Var;
-        this.b = t30Var;
-        this.c = t30Var;
+        s30 s30Var = s30.e;
+        this.d = s30Var;
+        this.e = s30Var;
+        this.b = s30Var;
+        this.c = s30Var;
     }
 
-    @Override // x30
+    @Override // w30
     public boolean a() {
-        return this.h && this.g == x30.a;
+        return this.h && this.g == w30.a;
     }
 
-    @Override // x30
+    @Override // w30
     public ByteBuffer b() {
         ByteBuffer byteBuffer = this.g;
-        this.g = x30.a;
+        this.g = w30.a;
         return byteBuffer;
     }
 
-    @Override // x30
-    public final void c(v30 v30Var) {
-        this.g = x30.a;
+    @Override // w30
+    public final void c(u30 u30Var) {
+        this.g = w30.a;
         this.h = false;
         this.b = this.d;
         this.c = this.e;
         i();
     }
 
-    @Override // x30
-    public final t30 e(t30 t30Var) {
-        this.d = t30Var;
-        this.e = h(t30Var);
-        return isActive() ? this.e : t30.e;
+    @Override // w30
+    public final s30 e(s30 s30Var) {
+        this.d = s30Var;
+        this.e = h(s30Var);
+        return isActive() ? this.e : s30.e;
     }
 
-    @Override // x30
+    @Override // w30
     public final void f() {
         this.h = true;
         j();
     }
 
-    public t30 h(t30 t30Var) {
-        if (t30Var.c == 2) {
-            return t30Var.a == -1 ? t30.e : t30Var;
+    public s30 h(s30 s30Var) {
+        if (s30Var.c == 2) {
+            return s30Var.a == -1 ? s30.e : s30Var;
         }
-        throw new w30(t30Var);
+        throw new v30(s30Var);
     }
 
-    @Override // x30
+    @Override // w30
     public boolean isActive() {
-        return this.e != t30.e;
+        return this.e != s30.e;
     }
 
     public final ByteBuffer l(int i) {
@@ -82,17 +82,17 @@ public abstract class mg0 implements x30 {
         return byteBuffer;
     }
 
-    @Override // x30
+    @Override // w30
     public final void reset() {
-        ByteBuffer byteBuffer = x30.a;
+        ByteBuffer byteBuffer = w30.a;
         this.g = byteBuffer;
         this.h = false;
         this.f = byteBuffer;
-        t30 t30Var = t30.e;
-        this.d = t30Var;
-        this.e = t30Var;
-        this.b = t30Var;
-        this.c = t30Var;
+        s30 s30Var = s30.e;
+        this.d = s30Var;
+        this.e = s30Var;
+        this.b = s30Var;
+        this.c = s30Var;
         k();
     }
 
@@ -105,7 +105,7 @@ public abstract class mg0 implements x30 {
     public void k() {
     }
 
-    @Override // x30
+    @Override // w30
     public long g(long j) {
         return j;
     }

@@ -1,17 +1,17 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class au implements ndd {
-    private final rdd a;
-    private final rdd b;
+public final class au implements gdd {
+    private final kdd a;
+    private final kdd b;
 
-    public au(rdd rddVar, rdd rddVar2) {
-        this.a = rddVar;
-        this.b = rddVar2;
+    public au(kdd kddVar, kdd kddVar2) {
+        this.a = kddVar;
+        this.b = kddVar2;
     }
 
-    @Override // rdd
+    @Override // kdd
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final at a() {
         return new at(this.a, this.b);

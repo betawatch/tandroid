@@ -1,90 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class qja extends LinearLayout implements fwb {
-    public final iwb a;
-    public final mb7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class qja {
+    public final b0c a;
+    public final v93 b;
+    public final AtomicReference c;
 
-    public qja(Context context, iwb iwbVar) {
-        super(context);
-        this.n = true;
-        this.a = iwbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        mb7 mb7Var = new mb7((byte) 1);
-        this.b = mb7Var;
-        frameLayout.setBackground(mb7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, k1f.e(24, 24, 17));
-        LinearLayout j = op9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = js8.m(j, textView, k1f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = js8.m(j, m, k1f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (kh6.a0) {
-            addView(m2, k1f.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(j, k1f.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, k1f.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, k1f.t(28, 28, 19, 18, 0, 0, 0));
-            addView(j, k1f.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, k1f.t(-2, -2, 16, 0, 0, 20, 0));
+    public qja(qz2 qz2Var, b0c b0cVar, v93 v93Var) {
+        qz2Var.getClass();
+        b0cVar.getClass();
+        v93Var.getClass();
+        this.a = b0cVar;
+        this.b = v93Var;
+        this.c = new AtomicReference();
+        q3e.b(nne.a(qz2Var), new oja(this, null, (byte) 0));
+    }
+
+    public final dha a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = l3e.a(new oja(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
+            }
         }
-        updateColors();
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (dha) obj;
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.G6));
-        hashSet.add(Integer.valueOf(nwb.y6));
-        hashSet.add(Integer.valueOf(nwb.n6));
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l == null || num == null) {
+            return true;
+        }
+        this.a.getClass();
+        return b0c.a().c - l.longValue() >= ((long) num.intValue());
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        int i = nwb.G6;
-        iwb iwbVar = this.a;
-        this.e.setTextColor(nwb.w0(i, iwbVar));
-        this.f.setTextColor(nwb.w0(nwb.y6, iwbVar));
-        this.h.setTextColor(nwb.w0(nwb.n6, iwbVar));
-        this.b.b = this.n && (iwbVar == null ? nwb.I.o() : iwbVar.b());
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
+    
+        r4 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
+    
+        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(dha dhaVar, ez2 ez2Var) {
+        pja pjaVar;
+        int i;
+        if (ez2Var instanceof pja) {
+            pjaVar = (pja) ez2Var;
+            int i2 = pjaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                pjaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = pjaVar.a;
+                i = pjaVar.c;
+                if (i != 0) {
+                    w6f.b(obj);
+                    v93 v93Var = this.b;
+                    ca3 ca3Var = new ca3(dhaVar, null);
+                    pjaVar.c = 1;
+                    Object a = v93Var.a(ca3Var, pjaVar);
+                    zz2 zz2Var = zz2.a;
+                    if (a == zz2Var) {
+                        return zz2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        xpb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    w6f.b(obj);
+                }
+                return mhc.a;
+            }
+        }
+        pjaVar = new pja(this, ez2Var);
+        Object obj2 = pjaVar.a;
+        i = pjaVar.c;
+        if (i != 0) {
+        }
+        return mhc.a;
     }
 }

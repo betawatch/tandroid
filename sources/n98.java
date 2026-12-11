@@ -1,51 +1,69 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public class n98 extends c4 {
-    public static final Parcelable.Creator<n98> CREATOR = new mve(7);
-    public final int a;
-    public final Float b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n98 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public n98(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
+    public /* synthetic */ n98(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.b0 = password;
+                    byte b2 = 1;
+                    if (!TwoStepVerificationActivity.c0(password, false)) {
+                        ck.u0(pVar.getParentActivity(), jh6.M0(2131743394, null), true);
+                        break;
+                    } else {
+                        TLRPC.PaymentForm paymentForm = pVar.D0;
+                        if (paymentForm != null && pVar.b0.has_password) {
+                            paymentForm.password_missing = false;
+                            paymentForm.can_save_credentials = true;
+                            pVar.R0();
+                        }
+                        TwoStepVerificationActivity.g0(pVar.b0);
+                        p pVar2 = pVar.g0;
+                        if (pVar2 != null) {
+                            pVar2.J0(pVar.b0);
+                        }
+                        if (!pVar.b0.has_password && pVar.e0 == null) {
+                            i98 i98Var = new i98(pVar, b2);
+                            pVar.e0 = i98Var;
+                            am.g3(i98Var, 5000L);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                pVar.x0(tLObject, tL_error);
+                break;
+            default:
+                pVar.A0(tLObject, tL_error);
+                break;
         }
-        o5f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof n98)) {
-            return false;
-        }
-        n98 n98Var = (n98) obj;
-        return this.a == n98Var.a && m4f.a(this.b, n98Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.e(parcel, 3, this.b);
-        r7f.s(parcel, r);
     }
 }

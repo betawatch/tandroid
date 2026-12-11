@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface woe {
-    void a(Object obj, byte[] bArr, int i, int i2, mr6 mr6Var);
+public final class woe implements fy7 {
+    public static final woe a = new woe();
 
-    void b(Object obj, ehd ehdVar);
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+    }
 
-    boolean c(yfe yfeVar, yfe yfeVar2);
-
-    int d(yfe yfeVar);
-
-    boolean e(Object obj);
-
-    int f(yfe yfeVar);
-
-    yfe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

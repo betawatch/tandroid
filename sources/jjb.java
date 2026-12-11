@@ -1,29 +1,22 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class jjb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gkb b;
+public final class jjb implements xn4 {
+    public final /* synthetic */ bkb a;
 
-    public /* synthetic */ jjb(gkb gkbVar, byte b) {
-        this.a = b;
-        this.b = gkbVar;
+    public jjb(bkb bkbVar) {
+        this.a = bkbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gkb gkbVar = this.b;
-        switch (b) {
-            case 0:
-                gkbVar.d1.m();
-                break;
-            default:
-                gkbVar.n0();
-                break;
-        }
+    @Override // xn4
+    public final void setInvert(float f) {
+        bkb bkbVar = this.a;
+        am.m3(bkbVar.n, f > 0.5f);
+        am.p3(bkbVar.n, f > 0.5f);
+    }
+
+    @Override // xn4
+    public final void invalidate() {
     }
 }

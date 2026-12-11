@@ -7,7 +7,7 @@ import android.os.Build;
 import android.widget.FrameLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class fd5 extends FrameLayout {
     public final RectF a;
@@ -31,8 +31,8 @@ public final class fd5 extends FrameLayout {
         xe5 xe5Var = this.e;
         gd5 gd5Var = xe5Var.u1;
         float y = gd5Var.getY() + gd5Var.getMeasuredHeight();
-        bb4 bb4Var = xe5Var.m5;
-        float f = y - bb4Var.f;
+        ab4 ab4Var = xe5Var.m5;
+        float f = y - ab4Var.f;
         float measuredWidth = getMeasuredWidth();
         float measuredHeight = getMeasuredHeight();
         RectF rectF = this.a;
@@ -42,7 +42,7 @@ public final class fd5 extends FrameLayout {
         float measuredHeight2 = getMeasuredHeight();
         RectF rectF2 = this.b;
         rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
-        float y3 = (gd5Var.getY() + gd5Var.getMeasuredHeight()) - bb4Var.f;
+        float y3 = (gd5Var.getY() + gd5Var.getMeasuredHeight()) - ab4Var.f;
         float measuredWidth3 = getMeasuredWidth();
         float y4 = gd5Var.getY() + gd5Var.getMeasuredHeight();
         RectF rectF3 = this.c;

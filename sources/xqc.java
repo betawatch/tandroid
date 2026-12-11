@@ -1,19 +1,16 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xqc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float g;
+public final class xqc extends he3 {
+    public final /* synthetic */ brc F;
 
-    public xqc(e eVar) {
-        this.a = eVar;
+    public xqc(brc brcVar) {
+        this.F = brcVar;
+    }
+
+    @Override // he3
+    public final void P(zf9 zf9Var) {
+        this.F.invalidate();
     }
 }

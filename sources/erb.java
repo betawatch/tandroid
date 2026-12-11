@@ -1,41 +1,37 @@
 // default package
 
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public class erb {
-    public int a;
-    public int b;
-    public int c;
+public final class erb extends ViewGroup.MarginLayoutParams {
+    public grb a;
+    public grb b;
 
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public erb() {
-        c();
+        super(-2, -2);
+        grb grbVar = grb.e;
+        this.a = grbVar;
+        this.b = grbVar;
+        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
+        this.a = grbVar;
+        this.b = grbVar;
     }
 
-    public int a(nrb nrbVar, grb grbVar, zqb zqbVar, int i, boolean z) {
-        return this.a - zqbVar.a(grbVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            zqb zqbVar = nrb.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return this.a + this.b;
+        if (obj == null || erb.class != obj.getClass()) {
+            return false;
+        }
+        erb erbVar = (erb) obj;
+        return this.b.equals(erbVar.b) && this.a.equals(erbVar.a);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

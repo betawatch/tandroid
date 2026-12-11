@@ -1,98 +1,89 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class i2a extends Drawable {
-    public int a = dv7.d4;
-    public final /* synthetic */ yb6 b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ vd2 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ Bitmap f;
-    public final /* synthetic */ RectF g;
-    public final /* synthetic */ Paint h;
-    public final /* synthetic */ Paint i;
-    public final /* synthetic */ StaticLayout j;
+public final class i2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l2a b;
 
-    public i2a(yb6 yb6Var, int[] iArr, vd2 vd2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = yb6Var;
-        this.c = iArr;
-        this.d = vd2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public /* synthetic */ i2a(l2a l2aVar, byte b) {
+        this.a = b;
+        this.b = l2aVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
+    
+        if (r8.r0 != false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
+    
+        if (r8.r0 == false) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x0023, code lost:
+    
+        if (r8.r0 != false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:7:0x0049, code lost:
+    
+        r2 = -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x004a, code lost:
+    
+        r8.scrollBy(r0 * r2, 0);
+        am.f3(r8.t0);
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int tabSize;
+        int max;
+        byte b = this.a;
+        l2a l2aVar = this.b;
+        int i = 1;
+        switch (b) {
+            case 0:
+                xwb xwbVar = l2aVar.e;
+                l2aVar.c0 = false;
+                l2aVar.W = l2aVar.getScrollX() + l2aVar.a0;
+                tabSize = l2aVar.getTabSize();
+                int ceil = ((int) Math.ceil(r3 / tabSize)) - 1;
+                l2aVar.V = ceil;
+                l2aVar.U = ceil;
+                if (l2aVar.e(ceil) && ceil >= 0 && ceil < xwbVar.getChildCount()) {
+                    try {
+                        l2aVar.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    l2aVar.e0 = 0.0f;
+                    l2aVar.w = 0.0f;
+                    View childAt = xwbVar.getChildAt(ceil);
+                    l2aVar.s = childAt;
+                    l2aVar.d0 = childAt.getX() - l2aVar.getScrollX();
+                    l2aVar.s.invalidate();
+                    xwbVar.invalidate();
+                    l2aVar.j();
+                    l2aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                long currentTimeMillis = System.currentTimeMillis() - l2aVar.s0;
+                if (currentTimeMillis >= 3000) {
+                    if (currentTimeMillis >= 5000) {
+                        max = Math.max(1, am.M(4.0f));
+                        break;
+                    } else {
+                        max = Math.max(1, am.M(2.0f));
+                        break;
+                    }
+                } else {
+                    max = Math.max(1, am.M(1.0f));
+                    break;
+                }
         }
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = yb6.w;
-        rectF.left = f - (bm.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        yb6 yb6Var = this.b;
-        vd2 vd2Var = this.d;
-        if (vd2Var == null || !vd2Var.K0()) {
-            canvas.drawPath(yb6Var, this.i);
-        } else {
-            n97 n97Var = vd2Var.N6;
-            if (n97Var == null || n97Var.c == null) {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], vd2Var.getPaddingTop() + iArr2[1]);
-                vd2Var.L0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - vd2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
-            } else {
-                canvas.save();
-                vd2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -vd2Var.N6.r);
-                canvas.drawPaint(vd2Var.N6.c);
-                canvas.restore();
-            }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
-            }
-        }
-        canvas.clipPath(yb6Var);
-        this.j.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class sc0 extends hf9 {
+public final class sc0 extends ye9 {
     public final ArrayList g3;
     public final int h3;
     public int i3;
@@ -20,11 +20,11 @@ public final class sc0 extends hf9 {
         byte b;
         this.l3 = wc0Var;
         this.g3 = new ArrayList();
-        this.h3 = dv7.d3;
+        this.h3 = ru7.d3;
         this.i3 = -1;
-        ra6 ra6Var = new ra6();
-        ra6Var.i1(0);
-        setLayoutManager(ra6Var);
+        pa6 pa6Var = new pa6();
+        pa6Var.i1(0);
+        setLayoutManager(pa6Var);
         int i = 0;
         while (true) {
             b = 1;
@@ -35,7 +35,7 @@ public final class sc0 extends hf9 {
             int i2 = this.h3;
             this.h3 = i2 + 1;
             rc0Var.a = i2;
-            int[] iArr = wc0.d0[i];
+            int[] iArr = wc0.f0[i];
             rc0Var.c = iArr[0];
             rc0Var.d = iArr[1];
             rc0Var.e = iArr[2];
@@ -48,7 +48,7 @@ public final class sc0 extends hf9 {
             int i4 = this.h3;
             this.h3 = i4 + 1;
             rc0Var2.a = i4;
-            int[] iArr2 = wc0.e0[i3];
+            int[] iArr2 = wc0.g0[i3];
             rc0Var2.c = iArr2[0];
             rc0Var2.d = iArr2[1];
             rc0Var2.e = 0;
@@ -56,7 +56,7 @@ public final class sc0 extends hf9 {
             rc0Var2.b = true;
             this.g3.add(rc0Var2);
         }
-        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        setPadding(am.M(4.0f), 0, am.M(4.0f), 0);
         setClipToPadding(false);
         this.g1 = true;
         setOnItemClickListener(new u(this, (byte) 6));
@@ -85,15 +85,15 @@ public final class sc0 extends hf9 {
         this.j3.f();
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.j3.b();
         wc0 wc0Var = this.l3;
-        wc0Var.Q = size;
-        if (size < bm.M(39.0f)) {
-            wc0Var.Q = bm.M(39.0f);
-        } else if (wc0Var.Q > bm.M(150.0f)) {
-            wc0Var.Q = bm.M(48.0f);
+        wc0Var.P = size;
+        if (size < am.M(39.0f)) {
+            wc0Var.P = am.M(39.0f);
+        } else if (wc0Var.P > am.M(150.0f)) {
+            wc0Var.P = am.M(48.0f);
         }
         super.onMeasure(i, i2);
     }

@@ -1,13 +1,18 @@
 // default package
 
-import android.graphics.RectF;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class oob {
-    public final RectF a;
+    public final HashMap a = new HashMap();
 
-    public oob(RectF rectF) {
-        this.a = rectF;
+    public oob(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
+        }
     }
 }

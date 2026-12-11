@@ -1,15 +1,19 @@
 // default package
 
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class vxe implements fy7 {
+    public static final vxe a = new vxe();
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class vxe {
-    public static void a() {
-        SharedPreferences.Editor edit = xi7.e1().edit();
-        for (am5 am5Var : am5.values()) {
-            edit.remove(am5Var.a);
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        edit.apply();
+        throw null;
     }
 }

@@ -6,9 +6,9 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class a45 extends fxe {
+public final class a45 extends xwe {
     public final boolean a;
     public final Paint b = new Paint();
     public final Paint c;
@@ -28,12 +28,12 @@ public final class a45 extends fxe {
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void b() {
         this.e = -1;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void c(Canvas canvas) {
         Paint paint;
         float f;
@@ -120,7 +120,7 @@ public final class a45 extends fxe {
             float f13 = e45Var.e;
             float f14 = f12 + f13;
             canvas.translate(-f11, -f14);
-            e45Var.f.J(f11, f14, bounds.right + f10, f13 + bounds.bottom, canvas);
+            e45Var.f.P(f11, f14, bounds.right + f10, f13 + bounds.bottom, canvas);
             canvas.restore();
             f3 = f7;
             f4 = f8;
@@ -134,7 +134,7 @@ public final class a45 extends fxe {
         canvas.restore();
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void e(float f) {
         this.b.setAlpha(Math.round(f * 255.0f));
     }

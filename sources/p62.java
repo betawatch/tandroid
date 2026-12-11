@@ -1,71 +1,65 @@
 // default package
 
 import android.view.View;
+import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p62 implements bk, xe9, vcd {
+public final /* synthetic */ class p62 implements tv2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ p62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+    public /* synthetic */ p62(byte b, Object obj, boolean z) {
         this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+        this.b = obj;
+        this.c = z;
     }
 
-    @Override // bk
-    public final void A(int i, int i2, boolean z) {
+    @Override // tv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        boolean z = false;
+        boolean z2 = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                boolean z2 = ChatAttachAlertPhotoLayout.J1;
-                f32 f32Var = chatAttachAlertPhotoLayout.d;
-                f32Var.C();
-                f32Var.d3.x0(7, false, z, i, 0, 0L, f32Var.w0(), false, 0L);
+                ArrayList arrayList = (ArrayList) obj2;
+                View view = (View) obj;
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                if (view instanceof of8) {
+                    of8 of8Var = (of8) view;
+                    vt6 photoEntry = of8Var.getPhotoEntry();
+                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
+                        z = true;
+                    }
+                    of8Var.setHasSpoiler(z);
+                    break;
+                }
+                break;
+            case 1:
+                ArrayList arrayList2 = (ArrayList) obj2;
+                View view2 = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                if (view2 instanceof of8) {
+                    of8 of8Var2 = (of8) view2;
+                    vt6 photoEntry2 = of8Var2.getPhotoEntry();
+                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
+                        z = true;
+                    }
+                    of8Var2.setHighQuality(z);
+                    break;
+                }
                 break;
             default:
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                f32 f32Var2 = chatAttachAlertPhotoLayout.d;
-                f32Var2.C();
-                f32Var2.d3.x0(4, true, z, i, 0, 0L, f32Var2.w0(), false, 0L);
+                Float f = (Float) obj;
+                a31 a31Var = ((v21) obj2).b.q;
+                if (a31Var != null && !z2) {
+                    a31Var.b(r4.e.getHeight() - f.floatValue());
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // vcd
-    public final void b(float f) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        l72 l72Var = chatAttachAlertPhotoLayout.e0;
-        if (l72Var != null) {
-            chatAttachAlertPhotoLayout.N0 = f;
-            l72Var.setZoom(f);
-        }
-        chatAttachAlertPhotoLayout.M0(true);
-    }
-
-    @Override // xe9
-    public final boolean d(int i, View view) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        f32 f32Var = chatAttachAlertPhotoLayout.d;
-        if (!f32Var.c2) {
-            if (i == 0 && chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1) {
-                z22 z22Var = f32Var.d3;
-                if (z22Var != null) {
-                    z22Var.x0(0, false, true, 0, 0, 0L, f32Var.w0(), false, 0L);
-                }
-                return true;
-            }
-            if (view instanceof xf8) {
-                mg9 mg9Var = chatAttachAlertPhotoLayout.U;
-                boolean z2 = !((xf8) view).b();
-                chatAttachAlertPhotoLayout.W = z2;
-                mg9Var.d(i, view, z2);
-            }
-        }
-        return false;
     }
 }

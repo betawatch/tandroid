@@ -1,159 +1,63 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class l2c extends zz5 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public qz m;
-
-    public l2c(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+public enum l2c extends a5c {
+    public l2c() {
+        super("TagName", 9);
     }
 
-    public final void A() {
-        if (this.m == null) {
-            this.m = new qz();
-        }
-        String str = this.g;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            String trim = str.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
-                qz qzVar = this.m;
-                String str2 = this.g;
-                int h = qzVar.h(str2);
-                if (h != -1) {
-                    qzVar.c[h] = sb2;
-                } else {
-                    int i = qzVar.a;
-                    int i2 = i + 1;
-                    if (i2 < i) {
-                        jh6.j("Must be true");
-                        return;
-                    }
-                    String[] strArr = qzVar.b;
-                    int length = strArr.length;
-                    if (length < i2) {
-                        int i3 = length >= 4 ? i << 1 : 4;
-                        if (i2 <= i3) {
-                            i2 = i3;
-                        }
-                        String[] strArr2 = new String[i2];
-                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                        qzVar.b = strArr2;
-                        String[] strArr3 = qzVar.c;
-                        String[] strArr4 = new String[i2];
-                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                        qzVar.c = strArr4;
-                    }
-                    String[] strArr5 = qzVar.b;
-                    int i4 = qzVar.a;
-                    strArr5[i4] = str2;
-                    qzVar.c[i4] = sb2;
-                    qzVar.a = i4 + 1;
-                }
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
+    
+        r0 = rl1.c(r2, r14.h, r0, r3 - r0);
+     */
+    @Override // a5c
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char c;
+        rl1Var.b();
+        int i = rl1Var.e;
+        int i2 = rl1Var.c;
+        char[] cArr = rl1Var.a;
+        while (true) {
+            int i3 = rl1Var.e;
+            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
+                break;
+            } else {
+                rl1Var.e = i3 + 1;
             }
         }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        zz5.t(sb);
-        this.i = null;
-    }
-
-    @Override // zz5
-    /* renamed from: B, reason: merged with bridge method [inline-methods] */
-    public l2c s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        zz5.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
+        String str = "";
+        k2cVar.i.y(str);
+        char d = rl1Var.d();
+        if (d == 0) {
+            k2cVar.i.y(a5c.J0);
+            return;
         }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
+        if (d != ' ') {
+            if (d == '/') {
+                k2cVar.c = a5c.f0;
+                return;
+            }
+            v2c v2cVar = a5c.a;
+            if (d == '>') {
+                k2cVar.k();
+                k2cVar.c = v2cVar;
+                return;
+            }
+            if (d == 65535) {
+                k2cVar.l(this);
+                k2cVar.c = v2cVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                f2c f2cVar = k2cVar.i;
+                f2cVar.getClass();
+                f2cVar.y(String.valueOf(d));
+                return;
+            }
         }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
-        } else {
-            sb.append(str);
-        }
-    }
-
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
-        }
-    }
-
-    public final void y(String str) {
-        String str2 = this.e;
-        if (str2 != null) {
-            str = str2.concat(str);
-        }
-        this.e = str;
-        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        jh6.j("Must be false");
-        return null;
+        k2cVar.c = a5c.X;
     }
 }

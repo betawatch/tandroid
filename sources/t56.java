@@ -2,48 +2,36 @@
 
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t56 implements Runnable {
+public final /* synthetic */ class t56 implements xkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g76 b;
+    public final /* synthetic */ ica b;
 
-    public /* synthetic */ t56(g76 g76Var, byte b) {
+    public /* synthetic */ t56(ica icaVar, byte b) {
         this.a = b;
-        this.b = g76Var;
+        this.b = icaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xkc
+    public final void a(Object obj) {
         byte b = this.a;
-        g76 g76Var = this.b;
+        ica icaVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                try {
-                    g76Var.run();
+                String str2 = LaunchActivity.D1;
+                if (icaVar != null && "paid".equals(str)) {
+                    icaVar.run();
                     break;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
                 }
-            case 1:
-                String str2 = LaunchActivity.C1;
-                try {
-                    g76Var.run();
-                    break;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
+                break;
             default:
-                String str3 = LaunchActivity.C1;
-                try {
-                    g76Var.run();
+                if (icaVar != null && "paid".equals(str)) {
+                    icaVar.run();
                     break;
-                } catch (Exception e3) {
-                    mf4.g(e3, true);
                 }
+                break;
         }
     }
 }

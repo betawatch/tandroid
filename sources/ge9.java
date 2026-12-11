@@ -1,8 +1,31 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class ge9 extends Drawable {
+public abstract class ge9 extends xe9 {
+    public boolean E(ye9 ye9Var) {
+        return true;
+    }
+
+    public String F(int i) {
+        return null;
+    }
+
+    public void G(ye9 ye9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(ye9 ye9Var) {
+        return ye9Var.computeVerticalScrollOffset() / ((e() * ye9Var.getChildAt(0).getMeasuredHeight()) - ye9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void J(ye9 ye9Var) {
+    }
+
+    public void K() {
+    }
 }

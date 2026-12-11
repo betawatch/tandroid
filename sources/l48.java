@@ -1,38 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class l48 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y48 b;
+public final class l48 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final e61 W;
+    public boolean a0;
 
-    public /* synthetic */ l48(y48 y48Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
+    public l48(m48 m48Var, Context context) {
+        super(context, m48Var.g1);
+        this.W = new e61(this);
+        this.a0 = true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                y48Var.B1 = 0.0f;
-                y48Var.z1.setAlpha(1.0f);
-                y48Var.z1.setVisibility(8);
-                y48Var.z1.k();
-                break;
-            case 1:
-                y48Var.T1.setTranslationY(0.0f);
-                break;
-            default:
-                y48Var.W1 = false;
-                y48Var.T1.setTranslationY(0.0f);
-                y48Var.n0();
-                break;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
         }
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        e61 e61Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            e61Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            e61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

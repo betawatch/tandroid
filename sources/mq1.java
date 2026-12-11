@@ -1,104 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mq1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
+public final class mq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ hw1 d;
 
-    public /* synthetic */ mq1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    public mq1(hw1 hw1Var, boolean z, boolean z2, boolean z3) {
+        this.d = hw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ys1 ys1Var;
-        vd2 vd2Var;
-        pa7 primaryMessageObject;
-        TLRPC.Message message;
-        byte b = this.a;
-        kw1 kw1Var = this.b;
-        switch (b) {
-            case 0:
-                kw1Var.k5();
-                break;
-            case 1:
-                kw1Var.W4();
-                break;
-            case 2:
-                if (!e.hasSheets(kw1Var) && (ys1Var = kw1Var.a0) != null) {
-                    ys1Var.setFieldFocused(true);
-                    kw1Var.a0.n1();
-                    break;
-                }
-                break;
-            case 3:
-                kw1Var.Fd();
-                kw1Var.N7();
-                bm.e0(kw1Var.A0, new tm1(kw1Var, (byte) 5));
-                kw1Var.G5();
-                ps1 ps1Var = kw1Var.m3;
-                if (ps1Var != null) {
-                    ps1Var.setTranslationX(kw1Var.n7() / 2.0f);
-                }
-                os1 os1Var = kw1Var.n3;
-                if (os1Var != null) {
-                    os1Var.setTranslationX(kw1Var.n7() / 2.0f);
-                }
-                FrameLayout frameLayout = kw1Var.f1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationX(kw1Var.n7() / 2.0f);
-                }
-                kw1Var.e5();
-                kw1Var.F5();
-                break;
-            case 4:
-                l6c f0 = l6c.f0(-kw1Var.l6, 0L);
-                f0.E = kw1Var;
-                kw1Var.presentFragment(f0);
-                break;
-            case 5:
-                FrameLayout.LayoutParams e = k1f.e(-1, -2, 87);
-                e.bottomMargin = kw1Var.a0.getMeasuredHeight();
-                kw1Var.m1.addView(kw1Var.N1, e);
-                kw1Var.N1.setTranslationY(-bm.n);
-                kw1Var.N1.p(0.0f, kw1Var.a0.getEmojiButton().getX() + bm.M(22.0f));
-                kw1Var.N1.w();
-                break;
-            case 6:
-                int i = kw1.Md;
-                kw1Var.l5();
-                break;
-            case 7:
-                int i2 = kw1.Md;
-                if (kw1Var.O1 == null) {
-                    vd2 vd2Var2 = null;
-                    for (int childCount = kw1Var.A0.getChildCount() - 1; childCount >= 0; childCount--) {
-                        View childAt = kw1Var.A0.getChildAt(childCount);
-                        if ((childAt instanceof vd2) && (primaryMessageObject = (vd2Var = (vd2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
-                            vd2Var2 = vd2Var;
-                        }
-                    }
-                    kw1Var.Wb(vd2Var2);
-                    break;
-                }
-                break;
-            case 8:
-                int i3 = kw1.Md;
-                kw1Var.hb();
-                break;
-            default:
-                if (kw1Var.getParentLayout() != null) {
-                    f8c.M0(kw1Var);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        hw1 hw1Var = this.d;
+        hw1Var.b3 = null;
+        hw1Var.Y2.setVisibility(this.a ? 0 : 4);
+        hw1Var.a3.setVisibility(this.b ? 0 : 4);
+        hw1Var.Z2.setVisibility(this.c ? 0 : 4);
     }
 }

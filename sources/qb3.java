@@ -1,35 +1,23 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qb3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tb3 b;
+public final class qb3 extends gma {
+    public final /* synthetic */ rb3 Q2;
 
-    public /* synthetic */ qb3(tb3 tb3Var, byte b) {
-        this.a = b;
-        this.b = tb3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qb3(rb3 rb3Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = rb3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        tb3 tb3Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                tb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new qb3(tb3Var, b2));
-                break;
-            default:
-                tb3Var.getMessagesController().a3(true);
-                break;
+    @Override // gma
+    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            am.g3(new gx2(this, vn6Var, i), 250L);
         }
     }
 }

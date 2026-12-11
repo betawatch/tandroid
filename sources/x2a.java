@@ -1,44 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class x2a extends an {
-    public final gn d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ScrollSlidingTextTabStrip f;
+public final class x2a implements f3a {
+    public final /* synthetic */ mw2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x2a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new gn(360L, this, t63.h);
+    public x2a(mw2 mw2Var) {
+        this.a = mw2Var;
     }
 
-    @Override // an, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(this.f.o0);
-        if (d > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (bm.U1(1.0f, 0.5f, d) * 255.0f));
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
-        if (d > 0.0f) {
-            canvas2.restore();
+    @Override // f3a
+    public final boolean A1(int i) {
+        return true;
+    }
+
+    @Override // f3a
+    public final vn6 D0() {
+        return null;
+    }
+
+    @Override // f3a
+    public final vn6 W0() {
+        return null;
+    }
+
+    @Override // f3a
+    public final void o(int i) {
+        mw2 mw2Var = this.a;
+        mw2Var.f();
+        if (i != 0) {
+            mw2Var.F();
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setSelected(this.f.r == this.e);
+    @Override // f3a
+    public final void X1(ArrayList arrayList) {
     }
 }

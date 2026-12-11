@@ -1,20 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r7d implements RequestTimeDelegate {
-    public final /* synthetic */ t7d a;
-    public final /* synthetic */ s7d b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class r7d {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public /* synthetic */ r7d(t7d t7dVar, s7d s7dVar) {
-        this.a = t7dVar;
-        this.b = s7dVar;
+    public r7d(String str) {
+        if (!n9f.a(str)) {
+            ih6.i("'name' is not a valid token.");
+            throw null;
+        }
+        this.a = str;
+        this.b = new LinkedHashMap();
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        bm.f3(new ydb((Object) this.a, (Object) this.b, j, (byte) 15));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

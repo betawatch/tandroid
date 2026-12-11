@@ -1,37 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class itb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ktb c;
+public final class itb extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    public /* synthetic */ itb(ktb ktbVar, int i, byte b) {
-        this.a = b;
-        this.c = ktbVar;
-        this.b = i;
+    public itb(Context context) {
+        super(context);
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity((jh6.a0 ? 5 : 3) | 16);
+        textView.setPadding(0, 0, 0, am.M(3.0f));
+        boolean z = jh6.a0;
+        addView(textView, b1f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         int i = this.b;
-        ktb ktbVar = this.c;
-        switch (b) {
-            case 0:
-                ktbVar.r = 0;
-                ktbVar.setBackgroundColor(i);
-                ktbVar.invalidate();
-                break;
-            default:
-                ktbVar.setBackgroundColor(i);
-                ktbVar.r = 0;
-                ktbVar.invalidate();
-                break;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            canvas.drawCircle(!jh6.a0 ? am.M(28.0f) : getMeasuredWidth() - am.M(28.0f), getMeasuredHeight() / 2, am.M(10.0f), d);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

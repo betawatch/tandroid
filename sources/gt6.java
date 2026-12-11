@@ -1,36 +1,23 @@
 // default package
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gt6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ glc b;
-    public final /* synthetic */ Uri c;
+public final class gt6 implements Runnable {
+    public final /* synthetic */ MediaController a;
 
-    public /* synthetic */ gt6(glc glcVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = glcVar;
-        this.c = uri;
+    public gt6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        glc glcVar = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                glcVar.a(uri);
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                glcVar.a(uri);
-                break;
+        MediaController mediaController = this.a;
+        ca7 ca7Var = mediaController.v0;
+        if (ca7Var == null) {
+            return;
         }
+        gf4.H(ca7Var.K1).d0(mediaController.v0.F0(), true, false);
     }
 }

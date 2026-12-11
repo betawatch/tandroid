@@ -1,37 +1,90 @@
 // default package
 
-import j$.util.Objects;
+import android.util.SparseArray;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pr6 implements Comparable {
-    public final long a;
-    public final long b;
+public final class pr6 implements q6a {
+    public final qj2 a;
+    public final SparseArray b;
     public final long c;
+    public final int d;
 
-    public pr6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((pr6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public pr6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        qj2 qj2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list == null || list.isEmpty()) {
+            qj2Var = null;
+        } else {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                or6 or6Var = (or6) list.get(i4);
+                jArr3[i4] = or6Var.a;
+                jArr[i4] = or6Var.b;
+            }
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
+            }
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
+            }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                hod.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            qj2Var = new qj2(iArr, jArr, jArr2, jArr3);
         }
-        if (!(obj instanceof pr6)) {
-            return false;
-        }
-        pr6 pr6Var = (pr6) obj;
-        return this.a == pr6Var.a && this.b == pr6Var.b && this.c == pr6Var.c;
+        this.a = qj2Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+    @Override // q6a
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        return (list == null || list.isEmpty()) ? false : true;
+    }
+
+    @Override // q6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // q6a
+    public final p6a f(long j) {
+        qj2 qj2Var = this.a;
+        if (qj2Var != null) {
+            return qj2Var.f(j);
+        }
+        s6a s6aVar = s6a.c;
+        return new p6a(s6aVar, s6aVar);
+    }
+
+    @Override // q6a
+    public final long h() {
+        return this.c;
     }
 }

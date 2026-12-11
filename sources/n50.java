@@ -5,20 +5,20 @@ import android.media.AudioRouting;
 import android.media.AudioTrack;
 import android.os.Handler;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class n50 {
     public final AudioTrack a;
-    public final oo6 b;
+    public final no6 b;
     public final Handler c;
     public l50 d;
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, l50] */
-    public n50(AudioTrack audioTrack, oo6 oo6Var) {
+    public n50(AudioTrack audioTrack, no6 no6Var) {
         this.a = audioTrack;
-        this.b = oo6Var;
-        Handler q = wkc.q(null);
+        this.b = no6Var;
+        Handler q = nkc.q(null);
         this.c = q;
         ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: l50
             @Override // android.media.AudioRouting.OnRoutingChangedListener
@@ -42,7 +42,7 @@ public final class n50 {
     public final /* synthetic */ void a(AudioRouting audioRouting) {
         AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
         if (routedDevice != null) {
-            this.c.post(new f40(this, routedDevice, (byte) 4));
+            this.c.post(new d40(this, routedDevice, (byte) 4));
         }
     }
 

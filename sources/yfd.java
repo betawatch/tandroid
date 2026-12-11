@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class yfd extends tgd {
-    public abstract ib4[] f(qfd qfdVar);
+public final class yfd extends fsb {
+    public final /* synthetic */ esb d;
 
-    public abstract boolean g(qfd qfdVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yfd(esb esbVar, hb4[] hb4VarArr, boolean z, int i) {
+        super(hb4VarArr, z, i);
+        this.d = esbVar;
+    }
 
-    public abstract int h(qfd qfdVar);
+    @Override // fsb
+    public final void c(h55 h55Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(h55Var, taskCompletionSource);
+    }
 }

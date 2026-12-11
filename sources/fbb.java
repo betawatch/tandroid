@@ -1,147 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fbb extends FrameLayout {
-    public lf0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
-    public boolean h;
-    public dt8 n;
-    public boolean r;
-    public boolean s;
-    public iwb w;
+public final class fbb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gbb b;
 
-    static {
-        new AccelerateInterpolator(0.5f);
+    public /* synthetic */ fbb(gbb gbbVar, byte b) {
+        this.a = b;
+        this.b = gbbVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        lf0 lf0Var = this.a;
-        if (view == lf0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (j2 / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        lf0Var.setScaleX(f);
-                        lf0Var.setScaleY(this.f);
-                        lf0Var.invalidate();
-                        invalidate();
-                    }
-                }
-                f2 = (j2 / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    lf0Var.setScaleX(f);
-                    lf0Var.setScaleY(this.f);
-                    lf0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                lf0Var.setScaleX(f);
-                lf0Var.setScaleY(this.f);
-                lf0Var.invalidate();
-                invalidate();
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gbb gbbVar = this.b;
+        switch (b) {
+            case 0:
+                gbbVar.s.setVisibility(8);
+                break;
+            case 1:
+                gbbVar.s.setVisibility(8);
+                break;
+            default:
+                gbbVar.s.setVisibility(8);
+                break;
         }
-        return drawChild;
-    }
-
-    public Object getParentObject() {
-        return this.c;
-    }
-
-    public la7 getSendAnimationData() {
-        lf0 lf0Var = this.a;
-        ImageReceiver imageReceiver = lf0Var.getImageReceiver();
-        if (!imageReceiver.E()) {
-            return null;
-        }
-        la7 la7Var = new la7();
-        lf0Var.getLocationInWindow(new int[2]);
-        la7Var.a = imageReceiver.r() + r2[0];
-        la7Var.b = imageReceiver.s() + r2[1];
-        la7Var.c = imageReceiver.N0;
-        return la7Var;
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
-            return;
-        }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
-            }
-        }
-        if (str != null) {
-            StringBuilder l = k10.l(str, " ");
-            l.append(kh6.M0(2131753921, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(kh6.M0(2131753921, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + bm.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(78.0f), TLObject.FLAG_30));
-    }
-
-    public void setClearsInputField(boolean z) {
-        this.h = z;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        lf0 lf0Var = this.a;
-        if ((lf0Var.getImageReceiver().f1 != 0) != z) {
-            lf0Var.getImageReceiver().f1 = z ? 1 : 0;
-            lf0Var.invalidate();
-        }
-        super.setPressed(z);
-    }
-
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
     }
 }

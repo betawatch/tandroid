@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class cgd {
-    public final dgd a;
-    public final yxa b;
+import com.google.android.gms.common.api.Scope;
 
-    public cgd(dgd dgdVar, yxa yxaVar) {
-        this.a = dgdVar;
-        this.b = yxaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class cgd {
+    public static final cx5 a;
+    public static final zo b;
+
+    static {
+        xo xoVar = new xo();
+        cx5 cx5Var = new cx5((byte) 2);
+        a = cx5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new zo("SignIn.API", cx5Var, xoVar);
     }
 }

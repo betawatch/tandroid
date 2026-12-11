@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class qo7 {
-    public final g59 a;
+import android.os.FileObserver;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-    public qo7(g59 g59Var) {
-        this.a = g59Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class qo7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public qo7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
+    }
+
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            ((dv4) it.next()).invoke(str);
+        }
     }
 }

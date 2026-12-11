@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ru0 {
     public final int a;
@@ -44,7 +44,7 @@ public final class ru0 {
         this.h = true;
         TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
         int i = this.a;
-        getsuggestedstarrefbots.peer = xi7.s1(i).j1(this.b);
+        getsuggestedstarrefbots.peer = li7.s1(i).j1(this.b);
         getsuggestedstarrefbots.limit = 20;
         int i2 = this.g;
         getsuggestedstarrefbots.order_by_date = i2 == 3;
@@ -54,6 +54,6 @@ public final class ru0 {
         } else {
             getsuggestedstarrefbots.offset = this.j;
         }
-        ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new tf(this, (byte) 7));
+        ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new sf(this, (byte) 7));
     }
 }

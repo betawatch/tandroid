@@ -1,39 +1,68 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class roa extends sf9 {
-    public final /* synthetic */ loa a;
+public final class roa extends ao4 {
+    public final /* synthetic */ eoa V;
+    public final /* synthetic */ era W;
 
-    public roa(loa loaVar) {
-        this.a = loaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public roa(era eraVar, Context context, ewb ewbVar, eoa eoaVar) {
+        super(context, ewbVar);
+        this.W = eraVar;
+        this.V = eoaVar;
     }
 
-    @Override // sf9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, fg9 fg9Var) {
-        if (!(view instanceof ora)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    @Override // ao4
+    public final int getColumnsCount() {
+        return this.W.p1[era.m0(this.V.F) ? 1 : 0];
+    }
+
+    @Override // ao4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.F;
+        if (i == 0 || i == 5) {
+            return 2;
         }
-        ora oraVar = (ora) view;
-        loa loaVar = this.a;
-        loaVar.n.getClass();
-        int S = RecyclerView.S(oraVar);
-        int i = loaVar.r.J;
-        oraVar.b0 = S < i;
-        int i2 = S % i;
-        oraVar.W = i2 == 0;
-        oraVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.L0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (era.m0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
+    }
+
+    @Override // ao4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        era eraVar = this.W;
+        Paint paint = eraVar.W0;
+        if (eraVar.e2 == null) {
+            paint.setColor(eraVar.e0(jwb.d6));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        } else {
+            canvas2 = canvas;
+        }
+        super.onDraw(canvas2);
     }
 }

@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.View;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public abstract class zl2 extends LinearLayout {
     public final Paint a;
@@ -62,11 +62,10 @@ public abstract class zl2 extends LinearLayout {
             this.f[i7].setImeOptions(268435461);
             this.f[i7].setTextSize(1, 20.0f);
             this.f[i7].setMaxLines(1);
-            this.f[i7].setTypeface(bm.o());
+            this.f[i7].setTypeface(am.o());
             this.f[i7].setPadding(0, 0, 0, 0);
             this.f[i7].setGravity(17);
             nm2[] nm2VarArr3 = this.f;
-            byte b = 8;
             if (i2 == 3) {
                 nm2VarArr3[i7].setEnabled(false);
                 this.f[i7].setInputType(0);
@@ -87,17 +86,17 @@ public abstract class zl2 extends LinearLayout {
                     i9 = 7;
                     i4 = 42;
                     i5 = 34;
-                    addView(this.f[i7], k1f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+                    addView(this.f[i7], b1f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
                     this.f[i7].addTextChangedListener(new yl2(this, i7, i));
-                    this.f[i7].setOnEditorActionListener(new t6(this, b));
+                    this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
                     i7++;
                 }
             }
             i5 = i8;
             i4 = i3;
-            addView(this.f[i7], k1f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+            addView(this.f[i7], b1f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
             this.f[i7].addTextChangedListener(new yl2(this, i7, i));
-            this.f[i7].setOnEditorActionListener(new t6(this, b));
+            this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
             i7++;
         }
     }
@@ -139,10 +138,10 @@ public abstract class zl2 extends LinearLayout {
                     }
                 }
                 float successProgress = nm2Var.getSuccessProgress();
-                int f = vo2.f(successProgress, vo2.f(nm2Var.getErrorProgress(), vo2.f(nm2Var.getFocusedProgress(), nwb.x0(null, nwb.k6, false), nwb.x0(null, nwb.l6, false)), nwb.x0(null, nwb.q7, false)), nwb.x0(null, nwb.i7, false));
+                int f = vo2.f(successProgress, vo2.f(nm2Var.getErrorProgress(), vo2.f(nm2Var.getFocusedProgress(), jwb.x0(null, jwb.k6, false), jwb.x0(null, jwb.l6, false)), jwb.x0(null, jwb.q7, false)), jwb.x0(null, jwb.i7, false));
                 Paint paint = this.a;
                 paint.setColor(f);
-                RectF rectF = bm.P;
+                RectF rectF = am.P;
                 rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
                 float f2 = this.c;
                 rectF.inset(f2, f2);
@@ -150,7 +149,7 @@ public abstract class zl2 extends LinearLayout {
                     float f3 = -Math.max(0.0f, (nm2Var.getSuccessScaleProgress() - 1.0f) * this.c);
                     rectF.inset(f3, f3);
                 }
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+                canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
             }
         }
         super.dispatchDraw(canvas);
@@ -164,7 +163,7 @@ public abstract class zl2 extends LinearLayout {
         nm2 nm2Var = (nm2) view;
         canvas.save();
         float f = nm2Var.W1;
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
         float f2 = this.c;
         rectF.inset(f2, f2);
@@ -205,7 +204,7 @@ public abstract class zl2 extends LinearLayout {
             if (i >= nm2VarArr.length) {
                 return sb.toString();
             }
-            sb.append(ze8.i(nm2VarArr[i].getText().toString(), false));
+            sb.append(qe8.i(nm2VarArr[i].getText().toString(), false));
             i++;
         }
     }
@@ -213,7 +212,7 @@ public abstract class zl2 extends LinearLayout {
     @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        float M = bm.M(1.5f);
+        float M = am.M(1.5f);
         this.c = M;
         this.a.setStrokeWidth(M);
     }

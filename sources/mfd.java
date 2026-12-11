@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class mfd {
-    public final lfd a;
+public final class mfd extends p55 {
+    public final k55 b;
 
-    public mfd(lfd lfdVar) {
-        this.a = lfdVar;
+    public mfd(k55 k55Var) {
+        this.b = k55Var;
     }
-
-    public abstract void a();
 }

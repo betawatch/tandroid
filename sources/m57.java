@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface m57 {
-    m57 a();
+public final class m57 {
+    public final bi0 a;
+    public final h57 b;
+    public final l57 c;
 
-    m57 b();
-
-    m57 c(zrf zrfVar);
-
-    ai0 d(yy6 yy6Var);
+    public m57(bi0 bi0Var, h57 h57Var, l57 l57Var) {
+        this.a = bi0Var;
+        this.b = h57Var;
+        this.c = l57Var;
+    }
 }

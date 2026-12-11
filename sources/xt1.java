@@ -1,164 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ProfileActivity;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xt1 extends qua {
-    public final /* synthetic */ byte O0;
-    public final Object P0;
+public final class xt1 implements ru1 {
+    public final /* synthetic */ hw1 a;
+    public final /* synthetic */ hw1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xt1(Context context, AtomicReference atomicReference) {
-        super(context);
-        this.O0 = (byte) 1;
-        this.P0 = atomicReference;
+    public xt1(hw1 hw1Var, hw1 hw1Var2) {
+        this.b = hw1Var;
+        this.a = hw1Var2;
     }
 
-    @Override // qua
-    public final boolean k(CharSequence charSequence) {
-        qua quaVar;
-        switch (this.O0) {
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) this.P0;
-                if (atomicReference != null && (quaVar = (qua) atomicReference.get()) != null) {
-                    quaVar.k(charSequence);
-                }
-                return l(charSequence, false);
-            default:
-                return super.k(charSequence);
+    @Override // ru1
+    public final void b(boolean z, boolean z2) {
+        z21 z21Var;
+        int i;
+        hw1 hw1Var = this.b;
+        if (!z) {
+            ca7 ca7Var = (ca7) hw1Var.X4.get(Integer.valueOf(hw1Var.Z4));
+            if (ca7Var == null) {
+                ca7Var = (ca7) hw1Var.G6[0].get(hw1Var.Z4);
+            }
+            hw1Var.Lc(ca7Var);
+            return;
         }
-    }
-
-    @Override // qua, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.O0) {
-            case 2:
-                super.onAttachedToWindow();
-                ((zb8) this.P0).s.a();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+        ArrayList arrayList = new ArrayList(hw1Var.V4);
+        ArrayList arrayList2 = new ArrayList(hw1Var.X4.values());
+        e41 e41Var = null;
+        if (z2) {
+            i = ((e) hw1Var).currentAccount;
+            SharedPreferences sharedPreferences = li7.s1(i).Z3;
+            if (hw1Var.V4.isEmpty()) {
+                sharedPreferences.edit().remove("pin_" + hw1Var.l6).commit();
+            } else {
+                sharedPreferences.edit().putInt("pin_" + hw1Var.l6, ((Integer) hw1Var.V4.get(0)).intValue()).commit();
+            }
+            hw1Var.jd(0, true);
+        } else {
+            hw1Var.getNotificationCenter().k(ru7.v0, Long.valueOf(hw1Var.l6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
         }
-    }
-
-    @Override // qua, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.O0) {
-            case 2:
-                super.onDetachedFromWindow();
-                ((zb8) this.P0).s.b();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+        e41 e41Var2 = hw1Var.P3;
+        if (e41Var2 != null) {
+            e41Var2.b();
         }
-    }
-
-    @Override // qua, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.O0) {
-            case 3:
-                int rightDrawableX = getRightDrawableX();
-                super.onDraw(canvas);
-                if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.P0).U3();
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+        hw1Var.Q3 = true;
+        int i2 = hw1Var.R3 + 1;
+        hw1Var.R3 = i2;
+        boolean z3 = hw1Var.x4;
+        hw1 hw1Var2 = this.a;
+        int c7 = z3 ? hw1Var2.c7() : hw1Var.c7();
+        if (!hw1Var.x4) {
+            hw1Var2 = hw1Var;
         }
-    }
-
-    @Override // qua, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.O0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.P0;
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (isFocusable()) {
-                    if (profileActivity.h != null || profileActivity.n != null) {
-                        StringBuilder sb = new StringBuilder(getText());
-                        if (profileActivity.n != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.n);
-                        }
-                        if (profileActivity.h != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.h);
-                        }
-                        accessibilityNodeInfo.setText(sb);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
+        ArrayList arrayList3 = new ArrayList(hw1Var2.V4);
+        cda cdaVar = new cda(this, z2, arrayList, arrayList2, c7, i2);
+        wt1 wt1Var = new wt1(this, z2, arrayList3, i2);
+        fw1 fw1Var = hw1Var.Ha;
+        if (hw1Var.getParentActivity() == null) {
+            wt1Var.run();
+        } else {
+            if (z2) {
+                b41 b41Var = new b41(hw1Var.getParentActivity(), fw1Var);
+                b41Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
+                b41Var.b.setText(jh6.M0(2131746882, null));
+                b41Var.c.setText(jh6.M0(2131746881, null));
+                z21Var = b41Var;
+            } else {
+                l31 l31Var = new l31(hw1Var.getParentActivity(), fw1Var);
+                l31Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
+                l31Var.b.setText(jh6.G(c7, "MessagesUnpinned", new Object[0]));
+                z21Var = l31Var;
+            }
+            c41 c41Var = new c41(fw1Var, hw1Var.getParentActivity(), true);
+            c41Var.b = cdaVar;
+            c41Var.c = wt1Var;
+            z21Var.setButton(c41Var);
+            e41Var = e41.g(hw1Var, z21Var, 5000);
         }
+        hw1Var.P3 = e41Var;
     }
 
-    @Override // qua
-    public final void setTextColor(int i) {
-        switch (this.O0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.P0;
-                profileActivity.X5 = i;
-                super.setTextColor(vo2.f(profileActivity.U5, i, profileActivity.i2(nwb.G6)));
-                break;
-            default:
-                super.setTextColor(i);
-                break;
-        }
+    @Override // ru1
+    public final void j(String str) {
+        this.b.ta(str, false);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        qua quaVar;
-        byte b = this.O0;
-        Object obj = this.P0;
-        switch (b) {
-            case 0:
-                super.setTranslationY(f);
-                kw1 kw1Var = (kw1) obj;
-                if (this == kw1Var.S2[0] && kw1Var.W2[1] != null) {
-                    if (kw1Var.c5 && f < 0.0f) {
-                        kw1Var.O2.setTranslationY(f / 2.0f);
-                        break;
-                    } else {
-                        kw1Var.O2.setTranslationY(0.0f);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (quaVar = (qua) atomicReference.get()) != null) {
-                    quaVar.setTranslationY(f);
-                }
-                super.setTranslationY(f);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xt1(byte b, Context context, Object obj) {
-        super(context);
-        this.O0 = b;
-        this.P0 = obj;
+    @Override // ru1
+    public final void k(int i) {
+        this.b.k(i, 0, true, 0, true, 0);
     }
 }

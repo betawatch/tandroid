@@ -1,50 +1,67 @@
 // default package
 
 import android.net.Uri;
-import java.util.Collections;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ly6 {
-    public String a;
-    public Uri b;
-    public final my6 c = new my6();
-    public final py6 d = new py6();
-    public final List e = Collections.EMPTY_LIST;
-    public final cu5 f;
-    public final long g;
-    public final ry6 h;
-    public uy6 i;
+public class ly6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public ly6() {
-        au5 au5Var = cu5.b;
-        this.f = mh9.e;
-        this.h = new ry6();
-        this.i = uy6.d;
-        this.g = -9223372036854775807L;
+    static {
+        String str = nkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    public final yy6 a() {
-        ty6 ty6Var;
-        py6 py6Var = this.d;
-        p5f.p(py6Var.b == null || py6Var.a != null);
-        Uri uri = this.b;
-        if (uri != null) {
-            ty6Var = new ty6(uri, null, py6Var.a != null ? new qy6(py6Var) : null, null, this.e, null, this.f, this.g);
-        } else {
-            ty6Var = null;
+    public ly6(ky6 ky6Var) {
+        this.a = ky6Var.a;
+        this.b = ky6Var.b;
+        this.c = ky6Var.c;
+        this.d = ky6Var.d;
+        this.e = ky6Var.e;
+        this.f = ky6Var.f;
+        this.g = ky6Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        String str = this.a;
-        if (str == null) {
-            str = "";
+        if (!(obj instanceof ly6)) {
+            return false;
         }
-        String str2 = str;
-        my6 my6Var = this.c;
-        my6Var.getClass();
-        oy6 oy6Var = new oy6(my6Var);
-        ry6 ry6Var = this.h;
-        ry6Var.getClass();
-        return new yy6(str2, oy6Var, ty6Var, new sy6(ry6Var), gz6.M, this.i);
+        ly6 ly6Var = (ly6) obj;
+        return this.a.equals(ly6Var.a) && Objects.equals(this.b, ly6Var.b) && Objects.equals(this.c, ly6Var.c) && this.d == ly6Var.d && this.e == ly6Var.e && Objects.equals(this.f, ly6Var.f) && Objects.equals(this.g, ly6Var.g);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.c;
+        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.g;
+        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

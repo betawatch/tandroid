@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nd1 implements agb, td1 {
+public final /* synthetic */ class nd1 implements vfb, td1 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ pd1 b;
 
@@ -11,9 +11,9 @@ public final /* synthetic */ class nd1 implements agb, td1 {
         this.b = pd1Var;
     }
 
-    @Override // agb
+    @Override // vfb
     public final long get() {
         byte b = this.a;
-        return this.b.A();
+        return this.b.D();
     }
 }

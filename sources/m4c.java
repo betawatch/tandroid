@@ -1,41 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum m4c extends g5c {
+public enum m4c extends a5c {
     public m4c() {
-        super("DoctypeName", 52);
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        h2c h2cVar = q2cVar.m;
-        if (ul1Var.o()) {
-            h2cVar.e.append(ul1Var.e());
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            k2cVar.c = a5c.x0;
             return;
         }
-        char d = ul1Var.d();
-        if (d == 0) {
-            q2cVar.m(this);
-            h2cVar.e.append((char) 65533);
+        if (d == '\"') {
+            k2cVar.m(this);
+            k2cVar.c = a5c.A0;
             return;
         }
-        if (d != ' ') {
-            b3c b3cVar = g5c.a;
-            if (d == '>') {
-                q2cVar.j();
-                q2cVar.c = b3cVar;
-                return;
-            } else if (d == 65535) {
-                q2cVar.l(this);
-                q2cVar.j();
-                q2cVar.c = b3cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                h2cVar.e.append(d);
-                return;
-            }
+        if (d == '\'') {
+            k2cVar.m(this);
+            k2cVar.c = a5c.B0;
+            return;
         }
-        q2cVar.c = g5c.r0;
+        v2c v2cVar = a5c.a;
+        if (d == '>') {
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+        } else if (d != 65535) {
+            k2cVar.m(this);
+            k2cVar.c = a5c.D0;
+        } else {
+            k2cVar.l(this);
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+        }
     }
 }

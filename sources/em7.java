@@ -1,53 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class em7 extends c4 {
-    public static final Parcelable.Creator<em7> CREATOR = new xed(13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+public abstract class em7 implements Closeable, y86 {
+    public static final f33 e = new f33("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final mo6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public em7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public em7(mo6 mo6Var, Executor executor) {
+        this.b = mo6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) mo6Var.b).incrementAndGet();
+        mo6Var.a(executor, epd.a, cancellationTokenSource.getToken()).addOnFailureListener(wff.f);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        r7f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        r7f.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        r7f.l(parcel, 6, this.f);
-        r7f.l(parcel, 7, this.h);
-        r7f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        r7f.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        r7f.s(parcel, r);
+    public final synchronized Task c(vv5 vv5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new am7("This detector is already closed!", 14));
+        }
+        if (vv5Var.b < 32 || vv5Var.c < 32) {
+            return Tasks.forException(new am7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new jsa(this, vv5Var), this.c.getToken());
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @kz7(p86.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
     }
 }

@@ -1,75 +1,45 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class t39 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final gn f;
-    public final gn g;
-    public final gn h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public t39(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        zc0 zc0Var = new zc0((iwb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        t63 t63Var = t63.h;
-        this.f = new gn(420L, profileStoriesView, t63Var);
-        this.g = new gn(420L, profileStoriesView, t63Var);
-        this.h = new gn(420L, profileStoriesView, t63Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(bm.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
+    public t39(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        r65[] r65VarArr = hfb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = xi7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            zc0Var.k(b2);
-            imageReceiver.U(b2, zc0Var, null);
-            return;
+        if (!(obj instanceof t39)) {
+            return false;
         }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(ws5.c(hf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, vs5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
-            }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
-        }
-        if (photo == null || (arrayList = photo.sizes) == null) {
-            imageReceiver.f();
-        } else {
-            imageReceiver.Y(null, null, ws5.i(hf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, vs5.i(photo.sizes), 0L, null, storyItem, 0);
-        }
+        t39 t39Var = (t39) obj;
+        return Objects.equals(this.a, t39Var.a) && Objects.equals(this.b, t39Var.b) && Objects.equals(this.c, t39Var.c) && Objects.equals(this.d, t39Var.d) && Objects.equals(this.e, t39Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

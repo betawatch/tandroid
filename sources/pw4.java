@@ -1,37 +1,39 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class pw4 implements Runnable {
+public final /* synthetic */ class pw4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tw4 b;
+    public final /* synthetic */ qw4 b;
 
-    public /* synthetic */ pw4(tw4 tw4Var, byte b) {
+    public /* synthetic */ pw4(qw4 qw4Var, byte b) {
         this.a = b;
-        this.b = tw4Var;
+        this.b = qw4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ValueAnimator valueAnimator;
         byte b = this.a;
-        tw4 tw4Var = this.b;
+        qw4 qw4Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = tw4Var.e0;
-                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = tw4Var.d0) != null && valueAnimator.isRunning())) {
-                    tw4Var.j(tw4Var.M);
-                    break;
-                } else {
-                    tw4Var.n();
+                if (qw4Var.d.K == qw4Var) {
+                    qw4Var.d.a0 = false;
+                    qw4Var.d.b0 = null;
+                    qw4Var.d.h();
                     break;
                 }
                 break;
             default:
-                tw4Var.l();
+                if (qw4Var.d.K == qw4Var && !qw4Var.b) {
+                    qw4Var.d.a0 = true;
+                    Runnable runnable = qw4Var.d.b0;
+                    qw4Var.d.b0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

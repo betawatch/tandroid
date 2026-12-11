@@ -3,34 +3,34 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class qn2 extends rgc {
+public final class qn2 extends fgc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        rgc.h(new qn2());
+        fgc.h(new qn2());
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
         view.requestLayout();
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        rn2 rn2Var = new rn2(context, iwbVar, (byte) 0);
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        rn2 rn2Var = new rn2(context, ewbVar, (byte) 0);
         rn2Var.setIsSingleCell(true);
         rn2Var.setViewType(35);
         return rn2Var;
     }
 
-    @Override // rgc
-    public final boolean e(sgc sgcVar, sgc sgcVar2) {
-        return sgcVar.d == sgcVar2.d;
+    @Override // fgc
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.d == ggcVar2.d;
     }
 
-    @Override // rgc
+    @Override // fgc
     public final boolean f() {
         return false;
     }

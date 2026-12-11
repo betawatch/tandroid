@@ -8,7 +8,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class a05 extends Drawable {
     public final Paint a;
@@ -27,7 +27,7 @@ public final class a05 extends Drawable {
         this.d = 0.0f;
         paint.setColor(i);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.33f));
+        paint.setStrokeWidth(am.M(1.33f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
     }
@@ -83,7 +83,7 @@ public final class a05 extends Drawable {
                         }
                     });
                     this.g.setDuration(260L);
-                    this.g.setInterpolator(t63.h);
+                    this.g.setInterpolator(r63.h);
                     this.g.start();
                 } else {
                     this.d = z2 ? 1.0f : 0.0f;
@@ -126,7 +126,7 @@ public final class a05 extends Drawable {
             }
         });
         this.f.setDuration(220L);
-        this.f.setInterpolator(t63.h);
+        this.f.setInterpolator(r63.h);
         this.f.start();
     }
 
@@ -137,7 +137,7 @@ public final class a05 extends Drawable {
         float f = this.e;
         float f2 = this.d;
         float f3 = ((1.0f - f) * f2) + f;
-        float A = bh4.A(1.0f, f2, 1.0f - f, f);
+        float A = ah4.A(1.0f, f2, 1.0f - f, f);
         float f4 = 1.0f - f;
         Paint paint = this.a;
         int alpha = paint.getAlpha();
@@ -145,11 +145,11 @@ public final class a05 extends Drawable {
         canvas.translate(bounds.left, bounds.top);
         if (f3 > 0.0f) {
             paint.setAlpha(Math.round(alpha * f3));
-            a(canvas, width, bm.U1(15.5f, 27.0f, f4), -1.0f);
+            a(canvas, width, am.U1(15.5f, 27.0f, f4), -1.0f);
         }
         if (A > 0.0f) {
             paint.setAlpha(Math.round(alpha * A));
-            a(canvas, width, bm.U1(38.5f, 27.0f, f4), 1.0f);
+            a(canvas, width, am.U1(38.5f, 27.0f, f4), 1.0f);
         }
         paint.setAlpha(alpha);
         canvas.restore();
@@ -157,12 +157,12 @@ public final class a05 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(14.0f);
+        return am.M(14.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(14.0f);
+        return am.M(14.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

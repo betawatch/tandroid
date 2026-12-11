@@ -1,20 +1,16 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class byd {
-    public static final byd a;
-    public static final /* synthetic */ byd[] b;
+public abstract class byd {
+    public static final hb4 a;
+    public static final hb4[] b;
 
     static {
-        byd bydVar = new byd("DEFAULT", 0);
-        a = bydVar;
-        b = new byd[]{bydVar, new byd("SIGNED", 1), new byd("FIXED", 2)};
-    }
-
-    public static byd[] values() {
-        return (byd[]) b.clone();
+        hb4 hb4Var = new hb4("wallet", 1L);
+        hb4 hb4Var2 = new hb4("wallet_biometric_auth_keys", 1L);
+        hb4 hb4Var3 = new hb4("wallet_payment_dynamic_update", 2L);
+        a = hb4Var3;
+        b = new hb4[]{hb4Var, hb4Var2, hb4Var3, new hb4("wallet_1p_initialize_buyflow", 1L), new hb4("wallet_warm_up_ui_process", 1L), new hb4("wallet_get_setup_wizard_intent", 4L), new hb4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

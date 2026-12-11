@@ -1,55 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rd3 implements el5, fl5 {
-    public final b86 a;
-    public final Context b;
-    public final g59 c;
-    public final Set d;
-    public final Executor e;
+public final class rd3 implements an5 {
+    public final /* synthetic */ ud3 a;
 
-    public rd3(Context context, String str, Set set, g59 g59Var, Executor executor) {
-        this.a = new b86(new ws2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = g59Var;
-        this.b = context;
+    public rd3(ud3 ud3Var) {
+        this.a = ud3Var;
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        hl5 hl5Var = (hl5) this.a.get();
-        if (!hl5Var.g(currentTimeMillis)) {
-            return 1;
-        }
-        hl5Var.e();
-        return 3;
+    @Override // an5
+    public final void a() {
+        this.a.e.remove(this);
     }
 
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? ti0.k(this.b) : true) {
-            return Tasks.call(this.e, new qd3(this, (byte) 0));
+    @Override // an5
+    public final boolean b(Uri uri, pd pdVar, boolean z) {
+        ud3 ud3Var = this.a;
+        HashMap hashMap = ud3Var.d;
+        if (ud3Var.J == null) {
+            gm5 gm5Var = ud3Var.y;
+            boolean z2 = gm5Var != null && gm5Var.k;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            td3 td3Var = (td3) hashMap.get(uri);
+            td3Var.getClass();
+            cn5 cn5Var = td3Var.a;
+            int size = cn5Var.b.size();
+            bic it = nu5.q(cn5Var.b.values()).iterator();
+            int i = 0;
+            while (it.hasNext()) {
+                if (ud3Var.e(elapsedRealtime, (Uri) it.next())) {
+                    i++;
+                }
+            }
+            int size2 = ud3Var.E.size();
+            zt5 listIterator = ud3Var.E.listIterator(0);
+            int i2 = 0;
+            while (listIterator.hasNext()) {
+                cn5 cn5Var2 = (cn5) listIterator.next();
+                if (z2 ? ud3Var.e(elapsedRealtime, cn5Var2.b()) : ud3Var.f(cn5Var2, elapsedRealtime)) {
+                    i2++;
+                }
+            }
+            ag6 ag6Var = new ag6(z2, size, i, size2, i2);
+            ud3Var.c.getClass();
+            bg6 u3 = wff.u3(ag6Var, pdVar);
+            if (u3 != null) {
+                long j = u3.b;
+                if (z2 && u3.a == 1) {
+                    gm5 gm5Var2 = ud3Var.y;
+                    gm5Var2.getClass();
+                    return gm5Var2.a(j);
+                }
+                td3 td3Var2 = (td3) hashMap.get(uri);
+                if (td3Var2 != null) {
+                    return td3Var2.a(j, uri, null);
+                }
+            }
         }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24 ? ti0.k(this.b) : true) {
-            Tasks.call(this.e, new qd3(this, (byte) 1));
-        } else {
-            Tasks.forResult(null);
-        }
+        return false;
     }
 }

@@ -1,46 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h33 {
-    public String a;
-    public String b;
+public abstract class h33 {
+    public final Bundle a;
+    public final Bundle b;
+    public final f33 c;
 
-    public h33(String str, String str2, byte b) {
-        switch (b) {
-            case 1:
-                o5f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-                this.a = str;
-                this.b = (str2 == null || str2.length() <= 0) ? null : str2;
-                return;
-            case 2:
-                this.a = str;
-                this.b = str2;
-                return;
-            default:
-                this.a = str;
-                this.b = str2;
-                if (str.length() > 0) {
-                    return;
-                }
-                jh6.j("userId should not be empty");
-                throw null;
-        }
-    }
-
-    public final s89 a() {
-        if ("first_party".equals(this.b)) {
-            jh6.j("Serialized doc id must be provided for first party products.");
-            return null;
-        }
-        if (this.a == null) {
-            jh6.j("Product id must be provided.");
-            return null;
-        }
-        if (this.b != null) {
-            return new s89(this);
-        }
-        jh6.j("Product type must be provided.");
-        return null;
+    public h33(Bundle bundle, Bundle bundle2, f33 f33Var) {
+        this.a = bundle;
+        this.b = bundle2;
+        this.c = f33Var;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
     }
 }

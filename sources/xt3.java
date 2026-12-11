@@ -1,58 +1,9 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xt3 {
-    public final int a;
-    public final n57 b;
-    public final CopyOnWriteArrayList c;
+public interface xt3 {
+    public static final kc3 t = new kc3((byte) 26);
 
-    public xt3(CopyOnWriteArrayList copyOnWriteArrayList, int i, n57 n57Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = n57Var;
-    }
-
-    public final void a(pl2 pl2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            wt3 wt3Var = (wt3) it.next();
-            wkc.X(wt3Var.a, new nx2(this, wt3Var.b, pl2Var, (byte) 15));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            wt3 wt3Var = (wt3) it.next();
-            wkc.X(wt3Var.a, new vt3(this, wt3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            wt3 wt3Var = (wt3) it.next();
-            wkc.X(wt3Var.a, new cf4((Object) this, (Object) wt3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            wt3 wt3Var = (wt3) it.next();
-            wkc.X(wt3Var.a, new nx2(this, wt3Var.b, exc, (byte) 14));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            wt3 wt3Var = (wt3) it.next();
-            wkc.X(wt3Var.a, new vt3(this, wt3Var.b, (byte) 0));
-        }
-    }
+    void release();
 }

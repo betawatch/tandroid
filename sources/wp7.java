@@ -1,44 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wp7 implements ec1, hxc {
-    public final gc1 a;
-    public final /* synthetic */ xp7 b;
+public final class wp7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    public wp7(xp7 xp7Var, gc1 gc1Var) {
-        this.b = xp7Var;
-        this.a = gc1Var;
-    }
-
-    @Override // hxc
-    public final void a(e7a e7aVar, int i) {
-        this.a.a(e7aVar, i);
-    }
-
-    @Override // ec1
-    public final sv2 b(Object obj, vv4 vv4Var) {
-        xp7 xp7Var = this.b;
-        fc1 fc1Var = new fc1(xp7Var, this);
-        sv2 E = this.a.E((whc) obj, fc1Var);
-        if (E != null) {
-            xp7.h.set(xp7Var, null);
+    public wp7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
         }
-        return E;
     }
 
-    @Override // ec1
-    public final void e(Object obj) {
-        this.a.e(obj);
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (it.hasNext()) {
+            throw xz6.l(it);
+        }
     }
 
-    @Override // gz2
-    public final tz2 getContext() {
-        return this.a.e;
-    }
-
-    @Override // gz2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

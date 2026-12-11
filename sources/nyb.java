@@ -1,22 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class nyb extends dzb {
-    public final /* synthetic */ kw1 m2;
-    public final /* synthetic */ boolean n2;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nyb(Object obj, kw1 kw1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = kw1Var;
-        this.n2 = z;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class nyb extends nk8 {
+    public final /* synthetic */ vt6 a;
+    public final /* synthetic */ oyb b;
+
+    public nyb(oyb oybVar, vt6 vt6Var) {
+        this.b = oybVar;
+        this.a = vt6Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        iw1 iw1Var = this.m2.Da;
-        iw1Var.r(iw1Var.f, iw1Var.g, false, Boolean.valueOf(this.n2), false);
+    @Override // nk8, uk8
+    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
+        zyb zybVar = this.b.a;
+        vt6 vt6Var = this.a;
+        if (vt6Var.h != null) {
+            File file = new File(gf4.A(4), Utilities.b.nextInt() + ".jpg");
+            Point e1 = am.e1();
+            Bitmap H = us5.H(vt6Var.h, null, (float) e1.x, (float) e1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(vt6Var.h);
+            zybVar.D1 = new x4d(file2, file2, "");
+            zybVar.E1 = H;
+            zybVar.d2 = 0;
+            zybVar.z0.requestLayout();
+            zybVar.h1(false);
+            zybVar.y1 = null;
+            zybVar.o1();
+        }
+    }
+
+    @Override // nk8, uk8
+    public final boolean y() {
+        return false;
     }
 }

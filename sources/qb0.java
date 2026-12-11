@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class qb0 {
     public static final /* synthetic */ int h = 0;
@@ -24,7 +24,7 @@ public final class qb0 {
         if ((b & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        bqb.d(lu2.n("Missing required properties:", sb));
+        xpb.d(ku2.n("Missing required properties:", sb));
     }
 
     public qb0(String str, int i, String str2, String str3, long j, long j2, String str4) {
@@ -67,7 +67,7 @@ public final class qb0 {
         } else if (!str2.equals(str)) {
             return false;
         }
-        if (!js8.c(this.b, qb0Var.b)) {
+        if (!zr8.c(this.b, qb0Var.b)) {
             return false;
         }
         String str3 = qb0Var.c;
@@ -98,7 +98,7 @@ public final class qb0 {
 
     public final int hashCode() {
         String str = this.a;
-        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ js8.F(this.b)) * 1000003;
+        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ zr8.F(this.b)) * 1000003;
         String str2 = this.c;
         int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
         String str3 = this.d;
@@ -126,6 +126,6 @@ public final class qb0 {
         sb.append(", tokenCreationEpochInSecs=");
         sb.append(this.f);
         sb.append(", fisError=");
-        return k10.k(sb, this.g, "}");
+        return j10.k(sb, this.g, "}");
     }
 }

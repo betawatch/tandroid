@@ -1,55 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class es5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class es5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ us5 b;
 
-    public /* synthetic */ es5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public es5(us5 us5Var, int i) {
+        this.b = us5Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                dv7.f(i).k(dv7.X1, str, Boolean.valueOf(z));
-                break;
-            default:
-                p9d p9dVar = (p9d) s9d.a.get(str);
-                if (p9dVar != null && p9dVar.v != null) {
-                    if (!s9d.g.contains(p9dVar)) {
-                        p9dVar.M = i;
-                        p9dVar.N = z;
-                        ArrayList arrayList = s9d.f;
-                        arrayList.remove(p9dVar);
-                        arrayList.add(p9dVar);
-                        s9d.o();
-                        break;
-                    } else {
-                        p9dVar.M = i;
-                        p9dVar.v.m(i);
-                        break;
-                    }
+    public final void a(xg4 xg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = xg4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            xg4Var.S = elapsedRealtime;
+            final int i = this.a;
+            am.f3(new Runnable() { // from class: cs5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    ru7.f(i).k(ru7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
                 }
-                break;
+            });
         }
-    }
-
-    public /* synthetic */ es5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
     }
 }

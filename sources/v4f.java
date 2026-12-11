@@ -1,35 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class v4f {
-    public static final f5f a = new f5f();
-    public static final t5f b = new t5f();
+public final class v4f implements fy7 {
+    public static final v4f a = new v4f();
 
-    public abstract void a(j1f j1fVar, j1f j1fVar2, long j);
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) fef.l(obj, j);
-        if (list instanceof a5f) {
-            unmodifiableList = ((a5f) list).zze();
-        } else {
-            if (f5f.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof u9f) && (list instanceof g3f)) {
-                g3f g3fVar = (g3f) list;
-                if (g3fVar.zza()) {
-                    g3fVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        fef.d(j, obj, unmodifiableList);
+        throw null;
     }
 }

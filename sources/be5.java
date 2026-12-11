@@ -5,7 +5,7 @@ import android.animation.ObjectAnimator;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class be5 extends o8 {
     public final /* synthetic */ xe5 p;
@@ -35,7 +35,7 @@ public final class be5 extends o8 {
         arrayList.add(ObjectAnimator.ofInt(xe5Var.H4, so.b, 0));
         xe5Var.P4.playTogether(arrayList);
         xe5Var.P4.setDuration(220L);
-        xe5Var.P4.addListener(new cx4(this, (byte) 4));
+        xe5Var.P4.addListener(new ax4(this, (byte) 4));
         xe5Var.P4.start();
     }
 }

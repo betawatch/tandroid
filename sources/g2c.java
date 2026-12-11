@@ -1,23 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class g2c extends zz5 {
-    public final StringBuilder e;
+public abstract class g2c {
+    public static final lua b = new lua(null, 0, 0);
+    public final g2c a;
 
-    public g2c() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+    public g2c(g2c g2cVar) {
+        this.a = g2cVar;
     }
 
-    @Override // zz5
-    public final zz5 s() {
-        zz5.t(this.e);
-        return this;
-    }
-
-    @Override // zz5
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
-    }
+    public abstract void a(al0 al0Var, byte[] bArr);
 }

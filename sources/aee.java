@@ -1,56 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class aee implements Cloneable {
-    public final yfe a;
-    public yfe b;
+public abstract class aee {
+    public static final lee a;
 
-    public aee(yfe yfeVar) {
-        this.a = yfeVar;
-        if (yfeVar.m()) {
-            jh6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (yfe) yfeVar.d(4);
+    static {
+        a = (jde.f && jde.e) ? new lee((byte) 1) : new lee((byte) 0);
     }
 
-    public final yfe a() {
-        boolean m = this.b.m();
-        yfe yfeVar = this.b;
-        if (m) {
-            yfeVar.getClass();
-            eoe.c.a(yfeVar.getClass()).zzf(yfeVar);
-            yfeVar.j();
-            yfeVar = this.b;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
         }
-        yfeVar.getClass();
-        if (yfe.c(yfeVar, true)) {
-            return yfeVar;
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                pb5.h();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
         }
-        throw new qre();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        yfe yfeVar = (yfe) this.a.d(4);
-        eoe.c.a(yfeVar.getClass()).zzg(yfeVar, this.b);
-        this.b = yfeVar;
-    }
-
-    public final Object clone() {
-        aee aeeVar = (aee) this.a.d(5);
-        boolean m = this.b.m();
-        yfe yfeVar = this.b;
-        if (m) {
-            yfeVar.getClass();
-            eoe.c.a(yfeVar.getClass()).zzf(yfeVar);
-            yfeVar.j();
-            yfeVar = this.b;
-        }
-        aeeVar.b = yfeVar;
-        return aeeVar;
+        return i4 ^ i3;
     }
 }

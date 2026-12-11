@@ -4,18 +4,18 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class ContactsSyncAdapterService extends Service {
-    public static wx2 a;
+    public static tx2 a;
 
     @Override // android.app.Service
     public final IBinder onBind(Intent intent) {
-        wx2 wx2Var = a;
-        if (wx2Var == null) {
-            wx2Var = new wx2(this, true);
-            a = wx2Var;
+        tx2 tx2Var = a;
+        if (tx2Var == null) {
+            tx2Var = new tx2(this, true);
+            a = tx2Var;
         }
-        return wx2Var.getSyncAdapterBinder();
+        return tx2Var.getSyncAdapterBinder();
     }
 }

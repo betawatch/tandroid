@@ -5,66 +5,67 @@ import android.graphics.Canvas;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class wd9 extends FrameLayout {
-    public final td0 a;
-    public final TextView b;
-    public rd9 c;
+    public final ec6 a;
+    public final hc6 b;
+    public final CheckBoxSquare c;
 
-    public wd9(int i, iwb iwbVar, Context context) {
+    public wd9(Context context, ewb ewbVar) {
         super(context);
-        this.a = new td0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        lxb.X(textView, nwb.E8, iwbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, k1f.g());
+        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
+        this.c = checkBoxSquare;
+        checkBoxSquare.setDuplicateParentStateEnabled(false);
+        checkBoxSquare.setFocusable(false);
+        checkBoxSquare.setFocusableInTouchMode(false);
+        checkBoxSquare.setClickable(false);
+        addView(checkBoxSquare, b1f.d(18, 18.0f, (jh6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        ec6 ec6Var = new ec6(this);
+        this.a = ec6Var;
+        hc6 hc6Var = new hc6(context, ec6Var, ewbVar);
+        this.b = hc6Var;
+        hxb.X(hc6Var, jwb.G6, ewbVar);
+        hxb.G(hc6Var, jwb.J6, ewbVar);
+        hc6Var.setTextSize(1, 15.0f);
+        hc6Var.setMaxLines(2);
+        hc6Var.setGravity((jh6.a0 ? 5 : 3) | 16);
+        hc6Var.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = jh6.a0;
+        addView(hc6Var, b1f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
+        setWillNotDraw(false);
     }
 
-    public final gic a(e eVar, long j, int i, byte[] bArr, int i2, glc glcVar) {
-        rd9 rd9Var = this.c;
-        if (rd9Var != null) {
-            return rd9Var;
-        }
-        vd9 vd9Var = new vd9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new o39(this, (byte) 10), glcVar);
-        bm.g3(new o39(vd9Var, (byte) 11), 1000L);
-        rd9 rd9Var2 = new rd9(eVar, new qd9(vd9Var, (byte) 0), i2);
-        this.c = rd9Var2;
-        rd9Var2.h3.r = false;
-        rd9Var2.j(new ok1(this, vd9Var, (byte) 10));
+    public CheckBoxSquare getCheckBox() {
         return this.c;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - bm.M(11.0f);
-        td0 td0Var = this.a;
-        td0Var.setBounds(width - ((int) td0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
-        td0Var.c(canvas);
+    public TextView getTextView() {
+        return this.b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        ec6 ec6Var = this.a;
+        if (ec6Var != null) {
+            canvas.save();
+            hc6 hc6Var = this.b;
+            canvas.translate(hc6Var.getLeft(), hc6Var.getTop());
+            if (ec6Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

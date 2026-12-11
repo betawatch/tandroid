@@ -1,13 +1,27 @@
 // default package
 
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class t06 {
-    public final JsReplyProxyBoundaryInterface a;
+public interface t06 extends oz2 {
+    vi2 attachChild(yi2 yi2Var);
 
-    public t06(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
-    }
+    void cancel(CancellationException cancellationException);
+
+    CancellationException getCancellationException();
+
+    xfa getChildren();
+
+    nr3 invokeOnCompletion(dv4 dv4Var);
+
+    nr3 invokeOnCompletion(boolean z, boolean z2, dv4 dv4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(dz2 dz2Var);
+
+    boolean start();
 }

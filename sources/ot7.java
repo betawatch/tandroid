@@ -1,86 +1,75 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ot7 implements RequestDelegate {
+public final /* synthetic */ class ot7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ glc c;
+    public final /* synthetic */ tt7 b;
+    public final /* synthetic */ TLRPC.Message c;
 
-    public /* synthetic */ ot7(int i, glc glcVar, byte b) {
+    public /* synthetic */ ot7(tt7 tt7Var, TLRPC.Message message, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = glcVar;
+        this.b = tt7Var;
+        this.c = message;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final glc glcVar = this.c;
-        final int i = this.b;
+        TLRPC.Message message = this.c;
+        tt7 tt7Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: pt7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        glc glcVar2 = glcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? qt7.p((TL_feed.FeedMessages) tLObject2) : null;
-                                qt7.a(i2, p);
-                                glcVar2.a(Boolean.valueOf(p != null));
+                if (!tt7Var.e(message, tt7.l(tt7Var.a))) {
+                    tt7Var.b(message, new ot7(tt7Var, message, (byte) 3));
+                    break;
+                } else {
+                    tt7Var.b.a(message);
+                    break;
+                }
+            case 1:
+                tt7Var.getClass();
+                tt7Var.b(message, new ot7(tt7Var, message, (byte) 2));
+                break;
+            case 2:
+                ArrayList arrayList = tt7Var.i;
+                HashSet hashSet = tt7Var.e;
+                nr7 nr7Var = tt7Var.b;
+                String l = tt7.l(tt7Var.a);
+                if (!tt7Var.e(message, l)) {
+                    String a = tt7.a(message, l);
+                    if (tt7Var.m((String) tt7Var.c.get(tt7.g(message)), l) && !tt7Var.f.contains(a) && !hashSet.contains(a)) {
+                        hashSet.add(a);
+                        arrayList.add(message);
+                        nr7Var.a(message);
+                        tt7Var.k = message.message.length() + tt7Var.k;
+                        if (arrayList.size() < 20 && tt7Var.k < 32000) {
+                            if (tt7Var.j == null) {
+                                qa7 qa7Var = new qa7(tt7Var, (byte) 19);
+                                tt7Var.j = qa7Var;
+                                am.g3(qa7Var, 80L);
                                 break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    qt7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (glcVar2 != null) {
-                                    glcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
+                            }
+                        } else {
+                            qa7 qa7Var2 = tt7Var.j;
+                            if (qa7Var2 != null) {
+                                am.r(qa7Var2);
+                            }
+                            tt7Var.c();
+                            break;
                         }
                     }
-                });
+                } else {
+                    nr7Var.a(message);
+                    break;
+                }
                 break;
             default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: pt7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        glc glcVar2 = glcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? qt7.p((TL_feed.FeedMessages) tLObject2) : null;
-                                qt7.a(i2, p);
-                                glcVar2.a(Boolean.valueOf(p != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    qt7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (glcVar2 != null) {
-                                    glcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                tt7Var.b.a(message);
                 break;
         }
     }

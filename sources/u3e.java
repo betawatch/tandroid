@@ -1,25 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class u3e {
-    public static h3e a(Object obj, Object obj2) {
-        h3e h3eVar = (h3e) obj;
-        h3e h3eVar2 = (h3e) obj2;
-        if (!h3eVar2.isEmpty()) {
-            if (!h3eVar.a) {
-                if (h3eVar.isEmpty()) {
-                    h3eVar = new h3e();
-                } else {
-                    h3e h3eVar3 = new h3e(h3eVar);
-                    h3eVar3.a = true;
-                    h3eVar = h3eVar3;
-                }
-            }
-            h3eVar.b();
-            if (!h3eVar2.isEmpty()) {
-                h3eVar.putAll(h3eVar2);
-            }
+public final class u3e implements fy7 {
+    public static final u3e a = new u3e();
+
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return h3eVar;
+        throw null;
     }
 }

@@ -11,7 +11,7 @@ import android.view.View;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class po2 extends View {
     public final Paint a;
@@ -37,7 +37,7 @@ public final class po2 extends View {
         this.f = new Path();
         this.h = new float[8];
         this.n = new HashMap();
-        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        setPadding(am.M(14.0f), am.M(3.0f), am.M(14.0f), am.M(3.0f));
         paint.setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -48,7 +48,7 @@ public final class po2 extends View {
                     this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(vo2.f(i / 11.0f, -1, -16777216)));
                 } else {
                     int[] iArr = this.b;
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? vo2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : vo2.f(op9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? vo2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : vo2.f(gp9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
                 }
             }
         }
@@ -97,7 +97,7 @@ public final class po2 extends View {
         Path path3;
         HashMap hashMap;
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
         canvas.save();
         to2 to2Var = this.r;
@@ -105,7 +105,7 @@ public final class po2 extends View {
         path.rewind();
         path2 = to2Var.k1;
         float f = 10.0f;
-        path2.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        path2.addRoundRect(rectF, am.M(10.0f), am.M(10.0f), Path.Direction.CW);
         path3 = to2Var.k1;
         canvas.clipPath(path3);
         float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
@@ -122,7 +122,7 @@ public final class po2 extends View {
                     int intValue = num.intValue();
                     Paint paint = this.a;
                     paint.setColor(intValue);
-                    RectF rectF2 = bm.P;
+                    RectF rectF2 = am.P;
                     rectF2.set((i * width) + getPaddingLeft(), (i2 * height) + getPaddingTop(), ((i + 1) * width) + getPaddingLeft(), ((i2 + 1) * height) + getPaddingTop());
                     canvas.drawRect(rectF2, paint);
                 }
@@ -145,26 +145,26 @@ public final class po2 extends View {
             Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
             Paint paint2 = this.c;
             if (num2 != null) {
-                paint2.setColor(bm.B(num2.intValue()) > 0.721f ? -15658735 : -1);
+                paint2.setColor(am.B(num2.intValue()) > 0.721f ? -15658735 : -1);
             }
-            paint2.setStrokeWidth(t63.h.getInterpolation(min) * bm.M(3.0f));
+            paint2.setStrokeWidth(r63.h.getInterpolation(min) * am.M(3.0f));
             this.f.rewind();
-            RectF rectF3 = bm.P;
+            RectF rectF3 = am.P;
             float f3 = width;
             float f4 = height;
             HashMap hashMap2 = hashMap;
             rectF3.set((i4 * width) + getPaddingLeft(), (i5 * height) + getPaddingTop(), ((i4 + 1) * f3) + getPaddingLeft(), ((i5 + 1) * f4) + getPaddingTop());
-            float M = (i4 == 0 && i5 == 0) ? bm.M(f2) : 0.0f;
+            float M = (i4 == 0 && i5 == 0) ? am.M(f2) : 0.0f;
             float[] fArr = this.h;
             fArr[1] = M;
             fArr[0] = M;
-            float M2 = (i4 == 11 && i5 == 0) ? bm.M(f2) : 0.0f;
+            float M2 = (i4 == 11 && i5 == 0) ? am.M(f2) : 0.0f;
             fArr[3] = M2;
             fArr[2] = M2;
-            float M3 = (i4 == 11 && i5 == 9) ? bm.M(f2) : 0.0f;
+            float M3 = (i4 == 11 && i5 == 9) ? am.M(f2) : 0.0f;
             fArr[5] = M3;
             fArr[4] = M3;
-            float M4 = (i4 == 0 && i5 == 9) ? bm.M(f2) : 0.0f;
+            float M4 = (i4 == 0 && i5 == 9) ? am.M(f2) : 0.0f;
             fArr[7] = M4;
             fArr[6] = M4;
             this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);

@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class tb1 extends ViewGroup {
     Path a;
@@ -29,7 +29,7 @@ public final class tb1 extends ViewGroup {
     }
 
     public static RectF a(int i, int i2, int i3) {
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(i - i3, i2 - i3, i + i3, i2 + i3);
         return rectF;
     }
@@ -40,7 +40,7 @@ public final class tb1 extends ViewGroup {
         wb1 wb1Var = this.b;
         Paint paint = wb1Var.r;
         Paint paint2 = wb1Var.n;
-        if (!wb1Var.f0() || view != wb1Var.d) {
+        if (!wb1Var.g0() || view != wb1Var.d) {
             return drawChild;
         }
         float min = Math.min(1.0f, Math.max(0.0f, (SystemClock.elapsedRealtime() - wb1Var.N) / 75.0f));
@@ -49,13 +49,13 @@ public final class tb1 extends ViewGroup {
         }
         RectF rectF = wb1Var.L;
         RectF rectF2 = wb1Var.M;
-        RectF rectF3 = bm.P;
-        bm.Y1(min, rectF, rectF2, rectF3);
+        RectF rectF3 = am.P;
+        am.Y1(min, rectF, rectF2, rectF3);
         if (wb1Var.d0 < 1.0f) {
             if (wb1Var.e0 == null) {
-                wb1Var.m0();
+                wb1Var.n0();
             }
-            bm.Y1(wb1Var.d0, wb1Var.e0, rectF3, rectF3);
+            am.Y1(wb1Var.d0, wb1Var.e0, rectF3, rectF3);
         }
         int width = (int) (rectF3.width() * view.getWidth());
         int height = (int) (rectF3.height() * view.getHeight());
@@ -80,9 +80,9 @@ public final class tb1 extends ViewGroup {
         canvas.drawRect(f6, f3, view.getMeasuredWidth(), f4, paint2);
         paint2.setAlpha((int) (Math.max(0.0f, 1.0f - wb1Var.G) * 255.0f));
         canvas.drawRect(f5, f3, f6, f4, paint2);
-        int X1 = bm.X1(Math.min(1.0f, wb1Var.G * 20.0f), 0, bm.M(4.0f));
+        int X1 = am.X1(Math.min(1.0f, wb1Var.G * 20.0f), 0, am.M(4.0f));
         int i7 = X1 / 2;
-        int X12 = bm.X1(Math.min(1.2f, (float) Math.pow(wb1Var.G, 1.7999999523162842d)), Math.min(i, i2), bm.M(20.0f));
+        int X12 = am.X1(Math.min(1.2f, (float) Math.pow(wb1Var.G, 1.7999999523162842d)), Math.min(i, i2), am.M(20.0f));
         paint.setAlpha((int) (Math.min(1.0f, wb1Var.G) * 255.0f));
         this.a.reset();
         int i8 = i4 + X12;
@@ -145,7 +145,7 @@ public final class tb1 extends ViewGroup {
             wb1Var.h.setTextSize(0, i6 / 22);
             wb1Var.h.setPadding(0, 0, 0, i6 / 15);
             int i7 = (int) (i6 * 0.65f);
-            wb1Var.b.layout(bm.M(36.0f), i7, wb1Var.b.getMeasuredWidth() + bm.M(36.0f), wb1Var.b.getMeasuredHeight() + i7);
+            wb1Var.b.layout(am.M(36.0f), i7, wb1Var.b.getMeasuredWidth() + am.M(36.0f), wb1Var.b.getMeasuredHeight() + i7);
         } else {
             aVar = ((e) wb1Var).actionBar;
             aVar2 = ((e) wb1Var).actionBar;
@@ -160,20 +160,20 @@ public final class tb1 extends ViewGroup {
             ub1 ub1Var = wb1Var.b;
             if (b == 1) {
                 measuredHeight = ((i6 - min) / 2) - ub1Var.getMeasuredHeight();
-                M = bm.M(30.0f);
+                M = am.M(30.0f);
             } else {
                 measuredHeight = ((i6 - min) / 2) - ub1Var.getMeasuredHeight();
-                M = bm.M(64.0f);
+                M = am.M(64.0f);
             }
             int i8 = measuredHeight - M;
-            wb1Var.b.layout(bm.M(36.0f), i8, wb1Var.b.getMeasuredWidth() + bm.M(36.0f), wb1Var.b.getMeasuredHeight() + i8);
+            wb1Var.b.layout(am.M(36.0f), i8, wb1Var.b.getMeasuredWidth() + am.M(36.0f), wb1Var.b.getMeasuredHeight() + i8);
             if (b == 3) {
-                int w = op9.w(8.0f, wb1Var.b.getMeasuredHeight(), i8);
-                wb1Var.c.layout(bm.M(36.0f), w, wb1Var.c.getMeasuredWidth() + bm.M(36.0f), wb1Var.c.getMeasuredHeight() + w);
+                int w = gp9.w(8.0f, wb1Var.b.getMeasuredHeight(), i8);
+                wb1Var.c.layout(am.M(36.0f), w, wb1Var.c.getMeasuredWidth() + am.M(36.0f), wb1Var.c.getMeasuredHeight() + w);
             }
             wb1Var.h.layout(0, getMeasuredHeight() - wb1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
             int measuredWidth2 = (i5 / 2) - (wb1Var.w.getMeasuredWidth() / 2);
-            int M2 = bm.M(80.0f) + js8.g(i6, min, 2, min);
+            int M2 = am.M(80.0f) + zr8.g(i6, min, 2, min);
             ImageView imageView = wb1Var.w;
             imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, wb1Var.w.getMeasuredHeight() + M2);
         }
@@ -183,7 +183,7 @@ public final class tb1 extends ViewGroup {
             TextView textView = wb1Var.c;
             textView.layout(i10, i9, textView.getMeasuredWidth() + i10, wb1Var.c.getMeasuredHeight() + i9);
         }
-        wb1Var.m0();
+        wb1Var.n0();
     }
 
     @Override // android.view.View
@@ -201,14 +201,14 @@ public final class tb1 extends ViewGroup {
                 cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
             }
             wb1Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
-            wb1Var.w.measure(View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), TLObject.FLAG_30));
+            wb1Var.w.measure(View.MeasureSpec.makeMeasureSpec(am.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(60.0f), TLObject.FLAG_30));
         } else if (cameraView != null) {
             cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size * 0.704f), TLObject.FLAG_30));
         }
-        wb1Var.b.measure(js8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        wb1Var.b.measure(zr8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         TextView textView = wb1Var.c;
         if (b == 3) {
-            textView.measure(js8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            textView.measure(zr8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         } else {
             textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }

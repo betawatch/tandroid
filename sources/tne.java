@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tne {
-    public static cle a(int i) {
-        if (i == 0) {
-            return cle.b;
+public final class tne implements fy7 {
+    public static final tne a = new tne();
+
+    static {
+        gwb.y(gwb.n(wkd.class, new tjd(1)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return cle.c;
-        }
-        if (i == 2) {
-            return cle.d;
-        }
-        if (i == 3) {
-            return cle.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return cle.f;
+        throw null;
     }
 }

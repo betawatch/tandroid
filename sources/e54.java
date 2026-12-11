@@ -1,16 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class e54 extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        hva hvaVar = new hva(context, null);
-        this.fragmentView = hvaVar;
-        return hvaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class e54 implements qz2, Serializable {
+    public static final e54 a = new e54();
+
+    @Override // qz2
+    public final oz2 get(pz2 pz2Var) {
+        pz2Var.getClass();
+        return null;
+    }
+
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // qz2
+    public final qz2 minusKey(pz2 pz2Var) {
+        pz2Var.getClass();
+        return this;
+    }
+
+    @Override // qz2
+    public final qz2 plus(qz2 qz2Var) {
+        qz2Var.getClass();
+        return qz2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // qz2
+    public final Object fold(Object obj, rv4 rv4Var) {
+        return obj;
     }
 }

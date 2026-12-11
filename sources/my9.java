@@ -1,41 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class my9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dz9 b;
-
-    public /* synthetic */ my9(dz9 dz9Var, byte b) {
-        this.a = b;
-        this.b = dz9Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dz9 dz9Var = this.b;
-        switch (b) {
-            case 0:
-                dz9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                dz9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                dz9Var.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dz9Var.f.requestLayout();
-                break;
-            default:
-                dz9Var.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xta xtaVar = dz9Var.F;
-                if (xtaVar.getTitleTextView() != null) {
-                    xtaVar.getTitleTextView().invalidate();
-                    break;
-                }
-                break;
-        }
+public final class my9 extends tm0 {
+    @Override // tm0
+    public final rm0 c(View view, jm0 jm0Var, boolean z) {
+        rm0 c = super.c(view, jm0Var, z);
+        c.Q = new l45(am.O(1.1f), (Math.round(68.85f) << 24) | 16777215, am.O(1.05f), (Math.round(58.65f) << 24) | 16777215, am.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

@@ -1,36 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ri8 implements q45, rm0 {
-    public final fn0 a;
-    public final /* synthetic */ PhotoViewer b;
+public final class ri8 extends adb {
+    public final /* synthetic */ si8 m2;
 
-    public ri8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new fn0(photoViewer.c0, photoViewer.f0, 0, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ri8(si8 si8Var, Context context, Object obj, TLObject tLObject, ewb ewbVar) {
+        super(context, obj, tLObject, ewbVar);
+        this.m2 = si8Var;
     }
 
-    @Override // q45
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
-    }
-
-    @Override // rm0
-    public final qm0 b() {
-        qm0 qm0Var = new qm0(this, this, this);
-        this.b.a0.add(qm0Var);
-        return qm0Var;
-    }
-
-    @Override // rm0
-    public final void c(qm0 qm0Var) {
+    @Override // adb, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.m2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
+        }
     }
 }

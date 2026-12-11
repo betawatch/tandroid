@@ -1,39 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ys3 implements us3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final /* synthetic */ zs3 d;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-    public ys3(zs3 zs3Var, String str) {
-        this.d = zs3Var;
-        this.c = str;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class ys3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
+
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
+            }
+        }
+        return ~i4;
     }
 
-    @Override // us3
-    public final int getObserverTag() {
-        return 0;
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
     }
 
-    @Override // us3
-    public final void h(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
+    public static synchronized long c() {
+        synchronized (ys3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return sc3.d(a.b).b();
+            }
+            return (long) a;
+        }
     }
 
-    @Override // us3
-    public final void C(boolean z) {
-    }
-
-    @Override // us3
-    public final void O(String str) {
-    }
-
-    @Override // us3
-    public final void m(long j, long j2) {
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

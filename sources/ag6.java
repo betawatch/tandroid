@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class ag6 {
-    public final jo8 a;
-    public final o0c b;
-    public final n57 c;
-    public final long d;
-    public final float e;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public ag6(jo8 jo8Var, o0c o0cVar, n57 n57Var, long j, float f, boolean z, long j2) {
-        this.a = jo8Var;
-        this.b = o0cVar;
-        this.c = n57Var;
-        this.d = j;
-        this.e = f;
+    public ag6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
+    }
+
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
+        }
+        return true;
     }
 }

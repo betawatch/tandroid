@@ -6,38 +6,38 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class b81 extends View implements fwb {
+public final class b81 extends View implements bwb {
     public Paint a;
     public Paint b;
     public float c;
-    public gn d;
+    public fn d;
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), this.b);
+        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.b);
         rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), this.a);
+        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.a);
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void updateColors() {
         try {
             Paint paint = this.a;
-            int i = nwb.N6;
-            paint.setColor(nwb.x0(null, i, false));
-            this.b.setColor(nwb.r1(0.2f, nwb.x0(null, i, false)));
+            int i = jwb.N6;
+            paint.setColor(jwb.x0(null, i, false));
+            this.b.setColor(jwb.r1(0.2f, jwb.x0(null, i, false)));
             invalidate();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

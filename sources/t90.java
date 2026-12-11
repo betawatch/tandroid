@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class t90 extends m13 {
+public final class t90 extends k13 {
     public final int a;
 
     public t90(int i) {
@@ -13,8 +13,8 @@ public final class t90 extends m13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof m13) {
-            if (this.a == ((t90) ((m13) obj)).a) {
+        if (obj instanceof k13) {
+            if (this.a == ((t90) ((k13) obj)).a) {
                 return true;
             }
         }
@@ -26,6 +26,6 @@ public final class t90 extends m13 {
     }
 
     public final String toString() {
-        return op9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return gp9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

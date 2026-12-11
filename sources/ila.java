@@ -1,40 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ila implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nma b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ ila(nma nmaVar, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ila extends pf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gma b;
+
+    public /* synthetic */ ila(gma gmaVar, byte b) {
         this.a = b;
-        this.b = nmaVar;
+        this.b = gmaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // pf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        i31 i31Var;
         byte b = this.a;
-        nma nmaVar = this.b;
+        gma gmaVar = this.b;
         switch (b) {
             case 0:
-                nmaVar.r2 = true;
-                bu4 bu4Var = nmaVar.p2;
-                bu4Var.r.setText("");
-                bm.H3(bu4Var.r);
-                break;
-            default:
-                lm6 lm6Var = new lm6((byte) 25);
-                if (!nmaVar.d) {
-                    lm6Var.run();
-                    break;
-                } else {
-                    bu4 bu4Var2 = nmaVar.p2;
-                    if (bu4Var2 != null) {
-                        bm.w1(bu4Var2.r);
-                    }
-                    bm.g3(lm6Var, 300L);
+                if (i2 != 0) {
+                    gmaVar.P0();
+                    gmaVar.h2 = gmaVar.g2;
+                }
+                e41 e41Var = e41.x;
+                if (e41Var != null && (i31Var = e41Var.e) != null && (i31Var.getParent() instanceof View) && ((View) e41.x.e.getParent()).getParent() == gmaVar.s1) {
+                    e41.e();
                     break;
                 }
+                break;
+            case 1:
+                if (i2 != 0) {
+                    gmaVar.P0();
+                    gmaVar.h2 = gmaVar.g2;
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    gmaVar.P0();
+                    gmaVar.h2 = gmaVar.g2;
+                    break;
+                }
+                break;
         }
     }
 }

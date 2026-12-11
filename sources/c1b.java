@@ -1,34 +1,76 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c1b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3b b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-    public final /* synthetic */ boolean d;
+public final /* synthetic */ class c1b implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ d3b b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ c1b(h3b h3bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = h3bVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public /* synthetic */ c1b(d3b d3bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = d3bVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        d3b d3bVar = this.b;
+        switch (b) {
             case 0:
-                bm.f3(new d1b(this.b, tLObject, this.c, this.d, tL_error));
-                break;
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    d3bVar.M1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    djc.h(d3bVar.a).y = tmppassword;
+                    djc.h(d3bVar.a).u(false);
+                    d3bVar.z1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
             default:
-                bm.f3(new d1b(this.b, tL_error, this.c, tLObject, this.d));
-                break;
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.E = password;
+                    TwoStepVerificationActivity.g0(password);
+                    TLRPC.TL_inputCheckPasswordSRP f0 = twoStepVerificationActivity.f0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = f0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(d3bVar.a).sendRequest(gettmppassword, new v0b(d3bVar, twoStepVerificationActivity, z, b2));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.u0();
+                    }
+                    m41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ c1b(d3b d3bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = d3bVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

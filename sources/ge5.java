@@ -7,9 +7,9 @@ import java.util.HashSet;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ge5 extends hf9 {
+public final class ge5 extends ye9 {
     public final LongSparseIntArray g3;
     public final /* synthetic */ xe5 h3;
 
@@ -22,7 +22,7 @@ public final class ge5 extends hf9 {
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
     /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // hf9, android.view.ViewGroup, android.view.View
+    @Override // ye9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -50,7 +50,7 @@ public final class ge5 extends hf9 {
         boolean z2 = false;
         while (i4 < childCount) {
             View childAt = ge5Var.getChildAt(i4);
-            ig9 H = ge5Var.H(childAt);
+            zf9 H = ge5Var.H(childAt);
             if (H == null || (i2 = H.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
                 i = childCount;
             } else {
@@ -100,8 +100,8 @@ public final class ge5 extends hf9 {
             f = f2;
         }
         if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (bm.R1() ? Math.min(bm.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), xe5Var.s2);
+            rectF.set((getMeasuredWidth() - (am.R1() ? Math.min(am.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
+            canvas.drawRoundRect(rectF, am.M(13.0f), am.M(13.0f), xe5Var.s2);
         }
         canvas.save();
         canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
@@ -109,7 +109,7 @@ public final class ge5 extends hf9 {
         canvas.restore();
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         if (view == this.h3.I4) {
             return false;
@@ -117,7 +117,7 @@ public final class ge5 extends hf9 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         super.onLayout(z, i, i2, i3, i4);
@@ -139,7 +139,7 @@ public final class ge5 extends hf9 {
             int childCount = ge5Var.getChildCount();
             for (int i6 = 0; i6 < childCount; i6++) {
                 View childAt = ge5Var.getChildAt(i6);
-                ig9 H = ge5Var.H(childAt);
+                zf9 H = ge5Var.H(childAt);
                 if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
                     ne5Var.J = Math.max(ne5Var.J, childAt.getY() + childAt.getMeasuredHeight());
                     ne5Var.K = Math.min(ne5Var.K, Math.max(0.0f, childAt.getY()));
@@ -150,7 +150,7 @@ public final class ge5 extends hf9 {
         }
     }
 
-    @Override // hf9, android.view.View
+    @Override // ye9, android.view.View
     public final void setVisibility(int i) {
         if (getVisibility() != i) {
             for (int i2 = 0; i2 < getChildCount(); i2++) {

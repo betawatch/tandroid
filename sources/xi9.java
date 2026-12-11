@@ -1,37 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xi9 extends w31 {
-    public final yi9 c;
+public final /* synthetic */ class xi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ xkc c;
 
-    public xi9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        yi9 yi9Var = new yi9();
-        this.c = yi9Var;
-        imageView.setImageDrawable(yi9Var);
+    public /* synthetic */ xi9(o5b o5bVar, boolean[] zArr, xkc xkcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = xkcVar;
     }
 
-    @Override // i31
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        yi9 yi9Var = this.c;
-        yi9Var.getClass();
-        yi9Var.g = System.currentTimeMillis();
-        yi9Var.invalidateSelf();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xkc xkcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && xkcVar != null) {
+                    zArr[0] = true;
+                    xkcVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0] && xkcVar != null) {
+                    zArr[0] = true;
+                    xkcVar.a(Boolean.TRUE);
+                }
+                am.g3(new km6((byte) 20), 220L);
+                break;
+            default:
+                if (!zArr[0] && xkcVar != null) {
+                    xkcVar.a("cancelled");
+                    zArr[0] = true;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // i31
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        yi9 yi9Var = this.c;
-        yi9Var.g = -1L;
-        yi9Var.invalidateSelf();
+    public /* synthetic */ xi9(byte b, xkc xkcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = xkcVar;
     }
 }

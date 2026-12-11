@@ -1,38 +1,70 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c78 extends b78 {
-    public final /* synthetic */ d78 k0;
+public final /* synthetic */ class c78 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m88 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c78(d78 d78Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = d78Var;
+    public /* synthetic */ c78(m88 m88Var, byte b) {
+        this.a = b;
+        this.b = m88Var;
     }
 
-    @Override // b78
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        int i = 0;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 0:
+                ViewGroup[] viewGroupArr = m88Var.a0;
+                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
+                    return;
+                }
+                m88Var.Z[0].requestFocus();
+                am.H3(m88Var.Z[0]);
+                return;
+            case 1:
+                m88Var.presentFragment(m88Var.i1, true);
+                m88Var.i1 = null;
+                return;
+            case 2:
+                EditTextBoldCursor[] editTextBoldCursorArr = m88Var.b0;
+                if (editTextBoldCursorArr != null) {
+                    m88Var.M1(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
+            case 3:
+                am.H3(m88Var.Z[2]);
+                return;
+            case 4:
+                m88Var.B1();
+                return;
+            case 5:
+                break;
+            default:
+                m88Var.finishFragment();
+                return;
         }
-        ot3 ot3Var = launchActivity.y0;
-        ot3Var.setScaleX(bm.U1(1.0f, 1.25f, f));
-        ot3Var.setScaleY(bm.U1(1.0f, 1.25f, f));
-    }
-
-    @Override // b78
-    public final void j() {
-        super/*android.app.Dialog*/.dismiss();
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
+        while (i < m88Var.d0.getChildCount()) {
+            View childAt = m88Var.d0.getChildAt(i);
+            if (childAt instanceof l88) {
+                m88Var.d0.removeView(childAt);
+                i--;
+            }
+            i++;
         }
-        ot3 ot3Var = launchActivity.y0;
-        ot3Var.setScaleX(1.0f);
-        ot3Var.setScaleY(1.0f);
+        m88Var.B1();
+        m88Var.r1.clear();
+        m88Var.q1.clear();
+        m88Var.E.values.clear();
+        m88Var.V1();
     }
 }

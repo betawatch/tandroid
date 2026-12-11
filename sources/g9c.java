@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g9c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x9c b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ g9c(x9c x9cVar, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class g9c extends pf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r9c b;
+
+    public /* synthetic */ g9c(r9c r9cVar, byte b) {
         this.a = b;
-        this.b = x9cVar;
+        this.b = r9cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // pf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        x9c x9cVar = this.b;
+        r9c r9cVar = this.b;
         switch (b) {
             case 0:
-                if (x9cVar.i()) {
-                    x9cVar.j();
+                if (r9cVar.i()) {
+                    r9cVar.j();
                     break;
                 }
                 break;
             default:
-                n9c n9cVar = x9cVar.K;
-                n9cVar.G1(true);
-                l9c l9cVar = x9cVar.y;
-                l9cVar.G1(true);
-                x9cVar.N.a(true, true);
-                bm.Y3(l9cVar);
-                bm.Y3(n9cVar);
+                if (r9cVar.i()) {
+                    r9cVar.j();
+                    break;
+                }
                 break;
         }
     }

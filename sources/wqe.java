@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class wqe implements sy7 {
-    public static final wqe a = new wqe();
+import java.util.Calendar;
+import java.util.Locale;
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class wqe {
+    public static int a(int i) {
+        if (i >= 100 || i < 0) {
+            return i;
         }
-        throw null;
+        if (wcf.G == null) {
+            wcf.G = new wcf((byte) 15);
+        }
+        return Integer.parseInt(String.format(Locale.US, "%s%02d", ku2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
     }
 }

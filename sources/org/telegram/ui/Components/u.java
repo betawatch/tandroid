@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class u extends FrameLayout {
     public boolean a;
@@ -32,16 +32,16 @@ public final class u extends FrameLayout {
         float f;
         ThemeEditorView.EditorAlert editorAlert = this.d;
         Drawable drawable = editorAlert.t1;
-        int M = bm.M(6.0f) + (editorAlert.u1 - editorAlert.r0);
-        int M2 = (editorAlert.u1 - editorAlert.r0) - bm.M(13.0f);
-        int M3 = bm.M(30.0f) + getMeasuredHeight();
+        int M = am.M(6.0f) + (editorAlert.u1 - editorAlert.r0);
+        int M2 = (editorAlert.u1 - editorAlert.r0) - am.M(13.0f);
+        int M3 = am.M(30.0f) + getMeasuredHeight();
         int i2 = editorAlert.r0;
         int i3 = M3 + i2;
         if (editorAlert.V) {
             i = 0;
             f = 1.0f;
         } else {
-            int i4 = bm.m;
+            int i4 = am.m;
             M2 += i4;
             M += i4;
             i3 -= i4;
@@ -50,44 +50,44 @@ public final class u extends FrameLayout {
                 int min = Math.min(i4, (i5 - M2) - i2);
                 M2 -= min;
                 i3 += min;
-                f = 1.0f - Math.min(1.0f, (min << 1) / bm.m);
+                f = 1.0f - Math.min(1.0f, (min << 1) / am.m);
             } else {
                 f = 1.0f;
             }
             int i6 = editorAlert.r0;
             int i7 = M2 + i6;
-            int i8 = bm.m;
+            int i8 = am.m;
             i = i7 < i8 ? Math.min(i8, (i8 - M2) - i6) : 0;
         }
         drawable.setBounds(0, M2, getMeasuredWidth(), i3);
         drawable.draw(canvas);
         RectF rectF = this.b;
         if (f != 1.0f) {
-            nwb.s0.setColor(-1);
-            rectF.set(editorAlert.s0, editorAlert.r0 + M2, getMeasuredWidth() - editorAlert.s0, bm.M(24.0f) + editorAlert.r0 + M2);
-            canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, nwb.s0);
+            jwb.s0.setColor(-1);
+            rectF.set(editorAlert.s0, editorAlert.r0 + M2, getMeasuredWidth() - editorAlert.s0, am.M(24.0f) + editorAlert.r0 + M2);
+            canvas.drawRoundRect(rectF, am.M(12.0f) * f, am.M(12.0f) * f, jwb.s0);
         }
-        int M4 = bm.M(36.0f);
-        rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, bm.M(4.0f) + M);
-        nwb.s0.setColor(-1973016);
-        nwb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), nwb.s0);
+        int M4 = am.M(36.0f);
+        rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, am.M(4.0f) + M);
+        jwb.s0.setColor(-1973016);
+        jwb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
         if (i > 0) {
-            nwb.s0.setColor(nwb.x0(null, nwb.h5, false));
-            canvas.drawRect(editorAlert.s0, bm.m - i, getMeasuredWidth() - editorAlert.s0, bm.m, nwb.s0);
+            jwb.s0.setColor(jwb.x0(null, jwb.h5, false));
+            canvas.drawRect(editorAlert.s0, am.m - i, getMeasuredWidth() - editorAlert.s0, am.m, jwb.s0);
         }
-        boolean z = i > bm.m / 2;
+        boolean z = i > am.m / 2;
         Boolean bool = this.c;
         if (bool == null || bool.booleanValue() != z) {
-            int i9 = nwb.h5;
+            int i9 = jwb.h5;
             int i10 = ThemeEditorView.EditorAlert.C1;
-            boolean z2 = bm.B(nwb.w0(i9, editorAlert.H0)) > 0.721f;
-            boolean z3 = bm.B(nwb.v(nwb.w0(nwb.s8, editorAlert.H0), 855638016)) > 0.721f;
+            boolean z2 = am.B(jwb.w0(i9, editorAlert.H0)) > 0.721f;
+            boolean z3 = am.B(jwb.v(jwb.w0(jwb.s8, editorAlert.H0), 855638016)) > 0.721f;
             this.c = Boolean.valueOf(z);
             if (!z) {
                 z2 = z3;
             }
-            bm.q3(editorAlert.getWindow(), z2);
+            am.q3(editorAlert.getWindow(), z2);
         }
     }
 
@@ -120,14 +120,14 @@ public final class u extends FrameLayout {
         if (!editorAlert.V) {
             this.a = true;
             int i4 = editorAlert.s0;
-            setPadding(i4, bm.m, i4, 0);
+            setPadding(i4, am.m, i4, 0);
             this.a = false;
         }
-        int M = (bm.M(8.0f) + (size2 - bm.m)) - Math.min(size, size2 - bm.m);
+        int M = (am.M(8.0f) + (size2 - am.m)) - Math.min(size, size2 - am.m);
         if (vVar.getPaddingTop() != M) {
             this.a = true;
             vVar.getPaddingTop();
-            vVar.setPadding(0, M, 0, bm.M(48.0f));
+            vVar.setPadding(0, M, 0, am.M(48.0f));
             if (editorAlert.h1.getVisibility() == 0) {
                 editorAlert.setScrollOffsetY(vVar.getPaddingTop());
                 editorAlert.w1 = 0;

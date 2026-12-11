@@ -1,32 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class d24 extends FrameLayout {
-    public final /* synthetic */ a54 a;
+public final class d24 extends jf9 {
+    public final /* synthetic */ y44 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d24(a54 a54Var, Context context) {
-        super(context);
-        this.a = a54Var;
+    public d24(y44 y44Var) {
+        this.a = y44Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a54 a54Var = this.a;
-        g24 g24Var = a54Var.p0;
-        if (view != a54Var.i0) {
-            return super.drawChild(canvas, view, j);
+    @Override // jf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        int S = RecyclerView.S(view);
+        y44 y44Var = this.a;
+        df9 adapter = y44Var.i0.getAdapter();
+        d44 d44Var = y44Var.o0;
+        if (adapter == d44Var && S == d44Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, g24Var.getY() + g24Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        if (S == 0) {
+            d44Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = am.M(2.0f);
+        e44 e44Var = y44Var.j0;
+        d44Var.getClass();
+        rect.right = e44Var.C1(S) ? 0 : am.M(2.0f);
     }
 }

@@ -1,50 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class mmb extends IllegalStateException {
-    public final byte a;
-    public final int b;
+import java.util.Arrays;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public mmb(int i, int i2) {
-        super(r0);
-        String n;
-        if (i == 0) {
-            n = bh4.n(i2, "Player stuck buffering and not loading for ", " ms");
-        } else if (i == 1) {
-            n = bh4.n(i2, "Player stuck buffering with no progress for ", " ms");
-        } else if (i == 2) {
-            n = bh4.n(i2, "Player stuck playing with no progress for ", " ms");
-        } else if (i == 3) {
-            n = bh4.n(i2, "Player stuck playing without ending for ", " ms");
-        } else {
-            if (i != 4) {
-                bqb.b();
-                throw null;
-            }
-            n = bh4.n(i2, "Player stuck suppressed for ", " ms");
-        }
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class mmb {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+
+    public /* synthetic */ mmb(r10 r10Var) {
+        this.a = r10Var.a;
+        this.b = r10Var.b;
+        this.c = r10Var.c;
+    }
+
+    public final bqf a() {
+        ao2 ao2Var = new ao2((byte) 22, false);
+        Boolean bool = Boolean.FALSE;
+        ao2Var.b = bool;
+        ao2Var.c = Boolean.valueOf(this.a);
+        ao2Var.d = Boolean.valueOf(this.b);
+        ao2Var.e = bool;
+        ao2Var.f = Boolean.valueOf(this.c);
+        return new bqf(ao2Var);
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (obj == null || mmb.class != obj.getClass()) {
+        if (!(obj instanceof mmb)) {
             return false;
         }
         mmb mmbVar = (mmb) obj;
-        return this.a == mmbVar.a && this.b == mmbVar.b;
+        return this.a == mmbVar.a && this.b == mmbVar.b && this.c == mmbVar.c && d4f.a(null, null);
     }
 
     public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+        Boolean valueOf = Boolean.valueOf(this.a);
+        Boolean valueOf2 = Boolean.valueOf(this.b);
+        Boolean valueOf3 = Boolean.valueOf(this.c);
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

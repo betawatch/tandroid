@@ -4,47 +4,20 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ced extends pdd {
-    @Override // pdd
+public abstract class ced extends idd {
+    @Override // idd
     public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) udd.a(parcel);
-            udd.b(parcel);
-            e(bundle);
-            return true;
-        }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) udd.a(parcel);
-            udd.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) udd.a(parcel);
-            udd.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
+        if (i != 2) {
             return false;
         }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) udd.a(parcel);
-        udd.b(parcel);
-        b(bundle4);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) ndd.a(parcel);
+        ndd.b(parcel);
+        b(bundle);
         return true;
     }
 
     public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
 }

@@ -1,113 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class lc6 extends r64 {
-    public final ac6 s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public zb6 w0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class lc6 implements gga {
+    public final gga a;
+    public final gga b;
 
-    public lc6(Context context, PointF pointF, int i, zb6 zb6Var, float f, int i2) {
-        super(context, pointF);
-        ac6 ac6Var = new ac6(context, f);
-        this.s0 = ac6Var;
-        ac6Var.setMaxWidth(i2);
-        this.w0 = zb6Var;
-        ac6Var.b(i, zb6Var, false);
-        m();
-        this.u0 = 3;
-        ac6Var.c(3, this.t0);
-        addView(ac6Var, k1f.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public lc6(gga ggaVar, gga ggaVar2) {
+        ggaVar.getClass();
+        ggaVar2.getClass();
+        this.a = ggaVar;
+        this.b = ggaVar2;
     }
 
-    @Override // r64
-    public final q64 a() {
-        return new kc6(this, getContext());
+    @Override // gga
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
     }
 
-    public int getColor() {
-        return this.t0;
+    @Override // gga
+    public final boolean c() {
+        return false;
     }
 
-    @Override // r64
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    public int getNextType() {
-        int i = this.u0 + 1;
-        return i == 4 ? !this.v0 ? 1 : 0 : i;
-    }
-
-    @Override // r64
-    public ee9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ee9();
+    @Override // gga
+    public final int d(String str) {
+        str.getClass();
+        Integer b = tlb.b(str);
+        if (b != null) {
+            return b.intValue();
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = op9.e(M, 2.0f, getPositionX(), scaleX);
-        return new ee9(e, op9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        ih6.i(str.concat(" is not a valid map index"));
+        return 0;
     }
 
-    @Override // r64
-    public float getStickyPaddingBottom() {
-        return this.s0.h;
+    @Override // gga
+    public final s7f e() {
+        return cmb.d;
     }
 
-    @Override // r64
-    public float getStickyPaddingLeft() {
-        return this.s0.f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof lc6)) {
+            return false;
+        }
+        lc6 lc6Var = (lc6) obj;
+        return fx5.a(this.a, lc6Var.a) && fx5.a(this.b, lc6Var.b);
     }
 
-    @Override // r64
-    public float getStickyPaddingRight() {
-        return this.s0.f;
+    @Override // gga
+    public final int f() {
+        return 2;
     }
 
-    @Override // r64
-    public float getStickyPaddingTop() {
-        return this.s0.h;
+    @Override // gga
+    public final String g(int i) {
+        return String.valueOf(i);
     }
 
-    public int getType() {
-        return this.u0;
+    @Override // gga
+    public final List getAnnotations() {
+        return h54.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
+    @Override // gga
+    public final List h(int i) {
+        if (i >= 0) {
+            return h54.a;
+        }
+        sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
     }
 
-    public void setColor(int i) {
-        this.v0 = true;
-        this.t0 = i;
+    @Override // gga
+    public final gga i(int i) {
+        if (i < 0) {
+            sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+            return null;
+        }
+        int i2 = i % 2;
+        if (i2 == 0) {
+            return this.a;
+        }
+        if (i2 == 1) {
+            return this.b;
+        }
+        xpb.d("Unreached");
+        return null;
     }
 
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
+    @Override // gga
+    public final boolean isInline() {
+        return false;
     }
 
-    public void setType(int i) {
-        this.u0 = i;
-        this.s0.c(i, this.t0);
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

@@ -1,60 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public class bwa extends sa6 {
-    public final t63 r;
-    public int s;
-    public float t;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class bwa {
+    public final SocketFactory a;
+    public final ta b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    public bwa(Context context) {
-        super(context);
-        this.r = t63.f;
-        this.t = 1.0f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public bwa(SocketFactory socketFactory, ta taVar, int i, x5f x5fVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = taVar;
+        this.c = i;
     }
 
-    @Override // sa6, eg9
-    public final void g(View view, dg9 dg9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            dg9Var.b(-j, -k, m, this.r);
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ta taVar = this.b;
+        dwa dwaVar = new dwa(socketFactory, taVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(taVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new uz6((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
+                }
+                if (unknownHostException == null) {
+                }
+                throw new q7d(44, "Failed to resolve hostname " + taVar + ": " + unknownHostException.getMessage(), unknownHostException);
+            }
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
         }
-        bm.g3(new mta(this, (byte) 1), Math.max(0, m));
-    }
-
-    @Override // sa6
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // sa6
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // sa6
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), dv7.f2) * this.t);
-    }
-
-    @Override // sa6
-    public final void q(dg9 dg9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            dg9Var.d = this.a;
-            h();
-            return;
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new q7d(44, "Failed to resolve hostname " + taVar + ": " + unknownHostException.getMessage(), unknownHostException);
         }
-        eg9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        dg9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+        try {
+            Socket a = dwaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = taVar.a;
+                if (!this.f || sy7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new on5(49, j10.j("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new q7d(44, "Failed to connect to '" + taVar + "': " + e3.getMessage(), e3);
+        }
     }
 }

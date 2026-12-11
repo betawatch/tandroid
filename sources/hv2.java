@@ -1,41 +1,51 @@
 // default package
 
+import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ hv2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ hv2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 break;
             case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 4:
+                am.r(runnable);
+                am.f3(runnable);
+                break;
+            case 5:
+                am.r(runnable);
+                am.f3(runnable);
                 break;
             default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                am.r(runnable);
+                am.f3(runnable);
                 break;
         }
-    }
-
-    public /* synthetic */ hv2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
     }
 }

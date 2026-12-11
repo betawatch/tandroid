@@ -1,41 +1,54 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ojc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ojc {
+    public static final ojc[] f = new ojc[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final njc e = new njc(this);
 
-    public /* synthetic */ ojc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public ojc(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                break;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
-                    break;
+    public final void a(ye9 ye9Var) {
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < ye9Var.getChildCount(); i++) {
+            View childAt = ye9Var.getChildAt(i);
+            long dialogId = childAt instanceof xh3 ? ((xh3) childAt).getDialogId() : childAt instanceof ajc ? ((ajc) childAt).getDialogId() : 0L;
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i2 = this.a;
+            if (dialogId > 0) {
+                TLRPC.User X1 = li7.s1(i2).X1(Long.valueOf(dialogId));
+                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
                 }
-                break;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                break;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                break;
+            } else {
+                TLRPC.Chat M0 = li7.s1(i2).M0(Long.valueOf(-dialogId));
+                if (ve2.T(M0) && !ve2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
+                }
+            }
         }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        this.d.addAll(arrayList);
+        njc njcVar = this.e;
+        am.r(njcVar);
+        am.g3(njcVar, 300L);
     }
 }

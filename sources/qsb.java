@@ -1,184 +1,107 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class qsb extends v27 {
-    public final /* synthetic */ rsb g;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class qsb implements tw9, nu7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qsb(rsb rsbVar) {
-        super((byte) 1);
-        this.g = rsbVar;
+    public qsb(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        ru7.f(i).a(this, ru7.W1);
     }
 
-    @Override // v27
-    public final void A(String str, Bundle bundle) {
-        t(str);
-    }
-
-    @Override // v27
-    public final void G(long j) {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            MediaController.z().k0(pa7Var, (float) ((j / 1000.0d) / pa7Var.M0()));
-        }
-    }
-
-    @Override // v27
-    public final void M(int i) {
-        bna.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
-        this.g.f();
-        bm.f3(new psb(this, (byte) 0));
-    }
-
-    @Override // v27
-    public final void P(int i) {
-        boolean z = true;
-        if (i != 1 && i != 2) {
-            z = false;
-        }
-        if (z != bna.I0) {
-            MediaController.z().n0(z ? 2 : 0);
-        }
-        this.g.b.w0(bna.I0 ? 1 : 0);
-        bm.f3(new psb(this, (byte) 0));
-    }
-
-    @Override // v27
-    public final void S() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var == null || !pa7Var.J3()) {
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        osb osbVar = (osb) this.c.get(Long.valueOf(j));
+        if (this.d || osbVar == null || osbVar.e) {
             return;
         }
-        MediaController.z().X(false);
+        e(osbVar);
+        osbVar.b = Math.max(osbVar.b, j2 + j3);
+        gf4.H(this.a).o(file.getAbsolutePath(), this.b, osbVar.b, 0L, null);
     }
 
-    @Override // v27
-    public final void V() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var == null || !pa7Var.J3()) {
+    public final synchronized void b(long j, long j2, File file) {
+        osb osbVar = (osb) this.c.get(Long.valueOf(j));
+        if (this.d || osbVar == null || osbVar.e) {
             return;
         }
-        MediaController.z().Y();
+        e(osbVar);
+        osbVar.b = Math.max(osbVar.b, j2);
+        osbVar.c = j2;
+        gf4.H(this.a).o(file.getAbsolutePath(), this.b, osbVar.b, j2, null);
     }
 
-    @Override // v27
-    public final void Y(long j) {
-        MediaController.z().W((int) j);
-    }
-
-    @Override // v27
-    public final void f(String str) {
-        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
-        rsb rsbVar = this.g;
-        if (equals) {
-            bna.D((bna.N0 + 1) % 3);
-            rsbVar.f();
-        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-            MediaController.z().n0(bna.I0 ? 0 : 2);
-            rsbVar.b.w0(bna.I0 ? 1 : 0);
-        }
-    }
-
-    @Override // v27
-    public final void k() {
-        MediaController.z().U(MediaController.z().v0, true);
-    }
-
-    @Override // v27
-    public final void n() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            MediaController.z().V(pa7Var);
+    public final synchronized void c(long j) {
+        osb osbVar = (osb) this.c.remove(Long.valueOf(j));
+        if (osbVar == null) {
             return;
         }
-        rsb rsbVar = this.g;
-        if (rsbVar.d != 0) {
-            q(j07.p(new StringBuilder(), rsbVar.d, "_0"), null);
+        osbVar.e = true;
+        if (osbVar.d) {
+            gf4.H(this.a).b(osbVar.a.getAbsolutePath(), this.b);
         }
     }
 
-    @Override // v27
-    public final void q(String str, Bundle bundle) {
-        rsb rsbVar = this.g;
-        j37 j37Var = rsbVar.b;
-        if (TextUtils.isEmpty(str)) {
+    public final synchronized void d(boolean z) {
+        if (this.d) {
             return;
         }
-        String[] split = str.split("_");
-        if (split.length == 2) {
-            try {
-                long parseLong = Long.parseLong(split[0]);
-                int parseInt = Integer.parseInt(split[1]);
-                ArrayList arrayList = (ArrayList) rsbVar.j.f(parseLong);
-                if (arrayList == null) {
-                    rsbVar.e(new n0b(this, str, bundle, (byte) 27), parseLong);
-                    return;
+        this.d = true;
+        ru7.f(this.a).n(this, ru7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                osb osbVar = (osb) it.next();
+                if (osbVar.d && !osbVar.e) {
+                    gf4.H(this.a).b(osbVar.a.getAbsolutePath(), this.b);
                 }
-                ArrayList arrayList2 = (ArrayList) rsbVar.k.f(parseLong);
-                if (parseInt < 0 || parseInt >= arrayList.size()) {
-                    return;
-                }
-                rsbVar.d = parseLong;
-                xi7.s1(rsbVar.c).Z3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                MediaController.z().q0(arrayList, (pa7) arrayList.get(parseInt), 0L, false, null, 0L);
-                j37Var.u0(arrayList2);
-                if (gi3.D(parseLong)) {
-                    TLRPC.User user = (TLRPC.User) rsbVar.h.f(parseLong);
-                    ((w27) j37Var.b).a.setQueueTitle(user != null ? sx2.m(0, user.first_name, user.last_name) : "DELETED USER");
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) rsbVar.i.f(-parseLong);
-                    ((w27) j37Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
-                }
-            } catch (Exception e) {
-                mf4.g(e, true);
+                it.remove();
             }
         }
     }
 
-    @Override // v27
-    public final void t(String str) {
-        String str2;
-        rsb rsbVar = this.g;
-        ArrayList arrayList = rsbVar.g;
-        if (str == null || str.length() == 0) {
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
+    
+        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
+        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
+        r0.h = (byte[]) r6[3];
+        r0.i = (byte[]) r6[4];
+        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
+     */
+    @Override // nu7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.d || i != ru7.W1 || objArr.length < 6) {
             return;
         }
-        String lowerCase = str.toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (gi3.D(longValue)) {
-                TLRPC.User user = (TLRPC.User) rsbVar.h.f(longValue);
-                if (user == null) {
-                    continue;
-                } else {
-                    String str3 = user.first_name;
-                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
-                    String str4 = user.last_name;
-                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
-                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
-                        q(longValue + "_0", null);
-                        return;
-                    }
-                }
-            } else {
-                TLRPC.Chat chat = (TLRPC.Chat) rsbVar.i.f(-longValue);
-                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                    q(longValue + "_0", null);
-                    return;
-                }
+        String str = (String) objArr[0];
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            osb osbVar = (osb) it.next();
+            if (!osbVar.e && osbVar.a.getAbsolutePath().equals(str)) {
+                break;
             }
         }
     }
 
-    @Override // v27
-    public final void x(String str, Bundle bundle) {
-        q(str, bundle);
+    public final void e(osb osbVar) {
+        if (osbVar.d) {
+            return;
+        }
+        osbVar.d = true;
+        gf4.H(this.a).i0(osbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

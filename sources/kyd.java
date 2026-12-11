@@ -1,22 +1,7 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kyd extends w0f {
-    public final /* synthetic */ TaskCompletionSource b;
-
-    public kyd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // c6f
-    public final void t(sje sjeVar) {
-        i9f.a(sjeVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override // c6f
-    public final void zze() {
-    }
+public abstract class kyd {
+    public static final hb4[] a = {new hb4("name_ulr_private", 1), new hb4("name_sleep_segment_request", 1), new hb4("get_last_activity_feature_id", 1), new hb4("support_context_feature_id", 1), new hb4("get_current_location", 2), new hb4("get_last_location_with_request", 1), new hb4("set_mock_mode_with_callback", 1), new hb4("set_mock_location_with_callback", 1), new hb4("inject_location_with_callback", 1), new hb4("location_updates_with_callback", 1), new hb4("use_safe_parcelable_in_intents", 1)};
 }

@@ -6,7 +6,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yx0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,21 +25,21 @@ public final /* synthetic */ class yx0 implements Runnable {
             case 0:
                 TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
                 fy0 fy0Var = ay0Var.d;
-                toggleuseremojistatuspermission.bot = xi7.s1(fy0Var.I).o1(fy0Var.J);
+                toggleuseremojistatuspermission.bot = li7.s1(fy0Var.I).o1(fy0Var.J);
                 toggleuseremojistatuspermission.enabled = false;
                 ConnectionsManager.getInstance(fy0Var.I).sendRequest(toggleuseremojistatuspermission, new zx0(ay0Var, (byte) 1));
                 break;
             case 1:
                 fy0 fy0Var2 = ay0Var.d;
-                bs0.d(fy0Var2.getContext(), fy0Var2.I, fy0Var2.J).k(false, null);
+                cs0.d(fy0Var2.getContext(), fy0Var2.I, fy0Var2.J).k(false, null);
                 break;
             default:
                 fy0 fy0Var3 = ay0Var.d;
                 e S = LaunchActivity.S();
                 if (S != null && S.getParentLayout() != null) {
-                    jq5 parentLayout = S.getParentLayout();
-                    S.presentFragment(ProfileActivity.a3(fy0Var3.J));
-                    bm.i3(parentLayout, "botPermissionLocation");
+                    iq5 parentLayout = S.getParentLayout();
+                    S.presentFragment(ProfileActivity.b3(fy0Var3.J));
+                    am.i3(parentLayout, "botPermissionLocation");
                     fy0Var3.m(true);
                     break;
                 }

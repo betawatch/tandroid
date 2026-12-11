@@ -1,76 +1,39 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class fp7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient ep7 h;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fp7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gp7 b;
 
-    public fp7(Map map) {
-        p5f.f(map.isEmpty());
-        this.e = map;
+    public /* synthetic */ fp7(gp7 gp7Var, byte b) {
+        this.a = b;
+        this.b = gp7Var;
     }
 
-    @Override // r3
-    public final void b() {
-        Map map = this.e;
-        Iterator it = map.values().iterator();
-        while (it.hasNext()) {
-            ((Collection) it.next()).clear();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gp7 gp7Var = this.b;
+        switch (b) {
+            case 0:
+                gp7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gp7Var.n = floatValue;
+                View view = gp7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - gp7Var.n);
+                view.setScaleY(1.0f - gp7Var.n);
+                gp7Var.c.setColorFilter(new PorterDuffColorFilter(vo2.f(gp7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                gp7Var.a.invalidate();
+                break;
         }
-        map.clear();
-        this.f = 0;
-    }
-
-    @Override // r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        return list instanceof RandomAccess ? new i3(this, obj, list, null) : new m3(this, obj, list, (m3) null);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
     }
 }

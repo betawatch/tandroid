@@ -1,15 +1,14 @@
 // default package
 
-import android.graphics.Bitmap;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class v0c {
-    public final Bitmap a;
-    public final gn b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class v0c extends CancellationException {
+    public final transient w0c a;
 
-    public v0c(w0c w0cVar, Bitmap bitmap) {
-        this.b = new gn(0.0f, w0cVar.n, 0L, 240L, t63.h);
-        this.a = bitmap;
+    public v0c(String str, w0c w0cVar) {
+        super(str);
+        this.a = w0cVar;
     }
 }

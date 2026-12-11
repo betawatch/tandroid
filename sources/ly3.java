@@ -1,44 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ly3 extends k6f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class ly3 extends erc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ mz3 c;
-
-    public ly3(mz3 mz3Var, boolean z, Context context) {
-        this.c = mz3Var;
-        this.a = z;
-        this.b = context;
+    public /* synthetic */ ly3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // erc
-    public final void b(View view, int i, int i2) {
-        wy3 wy3Var = (wy3) view;
-        if (this.a) {
-            i = 1;
+    @Override // k6f
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((py3) obj).k3 = false;
+                break;
+            case 1:
+                ((ms7) obj).g2();
+                break;
+            case 2:
+                ((o79) obj).w = false;
+                break;
+            default:
+                ((e9a) obj).y1 = false;
+                break;
         }
-        wy3Var.a(i);
     }
 
-    @Override // erc
-    public final View d(int i) {
-        Context context = this.b;
-        mz3 mz3Var = this.c;
-        return i == 1 ? new vy3(mz3Var, context) : new bz3(mz3Var, context);
-    }
-
-    @Override // erc
-    public final int e() {
-        return this.a ? 1 : 3;
-    }
-
-    @Override // erc
-    public final int h(int i) {
-        return (i == 0 || i == 1) ? 0 : 1;
+    @Override // k6f
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((py3) obj).k3 = true;
+                break;
+            case 3:
+                ((e9a) obj).y1 = true;
+                break;
+        }
     }
 }

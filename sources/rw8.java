@@ -1,37 +1,6 @@
 // default package
 
-import android.os.Handler;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class rw8 implements b96 {
-    public static final rw8 r = new rw8();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final d96 f = new d96(this);
-    public final mk8 h = new mk8(this, 18);
-    public final wl8 n = new wl8((Object) this, (byte) 1);
-
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(r86.ON_RESUME);
-                this.c = false;
-            } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
-            }
-        }
-    }
-
-    @Override // b96
-    public final d96 m() {
-        return this.f;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public interface rw8 {
 }

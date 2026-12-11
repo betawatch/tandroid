@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class e1 implements sr4 {
+public final class e1 implements qr4 {
     public final Thread c;
-    public final vc d;
+    public final uc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -15,8 +15,8 @@ public final class e1 implements sr4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(vc vcVar) {
-        this.d = vcVar;
+    public e1(uc ucVar) {
+        this.d = ucVar;
         ss ssVar = ss.f;
         this.e = ssVar.a > 0;
         ssVar.d.add(this);
@@ -25,7 +25,7 @@ public final class e1 implements sr4 {
         thread.start();
     }
 
-    @Override // sr4
+    @Override // qr4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -35,7 +35,7 @@ public final class e1 implements sr4 {
         this.c.interrupt();
     }
 
-    @Override // sr4
+    @Override // qr4
     public final void b() {
         synchronized (this.a) {
             this.f++;

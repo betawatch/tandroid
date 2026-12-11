@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface c2a {
-    ly4 a();
+public final class c2a implements d2a {
+    public final ScrollFeedbackProvider a;
 
-    void b(Object obj, Object obj2);
+    public c2a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
 
-    void c(Object obj);
+    @Override // d2a
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
 
-    boolean d(Object obj);
-
-    boolean e(ly4 ly4Var, ly4 ly4Var2);
-
-    int f(ly4 ly4Var);
-
-    void g(Object obj, xu9 xu9Var);
-
-    int h(ly4 ly4Var);
-
-    void i(Object obj, kg0 kg0Var, ea4 ea4Var);
+    @Override // d2a
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
+    }
 }

@@ -1,29 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class uqf extends qpf implements Runnable {
-    public final Runnable n;
+public final class uqf {
+    public static final mmd b = mmd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    public uqf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
-
-    @Override // qpf
-    public final String a() {
-        return bh4.y("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (qpf.f.f(this, null, new jpf(e))) {
-                qpf.g(this);
+    public uqf(Context context, jra jraVar) {
+        context.getPackageName();
+        hp2.a(context);
+        synchronized (rrf.class) {
+            byte b2 = 0;
+            if (rrf.b == null) {
+                rrf.b = new rrf(b2);
             }
-            throw e;
+        }
+        this.a = "common";
+        no6.P0();
+        no6.U0(new im7(this, (byte) 8));
+        no6.P0();
+        Objects.requireNonNull(jraVar);
+        no6.U0(new waf(jraVar, (byte) 3));
+        mmd mmdVar = b;
+        if (mmdVar.containsKey("common")) {
+            fv3.d(context, (String) mmdVar.get("common"), false);
         }
     }
 }

@@ -1,95 +1,25 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class w93 {
-    public static final /* synthetic */ int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+public final class w93 extends ez2 {
+    public mga a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ mga c;
+    public int d;
 
-    static {
-        zy6.a("media3.datasource");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w93(mga mgaVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.c = mgaVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        p5f.f(j >= 0);
-        p5f.f(j >= 0);
-        p5f.f(j2 > 0 || j2 == -1);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final v93 a() {
-        v93 v93Var = new v93();
-        v93Var.a = this.a;
-        v93Var.b = this.b;
-        v93Var.c = this.c;
-        v93Var.d = this.d;
-        v93Var.e = this.e;
-        v93Var.f = this.f;
-        v93Var.g = this.g;
-        v93Var.h = this.h;
-        return v93Var;
-    }
-
-    public final w93 b(long j) {
-        long j2 = this.f;
-        long j3 = j2 != -1 ? j2 - j : -1L;
-        if (j == 0 && j2 == j3) {
-            return this;
-        }
-        return new w93(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b == 1) {
-            str = "GET";
-        } else if (b == 2) {
-            str = "POST";
-        } else {
-            if (b != 3) {
-                bqb.b();
-                return null;
-            }
-            str = "HEAD";
-        }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return op9.l(sb, this.h, "]");
-    }
-
-    public w93(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.k(this);
     }
 }

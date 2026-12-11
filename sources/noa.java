@@ -1,55 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class noa extends xp {
-    public final /* synthetic */ loa c;
-    public final /* synthetic */ kra d;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-    public noa(kra kraVar, loa loaVar) {
-        this.d = kraVar;
-        this.c = loaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class noa extends hw1 {
+    public boolean Zd;
+    public final /* synthetic */ int ae;
+    public final /* synthetic */ era be;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public noa(era eraVar, Bundle bundle, int i) {
+        super(bundle);
+        this.be = eraVar;
+        this.ae = i;
+        this.Zd = true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
-    
-        if (r4.getAdapter().d(r9) != 2) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
-    
-        if (r4.d(r9) == 2) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
-    
-        r1 = 1;
-     */
-    @Override // xp
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(int i) {
-        kra kraVar = this.d;
-        int[] iArr = kraVar.p1;
-        zpa zpaVar = kraVar.R;
-        loa loaVar = this.c;
-        int i2 = iArr[kra.m0(loaVar.F) ? 1 : 0];
-        mf9 adapter = loaVar.h.getAdapter();
-        qpa qpaVar = kraVar.K;
-        if (adapter != qpaVar) {
-            int C1 = kraVar.C1(loaVar.h.getAdapter());
-            ooa ooaVar = loaVar.h;
-            if (C1 == -1) {
-                if (ooaVar.getAdapter() != zpaVar) {
-                    i2 = loaVar.x.J;
-                } else if (loaVar.h.getAdapter() == zpaVar && kraVar.w1[5].a.isEmpty()) {
-                    i2 = loaVar.x.J;
-                } else {
-                    moa moaVar = loaVar.x;
-                    moaVar.z1();
-                    i2 = moaVar.R.get(i);
-                }
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        era eraVar = this.be;
+        qqa qqaVar = eraVar.V;
+        if (this.Zd) {
+            if (this.k0 != null) {
+                Ca("");
+                this.k0.P(qqaVar.x, false);
             }
+            ht1 ht1Var = this.D1;
+            if (ht1Var != null) {
+                ht1Var.e(qqaVar.y, false);
+            }
+            rx6 mediaDataController = eraVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            sc9 sc9Var = qqaVar.y;
+            String str = qqaVar.x;
+            ArrayList arrayList = qqaVar.n;
+            ArrayList arrayList2 = qqaVar.h;
+            int i = qqaVar.w;
+            boolean z3 = qqaVar.s;
+            mediaDataController.R0 = sc9Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.ae;
+            mediaDataController.getNotificationCenter().k(ru7.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Zd = false;
         }
-        return Math.min(i2, loaVar.x.J);
+        super.onTransitionAnimationStart(z, z2);
     }
 }

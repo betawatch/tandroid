@@ -1,352 +1,173 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.Layout;
-import android.view.MotionEvent;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.OverScroller;
-import android.widget.TextView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class sk8 extends NestedScrollView {
-    public final Paint W;
-    public final fya a0;
-    public boolean b0;
-    public float c0;
-    public float d0;
-    public float e0;
-    public final Method f0;
-    public final OverScroller g0;
-    public boolean h0;
-    public int i0;
-    public int j0;
-    public float k0;
-    public boolean l0;
-    public int m0;
-    public final vk8 n0;
-    public final FrameLayout o0;
+public final class sk8 extends View {
+    public final Paint a;
+    public final ho b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public float e;
+    public float f;
+    public final ho h;
+    public String n;
+    public boolean r;
+    public final fn s;
+    public boolean w;
+    public int x;
 
-    public sk8(Context context, vk8 vk8Var, FrameLayout frameLayout) {
-        super(context);
+    public sk8(Activity activity) {
+        super(activity);
         Paint paint = new Paint(1);
-        this.W = paint;
-        this.k0 = 1.0f;
-        this.m0 = -1;
-        this.n0 = vk8Var;
-        this.o0 = frameLayout;
-        setClipChildren(false);
-        setOverScrollMode(2);
-        paint.setColor(-16777216);
-        setFadingEdgeLength(bm.M(12.0f));
-        setVerticalFadingEdgeEnabled(true);
-        setWillNotDraw(false);
-        fya fyaVar = new fya((Object) vk8Var, (do4) fya.p, 0.0f);
-        this.a0 = fyaVar;
-        fyaVar.m.b(100.0f);
-        fyaVar.f(1.0f);
-        fyaVar.b(new q20(this, (byte) 11));
-        fyaVar.a(new qx0(this, (byte) 8));
-        fyaVar.m.a(1.0f);
-        try {
-            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
-            this.f0 = declaredMethod;
-            declaredMethod.setAccessible(true);
-        } catch (Exception e) {
-            this.f0 = null;
-            mf4.g(e, true);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.r = false;
+        r63 r63Var = r63.h;
+        this.s = new fn(this, 0L, 350L, r63Var);
+        paint.setColor(2130706432);
+        ho hoVar = new ho(false, true, true);
+        this.b = hoVar;
+        hoVar.n(0.3f, 320L, r63Var);
+        hoVar.u(-1);
+        hoVar.w(am.M(14.0f));
+        hoVar.x(am.o());
+        hoVar.setCallback(this);
+        hoVar.t("0", true, true);
+        Point point = am.q;
+        hoVar.N = point.x;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(am.M(14.0f));
+        textPaint.setTypeface(am.o());
+        c();
+        ho hoVar2 = new ho(false, true, true);
+        this.h = hoVar2;
+        hoVar2.n(0.3f, 320L, r63Var);
+        hoVar2.u(-1);
+        hoVar2.w(am.M(14.0f));
+        hoVar2.x(am.o());
+        hoVar2.setCallback(this);
+        hoVar2.t("0", true, true);
+        hoVar2.N = point.x;
+    }
+
+    public final void a(int i, int i2) {
+        b(i, i2, true);
+    }
+
+    public final void b(int i, int i2, boolean z) {
+        boolean z2 = false;
+        int max = Math.max(0, i);
+        int max2 = Math.max(max, i2);
+        if (jh6.D0().B != null && !TextUtils.equals(this.n, jh6.D0().B.c)) {
+            c();
         }
-        try {
-            Field declaredField = NestedScrollView.class.getDeclaredField("d");
-            declaredField.setAccessible(true);
-            this.g0 = (OverScroller) declaredField.get(this);
-        } catch (Exception e2) {
-            this.g0 = null;
-            mf4.g(e2, true);
+        this.b.t(String.format("%d", Integer.valueOf(jh6.a0 ? max2 : max)), (!z || this.w || jh6.a0) ? false : true, true);
+        if (!jh6.a0) {
+            max = max2;
+        }
+        String format = String.format("%d", Integer.valueOf(max));
+        if (z && !this.w && !jh6.a0) {
+            z2 = true;
+        }
+        this.h.t(format, z2, true);
+        this.w = !z;
+    }
+
+    public final void c() {
+        this.n = jh6.D0().B.c;
+        StaticLayout staticLayout = new StaticLayout(jh6.M0(2131747487, null).replace("%1$d", "").replace("%2$d", ""), this.c, am.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() >= 1) {
+            this.e = this.d.getLineWidth(0);
+            this.f = this.d.getLineDescent(0);
+        } else {
+            this.e = 0.0f;
+            this.f = 0.0f;
         }
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean A(int i, int i2) {
-        if (i2 == 0) {
-            this.a0.d();
-            this.b0 = true;
-            this.c0 = this.n0.getTranslationY();
-            F();
-        }
-        return true;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final void C(int i) {
-        OverScroller overScroller;
-        if (this.b0 && i == 0) {
-            this.b0 = false;
-            if (this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
-                float f = this.e0;
-                fya fyaVar = this.a0;
-                if (!fyaVar.f) {
-                    fyaVar.a = f;
-                    fyaVar.h();
-                }
+    public final void d(boolean z, boolean z2) {
+        if (this.r != z) {
+            this.r = z;
+            if (!z) {
+                this.w = true;
             }
-            E();
-        }
-    }
-
-    public boolean D() {
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
-    
-        if (r4 > 2) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
-    
-        r10 = r10 - r2.getMeasuredHeight();
-        r9 = r1.getPaddingBottom();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x005c, code lost:
-    
-        r1 = java.lang.Math.min(r5, r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        if (r1 <= 1) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0062, code lost:
-    
-        r4 = r1 - 1;
-        r5 = r9.getLineStart(r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x006c, code lost:
-    
-        if (r5 >= r9.getLineEnd(r4)) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0076, code lost:
-    
-        if (java.lang.Character.isWhitespace(r3.charAt(r5)) == false) goto L43;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0078, code lost:
-    
-        r5 = r5 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x007e, code lost:
-    
-        r10 = r10 - (r2.getPaint().getFontMetricsInt(null) * r1);
-        r9 = bm.M(8.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x007b, code lost:
-    
-        r1 = r1 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x004f, code lost:
-    
-        if (r4 <= 5) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0093  */
-    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void H(int i, int i2) {
-        int i3;
-        int fontMetricsInt;
-        int M;
-        if (i != 0 && i2 != 0) {
-            vk8 vk8Var = this.n0;
-            TextView currentView = vk8Var.getCurrentView();
-            CharSequence text = currentView.getText();
-            int hashCode = text.hashCode();
-            Point point = bm.q;
-            boolean z = point.x > point.y;
-            if (this.i0 != hashCode || this.h0 != z || this.j0 != i2) {
-                this.i0 = hashCode;
-                this.h0 = z;
-                this.j0 = i2;
-                currentView.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-                Layout layout = currentView.getLayout();
-                int lineCount = layout.getLineCount();
-                int i4 = z ? 2 : 5;
-                i3 = fontMetricsInt - M;
-                if (i3 < 0) {
-                    if (this.l0) {
-                        this.m0 = i3;
-                        return;
-                    } else {
-                        ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin = i3;
-                        this.m0 = -1;
-                        return;
-                    }
-                }
-                return;
+            if (!z2) {
+                this.s.e(true, z ? 1.0f : 0.0f);
             }
-        }
-        i3 = -1;
-        if (i3 < 0) {
+            invalidate();
         }
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void computeScroll() {
-        OverScroller overScroller;
-        super.computeScroll();
-        if (!this.b0 && this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
-            fya fyaVar = this.a0;
-            if (!fyaVar.f) {
-                fyaVar.a = 0.0f;
-                fyaVar.h();
-            }
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.r;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.s.e(false, this.r ? 1.0f : 0.0f);
+        if (e <= 0.0f) {
+            return;
         }
-        G();
+        ho hoVar = this.b;
+        float c = hoVar.c() + this.e;
+        ho hoVar2 = this.h;
+        float c2 = hoVar2.c() + c + am.M(18.0f);
+        float f = ((1.0f - e) * (-am.M(8.0f))) + this.x;
+        RectF rectF = am.P;
+        rectF.set((getWidth() - c2) / 2.0f, am.O(10.0f) + f, (getWidth() + c2) / 2.0f, am.O(33.0f) + f);
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * e));
+        canvas.drawRoundRect(rectF, am.O(12.0f), am.O(12.0f), paint);
+        paint.setAlpha(alpha);
+        canvas.save();
+        canvas.translate(((getWidth() - c2) / 2.0f) + am.M(9.0f), f + am.M(9.5f));
+        hoVar.setBounds(0, 0, (int) hoVar.c(), am.M(23.0f));
+        int i = (int) (e * 255.0f);
+        hoVar.C = i;
+        hoVar.draw(canvas);
+        canvas.translate(hoVar.c(), 0.0f);
+        canvas.save();
+        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (am.M(23.0f) - this.d.getHeight())) / 2.0f);
+        this.c.setAlpha(i);
+        this.d.draw(canvas);
+        canvas.restore();
+        canvas.translate(this.e, 0.0f);
+        hoVar2.setBounds(0, 0, (int) hoVar2.c(), am.M(23.0f));
+        hoVar2.C = i;
+        hoVar2.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        int scrollY = getScrollY();
-        int save = canvas.save();
-        int i = height + scrollY;
-        canvas.clipRect(0, scrollY, width, i);
-        int i2 = (int) (this.k0 * 127.0f);
-        Paint paint = this.W;
-        paint.setAlpha(i2);
-        canvas.drawRect(0.0f, this.n0.getTranslationY() + this.o0.getTop(), width, i, paint);
-        super.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr[1] = 0;
-        if (this.b0) {
-            float f = this.c0;
-            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
-                float f2 = i2;
-                float f3 = f - f2;
-                if (f > 0.0f) {
-                    if (f3 < 0.0f) {
-                        this.c0 = 0.0f;
-                        iArr[1] = (int) (f2 + f3 + 0.0f);
-                    } else {
-                        this.c0 = f3;
-                        iArr[1] = i2;
-                    }
-                } else if (f3 > 0.0f) {
-                    this.c0 = 0.0f;
-                    iArr[1] = (int) (f2 + f3 + 0.0f);
-                } else {
-                    this.c0 = f3;
-                    iArr[1] = i2;
-                }
-                G();
-                this.n0.setTranslationY(this.c0);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        float f;
-        if (i4 != 0) {
-            int round = Math.round((1.0f - Math.abs((-this.c0) / (this.o0.getTop() - (a.getCurrentActionBarHeight() + (D() ? bm.m : 0))))) * i4);
-            if (round != 0) {
-                boolean z = this.b0;
-                vk8 vk8Var = this.n0;
-                if (z) {
-                    float f2 = this.c0 - round;
-                    this.c0 = f2;
-                    vk8Var.setTranslationY(f2);
-                } else {
-                    fya fyaVar = this.a0;
-                    if (!fyaVar.f) {
-                        OverScroller overScroller = this.g0;
-                        float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
-                        if (Float.isNaN(currVelocity)) {
-                            f = 0.0f;
-                        } else {
-                            Point point = bm.q;
-                            float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
-                            round = (int) ((round * min) / currVelocity);
-                            f = min * (-this.d0);
-                        }
-                        if (round != 0) {
-                            float f3 = this.c0 - round;
-                            this.c0 = f3;
-                            vk8Var.setTranslationY(f3);
-                        }
-                        if (!fyaVar.f) {
-                            fyaVar.a = f;
-                            fyaVar.h();
-                        }
-                    }
-                }
-            }
-            G();
-        }
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getBottomFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    public int getPendingMarginTopDiff() {
-        int i = this.m0;
-        if (i >= 0) {
-            return i - ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin;
-        }
-        return 0;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getTopFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final void i(int i) {
-        super.i(i);
-        this.d0 = Math.signum(i);
-        this.e0 = 0.0f;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        this.x = a.getCurrentActionBarHeight() + am.m;
+        this.b.N = size;
+        this.h.N = size;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), zr8.B(43.0f, this.x, TLObject.FLAG_30));
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            if (motionEvent.getY() < this.n0.getTranslationY() + (this.o0.getTop() - getScrollY())) {
-                return false;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void E() {
-    }
-
-    public void F() {
-    }
-
-    public void G() {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
     }
 }

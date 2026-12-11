@@ -1,33 +1,37 @@
 // default package
 
-import android.content.res.Resources;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tl9 {
-    public final Resources a;
-    public final Resources.Theme b;
+public abstract class tl9 extends yg0 implements bw4 {
+    public final byte a;
 
-    public tl9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tl9(int i, dz2 dz2Var) {
+        super(dz2Var);
+        if (dz2Var == null || dz2Var.getContext() == e54.a) {
+            this.a = i;
+        } else {
+            ih6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && tl9.class == obj.getClass()) {
-            tl9 tl9Var = (tl9) obj;
-            if (this.a.equals(tl9Var.a) && Objects.equals(this.b, tl9Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    @Override // bw4
+    public final int getArity() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    @Override // dz2
+    public final qz2 getContext() {
+        return e54.a;
+    }
+
+    @Override // yg0
+    public final String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        mg9.a.getClass();
+        return ng9.a(this);
     }
 }

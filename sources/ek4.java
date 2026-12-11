@@ -4,11 +4,11 @@ import android.content.Context;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ek4 extends yma {
+public final class ek4 extends rma {
     public final /* synthetic */ byte m0;
-    public final /* synthetic */ gf9 n0;
+    public final /* synthetic */ xe9 n0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ek4(fk4 fk4Var, Context context) {
@@ -17,75 +17,75 @@ public final class ek4 extends yma {
         this.n0 = fk4Var;
     }
 
-    @Override // yma
-    public final boolean d(pa7 pa7Var) {
+    @Override // rma
+    public final boolean d(ca7 ca7Var) {
         long playlistTopicId;
         long playlistTopicId2;
         byte b = this.m0;
-        gf9 gf9Var = this.n0;
+        xe9 xe9Var = this.n0;
         switch (b) {
             case 0:
-                kk4 kk4Var = ((fk4) gf9Var).w;
-                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
-                    boolean V = MediaController.z().V(pa7Var);
-                    MediaController.z().u0(V ? kk4Var.f : null, false);
-                    return V;
+                kk4 kk4Var = ((fk4) xe9Var).w;
+                if (ca7.R4(ca7Var.k) || ca7Var.h4()) {
+                    boolean R = MediaController.y().R(ca7Var);
+                    MediaController.y().r0(R ? kk4Var.f : null, false);
+                    return R;
                 }
-                if (!pa7Var.J3()) {
+                if (!ca7Var.J3()) {
                     return false;
                 }
                 String str = kk4Var.R;
                 long j = kk4Var.F;
                 long j2 = kk4Var.I;
-                iu6 iu6Var = new iu6(str, j, j2, j2, kk4Var.E);
-                iu6Var.g = kk4Var.O;
-                iu6Var.h = kk4Var.w;
-                iu6Var.f = kk4Var.P;
-                iu6Var.i = kk4Var.K;
-                return MediaController.z().q0(kk4Var.f, pa7Var, 0L, true, iu6Var, 0L);
+                wt6 wt6Var = new wt6(str, j, j2, j2, kk4Var.E);
+                wt6Var.g = kk4Var.O;
+                wt6Var.h = kk4Var.w;
+                wt6Var.f = kk4Var.P;
+                wt6Var.i = kk4Var.K;
+                return MediaController.y().n0(kk4Var.f, ca7Var, 0L, true, wt6Var, 0L);
             case 1:
-                gqa gqaVar = (gqa) gf9Var;
-                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
-                    boolean V2 = MediaController.z().V(pa7Var);
-                    MediaController.z().u0(V2 ? gqaVar.d : null, false);
-                    if (pa7Var.h4()) {
-                        MediaController.z().m0(false);
+                aqa aqaVar = (aqa) xe9Var;
+                if (ca7.R4(ca7Var.k) || ca7Var.h4()) {
+                    boolean R2 = MediaController.y().R(ca7Var);
+                    MediaController.y().r0(R2 ? aqaVar.d : null, false);
+                    if (ca7Var.h4()) {
+                        MediaController.y().j0(false);
                     }
-                    return V2;
+                    return R2;
                 }
-                if (!pa7Var.J3()) {
+                if (!ca7Var.J3()) {
                     return false;
                 }
-                MediaController z = MediaController.z();
-                ArrayList arrayList = gqaVar.d;
-                kra kraVar = gqaVar.w;
-                long j3 = kraVar.f1;
-                playlistTopicId = kraVar.getPlaylistTopicId();
-                return z.q0(arrayList, pa7Var, j3, true, null, playlistTopicId);
+                MediaController y = MediaController.y();
+                ArrayList arrayList = aqaVar.d;
+                era eraVar = aqaVar.w;
+                long j3 = eraVar.f1;
+                playlistTopicId = eraVar.getPlaylistTopicId();
+                return y.n0(arrayList, ca7Var, j3, true, null, playlistTopicId);
             default:
-                xqa xqaVar = (xqa) gf9Var;
-                byte b2 = xqaVar.d;
-                kra kraVar2 = xqaVar.f;
-                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
-                    boolean V3 = MediaController.z().V(pa7Var);
-                    MediaController.z().u0(V3 ? kraVar2.w1[b2].a : null, false);
-                    return V3;
+                rqa rqaVar = (rqa) xe9Var;
+                byte b2 = rqaVar.d;
+                era eraVar2 = rqaVar.f;
+                if (ca7.R4(ca7Var.k) || ca7Var.h4()) {
+                    boolean R3 = MediaController.y().R(ca7Var);
+                    MediaController.y().r0(R3 ? eraVar2.w1[b2].a : null, false);
+                    return R3;
                 }
-                if (!pa7Var.J3()) {
+                if (!ca7Var.J3()) {
                     return false;
                 }
-                MediaController z2 = MediaController.z();
-                ArrayList arrayList2 = kraVar2.w1[b2].a;
-                long j4 = kraVar2.f1;
-                playlistTopicId2 = kraVar2.getPlaylistTopicId();
-                return z2.q0(arrayList2, pa7Var, j4, true, null, playlistTopicId2);
+                MediaController y2 = MediaController.y();
+                ArrayList arrayList2 = eraVar2.w1[b2].a;
+                long j4 = eraVar2.f1;
+                playlistTopicId2 = eraVar2.getPlaylistTopicId();
+                return y2.n0(arrayList2, ca7Var, j4, true, null, playlistTopicId2);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ek4(gf9 gf9Var, Context context, iwb iwbVar, byte b) {
-        super(0, iwbVar, context);
+    public /* synthetic */ ek4(xe9 xe9Var, Context context, ewb ewbVar, byte b) {
+        super(0, ewbVar, context);
         this.m0 = b;
-        this.n0 = gf9Var;
+        this.n0 = xe9Var;
     }
 }

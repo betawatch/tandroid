@@ -1,51 +1,36 @@
 // default package
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ac9 implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nc9 b;
+public final class ac9 extends ImageReceiver {
+    public final /* synthetic */ byte K1;
 
-    public /* synthetic */ ac9(nc9 nc9Var, byte b) {
-        this.a = b;
-        this.b = nc9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ac9(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        nc9 nc9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
             case 0:
-                ArrayList arrayList = nc9Var.d;
-                nc9Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof lc9)) {
-                    ((lc9) view).f(((ec9) arrayList.get(S)).c, true);
-                    break;
+                if (drawable instanceof z99) {
+                    ((z99) drawable).J(0, false, true);
                 }
-                break;
+                return super.h0(drawable, str, i, z, i2);
             default:
-                if (view instanceof lc9) {
-                    lc9 lc9Var = (lc9) view;
-                    kc9 kc9Var = lc9Var.b;
-                    lc9Var.O = false;
-                    kc9Var.setAlpha(1.0f);
-                    if (!nc9Var.O0) {
-                        lc9Var.c();
-                        break;
-                    } else {
-                        kc9Var.setScaleX(lc9Var.J * (lc9Var.x ? 0.76f : 1.0f));
-                        kc9Var.setScaleY(lc9Var.J * (lc9Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof z99)) {
+                    z99 z99Var = (z99) drawable;
+                    z99Var.J(0, false, true);
+                    z99Var.stop();
                 }
-                break;
+                return h0;
         }
     }
 }

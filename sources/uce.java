@@ -1,70 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.Parcel;
-import android.os.RemoteException;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class uce extends AsyncTask {
-    public static final ek6 c = new ek6("FetchBitmapTask", null);
-    public final sve a;
-    public final ao2 b;
+public final class uce implements ListIterator {
+    public final /* synthetic */ byte a;
+    public ListIterator b;
 
-    public uce(Context context, int i, int i2, ao2 ao2Var) {
-        sve sveVar;
-        this.b = ao2Var;
-        Context applicationContext = context.getApplicationContext();
-        pjd pjdVar = new pjd(this);
-        ek6 ek6Var = rkd.a;
-        try {
-            mld b = rkd.b(applicationContext.getApplicationContext());
-            uy7 uy7Var = new uy7(applicationContext.getApplicationContext());
-            Parcel T = b.T(b.R(), 8);
-            int readInt = T.readInt();
-            T.recycle();
-            sveVar = readInt >= 233700000 ? b.d0(uy7Var, new uy7(this), pjdVar, i, i2) : b.c0(new uy7(this), pjdVar, i, i2);
-        } catch (RemoteException | bn7 e) {
-            rkd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", mld.class.getSimpleName());
-            sveVar = null;
-        }
-        this.a = sveVar;
+    public uce(ruf rufVar, int i) {
+        this.a = (byte) 2;
+        this.b = rufVar.a.listIterator(i);
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Uri uri;
-        sve sveVar;
-        Uri[] uriArr = (Uri[]) objArr;
-        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (sveVar = this.a) != null) {
-            try {
-                xje xjeVar = (xje) sveVar;
-                Parcel R = xjeVar.R();
-                fud.c(R, uri);
-                Parcel T = xjeVar.T(R, 1);
-                Bitmap bitmap = (Bitmap) fud.a(T, Bitmap.CREATOR);
-                T.recycle();
-                return bitmap;
-            } catch (RemoteException e) {
-                c.a(e, "Unable to call %s on %s.", "doFetch", sve.class.getSimpleName());
-            }
+    @Override // java.util.ListIterator
+    public final /* synthetic */ void add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        ao2 ao2Var = this.b;
-        if (ao2Var != null) {
-            vid vidVar = (vid) ao2Var.f;
-            if (vidVar != null) {
-                vidVar.f(bitmap);
-            }
-            ao2Var.e = null;
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        switch (this.a) {
+        }
+        return this.b.hasPrevious();
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final /* synthetic */ Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        switch (this.a) {
+        }
+        return this.b.nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final /* synthetic */ Object previous() {
+        switch (this.a) {
+        }
+        return (String) this.b.previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        switch (this.a) {
+        }
+        return this.b.previousIndex();
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final /* synthetic */ void set(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 }

@@ -1,21 +1,17 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ki6 extends o8 {
-    public final /* synthetic */ qi6 p;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ki6(qi6 qi6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = qi6Var;
-    }
-
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.p.P0 = null;
-    }
+public final class ki6 {
+    public long a;
+    public TLRPC.Message b;
+    public TLRPC.User c;
+    public TLRPC.Chat d;
+    public z55 e;
+    public z55 f;
+    public boolean g;
+    public ImageReceiver h;
 }

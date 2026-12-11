@@ -1,110 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g78 extends FrameLayout implements fwb {
-    public boolean a;
-    public int b;
-    public final int c;
-    public final iwb d;
-    public final FrameLayout e;
-    public final lf0 f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
-    public String w;
+public final /* synthetic */ class g78 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m88 b;
 
-    public g78(int i, iwb iwbVar, Context context) {
-        super(context);
-        this.c = i;
-        this.d = iwbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, k1f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
-        lf0 lf0Var = new lf0(context);
-        this.f = lf0Var;
-        lf0Var.setImageResource(R.drawable.msg2_permissions);
-        a();
-        frameLayout.addView(lf0Var, k1f.e(36, 36, 17));
-        TextView b = n9f.b(context, 15.0f, nwb.G6, true, null);
-        this.h = b;
-        b.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        b.setEllipsize(truncateAt);
-        addView(b, k1f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
-        int i2 = nwb.y6;
-        TextView b2 = n9f.b(context, 13.0f, i2, false, null);
-        this.n = b2;
-        b2.setSingleLine();
-        b2.setEllipsize(truncateAt);
-        addView(b2, k1f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.r = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.ic_ab_other);
-        lxb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        int i3 = nwb.i6;
-        pg0 f0 = nwb.f0(nwb.w0(i3, iwbVar), 1, -1);
-        hxb M = lxb.M(i3);
-        imageView.setBackground(f0);
-        lxb.j(imageView, f0, null, M, iwbVar);
-        addView(imageView, k1f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    public /* synthetic */ g78(m88 m88Var, byte b) {
+        this.a = b;
+        this.b = m88Var;
     }
 
-    public final void a() {
-        this.b = nwb.r1(0.3f, nwb.w0(nwb.G6, this.d));
-        this.a = true;
-        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            Paint V0 = nwb.V0("paintDivider", this.d);
-            if (V0 == null) {
-                V0 = nwb.j0;
-            }
-            canvas.drawRect(bm.M(kh6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - bm.M(kh6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), V0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 0:
+                m88 m88Var2 = this.b;
+                m88Var2.getClass();
+                am.f3(new fi7(m88Var2, tL_error, tLObject, false, (byte) 24));
+                break;
+            case 1:
+                m88Var.getClass();
+                am.f3(new m38(m88Var, tL_error, (byte) 9));
+                break;
+            case 2:
+                m88Var.getClass();
+                am.f3(new c78(m88Var, (byte) 5));
+                break;
+            default:
+                am.f3(new m38(m88Var, tLObject, (byte) 8));
+                break;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        lf0 lf0Var;
-        int r1;
-        try {
-            if (!this.a || (lf0Var = this.f) == null || (r1 = nwb.r1(0.3f, nwb.w0(nwb.G6, this.d))) == this.b) {
-                return;
-            }
-            this.b = r1;
-            lf0Var.setColorFilter(new PorterDuffColorFilter(r1, PorterDuff.Mode.SRC_IN));
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-    }
-
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

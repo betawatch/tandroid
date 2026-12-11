@@ -1,16 +1,27 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class m1e extends cpd implements x6e {
-    public static x6e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class m1e extends i0e {
+    @Override // i0e
+    public final void a(long j, Object obj) {
+        ((vnd) ((cyd) jde.l(j, obj))).a = false;
+    }
+
+    @Override // i0e
+    public final void b(lwd lwdVar, lwd lwdVar2, long j) {
+        cyd cydVar = (cyd) jde.l(j, lwdVar);
+        cyd cydVar2 = (cyd) jde.l(j, lwdVar2);
+        int size = cydVar.size();
+        int size2 = cydVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((vnd) cydVar).a) {
+                cydVar = cydVar.f(size2 + size);
+            }
+            cydVar.addAll(cydVar2);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof x6e ? (x6e) queryLocalInterface : new evd(iBinder);
+        if (size > 0) {
+            cydVar2 = cydVar;
+        }
+        jde.d(j, lwdVar, cydVar2);
     }
 }

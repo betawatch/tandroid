@@ -1,53 +1,42 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class ek6 {
-    public final String a;
-    public final boolean b;
-    public final String c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ek6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nn6 b;
 
-    public ek6(String str, String str2) {
-        o5f.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        this.b = str.length() <= 23;
-        this.c = TextUtils.isEmpty(str2) ? null : bh4.y("[", str2, "] ");
+    public /* synthetic */ ek6(nn6 nn6Var, byte b) {
+        this.a = b;
+        this.b = nn6Var;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nn6 nn6Var = this.b;
+        switch (b) {
+            case 0:
+                nn6Var.d0 = false;
+                break;
+            case 1:
+                nn6Var.A0 = false;
+                nn6Var.P1(true, true);
+                break;
+            default:
+                if (nn6Var.getParentActivity() != null && !nn6Var.getParentActivity().isFinishing() && nn6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(nn6Var.getParentActivity());
+                    String M0 = jh6.M0(2131745726, null);
+                    ce ceVar = alertDialog$Builder.a;
+                    ceVar.S = M0;
+                    ceVar.U = jh6.M0(2131745605, null);
+                    alertDialog$Builder.j(jh6.M0(2131747489, null), new gk6(nn6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    break;
+                }
+                break;
         }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr), exc);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr));
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

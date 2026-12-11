@@ -1,254 +1,239 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
+import android.content.Context;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class tbb {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final /* synthetic */ wbb t;
-    public final gn a = new gn(0.0f, (View) null, 0, 320, t63.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path l = new Path();
-    private final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
-
-    public tbb(wbb wbbVar) {
-        this.t = wbbVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-    }
-
-    public final void b(Canvas canvas, float f, float f2, View view) {
-        int width;
-        int height;
-        float f3;
-        this.a.a = view;
-        if (this.t.J == null || f2 <= 0.0f) {
-            return;
-        }
-        float U1 = bm.U1(1.0f, 1.05f, this.a.d(this.b)) * bm.U1(1.0f, 1.065f, f2);
-        int i = (this.c / 90) % 2;
-        Bitmap bitmap = this.t.J;
-        if (i != 0) {
-            width = bitmap.getHeight();
-            height = this.t.J.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = this.t.J.getHeight();
-        }
-        canvas.save();
-        float f4 = width;
-        float centerX = this.i.centerX() / f4;
-        float f5 = this.j;
-        float f6 = (centerX * f5) - (f5 / 2.0f);
-        float f7 = height;
-        float centerY = this.i.centerY() / f7;
-        float f8 = this.k;
-        canvas.scale(U1, U1, f6, (centerY * f8) - (f8 / 2.0f));
-        float f9 = 0.6f;
-        if (this.o != null) {
-            float f10 = this.n;
-            int i2 = (int) (f * f10);
-            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
-            if (this.n > 0) {
-                while (i2 <= min) {
-                    float f11 = 1.0f - ((min - i2) / this.n);
-                    if (f11 > 0.0f) {
-                        this.s.setAlpha((int) (f11 * 10.2f * f2));
-                        f3 = f9;
-                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
+public final class tbb extends a41 {
+    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0078 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:124:0x0111  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0124  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x01d2  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x026e  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0280  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0292  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x02a4  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x031d  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x0388  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tbb(Context context, TLObject tLObject, int i, int i2, TLRPC.Document document, ewb ewbVar) {
+        super(context, ewbVar);
+        TLRPC.Document document2;
+        TLRPC.StickerSet stickerSet;
+        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered;
+        ArrayList<TLRPC.Document> arrayList;
+        TLRPC.Document document3;
+        vs5 k;
+        TLRPC.TL_messages_stickerSet n0;
+        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
+        if (z) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
+            stickerSet = tL_messages_stickerSet.set;
+            ArrayList<TLRPC.Document> arrayList2 = tL_messages_stickerSet.documents;
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                document3 = arrayList2.get(0);
+                document2 = document3;
+                if (stickerSet == null && document2 != null && (n0 = rx6.d0(djc.t0).n0(ca7.j1(document2), true)) != null) {
+                    stickerSet = n0.set;
+                }
+                TLRPC.StickerSet stickerSet2 = stickerSet;
+                if (document2 == null) {
+                    TLObject x = stickerSet2 == null ? null : gf4.x(stickerSet2.thumbs, 90, false, null, false);
+                    x = x == null ? document2 : x;
+                    boolean z2 = x instanceof TLRPC.Document;
+                    if (z2) {
+                        k = vs5.c(gf4.x(document2.thumbs, 90, false, null, false), document2);
                     } else {
-                        f3 = f9;
+                        k = vs5.k((TLRPC.PhotoSize) x, document2, tLObject instanceof TLRPC.StickerSetCovered ? ((TLRPC.StickerSetCovered) tLObject).set.thumb_version : z ? ((TLRPC.TL_messages_stickerSet) tLObject).set.thumb_version : 0);
                     }
-                    i2++;
-                    f9 = f3;
+                    vs5 vs5Var = k;
+                    if (z2 && (ca7.L2(document2, true) || ca7.N4(document2) || ca7.t3(document2, false))) {
+                        this.a.j(vs5.b(document2), "50_50", vs5Var, null, 0, tLObject);
+                    } else if (vs5Var == null || vs5Var.p != 1) {
+                        this.a.o(vs5Var, "50_50", "webp", null, tLObject);
+                    } else {
+                        this.a.o(vs5Var, "50_50", "tgs", null, tLObject);
+                    }
+                } else {
+                    this.a.o(null, null, "webp", null, tLObject);
+                }
+                if (ca7.C4(document2)) {
+                    this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                }
+                switch (i2) {
+                    case 0:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(jh6.M0(2131748399, null));
+                                this.c.setText(jh6.a0("MasksRemovedInfo", null, 2131748398, stickerSet2.title));
+                                return;
+                            }
+                            boolean z3 = stickerSet2.emojis;
+                            TextView textView = this.b;
+                            if (!z3) {
+                                textView.setText(jh6.M0(2131744429, null));
+                                this.c.setText(jh6.a0("StickersRemovedInfo", null, 2131744428, stickerSet2.title));
+                                return;
+                            }
+                            textView.setText(jh6.M0(2131751130, null));
+                            TextView textView2 = this.c;
+                            if (i > 1) {
+                                textView2.setText(jh6.G(i, "EmojiRemovedMultipleInfo", new Object[0]));
+                                return;
+                            } else {
+                                textView2.setText(jh6.a0("EmojiRemovedInfo", null, 2131751129, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 1:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(jh6.M0(2131748405, null));
+                                this.c.setText(jh6.a0("MasksArchivedInfo", null, 2131748404, stickerSet2.title));
+                                return;
+                            }
+                            boolean z4 = stickerSet2.emojis;
+                            TextView textView3 = this.b;
+                            if (z4) {
+                                textView3.setText(jh6.M0(2131751146, null));
+                                this.c.setText(jh6.a0("EmojiArchivedInfo", null, 2131751145, stickerSet2.title));
+                                return;
+                            } else {
+                                textView3.setText(jh6.M0(2131744444, null));
+                                this.c.setText(jh6.a0("StickersArchivedInfo", null, 2131744443, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 2:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(jh6.M0(2131754396, null));
+                                this.c.setText(jh6.a0("AddMasksInstalledInfo", null, 2131754395, stickerSet2.title));
+                                return;
+                            }
+                            boolean z5 = stickerSet2.emojis;
+                            TextView textView4 = this.b;
+                            if (!z5) {
+                                textView4.setText(jh6.M0(2131754380, null));
+                                this.c.setText(jh6.a0("AddStickersInstalledInfo", null, 2131754379, stickerSet2.title));
+                                return;
+                            }
+                            textView4.setText(jh6.M0(2131754433, null));
+                            TextView textView5 = this.c;
+                            if (i > 1) {
+                                textView5.setText(jh6.G(i, "AddEmojiMultipleInstalledInfo", new Object[0]));
+                                return;
+                            } else {
+                                textView5.setText(jh6.a0("AddEmojiInstalledInfo", null, 2131754432, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 3:
+                        this.b.setText(jh6.M0(2131745940, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 4:
+                        this.b.setText(jh6.M0(2131745941, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 5:
+                        this.b.setText(jh6.M0(2131754347, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 6:
+                        if (djc.h(djc.t0).p() || li7.s1(djc.t0).N3()) {
+                            this.b.setText(jh6.a0("LimitReachedFavoriteStickers", null, 2131748693, Integer.valueOf(li7.s1(djc.t0).n4.g1.f())));
+                            this.c.setText(jh6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748691, new Object[0]));
+                            return;
+                        } else {
+                            this.b.setText(jh6.a0("LimitReachedFavoriteStickers", null, 2131748693, Integer.valueOf(li7.s1(djc.t0).n4.f1.f())));
+                            this.c.setText(am.Q2(jh6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748692, Integer.valueOf(li7.s1(djc.t0).n4.g1.f())), -1, 2, new gh1(context, (byte) 22), null));
+                            return;
+                        }
+                    case 7:
+                        boolean p = djc.h(djc.t0).p();
+                        if (!li7.s1(djc.t0).N3() && !p) {
+                            this.b.setText(jh6.a0(null, null, 2131748696, Integer.valueOf(li7.s1(djc.t0).n4.d1.f())));
+                            this.c.setText(am.Q2(jh6.a0(null, null, 2131748695, Integer.valueOf(li7.s1(djc.t0).n4.e1.f())), -1, 2, new gh1(context, (byte) 23), null));
+                            return;
+                        } else {
+                            TextView textView6 = this.b;
+                            fs fsVar = li7.s1(djc.t0).n4;
+                            textView6.setText(jh6.a0(null, null, 2131748696, Integer.valueOf((p ? fsVar.e1 : fsVar.d1).f())));
+                            this.c.setText(jh6.M0(2131748694, null));
+                            return;
+                        }
+                    default:
+                        return;
                 }
             }
-        }
-        float f12 = f9;
-        if (e() != null) {
-            canvas.save();
-            canvas.rotate(this.c);
-            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
-            canvas.drawBitmap(e(), (-this.t.J.getWidth()) / 2.0f, (-this.t.J.getHeight()) / 2.0f, (Paint) null);
-            canvas.restore();
-        }
-        if (this.o != null) {
-            float f13 = this.n;
-            int i3 = (int) (f * f13);
-            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
-            if (this.n > 0) {
-                for (int i4 = i3; i4 <= min2; i4++) {
-                    float f14 = (i4 - i3) / (min2 - i3);
-                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
-                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
+            document3 = document;
+            document2 = document3;
+            if (stickerSet == null) {
+                stickerSet = n0.set;
+            }
+            TLRPC.StickerSet stickerSet22 = stickerSet;
+            if (document2 == null) {
+            }
+            if (ca7.C4(document2)) {
+            }
+            switch (i2) {
+            }
+        } else if (tLObject instanceof TLRPC.StickerSetCovered) {
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) tLObject;
+            stickerSet = stickerSetCovered.set;
+            TLRPC.Document document4 = stickerSetCovered.cover;
+            if (document4 != null) {
+                document3 = document4;
+            } else if (stickerSetCovered.covers.isEmpty()) {
+                if ((stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) && (arrayList = (tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents) != null && !arrayList.isEmpty()) {
+                    document3 = tL_stickerSetFullCovered.documents.get(0);
                 }
+                document3 = document;
+            } else {
+                document3 = stickerSetCovered.covers.get(0);
+            }
+            document2 = document3;
+            if (stickerSet == null) {
+            }
+            TLRPC.StickerSet stickerSet222 = stickerSet;
+            if (document2 == null) {
+            }
+            if (ca7.C4(document2)) {
+            }
+            switch (i2) {
             }
         } else {
-            this.t.n.setPath(this.l, false);
-            this.m.reset();
-            float length = this.t.n.getLength();
-            if (length == 0.0f) {
-                return;
+            if (document == null && tLObject != null) {
+                boolean z6 = o21.a;
+                p32.c(tLObject.getClass(), "Invalid type of the given setObject: ");
+                throw null;
             }
-            this.t.h.setAlpha((int) (255.0f * f2));
-            this.t.f.setAlpha((int) (f2 * 64.0f));
-            canvas.drawPath(this.m, this.t.f);
-            float f15 = f + 0.2f;
-            this.t.n.getSegment(length * f, length * f15, this.m, true);
-            canvas.drawPath(this.m, this.t.h);
-            canvas.drawPath(this.m, this.t.h);
-            if (f15 > 1.0f) {
-                this.m.reset();
-                this.t.n.setPath(this.l, false);
-                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
-                canvas.drawPath(this.m, this.t.h);
-                canvas.drawPath(this.m, this.t.h);
+            document2 = document;
+            stickerSet = null;
+            if (stickerSet == null) {
             }
-        }
-        canvas.restore();
-    }
-
-    public final void c(float f, float f2, Canvas canvas, boolean z) {
-        if (this.t.l0 == null) {
-            return;
-        }
-        canvas.save();
-        canvas.clipPath(this.t.l0);
-        if (this.t.J != null) {
-            Paint paint = z ? this.q : this.p;
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(bm.M(f));
-            canvas.drawPath(this.l, paint);
-            if (this.t.l0 != null && z) {
-                canvas.clipPath(this.l);
-                paint.setStrokeWidth(bm.M(f * 2.0f));
-                canvas.drawPath(this.t.l0, paint);
+            TLRPC.StickerSet stickerSet2222 = stickerSet;
+            if (document2 == null) {
             }
-        }
-        canvas.restore();
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap = this.g;
-        return bitmap != null ? bitmap : this.f;
-    }
-
-    public final Bitmap e() {
-        Bitmap bitmap = this.e;
-        return bitmap != null ? bitmap : this.d;
-    }
-
-    public final void f() {
-        PathMeasure pathMeasure = new PathMeasure();
-        pathMeasure.setPath(this.l, true);
-        float length = pathMeasure.getLength();
-        int ceil = (int) Math.ceil(length / bm.M(2.0f));
-        this.n = ceil;
-        this.o = new float[ceil << 1];
-        float[] fArr = new float[2];
-        int i = 0;
-        while (true) {
-            int i2 = this.n;
-            if (i >= i2) {
-                Paint.Style style = Paint.Style.FILL;
-                Paint paint = this.p;
-                paint.setStyle(style);
-                paint.setColor(-1);
-                Paint.Join join = Paint.Join.ROUND;
-                paint.setStrokeJoin(join);
-                Paint.Cap cap = Paint.Cap.ROUND;
-                paint.setStrokeCap(cap);
-                paint.setPathEffect(new CornerPathEffect(bm.M(10.0f)));
-                Paint.Style style2 = Paint.Style.STROKE;
-                Paint paint2 = this.q;
-                paint2.setStyle(style2);
-                paint2.setColor(-1);
-                paint2.setStrokeJoin(join);
-                paint2.setStrokeCap(cap);
-                paint2.setPathEffect(new CornerPathEffect(bm.M(10.0f)));
-                Paint paint3 = this.r;
-                paint3.setStyle(style2);
-                paint3.setStrokeWidth(bm.M(4.0f));
-                paint3.setColor(-1);
-                paint3.setStrokeCap(cap);
-                float M = bm.M(0.33f);
-                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-                paint3.setMaskFilter(new BlurMaskFilter(M, blur));
-                Paint paint4 = this.s;
-                paint4.setStyle(style2);
-                paint4.setColor(nwb.r1(0.04f, -1));
-                paint4.setStrokeCap(cap);
-                paint4.setStrokeWidth(bm.M(20.0f));
-                paint4.setColor(nwb.r1(0.04f, -1));
-                paint4.setMaskFilter(new BlurMaskFilter(bm.M(60.0f), blur));
-                return;
+            if (ca7.C4(document2)) {
             }
-            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
-            float[] fArr2 = this.o;
-            int i3 = i << 1;
-            fArr2[i3] = fArr[0];
-            fArr2[i3 + 1] = fArr[1];
-            i++;
-        }
-    }
-
-    public final Bitmap g() {
-        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
-        return createBitmap;
-    }
-
-    public final void h() {
-        this.l.reset();
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.e = null;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 != null) {
-            bitmap2.recycle();
-            this.d = null;
-        }
-        Bitmap bitmap3 = this.g;
-        if (bitmap3 != null) {
-            bitmap3.recycle();
-            this.g = null;
-        }
-        Bitmap bitmap4 = this.f;
-        if (bitmap4 != null) {
-            bitmap4.recycle();
-            this.f = null;
+            switch (i2) {
+            }
         }
     }
 }

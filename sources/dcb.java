@@ -1,122 +1,156 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dcb extends Drawable {
-    public final int a;
-    public final int b;
-    public final qm[] c;
-    public final boolean e;
-    public int d = dv7.d4;
-    public final RectF f = new RectF();
-    public boolean g = false;
+public class dcb extends p64 {
+    public final TLRPC.Document s0;
+    public final Object t0;
+    public final int u0;
+    public boolean v0;
+    public final fn w0;
+    public final wua x0;
+    public final u76 y0;
+    public final ImageReceiver z0;
 
-    public dcb(int i, ArrayList arrayList, boolean z) {
-        this.e = z;
-        int max = (int) Math.max(1.0d, Math.sqrt(arrayList.size()));
-        this.a = max;
-        int min = Math.min(max * max, arrayList.size());
-        this.b = min;
-        this.c = new qm[min];
-        if (!arrayList.isEmpty()) {
-            pa7.I2((TLRPC.Document) arrayList.get(0));
-        }
-        int i2 = max < 2 ? 1 : 0;
-        for (int i3 = 0; i3 < this.b; i3++) {
-            this.c[i3] = qm.l(i, i2, (TLRPC.Document) arrayList.get(i3));
-        }
-    }
-
-    public final void a(vd2 vd2Var) {
-        for (int i = 0; i < this.b; i++) {
-            this.c[i].o(vd2Var);
-        }
-    }
-
-    public final boolean b(ArrayList arrayList) {
-        qm[] qmVarArr = this.c;
-        if (qmVarArr.length == arrayList.size()) {
-            for (int i = 0; i < qmVarArr.length; i++) {
-                TLRPC.Document document = qmVarArr[i].e;
-                if ((document == null ? 0L : document.id) == ((TLRPC.Document) arrayList.get(i)).id) {
-                }
+    public dcb(Context context, PointF pointF, float f, float f2, wua wuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = new ImageReceiver(null);
+        setRotation(f);
+        setScale(f2);
+        this.s0 = document;
+        this.x0 = wuaVar;
+        this.t0 = obj;
+        int i = 0;
+        while (true) {
+            if (i >= document.attributes.size()) {
+                break;
             }
-            return true;
-        }
-        return false;
-    }
-
-    public final void c() {
-        this.g = false;
-    }
-
-    public final void d() {
-        this.g = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        qm qmVar;
-        if (this.d <= 0) {
-            return;
-        }
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        float centerX = rectF.centerX() - (bm.M(48.0f) / 2.0f);
-        float centerY = rectF.centerY() - (bm.M(48.0f) / 2.0f);
-        int M = bm.M(48.0f);
-        int i = this.a;
-        float f = M / i;
-        float M2 = bm.M(48.0f) / i;
-        canvas.save();
-        canvas.clipRect(centerX, centerY, bm.M(48.0f) + centerX, bm.M(48.0f) + centerY);
-        for (int i2 = 0; i2 < i; i2++) {
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = (i2 * i) + i3;
-                if (i4 >= 0) {
-                    qm[] qmVarArr = this.c;
-                    if (i4 < qmVarArr.length && (qmVar = qmVarArr[i4]) != null) {
-                        qmVar.setBounds((int) ((i3 * f) + centerX), (int) ((i2 * M2) + centerY), (int) (((i3 + 1) * f) + centerX), (int) (((i2 + 1) * M2) + centerY));
-                        qmVarArr[i4].setAlpha(this.d);
-                        qmVarArr[i4].setColorFilter(this.e ? nwb.w3 : nwb.v3);
-                        qmVarArr[i4].draw(canvas);
-                    }
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
+                if (tL_maskCoords != null) {
+                    this.u0 = tL_maskCoords.n;
                 }
+            } else {
+                i++;
             }
         }
-        canvas.restore();
+        u76 u76Var = new u76(this, context);
+        this.y0 = u76Var;
+        addView(u76Var, b1f.c(-1.0f, -1));
+        this.w0 = new fn(u76Var, 0L, 500L, r63.h);
+        ImageReceiver imageReceiver = this.z0;
+        imageReceiver.S0 = true;
+        imageReceiver.K0 = true;
+        imageReceiver.p0(u76Var);
+        this.z0.b0(vs5.b(document), null, vs5.c(gf4.x(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
+        this.z0.h1 = new una(this, (byte) 16);
+        k();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(48.0f);
+    @Override // p64
+    public final o64 a() {
+        pb9 pb9Var = new pb9(this, getContext(), (byte) 2);
+        pb9Var.r = new RectF();
+        return pb9Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(48.0f);
+    public int getAnchor() {
+        return this.u0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public wua getBaseSize() {
+        return this.x0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
+    public long getDuration() {
+        ImageReceiver imageReceiver = this.z0;
+        z99 y = imageReceiver.y();
+        if (y != null) {
+            return y.n();
+        }
+        if (imageReceiver.m() != null) {
+            return r2.d[4];
+        }
+        return 0L;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public Object getParentObject() {
+        return this.t0;
+    }
+
+    @Override // p64
+    public vd9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new vd9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.5f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new vd9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.s0;
+    }
+
+    @Override // p64
+    public final void k() {
+        wua wuaVar = this.x0;
+        float f = wuaVar.a / 2.0f;
+        float f2 = wuaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.z0.I();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.z0.K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        wua wuaVar = this.x0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) wuaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) wuaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.v0;
+        this.v0 = z2;
+        if (!z) {
+            this.w0.f(z2, true);
+        }
+        this.y0.invalidate();
+    }
+
+    public void q(z99 z99Var) {
+    }
+
+    public dcb(Context context, dcb dcbVar, PointF pointF) {
+        this(context, pointF, dcbVar.getRotation(), dcbVar.getScale(), dcbVar.x0, dcbVar.s0, dcbVar.t0);
+        if (dcbVar.v0) {
+            r(false);
+        }
     }
 }

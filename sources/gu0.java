@@ -6,18 +6,18 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class gu0 extends EditTextBoldCursor {
     public final /* synthetic */ byte N1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gu0(a4a a4aVar, Context context) {
+    public gu0(r3a r3aVar, Context context) {
         super(context);
         this.N1 = (byte) 5;
     }
 
-    @Override // ow3, android.view.View
+    @Override // mw3, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.N1) {
             case 4:
@@ -27,16 +27,16 @@ public final class gu0 extends EditTextBoldCursor {
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, ow3, android.view.View
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, mw3, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.N1) {
             case 0:
                 super.onDetachedFromWindow();
-                bm.w1(this);
+                am.w1(this);
                 break;
             case 1:
                 super.onDetachedFromWindow();
-                bm.w1(this);
+                am.w1(this);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -48,7 +48,7 @@ public final class gu0 extends EditTextBoldCursor {
     public final void onMeasure(int i, int i2) {
         switch (this.N1) {
             case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(64.0f), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -71,13 +71,13 @@ public final class gu0 extends EditTextBoldCursor {
                 }
                 break;
             case 6:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
+                if (motionEvent.getAction() == 0 && !am.H3(this)) {
                     clearFocus();
                     requestFocus();
                 }
                 break;
             case 7:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
+                if (motionEvent.getAction() == 0 && !am.H3(this)) {
                     clearFocus();
                     requestFocus();
                 }

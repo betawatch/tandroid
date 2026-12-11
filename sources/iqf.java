@@ -1,85 +1,47 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class iqf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public final class iqf extends c4 {
+    public static final Parcelable.Creator<iqf> CREATOR = new ktf((byte) 1);
+    public int a;
+    public int b;
+    public int c;
+    public long d;
+    public int e;
 
-    public iqf(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public static iqf b(wo3 wo3Var) {
+        iqf iqfVar = new iqf();
+        zd0 zd0Var = (zd0) wo3Var.b;
+        iqfVar.a = zd0Var.a;
+        iqfVar.b = zd0Var.b;
+        iqfVar.e = zd0Var.c;
+        iqfVar.c = 0;
+        iqfVar.d = 0L;
+        return iqfVar;
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.i(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new zqf(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final /* synthetic */ Future submit(Runnable runnable) {
-        return (qd6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + String.valueOf(this.a) + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final /* synthetic */ Future submit(Runnable runnable, Object obj) {
-        return (qd6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final /* synthetic */ Future submit(Callable callable) {
-        return (qd6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new zqf(callable);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        int i2 = this.a;
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        long j = this.d;
+        i7f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        int i5 = this.e;
+        i7f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        i7f.s(parcel, r);
     }
 }

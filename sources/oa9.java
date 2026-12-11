@@ -1,91 +1,158 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class oa9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public boolean d;
+    public final ca9 a;
+    public final ca9 b;
+    public final pg0 c;
+    public ld8 d;
+    public na9 e;
+    public int f;
 
-    public oa9(Context context, boolean z) {
-        super(context);
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        if (z) {
-            lxb.O(radioButton, nwb.D5, nwb.E5, null);
-        } else {
-            lxb.O(radioButton, nwb.g7, nwb.h7, null);
-        }
-        boolean z2 = kh6.a0;
-        addView(radioButton, k1f.d(22, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 0 : 20, 10.0f, z2 ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z) {
-            lxb.X(textView, nwb.j5, null);
-        } else {
-            lxb.X(textView, nwb.G6, null);
-        }
-        js8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((kh6.a0 ? 5 : 3) | 16);
-        boolean z3 = kh6.a0;
-        addView(textView, k1f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 23 : 61, 10.0f, z3 ? 61 : 23, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z) {
-            lxb.X(textView2, nwb.q5, null);
-        } else {
-            lxb.X(textView2, nwb.z6, null);
-        }
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(kh6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setPadding(0, 0, 0, bm.M(12.0f));
-        boolean z4 = kh6.a0;
-        addView(textView2, k1f.d(-2, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 17 : 61, 35.0f, z4 ? 61 : 17, 0.0f));
+    public oa9(Activity activity) {
+        super(activity);
+        this.f = 0;
+        setWillNotDraw(false);
+        ca9 ca9Var = new ca9(activity);
+        this.a = ca9Var;
+        ca9 ca9Var2 = new ca9(activity);
+        this.b = ca9Var2;
+        ca9Var.f(R.raw.star_stroke, 37, 37, null);
+        ca9Var2.f(R.raw.star_fill, 37, 37, null);
+        ca9Var2.setAlpha(0.0f);
+        addView(ca9Var, b1f.c(37.0f, 37));
+        addView(ca9Var2, b1f.c(37.0f, 37));
+        pg0 h0 = jwb.h0(am.M(37.0f), 0, vo2.o(-1, 76));
+        this.c = h0;
+        h0.setCallback(this);
+        setClickable(true);
     }
 
-    public final void a(boolean z) {
-        this.c.a(z, true);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        na9 na9Var;
+        int action = motionEvent.getAction();
+        byte b = 0;
+        if (action == 0) {
+            na9 na9Var2 = this.e;
+            if (na9Var2 != null) {
+                oa9[] oa9VarArr = (oa9[]) ((sp0) ((e68) na9Var2).b).d;
+                while (true) {
+                    if (b > this.f) {
+                        break;
+                    }
+                    oa9 oa9Var = oa9VarArr[b];
+                    ca9 ca9Var = oa9Var.a;
+                    ca9 ca9Var2 = oa9Var.b;
+                    ca9Var.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
+                    ca9Var2.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
+                    b++;
+                }
+                for (int i = r7 + 1; i < oa9VarArr.length; i++) {
+                    oa9 oa9Var2 = oa9VarArr[i];
+                    ca9 ca9Var3 = oa9Var2.a;
+                    ca9 ca9Var4 = oa9Var2.b;
+                    ca9Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                    ca9Var4.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                }
+            }
+        } else if (action == 1) {
+            na9 na9Var3 = this.e;
+            if (na9Var3 != null) {
+                oa9[] oa9VarArr2 = (oa9[]) ((sp0) ((e68) na9Var3).b).d;
+                for (int i2 = 0; i2 <= this.f; i2++) {
+                    oa9 oa9Var3 = oa9VarArr2[i2];
+                    ca9 ca9Var5 = oa9Var3.a;
+                    ca9 ca9Var6 = oa9Var3.b;
+                    ca9Var5.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                    ca9Var6.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                }
+            }
+            if (this.d != null) {
+                int[] iArr = new int[2];
+                getLocationOnScreen(iArr);
+                int i3 = iArr[0];
+                int i4 = iArr[1];
+                ld8 ld8Var = this.d;
+                float width = (getWidth() / 2.0f) + i3;
+                float height = (getHeight() / 2.0f) + i4;
+                int i5 = this.f + 1;
+                sp0 sp0Var = (sp0) ld8Var.b;
+                Activity activity = (Activity) ld8Var.c;
+                if (i5 >= 4) {
+                    ca9 ca9Var7 = new ca9(activity);
+                    int M = am.M(133.0f);
+                    ca9Var7.f(R.raw.rate, ru7.Q1, ru7.Q1, null);
+                    int[] iArr2 = new int[2];
+                    sp0Var.getLocationOnScreen(iArr2);
+                    int i6 = iArr2[0];
+                    int i7 = iArr2[1];
+                    sp0Var.addView(ca9Var7, b1f.c(133.0f, ru7.Q1));
+                    float f = M / 2.0f;
+                    ca9Var7.setTranslationX((width - i6) - f);
+                    ca9Var7.setTranslationY((height - i7) - f);
+                    ca9Var7.setOnAnimationEndListener(new ma9(sp0Var, ca9Var7, b));
+                    ca9Var7.d();
+                }
+                fsc fscVar = (fsc) sp0Var.e;
+                if (fscVar != null) {
+                    fscVar.b.M = i5;
+                }
+            }
+        } else if (action == 3 && (na9Var = this.e) != null) {
+            for (oa9 oa9Var4 : (oa9[]) ((sp0) ((e68) na9Var).b).d) {
+                ca9 ca9Var8 = oa9Var4.a;
+                ca9 ca9Var9 = oa9Var4.b;
+                ca9Var8.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                ca9Var9.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.c.a(z2, false);
-        this.d = z;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        pg0 pg0Var = this.c;
+        if (pg0Var != null) {
+            pg0Var.setState(getDrawableState());
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        pg0 pg0Var = this.c;
+        if (pg0Var != null) {
+            pg0Var.jumpToCurrentState();
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(bm.M(kh6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - bm.M(kh6.a0 ? 60.0f : 0.0f), getHeight() - 1, nwb.j0);
-        }
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        pg0 pg0Var = this.c;
+        pg0Var.setBounds(0, 0, width, height);
+        pg0Var.draw(canvas);
+    }
+
+    public void setAllStarsProvider(na9 na9Var) {
+        this.e = na9Var;
     }
 
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

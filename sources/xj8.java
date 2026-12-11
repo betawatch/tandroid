@@ -1,147 +1,67 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xj8 extends doc {
-    public final /* synthetic */ byte p0;
-    public final /* synthetic */ zu7 q0;
+public final class xj8 extends Fade {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public /* synthetic */ xj8(zu7 zu7Var, byte b) {
-        this.p0 = b;
-        this.q0 = zu7Var;
-    }
-
-    @Override // doc
-    public final void f0() {
-        byte b = this.p0;
-        zu7 zu7Var = this.q0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xj8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
         switch (b) {
-            case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) zu7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.q1(false);
-                }
-                if (!photoViewer.V8) {
-                    fp.F(S());
-                    fp.z(false);
-                    break;
-                }
-                break;
-            default:
-                super.f0();
-                ((SecretMediaViewer) zu7Var).V.a(false, true);
-                break;
-        }
-    }
-
-    @Override // doc
-    public final void g0() {
-        byte b = this.p0;
-        zu7 zu7Var = this.q0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) zu7Var;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.q1(true);
-                if (!photoViewer.V8) {
-                    fp.F(S());
-                    fp.z(true);
-                    break;
-                }
-                break;
-            default:
-                super.g0();
-                ((SecretMediaViewer) zu7Var).V.a(true, true);
-                break;
-        }
-    }
-
-    @Override // doc
-    public final void o0(long j) {
-        switch (this.p0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                if (photoViewer.s1) {
-                    photoViewer.B1(j);
-                }
-                if (!photoViewer.V8) {
-                    fp.F(j);
-                    break;
-                }
-                break;
-            default:
-                super.o0(j);
-                break;
-        }
-    }
-
-    @Override // doc, co8
-    public final void onRenderedFirstFrame() {
-        pn8 j;
-        switch (this.p0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.N2();
-                if (!fp.w() && !photoViewer.r) {
-                    z = false;
-                }
-                s0(z);
-                if (!photoViewer.V8) {
-                    fp.F(S());
-                    b94 b94Var = this.d;
-                    float f = 1.0f;
-                    if (b94Var != null && (j = b94Var.j()) != null) {
-                        f = j.a;
-                    }
-                    fp.B(f);
-                    break;
-                }
-                break;
-            default:
-                super.onRenderedFirstFrame();
-                break;
-        }
-    }
-
-    @Override // doc
-    public final void t0(boolean z) {
-        switch (this.p0) {
             case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.q0).V.a(z, true);
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 break;
             default:
-                super.t0(z);
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
                 break;
         }
     }
 
-    @Override // doc
-    public final void u0(float f) {
-        switch (this.p0) {
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
             case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.q0).V8) {
-                    fp.B(f);
-                    break;
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.R1) {
+                    onAppear.addListener(new j48(this, (byte) 15));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new ue6(this, (byte) 13));
                 }
-                break;
+                return onAppear;
             default:
-                super.u0(f);
-                break;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.R1) {
+                    onDisappear.addListener(new j48(this, (byte) 16));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new ue6(this, (byte) 14));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

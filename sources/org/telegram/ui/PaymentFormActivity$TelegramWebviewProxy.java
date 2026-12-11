@@ -2,7 +2,7 @@ package org.telegram.ui;
 
 import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 class PaymentFormActivity$TelegramWebviewProxy {
     public final /* synthetic */ p a;
@@ -13,6 +13,6 @@ class PaymentFormActivity$TelegramWebviewProxy {
 
     @JavascriptInterface
     public void postEvent(String str, String str2) {
-        bm.f3(new h(this, str, str2, (byte) 1));
+        am.f3(new h(this, str, str2, (byte) 1));
     }
 }

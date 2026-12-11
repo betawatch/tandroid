@@ -1,16 +1,42 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k17 extends ig9 {
-    public final TextView v;
+public abstract class k17 {
+    public abstract void e(p17 p17Var);
 
-    public k17(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
+    public void h(r17 r17Var, p17 p17Var, int i) {
+        g(p17Var);
+    }
+
+    public void j(r17 r17Var, p17 p17Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(p17 p17Var) {
+    }
+
+    public void f(p17 p17Var) {
+    }
+
+    public void g(p17 p17Var) {
+    }
+
+    public void k(p17 p17Var) {
+    }
+
+    public void l(t17 t17Var) {
     }
 }

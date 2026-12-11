@@ -1,38 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.Random;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class nwc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pwc b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nwc(pwc pwcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = pwcVar;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        pwc pwcVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                pwcVar.j(canvas, rectF, pwcVar.j0 ? -1 : pwcVar.k0, 1.0f);
-                break;
-            default:
-                RectF rectF2 = bm.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                pwcVar.e(canvas, rectF2, pwcVar.j0 ? -1 : pwcVar.k0, 1.0f);
-                break;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class nwc extends ql0 {
+    public final void g(float f, float f2) {
+        if (!ae6.e(this.r)) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            float f3 = i;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                return;
+            }
+            float[] fArr = this.i;
+            float f5 = fArr[i];
+            float[] fArr2 = this.j;
+            float f6 = fArr2[i];
+            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+            fArr[i] = f7;
+            if (f7 >= 1.0f) {
+                fArr[i] = 0.0f;
+                float[] fArr3 = this.g;
+                this.e[i] = fArr3[i];
+                float[] fArr4 = this.h;
+                this.f[i] = fArr4[i];
+                if (f2 < 1.0f) {
+                    float f8 = 360.0f / f4;
+                    float f9 = this.b;
+                    float f10 = this.a;
+                    Random random = this.m;
+                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                } else {
+                    c(fArr3, fArr4, i);
+                }
+            }
+            i++;
         }
     }
 }

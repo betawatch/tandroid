@@ -1,38 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class f5a extends vm3 {
-    public final /* synthetic */ bm3 g0;
-    public final /* synthetic */ il3 h0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l5a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f5a(il3 il3Var, hf9 hf9Var, Activity activity, int i, int i2, bm3 bm3Var) {
-        super(hf9Var, activity, i, i2);
-        this.h0 = il3Var;
-        this.g0 = bm3Var;
+    public /* synthetic */ f5a(l5a l5aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = l5aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    @Override // bic
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        super.O(z);
-        x4a x4aVar = this.h0.j0;
-        x4aVar.e(this.Z || this.a0 || (arrayList = this.S) == null || !arrayList.isEmpty() || (arrayList2 = this.T) == null || !arrayList2.isEmpty() || (arrayList3 = this.V) == null || !arrayList3.isEmpty() || (arrayList4 = this.U) == null || !arrayList4.isEmpty(), z);
-        if (!TextUtils.isEmpty(this.e0)) {
-            x4aVar.d.setText(kh6.M0(2131747837, null));
-            x4aVar.e.setVisibility(8);
-        } else {
-            x4aVar.d.setText(kh6.M0(2131747901, null));
-            x4aVar.e.setVisibility(0);
-            x4aVar.e.setText(kh6.M0(2131747902, null));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        l5a l5aVar = this.b;
+        switch (b) {
+            case 0:
+                l5aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                l5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
+            default:
+                l5aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                l5aVar.getMessagesStorage().Y1(tL_encryptedChatDiscarded);
+                l5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
         }
     }
 }

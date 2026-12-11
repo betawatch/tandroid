@@ -1,62 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.app.Activity;
+import android.graphics.Matrix;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class qjb extends View {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ Canvas b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ Paint f;
-    public final /* synthetic */ Bitmap h;
-    public final /* synthetic */ Paint n;
-    public final /* synthetic */ float r;
-    public final /* synthetic */ float s;
-    public final /* synthetic */ gkb w;
+public final class qjb extends gu8 {
+    public final /* synthetic */ bkb D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qjb(gkb gkbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
-        super(context);
-        this.w = gkbVar;
-        this.a = z;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public qjb(bkb bkbVar, Activity activity, cn0 cn0Var, v10 v10Var) {
+        super(activity, cn0Var, v10Var);
+        this.D0 = bkbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gkb gkbVar = this.w;
-        float f = gkbVar.F2;
-        Paint paint = this.n;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
-        if (this.a) {
-            if (f > 0.0f) {
-                this.b.drawCircle(f4, f3, f2 * f, this.f);
+    @Override // gu8
+    public final void a() {
+        kgb kgbVar = this.d;
+        if (kgbVar != null && !kgbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = kgbVar.n0;
+                Matrix matrix2 = this.a0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
+                }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.k0;
+                matrix3.reset();
+                this.j0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
             }
-            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
-        } else {
-            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
+            invalidate();
         }
-        canvas.save();
-        canvas.translate(this.r, this.s);
-        gkbVar.j1.draw(canvas);
-        canvas.restore();
+        this.D0.h();
+    }
+
+    @Override // gu8
+    public final void h() {
+        fjb fjbVar;
+        bkb bkbVar = this.D0;
+        kgb kgbVar = bkbVar.L1;
+        if (kgbVar == null || !kgbVar.u || !kgbVar.K || (fjbVar = bkbVar.w1) == null || fjbVar.r0 == null) {
+            return;
+        }
+        for (int i = 0; i < bkbVar.w1.r0.getChildCount(); i++) {
+            View childAt = bkbVar.w1.r0.getChildAt(i);
+            if (childAt instanceof m97) {
+                ((m97) childAt).s();
+            }
+        }
     }
 }

@@ -1,94 +1,41 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gy4 extends q10 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+public final class gy4 implements o97 {
+    public static final gy4 b = new gy4(0);
+    public final /* synthetic */ byte a;
 
-    public gy4(String str) {
-        this.b = new AudioDecoder(str);
+    public /* synthetic */ gy4(byte b2) {
+        this.a = b2;
     }
 
-    @Override // q10
-    public final short a() {
-        if (!this.j) {
-            ul4.j("Audio input has no remaining value.");
-            return (short) 0;
-        }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
-        }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
-        }
-        this.j = false;
-        return s;
-    }
-
-    @Override // q10
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // q10
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // q10
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // q10
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
-                return;
-            }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
+    @Override // o97
+    public final ta9 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!jy4.class.isAssignableFrom(cls)) {
+                    ih6.i("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (ta9) jy4.d(cls.asSubclass(jy4.class)).c(3);
+                } catch (Exception e) {
+                    odc.g("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 
-    public gy4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+    @Override // o97
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return jy4.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

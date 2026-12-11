@@ -1,6 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cac extends b2 {
+public final class cac {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public cac(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || cac.class != obj.getClass()) {
+            return false;
+        }
+        cac cacVar = (cac) obj;
+        return this.a == cacVar.a && this.c == cacVar.c && this.d == cacVar.d && Arrays.equals(this.b, cacVar.b);
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    }
 }

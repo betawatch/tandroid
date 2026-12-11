@@ -1,42 +1,41 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Collection;
 import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hu5 extends lic {
-    public final lic b;
-    public Object c;
-    public lic d;
+public final class hu5 extends vt5 {
+    public final cu5 b;
 
-    public hu5(du5 du5Var) {
-        super((byte) 0);
-        rh9 rh9Var = du5Var.e;
-        ou5 ou5Var = rh9Var.a;
-        if (ou5Var == null) {
-            ou5Var = rh9Var.c();
-            rh9Var.a = ou5Var;
-        }
-        this.b = ou5Var.iterator();
-        this.c = null;
-        this.d = f06.e;
+    public hu5(cu5 cu5Var) {
+        this.b = cu5Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
+    @Override // vt5, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((wt5) entry.getValue()).iterator();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new xt5(obj, this.d.next());
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final bic iterator() {
+        cu5 cu5Var = this.b;
+        cu5Var.getClass();
+        return new gu5(cu5Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

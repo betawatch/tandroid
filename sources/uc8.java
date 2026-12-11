@@ -1,36 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uc8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ uc8(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class uc8 extends i77 {
+    public final /* synthetic */ zd8 W;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uc8(zd8 zd8Var, Context context, long j, e eVar, e83 e83Var) {
+        super(context, j, 0L, eVar, e83Var);
+        this.W = zd8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                bm.r(runnable);
-                bm.g3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            case 1:
-                Runnable runnable2 = this.b;
-                bm.r(runnable2);
-                bm.g3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            default:
-                Runnable runnable3 = this.b;
-                bm.r(runnable3);
-                bm.g3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
+    @Override // i77
+    public final void f(Canvas canvas, Rect rect, float f) {
+        zd8 zd8Var = this.W;
+        dq dqVar = zd8Var.p1;
+        dqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = am.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) dqVar.a);
+        canvas.drawRoundRect(rectF, f, f, zd8Var.N1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, zd8Var.b0.e("paintDivider"));
         }
     }
 }

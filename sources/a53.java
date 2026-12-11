@@ -1,40 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class a53 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d53 b;
-    public final /* synthetic */ Throwable c;
+    public final /* synthetic */ b53 b;
+    public final /* synthetic */ b33 c;
 
-    public /* synthetic */ a53(d53 d53Var, Throwable th, byte b) {
+    public /* synthetic */ a53(b53 b53Var, b33 b33Var, byte b) {
         this.a = b;
-        this.b = d53Var;
-        this.c = th;
+        this.b = b53Var;
+        this.c = b33Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Throwable th = this.c;
-        d53 d53Var = this.b;
+        b33 b33Var = this.c;
+        b53 b53Var = this.b;
         switch (b) {
             case 0:
-                p43 p43Var = d53Var.f;
-                if (p43Var != null) {
-                    p43Var.F(new a43(new i1((byte) 26), th.getMessage()));
+                n43 n43Var = b53Var.f;
+                if (n43Var != null) {
+                    n43Var.D(b33Var);
                     return;
                 } else {
-                    hx5.e("callback");
+                    fx5.e("callback");
+                    throw null;
+                }
+            case 1:
+                n43 n43Var2 = b53Var.f;
+                if (n43Var2 != null) {
+                    n43Var2.D(b33Var);
+                    return;
+                } else {
+                    fx5.e("callback");
                     throw null;
                 }
             default:
-                p43 p43Var2 = d53Var.f;
-                if (p43Var2 != null) {
-                    p43Var2.F(new c33(th.getMessage(), (byte) 2));
+                n43 n43Var3 = b53Var.f;
+                if (n43Var3 != null) {
+                    n43Var3.D(b33Var);
                     return;
                 } else {
-                    hx5.e("callback");
+                    fx5.e("callback");
                     throw null;
                 }
         }

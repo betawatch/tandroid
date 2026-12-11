@@ -1,66 +1,61 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_account;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lta implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lta implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ota b;
+    public final /* synthetic */ qta b;
 
-    public /* synthetic */ lta(ota otaVar, byte b) {
+    public /* synthetic */ lta(qta qtaVar, byte b) {
         this.a = b;
-        this.b = otaVar;
+        this.b = qtaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ota otaVar = this.b;
+        qta qtaVar = this.b;
         switch (b) {
             case 0:
-                qta qtaVar = otaVar.a;
-                if (qtaVar.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a = otaVar.a("background");
-                    if (!qtaVar.g && qtaVar.e()) {
-                        qtaVar.c(a);
-                        qtaVar.j();
+                if (!qtaVar.O && qtaVar.N) {
+                    qtaVar.x(true);
+                    break;
+                } else {
+                    d6 d6Var = qtaVar.k0;
+                    if (d6Var != null) {
+                        d6Var.b(-1);
                         break;
                     }
                 }
                 break;
             case 1:
-                otaVar.b = null;
-                otaVar.c = 0;
-                if (otaVar.d != null) {
-                    Utilities.d.a(otaVar.d);
-                    otaVar.d = null;
-                }
-                qta qtaVar2 = otaVar.a;
-                qtaVar2.i = null;
-                qtaVar2.f = 0;
-                qtaVar2.e = 0;
-                if (!qtaVar2.g) {
-                    qtaVar2.a();
-                    break;
-                }
-                break;
-            case 2:
-                otaVar.d = null;
-                qta qtaVar3 = otaVar.a;
-                if (qtaVar3.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a2 = otaVar.a("subscription_changed");
-                    if (!qtaVar3.g && qtaVar3.e()) {
-                        qtaVar3.c(a2);
-                        qtaVar3.j();
-                        break;
+                if (qtaVar.s.length() != 0) {
+                    qtaVar.s.setText("");
+                } else if (qtaVar.K()) {
+                    while (qtaVar.K()) {
+                        qtaVar.W();
                     }
+                } else if (qtaVar.P()) {
+                    qtaVar.u();
                 }
+                qtaVar.s.requestFocus();
+                am.H3(qtaVar.s);
                 break;
             default:
-                otaVar.a.i = otaVar.a("login");
-                break;
+                if (qtaVar.s.length() == 0) {
+                    if (!qtaVar.P()) {
+                        qtaVar.x(true);
+                        break;
+                    } else {
+                        qtaVar.u();
+                        break;
+                    }
+                } else {
+                    qtaVar.s.setText("");
+                    break;
+                }
         }
     }
 }

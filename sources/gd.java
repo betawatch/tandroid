@@ -1,62 +1,30 @@
 // default package
 
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final /* synthetic */ class gd implements wm0, ud {
+    public final /* synthetic */ ce a;
 
-    public /* synthetic */ gd(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public /* synthetic */ gd(ce ceVar) {
+        this.a = ceVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof lvb) {
-                    lvb lvbVar = (lvb) view;
-                    if (!lvbVar.a) {
-                        lvbVar.a = true;
-                        lvbVar.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                view.setBackgroundDrawable(null);
-                break;
-            case 2:
-            case 4:
-                view.callOnClick();
-                break;
-            case 3:
-                view.performClick();
-                break;
-            case 5:
-                view.invalidate();
-                break;
-            case 6:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                break;
-            case 7:
-                bna.H(0);
-                ((evb) view).c.c(kh6.M0(2131743987, null), true, true);
-                break;
-            case 8:
-                bna.H(1);
-                ((evb) view).c.c(kh6.M0(2131743986, null), true, true);
-                break;
-            default:
-                bna.H(2);
-                ((evb) view).c.c(kh6.M0(2131743985, null), true, true);
-                break;
+    @Override // wm0
+    public final int m(ewb ewbVar, boolean z) {
+        ce ceVar = this.a;
+        be beVar = ceVar.g1;
+        return vo2.k(jwb.r1(ceVar.B0, ceVar.S0), vo2.o(-16777216, (int) ((beVar != null ? beVar.h() : ceVar.O0) * 255.0f)));
+    }
+
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        ce ceVar2 = this.a;
+        DialogInterface.OnCancelListener onCancelListener = ceVar2.K;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(ceVar2);
         }
+        ceVar2.dismiss();
     }
 }

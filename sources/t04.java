@@ -1,29 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class t04 extends wgc {
-    public final /* synthetic */ u04 e;
+public final /* synthetic */ class t04 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u04 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t04(u04 u04Var, String str) {
-        super(str, (fvb) null);
-        this.e = u04Var;
+    public /* synthetic */ t04(u04 u04Var, byte b) {
+        this.a = b;
+        this.b = u04Var;
     }
 
-    @Override // wgc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        u04 u04Var = this.e;
-        y04 y04Var = u04Var.y;
-        Pattern pattern = y04.L1;
-        xi7 s1 = xi7.s1(y04Var.a);
-        String url = getURL();
-        y04 y04Var2 = u04Var.y;
-        s1.I3(url, y04Var2.i1, 1, null);
-        y04Var2.B0();
-        y04Var2.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u04 u04Var = this.b;
+        switch (b) {
+            case 0:
+                u04Var.f.dismiss();
+                break;
+            default:
+                w04 w04Var = u04Var.f;
+                w04Var.dismiss();
+                e eVar = w04Var.i1;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    gwb.x(null, 2131754428, m41.b0(eVar), null);
+                    break;
+                }
+                break;
+        }
     }
 }

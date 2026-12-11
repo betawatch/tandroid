@@ -1,153 +1,24 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ty8 implements bm8, im0 {
-    public final /* synthetic */ ProfileActivity a;
+public final class ty8 extends qta {
+    public final /* synthetic */ ProfileActivity Q0;
 
-    public /* synthetic */ ty8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ty8(ProfileActivity profileActivity, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.Q0 = profileActivity;
     }
 
-    @Override // im0
-    public final int C0() {
-        xta xtaVar;
-        xta xtaVar2;
-        im0 a = a();
-        if (a == null) {
-            return 0;
-        }
-        ProfileActivity profileActivity = this.a;
-        xtaVar = ((e) profileActivity).simpleActionBar;
-        if (xtaVar == null) {
-            return 0;
-        }
-        xtaVar2 = ((e) profileActivity).simpleActionBar;
-        if (xtaVar2.A0) {
-            return a.C0();
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public final int E1() {
-        im0 a = a();
-        if (a != null) {
-            return a.E1();
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public final float G0() {
-        im0 a = a();
-        if (a != null) {
-            return a.G0();
-        }
-        return -1.0f;
-    }
-
-    @Override // im0
-    public final float I0() {
-        im0 a = a();
-        if (a != null) {
-            return a.I0();
-        }
-        return -1.0f;
-    }
-
-    @Override // im0
-    public final int U() {
-        xta xtaVar;
-        xta xtaVar2;
-        im0 a = a();
-        if (a == null) {
-            return 0;
-        }
-        ProfileActivity profileActivity = this.a;
-        xtaVar = ((e) profileActivity).simpleActionBar;
-        if (xtaVar == null) {
-            return 0;
-        }
-        xtaVar2 = ((e) profileActivity).simpleActionBar;
-        if (xtaVar2.A0) {
-            return a.U();
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public final int Z1() {
-        im0 a = a();
-        return a != null ? a.Z1() : nwb.w0(nwb.G8, this.a.A0);
-    }
-
-    public final im0 a() {
-        xta xtaVar;
-        xta xtaVar2;
-        ProfileActivity profileActivity = this.a;
-        xtaVar = ((e) profileActivity).simpleActionBar;
-        if (xtaVar == null) {
-            return null;
-        }
-        xtaVar2 = ((e) profileActivity).simpleActionBar;
-        return xtaVar2.getMenuGlassColorProvider();
-    }
-
-    @Override // bm8
-    public final void b(pa7 pa7Var) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.a.N0(true);
-        by8 by8Var = profileActivity.O;
-        if (by8Var != null && by8Var.getCurrentListView() != null) {
-            profileActivity.O.getCurrentListView().N0(true);
-        }
-        profileActivity.d1.setBackgroundColor(vo2.f(0.1f, profileActivity.e2(profileActivity.Z4.f), nwb.w0(nwb.a7, profileActivity.A0)));
-    }
-
-    @Override // bm8
-    public final TextureView j() {
-        return null;
-    }
-
-    @Override // bm8
-    public final void l(pa7 pa7Var) {
-        g19 g19Var = this.a.n0;
-        if (g19Var == null || !g19Var.a) {
-            return;
-        }
-        g19Var.L.e(true, 0.0f);
-        g19Var.invalidate();
-    }
-
-    @Override // im0
-    public final int p0() {
-        im0 a = a();
-        if (a != null) {
-            return a.p0();
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public final float q1() {
-        im0 a = a();
-        if (a != null) {
-            return a.q1();
-        }
-        return 0.0f;
-    }
-
-    @Override // im0
-    public final int r1() {
-        im0 a = a();
-        if (a != null) {
-            return a.r1();
-        }
-        return 0;
+    @Override // qta, za4
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        super.q(i, f, f2, ab4Var);
+        RectF rectF = ProfileActivity.s7;
+        this.Q0.d4();
     }
 }

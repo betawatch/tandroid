@@ -1,43 +1,59 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gpb implements a86, Serializable {
-    public dv4 a;
-    public volatile Object b;
-    public final Object c;
+public final class gpb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
 
-    public gpb(dv4 dv4Var) {
-        dv4Var.getClass();
-        this.a = dv4Var;
-        this.b = dl5.d;
-        this.c = this;
+    public gpb(Handler handler) {
+        this.a = handler;
     }
 
-    @Override // a86
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        dl5 dl5Var = dl5.d;
-        if (obj2 != dl5Var) {
-            return obj2;
+    public static fpb d() {
+        fpb fpbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            fpbVar = arrayList.isEmpty() ? new fpb() : (fpb) arrayList.remove(arrayList.size() - 1);
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == dl5Var) {
-                dv4 dv4Var = this.a;
-                dv4Var.getClass();
-                obj = dv4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+        return fpbVar;
     }
 
-    public final String toString() {
-        return this.b != dl5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    public final fpb a(int i) {
+        fpb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final fpb b(int i, int i2, int i3) {
+        fpb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final fpb c(int i, Object obj) {
+        fpb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        g5f.f(i != 0);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

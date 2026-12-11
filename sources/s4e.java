@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class s4e {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+    public static final Object a(qz2 qz2Var, Object obj, Object obj2, rv4 rv4Var, dz2 dz2Var) {
+        Object c = crd.c(qz2Var, obj2);
+        try {
+            lya lyaVar = new lya(dz2Var, qz2Var);
+            vfc.a(2, rv4Var);
+            Object invoke = rv4Var.invoke(obj, lyaVar);
+            crd.a(qz2Var, c);
+            if (invoke == zz2.a) {
+                dz2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            crd.a(qz2Var, c);
+            throw th;
         }
-        ul4.j(js8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
     }
 }

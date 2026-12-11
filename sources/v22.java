@@ -1,57 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class v22 extends w22 {
-    public byte b;
-    public final /* synthetic */ f32 c;
+public interface v22 {
+    void D0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v22(f32 f32Var, Context context) {
-        super(context);
-        this.c = f32Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        iwb iwbVar = f32Var.a;
-        y45 y45Var = new y45(context);
-        y45Var.d = iwbVar;
-        y45Var.R = true;
-        y45Var.U = true;
-        TextView textView = y45Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        y45Var.b(false);
-        y45Var.b.setLayoutParams(k1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        y45Var.x = nwb.w0(nwb.Rl, iwbVar);
-        y45Var.s = nwb.w0(nwb.Pl, iwbVar);
-        y45Var.w = nwb.w0(nwb.Ql, iwbVar);
-        y45Var.a();
-        this.a = y45Var;
-        addView(y45Var, k1f.c(-1.0f, -1));
-    }
+    boolean E0();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, x45 x45Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(x45Var);
-        this.b = i;
-    }
+    void a0();
 
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.f2, z);
-    }
+    void h0();
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
+    void m(p1 p1Var);
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
-    }
+    void o0(Object obj);
+
+    boolean w();
+
+    void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+
+    void z0(TLRPC.User user);
 }

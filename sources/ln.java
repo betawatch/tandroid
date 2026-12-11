@@ -1,27 +1,34 @@
 // default package
 
 import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ln {
-    public final RectF a;
-    public final float b;
-    public final float c;
-    public final float d;
+    public final StaticLayout a;
+    public final int b;
+    public final RectF c;
+    public final boolean d;
     public final float e;
-    public final long f;
-    public final short g;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final long j;
+    public final long k;
 
-    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
-    public ln(RectF rectF, float f, float f2, long j, long j2) {
-        this.a = rectF;
-        this.b = 0.0f + rectF.left;
-        float f3 = rectF.top;
-        this.c = f3;
-        this.d = f3 + f;
-        this.e = 1.0f - f2;
-        this.f = j;
-        this.g = (int) j2;
+    public ln(StaticLayout staticLayout, int i, RectF rectF, boolean z, float f, float f2, float f3, float f4, float f5, long j, long j2) {
+        this.a = staticLayout;
+        this.b = i;
+        this.c = rectF;
+        this.d = z;
+        this.e = f;
+        this.f = f2;
+        this.g = f3;
+        this.h = f4;
+        this.i = f5;
+        this.j = j;
+        this.k = j2;
     }
 }

@@ -1,86 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class br2 extends rgc {
-    static {
-        rgc.h(new br2());
+public final /* synthetic */ class br2 implements qkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ er2 b;
+
+    public /* synthetic */ br2(er2 er2Var, byte b) {
+        this.a = b;
+        this.b = er2Var;
     }
 
-    public static sgc i(ci7 ci7Var, uh3 uh3Var) {
-        TLRPC.User user = ci7Var.c;
-        if (user != null) {
-            sgc L = sgc.L(br2.class);
-            long j = user.id;
-            L.C = j;
-            L.d = (int) (j ^ (j >>> 32));
-            L.H = user;
-            L.I = uh3Var;
-            return L;
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        er2 er2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                er2Var.q.dismiss();
+                er2Var.q = null;
+                er2Var.r = 0;
+                if (tL_error == null) {
+                    dr2 dr2Var = er2Var.h;
+                    if (dr2Var != null) {
+                        dr2Var.close();
+                        break;
+                    }
+                } else {
+                    er2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                er2Var.m = false;
+                if (peerLinkRequests != null) {
+                    er2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    er2Var.k = str;
+                    er2Var.l = peerLinkRequests.total_count;
+                    er2Var.n = str == null;
+                    er2Var.a();
+                    dr2 dr2Var2 = er2Var.h;
+                    if (dr2Var2 != null) {
+                        dr2Var2.Z();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    er2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
         }
-        TLRPC.Chat chat = ci7Var.b;
-        sgc L2 = sgc.L(br2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        L2.C = j2;
-        L2.d = (int) (j2 ^ (j2 >>> 32));
-        L2.H = chat;
-        L2.I = uh3Var;
-        return L2;
-    }
-
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        yh3 yh3Var = (yh3) view;
-        yh3Var.setDialogCellDelegate((uh3) sgcVar.I);
-        Object obj = sgcVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            yh3Var.Q0 = we2.e0(njc.t0, chat);
-            TLRPC.Dialog S0 = xi7.s1(njc.t0).S0(-chat.id);
-            yh3Var.P0 = S0 == null;
-            if (S0 != null) {
-                yh3Var.setCustomMessageWithoutRebuild(null);
-                yh3Var.e0(S0, 0, 0);
-                return;
-            } else {
-                yh3Var.setCustomMessageWithoutRebuild(kh6.G(chat.participants_count, "Members", new Object[0]));
-                yh3Var.d0(-chat.id, null, 0, false, false);
-                return;
-            }
-        }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            yh3Var.Q0 = we2.f0(njc.t0, user);
-            TLRPC.Dialog S02 = xi7.s1(njc.t0).S0(user.id);
-            yh3Var.P0 = S02 == null;
-            if (S02 != null) {
-                yh3Var.setCustomMessageWithoutRebuild(null);
-                yh3Var.e0(S02, 0, 0);
-            } else {
-                yh3Var.setCustomMessageWithoutRebuild(kh6.M0(2131753142, null));
-                yh3Var.d0(user.id, null, 0, false, false);
-            }
-        }
-    }
-
-    @Override // rgc
-    public final boolean c(sgc sgcVar, sgc sgcVar2) {
-        return sgcVar.d == sgcVar2.d;
-    }
-
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        yh3 yh3Var = new yh3(null, context, false, i, iwbVar);
-        yh3Var.O0 = true;
-        return yh3Var;
-    }
-
-    @Override // rgc
-    public final boolean e(sgc sgcVar, sgc sgcVar2) {
-        return sgcVar.d == sgcVar2.d;
     }
 }

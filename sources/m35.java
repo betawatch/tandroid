@@ -10,12 +10,12 @@ import android.graphics.RenderNode;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class m35 {
     public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
     public int b;
-    public lo5 c;
+    public ko5 c;
     public FrameLayout d;
     public boolean j;
     public ColorMatrixColorFilter k;
@@ -27,7 +27,7 @@ public final class m35 {
     public int t;
     public int u;
     public final ArrayList a = new ArrayList();
-    public final RenderNode e = hm1.m();
+    public final RenderNode e = em1.m();
     public final l35 f = new l35(this, 1);
     public final l35 g = new l35(this, 2);
     public final l35 h = new l35(this, 3);
@@ -45,8 +45,8 @@ public final class m35 {
         for (int i3 = 0; i3 < this.b; i3++) {
             k35 k35Var = (k35) this.a.get(i3);
             if (RectF.intersects(k35Var.a, rectF)) {
-                RectF rectF2 = bh4.c(i) ? k35Var.d : k35Var.c;
-                byte b = bh4.c(i) ? k35Var.p : k35Var.o;
+                RectF rectF2 = ah4.c(i) ? k35Var.d : k35Var.c;
+                byte b = ah4.c(i) ? k35Var.p : k35Var.o;
                 canvas.save();
                 float f3 = i2 << 1;
                 RectF rectF3 = k35Var.a;
@@ -67,8 +67,8 @@ public final class m35 {
         for (int i2 = 0; i2 < this.b; i2++) {
             k35 k35Var = (k35) this.a.get(i2);
             if (k35Var.a.intersects(f, f2, f3, f4)) {
-                RectF rectF = bh4.c(i) ? k35Var.d : k35Var.c;
-                byte b = bh4.c(i) ? k35Var.p : k35Var.o;
+                RectF rectF = ah4.c(i) ? k35Var.d : k35Var.c;
+                byte b = ah4.c(i) ? k35Var.p : k35Var.o;
                 RenderNode a = k35Var.a(i);
                 canvas.save();
                 canvas.clipRect(k35Var.a);
@@ -82,7 +82,7 @@ public final class m35 {
     }
 
     public final l35 d(int i) {
-        int F = js8.F(i);
+        int F = zr8.F(i);
         if (F == 0) {
             return this.f;
         }
@@ -96,7 +96,7 @@ public final class m35 {
             this.j = true;
             return this.i;
         }
-        jh6.j("Unknown source index: ".concat(bh4.B(i)));
+        ih6.i("Unknown source index: ".concat(ah4.B(i)));
         return null;
     }
 
@@ -122,14 +122,14 @@ public final class m35 {
                     beginRecording.scale(f, f);
                     beginRecording.drawRenderNode(k35Var2.e);
                     beginRecording.restore();
-                    beginRecording.drawRect(k35Var2.a, nwb.Hm);
-                    beginRecording.drawRect(rectF2, nwb.Gm);
+                    beginRecording.drawRect(k35Var2.a, jwb.Hm);
+                    beginRecording.drawRect(rectF2, jwb.Gm);
                 }
                 this.e.endRecording();
                 return;
             }
             k35 k35Var3 = (k35) arrayList.get(i2);
-            lo5 lo5Var = this.c;
+            ko5 ko5Var = this.c;
             boolean z = this.j;
             int width = this.d.getWidth();
             int height = this.d.getHeight();
@@ -142,9 +142,9 @@ public final class m35 {
                 ceil = 0;
             } else {
                 i = i2;
-                ceil = ((int) Math.ceil(kwb.z(f2, 0.57735f, 0.5f, 3.0f))) * b;
+                ceil = ((int) Math.ceil(gwb.z(f2, 0.57735f, 0.5f, 3.0f))) * b;
             }
-            int ceil2 = (k35Var3.q / 2) + (k35Var3.t <= 0.0f ? 0 : ((int) Math.ceil(kwb.z(r2, 0.57735f, 0.5f, 3.0f))) * k35Var3.p) + ceil + 1;
+            int ceil2 = (k35Var3.q / 2) + (k35Var3.t <= 0.0f ? 0 : ((int) Math.ceil(gwb.z(r2, 0.57735f, 0.5f, 3.0f))) * k35Var3.p) + ceil + 1;
             RectF rectF5 = k35Var3.r;
             rectF5.set(k35Var3.a);
             float f3 = -ceil2;
@@ -152,7 +152,7 @@ public final class m35 {
             Rect rect = k35Var3.b;
             int i5 = k35Var3.q;
             if (i5 <= 0) {
-                jh6.j("n must be positive");
+                ih6.i("n must be positive");
                 return;
             }
             float f4 = i5;
@@ -198,7 +198,7 @@ public final class m35 {
             float f9 = 1.0f / k35Var.o;
             beginRecording2.scale(f9, f9, 0.0f, 0.0f);
             beginRecording2.translate(-rectF3.left, -rectF3.top);
-            lo5Var.f(beginRecording2, rectF3);
+            ko5Var.f(beginRecording2, rectF3);
             beginRecording2.restore();
             k35Var.e.endRecording();
             k35Var.f.setPosition(0, 0, k35Var.k, k35Var.l);

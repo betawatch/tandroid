@@ -1,46 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class js7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zs7 b;
-    public final /* synthetic */ at7 c;
+public final class js7 {
+    public float a;
+    public float b;
+    public zxa c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final /* synthetic */ ms7 g;
 
-    public /* synthetic */ js7(zs7 zs7Var, at7 at7Var, byte b) {
-        this.a = b;
-        this.b = zs7Var;
-        this.c = at7Var;
+    public js7(ms7 ms7Var, float f, float f2) {
+        this.g = ms7Var;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        at7 at7Var = this.c;
-        zs7 zs7Var = this.b;
-        switch (b) {
-            case 0:
-                zs7Var.y0(at7Var.g);
-                break;
-            case 1:
-                zs7Var.y0(at7Var.h);
-                break;
-            case 2:
-                zs7Var.y0(at7Var.d);
-                break;
-            default:
-                zs7Var.getClass();
-                if (!at7Var.j) {
-                    at7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        us7 us7Var = zs7Var.b[i].g;
-                        if (us7Var != null) {
-                            us7Var.h3.O(true);
-                        }
-                    }
-                    break;
-                }
-                break;
+    public final void a(float f) {
+        this.f = false;
+        this.b = f;
+        if (this.c == null) {
+            zxa zxaVar = new zxa(new eo4(this.a));
+            this.c = zxaVar;
+            zxaVar.m = kq1.l(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new p20(this, (byte) 7));
+            this.c.a(new qx0(this, (byte) 6));
         }
+        zxa zxaVar2 = this.c;
+        if (!zxaVar2.f) {
+            float f2 = this.a;
+            if (f2 == f) {
+                return;
+            }
+            zxaVar2.b = f2;
+            zxaVar2.c = true;
+        }
+        boolean z = f > this.a;
+        this.d = z;
+        zxaVar2.c(z ? f + 0.004f : f - 0.004f);
+    }
+
+    public final boolean b() {
+        if (this.f) {
+            return true;
+        }
+        zxa zxaVar = this.c;
+        return zxaVar != null && zxaVar.f;
+    }
+
+    public final void c(float f) {
+        this.f = true;
+        zxa zxaVar = this.c;
+        if (zxaVar != null && zxaVar.f) {
+            zxaVar.d();
+        }
+        if (this.a == f) {
+            return;
+        }
+        this.a = f;
+        this.g.z1();
     }
 }

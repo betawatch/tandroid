@@ -1,27 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class bu7 extends xc9 {
+    public static final bu7 c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class bu7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public boolean e;
+    static {
+        bu7 bu7Var = new bu7();
+        c = bu7Var;
+        bu7Var.setStackTrace(xc9.b);
+    }
 
-    public bu7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = fu7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
-        }
+    public static bu7 a() {
+        return xc9.a ? new bu7() : c;
     }
 }

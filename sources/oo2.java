@@ -13,7 +13,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class oo2 extends View {
     public final Paint a;
@@ -34,10 +34,10 @@ public final class oo2 extends View {
         Paint paint = new Paint(1);
         this.c = paint;
         this.h = new float[3];
-        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        setPadding(am.M(14.0f), am.M(3.0f), am.M(14.0f), am.M(3.0f));
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeWidth(am.M(3.0f));
         this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
@@ -63,9 +63,9 @@ public final class oo2 extends View {
             }
             f = (f2 - 0.78f) / 0.22000003f;
         }
-        fArr[1] = bm.U1(1.0f, 0.0f, f);
+        fArr[1] = am.U1(1.0f, 0.0f, f);
         float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? bm.U1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        fArr[2] = f3 > 0.22f ? am.U1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
         int HSVToColor2 = Color.HSVToColor(fArr);
         to2 to2Var2 = this.n;
         to2Var2.l1 = HSVToColor2;
@@ -76,21 +76,21 @@ public final class oo2 extends View {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
-        float M = bm.M(13.0f);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.b);
+        float M = am.M(13.0f);
         Paint paint = this.c;
         float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
-        float M2 = bm.M(16.0f);
+        float M2 = am.M(16.0f);
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = r2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = i2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = r2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = bm.Q;
+        float a2 = i2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = am.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);
         int i = (int) ((a - M) - rect.left);
@@ -99,7 +99,7 @@ public final class oo2 extends View {
         drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
         drawable.draw(canvas);
         canvas.drawCircle(a, a2, M, paint);
-        y28.H1(a, a2, strokeWidth, vo2.o(this.n.l1, dv7.d4), canvas);
+        m28.H1(a, a2, strokeWidth, vo2.o(this.n.l1, ru7.d4), canvas);
     }
 
     @Override // android.view.View

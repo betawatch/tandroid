@@ -1,49 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zwd implements hyd {
-    public final byte a;
+public final class zwd implements Runnable {
+    public final i2e a;
+    public final n0e b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zwd(int i) {
-        this.a = i;
+    public zwd(i2e i2eVar, n0e n0eVar) {
+        this.a = i2eVar;
+        this.b = n0eVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return hyd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            n0e n0eVar = this.b;
+            if (qxd.h.f(this.a, this, i2e.h(n0eVar))) {
+                i2e.j(this.a);
+            }
         }
-        if (!(obj instanceof hyd)) {
-            return false;
-        }
-        hyd hydVar = (hyd) obj;
-        return this.a == hydVar.zza() && byd.a.equals(hydVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (byd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + byd.a + ')';
-    }
-
-    @Override // hyd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // hyd
-    public final byd zzb() {
-        return byd.a;
     }
 }

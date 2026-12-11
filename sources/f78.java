@@ -1,70 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class f78 extends rgc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class f78 implements ud, n03 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m88 b;
 
-    static {
-        rgc.h(new f78());
+    public /* synthetic */ f78(m88 m88Var, byte b) {
+        this.a = b;
+        this.b = m88Var;
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        g78 g78Var = (g78) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) sgcVar.H;
-        View.OnClickListener onClickListener = sgcVar.E;
-        iwb iwbVar = g78Var.d;
-        FrameLayout frameLayout = g78Var.e;
-        lf0 lf0Var = g78Var.f;
-        g78Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            lf0Var.setAnimatedEmojiDrawable(qm.m(g78Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            lf0Var.setColorFilter(null);
-            g78Var.a = false;
-            lf0Var.setScaleX(1.0f);
-            lf0Var.setScaleY(1.0f);
-        } else {
-            int M = bm.M(4.0f);
-            int i = nwb.G6;
-            lxb.B(frameLayout, nwb.b0(M, nwb.r1(0.04f, nwb.w0(i, iwbVar))), lxb.K(0.04f, i), iwbVar);
-            g78Var.a();
-            lf0Var.setImageResource(R.drawable.msg2_permissions);
-            lf0Var.setScaleX(0.666f);
-            lf0Var.setScaleY(0.666f);
-            lf0Var.setAnimatedEmojiDrawable(null);
+    @Override // n03
+    public final void D(k03 k03Var) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 2:
+                m88Var.Z[5].setText(k03Var.a);
+                m88Var.s = k03Var.d;
+                break;
+            default:
+                m88Var.Z[0].setText(k03Var.a);
+                if (m88Var.V0.indexOf(k03Var.a) != -1) {
+                    m88Var.a1 = true;
+                    String str = (String) m88Var.W0.get(k03Var.a);
+                    m88Var.Z[1].setText(str);
+                    String str2 = (String) m88Var.Y0.get(str);
+                    m88Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
+                    m88Var.a1 = false;
+                }
+                am.g3(new c78(m88Var, (byte) 3), 300L);
+                m88Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor = m88Var.Z[2];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = g78Var.h;
-        if (isEmpty) {
-            textView.setText(kh6.M0(2131747294, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = g78Var.n;
-        if (i2 != 0) {
-            textView2.setText(kh6.a0(null, null, 2131747300, kh6.x(i2, false)));
-        } else {
-            textView2.setText(kh6.a0(null, null, 2131747313, kh6.x(passkey.date, false)));
-        }
-        g78Var.r.setOnClickListener(onClickListener);
-        g78Var.s = z;
-        g78Var.setWillNotDraw(!z);
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        return new g78(i, iwbVar, context);
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    m88Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            case 1:
+                m88Var.finishFragment();
+                break;
+            case 2:
+            case 3:
+            default:
+                m88Var.r1();
+                break;
+            case 4:
+                m88Var.s1();
+                break;
+        }
     }
 }

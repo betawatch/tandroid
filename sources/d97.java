@@ -1,18 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class d97 {
-    public final tv4 a;
-    public final vr2 b;
-    public final t8b c;
-    public final tz2 d;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-    public d97(tv4 tv4Var, vr2 vr2Var, t8b t8bVar, tz2 tz2Var) {
-        tz2Var.getClass();
-        this.a = tv4Var;
-        this.b = vr2Var;
-        this.c = t8bVar;
-        this.d = tz2Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class d97 extends View {
+    public final ArrayList a;
+    public final int b;
+    public final ViewGroup c;
+    public final s76 d;
+
+    public d97(ViewGroup viewGroup, int i) {
+        super(viewGroup.getContext());
+        this.a = new ArrayList();
+        this.d = new s76(this, (byte) 28);
+        this.c = viewGroup;
+        this.b = i;
+    }
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        s76 s76Var = this.d;
+        int i = this.b;
+        if (isEmpty && getVisibility() != 8) {
+            ru7.f(i).e.remove(s76Var);
+            ru7.f(i).d(s76Var);
+        } else {
+            if (arrayList.isEmpty() || getVisibility() == 0) {
+                return;
+            }
+            ru7.f(i).e.remove(s76Var);
+            setVisibility(0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((c97) arrayList.get(i)).a(canvas);
+        }
     }
 }

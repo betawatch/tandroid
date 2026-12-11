@@ -1,84 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class da3 extends lob implements tv4 {
+public final class da3 extends hob implements rv4 {
     public final /* synthetic */ byte a;
-    public boolean b;
+    public /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ da3(Object obj, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
+    public /* synthetic */ da3(Object obj, dz2 dz2Var, byte b) {
+        super(2, dz2Var);
         this.a = b;
         this.c = obj;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
+    public final dz2 create(Object obj, dz2 dz2Var) {
         byte b = this.a;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                return new da3((xa3) obj2, gz2Var, (byte) 0);
+                da3 da3Var = new da3((o8b) obj2, dz2Var, (byte) 0);
+                da3Var.b = obj;
+                return da3Var;
+            case 1:
+                da3 da3Var2 = new da3((fs2) obj2, dz2Var, (byte) 1);
+                da3Var2.b = obj;
+                return da3Var2;
+            case 2:
+                da3 da3Var3 = new da3((dv4) obj2, dz2Var, (byte) 2);
+                da3Var3.b = obj;
+                return da3Var3;
             default:
-                return new da3((r06) obj2, gz2Var, (byte) 1);
+                da3 da3Var4 = new da3((Set) obj2, dz2Var, (byte) 3);
+                da3Var4.b = obj;
+                return da3Var4;
         }
     }
 
-    @Override // tv4
+    @Override // rv4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        whc whcVar = whc.a;
+        mhc mhcVar = mhc.a;
         switch (b) {
             case 0:
-                return ((da3) create((xp4) obj, (gz2) obj2)).invokeSuspend(whcVar);
+                return ((da3) create((o8b) obj, (dz2) obj2)).invokeSuspend(mhcVar);
+            case 1:
+                ((da3) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhcVar);
+                return mhcVar;
+            case 2:
+                ((da3) create((ep7) obj, (dz2) obj2)).invokeSuspend(mhcVar);
+                return mhcVar;
             default:
-                return ((da3) create((b03) obj, (gz2) obj2)).invokeSuspend(whcVar);
+                return ((da3) create((ep7) obj, (dz2) obj2)).invokeSuspend(mhcVar);
         }
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
+        Unsafe unsafe;
+        long j;
+        int intVolatile;
         byte b = this.a;
+        mhc mhcVar = mhc.a;
+        boolean z = false;
         Object obj2 = this.c;
-        c03 c03Var = c03.a;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                if (!z) {
-                    f7f.b(obj);
-                    this.b = true;
-                    if (((xa3) obj2).e(this) == c03Var) {
-                        return c03Var;
-                    }
-                } else {
-                    if (!z) {
-                        bqb.d("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    f7f.b(obj);
+                w6f.b(obj);
+                o8b o8bVar = (o8b) this.b;
+                if ((o8bVar instanceof r83) && o8bVar.a <= ((o8b) obj2).a) {
+                    z = true;
                 }
-                return whc.a;
+                return Boolean.valueOf(z);
+            case 1:
+                w6f.b(obj);
+                qz2 c = ((yz2) this.b).c();
+                fs2 fs2Var = (fs2) obj2;
+                try {
+                    pzb pzbVar = new pzb();
+                    pzbVar.f = nze.c(nze.b(c), true, pzbVar);
+                    try {
+                        do {
+                            unsafe = ay.a;
+                            j = pzb.h;
+                            intVolatile = unsafe.getIntVolatile(pzbVar, j);
+                            if (intVolatile != 0) {
+                                if (intVolatile != 2 && intVolatile != 3) {
+                                    pzb.n(intVolatile);
+                                    throw null;
+                                }
+                            }
+                            fs2Var.invoke();
+                            return mhcVar;
+                        } while (!unsafe.compareAndSwapInt(pzbVar, j, intVolatile, 0));
+                        fs2Var.invoke();
+                        return mhcVar;
+                    } finally {
+                        pzbVar.m();
+                    }
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                }
+            case 2:
+                w6f.b(obj);
+                ((dv4) obj2).invoke((ep7) this.b);
+                return mhcVar;
             default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    f7f.b(obj);
-                    wp4 data = ((r06) obj2).c.a.getData();
-                    this.b = true;
-                    obj = ewe.b(data, this);
-                    if (obj == c03Var) {
-                        return c03Var;
-                    }
-                } else {
-                    if (!z2) {
-                        bqb.d("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    f7f.b(obj);
+                w6f.b(obj);
+                Set keySet = ((ep7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(un2.c(keySet, 10));
+                Iterator it = keySet.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((qr8) it.next()).a);
                 }
-                rp7 rp7Var = (rp7) obj;
-                return rp7Var != null ? rp7Var.a() : k54.a;
+                Set set = (Set) obj2;
+                if (set != ora.a) {
+                    if (!set.isEmpty()) {
+                        Iterator it2 = set.iterator();
+                        while (it2.hasNext()) {
+                            if (!arrayList.contains((String) it2.next())) {
+                            }
+                        }
+                    }
+                    return Boolean.valueOf(z);
+                }
+                z = true;
+                return Boolean.valueOf(z);
         }
     }
 }

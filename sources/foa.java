@@ -1,152 +1,86 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.util.SparseArray;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class foa extends ss0 {
-    public final /* synthetic */ kra H;
+public final class foa extends y94 {
+    public final wua X;
+    public final /* synthetic */ eoa Y;
+    public final /* synthetic */ era Z;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public foa(kra kraVar, Context context, e eVar, long j) {
-        super(context, eVar, j);
-        this.H = kraVar;
+    public foa(era eraVar, eoa eoaVar) {
+        super(100, false);
+        this.Z = eraVar;
+        this.Y = eoaVar;
+        this.X = new wua();
     }
 
-    @Override // ss0
-    public final boolean c(pa7 pa7Var) {
-        kra kraVar = this.H;
-        return kraVar.c1[(pa7.B0(pa7Var.k) > kraVar.m1 ? 1 : (pa7.B0(pa7Var.k) == kraVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(pa7Var.f1()) >= 0;
-    }
-
-    @Override // ss0
-    public final boolean e(pa7 pa7Var) {
-        kra kraVar = this.H;
-        ArrayList arrayList = kraVar.Q0;
-        SparseArray[] sparseArrayArr = kraVar.c1;
-        if (pa7Var != null) {
-            char c = pa7.B0(pa7Var.k) == kraVar.m1 ? (char) 0 : (char) 1;
-            if (sparseArrayArr[c].indexOfKey(pa7Var.f1()) < 0) {
-                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
-                    sparseArrayArr[c].put(pa7Var.f1(), pa7Var);
-                    if (!pa7Var.s(null, false)) {
-                        kraVar.d1++;
-                    }
-                    if (kraVar.F1) {
-                        kraVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
-                    } else {
-                        bm.w1(kraVar.y1.getParentActivity().getCurrentFocus());
-                        int i = 8;
-                        kraVar.o0.setVisibility(kraVar.d1 == 0 ? 0 : 8);
-                        t7 t7Var = kraVar.x0;
-                        if (t7Var != null) {
-                            t7Var.setVisibility((kraVar.getClosestTab() == 8 || kraVar.getClosestTab() == 13) ? 8 : 0);
-                        }
-                        t7 t7Var2 = kraVar.y0;
-                        if (t7Var2 != null) {
-                            t7Var2.setVisibility(8);
-                        }
-                        t7 t7Var3 = kraVar.z0;
-                        if (t7Var3 != null) {
-                            t7Var3.setVisibility(8);
-                        }
-                        t7 t7Var4 = kraVar.w0;
-                        if (t7Var4 != null) {
-                            if (kraVar.getClosestTab() != 8 && kraVar.getClosestTab() != 13) {
-                                i = 0;
-                            }
-                            t7Var4.setVisibility(i);
-                        }
-                        kraVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
-                        AnimatorSet animatorSet = new AnimatorSet();
-                        ArrayList arrayList2 = new ArrayList();
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            View view = (View) arrayList.get(i2);
-                            bm.y(view);
-                            arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.1f, 1.0f));
-                        }
-                        animatorSet.playTogether(arrayList2);
-                        animatorSet.setDuration(250L);
-                        animatorSet.start();
-                        kraVar.e1 = false;
-                        kraVar.p1(true);
-                    }
-                    j();
-                    return true;
+    @Override // y94
+    public final wua B1(int i) {
+        int i2;
+        int i3;
+        df9 adapter = this.Y.h.getAdapter();
+        era eraVar = this.Z;
+        tqa[] tqaVarArr = eraVar.w1;
+        TLRPC.Document F0 = (adapter != eraVar.R || tqaVarArr[5].a.isEmpty()) ? null : ((ca7) tqaVarArr[5].a.get(i)).F0();
+        wua wuaVar = this.X;
+        wuaVar.b = 100.0f;
+        wuaVar.a = 100.0f;
+        if (F0 != null) {
+            TLRPC.PhotoSize x = gf4.x(F0.thumbs, 90, false, null, false);
+            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+                wuaVar.a = i2;
+                wuaVar.b = i3;
+            }
+            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    wuaVar.a = documentAttribute.w;
+                    wuaVar.b = documentAttribute.h;
+                    break;
                 }
             }
         }
-        return false;
+        return wuaVar;
     }
 
-    @Override // ss0
-    public final boolean g(pa7 pa7Var) {
-        kra kraVar = this.H;
-        ArrayList arrayList = kraVar.Q0;
-        SparseArray[] sparseArrayArr = kraVar.c1;
-        if (pa7Var != null) {
-            char c = pa7.B0(pa7Var.k) == kraVar.m1 ? (char) 0 : (char) 1;
-            if (sparseArrayArr[c].indexOfKey(pa7Var.f1()) >= 0) {
-                sparseArrayArr[c].remove(pa7Var.f1());
-                if (!pa7Var.s(null, false)) {
-                    kraVar.d1--;
-                }
-                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
-                    bm.w1(kraVar.y1.getParentActivity().getCurrentFocus());
-                    sparseArrayArr[0].clear();
-                    sparseArrayArr[1].clear();
-                    int i = 8;
-                    kraVar.o0.setVisibility(kraVar.d1 == 0 ? 0 : 8);
-                    t7 t7Var = kraVar.x0;
-                    if (t7Var != null) {
-                        t7Var.setVisibility((kraVar.getClosestTab() == 8 || kraVar.getClosestTab() == 13) ? 8 : 0);
-                    }
-                    t7 t7Var2 = kraVar.y0;
-                    if (t7Var2 != null) {
-                        t7Var2.setVisibility(8);
-                    }
-                    t7 t7Var3 = kraVar.z0;
-                    if (t7Var3 != null) {
-                        t7Var3.setVisibility(8);
-                    }
-                    t7 t7Var4 = kraVar.w0;
-                    if (t7Var4 != null) {
-                        if (kraVar.getClosestTab() != 8 && kraVar.getClosestTab() != 13) {
-                            i = 0;
-                        }
-                        t7Var4.setVisibility(i);
-                    }
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        View view = (View) arrayList.get(i2);
-                        bm.y(view);
-                        arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f, 0.1f));
-                    }
-                    animatorSet.playTogether(arrayList2);
-                    animatorSet.setDuration(250L);
-                    animatorSet.start();
-                    kraVar.e1 = false;
-                    bm.g3(new jea(this, (byte) 6), 20L);
-                } else {
-                    kraVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
-                }
-                j();
-                return true;
+    @Override // gb5, kf9
+    public final void S(mj2 mj2Var, wf9 wf9Var, View view, v4 v4Var) {
+        super.S(mj2Var, wf9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        a55 a55Var = collectionItemInfo != null ? new a55(collectionItemInfo) : null;
+        if (a55Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) a55Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
             }
         }
-        return false;
     }
 
-    @Override // ss0
-    public final int getStartedTrackingX() {
-        return this.H.C1;
+    @Override // pa6
+    public final void y0(wf9 wf9Var, int[] iArr) {
+        super.y0(wf9Var, iArr);
+        eoa eoaVar = this.Y;
+        int i = eoaVar.F;
+        if (i == 0 || era.m0(i)) {
+            iArr[1] = Math.max(iArr[1], ira.a(1) << 1);
+        } else if (eoaVar.F == 1) {
+            iArr[1] = Math.max(iArr[1], am.M(56.0f) << 1);
+        }
+    }
+
+    @Override // kf9
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.R) {
+            return 0;
+        }
+        return A();
     }
 }

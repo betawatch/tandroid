@@ -1,17 +1,62 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class hff {
-    public static int a(jwd jwdVar) {
-        Iterator it = jwdVar.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+public final class hff implements def {
+    public final z76 a;
+    public final ydf b;
+
+    public hff(Context context, ydf ydfVar) {
+        this.b = ydfVar;
+        z61 z61Var = z61.e;
+        pdc.b(context);
+        mdc c = pdc.a().c(z61Var);
+        if (z61.d.contains(new x54("json"))) {
+            new z76(new xbf(c, (byte) 2));
         }
-        return i;
+        this.a = new z76(new xbf(c, (byte) 3));
+    }
+
+    @Override // def
+    public final void a(qec qecVar) {
+        pld pldVar;
+        fy7 fy7Var;
+        ydf ydfVar = this.b;
+        ydfVar.getClass();
+        ndc ndcVar = (ndc) this.a.get();
+        ydfVar.getClass();
+        wff wffVar = wff.n;
+        r0e r0eVar = (r0e) qecVar.b;
+        ((c6f) qecVar.c).h = false;
+        c6f c6fVar = (c6f) qecVar.c;
+        c6fVar.f = Boolean.FALSE;
+        r0eVar.b = new caf(c6fVar);
+        try {
+            wff.M3();
+            sze szeVar = new sze(r0eVar);
+            r49 r49Var = new r49();
+            wffVar.j(r49Var);
+            HashMap hashMap = new HashMap(r49Var.a);
+            HashMap hashMap2 = new HashMap(r49Var.b);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                pldVar = new pld(byteArrayOutputStream, hashMap, hashMap2);
+                fy7Var = (fy7) hashMap.get(sze.class);
+            } catch (IOException unused) {
+            }
+            if (fy7Var == null) {
+                throw new y54("No encoder for ".concat(String.valueOf(sze.class)));
+            }
+            fy7Var.a(szeVar, pldVar);
+            ndcVar.a(new xa0(null, byteArrayOutputStream.toByteArray(), ju8.b, null), new xpb((byte) 27));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+        }
     }
 }

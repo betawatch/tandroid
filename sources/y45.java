@@ -19,9 +19,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class y45 extends FrameLayout implements ep6, ab4, fwb {
+public final class y45 extends FrameLayout implements dp6, za4, bwb {
     public static final RectF c0 = new RectF();
     public x45 E;
     public TLRPC.TL_attachMenuBot F;
@@ -44,15 +44,15 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
     public float W;
     public final TextView a;
     public TextPaint a0;
-    public final la9 b;
+    public final ca9 b;
     public zc0 b0;
     public lf0 c;
-    public iwb d;
+    public ewb d;
     public final Paint e;
     public final ho f;
-    public final nn0 h;
-    public final nn0 n;
-    public final nn0 r;
+    public final on0 h;
+    public final on0 n;
+    public final on0 r;
     public int s;
     public int w;
     public int x;
@@ -61,44 +61,44 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
     public y45(Context context) {
         super(context);
         this.e = new Paint(1);
-        this.h = new nn0(0, this, uo.a, 320L, false);
-        t63 t63Var = t63.h;
-        this.n = new nn0(1, this, t63Var, 380L, false);
-        this.r = new nn0(2, this, t63Var, 380L, false);
+        this.h = new on0(0, this, uo.a, 320L, false);
+        r63 r63Var = r63.h;
+        this.n = new on0(1, this, r63Var, 380L, false);
+        this.r = new on0(2, this, r63Var, 380L, false);
         this.W = 1.0f;
-        la9 la9Var = new la9(context);
-        this.b = la9Var;
-        addView(la9Var, k1f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
-        la9Var.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
+        ca9 ca9Var = new ca9(context);
+        this.b = ca9Var;
+        addView(ca9Var, b1f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
+        ca9Var.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 12.0f);
         textView.setSingleLine();
         textView.setLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(bm.o());
+        textView.setTypeface(am.o());
         textView.setGravity(17);
         this.G = new TextPaint(textView.getPaint());
-        addView(textView, k1f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
+        addView(textView, b1f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
         ho hoVar = new ho(false, false, false);
         this.f = hoVar;
-        hoVar.x(bm.o());
+        hoVar.x(am.o());
         hoVar.setCallback(this);
         hoVar.b = 17;
         hoVar.u(-1);
-        hoVar.w(bm.M(10.0f));
+        hoVar.w(am.M(10.0f));
     }
 
-    public static y45 c(Context context, iwb iwbVar, x45 x45Var, int i) {
+    public static y45 c(Context context, ewb ewbVar, x45 x45Var, int i) {
         y45 y45Var = new y45(context);
-        y45Var.d = iwbVar;
+        y45Var.d = ewbVar;
         y45Var.E = x45Var;
-        y45Var.a.setText(kh6.M0(i, null));
+        y45Var.a.setText(jh6.M0(i, null));
         y45Var.b(false);
-        y45Var.b.setLayoutParams(k1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        y45Var.x = nwb.w0(nwb.Rl, iwbVar);
-        y45Var.s = nwb.w0(nwb.Pl, iwbVar);
-        y45Var.w = nwb.w0(nwb.Ql, iwbVar);
+        y45Var.b.setLayoutParams(b1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        y45Var.x = jwb.w0(jwb.Rl, ewbVar);
+        y45Var.s = jwb.w0(jwb.Pl, ewbVar);
+        y45Var.w = jwb.w0(jwb.Ql, ewbVar);
         y45Var.a();
         return y45Var;
     }
@@ -106,9 +106,9 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
     public final void a() {
         int i = this.x;
         int i2 = this.s;
-        nn0 nn0Var = this.h;
-        int f = vo2.f(nn0Var.e, i, i2);
-        int f2 = vo2.f(nn0Var.e, this.x, this.w);
+        on0 on0Var = this.h;
+        int f = vo2.f(on0Var.e, i, i2);
+        int f2 = vo2.f(on0Var.e, this.x, this.w);
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN);
         lf0 lf0Var = this.c;
         if (lf0Var != null && this.N) {
@@ -119,11 +119,11 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         this.a.setTextColor(f2);
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.Rl));
-        hashSet.add(Integer.valueOf(nwb.Pl));
-        hashSet.add(Integer.valueOf(nwb.Ql));
+        hashSet.add(Integer.valueOf(jwb.Rl));
+        hashSet.add(Integer.valueOf(jwb.Pl));
+        hashSet.add(Integer.valueOf(jwb.Ql));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:65:0x00e1, code lost:
@@ -141,7 +141,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         TLRPC.TL_attachMenuBot tL_attachMenuBot = this.F;
         boolean z3 = true;
         if (tL_attachMenuBot != null) {
-            Pattern pattern = dy6.U1;
+            Pattern pattern = rx6.U1;
             ArrayList<TLRPC.TL_attachMenuBotIcon> arrayList = tL_attachMenuBot.icons;
             int size = arrayList.size();
             int i = 0;
@@ -158,13 +158,13 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
                 }
             }
             if (tL_attachMenuBotIcon == null) {
-                tL_attachMenuBotIcon = dy6.l0(this.F);
+                tL_attachMenuBotIcon = rx6.l0(this.F);
                 z3 = false;
             }
             if (tL_attachMenuBotIcon == null || (document = tL_attachMenuBotIcon.icon) == null) {
                 this.c.c();
             } else if (this.Q != document.id) {
-                this.c.k(ws5.b(document), "24_24_lastframe", ws5.b(document), "24_24_lastframe", z3 ? null : vr3.f(document, nwb.a7, 1.0f, null), this.F);
+                this.c.k(vs5.b(document), "24_24_lastframe", vs5.b(document), "24_24_lastframe", z3 ? null : ur3.f(document, jwb.a7, 1.0f, null), this.F);
                 this.Q = document.id;
             }
             a();
@@ -179,7 +179,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
                 return;
             }
             if (!z && this.R) {
-                ia9 animatedDrawable = this.b.getAnimatedDrawable();
+                z99 animatedDrawable = this.b.getAnimatedDrawable();
                 if (this.S && this.T == z2 && animatedDrawable != null && !animatedDrawable.l0) {
                     this.b.i();
                     return;
@@ -189,7 +189,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
                 this.b.a();
                 this.b.f(i3, 24, 24, null);
                 this.b.i();
-                ia9 animatedDrawable2 = this.b.getAnimatedDrawable();
+                z99 animatedDrawable2 = this.b.getAnimatedDrawable();
                 if (animatedDrawable2 != null) {
                     int i4 = (int) (animatedDrawable2.e[0] * 0.99f);
                     x45 x45Var3 = this.E;
@@ -234,7 +234,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
                     z4 = true;
                 }
                 if (z4) {
-                    ia9 animatedDrawable3 = this.b.getAnimatedDrawable();
+                    z99 animatedDrawable3 = this.b.getAnimatedDrawable();
                     if (animatedDrawable3 == null) {
                         return;
                     }
@@ -270,12 +270,12 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
                     this.P = i6;
                     this.b.f(i6, 24, 24, null);
                     this.b.getAnimatedDrawable().h = false;
-                    la9 la9Var = this.b;
+                    ca9 ca9Var = this.b;
                     if (!z) {
-                        la9Var.getAnimatedDrawable().P(true, 0.99f);
+                        ca9Var.getAnimatedDrawable().P(true, 0.99f);
                         return;
                     } else {
-                        la9Var.getAnimatedDrawable().I(0);
+                        ca9Var.getAnimatedDrawable().I(0);
                         this.b.d();
                         return;
                     }
@@ -285,7 +285,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
             if (this.b.getAnimatedDrawable() == null) {
                 this.b.f(this.E.a, 24, 24, null);
             }
-            ia9 animatedDrawable4 = this.b.getAnimatedDrawable();
+            z99 animatedDrawable4 = this.b.getAnimatedDrawable();
             if (animatedDrawable4 == null || this.O == z2) {
                 return;
             }
@@ -305,7 +305,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
 
     public final float d() {
         float measureText = this.G.measureText(this.a.getText().toString());
-        return Math.min(bm.M(84.0f), (int) ((bm.U1(bm.O(16.0f), bm.M(8.0f), r2f.a((measureText - bm.M(40.0f)) / bm.M(16.0f), 0.0f, 1.0f)) * 2.0f) + measureText));
+        return Math.min(am.M(84.0f), (int) ((am.U1(am.O(16.0f), am.M(8.0f), i2f.a((measureText - am.M(40.0f)) / am.M(16.0f), 0.0f, 1.0f)) * 2.0f) + measureText));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -315,10 +315,10 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         RectF rectF = c0;
         Paint paint = this.e;
         if (f > 0.0f && !this.L) {
-            paint.setColor(nwb.r1(uo.a.getInterpolation(f) * 0.09f, this.s));
+            paint.setColor(jwb.r1(uo.a.getInterpolation(f) * 0.09f, this.s));
             rectF.set(0.0f, 0.0f, width, getHeight());
             float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-            float a = r2f.a(this.W, 0.0f, 1.0f) * bm.U1(0.6f, 1.0f, f);
+            float a = i2f.a(this.W, 0.0f, 1.0f) * am.U1(0.6f, 1.0f, f);
             canvas.save();
             canvas.scale(a, a, rectF.centerX(), rectF.centerY());
             canvas.drawRoundRect(rectF, min, min, paint);
@@ -332,32 +332,32 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         super.dispatchDraw(canvas);
         if (f2 > 0.0f) {
             canvas.save();
-            float O = bm.O(1.33f);
-            float O2 = bm.O(11.0f) + (width / 2.0f);
-            float O3 = bm.O(10.0f);
-            float O4 = bm.O(16.0f);
+            float O = am.O(1.33f);
+            float O2 = am.O(11.0f) + (width / 2.0f);
+            float O3 = am.O(10.0f);
+            float O4 = am.O(16.0f);
             ho hoVar = this.f;
-            float max = Math.max(O4, hoVar.c() + bm.M(8.0f));
-            float O5 = bm.O(9.333f);
-            float O6 = bm.O(8.0f);
+            float max = Math.max(O4, hoVar.c() + am.M(8.0f));
+            float O5 = am.O(9.333f);
+            float O6 = am.O(8.0f);
             float f3 = max / 2.0f;
             float f4 = O4 / 2.0f;
             rectF.set((O2 - f3) - O, (O3 - f4) - O, f3 + O2 + O, f4 + O3 + O);
             canvas.scale(f2, f2, O2, O3);
-            canvas.drawRoundRect(rectF, O5, O5, nwb.Em);
+            canvas.drawRoundRect(rectF, O5, O5, jwb.Em);
             rectF.inset(O, O);
             if (this.y) {
                 if (this.M == null) {
                     this.M = getContext().getResources().getDrawable(R.drawable.star).mutate();
                 }
-                ct8.d().f(0.0f, 0.0f, bm.M(96.0f), bm.M(16.0f));
-                canvas.drawRoundRect(rectF, O6, O6, ct8.d().e());
-                int O7 = (int) (O2 - bm.O(7.0f));
-                int O8 = (int) (O3 - bm.O(7.0f));
-                this.M.setBounds(O7, O8, bm.M(14.0f) + O7, bm.M(14.0f) + O8);
+                ss8.d().f(0.0f, 0.0f, am.M(96.0f), am.M(16.0f));
+                canvas.drawRoundRect(rectF, O6, O6, ss8.d().e());
+                int O7 = (int) (O2 - am.O(7.0f));
+                int O8 = (int) (O3 - am.O(7.0f));
+                this.M.setBounds(O7, O8, am.M(14.0f) + O7, am.M(14.0f) + O8);
                 this.M.draw(canvas);
             } else {
-                paint.setColor(vo2.f(this.r.e, nwb.x0(null, nwb.Wl, false), nwb.x0(null, nwb.r7, false)));
+                paint.setColor(vo2.f(this.r.e, jwb.x0(null, jwb.Wl, false), jwb.x0(null, jwb.r7, false)));
                 canvas.drawRoundRect(rectF, O6, O6, paint);
                 hoVar.p(rectF);
                 hoVar.draw(canvas);
@@ -378,13 +378,13 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
     public final void f(boolean z, boolean z2) {
         this.h.a(z, z2);
         b(z2);
-        this.a.setTypeface(z ? bm.q1("fonts/rextrabold.ttf") : bm.o());
+        this.a.setTypeface(z ? am.q1("fonts/rextrabold.ttf") : am.o());
     }
 
     public final void g() {
-        this.x = nwb.w0(nwb.Rl, this.d);
-        this.s = nwb.w0(nwb.Pl, this.d);
-        this.w = nwb.w0(nwb.Ql, this.d);
+        this.x = jwb.w0(jwb.Rl, this.d);
+        this.s = jwb.w0(jwb.Pl, this.d);
+        this.w = jwb.w0(jwb.Ql, this.d);
         a();
         invalidate();
     }
@@ -412,6 +412,14 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         }
     }
 
+    @Override // za4
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        if (i == 0) {
+            a();
+        }
+        invalidate();
+    }
+
     public void setAdditionalWidth(int i) {
         this.V = i;
         this.U = true;
@@ -421,9 +429,9 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         TextView textView = this.a;
         textView.setScaleX(f);
         textView.setScaleY(f);
-        la9 la9Var = this.b;
-        la9Var.setScaleX(f);
-        la9Var.setScaleY(f);
+        ca9 ca9Var = this.b;
+        ca9Var.setScaleX(f);
+        ca9Var.setScaleY(f);
         lf0 lf0Var = this.c;
         if (lf0Var != null) {
             lf0Var.setScaleX(f);
@@ -459,7 +467,7 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
     }
 
     public void setTextSizeDp(float f) {
-        float M = bm.M(f);
+        float M = am.M(f);
         TextView textView = this.a;
         if (textView.getTextSize() != M) {
             textView.setTextSize(1, f);
@@ -478,23 +486,15 @@ public final class y45 extends FrameLayout implements ep6, ab4, fwb {
         }
     }
 
-    @Override // ab4
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        if (i == 0) {
-            a();
-        }
-        invalidate();
-    }
-
-    @Override // fwb
+    @Override // bwb
     public final void updateColors() {
-        if (this.x == nwb.w0(nwb.Rl, this.d) && this.s == nwb.w0(nwb.Pl, this.d) && this.w == nwb.w0(nwb.Ql, this.d)) {
+        if (this.x == jwb.w0(jwb.Rl, this.d) && this.s == jwb.w0(jwb.Pl, this.d) && this.w == jwb.w0(jwb.Ql, this.d)) {
             return;
         }
         g();
     }
 
-    @Override // ab4
-    public final void D(float f, int i) {
+    @Override // za4
+    public final void I(float f, int i) {
     }
 }

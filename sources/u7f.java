@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class u7f implements sy7 {
-    public static final u7f a = new u7f();
-
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class u7f {
+    public static void a(sp5 sp5Var) {
+        if (sp5Var != null) {
+            try {
+                rp5 rp5Var = (rp5) sp5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    rp5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
         }
-        throw null;
     }
 }

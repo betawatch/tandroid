@@ -1,215 +1,173 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class q8d extends e {
-    public WebView a;
-    public t7 b;
-    public dz2 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final pa7 n;
-    public final String r;
-    public fsa s;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class q8d implements la4 {
+    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
+    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
+    public final String a;
+    public final d1c b;
+    public final rrf d;
+    public final boolean e;
+    public na4 f;
+    public int h;
+    public final o58 c = new o58();
+    public byte[] g = new byte[1024];
 
-    public q8d(String str, String str2, String str3, String str4, pa7 pa7Var) {
-        super(null);
-        this.s = new fsa((Object) this, (byte) 18);
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.n = pa7Var;
-        this.r = str4;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(xi7.s1(this.currentAccount).P2);
-        sb.append("/");
-        sb.append(str2);
-        sb.append(TextUtils.isEmpty(str4) ? "" : k10.i("?game=", str4));
-        this.h = sb.toString();
+    public q8d(String str, d1c d1cVar, rrf rrfVar, boolean z) {
+        this.a = str;
+        this.b = d1cVar;
+        this.d = rrfVar;
+        this.e = z;
     }
 
-    public static void a0(String str, pa7 pa7Var, Activity activity, String str2, String str3) {
-        String str4;
-        try {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
-            String string = sharedPreferences.getString(String.valueOf(pa7Var.f1()), null);
-            StringBuilder sb = new StringBuilder(string != null ? string : "");
-            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
-            if (string == null) {
-                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-                for (int i = 0; i < 20; i++) {
-                    sb.append(cArr[Utilities.b.nextInt(52)]);
+    @Override // la4
+    public final int b(ma4 ma4Var, e31 e31Var) {
+        String n;
+        this.f.getClass();
+        int i2 = (int) ((kd3) ma4Var).c;
+        int i3 = this.h;
+        byte[] bArr = this.g;
+        if (i3 == bArr.length) {
+            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
+            this.g = bArr;
+        }
+        int i4 = this.h;
+        int read = ((kd3) ma4Var).read(bArr, i4, bArr.length - i4);
+        if (read != -1) {
+            int i5 = this.h + read;
+            this.h = i5;
+            if (i2 == -1 || i5 != i2) {
+                return 0;
+            }
+        }
+        o58 o58Var = new o58(this.g);
+        r8d.d(o58Var);
+        String n2 = o58Var.n(StandardCharsets.UTF_8);
+        long j2 = 0;
+        long j3 = 0;
+        while (true) {
+            Matcher matcher = null;
+            if (TextUtils.isEmpty(n2)) {
+                while (true) {
+                    String n3 = o58Var.n(StandardCharsets.UTF_8);
+                    if (n3 == null) {
+                        break;
+                    }
+                    if (r8d.a.matcher(n3).matches()) {
+                        do {
+                            n = o58Var.n(StandardCharsets.UTF_8);
+                            if (n != null) {
+                            }
+                        } while (!n.isEmpty());
+                    } else {
+                        Matcher matcher2 = p8d.a.matcher(n3);
+                        if (matcher2.matches()) {
+                            matcher = matcher2;
+                            break;
+                        }
+                    }
                 }
-            }
-            sb2.append((CharSequence) sb);
-            int indexOf = str.indexOf(35);
-            if (indexOf < 0) {
-                str4 = str + "#" + ((Object) sb2);
-            } else {
-                String substring = str.substring(indexOf + 1);
-                if (substring.indexOf(61) >= 0 || substring.indexOf(63) >= 0) {
-                    str4 = str + "&" + ((Object) sb2);
-                } else if (substring.length() > 0) {
-                    str4 = str + "?" + ((Object) sb2);
-                } else {
-                    str4 = str + ((Object) sb2);
+                if (matcher == null) {
+                    g(0L);
+                    return -1;
                 }
+                String group = matcher.group(1);
+                group.getClass();
+                long c = r8d.c(group);
+                String str = nkc.a;
+                long b = this.b.b(nkc.b0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
+                dac g = g(b - c);
+                byte[] bArr2 = this.g;
+                int i6 = this.h;
+                o58 o58Var2 = this.c;
+                o58Var2.L(i6, bArr2);
+                g.e(this.h, o58Var2);
+                g.a(b, 1, this.h, 0, null);
+                return -1;
             }
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
-            SerializedData serializedData = new SerializedData(pa7Var.k.getObjectSize());
-            pa7Var.k.serializeToStream(serializedData);
-            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
-            String str5 = ((Object) sb) + "_link";
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append("https://");
-            sb3.append(xi7.s1(pa7Var.K1).P2);
-            sb3.append("/");
-            sb3.append(str3);
-            sb3.append(TextUtils.isEmpty(str2) ? "" : "?game=" + str2);
-            edit.putString(str5, sb3.toString());
-            edit.commit();
-            v11.q(activity, str4, false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(nwb.I7));
-        hashSet.add(Integer.valueOf(nwb.H7));
-        hashSet.add(Integer.valueOf(nwb.d6));
-        hashSet.add(Integer.valueOf(nwb.E7));
-        hashSet.add(Integer.valueOf(nwb.D7));
-        hashSet.add(Integer.valueOf(nwb.t8));
-        hashSet.add(Integer.valueOf(nwb.A8));
-        hashSet.add(Integer.valueOf(nwb.v8));
-        hashSet.add(Integer.valueOf(nwb.s8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new o8d(this));
-        s6 x = this.actionBar.x();
-        this.b = x.g(1, R.drawable.share, bm.M(54.0f));
-        x.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, kh6.M0(2131747462, null));
-        this.actionBar.setTitle(this.f);
-        this.actionBar.setSubtitle("@" + this.e);
-        dz2 dz2Var = new dz2(context, 1);
-        this.c = dz2Var;
-        this.b.addView(dz2Var, k1f.c(-1.0f, -1));
-        this.c.setAlpha(0.0f);
-        this.c.setScaleX(0.1f);
-        this.c.setScaleY(0.1f);
-        this.c.setVisibility(4);
-        bm.u(context, true);
-        WebView webView = new WebView(context);
-        this.a = webView;
-        webView.getSettings().setJavaScriptEnabled(true);
-        this.a.getSettings().setDomStorageEnabled(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.a.setLayerType(2, null);
-        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
-        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        this.a.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
-        this.a.addJavascriptInterface(new p8d(this), "TelegramWebviewProxy");
-        this.a.setWebViewClient(new pv(this, (byte) 4));
-        frameLayout.addView(this.a, k1f.c(-1.0f, -1));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new nxb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.G8));
-        arrayList.add(new nxb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.E8));
-        arrayList.add(new nxb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.F8));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        bm.u(getParentActivity(), false);
-        bm.r(this.s);
-        this.a.setLayerType(0, null);
-        this.s = null;
-        try {
-            ViewParent parent = this.a.getParent();
-            if (parent != null) {
-                ((FrameLayout) parent).removeView(this.a);
+            if (n2.startsWith("X-TIMESTAMP-MAP")) {
+                Matcher matcher3 = i.matcher(n2);
+                if (!matcher3.find()) {
+                    throw r58.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
+                }
+                Matcher matcher4 = j.matcher(n2);
+                if (!matcher4.find()) {
+                    throw r58.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
+                }
+                String group2 = matcher3.group(1);
+                group2.getClass();
+                j3 = r8d.c(group2);
+                String group3 = matcher4.group(1);
+                group3.getClass();
+                long parseLong = Long.parseLong(group3);
+                String str2 = nkc.a;
+                j2 = nkc.b0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
             }
-            this.a.stopLoading();
-            this.a.loadUrl("about:blank");
-            this.a.destroy();
-            this.a = null;
-        } catch (Exception e) {
-            mf4.g(e, true);
+            n2 = o58Var.n(StandardCharsets.UTF_8);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        bm.r(this.s);
-        this.s.run();
+    @Override // la4
+    public final boolean c(ma4 ma4Var) {
+        kd3 kd3Var = (kd3) ma4Var;
+        kd3Var.d(this.g, 0, 6, false);
+        byte[] bArr = this.g;
+        o58 o58Var = this.c;
+        o58Var.L(6, bArr);
+        if (r8d.a(o58Var)) {
+            return true;
+        }
+        kd3Var.d(this.g, 6, 3, false);
+        o58Var.L(9, this.g);
+        return r8d.a(o58Var);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.M(nwb.x0(null, nwb.G8, false), false);
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
+    @Override // la4
+    public final void d(long j2, long j3) {
+        throw new IllegalStateException();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        WebView webView;
-        if (!z || z2 || (webView = this.a) == null) {
-            return;
+    @Override // la4
+    public final List e() {
+        zt5 zt5Var = bu5.b;
+        return dh9.e;
+    }
+
+    @Override // la4
+    public final void f(na4 na4Var) {
+        if (this.e) {
+            na4Var = new hl4(na4Var, this.d);
         }
-        webView.loadUrl(this.d);
+        this.f = na4Var;
+        na4Var.Q0(new yd0(-9223372036854775807L));
+    }
+
+    public final dac g(long j2) {
+        dac o0 = this.f.o0(0, 3);
+        rr4 rr4Var = new rr4();
+        rr4Var.s = tl7.n("text/vtt");
+        rr4Var.d = this.a;
+        rr4Var.x = j2;
+        gwb.v(rr4Var, o0);
+        this.f.B();
+        return o0;
+    }
+
+    @Override // la4
+    public final la4 a() {
+        return this;
+    }
+
+    @Override // la4
+    public final void release() {
     }
 }

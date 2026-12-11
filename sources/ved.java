@@ -1,89 +1,133 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ved extends zcd implements IInterface {
+public final class ved implements Runnable {
+    public final /* synthetic */ yed a;
     public final /* synthetic */ byte b;
+    public final /* synthetic */ yed c;
+    public final Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ved(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
+    public /* synthetic */ ved(yed yedVar, Object obj, byte b) {
         this.b = b;
+        this.c = yedVar;
+        this.a = yedVar;
+        this.d = obj;
+    }
+
+    public final void a() {
+        wsa wsaVar;
+        Set set;
+        byte b = this.b;
+        int i = 0;
+        Object obj = this.d;
+        yed yedVar = this.c;
         switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void T(Status status, xm7 xm7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(ygd ygdVar);
-
-    public void V(Status status, zm7 zm7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // zcd
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
             case 0:
-                if (i == 1) {
-                    Status status = (Status) agd.a(parcel, Status.CREATOR);
-                    xm7 xm7Var = (xm7) agd.a(parcel, xm7.CREATOR);
-                    agd.d(parcel);
-                    T(status, xm7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) agd.a(parcel, Status.CREATOR);
-                    zm7 zm7Var = (zm7) agd.a(parcel, zm7.CREATOR);
-                    agd.d(parcel);
-                    V(status2, zm7Var);
+                m55 m55Var = yedVar.d;
+                zed zedVar = yedVar.a.e;
+                Context context = yedVar.c;
+                qec qecVar = new qec(m55Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = (HashMap) obj;
+                for (h55 h55Var : hashMap.keySet()) {
+                    if (!h55Var.v() || ((ted) hashMap.get(h55Var)).c) {
+                        arrayList2.add(h55Var);
+                    } else {
+                        arrayList.add(h55Var);
+                    }
+                }
+                int i2 = -1;
+                if (arrayList.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        i2 = qecVar.y(context, (h55) arrayList2.get(i));
+                        i++;
+                        if (i2 == 0) {
+                        }
+                    }
+                } else {
+                    int size2 = arrayList.size();
+                    while (i < size2) {
+                        i2 = qecVar.y(context, (h55) arrayList.get(i));
+                        i++;
+                        if (i2 != 0) {
+                        }
+                    }
+                }
+                if (i2 != 0) {
+                    zedVar.sendMessage(zedVar.obtainMessage(1, new ued(this, yedVar, new av2(i2, null, null))));
                     break;
                 } else {
-                    if (i == 3) {
-                        agd.d(parcel);
-                        c9d.b();
-                    } else if (i == 4) {
-                        agd.d(parcel);
-                        c9d.b();
+                    if (yedVar.y && (wsaVar = yedVar.w) != null) {
+                        wsaVar.a(new qh0(wsaVar));
+                    }
+                    for (h55 h55Var2 : hashMap.keySet()) {
+                        ph0 ph0Var = (ph0) hashMap.get(h55Var2);
+                        if (!h55Var2.v() || qecVar.y(context, h55Var2) == 0) {
+                            h55Var2.a(ph0Var);
+                        } else {
+                            zedVar.sendMessage(zedVar.obtainMessage(1, new red(this, yedVar, ph0Var)));
+                        }
                     }
                     break;
                 }
+                break;
             default:
-                switch (i) {
-                    case 3:
-                        agd.d(parcel);
-                        break;
-                    case 4:
-                        agd.d(parcel);
-                        break;
-                    case 6:
-                        agd.d(parcel);
-                        break;
-                    case 7:
-                        agd.d(parcel);
-                        break;
-                    case 8:
-                        ygd ygdVar = (ygd) agd.a(parcel, ygd.CREATOR);
-                        agd.d(parcel);
-                        U(ygdVar);
-                        break;
-                    case 9:
-                        agd.d(parcel);
-                        break;
+                gfd gfdVar = yedVar.a;
+                bfd bfdVar = gfdVar.o;
+                qg4 qg4Var = yedVar.I;
+                if (qg4Var == null) {
+                    set = Collections.EMPTY_SET;
+                } else {
+                    HashSet hashSet = new HashSet((Set) qg4Var.b);
+                    Map map = (Map) qg4Var.d;
+                    for (zo zoVar : map.keySet()) {
+                        if (!gfdVar.i.containsKey(zoVar.b)) {
+                            map.get(zoVar).getClass();
+                            odc.d();
+                            break;
+                        }
+                    }
+                    set = hashSet;
                 }
-                parcel2.writeNoException();
+                bfdVar.G = set;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    ((h55) arrayList3.get(i)).j(yedVar.F, gfdVar.o.G);
+                    i++;
+                }
                 break;
         }
-        return true;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        yed yedVar = this.a;
+        ReentrantLock reentrantLock = yedVar.b;
+        reentrantLock.lock();
+        try {
+            try {
+                if (!Thread.interrupted()) {
+                    a();
+                }
+            } catch (RuntimeException e) {
+                zed zedVar = yedVar.a.e;
+                zedVar.sendMessage(zedVar.obtainMessage(2, e));
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 }

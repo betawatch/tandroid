@@ -1,17 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class xrd {
-    public static final ib4 a;
-    public static final ib4 b;
-    public static final ib4[] c;
+import java.util.Iterator;
 
-    static {
-        ib4 ib4Var = new ib4("CLIENT_TELEMETRY", 1L);
-        a = ib4Var;
-        ib4 ib4Var2 = new ib4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = ib4Var2;
-        c = new ib4[]{ib4Var, ib4Var2};
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class xrd extends nod {
+    public final transient dsd h;
+    public final transient asd n;
+
+    public xrd(dsd dsdVar, asd asdVar) {
+        super((byte) 0);
+        this.h = dsdVar;
+        this.n = asdVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // pmd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

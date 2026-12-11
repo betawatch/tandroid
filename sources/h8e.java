@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h8e extends c4 {
-    public static final Parcelable.Creator<h8e> CREATOR = new n3e((byte) 21);
-    public final int a;
-    public final ConnectionConfiguration b;
+public final class h8e implements fy7 {
+    public static final h8e a = new h8e();
 
-    public h8e(int i, ConnectionConfiguration connectionConfiguration) {
-        this.a = i;
-        this.b = connectionConfiguration;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.k(parcel, 3, this.b, i);
-        r7f.s(parcel, r);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

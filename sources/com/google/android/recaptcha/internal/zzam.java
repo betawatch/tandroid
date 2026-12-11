@@ -1,18 +1,18 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zzam {
-    public static /* synthetic */ Object zza(zzar zzarVar, String str, gz2 gz2Var) {
+    public static /* synthetic */ Object zza(zzar zzarVar, String str, dz2 dz2Var) {
         return new zzhg(new zzao(zzarVar, str, null));
     }
 
-    public static /* synthetic */ Object zzc(zzar zzarVar, zzxp zzxpVar, gz2 gz2Var) {
+    public static /* synthetic */ Object zzc(zzar zzarVar, zzxp zzxpVar, dz2 dz2Var) {
         return new zzhg(new zzaq(null));
     }
 
-    public static /* synthetic */ Object zzd(zzar zzarVar, Exception exc, gz2 gz2Var) {
-        int i = true != (exc instanceof a1c) ? 2 : 27;
+    public static /* synthetic */ Object zzd(zzar zzarVar, Exception exc, dz2 dz2Var) {
+        int i = true != (exc instanceof v0c) ? 2 : 27;
         int zza = zzarVar.zza();
         zzys zzf = zzyt.zzf();
         zzf.zzf(zza);

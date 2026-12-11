@@ -12,7 +12,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class MediaCodecVideoConvertor {
     private static final int MAX_DECODER_INPUTS_PER_LOOP = 8;
@@ -24,21 +24,21 @@ public class MediaCodecVideoConvertor {
     private static final int PROCESSOR_TYPE_QCOM = 1;
     private static final int PROCESSOR_TYPE_SEC = 4;
     private static final int PROCESSOR_TYPE_TI = 5;
-    private nu6 callback;
+    private bu6 callback;
     private long endPresentationTime;
     private MediaExtractor extractor;
     private boolean legacyCodecSetup;
     private Muxer muxer;
     private String outputMimeType;
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public class ConversionCanceledException extends RuntimeException {
         public ConversionCanceledException() {
             super("canceled conversion");
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class ConvertVideoParams {
         int account;
         long avatarStartTime;
@@ -46,23 +46,23 @@ public class MediaCodecVideoConvertor {
         int bitrate;
         String blurPath;
         File cacheFile;
-        nu6 callback;
+        bu6 callback;
         an2 collage;
-        ArrayList<fnc> collageParts;
-        zt6 cropState;
+        ArrayList<vmc> collageParts;
+        nt6 cropState;
         long duration;
         long endTime;
         int framerate;
         Integer gradientBottomColor;
         Integer gradientTopColor;
-        ogb hdrInfo;
+        jgb hdrInfo;
         boolean isDark;
         boolean isPhoto;
         boolean isRound;
         boolean isSecret;
         boolean isSticker;
         boolean isStory;
-        ArrayList<enc> mediaEntities;
+        ArrayList<umc> mediaEntities;
         String messagePath;
         String messageVideoMaskPath;
         boolean muted;
@@ -74,7 +74,7 @@ public class MediaCodecVideoConvertor {
         int resultHeight;
         int resultWidth;
         int rotationValue;
-        ju6 savedFilterState;
+        xt6 savedFilterState;
         public ArrayList<MixedSoundInfo> soundInfos = new ArrayList<>();
         long startTime;
         long videoOffset;
@@ -85,7 +85,7 @@ public class MediaCodecVideoConvertor {
         private ConvertVideoParams() {
         }
 
-        public static ConvertVideoParams of(String str, File file, long j, int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, long j2, long j3, long j4, boolean z2, long j5, nu6 nu6Var, gnc gncVar) {
+        public static ConvertVideoParams of(String str, File file, long j, int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, long j2, long j3, long j4, boolean z2, long j5, bu6 bu6Var, wmc wmcVar) {
             ConvertVideoParams convertVideoParams = new ConvertVideoParams();
             convertVideoParams.videoPath = str;
             convertVideoParams.videoOffset = j;
@@ -104,34 +104,34 @@ public class MediaCodecVideoConvertor {
             convertVideoParams.avatarStartTime = j4;
             convertVideoParams.needCompress = z2;
             convertVideoParams.duration = j5;
-            convertVideoParams.savedFilterState = gncVar.A;
-            convertVideoParams.paintPath = gncVar.B;
-            convertVideoParams.blurPath = gncVar.C;
-            convertVideoParams.mediaEntities = gncVar.G;
-            convertVideoParams.isPhoto = gncVar.I;
-            convertVideoParams.cropState = gncVar.H;
-            convertVideoParams.isRound = gncVar.s;
-            convertVideoParams.callback = nu6Var;
-            convertVideoParams.gradientTopColor = gncVar.P;
-            convertVideoParams.gradientBottomColor = gncVar.Q;
-            convertVideoParams.muted = gncVar.t;
-            convertVideoParams.volume = gncVar.u;
-            convertVideoParams.isStory = gncVar.J;
-            convertVideoParams.hdrInfo = gncVar.K;
-            convertVideoParams.isDark = gncVar.S;
-            convertVideoParams.wallpaperPeerId = gncVar.T;
-            convertVideoParams.account = gncVar.R;
-            convertVideoParams.messagePath = gncVar.D;
-            convertVideoParams.messageVideoMaskPath = gncVar.E;
-            convertVideoParams.backgroundPath = gncVar.F;
-            convertVideoParams.isSticker = gncVar.N;
-            convertVideoParams.collage = gncVar.L;
-            convertVideoParams.collageParts = gncVar.M;
+            convertVideoParams.savedFilterState = wmcVar.A;
+            convertVideoParams.paintPath = wmcVar.B;
+            convertVideoParams.blurPath = wmcVar.C;
+            convertVideoParams.mediaEntities = wmcVar.G;
+            convertVideoParams.isPhoto = wmcVar.I;
+            convertVideoParams.cropState = wmcVar.H;
+            convertVideoParams.isRound = wmcVar.s;
+            convertVideoParams.callback = bu6Var;
+            convertVideoParams.gradientTopColor = wmcVar.P;
+            convertVideoParams.gradientBottomColor = wmcVar.Q;
+            convertVideoParams.muted = wmcVar.t;
+            convertVideoParams.volume = wmcVar.u;
+            convertVideoParams.isStory = wmcVar.J;
+            convertVideoParams.hdrInfo = wmcVar.K;
+            convertVideoParams.isDark = wmcVar.S;
+            convertVideoParams.wallpaperPeerId = wmcVar.T;
+            convertVideoParams.account = wmcVar.R;
+            convertVideoParams.messagePath = wmcVar.D;
+            convertVideoParams.messageVideoMaskPath = wmcVar.E;
+            convertVideoParams.backgroundPath = wmcVar.F;
+            convertVideoParams.isSticker = wmcVar.N;
+            convertVideoParams.collage = wmcVar.L;
+            convertVideoParams.collageParts = wmcVar.M;
             return convertVideoParams;
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     private class DecoderFeeder extends Thread {
         private ByteBuffer audioBuffer;
         private final int audioIndex;
@@ -167,7 +167,7 @@ public class MediaCodecVideoConvertor {
             try {
                 join();
             } catch (InterruptedException e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
         }
 
@@ -177,7 +177,7 @@ public class MediaCodecVideoConvertor {
             long j = 0;
             while (!this.stopFeeding) {
                 try {
-                    if (MediaCodecVideoConvertor.this.callback != null && ((gnc) ((i80) MediaCodecVideoConvertor.this.callback).b).V) {
+                    if (MediaCodecVideoConvertor.this.callback != null && ((wmc) ((i80) MediaCodecVideoConvertor.this.callback).b).V) {
                         return;
                     }
                     int sampleTrackIndex = this.extractor.getSampleTrackIndex();
@@ -257,7 +257,7 @@ public class MediaCodecVideoConvertor {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class MixedSoundInfo {
         final String audioFile;
         public long audioOffset;
@@ -270,20 +270,20 @@ public class MediaCodecVideoConvertor {
         }
     }
 
-    private static void applyAudioInputs(ArrayList<MixedSoundInfo> arrayList, ArrayList<q10> arrayList2) {
+    private static void applyAudioInputs(ArrayList<MixedSoundInfo> arrayList, ArrayList<p10> arrayList2) {
         if (arrayList != null) {
             for (int i = 0; i < arrayList.size(); i++) {
                 MixedSoundInfo mixedSoundInfo = arrayList.get(i);
                 try {
-                    gy4 gy4Var = new gy4(mixedSoundInfo.audioFile);
-                    AudioDecoder audioDecoder = gy4Var.b;
-                    gy4Var.a = Math.max(0.0f, Math.min(mixedSoundInfo.volume, 1.0f));
+                    ey4 ey4Var = new ey4(mixedSoundInfo.audioFile);
+                    AudioDecoder audioDecoder = ey4Var.b;
+                    ey4Var.a = Math.max(0.0f, Math.min(mixedSoundInfo.volume, 1.0f));
                     long j = mixedSoundInfo.startTime;
                     if (j > 0) {
                         if (j < 0) {
                             j = 0;
                         }
-                        gy4Var.d = j;
+                        ey4Var.d = j;
                     }
                     long j2 = mixedSoundInfo.audioOffset;
                     if (j2 > 0) {
@@ -295,17 +295,17 @@ public class MediaCodecVideoConvertor {
                     if (j3 > 0) {
                         audioDecoder.setEndTimeUs(j2 + j3);
                     }
-                    arrayList2.add(gy4Var);
+                    arrayList2.add(ey4Var);
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                 }
             }
         }
     }
 
     private void checkConversionCanceled() {
-        nu6 nu6Var = this.callback;
-        if (nu6Var != null && ((gnc) ((i80) nu6Var).b).V) {
+        bu6 bu6Var = this.callback;
+        if (bu6Var != null && ((wmc) ((i80) bu6Var).b).V) {
             throw new ConversionCanceledException();
         }
     }
@@ -335,7 +335,7 @@ public class MediaCodecVideoConvertor {
             }
             createEncoderByType = MediaCodec.createEncoderByType(this.outputMimeType);
         } else {
-            String l = bna.l();
+            String l = uma.l();
             createEncoderByType = l != null ? MediaCodec.createByCodecName(l) : null;
         }
         if (createEncoderByType != null || !this.outputMimeType.equals("video/hevc")) {
@@ -362,7 +362,7 @@ public class MediaCodecVideoConvertor {
         int i8 = 1;
         int max = Math.max(1, Math.round(f2));
         int max2 = Math.max(1, Math.round(f4));
-        if (bna.o() <= 1) {
+        if (uma.o() <= 1) {
             max2 = 1;
         } else {
             i8 = max;
@@ -379,8 +379,8 @@ public class MediaCodecVideoConvertor {
         if ((min2 & 1) == 0) {
             f8 += 0.01f;
         }
-        StringBuilder o = lu2.o("source size ", i, "x", i2, "    dest size ");
-        lu2.v(o, i3, "x", i4, "   rotated ");
+        StringBuilder o = ku2.o("source size ", i, "x", i2, "    dest size ");
+        ku2.v(o, i3, "x", i4, "   rotated ");
         o.append(z2);
         o.append("   ratio ");
         o.append(f2);
@@ -394,7 +394,7 @@ public class MediaCodecVideoConvertor {
         o.append(f5);
         o.append("x");
         o.append(f6);
-        mf4.b(o.toString());
+        lf4.b(o.toString());
         String glslFloat = glslFloat(f7);
         String glslFloat2 = glslFloat(f8);
         String glslFloat3 = glslFloat(f5);
@@ -402,9 +402,9 @@ public class MediaCodecVideoConvertor {
         String glslFloat5 = glslFloat(min * min2);
         String glslFloat6 = glslFloat(1.0f / f);
         String glslFloat7 = glslFloat(1.0f / f3);
-        StringBuilder l = kwb.l(z ? "#extension GL_OES_EGL_image_external : require\nuniform samplerExternalOES sTexture;\n" : "uniform sampler2D sTexture;\n", "precision highp float;\nvarying vec2 vTextureCoord;\nconst float offsetX = ", glslFloat, ";\nconst float offsetY = ", glslFloat2);
-        j07.u(l, ";\nconst float kernelScaleX = ", glslFloat3, ";\nconst float kernelScaleY = ", glslFloat4);
-        j07.u(l, ";\nconst float weightsum = ", glslFloat5, ";\nconst float pixelSizeX = ", glslFloat6);
+        StringBuilder l = gwb.l(z ? "#extension GL_OES_EGL_image_external : require\nuniform samplerExternalOES sTexture;\n" : "uniform sampler2D sTexture;\n", "precision highp float;\nvarying vec2 vTextureCoord;\nconst float offsetX = ", glslFloat, ";\nconst float offsetY = ", glslFloat2);
+        xz6.u(l, ";\nconst float kernelScaleX = ", glslFloat3, ";\nconst float kernelScaleY = ", glslFloat4);
+        xz6.u(l, ";\nconst float weightsum = ", glslFloat5, ";\nconst float pixelSizeX = ", glslFloat6);
         l.append(";\nconst float pixelSizeY = ");
         l.append(glslFloat7);
         l.append(";\nvoid main() {\n    vec3 accumulation = vec3(0.0);\n    for (int i = 0; i < ");
@@ -435,7 +435,7 @@ public class MediaCodecVideoConvertor {
     private MediaCodec getDecoderByFormat(MediaFormat mediaFormat) {
         MediaCodec mediaCodec = null;
         if (mediaFormat == null) {
-            ul4.j("getDecoderByFormat: format is null");
+            ul4.i("getDecoderByFormat: format is null");
             return null;
         }
         ArrayList arrayList = new ArrayList();
@@ -457,7 +457,7 @@ public class MediaCodecVideoConvertor {
                 }
             }
         }
-        bqb.f(exc);
+        xpb.f(exc);
         return mediaCodec;
     }
 
@@ -483,7 +483,7 @@ public class MediaCodecVideoConvertor {
         return sb.toString();
     }
 
-    private static String hdrFragmentShader(int i, int i2, int i3, int i4, boolean z, ogb ogbVar, int i5, boolean z2) {
+    private static String hdrFragmentShader(int i, int i2, int i3, int i4, boolean z, jgb jgbVar, int i5, boolean z2) {
         int i6;
         int i7;
         if (!z) {
@@ -502,7 +502,7 @@ public class MediaCodecVideoConvertor {
         float f4 = f3 / i7;
         int max = Math.max(1, Math.round(f2));
         int max2 = Math.max(1, Math.round(f4));
-        if (bna.o() <= 1) {
+        if (uma.o() <= 1) {
             max = 1;
             max2 = 1;
         }
@@ -518,8 +518,8 @@ public class MediaCodecVideoConvertor {
         if ((min2 & 1) == 0) {
             f8 += 0.01f;
         }
-        StringBuilder o = lu2.o("HDR source size ", i, "x", i2, "    dest size ");
-        lu2.v(o, i3, "x", i4, "   rotated ");
+        StringBuilder o = ku2.o("HDR source size ", i, "x", i2, "    dest size ");
+        ku2.v(o, i3, "x", i4, "   rotated ");
         o.append(z2);
         o.append("   ratio ");
         o.append(f2);
@@ -533,7 +533,7 @@ public class MediaCodecVideoConvertor {
         o.append(f5);
         o.append("x");
         o.append(f6);
-        mf4.b(o.toString());
+        lf4.b(o.toString());
         String glslFloat = glslFloat(f7);
         String glslFloat2 = glslFloat(f8);
         String glslFloat3 = glslFloat(f5);
@@ -541,15 +541,15 @@ public class MediaCodecVideoConvertor {
         String glslFloat5 = glslFloat(min * min2);
         String glslFloat6 = glslFloat(1.0f / f);
         String glslFloat7 = glslFloat(1.0f / f3);
-        String y2 = ogbVar.a() == 1 ? bm.y2(null, R.raw.hdr2sdr_hlg) : bm.y2(null, R.raw.hdr2sdr_pq);
+        String y2 = jgbVar.a() == 1 ? am.y2(null, R.raw.hdr2sdr_hlg) : am.y2(null, R.raw.hdr2sdr_pq);
         StringBuilder sb = new StringBuilder();
         sb.append(y2);
         sb.append("\nvarying vec2 vTextureCoord;\nconst float offsetX = ");
         sb.append(glslFloat);
         sb.append(";\nconst float offsetY = ");
         sb.append(glslFloat2);
-        j07.u(sb, ";\nconst float kernelScaleX = ", glslFloat3, ";\nconst float kernelScaleY = ", glslFloat4);
-        j07.u(sb, ";\nconst float weightsum = ", glslFloat5, ";\nconst float pixelSizeX = ", glslFloat6);
+        xz6.u(sb, ";\nconst float kernelScaleX = ", glslFloat3, ";\nconst float kernelScaleY = ", glslFloat4);
+        xz6.u(sb, ";\nconst float weightsum = ", glslFloat5, ";\nconst float pixelSizeX = ", glslFloat6);
         sb.append(";\nconst float pixelSizeY = ");
         sb.append(glslFloat7);
         sb.append(";\nvoid main() {\n    vec3 accumulation = vec3(0.0);\n    for (int i = 0; i < ");
@@ -594,23 +594,23 @@ public class MediaCodecVideoConvertor {
         int i5;
         int i6;
         boolean z2;
-        nu6 nu6Var;
+        bu6 bu6Var;
         byte[] array;
         int i7;
         int i8;
         int i9;
         int i10 = 0;
-        int t = MediaController.t(mediaExtractor, false);
-        int t2 = z ? MediaController.t(mediaExtractor, true) : -1;
+        int s = MediaController.s(mediaExtractor, false);
+        int s2 = z ? MediaController.s(mediaExtractor, true) : -1;
         float f2 = j3 / 1000.0f;
-        if (t >= 0) {
-            mediaExtractor.selectTrack(t);
-            MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+        if (s >= 0) {
+            mediaExtractor.selectTrack(s);
+            MediaFormat trackFormat = mediaExtractor.getTrackFormat(s);
             i = muxer.addTrack(trackFormat, false);
             try {
                 i9 = trackFormat.getInteger("max-input-size");
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
                 i9 = 0;
             }
             if (j > 0) {
@@ -625,18 +625,18 @@ public class MediaCodecVideoConvertor {
             i = -1;
             i2 = 0;
         }
-        if (t2 >= 0) {
-            mediaExtractor.selectTrack(t2);
-            MediaFormat trackFormat2 = mediaExtractor.getTrackFormat(t2);
+        if (s2 >= 0) {
+            mediaExtractor.selectTrack(s2);
+            MediaFormat trackFormat2 = mediaExtractor.getTrackFormat(s2);
             if (trackFormat2.getString("mime").equals("audio/unknown")) {
                 i3 = -1;
-                t2 = -1;
+                s2 = -1;
             } else {
                 i3 = muxer.addTrack(trackFormat2, true);
                 try {
                     i2 = Math.max(trackFormat2.getInteger("max-input-size"), i2);
                 } catch (Exception e2) {
-                    mf4.g(e2, true);
+                    lf4.g(e2, true);
                 }
                 if (j > 0) {
                     mediaExtractor.seekTo(j, 0);
@@ -652,7 +652,7 @@ public class MediaCodecVideoConvertor {
         }
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(i2);
         long j4 = -1;
-        if (t2 < 0 && t < 0) {
+        if (s2 < 0 && s < 0) {
             return -1L;
         }
         checkConversionCanceled();
@@ -664,21 +664,21 @@ public class MediaCodecVideoConvertor {
             long j7 = j4;
             if (Build.VERSION.SDK_INT >= 28) {
                 long sampleSize = mediaExtractor.getSampleSize();
-                i4 = t2;
+                i4 = s2;
                 if (sampleSize > i2) {
                     int i11 = (int) (sampleSize + 1024);
                     i2 = i11;
                     allocateDirect = ByteBuffer.allocateDirect(i11);
                 }
             } else {
-                i4 = t2;
+                i4 = s2;
             }
             bufferInfo.size = mediaExtractor.readSampleData(allocateDirect, i10);
             int sampleTrackIndex = mediaExtractor.getSampleTrackIndex();
-            t2 = i4;
-            int i12 = sampleTrackIndex == t ? i : sampleTrackIndex == t2 ? i3 : -1;
+            s2 = i4;
+            int i12 = sampleTrackIndex == s ? i : sampleTrackIndex == s2 ? i3 : -1;
             if (i12 != -1) {
-                if (sampleTrackIndex != t2 && (array = allocateDirect.array()) != null) {
+                if (sampleTrackIndex != s2 && (array = allocateDirect.array()) != null) {
                     int arrayOffset = allocateDirect.arrayOffset();
                     int limit = allocateDirect.limit() + arrayOffset;
                     int i13 = arrayOffset;
@@ -723,19 +723,19 @@ public class MediaCodecVideoConvertor {
                     z2 = true;
                 }
                 if (bufferInfo.size > 0 && !z2) {
-                    if (sampleTrackIndex == t && j > 0 && j5 == j7) {
+                    if (sampleTrackIndex == s && j > 0 && j5 == j7) {
                         j5 = bufferInfo.presentationTimeUs;
                     }
                     if (j2 < 0 || bufferInfo.presentationTimeUs < j2) {
                         bufferInfo.offset = 0;
                         bufferInfo.flags = mediaExtractor.getSampleFlags();
                         long writeSampleData = muxer.writeSampleData(i12, allocateDirect, bufferInfo, false);
-                        if (writeSampleData != 0 && (nu6Var = this.callback) != null) {
+                        if (writeSampleData != 0 && (bu6Var = this.callback) != null) {
                             long j8 = bufferInfo.presentationTimeUs - j5;
                             if (j8 <= j6) {
                                 j8 = j6;
                             }
-                            ((i80) nu6Var).l(writeSampleData, (j8 / f) / f2);
+                            ((i80) bu6Var).l(writeSampleData, (j8 / f) / f2);
                             j6 = j8;
                         }
                     } else {
@@ -763,11 +763,11 @@ public class MediaCodecVideoConvertor {
             i2 = i6;
             i10 = 0;
         }
-        if (t >= 0) {
-            mediaExtractor.unselectTrack(t);
+        if (s >= 0) {
+            mediaExtractor.unselectTrack(s);
         }
-        if (t2 >= 0) {
-            mediaExtractor.unselectTrack(t2);
+        if (s2 >= 0) {
+            mediaExtractor.unselectTrack(s2);
         }
         return j5;
     }
@@ -810,7 +810,7 @@ public class MediaCodecVideoConvertor {
         return this.endPresentationTime;
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class Muxer {
         public final MediaMuxer mediaMuxer;
         public final MP4Builder mp4Builder;

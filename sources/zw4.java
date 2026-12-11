@@ -1,86 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zw4 implements Comparator {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zw4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ ln0 b;
 
-    public /* synthetic */ zw4(ArrayList arrayList, byte b) {
+    public /* synthetic */ zw4(ln0 ln0Var, byte b) {
         this.a = b;
-        this.b = arrayList;
+        this.b = ln0Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
-    
-        if (r8.a != 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
-    
-        if (r8.a != 0) goto L31;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ArrayList arrayList = this.b;
+        ln0 ln0Var = this.b;
         switch (b) {
             case 0:
-                xt6 xt6Var = (xt6) obj;
-                xt6 xt6Var2 = (xt6) obj2;
-                if (xt6Var.a != 0) {
-                    break;
-                } else {
-                    break;
-                }
-                int indexOf = arrayList.indexOf(xt6Var);
-                int indexOf2 = arrayList.indexOf(xt6Var2);
-                if (indexOf <= indexOf2) {
-                    if (indexOf >= indexOf2) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 1:
-                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
-                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
-                if (indexOf3 > indexOf4) {
-                    return 1;
-                }
-                return indexOf3 < indexOf4 ? -1 : 0;
+                ((kx4) ln0Var.c).invalidate();
+                break;
             default:
-                zx6 zx6Var = (zx6) obj;
-                zx6 zx6Var2 = (zx6) obj2;
-                int indexOf5 = arrayList.indexOf(zx6Var.a);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (indexOf5 < 0) {
-                    indexOf5 = Integer.MAX_VALUE;
-                }
-                int indexOf6 = arrayList.indexOf(zx6Var2.a);
-                if (indexOf6 >= 0) {
-                    i = indexOf6;
-                }
-                if (indexOf5 >= i) {
-                    if (indexOf5 <= i) {
-                        int length = zx6Var.b.length();
-                        int length2 = zx6Var2.b.length();
-                        if (length >= length2) {
-                            if (length <= length2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
+                ((kx4) ln0Var.c).invalidate();
+                break;
         }
     }
 }

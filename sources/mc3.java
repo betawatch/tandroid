@@ -1,154 +1,95 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.util.Set;
-import org.scilab.forge.jlatexmath.XMLResourceParseException;
-import org.webrtc.DtmfSender;
-import org.webrtc.NativeLifecycleLock;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mc3 implements ud6, ts2, vd, ixb, jxb, zt3, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
+public final class mc3 {
+    public final Context a;
+    public Boolean b;
 
-    public static /* synthetic */ void b(String str, String str2, String str3, String str4) {
-        throw new XMLResourceParseException(str, str2, str3, str4);
+    public mc3(Context context) {
+        this.a = context == null ? null : context.getApplicationContext();
     }
 
-    public final Constructor a() {
-        switch (this.a) {
-            case 12:
-                if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(ma4.class).getConstructor(Integer.TYPE);
-                }
-                return null;
-            default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(ma4.class).getConstructor(null);
+    public final s10 a(x00 x00Var, sr4 sr4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        sr4Var.getClass();
+        int i = sr4Var.P;
+        x00Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 29 || i == -1) {
+            return s10.d;
         }
-    }
-
-    @Override // jxb
-    public final void c(int i, View view) {
-        Drawable background = view.getBackground();
-        if (background instanceof zo2) {
-            Drawable drawable = ((zo2) background).a;
-            if (drawable instanceof ColorDrawable) {
-                ((ColorDrawable) drawable).setColor(i);
-                view.invalidate();
+        Boolean bool2 = this.b;
+        if (bool2 != null) {
+            booleanValue = bool2.booleanValue();
+        } else {
+            Context context = this.a;
+            if (context != null) {
+                String parameters = q10.e(context).getParameters("offloadVariableRateSupported");
+                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
+                this.b = bool;
+            } else {
+                bool = Boolean.FALSE;
+                this.b = bool;
             }
+            booleanValue = bool.booleanValue();
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$canInsertDtmf$0;
-        String lambda$tones$2;
-        Integer lambda$duration$3;
-        switch (this.a) {
-            case 27:
-                lambda$canInsertDtmf$0 = DtmfSender.lambda$canInsertDtmf$0(j);
-                return lambda$canInsertDtmf$0;
-            case 28:
-                lambda$tones$2 = DtmfSender.lambda$tones$2(j);
-                return lambda$tones$2;
-            default:
-                lambda$duration$3 = DtmfSender.lambda$duration$3(j);
-                return lambda$duration$3;
+        String str = sr4Var.t;
+        str.getClass();
+        int c = tl7.c(str, sr4Var.l);
+        if (c == 0 || i2 < nkc.s(c)) {
+            return s10.d;
         }
-    }
-
-    @Override // ixb
-    public final int e(View view) {
-        Drawable background = view.getBackground();
-        if (!(background instanceof zo2)) {
-            return 0;
+        int i3 = sr4Var.O;
+        if (i3 == -1) {
+            i3 = nkc.t(sr4Var.N);
         }
-        Drawable drawable = ((zo2) background).a;
-        if (drawable instanceof ColorDrawable) {
-            return ((ColorDrawable) drawable).getColor();
+        if (i3 == 0) {
+            return s10.d;
         }
-        return 0;
-    }
-
-    @Override // ts2
-    public final Object e0(ao2 ao2Var) {
-        Set H = ao2Var.H(ib0.class);
-        a55 a55Var = a55.c;
-        if (a55Var == null) {
-            synchronized (a55.class) {
-                a55Var = a55.c;
-                if (a55Var == null) {
-                    a55Var = new a55((byte) 0);
-                    a55.c = a55Var;
+        try {
+            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+            if (i2 >= 33) {
+                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, x00Var.b());
+                if ((directPlaybackSupport & 1) == 0) {
+                    return s10.d;
                 }
+                r4 = (directPlaybackSupport & 3) == 3;
+                r10 r10Var = new r10();
+                r10Var.a = true;
+                r10Var.b = r4;
+                r10Var.c = booleanValue;
+                return r10Var.a();
             }
+            if (i2 < 31) {
+                if (!AudioManager.isOffloadedPlaybackSupported(build, x00Var.b())) {
+                    return s10.d;
+                }
+                r10 r10Var2 = new r10();
+                r10Var2.a = true;
+                r10Var2.c = booleanValue;
+                return r10Var2.a();
+            }
+            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, x00Var.b());
+            if (playbackOffloadSupport == 0) {
+                return s10.d;
+            }
+            r10 r10Var3 = new r10();
+            if (i2 > 32 && playbackOffloadSupport == 2) {
+                r4 = true;
+            }
+            r10Var3.a = true;
+            r10Var3.b = r4;
+            r10Var3.c = booleanValue;
+            return r10Var3.a();
+        } catch (IllegalArgumentException unused) {
+            return s10.d;
         }
-        return new wf3(H, a55Var);
-    }
-
-    @Override // ud6
-    public final void invoke(Object obj) {
-        pk pkVar = (pk) obj;
-        switch (this.a) {
-            case 0:
-                pkVar.getClass();
-                break;
-            case 1:
-                pkVar.getClass();
-                break;
-            case 2:
-                pkVar.getClass();
-                break;
-            case 3:
-                pkVar.getClass();
-                break;
-            case 4:
-                pkVar.getClass();
-                break;
-            case 5:
-                pkVar.getClass();
-                break;
-            case 6:
-                pkVar.getClass();
-                break;
-            case 7:
-                pkVar.getClass();
-                break;
-            case 8:
-                pkVar.getClass();
-                break;
-            case 9:
-                pkVar.getClass();
-                break;
-            case 10:
-                pkVar.getClass();
-                break;
-            default:
-                pkVar.getClass();
-                break;
-        }
-    }
-
-    @Override // vd
-    public final void m(de deVar, int i) {
-        switch (this.a) {
-            case 17:
-                xi7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
-                break;
-            default:
-                xi7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
-                break;
-        }
-    }
-
-    public /* synthetic */ mc3(byte b) {
-        this.a = b;
-    }
-
-    @Override // zt3
-    public final void release() {
     }
 }

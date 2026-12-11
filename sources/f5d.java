@@ -1,34 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class f5d extends View {
-    public int a;
-    public final /* synthetic */ WallpapersListActivity b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class f5d implements q6a {
+    public final uv9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f5d(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    public f5d(uv9 uv9Var, int i, long j, long j2) {
+        this.a = uv9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / uv9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.s);
-        if (this.a == nwb.x0(null, nwb.d6, false)) {
-            canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.w);
+    @Override // q6a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // q6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // q6a
+    public final p6a f(long j) {
+        uv9 uv9Var = this.a;
+        long j2 = this.d - 1;
+        long j3 = nkc.j((uv9Var.b * j) / (this.b * 1000000), 0L, j2);
+        int i = uv9Var.c;
+        long j4 = this.c;
+        long i2 = i(j3);
+        s6a s6aVar = new s6a(i2, (i * j3) + j4);
+        if (i2 >= j || j3 == j2) {
+            return new p6a(s6aVar, s6aVar);
         }
+        long j5 = j3 + 1;
+        return new p6a(s6aVar, new s6a(i(j5), (i * j5) + j4));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(50.0f), bm.M(62.0f));
+    @Override // q6a
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = j * this.b;
+        long j3 = this.a.b;
+        String str = nkc.a;
+        return nkc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
     }
 }

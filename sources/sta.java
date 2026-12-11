@@ -1,61 +1,27 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sta implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xta b;
+public final class sta {
+    public static final sta a;
+    public static final sta b;
+    public static final /* synthetic */ sta[] c;
 
-    public /* synthetic */ sta(xta xtaVar, byte b) {
-        this.a = b;
-        this.b = xtaVar;
+    static {
+        sta staVar = new sta("GLASS", 0);
+        a = staVar;
+        sta staVar2 = new sta("ACCENT", 1);
+        b = staVar2;
+        c = new sta[]{staVar, staVar2};
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xta xtaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!xtaVar.O && xtaVar.N) {
-                    xtaVar.x(true);
-                    break;
-                } else {
-                    d6 d6Var = xtaVar.k0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (xtaVar.s.length() != 0) {
-                    xtaVar.s.setText("");
-                } else if (xtaVar.K()) {
-                    while (xtaVar.K()) {
-                        xtaVar.W();
-                    }
-                } else if (xtaVar.P()) {
-                    xtaVar.u();
-                }
-                xtaVar.s.requestFocus();
-                bm.H3(xtaVar.s);
-                break;
-            default:
-                if (xtaVar.s.length() == 0) {
-                    if (!xtaVar.P()) {
-                        xtaVar.x(true);
-                        break;
-                    } else {
-                        xtaVar.u();
-                        break;
-                    }
-                } else {
-                    xtaVar.s.setText("");
-                    break;
-                }
-        }
+    public static sta valueOf(String str) {
+        return (sta) Enum.valueOf(sta.class, str);
+    }
+
+    public static sta[] values() {
+        return (sta[]) c.clone();
     }
 }

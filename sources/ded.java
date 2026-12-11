@@ -1,20 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ded implements im4 {
-    public static final ui0 b = new ui0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final ycd a;
+public final class ded extends c4 {
+    public static final Parcelable.Creator<ded> CREATOR = new s27((byte) 26);
+    public final List a;
 
-    public ded(Context context, ycd ycdVar, nk0 nk0Var, wdd wddVar, String str, String str2) {
-        context.getClass();
-        str.getClass();
-        str2.getClass();
-        this.a = ycdVar;
-        ynb ynbVar = new ynb();
-        af3 af3Var = lr3.a;
-        xme.c(ynbVar, wo6.a);
+    public ded(List list) {
+        list.getClass();
+        this.a = list;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = i7f.r(parcel, 20293);
+        i7f.h(parcel, 1, this.a);
+        i7f.s(parcel, r);
     }
 }

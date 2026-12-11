@@ -1,18 +1,112 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class s7d {
-    public final nv2 a;
-    public final u59 b;
-    public final RequestTimeDelegate c;
-    public int d;
+    public final rje a;
+    public short b;
 
-    public s7d(nv2 nv2Var, u59 u59Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = nv2Var;
-        this.b = u59Var;
-        this.c = requestTimeDelegate;
+    public s7d() {
+        rje rjeVar = new rje();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = rjeVar;
+    }
+
+    public final p7d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str == null) {
+            ih6.i("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ih6.i("The given timeout value is negative.");
+            return null;
+        }
+        URI create = URI.create(str);
+        if (create == null) {
+            ih6.i("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ih6.i("The given timeout value is negative.");
+            return null;
+        }
+        String scheme = create.getScheme();
+        String userInfo = create.getUserInfo();
+        SecureRandom secureRandom = xl7.a;
+        String host = create.getHost();
+        if (host == null) {
+            String rawAuthority = create.getRawAuthority();
+            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
+            if (host == null) {
+                String uri = create.toString();
+                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
+                    str2 = null;
+                    int port = create.getPort();
+                    String rawPath = create.getRawPath();
+                    String rawQuery = create.getRawQuery();
+                    if (scheme != null || scheme.length() == 0) {
+                        ih6.i("The scheme part is empty.");
+                        return null;
+                    }
+                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                        z = true;
+                    } else {
+                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                            ih6.i("Bad scheme: ".concat(scheme));
+                            return null;
+                        }
+                        z = false;
+                    }
+                    if (str2 == null || str2.length() == 0) {
+                        ih6.i("The host part is empty.");
+                        return null;
+                    }
+                    if (rawPath == null || rawPath.length() == 0) {
+                        str3 = "/";
+                    } else {
+                        if (!rawPath.startsWith("/")) {
+                            rawPath = "/".concat(rawPath);
+                        }
+                        str3 = rawPath;
+                    }
+                    int i = port >= 0 ? port : z ? 443 : 80;
+                    this.a.getClass();
+                    bwa bwaVar = new bwa(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ta(str2, i), s, null, null);
+                    bwaVar.d = 1;
+                    bwaVar.e = (short) 250;
+                    bwaVar.f = true;
+                    if (port >= 0) {
+                        str2 = str2 + ":" + port;
+                    }
+                    if (rawQuery != null) {
+                        str3 = ah4.y(str3, "?", rawQuery);
+                    }
+                    return new p7d(z, userInfo, str2, str3, bwaVar);
+                }
+                host = matcher.group(2);
+            }
+        }
+        str2 = host;
+        int port2 = create.getPort();
+        String rawPath2 = create.getRawPath();
+        String rawQuery2 = create.getRawQuery();
+        if (scheme != null) {
+        }
+        ih6.i("The scheme part is empty.");
+        return null;
     }
 }

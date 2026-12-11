@@ -2,16 +2,16 @@
 
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ln6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tm4 b;
+    public final /* synthetic */ w64 b;
     public final /* synthetic */ bn6 c;
 
-    public /* synthetic */ ln6(byte b, tm4 tm4Var, bn6 bn6Var) {
+    public /* synthetic */ ln6(byte b, w64 w64Var, bn6 bn6Var) {
         this.a = b;
-        this.b = tm4Var;
+        this.b = w64Var;
         this.c = bn6Var;
     }
 
@@ -19,15 +19,15 @@ public final /* synthetic */ class ln6 implements Runnable {
     public final void run() {
         byte b = this.a;
         bn6 bn6Var = this.c;
-        tm4 tm4Var = this.b;
+        w64 w64Var = this.b;
         switch (b) {
             case 0:
                 int i = bn6.G;
                 bn6Var.a();
-                bm.g3(new ln6((byte) 1, tm4Var, bn6Var), 150L);
+                am.g3(new ln6((byte) 1, w64Var, bn6Var), 150L);
                 break;
             default:
-                mn6 mn6Var = (mn6) tm4Var.b;
+                mn6 mn6Var = (mn6) w64Var.b;
                 mn6Var.h(null);
                 RadialProgressView radialProgressView = mn6Var.h0.O.d;
                 RadialProgressView radialProgressView2 = bn6Var.h.d;

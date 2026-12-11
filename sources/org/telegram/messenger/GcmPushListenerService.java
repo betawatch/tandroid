@@ -5,17 +5,17 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(zh9 zh9Var) {
+    public final void c(qh9 qh9Var) {
         long parseLong;
-        Bundle bundle = zh9Var.a;
+        Bundle bundle = qh9Var.a;
         String string = bundle.getString("from");
-        if (zh9Var.b == null) {
+        if (qh9Var.b == null) {
             ot otVar = new ot(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
@@ -26,9 +26,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
                     }
                 }
             }
-            zh9Var.b = otVar;
+            qh9Var.b = otVar;
         }
-        HashMap hashMap = new HashMap(zh9Var.b);
+        HashMap hashMap = new HashMap(qh9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -43,13 +43,13 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             parseLong = 0;
         }
         if (o21.a) {
-            mf4.b("FCM received data: " + hashMap + " from: " + string);
+            lf4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public final void d(String str) {
-        bm.f3(new xw2(str, (byte) 5));
+        am.f3(new vw2(str, (byte) 5));
     }
 }

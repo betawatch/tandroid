@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.View;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ku7 extends rj6 implements uu5 {
-    @Override // rj6
-    public final boolean i() {
-        return false;
+public final class ku7 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ ju7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ru7 c;
+
+    public ku7(ru7 ru7Var, ju7 ju7Var, int i) {
+        this.c = ru7Var;
+        this.a = ju7Var;
+        this.b = i;
     }
 
-    @Override // uu5
-    public final boolean isActive() {
-        return true;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
     }
 
-    @Override // rj6
-    public final String toString() {
-        return super.toString();
-    }
-
-    @Override // uu5
-    public final ku7 b() {
-        return this;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

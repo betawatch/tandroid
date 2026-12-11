@@ -1,31 +1,37 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gda implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qfa b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+    public final /* synthetic */ ifa b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public /* synthetic */ gda(qfa qfaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+    public /* synthetic */ gda(ifa ifaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = qfaVar;
-        this.c = tL_updateNewChannelMessage;
+        this.b = ifaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        qfa qfaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        ifa ifaVar = this.b;
         switch (b) {
             case 0:
-                qfaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ifaVar.getMessagesController().t3(arrayList, j);
+                break;
+            case 1:
+                ifaVar.getMessagesController().t3(arrayList, j);
                 break;
             default:
-                qfaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ifaVar.getMessagesController().t3(arrayList, j);
                 break;
         }
     }

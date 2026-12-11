@@ -1,88 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class v8f implements taf {
-    public final lre a;
-    public final idf b;
-    public final sye c;
-
-    public v8f(idf idfVar, sye syeVar, lre lreVar) {
-        this.b = idfVar;
-        syeVar.getClass();
-        this.c = syeVar;
-        this.a = lreVar;
-    }
-
-    @Override // taf
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        lu2.t(obj);
-        throw null;
-    }
-
-    @Override // taf
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((j1f) obj).zzb.e = false;
-        this.c.getClass();
-        lu2.t(obj);
-        throw null;
-    }
-
-    @Override // taf
-    public final void c(Object obj, zxe zxeVar) {
-        this.c.getClass();
-        lu2.t(obj);
-        throw null;
-    }
-
-    @Override // taf
-    public final void d(Object obj, byte[] bArr, int i, int i2, rod rodVar) {
-        j1f j1fVar = (j1f) obj;
-        if (j1fVar.zzb == mdf.f) {
-            j1fVar.zzb = mdf.b();
+public abstract class v8f {
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
+        boolean z;
+        int i = lpb.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // taf
-    public final void e(j1f j1fVar, j1f j1fVar2) {
-        bbf.h(this.b, j1fVar, j1fVar2);
-    }
-
-    @Override // taf
-    public final boolean f(j1f j1fVar, j1f j1fVar2) {
-        this.b.getClass();
-        return j1fVar.zzb.equals(j1fVar2.zzb);
-    }
-
-    @Override // taf
-    public final int g(j1f j1fVar) {
-        this.b.getClass();
-        return j1fVar.zzb.hashCode();
-    }
-
-    @Override // taf
-    public final Object zza() {
-        return ((f1f) ((j1f) this.a).d(5)).e();
-    }
-
-    @Override // taf
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        mdf mdfVar = ((j1f) obj).zzb;
-        int i = mdfVar.d;
-        if (i != -1) {
-            return i;
+        if (str2 == null) {
+            return j;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < mdfVar.a; i3++) {
-            int i4 = mdfVar.b[i3] >>> 3;
-            i2 += gxe.i(3, (nwe) mdfVar.c[i3]) + gxe.s(2, i4) + (gxe.t(8) << 1);
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (fx5.b(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
+                    }
+                }
+            } else {
+                z = false;
+            }
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
+                    }
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
+                    }
+                }
+            }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
         }
-        mdfVar.d = i2;
-        return i2;
+        l = null;
+        if (l != null) {
+        }
+    }
+
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

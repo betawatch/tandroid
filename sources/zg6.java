@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class zg6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kh6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ jh6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ y46 d;
 
-    public /* synthetic */ zg6(kh6 kh6Var, int i, byte b) {
+    public /* synthetic */ zg6(jh6 jh6Var, String str, y46 y46Var, byte b) {
         this.a = b;
-        this.b = kh6Var;
-        this.c = i;
+        this.b = jh6Var;
+        this.c = str;
+        this.d = y46Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        kh6 kh6Var = this.b;
+        byte b2 = 1;
+        y46 y46Var = this.d;
+        String str = this.c;
+        jh6 jh6Var = this.b;
         switch (b) {
             case 0:
-                kh6Var.P = false;
-                kh6Var.j(i);
-                break;
-            case 1:
-                kh6Var.P = false;
-                kh6Var.j(i);
-                break;
-            case 2:
-                kh6Var.Z0(i, null, true, null);
+                am.f3(new zg6(jh6Var, str, y46Var, b2));
                 break;
             default:
-                kh6Var.Z0(i, null, true, null);
+                li7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
+                y46Var.run();
+                jh6Var.Q = false;
                 break;
         }
     }

@@ -1,51 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ah9 extends c4 {
-    public static final Parcelable.Creator<ah9> CREATOR = new stf((byte) 10);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public int f;
-    public final String h;
+public final class ah9 {
+    public mh9 a;
+    public mh9 b;
+    public sd6 c;
+    public hb4[] d;
+    public boolean e;
+    public short f;
 
-    public ah9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.h = "fcm-25.1.3";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 1, this.a);
-        r7f.l(parcel, 2, this.b);
-        r7f.l(parcel, 3, this.c);
-        r7f.l(parcel, 4, this.d);
-        r7f.l(parcel, 5, this.e);
-        int i2 = this.f;
-        r7f.q(parcel, 6, 4);
-        parcel.writeInt(i2);
-        r7f.l(parcel, 7, this.h);
-        r7f.s(parcel, r);
-    }
-
-    public ah9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = i;
-        this.h = str6;
+    public final bq4 a() {
+        boolean z = false;
+        f5f.a("Must set register function", this.a != null);
+        f5f.a("Must set unregister function", this.b != null);
+        f5f.a("Must set holder", this.c != null);
+        qd6 qd6Var = this.c.b;
+        f5f.i(qd6Var, "Key must not be null");
+        return new bq4(new wfd(this, this.c, this.d, this.e, this.f), new sxa(this, qd6Var, z, (byte) 10), (byte) 20);
     }
 }

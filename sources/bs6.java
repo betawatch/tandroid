@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class bs6 extends pj2 {
-    public final long s;
+public interface bs6 {
+    public static final wff z = new wff((byte) 21);
 
-    public bs6(q93 q93Var, w93 w93Var, ur4 ur4Var, int i, Object obj, long j, long j2, long j3, String str) {
-        super(q93Var, w93Var, 1, ur4Var, i, obj, j, j2, str);
-        ur4Var.getClass();
-        this.s = j3;
-    }
+    long a();
 
-    public long b() {
-        long j = this.s;
-        if (j != -1) {
-            return j + 1;
-        }
-        return -1L;
-    }
+    long c();
 
-    public boolean d() {
-        throw null;
-    }
+    boolean next();
 }

@@ -2,18 +2,18 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class f7 extends ql2 {
     public final /* synthetic */ byte h;
     public final /* synthetic */ Object i;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(o44 o44Var) {
+    public f7(m44 m44Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = o44Var;
-        this.f = bm.M(7.0f);
+        this.i = m44Var;
+        this.f = am.M(7.0f);
     }
 
     @Override // ql2
@@ -24,15 +24,15 @@ public final class f7 extends ql2 {
             case 0:
                 return ((t7) obj).c.b.s0;
             case 1:
-                return nwb.w0(nwb.Bf, (iwb) obj);
+                return jwb.w0(jwb.Bf, (ewb) obj);
             case 2:
-                return nwb.w0(nwb.Bf, ((o44) obj).H.a2);
+                return jwb.w0(jwb.Bf, ((m44) obj).H.a2);
             case 3:
                 return ((q05) obj).q;
             case 4:
-                return nwb.w0(nwb.Q5, ((a4a) obj).e);
+                return jwb.w0(jwb.Q5, ((r3a) obj).e);
             default:
-                return nwb.w0(nwb.Bf, ((c8a) obj).G.a1);
+                return jwb.w0(jwb.Bf, ((v7a) obj).G.a1);
         }
     }
 
@@ -49,18 +49,18 @@ public final class f7 extends ql2 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(iwb iwbVar) {
+    public f7(ewb ewbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = iwbVar;
-        this.f = bm.M(7.0f);
+        this.i = ewbVar;
+        this.f = am.M(7.0f);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(c8a c8aVar) {
+    public f7(v7a v7aVar) {
         super(1.25f);
         this.h = (byte) 5;
-        this.i = c8aVar;
-        this.f = bm.M(7.0f);
+        this.i = v7aVar;
+        this.f = am.M(7.0f);
     }
 }

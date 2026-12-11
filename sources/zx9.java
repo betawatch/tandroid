@@ -1,22 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class zx9 extends VoIPService.ProxyVideoSink {
-    public final /* synthetic */ cy9 a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class zx9 implements fz9 {
+    public final ay9 a;
+    public final fz9 b;
 
-    public zx9(cy9 cy9Var) {
-        this.a = cy9Var;
+    public zx9(ay9 ay9Var, fz9 fz9Var) {
+        this.a = ay9Var;
+        this.b = fz9Var;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            bm.f3(new ku9(this, (byte) 3));
+    @Override // fz9
+    public final void a(int i, int i2) {
+        if (this.a.W != i || this.a.X != i2) {
+            this.a.W = i;
+            this.a.X = i2;
+            am.f3(new mw9(this, (byte) 4));
         }
+        this.b.a(i, i2);
+    }
+
+    @Override // fz9
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override // fz9
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

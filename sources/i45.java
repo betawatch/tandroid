@@ -3,7 +3,7 @@
 import android.graphics.RectF;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class i45 {
     public final ArrayList a = new ArrayList();
@@ -61,14 +61,14 @@ public final class i45 {
         if (i >= 0 && i < this.b) {
             return (RectF) this.a.get(i);
         }
-        jh6.g(this.b, op9.m(i, "index=", ", size="));
+        ih6.g(this.b, gp9.m(i, "index=", ", size="));
         return null;
     }
 
     public final void d(int i) {
         int i2;
         if (i < 0 || i >= (i2 = this.b)) {
-            jh6.g(this.b, op9.m(i, "index=", ", size="));
+            ih6.g(this.b, gp9.m(i, "index=", ", size="));
             return;
         }
         int i3 = i2 - 1;

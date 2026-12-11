@@ -1,39 +1,34 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xx8 implements Runnable {
+public final /* synthetic */ class xx8 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ zx8 b;
 
-    public /* synthetic */ xx8(TLRPC.User user, byte b) {
+    public /* synthetic */ xx8(zx8 zx8Var, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = zx8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        byte b2 = 1;
+        zx8 zx8Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.s7;
-                bm.g("@" + bkc.p(user));
-                break;
-            case 1:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
-                break;
-            case 2:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                zx8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new xx8(zx8Var, b2));
                 break;
             default:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
+                zx8Var.c.getMessagesController().a3(true);
                 break;
         }
     }

@@ -1,37 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class yw5 {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface yw5 {
+    Object a(ua3 ua3Var);
 
-    public yw5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    Object b(dz2 dz2Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yw5.class == obj.getClass()) {
-            yw5 yw5Var = (yw5) obj;
-            if (this.a == yw5Var.a && this.b == yw5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    Object c(dv4 dv4Var, dz2 dz2Var);
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
+    up4 d();
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return op9.l(sb, this.b, ")");
-    }
+    Object e(rv4 rv4Var, dz2 dz2Var);
 }

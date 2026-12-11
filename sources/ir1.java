@@ -1,23 +1,46 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ir1 extends pm1 {
-    public final /* synthetic */ kw1 y2;
+public final class ir1 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ec9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ sc9 n;
+    public final /* synthetic */ ca7 r;
+    public final /* synthetic */ hw1 s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ir1(kw1 kw1Var, iwb iwbVar, Activity activity) {
-        super(iwbVar, activity, false);
-        this.y2 = kw1Var;
+    public ir1(hw1 hw1Var, boolean z, boolean z2, int i, boolean z3, ec9 ec9Var, float f, float f2, sc9 sc9Var, ca7 ca7Var) {
+        this.s = hw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = ec9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = sc9Var;
+        this.r = ca7Var;
     }
 
-    @Override // pm1, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        kw1 kw1Var = this.y2;
-        i0(kw1Var.g1.getY() + y, kw1Var.m1.getBackgroundSizeY());
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a) {
+            return;
+        }
+        hw1 hw1Var = this.s;
+        if (hw1Var.kd != null) {
+            hw1Var.kd = null;
+            if (this.b) {
+                hw1Var.A6(new hr1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+            } else {
+                hw1Var.A6(new ek1(this, this.r, (byte) 21));
+            }
+            hw1Var.N5(true);
+        }
     }
 }

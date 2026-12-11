@@ -1,11 +1,6 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface h27 {
-    void a(MediaRouter.RouteInfo routeInfo, int i);
-
-    void b(MediaRouter.RouteInfo routeInfo, int i);
+public final class h27 extends j27 {
 }

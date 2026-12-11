@@ -9,7 +9,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Trace;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class InitializationProvider extends ContentProvider {
     @Override // android.content.ContentProvider
@@ -31,20 +31,20 @@ public class InitializationProvider extends ContentProvider {
     public final boolean onCreate() {
         Context context = getContext();
         if (context == null) {
-            throw new zr2("Context cannot be null");
+            throw new yr2("Context cannot be null");
         }
         if (context.getApplicationContext() == null) {
             return true;
         }
-        j37 S = j37.S(context);
-        Context context2 = (Context) S.d;
+        x27 P = x27.P(context);
+        Context context2 = (Context) P.d;
         try {
             try {
-                zaf.a("Startup");
-                S.C(context2.getPackageManager().getProviderInfo(new ComponentName(context2.getPackageName(), InitializationProvider.class.getName()), 128).metaData);
+                qaf.a("Startup");
+                P.C(context2.getPackageManager().getProviderInfo(new ComponentName(context2.getPackageName(), InitializationProvider.class.getName()), 128).metaData);
                 return true;
             } catch (PackageManager.NameNotFoundException e) {
-                throw new zr2(e);
+                throw new yr2(e);
             }
         } finally {
             Trace.endSection();

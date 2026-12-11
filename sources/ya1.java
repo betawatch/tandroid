@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ya1 implements VideoSink {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class ya1 implements VideoSink {
                 ((za1) this.b).b.d.onFrame(videoFrame);
                 if (z && !((za1) this.b).x) {
                     ((za1) this.b).x = true;
-                    bm.f3(((za1) this.b).y);
+                    am.f3(((za1) this.b).y);
                     break;
                 }
                 break;
@@ -35,9 +35,9 @@ public final class ya1 implements VideoSink {
                 ((og5) this.b).s = SystemClock.elapsedRealtime();
                 ((og5) this.b).w = videoFrame.getRotatedWidth();
                 ((og5) this.b).x = videoFrame.getRotatedHeight();
-                yuc yucVar = ((og5) this.b).c;
-                if (yucVar != null) {
-                    yucVar.d.onFrame(videoFrame);
+                puc pucVar = ((og5) this.b).c;
+                if (pucVar != null) {
+                    pucVar.d.onFrame(videoFrame);
                     break;
                 }
                 break;

@@ -1,18 +1,39 @@
 // default package
 
+import android.content.Context;
 import android.net.Uri;
-import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface q93 extends i93 {
-    void addTransferListener(hbc hbcVar);
+public final class q93 implements il0 {
+    public static final vnb d = s8f.a(new t50((byte) 1));
+    public final pm7 a;
+    public final w27 b;
+    public final int c;
 
-    void close();
+    public q93(pd pdVar) {
+        this.b = new w27((Context) pdVar.c, (byte) 19);
+        pm7 pm7Var = (pm7) d.get();
+        pm7Var.getClass();
+        this.a = pm7Var;
+        this.c = pdVar.b;
+    }
 
-    Map getResponseHeaders();
+    @Override // il0
+    public final pd6 F(uy6 uy6Var) {
+        byte[] bArr = uy6Var.k;
+        if (bArr != null) {
+            return O(bArr);
+        }
+        Uri uri = uy6Var.n;
+        if (uri == null) {
+            return null;
+        }
+        return this.a.a(new p93(this, uri, (byte) 1));
+    }
 
-    Uri getUri();
-
-    long open(w93 w93Var);
+    @Override // il0
+    public final pd6 O(byte[] bArr) {
+        return this.a.a(new p93(this, bArr, (byte) 0));
+    }
 }

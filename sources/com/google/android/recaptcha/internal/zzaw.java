@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzaw extends lob implements tv4 {
+final class zzaw extends hob implements rv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
     final /* synthetic */ zzba zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaw(zzhk zzhkVar, zzba zzbaVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzaw(zzhk zzhkVar, zzba zzbaVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzc = zzhkVar;
         this.zzd = zzbaVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzaw(this.zzc, this.zzd, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzaw(this.zzc, this.zzd, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaw) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzaw) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0040, code lost:
@@ -46,10 +46,10 @@ final class zzaw extends lob implements tv4 {
         zzbo zzboVar;
         String str;
         int i = this.zzb;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         try {
             if (i == 0) {
-                f7f.b(obj);
+                w6f.b(obj);
                 zzhkVar = this.zzc;
                 zzba zzbaVar = this.zzd;
                 zzboVar = zzbaVar.zza;
@@ -59,7 +59,7 @@ final class zzaw extends lob implements tv4 {
                 obj = new zzhg(new zzbb(zzboVar, str, null));
             } else {
                 if (i != 1) {
-                    f7f.b(obj);
+                    w6f.b(obj);
                     zzba zzbaVar2 = this.zzd;
                     zzyu zzf = zzyx.zzf();
                     zzyv zzf2 = zzyw.zzf();
@@ -68,7 +68,7 @@ final class zzaw extends lob implements tv4 {
                     return zzas.zzb(zzbaVar2, (zzyx) zzf.zzk());
                 }
                 zzhkVar = (zzhk) this.zza;
-                f7f.b(obj);
+                w6f.b(obj);
             }
             this.zza = null;
             this.zzb = 2;

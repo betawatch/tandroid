@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class e61 {
     public View a;
@@ -18,17 +18,17 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(x48 x48Var) {
+    public e61(l48 l48Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = x48Var;
+        this.a = l48Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return bh4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return ah4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {
@@ -52,12 +52,12 @@ public class e61 {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
             this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 24));
+            ofFloat.addUpdateListener(new g0(this, (byte) 23));
             this.g.addListener(new a8((byte) 9, (Object) this, z));
             boolean z2 = this.i;
             ValueAnimator valueAnimator2 = this.g;
             if (z2) {
-                valueAnimator2.setInterpolator(t63.f);
+                valueAnimator2.setInterpolator(r63.f);
                 this.g.setDuration((long) (this.b * 60.0f));
                 this.g.setStartDelay(0L);
             } else {

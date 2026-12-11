@@ -1,38 +1,65 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gv1 implements Runnable {
+public final /* synthetic */ class gv1 implements ukc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv1 b;
-    public final /* synthetic */ TLRPC.Chat c;
+    public final /* synthetic */ bkb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ vy0 d;
 
-    public /* synthetic */ gv1(uv1 uv1Var, TLRPC.Chat chat, byte b) {
+    public /* synthetic */ gv1(vy0 vy0Var, bkb bkbVar, View view, byte b) {
         this.a = b;
-        this.b = uv1Var;
-        this.c = chat;
+        this.d = vy0Var;
+        this.b = bkbVar;
+        this.c = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ukc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        uv1 uv1Var = this.b;
+        ujb ujbVar = null;
+        View view = this.c;
+        bkb bkbVar = this.b;
+        vy0 vy0Var = this.d;
         switch (b) {
             case 0:
-                m41.b0(uv1Var.a).Q(R.raw.contact_check, 36, kh6.a0(null, null, 2131742327, chat.title)).k(true);
-                break;
-            case 1:
-                uv1Var.l(chat);
-                break;
-            case 2:
-                uv1Var.a(chat);
+                lv1 lv1Var = (lv1) vy0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    am.f3(new ek1(lv1Var, l, (byte) 24));
+                    lv1Var.dismiss();
+                    bkbVar.Y(null);
+                } else {
+                    if ((view instanceof jma) && view.isAttachedToWindow()) {
+                        ujbVar = wjb.b((jma) view);
+                    }
+                    bkbVar.Y(ujbVar);
+                }
+                am.f3(runnable);
                 break;
             default:
-                uv1Var.a.Aa(chat);
+                d3b d3bVar = (d3b) vy0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    am.f3(new zpa(d3bVar, l2, (byte) 8));
+                    bkbVar.Y(null);
+                    e1b e1bVar = d3bVar.U2;
+                    if (e1bVar != null) {
+                        e1bVar.dismiss();
+                        d3bVar.U2 = null;
+                    }
+                } else {
+                    if ((view instanceof jma) && view.isAttachedToWindow()) {
+                        ujbVar = wjb.b((jma) view);
+                    }
+                    bkbVar.Y(ujbVar);
+                }
+                am.f3(runnable2);
                 break;
         }
     }

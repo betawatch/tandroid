@@ -1,302 +1,231 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wta extends FrameLayout {
-    public final qua[] a;
-    public qua b;
-    public qua c;
-    public CharSequence d;
-    public int e;
-    public Runnable f;
-    public byte h;
-    public final int[] n;
-    public boolean r;
-    public final /* synthetic */ xta s;
+public final class wta extends LinearLayout {
+    public final qta a;
+    public final boolean b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final tc6 e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wta(xta xtaVar, Context context) {
+    public wta(Context context, qta qtaVar, boolean z) {
         super(context);
-        this.s = xtaVar;
-        this.a = new qua[2];
-        this.n = new int[2];
-        setClipChildren(false);
+        this.c = new HashMap();
+        this.d = new ArrayList();
+        this.e = new tc6(new uta(this), r63.h, 380L);
+        this.f = true;
+        this.a = qtaVar;
+        this.b = z;
+        setOrientation(0);
+        setGravity(21);
     }
 
-    public final void a(int i) {
-        qua quaVar = this.a[i];
-        if (quaVar != null) {
-            this.n[i] = this.h;
-            quaVar.i(null);
-            quaVar.setLeftDrawable((Drawable) null);
-            quaVar.setDrawablePadding(bm.M(4.0f));
-            byte b = this.h;
-            xta xtaVar = this.s;
-            if (b == 1) {
-                Drawable mutate = getContext().getDrawable(R.drawable.ic_arrow_drop_down).mutate();
-                mutate.setColorFilter(new PorterDuffColorFilter(xtaVar.p0, PorterDuff.Mode.SRC_IN));
-                quaVar.i(new InsetDrawable(mutate, -bm.M(7.0f), 0, -bm.M(7.0f), 0));
-                quaVar.setRightDrawableTopPadding(-bm.M(1.0f));
-                quaVar.setDrawablePadding(bm.M(6.0f));
-                return;
+    public static int e(View view) {
+        int measuredWidth;
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        if (view.getMeasuredWidth() > 0 || (measuredWidth = layoutParams.width) <= 0) {
+            measuredWidth = view.getMeasuredWidth();
+        }
+        return measuredWidth + layoutParams.leftMargin + layoutParams.rightMargin;
+    }
+
+    public static boolean g(View view) {
+        if (view.getVisibility() != 8) {
+            return !(view instanceof xta) || ((xta) view).F0;
+        }
+        return false;
+    }
+
+    public final xta a(int i, int i2) {
+        return b(i, i2, null, null, am.M(48.0f), null);
+    }
+
+    public final xta b(int i, int i2, String str, Drawable drawable, int i3, String str2) {
+        LinearLayout.LayoutParams layoutParams;
+        Context context = getContext();
+        qta qtaVar = this.a;
+        boolean z = this.b;
+        xta xtaVar = new xta(context, this, z ? qtaVar.u0 : qtaVar.t0, z ? qtaVar.s0 : qtaVar.r0, str != null, qtaVar.a);
+        xtaVar.setTag(Integer.valueOf(i));
+        if (str != null) {
+            xtaVar.F.setText(str);
+            if (i3 == 0) {
+                i3 = -2;
             }
-            if (b == 2 || b == 3) {
-                Drawable mutate2 = getContext().getDrawable(this.h == 2 ? R.drawable.attach_arrow_right : R.drawable.attach_arrow_left).mutate();
-                mutate2.setColorFilter(new PorterDuffColorFilter(xtaVar.p0, PorterDuff.Mode.SRC_IN));
-                if (this.h == 2) {
-                    quaVar.i(mutate2);
-                    quaVar.setRightDrawableTopPadding(bm.M(1.0f));
-                } else {
-                    quaVar.setLeftDrawable(mutate2);
-                    quaVar.setLeftDrawableTopPadding(bm.M(1.0f));
-                }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int M = am.M(6.0f);
+            layoutParams.rightMargin = M;
+            layoutParams.leftMargin = M;
+        } else {
+            boolean z2 = drawable instanceof z99;
+            ca9 ca9Var = xtaVar.y;
+            if (z2) {
+                ca9Var.setAnimation((z99) drawable);
+            } else if (drawable != null) {
+                ca9Var.setImageDrawable(drawable);
+            } else if (i2 != 0) {
+                ca9Var.setImageResource(i2);
+            }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int i4 = -am.M(5.0f);
+            layoutParams.rightMargin = i4;
+            layoutParams.leftMargin = i4;
+        }
+        addView(xtaVar, -1, layoutParams);
+        xtaVar.setOnClickListener(new te((Object) this, (Object) xtaVar, i, (byte) 17));
+        if (str2 != null) {
+            xtaVar.setContentDescription(str2);
+        }
+        return xtaVar;
+    }
+
+    public final xta c(int i, int i2, int i3, String str) {
+        return b(i, i2, null, null, i3, str);
+    }
+
+    public final void d() {
+        int i;
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            } else {
+                ((vta) it.next()).b = false;
             }
         }
-    }
-
-    public final qua b() {
-        qua quaVar = new qua(getContext());
-        quaVar.setGravity(17);
-        quaVar.setTextSize(14);
-        quaVar.setTextColor(this.s.q0);
-        addView(quaVar, k1f.e(-2, -2, 51));
-        return quaVar;
-    }
-
-    public final void c(int i) {
-        qua[] quaVarArr = this.a;
-        if (quaVarArr[i] != null) {
-            return;
+        float width = getWidth() - getPaddingRight();
+        tc6 tc6Var = this.e;
+        float f = tc6Var.d.f.a;
+        float min = Math.min(1.0f, getPillWidth() / am.M(46.0f));
+        ArrayList arrayList = tc6Var.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            qc6 qc6Var = (qc6) obj;
+            vta vtaVar = (vta) qc6Var.a;
+            View view = vtaVar.a;
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+            RectF b = qc6Var.b();
+            vtaVar.b = true;
+            view.setTranslationX((((width - Math.max(f, b.right)) + b.left) + layoutParams.leftMargin) - view.getLeft());
+            vtaVar.c(qc6Var.c(), min);
         }
-        qua quaVar = new qua(getContext());
-        quaVar.setGravity(17);
-        quaVar.setTypeface(bm.o());
-        quaVar.setTextSize(17);
-        xta xtaVar = this.s;
-        quaVar.setTextColor(xtaVar.p0);
-        quaVar.setEmojiColor(xtaVar.p0);
-        quaVar.setDrawablePadding(bm.M(4.0f));
-        quaVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        quaVar.setRightDrawableTopPadding(-bm.M(1.0f));
-        quaVarArr[i] = quaVar;
-        if (this.h != 0) {
-            a(i);
-        }
-        addView(quaVar, 0, k1f.e(-2, -2, 51));
-    }
-
-    public final void d(CharSequence charSequence) {
-        this.d = charSequence;
-        qua quaVar = this.c;
-        if (quaVar != null) {
-            quaVar.animate().cancel();
-            this.c.setVisibility(8);
-        }
-        qua quaVar2 = this.b;
-        if (quaVar2 == null) {
-            if (TextUtils.isEmpty(charSequence)) {
-                return;
-            }
-            quaVar2 = b();
-            this.b = quaVar2;
-        }
-        quaVar2.animate().cancel();
-        this.b.setAlpha(1.0f);
-        this.b.setTranslationY(0.0f);
-        this.b.k(charSequence);
-        this.b.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
-        requestLayout();
-    }
-
-    public final void e(CharSequence charSequence, boolean z, long j, t63 t63Var) {
-        c(0);
-        byte b = 1;
-        c(1);
-        qua[] quaVarArr = this.a;
-        qua quaVar = quaVarArr[0];
-        qua quaVar2 = quaVarArr[1];
-        quaVarArr[0] = quaVar2;
-        quaVarArr[1] = quaVar;
-        int[] iArr = this.n;
-        int i = iArr[0];
-        iArr[0] = iArr[1];
-        iArr[1] = i;
-        quaVar2.animate().cancel();
-        quaVar2.k(charSequence);
-        quaVar2.setVisibility(0);
-        quaVar2.setAlpha(0.0f);
-        int M = bm.M(16.0f);
-        if (!z) {
-            M = -M;
-        }
-        quaVar2.setTranslationY(M);
-        quaVar2.animate().alpha(1.0f).translationY(0.0f).setDuration(j).setInterpolator(t63Var).start();
-        quaVar.animate().cancel();
-        quaVar.animate().alpha(0.0f).translationY(z ? -bm.M(16.0f) : bm.M(16.0f)).setDuration(j).setInterpolator(t63Var).withEndAction(new vta(quaVar, b)).start();
-        requestLayout();
     }
 
     public final void f() {
-        xta xtaVar;
-        int i = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof t7) {
+                ((t7) childAt).p();
+            }
+        }
+    }
+
+    public float getPillWidth() {
+        sc6 sc6Var = this.e.d;
+        return (am.M(8.0f) * sc6Var.c.a) + sc6Var.f.a;
+    }
+
+    public float getTargetPillWidth() {
+        int childCount = getChildCount();
+        float f = 0.0f;
+        for (int i = 0; i < childCount; i++) {
+            if (g(getChildAt(i))) {
+                f += e(r4);
+            }
+        }
+        if (f > 0.0f) {
+            return f + am.M(8.0f);
+        }
+        return 0.0f;
+    }
+
+    public final void h() {
+        int i;
+        qta qtaVar = this.a;
+        boolean z = this.b;
+        int i2 = z ? qtaVar.s0 : qtaVar.r0;
+        int i3 = z ? qtaVar.u0 : qtaVar.t0;
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof t7) {
+                t7 t7Var = (t7) childAt;
+                TextView textView = t7Var.F;
+                t7Var.setIconColor(i2);
+                if (textView != null) {
+                    textView.setTextColor(i2);
+                    i = 5;
+                } else {
+                    i = 1;
+                }
+                t7Var.setBackground(jwb.f0(i3, i, -1));
+            }
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        HashMap hashMap;
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int childCount = getChildCount();
+        int i5 = 0;
         while (true) {
-            qua[] quaVarArr = this.a;
-            int length = quaVarArr.length;
-            xtaVar = this.s;
-            if (i >= length) {
+            hashMap = this.c;
+            if (i5 >= childCount) {
                 break;
             }
-            qua quaVar = quaVarArr[i];
-            if (quaVar != null) {
-                quaVar.setTextColor(xtaVar.p0);
-                quaVar.setEmojiColor(xtaVar.p0);
-                int i2 = this.n[i];
-                if (i2 != 0) {
-                    Drawable leftDrawable = i2 == 3 ? quaVar.getLeftDrawable() : quaVar.getRightDrawable();
-                    if (leftDrawable != null) {
-                        leftDrawable.setColorFilter(new PorterDuffColorFilter(xtaVar.p0, PorterDuff.Mode.SRC_IN));
-                    }
+            View childAt = getChildAt(i5);
+            vta vtaVar = (vta) hashMap.get(childAt);
+            if (vtaVar != null && g(childAt)) {
+                arrayList.add(vtaVar);
+            }
+            i5++;
+        }
+        this.e.m(arrayList, !this.f && isLaidOut());
+        this.f = false;
+        d();
+        int childCount2 = getChildCount();
+        for (int i6 = 0; i6 < childCount2; i6++) {
+            View childAt2 = getChildAt(i6);
+            vta vtaVar2 = (vta) hashMap.get(childAt2);
+            if (vtaVar2 != null && !vtaVar2.b && childAt2.getVisibility() != 8 && !g(childAt2)) {
+                if (childAt2 instanceof xta) {
+                    ((xta) childAt2).X();
+                } else {
+                    childAt2.setVisibility(8);
                 }
             }
-            i++;
         }
-        qua quaVar2 = this.b;
-        if (quaVar2 != null) {
-            quaVar2.setTextColor(xtaVar.q0);
-        }
-        qua quaVar3 = this.c;
-        if (quaVar3 != null) {
-            quaVar3.setTextColor(xtaVar.q0);
-        }
+        this.a.invalidate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        qua quaVar = this.b;
-        boolean z2 = (quaVar == null || quaVar.getVisibility() == 8) ? false : true;
-        qua[] quaVarArr = this.a;
-        for (qua quaVar2 : quaVarArr) {
-            if (quaVar2 != null && quaVar2.getVisibility() != 8) {
-                int M = z2 ? bm.M(5.0f) + (((i6 / 2) - quaVar2.getTextHeight()) / 2) : (i6 - quaVar2.getTextHeight()) / 2;
-                int measuredWidth = (i5 - quaVar2.getMeasuredWidth()) / 2;
-                int paddingTop = M - quaVar2.getPaddingTop();
-                quaVar2.layout(measuredWidth, paddingTop, quaVar2.getMeasuredWidth() + measuredWidth, quaVar2.getMeasuredHeight() + paddingTop);
-            }
-        }
-        if (z2) {
-            qua[] quaVarArr2 = {this.b, this.c};
-            for (int i7 = 0; i7 < 2; i7++) {
-                qua quaVar3 = quaVarArr2[i7];
-                if (quaVar3 != null && quaVar3.getVisibility() != 8) {
-                    int i8 = i6 / 2;
-                    int textHeight = (((i8 - quaVar3.getTextHeight()) / 2) + i8) - bm.M(2.0f);
-                    int measuredWidth2 = (i5 - quaVar3.getMeasuredWidth()) / 2;
-                    quaVar3.layout(measuredWidth2, textHeight, quaVar3.getMeasuredWidth() + measuredWidth2, quaVar3.getTextHeight() + textHeight);
-                }
-            }
-        }
-        int childCount = getChildCount();
-        for (int i9 = 0; i9 < childCount; i9++) {
-            View childAt = getChildAt(i9);
-            if (childAt != quaVarArr[0] && childAt != quaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int i10 = layoutParams.leftMargin;
-                int measuredHeight = (((i6 - childAt.getMeasuredHeight()) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
-                childAt.layout(i10, measuredHeight, childAt.getMeasuredWidth() + i10, childAt.getMeasuredHeight() + measuredHeight);
-            }
-        }
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.c.put(view, new vta(view));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int max = Math.max(0, size - (this.e << 1));
-        qua[] quaVarArr = this.a;
-        for (qua quaVar : quaVarArr) {
-            if (quaVar != null && quaVar.getVisibility() != 8) {
-                quaVar.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(quaVar.getPaddingBottom() + quaVar.getPaddingTop() + bm.M(24.0f), TLObject.FLAG_31));
-            }
-        }
-        qua quaVar2 = this.b;
-        if (quaVar2 != null && quaVar2.getVisibility() != 8) {
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_31));
-        }
-        qua quaVar3 = this.c;
-        if (quaVar3 != null && quaVar3.getVisibility() != 8) {
-            this.c.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_31));
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != quaVarArr[0] && childAt != quaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                measureChildWithMargins(childAt, i, 0, i2, 0);
-            }
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0064  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float titlePillLeft;
-        boolean z;
-        int actionMasked;
-        float titlePillRight;
-        qua quaVar = this.a[0];
-        if (this.f == null || quaVar == null || quaVar.getVisibility() != 0) {
-            this.r = false;
-            return false;
-        }
-        float x = getX() + motionEvent.getX();
-        float y = motionEvent.getY();
-        xta xtaVar = this.s;
-        titlePillLeft = xtaVar.getTitlePillLeft();
-        if (x >= titlePillLeft) {
-            titlePillRight = xtaVar.getTitlePillRight();
-            if (x <= titlePillRight && y >= 0.0f && y <= getHeight()) {
-                z = true;
-                actionMasked = motionEvent.getActionMasked();
-                if (actionMasked != 0) {
-                    this.r = z;
-                    return z;
-                }
-                if (actionMasked != 1) {
-                    if (actionMasked != 3) {
-                        return this.r;
-                    }
-                    this.r = false;
-                    return true;
-                }
-                if (this.r && z) {
-                    playSoundEffect(0);
-                    this.f.run();
-                }
-                this.r = false;
-                return true;
-            }
-        }
-        z = false;
-        actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-        }
+    @Override // android.view.ViewGroup
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.c.remove(view);
     }
 }

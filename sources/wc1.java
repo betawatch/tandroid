@@ -9,20 +9,20 @@ import android.view.KeyEvent;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wc1 extends u77 {
+public final class wc1 extends i77 {
     public final /* synthetic */ byte W;
     public final /* synthetic */ KeyEvent.Callback a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wc1(KeyEvent.Callback callback, Context context, long j, e eVar, iwb iwbVar, byte b) {
-        super(context, j, 0L, eVar, iwbVar);
+    public /* synthetic */ wc1(KeyEvent.Callback callback, Context context, long j, e eVar, ewb ewbVar, byte b) {
+        super(context, j, 0L, eVar, ewbVar);
         this.W = b;
         this.a0 = callback;
     }
 
-    @Override // u77
+    @Override // i77
     public final void f(Canvas canvas, Rect rect, float f) {
         switch (this.W) {
             case 0:
@@ -31,9 +31,9 @@ public final class wc1 extends u77 {
                 RectF rectF = ad1Var.z0;
                 rectF.set(rect);
                 boolean g = ad1Var.g();
-                fn0 fn0Var = ad1Var.U;
+                gn0 gn0Var = ad1Var.U;
                 if (!g) {
-                    Paint c = fn0Var.c(1.0f);
+                    Paint c = gn0Var.c(1.0f);
                     if (c != null) {
                         canvas.drawRoundRect(rectF, f, f, c);
                         paint.setAlpha(80);
@@ -45,7 +45,7 @@ public final class wc1 extends u77 {
                         break;
                     }
                 } else {
-                    ad1Var.h(fn0Var, canvas, ad1Var.z0, f, false, -ad1Var.N.getX(), -ad1Var.N.getY(), false);
+                    ad1Var.h(gn0Var, canvas, ad1Var.z0, f, false, -ad1Var.N.getX(), -ad1Var.N.getY(), false);
                     break;
                 }
             default:
@@ -54,7 +54,7 @@ public final class wc1 extends u77 {
         }
     }
 
-    @Override // u77
+    @Override // i77
     public final boolean h() {
         switch (this.W) {
             case 0:
@@ -64,11 +64,11 @@ public final class wc1 extends u77 {
         }
     }
 
-    @Override // u77
+    @Override // i77
     public final void i() {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f32) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     break;
@@ -77,11 +77,11 @@ public final class wc1 extends u77 {
         }
     }
 
-    @Override // u77
+    @Override // i77
     public final void n(boolean z) {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f32) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     break;

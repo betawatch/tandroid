@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class te5 extends Drawable {
     public final Paint a;
@@ -25,19 +25,19 @@ public final class te5 extends Drawable {
         this.d = 1.0f;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.5f));
+        paint.setStrokeWidth(am.M(1.5f));
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         float centerX = getBounds().centerX();
         float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, bm.M(10.0f), this.a);
+        canvas.drawCircle(centerX, centerY, am.M(10.0f), this.a);
         int i = this.f ? -1147527 : -1;
         Paint paint = this.b;
         paint.setColor(i);
         paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, bm.M(5.0f), paint);
+        canvas.drawCircle(centerX, centerY, am.M(5.0f), paint);
         if (this.f) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             long j = elapsedRealtime - this.c;
@@ -67,12 +67,12 @@ public final class te5 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

@@ -1,125 +1,73 @@
 // default package
 
-import j$.util.Objects;
-import java.io.EOFException;
-import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gn5 implements jac {
-    public static final ur4 f;
-    public static final ur4 g;
-    public final jac a;
-    public final ur4 b;
-    public ur4 c;
-    public byte[] d;
-    public int e;
+public final class gn5 extends m0a {
+    public final Map K;
+    public qt3 L;
 
-    static {
-        tr4 tr4Var = new tr4();
-        tr4Var.s = gm7.n("application/id3");
-        f = new ur4(tr4Var);
-        tr4 tr4Var2 = new tr4();
-        tr4Var2.s = gm7.n("application/x-emsg");
-        g = new ur4(tr4Var2);
+    public gn5(x27 x27Var, yt3 yt3Var, vt3 vt3Var, Map map) {
+        super(x27Var, yt3Var, vt3Var);
+        this.K = map;
     }
 
-    public gn5(jac jacVar, int i) {
-        this.a = jacVar;
-        if (i == 1) {
-            this.b = f;
-        } else {
-            if (i != 3) {
-                jh6.j(op9.k(i, "Unknown metadataType: "));
-                throw null;
+    @Override // m0a
+    public final sr4 q(sr4 sr4Var) {
+        qt3 qt3Var;
+        qt3 qt3Var2 = this.L;
+        if (qt3Var2 == null) {
+            qt3Var2 = sr4Var.x;
+        }
+        if (qt3Var2 != null && (qt3Var = (qt3) this.K.get(qt3Var2.c)) != null) {
+            qt3Var2 = qt3Var;
+        }
+        kl7 kl7Var = sr4Var.m;
+        kl7 kl7Var2 = null;
+        if (kl7Var != null) {
+            il7[] il7VarArr = kl7Var.a;
+            int length = il7VarArr.length;
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    i2 = -1;
+                    break;
+                }
+                il7 il7Var = il7VarArr[i2];
+                if ((il7Var instanceof su8) && "com.apple.streaming.transportStreamTimestamp".equals(((su8) il7Var).b)) {
+                    break;
+                }
+                i2++;
             }
-            this.b = g;
-        }
-        this.d = new byte[0];
-        this.e = 0;
-    }
-
-    @Override // jac
-    public final void a(long j, int i, int i2, int i3, iac iacVar) {
-        this.c.getClass();
-        int i4 = this.e - i3;
-        z58 z58Var = new z58(Arrays.copyOfRange(this.d, i4 - i2, i4));
-        byte[] bArr = this.d;
-        System.arraycopy(bArr, i4, bArr, 0, i3);
-        this.e = i3;
-        String str = this.c.t;
-        ur4 ur4Var = this.b;
-        String str2 = ur4Var.t;
-        String str3 = ur4Var.t;
-        if (!Objects.equals(str, str2)) {
-            if (!"application/x-emsg".equals(this.c.t)) {
-                ood.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
-                return;
+            if (i2 != -1) {
+                if (length != 1) {
+                    il7[] il7VarArr2 = new il7[length - 1];
+                    while (i < length) {
+                        if (i != i2) {
+                            il7VarArr2[i < i2 ? i : i - 1] = il7VarArr[i];
+                        }
+                        i++;
+                    }
+                    kl7Var2 = new kl7(il7VarArr2);
+                }
             }
-            o74 c = ps.c(z58Var);
-            ur4 a = c.a();
-            if (a == null || !Objects.equals(str3, a.t)) {
-                ood.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
-                return;
+            if (qt3Var2 == sr4Var.x || kl7Var != sr4Var.m) {
+                rr4 a = sr4Var.a();
+                a.w = qt3Var2;
+                a.l = kl7Var;
+                sr4Var = new sr4(a);
             }
-            byte[] c2 = c.c();
-            c2.getClass();
-            z58Var = new z58(c2);
+            return super.q(sr4Var);
         }
-        int a2 = z58Var.a();
-        jac jacVar = this.a;
-        jacVar.e(a2, z58Var);
-        jacVar.a(j, i, a2, 0, iacVar);
-    }
-
-    @Override // jac
-    public final void b(z58 z58Var, int i, int i2) {
-        int i3 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i3) {
-            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
-            this.d = bArr;
+        kl7Var = kl7Var2;
+        if (qt3Var2 == sr4Var.x) {
         }
-        z58Var.k(this.e, i, bArr);
-        this.e += i;
-    }
-
-    @Override // jac
-    public final int c(i93 i93Var, int i, boolean z) {
-        int i2 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i2) {
-            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
-            this.d = bArr;
-        }
-        int read = i93Var.read(bArr, this.e, i);
-        if (read != -1) {
-            this.e += read;
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // jac
-    public final /* synthetic */ void e(int i, z58 z58Var) {
-        kwb.b(this, z58Var, i);
-    }
-
-    @Override // jac
-    public final int f(i93 i93Var, int i, boolean z) {
-        return c(i93Var, i, z);
-    }
-
-    @Override // jac
-    public final void g(ur4 ur4Var) {
-        this.c = ur4Var;
-        this.a.g(this.b);
-    }
-
-    @Override // jac
-    public final void d(long j) {
+        rr4 a2 = sr4Var.a();
+        a2.w = qt3Var2;
+        a2.l = kl7Var;
+        sr4Var = new sr4(a2);
+        return super.q(sr4Var);
     }
 }

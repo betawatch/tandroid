@@ -1,12 +1,15 @@
 // default package
 
-import android.content.Context;
-import java.io.File;
+import java.util.Date;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class vqe {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
+    }
+
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

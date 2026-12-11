@@ -1,17 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class drd {
-    public static final Object a = new Object();
+import java.util.Collection;
+import java.util.Set;
 
-    public static final Object a(uwa uwaVar, int i) {
-        Object obj;
-        uwaVar.getClass();
-        int a2 = at3.a(uwaVar.c, i, uwaVar.a);
-        if (a2 < 0 || (obj = uwaVar.b[a2]) == a) {
-            return null;
-        }
-        return obj;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface drd extends Collection {
+    Set zza();
 }

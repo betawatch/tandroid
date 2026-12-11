@@ -1,19 +1,39 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-@Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes.dex */
-public @interface pb3 {
-    String c() default "";
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pb3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    String f() default "";
+    public /* synthetic */ pb3(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
 
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    uma.v(i2);
+                    break;
+                } else {
+                    uma.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    uma.v(i3);
+                    break;
+                } else {
+                    uma.v(-1);
+                    break;
+                }
+        }
+    }
 }

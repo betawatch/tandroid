@@ -1,62 +1,87 @@
 // default package
 
-import android.graphics.Point;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x95 implements xkc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ l61 b;
+    public final /* synthetic */ l61 c;
+    public final /* synthetic */ hq7 d;
+    public final /* synthetic */ ewb e;
+    public final /* synthetic */ ha5 f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x95 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ x95(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ x95(l61 l61Var, l61 l61Var2, la5 la5Var, ha5 ha5Var, hq7 hq7Var, ewb ewbVar, qi4 qi4Var) {
+        this.b = l61Var;
+        this.c = l61Var2;
+        this.g = la5Var;
+        this.f = ha5Var;
+        this.d = hq7Var;
+        this.e = ewbVar;
+        this.h = qi4Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
+    @Override // xkc
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        boolean z = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
         switch (b) {
             case 0:
-                ((ii4) obj).run();
-                break;
-            case 1:
-                ((h36) obj).d();
-                break;
-            case 2:
-                String str = LaunchActivity.C1;
-                int measuredHeight = ((View) obj).getMeasuredHeight();
-                StringBuilder m = op9.m(measuredHeight, "height = ", " displayHeight = ");
-                Point point = bm.q;
-                k10.q(point.y, m);
-                int i = (measuredHeight - bm.n) - bm.m;
-                if (i > bm.M(100.0f) && i < point.y && bm.M(100.0f) + i > point.y) {
-                    point.y = i;
-                    if (o21.a) {
-                        k10.q(point.y, new StringBuilder("fix display size y to "));
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                dzb dzbVar = (dzb) obj;
-                dzbVar.R = SystemClock.elapsedRealtime() + 1500;
-                dzbVar.m0.invalidate();
+                la5 la5Var = (la5) obj3;
+                qi4 qi4Var = (qi4) obj2;
+                Boolean bool = (Boolean) obj;
+                l61 l61Var = this.b;
+                l61Var.setEnabled(false);
+                l61 l61Var2 = this.c;
+                l61Var2.setEnabled(false);
+                (bool.booleanValue() ? l61Var2 : l61Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                hq7 hq7Var = this.d;
+                ewb ewbVar = this.e;
+                ha5 ha5Var = this.f;
+                la5Var.e(ha5Var, booleanValue, new z95(l61Var, l61Var2, hq7Var, ewbVar, qi4Var, ha5Var));
                 break;
             default:
-                d4d d4dVar = (d4d) obj;
-                PopupWindow popupWindow = d4dVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    d4dVar.c();
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                l61 l61Var3 = this.b;
+                l61Var3.setLoading(false);
+                l61 l61Var4 = this.c;
+                l61Var4.setLoading(false);
+                hq7 hq7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        m41.d0(str, hq7Var2.E, this.e);
+                        ha5 ha5Var2 = this.f;
+                        l61Var3.setEnabled(!ha5Var2.n && zArr2[0]);
+                        if (!ha5Var2.n && !ha5Var2.o) {
+                            z = true;
+                        }
+                        l61Var4.setEnabled(z);
+                        break;
+                    } else {
+                        m41.c0(str);
+                        break;
+                    }
+                } else {
+                    hq7Var2.dismiss();
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ x95(l61 l61Var, l61 l61Var2, hq7 hq7Var, boolean[] zArr, ewb ewbVar, ha5 ha5Var, boolean[] zArr2) {
+        this.b = l61Var;
+        this.c = l61Var2;
+        this.d = hq7Var;
+        this.g = zArr;
+        this.e = ewbVar;
+        this.f = ha5Var;
+        this.h = zArr2;
     }
 }

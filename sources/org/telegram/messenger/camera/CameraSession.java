@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.messenger.voip.CallAudioDevice;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class CameraSession {
     public static final int ORIENTATION_HYSTERESIS = 5;
@@ -89,7 +89,7 @@ public class CameraSession {
             if (rotation == 1) {
                 i = 90;
             } else if (rotation == 2) {
-                i = dv7.J2;
+                i = ru7.J2;
             } else if (rotation == 3) {
                 i = 270;
             }
@@ -154,7 +154,7 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     parameters = null;
                 }
                 updateCameraInfo();
@@ -212,7 +212,7 @@ public class CameraSession {
                 }
             }
         } catch (Throwable th) {
-            mf4.g(th, true);
+            lf4.g(th, true);
         }
     }
 
@@ -234,7 +234,7 @@ public class CameraSession {
             mediaRecorder.setProfile(CamcorderProfile.get(this.cameraInfo.cameraId, high));
         } else {
             if (!hasProfile2) {
-                bqb.d("cannot find valid CamcorderProfile");
+                xpb.d("cannot find valid CamcorderProfile");
                 return;
             }
             mediaRecorder.setProfile(CamcorderProfile.get(this.cameraInfo.cameraId, 0));
@@ -252,18 +252,18 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     parameters = null;
                 }
                 updateCameraInfo();
                 updateRotation();
                 if (parameters != null) {
                     if (z && o21.a) {
-                        mf4.b("set preview size = " + this.previewSize.getWidth() + " " + this.previewSize.getHeight());
+                        lf4.b("set preview size = " + this.previewSize.getWidth() + " " + this.previewSize.getHeight());
                     }
                     parameters.setPreviewSize(this.previewSize.getWidth(), this.previewSize.getHeight());
                     if (z && o21.a) {
-                        mf4.b("set picture size = " + this.pictureSize.getWidth() + " " + this.pictureSize.getHeight());
+                        lf4.b("set picture size = " + this.pictureSize.getWidth() + " " + this.pictureSize.getHeight());
                     }
                     parameters.setPictureSize(this.pictureSize.getWidth(), this.pictureSize.getHeight());
                     parameters.setPictureFormat(this.pictureFormat);
@@ -308,7 +308,7 @@ public class CameraSession {
             }
             return true;
         } catch (Throwable th) {
-            mf4.g(th, true);
+            lf4.g(th, true);
             return false;
         }
     }
@@ -332,7 +332,7 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     parameters = null;
                 }
                 if (parameters != null) {
@@ -349,12 +349,12 @@ public class CameraSession {
                         camera.setParameters(parameters);
                         camera.autoFocus(this.autoFocusCallback);
                     } catch (Exception e2) {
-                        mf4.g(e2, true);
+                        lf4.g(e2, true);
                     }
                 }
             }
         } catch (Exception e3) {
-            mf4.g(e3, true);
+            lf4.g(e3, true);
         }
     }
 
@@ -463,7 +463,7 @@ public class CameraSession {
                 configurePhotoCamera();
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
@@ -507,9 +507,9 @@ public class CameraSession {
                         if (i4 == 1) {
                             i = 90;
                         } else if (i4 == 2) {
-                            i = dv7.J2;
+                            i = ru7.J2;
                         } else if (i4 == 3) {
-                            i = dv7.s4;
+                            i = ru7.s4;
                         }
                         Camera.CameraInfo cameraInfo = this.info;
                         i2 = cameraInfo.orientation;
@@ -541,7 +541,7 @@ public class CameraSession {
                     this.diffOrientation = i5 + 360;
                 }
             } catch (Throwable th) {
-                mf4.g(th, true);
+                lf4.g(th, true);
             }
         }
     }
@@ -555,7 +555,7 @@ public class CameraSession {
             updateCameraInfo();
             return getDisplayOrientation(this.info, true);
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
             return 0;
         }
     }

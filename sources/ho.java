@@ -23,7 +23,7 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class ho extends Drawable {
     public static final LinearInterpolator d0 = new LinearInterpolator();
@@ -36,7 +36,7 @@ public class ho extends Drawable {
     public boolean G;
     public boolean H;
     public boolean I;
-    public c1 J;
+    public yn J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -79,7 +79,7 @@ public class ho extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public t63 x;
+    public r63 x;
     public float y;
     public float z;
 
@@ -92,11 +92,11 @@ public class ho extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = t63.h;
+        this.x = r63.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
-        this.C = dv7.d4;
+        this.C = ru7.d4;
         this.D = new Rect();
         this.T = true;
         this.U = true;
@@ -161,7 +161,7 @@ public class ho extends Drawable {
                 eo eoVar = eoVarArr[i];
                 ho hoVar = eoVar.i;
                 if (hoVar.getCallback() instanceof View) {
-                    bn.release((View) hoVar.getCallback(), eoVar.a);
+                    an.release((View) hoVar.getCallback(), eoVar.a);
                 }
                 i++;
             }
@@ -170,7 +170,7 @@ public class ho extends Drawable {
     }
 
     public final float c() {
-        return (this.h == null || this.n == null) ? this.d : bm.U1(this.j, this.d, this.r);
+        return (this.h == null || this.n == null) ? this.d : am.U1(this.j, this.d, this.r);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:56:0x00ab, code lost:
@@ -210,9 +210,9 @@ public class ho extends Drawable {
             if (i != 0) {
                 f3 = f4 - f3;
             }
-            float s = bm.s(this.q, f5 + f3, max, textSize);
-            t63 t63Var = this.x;
-            return t63Var == null ? s : t63Var.getInterpolation(s);
+            float s = am.s(this.q, f5 + f3, max, textSize);
+            r63 r63Var = this.x;
+            return r63Var == null ? s : r63Var.getInterpolation(s);
         }
         eo[] eoVarArr = this.h;
         float f6 = Float.MAX_VALUE;
@@ -242,9 +242,9 @@ public class ho extends Drawable {
         if (f2 <= f6) {
             return this.r;
         }
-        float s2 = bm.s(this.q, Math.max(0.0f, eoVar.c - f6), f2 - f6, textSize);
-        t63 t63Var2 = this.x;
-        return t63Var2 == null ? s2 : t63Var2.getInterpolation(s2);
+        float s2 = am.s(this.q, Math.max(0.0f, eoVar.c - f6), f2 - f6, textSize);
+        r63 r63Var2 = this.x;
+        return r63Var2 == null ? s2 : r63Var2.getInterpolation(s2);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:42:0x0100, code lost:
@@ -272,10 +272,10 @@ public class ho extends Drawable {
         boolean z = this.P;
         Rect rect = this.D;
         if (z) {
-            RectF rectF = bm.P;
+            RectF rectF = am.P;
             rectF.set(rect);
             rectF.right -= this.O;
-            canvas.saveLayerAlpha(rectF, dv7.d4, 31);
+            canvas.saveLayerAlpha(rectF, ru7.d4, 31);
         }
         canvas.save();
         canvas.translate(rect.left, rect.top);
@@ -286,9 +286,9 @@ public class ho extends Drawable {
         if (this.h != null && this.n != null) {
             float f11 = this.r;
             if (f11 != 1.0f) {
-                float U1 = bm.U1(this.j, this.d, f11);
-                float U12 = bm.U1(this.k, this.e, this.r);
-                float U13 = bm.U1(this.l, this.f, this.r);
+                float U1 = am.U1(this.j, this.d, f11);
+                float U12 = am.U1(this.k, this.e, this.r);
+                float U13 = am.U1(this.l, this.f, this.r);
                 if (this.U) {
                     canvas.translate(0.0f, (height - U12) / 2.0f);
                 }
@@ -318,7 +318,7 @@ public class ho extends Drawable {
                         if (this.c && !this.L) {
                             f15 = this.j - (f15 + eoVar2.f);
                         }
-                        f7 = bm.U1(f15 - eoVar2.e, f12 - eoVar.e, this.r);
+                        f7 = am.U1(f15 - eoVar2.e, f12 - eoVar.e, this.r);
                     } else {
                         float f16 = f12 - eoVar.e;
                         f13 -= ((f6 - d) * (textPaint.getTextSize() * this.z)) * (this.s ? f6 : -1.0f);
@@ -330,7 +330,7 @@ public class ho extends Drawable {
                     if ((i3 | (-4)) != -1) {
                         if ((i3 | (-6)) != -1) {
                             if ((i3 | (-2)) == -1) {
-                                f7 = nq1.y(width, f17, 2.0f, f7);
+                                f7 = kq1.y(width, f17, 2.0f, f7);
                             } else if (this.c) {
                             }
                         }
@@ -342,7 +342,7 @@ public class ho extends Drawable {
                         if (f18 > f14) {
                             float f19 = f6 - f18;
                             float f20 = f6;
-                            float U14 = bm.U1(f19, f20, d);
+                            float U14 = am.U1(f19, f20, d);
                             if (Math.abs(f20 - U14) < 0.001f) {
                                 U14 = 1.0f;
                             }
@@ -392,7 +392,7 @@ public class ho extends Drawable {
                                 f4 = width;
                                 f5 = this.j;
                             } else if ((i5 | (-2)) == -1) {
-                                f22 = nq1.y(width, this.j, 2.0f, f22);
+                                f22 = kq1.y(width, this.j, 2.0f, f22);
                             } else if (z2 && !this.L) {
                                 f4 = width;
                                 f5 = this.j;
@@ -402,7 +402,7 @@ public class ho extends Drawable {
                         canvas.translate(f22, textSize);
                         float f23 = this.B;
                         if (f23 > 0.0f) {
-                            float U15 = bm.U1(1.0f, 1.0f - f23, d2);
+                            float U15 = am.U1(1.0f, 1.0f - f23, d2);
                             if (Math.abs(1.0f - U15) < 0.001f) {
                                 U15 = 1.0f;
                             }
@@ -420,7 +420,7 @@ public class ho extends Drawable {
                 if (this.P) {
                     return;
                 }
-                float M = bm.M(16.0f);
+                float M = am.M(16.0f);
                 if (this.Q == null) {
                     this.Q = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{16711680, -65536}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
                     this.R = new Matrix();
@@ -433,7 +433,7 @@ public class ho extends Drawable {
                 this.R.postTranslate((rect.right - this.O) - M, 0.0f);
                 this.Q.setLocalMatrix(this.R);
                 float f24 = rect.right - this.O;
-                canvas.drawRect(f24 - M, rect.top, f24 + bm.M(1.0f), rect.bottom, this.S);
+                canvas.drawRect(f24 - M, rect.top, f24 + am.M(1.0f), rect.bottom, this.S);
                 canvas.restore();
                 return;
             }
@@ -457,7 +457,7 @@ public class ho extends Drawable {
                         f = width;
                         f2 = this.d;
                     } else if ((i7 | (-2)) == -1) {
-                        f26 = nq1.y(width, this.d, 2.0f, f26);
+                        f26 = kq1.y(width, this.d, 2.0f, f26);
                     } else if (z3 && !this.L) {
                         f = width;
                         f2 = this.d;
@@ -515,12 +515,12 @@ public class ho extends Drawable {
         if (charSequence2 != null && charSequence2.length() > 0) {
             f = 1.0f;
         }
-        return bm.U1(f2, f, this.o != null ? this.r : 1.0f);
+        return am.U1(f2, f, this.o != null ? this.r : 1.0f);
     }
 
     public final StaticLayout j(int i, CharSequence charSequence) {
         if (i <= 0) {
-            Point point = bm.q;
+            Point point = am.q;
             i = Math.min(point.x, point.y);
         }
         return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, i).setMaxLines(1).setLineSpacing(0.0f, 1.0f).setAlignment(Layout.Alignment.ALIGN_NORMAL).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setIncludePad(this.T).build();
@@ -540,15 +540,15 @@ public class ho extends Drawable {
     }
 
     /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void m(float f, long j, float f2, t63 t63Var) {
+    public final void m(float f, long j, float f2, r63 r63Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = t63Var;
+        this.x = r63Var;
     }
 
-    public final void n(float f, long j, t63 t63Var) {
-        m(f, j, 1.0f, t63Var);
+    public final void n(float f, long j, r63 r63Var) {
+        m(f, j, 1.0f, r63Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -643,7 +643,7 @@ public class ho extends Drawable {
                         eo eoVar = eoVarArr[i4];
                         ho hoVar = eoVar.i;
                         if (hoVar.getCallback() instanceof View) {
-                            bn.release((View) hoVar.getCallback(), eoVar.a);
+                            an.release((View) hoVar.getCallback(), eoVar.a);
                         }
                         i4++;
                     }
@@ -658,7 +658,7 @@ public class ho extends Drawable {
                 this.f = 0.0f;
                 this.e = 0.0f;
                 f(eoVar2);
-                this.c = bm.M1(this.i);
+                this.c = am.M1(this.i);
             }
             b();
             this.o = null;
@@ -701,7 +701,7 @@ public class ho extends Drawable {
         this.m = 0.0f;
         this.l = 0.0f;
         this.k = 0.0f;
-        this.c = bm.M1(this.i);
+        this.c = am.M1(this.i);
         zn znVar = new zn((Object) this, i5, (Object) arrayList2, (Object) arrayList, (byte) 0);
         fo foVar = new fo(this) { // from class: ao
             public final /* synthetic */ ho b;
@@ -929,7 +929,7 @@ public class ho extends Drawable {
                 eo eoVar3 = eoVarArr2[i20];
                 ho hoVar2 = eoVar3.i;
                 if (hoVar2.getCallback() instanceof View) {
-                    bn.release((View) hoVar2.getCallback(), eoVar3.a);
+                    an.release((View) hoVar2.getCallback(), eoVar3.a);
                 }
                 i20++;
             }
@@ -988,7 +988,7 @@ public class ho extends Drawable {
         ofFloat.addUpdateListener(new bo(this, color, i, b));
         this.Z.addListener(new co(this, i, b));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(t63.h);
+        this.Z.setInterpolator(r63.h);
         this.Z.start();
     }
 

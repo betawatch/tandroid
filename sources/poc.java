@@ -1,45 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class poc {
+    public static final poc d = new poc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class poc extends gy {
-    private final Path h;
-    public final /* synthetic */ roc n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public poc(roc rocVar, Context context) {
-        super(context);
-        this.n = rocVar;
-        this.h = new Path();
+    static {
+        String str = nkc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public poc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override // gy, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        roc rocVar = this.n;
-        if (rocVar.d) {
-            rectF = bm.P;
-            rectF.set(0.0f, -rocVar.N, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + rocVar.N));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float M = rocVar.N - bm.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
+        if (obj instanceof poc) {
+            poc pocVar = (poc) obj;
+            if (this.a == pocVar.a && this.b == pocVar.b && this.c == pocVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((ru7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public poc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

@@ -1,36 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c93 {
-    public final b93 a;
-    public final b93 b;
-    public final double c;
+public final class c93 extends b2 {
+    public final /* synthetic */ byte f;
 
-    public c93(b93 b93Var, b93 b93Var2, double d) {
-        this.a = b93Var;
-        this.b = b93Var2;
-        this.c = d;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c93(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // b2, zz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(d());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                dze.f(0, allocate);
+                dze.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                c(writableByteChannel);
+                break;
+            default:
+                super.getBox(writableByteChannel);
+                break;
         }
-        if (!(obj instanceof c93)) {
-            return false;
+    }
+
+    @Override // b2, zz0
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+            default:
+                return super.getSize();
         }
-        c93 c93Var = (c93) obj;
-        return this.a == c93Var.a && this.b == c93Var.b && Double.compare(this.c, c93Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

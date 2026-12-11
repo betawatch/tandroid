@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hc5 extends la9 {
+public final class hc5 extends ca9 {
     public final /* synthetic */ xe5 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -26,7 +26,7 @@ public final class hc5 extends la9 {
         byte b = xe5Var.v3;
         accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
         if (xe5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(2131742878, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(2131742864, null)));
         }
     }
 
@@ -36,14 +36,14 @@ public final class hc5 extends la9 {
         lb5 lb5Var = xe5Var.m4;
         ArrayList arrayList = xe5Var.O3;
         if (motionEvent.getAction() == 0 && xe5Var.v3 == 0 && xe5Var.P2 != null) {
-            bm.g3(lb5Var, 300L);
+            am.g3(lb5Var, 300L);
             xe5Var.G3 = true;
         } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
             if (xe5Var.G3) {
-                bm.r(lb5Var);
+                am.r(lb5Var);
                 xe5Var.G3 = false;
             } else if (xe5Var.H3) {
-                bm.r(xe5Var.l4);
+                am.r(xe5Var.l4);
                 xe5Var.C1(0, true);
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().setMicMute(true, true, false);

@@ -1,46 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class ejd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public final class ejd {
+    public final byte a;
+    public final long b = System.currentTimeMillis();
+    public long c;
 
-    static {
-        b = !(Build.VERSION.SDK_INT >= 24);
-    }
-
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
-        }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (ejd.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
+    public ejd(l10 l10Var) {
+        this.a = l10Var.a;
     }
 }

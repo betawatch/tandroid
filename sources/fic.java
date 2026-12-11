@@ -1,45 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class fic extends je3 {
-    public final /* synthetic */ gic F;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class fic extends r58 {
+    public final bu5 c;
 
-    public fic(gic gicVar) {
-        this.F = gicVar;
+    public fic(String str, dh9 dh9Var) {
+        super(str, null, false, 1);
+        this.c = bu5.q(dh9Var);
     }
 
-    @Override // je3
-    public final void M() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
+    @Override // r58, java.lang.Throwable
+    public final String getMessage() {
+        String message = super.getMessage();
+        bu5 bu5Var = this.c;
+        if (bu5Var.isEmpty()) {
+            return message;
         }
-        gicVar.M1();
-    }
-
-    @Override // je3
-    public final void O() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
-        }
-        gicVar.M1();
-    }
-
-    @Override // je3
-    public final void P(ig9 ig9Var) {
-        gic gicVar = this.F;
-        gicVar.invalidate();
-        gicVar.M1();
-    }
-
-    @Override // je3
-    public final void Q() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
-        }
-        gicVar.M1();
+        return message + "\nsniff failures: " + bu5Var;
     }
 }

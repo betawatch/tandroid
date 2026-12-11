@@ -1,32 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class b86 implements g59 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile g59 b;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-    public b86(g59 g59Var) {
-        this.b = g59Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class b86 implements v49 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((v49) it.next()).get());
+        }
+        this.a = null;
     }
 
-    @Override // g59
+    @Override // v49
     public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.a;
-            if (obj == obj3) {
-                obj = this.b.get();
-                this.a = obj;
-                this.b = null;
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
             }
         }
-        return obj;
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

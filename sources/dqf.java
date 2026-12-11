@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class dqf {
+public final class dqf implements IInterface {
+    public final IBinder a;
+    public final String b;
+
+    public dqf(IBinder iBinder, String str) {
+        this.a = iBinder;
+        this.b = str;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

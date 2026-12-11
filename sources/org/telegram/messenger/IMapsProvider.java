@@ -2,7 +2,7 @@ package org.telegram.messenger;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public interface IMapsProvider {
     public static final int MAP_TYPE_HYBRID = 2;
@@ -15,19 +15,19 @@ public interface IMapsProvider {
 
     void initializeMaps(Context context);
 
-    jp5 loadRawResourceStyle(Context context, int i);
+    ip5 loadRawResourceStyle(Context context, int i);
 
-    fp5 newCameraUpdateLatLng(np5 np5Var);
+    ep5 newCameraUpdateLatLng(mp5 mp5Var);
 
-    fp5 newCameraUpdateLatLngBounds(hp5 hp5Var, int i);
+    ep5 newCameraUpdateLatLngBounds(gp5 gp5Var, int i);
 
-    fp5 newCameraUpdateLatLngZoom(np5 np5Var, float f);
+    ep5 newCameraUpdateLatLngZoom(mp5 mp5Var, float f);
 
-    gp5 onCreateCircleOptions();
+    fp5 onCreateCircleOptions();
 
-    ip5 onCreateLatLngBoundsBuilder();
+    hp5 onCreateLatLngBoundsBuilder();
 
-    kp5 onCreateMapView(Context context);
+    jp5 onCreateMapView(Context context);
 
-    lp5 onCreateMarkerOptions();
+    kp5 onCreateMarkerOptions();
 }

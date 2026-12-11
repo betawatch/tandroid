@@ -1,32 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rya implements gz2, d03 {
-    public final gz2 a;
-    public final tz2 b;
+public final class rya implements yg3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public rya(gz2 gz2Var, tz2 tz2Var) {
-        this.a = gz2Var;
-        this.b = tz2Var;
+    public rya(char c) {
+        this.a = c;
     }
 
-    @Override // d03
-    public final d03 getCallerFrame() {
-        gz2 gz2Var = this.a;
-        if (gz2Var instanceof d03) {
-            return (d03) gz2Var;
+    @Override // yg3
+    public final void a(zsb zsbVar, zsb zsbVar2, int i) {
+        yg3 yg3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yg3Var = (yg3) linkedList.getFirst();
+                break;
+            } else {
+                yg3Var = (yg3) it.next();
+                if (yg3Var.c() <= i) {
+                    break;
+                }
+            }
         }
-        return null;
+        yg3Var.a(zsbVar, zsbVar2, i);
     }
 
-    @Override // gz2
-    public final tz2 getContext() {
+    @Override // yg3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // yg3
+    public final int c() {
         return this.b;
     }
 
-    @Override // gz2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // yg3
+    public final int d(xg3 xg3Var, xg3 xg3Var2) {
+        yg3 yg3Var;
+        int i = xg3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yg3Var = (yg3) linkedList.getFirst();
+                break;
+            }
+            yg3Var = (yg3) it.next();
+            if (yg3Var.c() <= i) {
+                break;
+            }
+        }
+        return yg3Var.d(xg3Var, xg3Var2);
+    }
+
+    @Override // yg3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(yg3 yg3Var) {
+        int c = yg3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((yg3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(yg3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(yg3Var);
+        this.b = c;
     }
 }

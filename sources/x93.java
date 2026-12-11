@@ -1,9 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface x93 {
-    Object a(tv4 tv4Var, hz2 hz2Var);
+import org.telegram.tgnet.TLObject;
 
-    wp4 getData();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class x93 extends ez2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public jg9 d;
+    public va3 e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ y93 h;
+    public int n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x93(y93 y93Var, ez2 ez2Var) {
+        super(ez2Var);
+        this.h = y93Var;
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.a(null, this);
+    }
 }

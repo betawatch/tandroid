@@ -9,7 +9,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class r45 implements q45 {
     public final Paint a;
@@ -34,7 +34,7 @@ public final class r45 implements q45 {
     }
 
     @Override // q45
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         Bitmap bitmap = this.d;
         if (bitmap == null || bitmap.isRecycled() || this.c == null) {
             return;
@@ -75,7 +75,7 @@ public final class r45 implements q45 {
             this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.drawPath(this.f, paint);
         }
-        paint.setAlpha(dv7.d4);
+        paint.setAlpha(ru7.d4);
     }
 
     public final void b(Bitmap bitmap) {

@@ -6,9 +6,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class e75 implements zkc {
+public final /* synthetic */ class e75 implements qkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ c b;
 
@@ -17,7 +17,7 @@ public final /* synthetic */ class e75 implements zkc {
         this.b = cVar;
     }
 
-    @Override // zkc
+    @Override // qkc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         c cVar = this.b;
@@ -73,7 +73,7 @@ public final /* synthetic */ class e75 implements zkc {
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 cVar.D = -1;
                 if (updates != null) {
-                    Utilities.d.b(new di4(cVar, updates, (byte) 19));
+                    Utilities.d.b(new ci4(cVar, updates, (byte) 19));
                     break;
                 } else {
                     StringBuilder sb2 = new StringBuilder("requesting gasless info: ");

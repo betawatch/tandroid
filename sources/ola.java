@@ -1,34 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ola extends xp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ nma d;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-    public /* synthetic */ ola(nma nmaVar, byte b) {
-        this.c = b;
-        this.d = nmaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ola implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final Rect b;
+    public final /* synthetic */ gma c;
+
+    public ola(gma gmaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = gmaVar;
+                this.b = new Rect();
+                break;
+            default:
+                this.c = gmaVar;
+                this.b = new Rect();
+                break;
+        }
     }
 
-    @Override // xp
-    public final int i(int i) {
-        byte b = this.c;
-        nma nmaVar = this.d;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        gma gmaVar = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    return nmaVar.y1.J;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = gmaVar.A2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        gmaVar.A2.d(true);
+                        break;
+                    }
                 }
-                return 1;
-            case 1:
-                kma kmaVar = nmaVar.D1;
-                return (i == kmaVar.x || i == kmaVar.y || i == kmaVar.E || i == kmaVar.G || kmaVar.d(i) == 0) ? 4 : 1;
+                break;
             default:
-                if (i == 0) {
-                    return nmaVar.z1.J;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = gmaVar.A2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        gmaVar.A2.d(true);
+                        break;
+                    }
                 }
-                return 1;
+                break;
         }
+        return false;
     }
 }

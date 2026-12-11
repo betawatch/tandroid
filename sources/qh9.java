@@ -1,36 +1,24 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qh9 extends cu5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+public final class qh9 extends c4 {
+    public static final Parcelable.Creator<qh9> CREATOR = new s27((byte) 17);
+    public final Bundle a;
+    public ot b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qh9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public qh9(Bundle bundle) {
+        this.a = bundle;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        p5f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // wt5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.b(parcel, 2, this.a);
+        i7f.s(parcel, r);
     }
 }

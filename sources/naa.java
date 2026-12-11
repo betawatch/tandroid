@@ -1,31 +1,39 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class naa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ raa b;
+public final class naa extends FrameLayout {
+    public final ewb a;
+    public final TextView b;
 
-    public /* synthetic */ naa(raa raaVar, byte b) {
-        this.a = b;
-        this.b = raaVar;
+    public naa(Context context, ewb ewbVar) {
+        super(context);
+        this.a = ewbVar;
+        hxb.h(jwb.e7, ewbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        ku2.s(textView, 1, 14.0f);
+        hxb.X(textView, jwb.f7, ewbVar);
+        textView.setGravity((jh6.a0 ? 5 : 3) | 16);
+        addView(textView, b1f.d(-1, -1.0f, (jh6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        raa raaVar = this.b;
-        switch (b) {
-            case 0:
-                raaVar.V1.clear();
-                raaVar.P1.d.b(true);
-                raaVar.d1(true, false);
-                break;
-            default:
-                raaVar.Y0(false);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        hxb.X(this.b, i, this.a);
     }
 }

@@ -1,31 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class q6e extends c4 {
-    public static final Parcelable.Creator<q6e> CREATOR = new n3e((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public interface q6e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    public q6e(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
+    int getIntFlagValue(String str, int i, int i2);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        r7f.s(parcel, r);
-    }
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(mq5 mq5Var);
 }

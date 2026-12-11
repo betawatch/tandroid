@@ -1,315 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class gha extends FrameLayout {
-    public boolean a;
-    public TextView b;
-    public TextView c;
-    public TextView d;
-    public TextView e;
-    public lf0 f;
-    public lf0 h;
-    public zc0 n;
-    public boolean r;
-    public gn s;
-    public LinearLayout w;
-    public int x;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class gha {
+    public static final fha Companion = new fha();
+    public static final y76[] d = {null, null, e1f.a(new ko8())};
+    public final kha a;
+    public final xzb b;
+    public final Map c;
 
-    public static zo2 a(int i, String str) {
-        TLRPC.TL_authorization tL_authorization = new TLRPC.TL_authorization();
-        tL_authorization.device_model = str;
-        tL_authorization.platform = str;
-        tL_authorization.app_name = str;
-        return b(i, tL_authorization);
-    }
-
-    public static zo2 b(int i, TLRPC.TL_authorization tL_authorization) {
-        int i2;
-        int i3;
-        int i4;
-        String lowerCase = tL_authorization.platform.toLowerCase();
-        if (lowerCase.isEmpty()) {
-            lowerCase = tL_authorization.system_version.toLowerCase();
+    public /* synthetic */ gha(int i, kha khaVar, xzb xzbVar, Map map) {
+        if (1 != (i & 1)) {
+            b5f.a(i, 1, eha.a.d());
+            throw null;
         }
-        String lowerCase2 = tL_authorization.device_model.toLowerCase();
-        if (lowerCase2.contains("safari")) {
-            i2 = nwb.U7;
-            i3 = nwb.b8;
-            i4 = R.drawable.device_web_safari;
-        } else if (lowerCase2.contains("edge")) {
-            i2 = nwb.U7;
-            i3 = nwb.b8;
-            i4 = R.drawable.device_web_edge;
-        } else if (lowerCase2.contains("chrome")) {
-            i2 = nwb.U7;
-            i3 = nwb.b8;
-            i4 = R.drawable.device_web_chrome;
-        } else if (lowerCase2.contains("opera")) {
-            i2 = nwb.U7;
-            i3 = nwb.b8;
-            i4 = R.drawable.device_web_opera;
-        } else if (lowerCase2.contains("firefox")) {
-            i2 = nwb.U7;
-            i3 = nwb.b8;
-            i4 = R.drawable.device_web_firefox;
+        this.a = khaVar;
+        if ((i & 2) == 0) {
+            this.b = null;
         } else {
-            if (lowerCase2.contains("vivaldi")) {
-                i2 = nwb.U7;
-                i3 = nwb.b8;
-            } else if (lowerCase.contains("ios")) {
-                i4 = lowerCase2.contains("ipad") ? R.drawable.device_tablet_ios : R.drawable.device_phone_ios;
-                i2 = nwb.T7;
-                i3 = nwb.a8;
-            } else if (lowerCase.contains("windows")) {
-                i2 = nwb.S7;
-                i3 = nwb.Z7;
-                i4 = R.drawable.device_desktop_win;
-            } else if (lowerCase.contains("macos")) {
-                i2 = nwb.S7;
-                i3 = nwb.Z7;
-                i4 = R.drawable.device_desktop_osx;
-            } else if (lowerCase.contains("android")) {
-                i4 = lowerCase2.contains("tab") ? R.drawable.device_tablet_android : R.drawable.device_phone_android;
-                i2 = nwb.R7;
-                i3 = nwb.Y7;
-            } else {
-                if (lowerCase.contains("fragment")) {
-                    i4 = R.drawable.fragment;
-                } else if (lowerCase.equalsIgnoreCase("search")) {
-                    i2 = nwb.T7;
-                    i3 = nwb.a8;
-                    i4 = R.drawable.msg_search;
-                } else if (lowerCase.contains("anonymous")) {
-                    i2 = nwb.T7;
-                    i3 = nwb.a8;
-                    i4 = R.drawable.large_hidden;
-                } else if (lowerCase.contains("premiumbot")) {
-                    i2 = nwb.nk;
-                    i3 = nwb.mk;
-                    i4 = R.drawable.filled_star_plus;
-                } else if (lowerCase.contains("ads")) {
-                    i2 = nwb.U7;
-                    i3 = nwb.b8;
-                    i4 = R.drawable.msg_channel;
-                } else if (lowerCase.contains("api")) {
-                    i2 = nwb.R7;
-                    i3 = nwb.Y7;
-                    i4 = R.drawable.filled_paid_broadcast;
-                } else if (lowerCase.equals("?")) {
-                    i4 = R.drawable.msg_emoji_question;
-                } else if (tL_authorization.app_name.toLowerCase().contains("desktop")) {
-                    i2 = nwb.S7;
-                    i3 = nwb.Z7;
-                    i4 = R.drawable.device_desktop_other;
-                } else {
-                    i2 = nwb.U7;
-                    i3 = nwb.b8;
-                }
-                i2 = -1;
-                i3 = -1;
-            }
-            i4 = R.drawable.device_web_other;
+            this.b = xzbVar;
         }
-        Drawable mutate = a.b.getDrawable(i4).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, nwb.J7, false), PorterDuff.Mode.SRC_IN));
-        float f = i;
-        int M = bm.M(f);
-        int x0 = i2 == -1 ? -16777216 : nwb.x0(null, i2, false);
-        int x02 = i3 != -1 ? nwb.x0(null, i3, false) : -16777216;
-        aa aaVar = new aa((byte) 2);
-        aaVar.b = M;
-        Paint paint = new Paint(1);
-        aaVar.c = paint;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, M, new int[]{x0, x02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        zo2 zo2Var = new zo2(aaVar, mutate);
-        if (lowerCase != null && lowerCase.contains("fragment")) {
-            zo2Var.e = (int) ((mutate.getIntrinsicWidth() / 44.0f) * f);
-            zo2Var.f = (int) ((mutate.getIntrinsicHeight() / 44.0f) * f);
-        }
-        return zo2Var;
-    }
-
-    private void setContentAlpha(float f) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setAlpha(f);
-        }
-        TextView textView2 = this.d;
-        if (textView2 != null) {
-            textView2.setAlpha(f);
-        }
-        TextView textView3 = this.b;
-        if (textView3 != null) {
-            textView3.setAlpha(f);
-        }
-        TextView textView4 = this.c;
-        if (textView4 != null) {
-            textView4.setAlpha(f);
-        }
-        lf0 lf0Var = this.h;
-        if (lf0Var != null) {
-            lf0Var.setAlpha(f);
-        }
-        lf0 lf0Var2 = this.f;
-        if (lf0Var2 != null) {
-            lf0Var2.setAlpha(1.0f - f);
-        }
-        LinearLayout linearLayout = this.w;
-        if (linearLayout != null) {
-            linearLayout.setAlpha(f);
+        if ((i & 4) == 0) {
+            this.c = null;
+        } else {
+            this.c = map;
         }
     }
 
-    public final void c(TLObject tLObject, boolean z) {
-        String str;
-        String e1;
-        TextView textView = this.c;
-        TextView textView2 = this.e;
-        TextView textView3 = this.d;
-        TextView textView4 = this.b;
-        int i = this.x;
-        zc0 zc0Var = this.n;
-        this.r = z;
-        lf0 lf0Var = this.h;
-        lf0Var.setRoundRadius(bm.M(10.0f));
-        if (tLObject instanceof TL_account.TL_connectedBot) {
-            TL_account.TL_connectedBot tL_connectedBot = (TL_account.TL_connectedBot) tLObject;
-            TLRPC.User X1 = xi7.s1(i).X1(Long.valueOf(tL_connectedBot.bot_id));
-            zc0Var.q(X1);
-            lf0Var.setRoundRadius(bm.M(21.0f));
-            lf0Var.g(X1, zc0Var);
-            textView4.setText(bkc.r(X1));
-            textView3.setText(kh6.M0(2131745224, null));
-            if (TLObject.hasFlag(tL_connectedBot.flags, 2)) {
-                textView2.setText(kh6.a0(null, null, 2131745222, kh6.x(tL_connectedBot.date, false)));
-                return;
-            }
-            return;
+    public static gha a(gha ghaVar, kha khaVar, xzb xzbVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            khaVar = ghaVar.a;
         }
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            lf0Var.setImageDrawable(b(42, tL_authorization));
-            StringBuilder sb = new StringBuilder();
-            if (tL_authorization.device_model.length() != 0) {
-                sb.append(tL_authorization.device_model);
-            }
-            if (sb.length() == 0) {
-                if (tL_authorization.platform.length() != 0) {
-                    sb.append(tL_authorization.platform);
-                }
-                if (tL_authorization.system_version.length() != 0) {
-                    if (tL_authorization.platform.length() != 0) {
-                        sb.append(" ");
-                    }
-                    sb.append(tL_authorization.system_version);
-                }
-            }
-            textView4.setText(sb);
-            if ((tL_authorization.flags & 1) != 0) {
-                setTag(Integer.valueOf(nwb.I6));
-                e1 = kh6.M0(2131747492, null);
-            } else {
-                setTag(Integer.valueOf(nwb.A6));
-                e1 = kh6.e1(tL_authorization.date_active);
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (tL_authorization.country.length() != 0) {
-                spannableStringBuilder.append((CharSequence) tL_authorization.country);
-            }
-            if (spannableStringBuilder.length() != 0) {
-                yr3 yr3Var = new yr3();
-                yr3Var.b = bm.M(1.5f);
-                yr3Var.c = 7.0f;
-                yr3Var.d = 2.0f;
-                spannableStringBuilder.append((CharSequence) " . ").setSpan(yr3Var, spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 0);
-            }
-            spannableStringBuilder.append((CharSequence) e1);
-            textView2.setText(spannableStringBuilder);
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(tL_authorization.app_name);
-            sb2.append(" ");
-            sb2.append(tL_authorization.app_version);
-            textView3.setText(sb2);
-            return;
+        if ((i & 2) != 0) {
+            xzbVar = ghaVar.b;
         }
-        if (tLObject instanceof TLRPC.TL_webAuthorization) {
-            TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) tLObject;
-            TLRPC.User X12 = xi7.s1(i).X1(Long.valueOf(tL_webAuthorization.bot_id));
-            textView4.setText(tL_webAuthorization.domain);
-            if (X12 != null) {
-                zc0Var.q(X12);
-                str = bkc.k(X12, true);
-                lf0Var.g(X12, zc0Var);
-            } else {
-                str = "";
-            }
-            int i2 = nwb.A6;
-            setTag(Integer.valueOf(i2));
-            textView.setText(kh6.e1(tL_webAuthorization.date_active));
-            lxb.X(textView, i2, null);
-            StringBuilder sb3 = new StringBuilder();
-            if (tL_webAuthorization.ip.length() != 0) {
-                sb3.append(tL_webAuthorization.ip);
-            }
-            if (tL_webAuthorization.region.length() != 0) {
-                if (sb3.length() != 0) {
-                    sb3.append(" ");
-                }
-                sb3.append("— ");
-                sb3.append(tL_webAuthorization.region);
-            }
-            textView2.setText(sb3);
-            StringBuilder sb4 = new StringBuilder();
-            if (!TextUtils.isEmpty(str)) {
-                sb4.append(str);
-            }
-            if (tL_webAuthorization.browser.length() != 0) {
-                if (sb4.length() != 0) {
-                    sb4.append(", ");
-                }
-                sb4.append(tL_webAuthorization.browser);
-            }
-            if (tL_webAuthorization.platform.length() != 0) {
-                if (sb4.length() != 0) {
-                    sb4.append(", ");
-                }
-                sb4.append(tL_webAuthorization.platform);
-            }
-            textView3.setText(sb4);
+        if ((i & 4) != 0) {
+            map = ghaVar.c;
         }
+        ghaVar.getClass();
+        khaVar.getClass();
+        return new gha(khaVar, xzbVar, map);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        setContentAlpha(1.0f - this.s.e(false, 0.0f));
-        if (this.r) {
-            int i = this.a ? 49 : 72;
-            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(i), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(i) : 0), getMeasuredHeight() - 1, nwb.j0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof gha)) {
+            return false;
+        }
+        gha ghaVar = (gha) obj;
+        return fx5.a(this.a, ghaVar.a) && fx5.a(this.b, ghaVar.b) && fx5.a(this.c, ghaVar.c);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(!this.a ? 70.0f : 90.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        xzb xzbVar = this.b;
+        int hashCode2 = (hashCode + (xzbVar == null ? 0 : xzbVar.hashCode())) * 31;
+        Map map = this.c;
+        return hashCode2 + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public gha(kha khaVar, xzb xzbVar, Map map) {
+        khaVar.getClass();
+        this.a = khaVar;
+        this.b = xzbVar;
+        this.c = map;
     }
 }

@@ -2,20 +2,20 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ga0 extends s13 {
+public final class ga0 extends q13 {
     public final String a;
     public final String b;
     public final List c;
-    public final s13 d;
+    public final q13 d;
     public final int e;
 
-    public ga0(String str, String str2, List list, s13 s13Var, int i) {
+    public ga0(String str, String str2, List list, q13 q13Var, int i) {
         this.a = str;
         this.b = str2;
         this.c = list;
-        this.d = s13Var;
+        this.d = q13Var;
         this.e = i;
     }
 
@@ -23,16 +23,16 @@ public final class ga0 extends s13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof s13) {
-            ga0 ga0Var = (ga0) ((s13) obj);
+        if (obj instanceof q13) {
+            ga0 ga0Var = (ga0) ((q13) obj);
             if (this.a.equals(ga0Var.a)) {
                 String str = ga0Var.b;
                 String str2 = this.b;
                 if (str2 != null ? str2.equals(str) : str == null) {
                     if (this.c.equals(ga0Var.c)) {
-                        s13 s13Var = ga0Var.d;
-                        s13 s13Var2 = this.d;
-                        if (s13Var2 != null ? s13Var2.equals(s13Var) : s13Var == null) {
+                        q13 q13Var = ga0Var.d;
+                        q13 q13Var2 = this.d;
+                        if (q13Var2 != null ? q13Var2.equals(q13Var) : q13Var == null) {
                             if (this.e == ga0Var.e) {
                                 return true;
                             }
@@ -48,8 +48,8 @@ public final class ga0 extends s13 {
         int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
         String str = this.b;
         int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        s13 s13Var = this.d;
-        return ((hashCode2 ^ (s13Var != null ? s13Var.hashCode() : 0)) * 1000003) ^ this.e;
+        q13 q13Var = this.d;
+        return ((hashCode2 ^ (q13Var != null ? q13Var.hashCode() : 0)) * 1000003) ^ this.e;
     }
 
     public final String toString() {
@@ -62,6 +62,6 @@ public final class ga0 extends s13 {
         sb.append(", causedBy=");
         sb.append(this.d);
         sb.append(", overflowCount=");
-        return op9.l(sb, this.e, "}");
+        return gp9.l(sb, this.e, "}");
     }
 }

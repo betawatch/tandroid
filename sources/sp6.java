@@ -1,84 +1,57 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.content.Context;
+import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class sp6 extends fse {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ aq6 l;
+public final class sp6 extends LinearLayout implements nu7 {
+    public final lf0 a;
+    public final int b;
 
-    public sp6(aq6 aq6Var) {
-        this.l = aq6Var;
+    public sp6(Context context) {
+        super(context);
+        this.b = djc.t0;
+        setPadding(0, am.M(12.0f), 0, am.M(12.0f));
+        setOrientation(1);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        addView(lf0Var, b1f.t(ru7.o1, ru7.o1, 49, 0, 2, 0, 0));
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public final void a() {
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet q0 = rx6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = rx6.d0(i).o0("tg_placeholders_android");
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() < 4) {
+            rx6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+        } else {
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(vs5.b(document), "104_104", "tgs", ur3.f(document, jwb.a7, 1.0f, null), tL_messages_stickerSet);
         }
     }
 
-    @Override // fse
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // fse
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        aq6 aq6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = aq6Var.E) && i2 < aq6Var.F) || (i2 >= aq6Var.I && i2 < aq6Var.J))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= aq6Var.F) ? (TLRPC.TL_chatInviteExported) aq6Var.k0.get(i2 - aq6Var.I) : (TLRPC.TL_chatInviteExported) aq6Var.j0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = aq6Var.V) && i2 < aq6Var.W) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
     }
 
-    @Override // fse
-    public final int c() {
-        return this.l.Y;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        ru7.f(this.b).b(this, ru7.A0);
     }
 
-    @Override // fse
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        aq6 aq6Var = this.l;
-        f(1, aq6Var.r, sparseIntArray);
-        f(2, aq6Var.s, sparseIntArray);
-        f(3, aq6Var.w, sparseIntArray);
-        f(4, aq6Var.x, sparseIntArray);
-        f(5, aq6Var.y, sparseIntArray);
-        f(6, aq6Var.M, sparseIntArray);
-        f(7, aq6Var.O, sparseIntArray);
-        f(8, aq6Var.P, sparseIntArray);
-        f(9, aq6Var.R, sparseIntArray);
-        f(10, aq6Var.S, sparseIntArray);
-        f(11, aq6Var.T, sparseIntArray);
-        f(12, aq6Var.Q, sparseIntArray);
-        f(13, aq6Var.G, sparseIntArray);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ru7.f(this.b).n(this, ru7.A0);
     }
 }

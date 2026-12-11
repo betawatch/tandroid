@@ -1,55 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dkd implements Continuation, sd6, ts2, jve {
-    public static final /* synthetic */ dkd b = new dkd(0);
-    public final /* synthetic */ byte a;
+public final class dkd extends h55 {
+    public final Context F;
 
-    public /* synthetic */ dkd(byte b2) {
-        this.a = b2;
+    public dkd(qg4 qg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
+        super(45, qg4Var, n55Var, o55Var, context, looper);
+        this.F = context;
     }
 
-    @Override // jve
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override // sd6
-    public final void c(Object obj) {
-        ((u55) obj).getClass();
-    }
-
-    @Override // ts2
-    public final Object e0(ao2 ao2Var) {
-        switch (this.a) {
-            case 2:
-                synchronized (urf.class) {
-                    urf.a(new fqf());
-                }
-                return new yje();
-            default:
-                return new qra((Context) ao2Var.a(Context.class));
+    @Override // rh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof upe ? (upe) queryLocalInterface : new upe(iBinder);
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    @Override // rh0
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

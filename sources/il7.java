@@ -1,9 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class il7 {
-    public int a;
-    public int b;
-    public int c;
+public interface il7 {
+    sr4 a();
+
+    void b(sy6 sy6Var);
+
+    byte[] c();
 }

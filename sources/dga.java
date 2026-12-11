@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dga implements xp4 {
-    public final tw8 a;
+import java.util.Iterator;
 
-    public dga(tw8 tw8Var) {
-        this.a = tw8Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dga implements xfa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ dga(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // xp4
-    public final Object c(Object obj, gz2 gz2Var) {
-        Object a = this.a.e.a(gz2Var, obj);
-        return a == c03.a ? a : whc.a;
+    @Override // xfa
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yfa yfaVar = new yfa();
+                yfaVar.c = ((d16) obj).create(yfaVar, yfaVar);
+                return yfaVar;
+            default:
+                return (Iterator) obj;
+        }
     }
 }

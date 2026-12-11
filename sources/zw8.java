@@ -1,38 +1,129 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public enum zw8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+public final /* synthetic */ class zw8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    public /* synthetic */ zw8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
 
-    zw8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity.Q3();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new s39(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
+                    break;
+                }
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.E2();
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.s7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.f1);
+                bundle.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new r79(bundle));
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.s7;
+                profileActivity.U2();
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.s7;
+                profileActivity.P3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.s7;
+                profileActivity.P3();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.s7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof am3) {
+                            am3 am3Var = (am3) eVar;
+                            sk3 sk3Var = am3Var.H3;
+                            if (sk3Var != null) {
+                                e fragment = sk3Var.getFragment();
+                                if ((fragment instanceof z7c) && (-((z7c) fragment).a) == profileActivity.a()) {
+                                    am3Var.H3.a();
+                                }
+                            }
+                        } else if (eVar instanceof hw1) {
+                            if (((hw1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof z7c) {
+                            if ((-((z7c) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.J1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                HashSet hashSet = z7c.s1;
+                profileActivity.presentFragment(z7c.G0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.s7;
+                profileActivity.L2();
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.s7;
+                profileActivity.O3();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.s7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.j3();
+                    break;
+                }
+                break;
+            default:
+                RectF rectF13 = ProfileActivity.s7;
+                profileActivity.i3(view);
+                break;
+        }
     }
 }

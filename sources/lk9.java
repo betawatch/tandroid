@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class lk9 {
-    public final /* synthetic */ jl9 a;
+public final class lk9 extends pm {
+    @Override // pm, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return am.M(24.0f);
+    }
 
-    public lk9(jl9 jl9Var) {
-        this.a = jl9Var;
+    @Override // pm, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return am.M(24.0f);
     }
 }

@@ -1,34 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g82 extends AnimatorListenerAdapter {
+public final /* synthetic */ class g82 implements xkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x82 b;
+    public final /* synthetic */ xkc b;
 
-    public /* synthetic */ g82(x82 x82Var, byte b) {
+    public /* synthetic */ g82(xkc xkcVar, byte b) {
         this.a = b;
-        this.b = x82Var;
+        this.b = xkcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // xkc
+    public final void a(Object obj) {
         byte b = this.a;
-        x82 x82Var = this.b;
+        xkc xkcVar = this.b;
         switch (b) {
             case 0:
-                x82Var.Q.setTranslationY(0.0f);
+                xkcVar.a(new vo8((String) obj));
                 break;
             case 1:
-                x82Var.Q.setTranslationY(0.0f);
+                u3d u3dVar = (u3d) obj;
+                if (u3dVar != null) {
+                    xkcVar.a(u3dVar);
+                    break;
+                }
+                break;
+            case 2:
+                String str = (String) obj;
+                la5.m("disconnect session", str);
+                xkcVar.a(str);
+                break;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                xkcVar.a(Boolean.valueOf(z));
+                break;
+            case 4:
+                xkcVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                x82Var.r1 = false;
-                x82Var.Q.setTranslationY(0.0f);
-                x82Var.o0();
+                xkcVar.a((Boolean) obj);
                 break;
         }
     }

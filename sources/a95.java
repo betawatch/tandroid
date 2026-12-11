@@ -1,30 +1,56 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.app.AlertDialog;
+import android.hardware.fingerprint.FingerprintManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class a95 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ c95 a;
+public final class a95 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ b95 a;
 
-    public a95(c95 c95Var) {
-        this.a = c95Var;
+    public a95(b95 b95Var) {
+        this.a = b95Var;
     }
 
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationError(int i, CharSequence charSequence) {
-        c95 c95Var = this.a;
-        if (!c95Var.f() || c95Var.f) {
+        if (this.a.f()) {
+            b95 b95Var = this.a;
+            if (b95Var.f) {
+                return;
+            }
+            if (i == 5) {
+                b95Var.c("AUTH_CANCELED");
+            } else {
+                b95Var.a();
+            }
+        }
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        AlertDialog alertDialog;
+        if (!this.a.f() || (alertDialog = this.a.i) == null) {
             return;
         }
-        if (i == 10 || i == 5) {
-            c95Var.c("AUTH_CANCELED");
-        } else {
-            c95Var.a();
-        }
+        alertDialog.setMessage(jh6.M0(2131742686, null));
     }
 
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        AlertDialog alertDialog;
+        if (!this.a.f() || (alertDialog = this.a.i) == null) {
+            return;
+        }
+        alertDialog.setMessage(charSequence);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        b95 b95Var = this.a;
+        if (b95Var.f) {
+            return;
+        }
+        b95Var.c(null);
     }
 }

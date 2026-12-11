@@ -1,52 +1,39 @@
 // default package
 
+import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class fbd extends ibd {
-    public final WindowInsets.Builder c;
+public class fbd extends ebd {
+    public static final kbd r;
 
-    public fbd(sbd sbdVar) {
-        super(sbdVar);
-        WindowInsets g = sbdVar.g();
-        this.c = g != null ? hm1.i(g) : hm1.h();
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = kbd.h(null, windowInsets);
     }
 
-    @Override // ibd
-    public sbd b() {
-        a();
-        sbd h = sbd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    public fbd(kbd kbdVar, WindowInsets windowInsets) {
+        super(kbdVar, windowInsets);
     }
 
-    @Override // ibd
-    public void d(yv5 yv5Var) {
-        this.c.setMandatorySystemGestureInsets(yv5Var.d());
+    @Override // bbd, hbd
+    public xv5 f(int i) {
+        return xv5.c(this.c.getInsets(ibd.a(i)));
     }
 
-    @Override // ibd
-    public void e(yv5 yv5Var) {
-        this.c.setStableInsets(yv5Var.d());
+    @Override // bbd, hbd
+    public xv5 g(int i) {
+        return xv5.c(this.c.getInsetsIgnoringVisibility(ibd.a(i)));
     }
 
-    @Override // ibd
-    public void f(yv5 yv5Var) {
-        this.c.setSystemGestureInsets(yv5Var.d());
+    @Override // bbd, hbd
+    public boolean p(int i) {
+        return this.c.isVisible(ibd.a(i));
     }
 
-    @Override // ibd
-    public void g(yv5 yv5Var) {
-        this.c.setSystemWindowInsets(yv5Var.d());
-    }
-
-    @Override // ibd
-    public void h(yv5 yv5Var) {
-        this.c.setTappableElementInsets(yv5Var.d());
-    }
-
-    public fbd() {
-        this.c = hm1.h();
+    @Override // bbd, hbd
+    public final void d(View view) {
     }
 }

@@ -1,23 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class md9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ld9 a;
-    public final /* synthetic */ nd9 b;
+public final class md9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final b59 e;
+    public final xkc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public md9(nd9 nd9Var, ld9 ld9Var) {
-        this.b = nd9Var;
-        this.a = ld9Var;
+    public md9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, b59 b59Var, xkc xkcVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = b59Var;
+        this.f = xkcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ld9 ld9Var = this.a;
-        ld9Var.setLayerType(0, null);
-        this.b.d.removeView(ld9Var);
+    public final void a() {
+        if (this.h || this.i) {
+            return;
+        }
+        byte b = 1;
+        this.i = true;
+        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+        String str = this.g;
+        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
+        tL_messages_getPollVotes.peer = this.b;
+        tL_messages_getPollVotes.id = this.c;
+        tL_messages_getPollVotes.option = this.d;
+        tL_messages_getPollVotes.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new sc((byte) 0), new hd9(this, b));
     }
 }

@@ -1,218 +1,826 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
+import android.view.ViewGroup;
+import android.widget.Toast;
+import androidx.core.content.FileProvider;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class xg1 extends fh1 {
-    public final f4d U;
-    public final /* synthetic */ hh1 V;
+public final class xg1 implements nd2 {
+    public final /* synthetic */ ch1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xg1(hh1 hh1Var, Context context) {
-        super(hh1Var, context);
-        this.V = hh1Var;
-        this.U = new f4d();
+    public xg1(ch1 ch1Var) {
+        this.a = ch1Var;
     }
 
-    @Override // hva
-    public final void N(Drawable drawable) {
-        f4d f4dVar = this.U;
-        q45 c = f4dVar.c(drawable);
-        f4dVar.a(c);
-        Typeface typeface = bm.a;
-        hh1 hh1Var = this.V;
-        hh1Var.a.a = c;
-        t02 t02Var = hh1Var.X;
-        if (t02Var != null) {
-            t02Var.invalidate();
+    @Override // nd2
+    public final boolean D(td2 td2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean D1(an anVar) {
+        return false;
+    }
+
+    @Override // nd2
+    public final void G(td2 td2Var, int i, float f, float f2, boolean z) {
+        ca7 ca7Var = td2Var.getMessageObject().C;
+        long B0 = ca7.B0(ca7Var.k);
+        fh1 fh1Var = this.a.n;
+        if (B0 == (-fh1Var.f.id)) {
+            for (int i2 = 0; i2 < fh1Var.q0.size(); i2++) {
+                ca7 ca7Var2 = (ca7) fh1Var.q0.get(i2);
+                if (ca7Var2 != null && ca7Var2.U != 1 && ca7Var2.M1() == ca7Var.M1()) {
+                    fh1Var.d1(ca7Var2);
+                    return;
+                }
+            }
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", fh1Var.f.id);
+        bundle.putInt("message_id", ca7Var.M1());
+        fh1Var.presentFragment(new hw1(bundle));
+    }
+
+    @Override // nd2
+    public final boolean G0(td2 td2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // nd2
+    public final void I0(td2 td2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        ca7 messageObject = td2Var.getMessageObject();
+        fh1 fh1Var = this.a.n;
+        if (fh1Var.r0.contains(Long.valueOf(messageObject.T))) {
+            fh1Var.r0.remove(Long.valueOf(messageObject.T));
+        } else {
+            fh1Var.r0.add(Long.valueOf(messageObject.T));
+        }
+        fh1Var.b1(true);
+        fh1Var.P0();
+        fh1Var.F.f();
+    }
+
+    @Override // nd2
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // nd2
+    public final ul8 J1() {
+        return null;
+    }
+
+    @Override // nd2
+    public final void L(td2 td2Var, CharacterStyle characterStyle, boolean z) {
+        TLRPC.WebPage webPage;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        fh1 fh1Var = this.a.n;
+        if (characterStyle != null) {
+            ca7 messageObject = td2Var.getMessageObject();
+            if (characterStyle instanceof jgc) {
+                ((jgc) characterStyle).a();
+                if (am.F3()) {
+                    Toast.makeText(fh1Var.getParentActivity(), jh6.M0(2131743766, null), 0).show();
+                    return;
+                }
+                return;
+            }
+            if (characterStyle instanceof ngc) {
+                Long A = Utilities.A(((ngc) characterStyle).getURL());
+                long longValue = A.longValue();
+                if (longValue > 0) {
+                    i4 = ((e) fh1Var).currentAccount;
+                    TLRPC.User X1 = li7.s1(i4).X1(A);
+                    if (X1 != null) {
+                        i5 = ((e) fh1Var).currentAccount;
+                        li7.s1(i5).J3(X1, null, fh1Var, 0);
+                        return;
+                    }
+                    return;
+                }
+                i2 = ((e) fh1Var).currentAccount;
+                TLRPC.Chat M0 = li7.s1(i2).M0(Long.valueOf(-longValue));
+                if (M0 != null) {
+                    i3 = ((e) fh1Var).currentAccount;
+                    li7.s1(i3).J3(null, M0, fh1Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (characterStyle instanceof kgc) {
+                String url = ((kgc) characterStyle).getURL();
+                if (url.startsWith("@")) {
+                    i = ((e) fh1Var).currentAccount;
+                    li7.s1(i).I3(url.substring(1), fh1Var, 0, null);
+                    return;
+                } else {
+                    if (url.startsWith("#")) {
+                        am3 am3Var = new am3(null);
+                        am3Var.p2 = url;
+                        fh1Var.presentFragment(am3Var);
+                        return;
+                    }
+                    return;
+                }
+            }
+            String url2 = ((URLSpan) characterStyle).getURL();
+            if (z) {
+                vy0 i6 = zr8.i(fh1Var.getParentActivity(), false, 1, null);
+                i6.O = url2;
+                i6.P = false;
+                CharSequence[] charSequenceArr = {jh6.M0(2131747475, null), jh6.M0(2131751726, null)};
+                hi hiVar = new hi((Object) this, (Object) url2, (byte) 2);
+                i6.L = charSequenceArr;
+                i6.K = hiVar;
+                fh1Var.showDialog(i6);
+                return;
+            }
+            if (characterStyle instanceof mgc) {
+                String url3 = ((mgc) characterStyle).getURL();
+                if (v11.h(url3)) {
+                    v11.q(fh1Var.getParentActivity(), url3, true);
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fh1Var.getParentActivity());
+                String M02 = jh6.M0(2131747437, null);
+                ce ceVar = alertDialog$Builder.a;
+                ceVar.S = M02;
+                ceVar.U = jh6.a0(null, null, 2131747440, url3);
+                alertDialog$Builder.j(jh6.M0(2131747475, null), new q11((Object) fh1Var, (Object) url3, (byte) 6));
+                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
+                fh1Var.showDialog(ceVar);
+                return;
+            }
+            TLRPC.MessageMedia messageMedia = messageObject.k.media;
+            if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
+                String lowerCase = url2.toLowerCase();
+                String lowerCase2 = messageObject.k.media.webpage.url.toLowerCase();
+                if ((v11.j(lowerCase, false, false) || lowerCase.contains("t.me/iv")) && (lowerCase.contains(lowerCase2) || lowerCase2.contains(lowerCase))) {
+                    LaunchActivity launchActivity = LaunchActivity.I1;
+                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.I1.O().k(messageObject) == null) {
+                        fh1Var.createArticleViewer(false).L(messageObject, null, null, null);
+                        return;
+                    }
+                    return;
+                }
+            }
+            v11.q(fh1Var.getParentActivity(), url2, true);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        hl4 hl4Var = hl4.f;
-        if (hl4Var == null || !hl4Var.a) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        bd0 bd0Var = (bd0) hl4.r().d;
-        if (bd0Var == null) {
-            return true;
-        }
-        bd0Var.onTouchEvent(motionEvent);
+    @Override // nd2
+    public final boolean L1(long j) {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // nd2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // nd2
+    public final String O0(td2 td2Var) {
+        return null;
+    }
+
+    @Override // nd2
+    public final int P(td2 td2Var) {
+        return 0;
+    }
+
+    @Override // nd2
+    public final qw1 R() {
+        return null;
+    }
+
+    @Override // nd2
+    public final boolean R1(ca7 ca7Var) {
         return true;
     }
 
-    @Override // hva, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var == null || !pa7Var.h4() || pa7Var.T == 0) {
+    @Override // nd2
+    public final boolean S0(td2 td2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // nd2
+    public final void T1(td2 td2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+        int i2;
+        fh1 fh1Var = this.a.n;
+        if (chat == null || chat == fh1Var.f) {
             return;
         }
-        long B0 = pa7.B0(pa7Var.k);
-        hh1 hh1Var = this.V;
-        if (B0 == (-hh1Var.f.id)) {
-            MediaController.z().s0(hh1Var.N0(false), hh1Var.f0, hh1Var.e0, true);
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", chat.id);
+        if (i != 0) {
+            bundle.putInt("message_id", i);
+        }
+        i2 = ((e) fh1Var).currentAccount;
+        if (li7.s1(i2).C(bundle, fh1Var, null, null)) {
+            fh1Var.presentFragment(new hw1(bundle), true);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // hva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // nd2
+    public final void V(td2 td2Var, TLRPC.User user, float f, float f2) {
+        int i;
+        if (user != null) {
+            long j = user.id;
+            i = ((e) this.a.n).currentAccount;
+            if (j != djc.h(i).e()) {
+                a(user);
+            }
+        }
+    }
+
+    @Override // nd2
+    public final boolean V1(td2 td2Var, TLRPC.User user) {
+        int i;
+        int i2;
+        gd0 b;
+        fh1 fh1Var = this.a.n;
+        if (user != null) {
+            long j = user.id;
+            i = ((e) fh1Var).currentAccount;
+            if (j != djc.h(i).e()) {
+                md0[] md0VarArr = {md0.d, md0.h};
+                TLRPC.UserFull Y1 = fh1Var.getMessagesController().Y1(user.id);
+                if (Y1 != null) {
+                    b = gd0.c(user, Y1, md0VarArr);
+                } else {
+                    i2 = ((e) fh1Var).classGuid;
+                    b = gd0.b(user, i2, md0VarArr);
+                }
+                if (hl4.i(b)) {
+                    hl4.t().I((ViewGroup) fh1Var.fragmentView, fh1Var.getResourceProvider(), b, new q11(this, td2Var, user));
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean W1(td2 td2Var) {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // nd2
+    public final CharacterStyle Z(td2 td2Var) {
+        return null;
+    }
+
+    public final void a(TLRPC.User user) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        fh1 fh1Var = this.a.n;
+        long j = user.id;
+        int i = fh1.R0;
+        fh1Var.K0(bundle, j);
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        profileActivity.J3(0);
+        fh1Var.presentFragment(profileActivity);
+    }
+
+    @Override // nd2
+    public final void a2(td2 td2Var, float f, float f2) {
+        fh1 fh1Var = this.a.n;
+        int i = fh1.R0;
+        fh1Var.N0(td2Var, 0.0f, 0.0f);
+    }
+
+    @Override // nd2
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // nd2
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // nd2
+    public final void d1(td2 td2Var) {
+        ch1 ch1Var = this.a;
+        fh1 fh1Var = ch1Var.n;
+        if (fh1Var.getParentActivity() == null) {
+            return;
+        }
+        fh1Var.showDialog(gma.B0(ch1Var.c, td2Var.getMessageObject(), null, ve2.T(fh1Var.f) && !fh1Var.f.megagroup, null));
+    }
+
+    @Override // nd2, jm1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // nd2
+    public final void g() {
+        a.t();
+        boolean z = o21.a;
+        a.q();
+        v11.u(this.a.n.getParentActivity(), o21.g);
+    }
+
+    @Override // nd2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean j0(td2 td2Var, boolean z) {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean j2(td2 td2Var, ca7 ca7Var) {
+        if (ca7.R4(ca7Var.k) || ca7Var.h4()) {
+            boolean R = MediaController.y().R(ca7Var);
+            MediaController.y().r0(null, false);
+            return R;
+        }
+        if (ca7Var.J3()) {
+            return MediaController.y().n0(this.a.n.q0, ca7Var, 0L, true, null, 0L);
+        }
+        return false;
+    }
+
+    @Override // nd2
+    public final mub l2() {
+        return null;
+    }
+
+    @Override // nd2
+    public final boolean m1() {
+        return false;
+    }
+
+    @Override // nd2
+    public final boolean n0(td2 td2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // nd2
+    public final /* synthetic */ boolean n1(ca7 ca7Var) {
+        return kq1.a(ca7Var);
+    }
+
+    @Override // nd2
+    public final boolean o1(td2 td2Var, int i) {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f3, code lost:
+    
+        if (r13.exists() == false) goto L51;
+     */
+    @Override // nd2
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        a aVar;
-        a aVar2;
-        int i11;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        a aVar6;
-        int childCount = getChildCount();
-        int i12 = 0;
-        while (true) {
-            hh1 hh1Var = this.V;
-            if (i12 >= childCount) {
-                hh1Var.h1();
-                K();
+    public final void p0(td2 td2Var, float f, float f2, boolean z) {
+        int i;
+        File file;
+        fh1 fh1Var = this.a.n;
+        ca7 messageObject = td2Var.getMessageObject();
+        if (ca7.k1(messageObject.k) != null) {
+            fh1Var.showDialog(new adb(fh1Var.getParentActivity(), fh1Var, ca7.k1(messageObject.k), null, null, null));
+            return;
+        }
+        File file2 = null;
+        if (ca7.L4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.a5()) || ca7.u3(messageObject.k))) {
+            PhotoViewer.r0().T1(null, fh1Var, null);
+            PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, fh1Var.D0);
+            return;
+        }
+        int i2 = messageObject.D;
+        if (i2 == 3) {
+            try {
+                String str = messageObject.k.attachPath;
+                if (str != null && str.length() != 0) {
+                    file2 = new File(messageObject.k.attachPath);
+                }
+                if (file2 == null || !file2.exists()) {
+                    gf4 fileLoader = fh1Var.getFileLoader();
+                    TLRPC.Message message = messageObject.k;
+                    fileLoader.getClass();
+                    file2 = gf4.O(message, false, true);
+                }
+                Intent intent = new Intent("android.intent.action.VIEW");
+                if (Build.VERSION.SDK_INT >= 24) {
+                    intent.setFlags(1);
+                    Activity parentActivity = fh1Var.getParentActivity();
+                    a.d();
+                    intent.setDataAndType(FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", file2), "video/mp4");
+                } else {
+                    intent.setDataAndType(Uri.fromFile(file2), "video/mp4");
+                }
+                fh1Var.getParentActivity().startActivityForResult(intent, 500);
+                return;
+            } catch (Exception unused) {
+                int i3 = fh1.R0;
+                fh1Var.L0(messageObject);
                 return;
             }
-            View childAt = getChildAt(i12);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight = childAt.getMeasuredHeight();
-                int i13 = layoutParams.gravity;
-                if (i13 == -1) {
-                    i13 = 51;
-                }
-                int i14 = i13 & dv7.w1;
-                int i15 = i13 & 7;
-                if (i15 == 1) {
-                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i15 != 5) {
-                    i7 = layoutParams.leftMargin;
-                    if (i14 == 16) {
-                        if (i14 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                            aVar4 = ((e) hh1Var).actionBar;
-                            if (childAt != aVar4) {
-                                aVar5 = ((e) hh1Var).actionBar;
-                                if (aVar5.getVisibility() == 0) {
-                                    aVar6 = ((e) hh1Var).actionBar;
-                                    i10 += aVar6.getMeasuredHeight();
-                                }
-                            }
-                        } else if (i14 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = (i4 - i2) - measuredHeight;
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        if (childAt == hh1Var.I) {
-                            int M = bm.M(24.0f);
-                            aVar2 = ((e) hh1Var).actionBar;
-                            if (aVar2.getVisibility() == 0) {
-                                aVar3 = ((e) hh1Var).actionBar;
-                                i11 = aVar3.getMeasuredHeight() / 2;
-                            } else {
-                                i11 = 0;
-                            }
-                            i10 -= M - i11;
-                        } else {
-                            aVar = ((e) hh1Var).actionBar;
-                            if (childAt == aVar) {
-                                i10 -= getPaddingTop();
-                            } else if (childAt == this.M || childAt == hh1Var.X) {
-                                i10 = 0;
-                            } else if (childAt == hh1Var.w) {
-                                i10 = -hh1Var.e;
-                            }
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                    } else {
-                        i8 = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    if (childAt == hh1Var.I) {
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                } else {
-                    i5 = i3 - measuredWidth;
-                    i6 = layoutParams.rightMargin;
-                }
-                i7 = i5 - i6;
-                if (i14 == 16) {
-                }
-                i10 = i8 - i9;
-                if (childAt == hh1Var.I) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+        }
+        if (i2 == 4) {
+            if (am.K1(fh1Var)) {
+                pi6 pi6Var = new pi6(0);
+                pi6Var.H0(messageObject);
+                fh1Var.presentFragment(pi6Var);
+                return;
             }
-            i12++;
+            return;
+        }
+        if (i2 == 9 || i2 == 0) {
+            if (messageObject.J0().toLowerCase().endsWith("attheme")) {
+                String str2 = messageObject.k.attachPath;
+                if (str2 != null && str2.length() != 0) {
+                    file = new File(messageObject.k.attachPath);
+                }
+                file = null;
+                if (file == null) {
+                    gf4 fileLoader2 = fh1Var.getFileLoader();
+                    TLRPC.Message message2 = messageObject.k;
+                    fileLoader2.getClass();
+                    File O = gf4.O(message2, false, true);
+                    if (O.exists()) {
+                        file = O;
+                    }
+                }
+                xs xsVar = fh1Var.y;
+                if (xsVar != null) {
+                    if (xsVar.M0() < fh1Var.y.A() - 1) {
+                        fh1Var.i0 = fh1Var.y.K0();
+                        ie9 ie9Var = (ie9) fh1Var.w.L(fh1Var.i0);
+                        if (ie9Var != null) {
+                            fh1Var.j0 = ie9Var.a.getTop();
+                        } else {
+                            fh1Var.i0 = -1;
+                        }
+                    } else {
+                        fh1Var.i0 = -1;
+                    }
+                }
+                iwb u = jwb.u(file, messageObject.J0(), null, true);
+                if (u != null) {
+                    fh1Var.presentFragment(new zyb(u));
+                    return;
+                }
+                fh1Var.i0 = -1;
+            }
+            try {
+                am.u2(messageObject, fh1Var.getParentActivity(), null, false);
+            } catch (Exception unused2) {
+                int i4 = fh1.R0;
+                fh1Var.L0(messageObject);
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        hh1 hh1Var = this.V;
-        q45 q45Var = hh1Var.a.a;
-        if (q45Var instanceof r45) {
-            ((r45) q45Var).c(size, size2);
-        }
-        setMeasuredDimension(size, size2);
-        int paddingTop = size2 - getPaddingTop();
-        aVar = ((e) hh1Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) hh1Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        aVar3 = ((e) hh1Var).actionBar;
-        if (aVar3.getVisibility() == 0) {
-            paddingTop -= measuredHeight;
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar4 = ((e) hh1Var).actionBar;
-                if (childAt != aVar4) {
-                    if (childAt == hh1Var.w || childAt == hh1Var.n) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(bm.M(10.0f), View.MeasureSpec.getSize(i2)) + (hh1Var.e << 1), TLObject.FLAG_30));
-                    } else if (childAt == hh1Var.I) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(paddingTop, TLObject.FLAG_30));
-                    } else {
-                        measureChildWithMargins(childAt, i, 0, i2, 0);
-                    }
-                }
+    @Override // nd2
+    public final boolean r0(td2 td2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // nd2
+    public final String t(long j) {
+        return null;
+    }
+
+    @Override // nd2
+    public final void u(td2 td2Var, float f, float f2) {
+        fh1 fh1Var = this.a.n;
+        int i = fh1.R0;
+        fh1Var.N0(td2Var, 0.0f, 0.0f);
+    }
+
+    @Override // nd2
+    public final boolean u0(td2 td2Var) {
+        return false;
+    }
+
+    @Override // nd2
+    public final void u1(td2 td2Var, int i) {
+        TLRPC.WebPage webPage;
+        int i2;
+        fh1 fh1Var = this.a.n;
+        ca7 messageObject = td2Var.getMessageObject();
+        TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = messageObject.L1;
+        if (tL_channelAdminLogEvent != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage)) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -ca7.B0(messageObject.k));
+            bundle.putInt("message_id", messageObject.M1());
+            hw1 hw1Var = new hw1(bundle);
+            if (ve2.c0(fh1Var.f)) {
+                long B0 = ca7.B0(messageObject.k);
+                i2 = ((e) fh1Var).currentAccount;
+                zr4.a(hw1Var, yk7.a(B0, ca7.c2(i2, messageObject.k, true, false)));
             }
+            fh1Var.presentFragment(hw1Var);
+            return;
         }
+        if (i == 0) {
+            TLRPC.MessageMedia messageMedia = messageObject.k.media;
+            if (messageMedia == null || (webPage = messageMedia.webpage) == null || webPage.cached_page == null) {
+                return;
+            }
+            LaunchActivity launchActivity = LaunchActivity.I1;
+            if (launchActivity == null || launchActivity.O() == null || LaunchActivity.I1.O().k(messageObject) == null) {
+                fh1Var.createArticleViewer(false).L(messageObject, null, null, null);
+                return;
+            }
+            return;
+        }
+        if (i != 5) {
+            TLRPC.MessageMedia messageMedia2 = messageObject.k.media;
+            if (messageMedia2 == null || messageMedia2.webpage == null) {
+                return;
+            }
+            v11.u(fh1Var.getParentActivity(), messageObject.k.media.webpage.url);
+            return;
+        }
+        TLRPC.User X1 = fh1Var.getMessagesController().X1(Long.valueOf(messageObject.k.media.user_id));
+        TLRPC.MessageMedia messageMedia3 = messageObject.k.media;
+        String str = messageMedia3.vcard;
+        String str2 = messageMedia3.first_name;
+        String str3 = messageMedia3.last_name;
+        try {
+            File i1 = am.i1();
+            i1.mkdirs();
+            File file = new File(i1, "vcard.vcf");
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
+            bufferedWriter.write(str);
+            bufferedWriter.close();
+            fh1Var.showDialog(new cf8(fh1Var, null, X1, null, file, null, str2, str3, null));
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override // nd2
+    public final int v0() {
+        return 0;
+    }
+
+    @Override // nd2
+    public final void w1(ca7 ca7Var, String str, String str2, String str3, String str4, int i, int i2) {
+        fh1 fh1Var = this.a.n;
+        tx3.D0(fh1Var, ca7Var, fh1Var.D0, str2, str3, str4, str, i, i2, -1, false);
+    }
+
+    @Override // nd2
+    public final boolean x0(long j) {
+        return false;
+    }
+
+    @Override // nd2
+    public final void x1(td2 td2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        v11.u(td2Var.getContext(), str);
+    }
+
+    @Override // nd2
+    public final boolean z1() {
+        return false;
+    }
+
+    @Override // nd2
+    public final void C0(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void C1() {
+    }
+
+    @Override // nd2
+    public final void F(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void H1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void I1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void K0(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void N1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void O(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void P0(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void Q(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void S(ca7 ca7Var) {
+    }
+
+    @Override // nd2
+    public final void T0() {
+    }
+
+    @Override // nd2
+    public final void X(int i) {
+    }
+
+    @Override // nd2
+    public final void X0(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void b1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void c0(ca7 ca7Var) {
+    }
+
+    @Override // nd2
+    public final void d2() {
+    }
+
+    @Override // nd2
+    public final void e2(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void f0(String str) {
+    }
+
+    @Override // nd2
+    public final void i0(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void k(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void k1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void k2() {
+    }
+
+    @Override // nd2
+    public final void m2(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void q() {
+    }
+
+    @Override // nd2
+    public final void q0() {
+    }
+
+    @Override // nd2
+    public final void q1(z97 z97Var) {
+    }
+
+    @Override // nd2
+    public final void y1(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void z(td2 td2Var) {
+    }
+
+    @Override // nd2
+    public final void A0(td2 td2Var, boolean z) {
+    }
+
+    @Override // nd2
+    public final void B1(td2 td2Var, rr0 rr0Var) {
+    }
+
+    @Override // nd2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // nd2
+    public final void M1(td2 td2Var, cb8 cb8Var) {
+    }
+
+    @Override // nd2
+    public final void T(td2 td2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // nd2
+    public final void U1(td2 td2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // nd2
+    public final void g0(td2 td2Var, int i) {
+    }
+
+    @Override // nd2
+    public final void k0(td2 td2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // nd2
+    public final void p1(td2 td2Var, boolean z) {
+    }
+
+    @Override // nd2
+    public final void s0(td2 td2Var, long j) {
+    }
+
+    @Override // nd2
+    public final void E(td2 td2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // nd2
+    public final void G1(td2 td2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // nd2
+    public final void N0(td2 td2Var, float f, float f2) {
+    }
+
+    @Override // nd2
+    public final void h2(td2 td2Var, boolean z, boolean z2) {
+    }
+
+    @Override // nd2
+    public final void j1(td2 td2Var, float f, float f2) {
+    }
+
+    @Override // nd2
+    public final void m0(td2 td2Var, int i, int i2) {
+    }
+
+    @Override // nd2
+    public final void v1(td2 td2Var, boolean z, boolean z2) {
+    }
+
+    @Override // nd2
+    public final void n(td2 td2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // nd2
+    public final void y(td2 td2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // nd2
+    public final void Y0(td2 td2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // nd2
+    public final void f1(td2 td2Var, ArrayList arrayList, int i, int i2, int i3) {
     }
 }

@@ -1,61 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zn6 extends hs4 {
-    public final /* synthetic */ byte f;
+public final class zn6 extends gcd {
+    public final HashMap l;
+    public final HashMap m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zn6(o0c o0cVar, byte b) {
-        super(o0cVar);
-        this.f = b;
+    public zn6(bi0 bi0Var) {
+        super(new ir6(bi0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
     }
 
-    @Override // hs4, o0c
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                o0c o0cVar = this.e;
-                int e = o0cVar.e(i, i2, z);
-                return e == -1 ? o0cVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
+    @Override // bi0
+    public final ez6 c(b57 b57Var, x27 x27Var, long j) {
+        return this.k.c(b57Var, x27Var, j);
+    }
+
+    @Override // gcd, bi0
+    public final j0c h() {
+        return new yn6(((ir6) this.k).o, (byte) 0);
+    }
+
+    @Override // gcd, bi0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // bi0
+    public final void o(ez6 ez6Var) {
+        this.k.o(ez6Var);
+        b57 b57Var = (b57) this.m.remove(ez6Var);
+        if (b57Var != null) {
+            this.l.remove(b57Var);
         }
     }
 
-    @Override // hs4, o0c
-    public final l0c f(int i, l0c l0cVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, l0cVar, z);
-                l0cVar.f = true;
-                return l0cVar;
-            default:
-                return super.f(i, l0cVar, z);
-        }
-    }
-
-    @Override // hs4, o0c
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                o0c o0cVar = this.e;
-                int k = o0cVar.k(i, i2, z);
-                return k == -1 ? o0cVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // hs4, o0c
-    public final n0c m(int i, n0c n0cVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, n0cVar, j);
-                n0cVar.j = true;
-                return n0cVar;
-            default:
-                return super.m(i, n0cVar, j);
-        }
+    @Override // gcd
+    public final b57 z(b57 b57Var) {
+        return b57Var;
     }
 }

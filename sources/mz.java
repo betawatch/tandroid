@@ -3,15 +3,16 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public enum mz implements Parcelable {
+    b("none"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF7("platform"),
+    EF19("indirect"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF17("cross-platform");
+    EF29("direct");
 
-    public static final Parcelable.Creator<mz> CREATOR = new xed((byte) 26);
+    public static final Parcelable.Creator<mz> CREATOR = new bnd((byte) 10);
     public final String a;
 
     mz(String str) {
@@ -24,7 +25,7 @@ public enum mz implements Parcelable {
                 return mzVar;
             }
         }
-        throw new lz(bh4.y("Attachment ", str, " not supported"));
+        throw new lz(ah4.y("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override // android.os.Parcelable

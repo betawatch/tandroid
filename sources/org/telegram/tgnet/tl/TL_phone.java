@@ -8,11 +8,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class TL_phone {
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static abstract class PhoneCall extends TLObject {
         public long access_hash;
         public long admin_id;
@@ -69,7 +69,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static abstract class PhoneCallProtocol extends TLObject {
         public int flags;
         public ArrayList<String> library_versions = new ArrayList<>();
@@ -83,7 +83,8 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* loaded from: classes.dex */
     public static class TL_groupCallStreamChannel extends TLObject {
         public static final int constructor = -2132064081;
         public int channel;
@@ -110,7 +111,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCall extends PhoneCall {
         public static final int constructor = 810769141;
 
@@ -129,7 +130,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new zpb((byte) 23), z);
+            this.connections = Vector.deserialize(inputSerializedData, new vpb((byte) 24), z);
             this.start_date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 128)) {
                 this.custom_parameters = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -162,7 +163,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallAccepted extends PhoneCall {
         public static final int constructor = 912311057;
 
@@ -196,7 +197,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallDiscarded extends PhoneCall {
         public static final int constructor = 1355435489;
 
@@ -236,7 +237,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallEmpty extends PhoneCall {
         public static final int constructor = 1399245077;
 
@@ -252,7 +253,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallProtocol extends PhoneCallProtocol {
         public static final int constructor = -58224696;
 
@@ -281,7 +282,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallProtocol_layer110 extends TL_phoneCallProtocol {
         public static final int constructor = -1564789301;
 
@@ -308,7 +309,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCallWaiting extends PhoneCall {
         public static final int constructor = -987599081;
 
@@ -346,7 +347,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class TL_phoneCall_layer176 extends TL_phoneCall {
         public static final int constructor = -1770029977;
 
@@ -364,7 +365,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new zpb((byte) 23), z);
+            this.connections = Vector.deserialize(inputSerializedData, new vpb((byte) 24), z);
             this.start_date = inputSerializedData.readInt32(z);
         }
 
@@ -389,7 +390,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class TL_phone_phoneCall extends TLObject {
         public static final int constructor = -326966976;
@@ -403,7 +404,7 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.phone_call = PhoneCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -414,7 +415,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class acceptCall extends TLObject {
         public static final int constructor = 1003664544;
@@ -436,7 +437,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class checkGroupCall extends TLObject {
         public static final int constructor = -1248003721;
@@ -456,7 +457,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class confirmCall extends TLObject {
         public static final int constructor = 788404002;
@@ -480,7 +481,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class createConferenceCall extends TLObject {
         public static final int constructor = 2097431739;
@@ -517,7 +518,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class createGroupCall extends TLObject {
         public static final int constructor = 1221445336;
         public int flags;
@@ -546,7 +547,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class declineConferenceCallInvite extends TLObject {
         public static final int constructor = 1011325297;
         public int msg_id;
@@ -563,7 +564,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class deleteConferenceCallParticipants extends TLObject {
         public static final int constructor = -1935276763;
@@ -593,7 +594,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class discardCall extends TLObject {
         public static final int constructor = -1295269440;
@@ -622,7 +623,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class discardGroupCall extends TLObject {
         public static final int constructor = 2054648117;
         public TLRPC.InputGroupCall call;
@@ -639,7 +640,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class editGroupCallParticipant extends TLObject {
         public static final int constructor = -1524155713;
@@ -685,7 +686,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class editGroupCallTitle extends TLObject {
         public static final int constructor = 480685066;
@@ -705,7 +706,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class exportGroupCallInvite extends TLObject {
         public static final int constructor = -425040769;
         public TLRPC.InputGroupCall call;
@@ -727,7 +728,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class exportedGroupCallInvite extends TLObject {
         public static final int constructor = 541839704;
         public String link;
@@ -748,7 +749,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class getCallConfig extends TLObject {
         public static final int constructor = 1430593449;
@@ -764,7 +765,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class getGroupCall extends TLObject {
         public static final int constructor = 68699611;
         public TLRPC.InputGroupCall call;
@@ -783,7 +784,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class getGroupCallChainBlocks extends TLObject {
         public static final int constructor = -291534682;
@@ -807,7 +808,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class getGroupCallJoinAs extends TLObject {
         public static final int constructor = -277077702;
         public TLRPC.InputPeer peer;
@@ -824,7 +825,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class getGroupCallStreamChannels extends TLObject {
         public static final int constructor = 447879488;
         public TLRPC.InputGroupCall call;
@@ -841,7 +842,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class getGroupCallStreamRtmpUrl extends TLObject {
         public static final int constructor = 1525991226;
         public int flags;
@@ -865,7 +866,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class getGroupParticipants extends TLObject {
         public static final int constructor = -984033109;
@@ -891,7 +892,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupCall extends TLObject {
         public static final int constructor = -1636664659;
         public TLRPC.GroupCall call;
@@ -907,10 +908,10 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.call = TLRPC.GroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.participants = Vector.deserialize(inputSerializedData, new zpb((byte) 24), z);
+            this.participants = Vector.deserialize(inputSerializedData, new vpb((byte) 25), z);
             this.participants_next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new spb((byte) 3), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -924,7 +925,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupCallDonor extends TLObject {
         public static final int constructor = -297595771;
         public boolean anonymous;
@@ -968,7 +969,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupCallStars extends TLObject {
         public static final int constructor = -1658995418;
         public long total_stars;
@@ -983,9 +984,9 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.total_stars = inputSerializedData.readInt64(z);
-            this.top_donors = Vector.deserialize(inputSerializedData, new zpb((byte) 25), z);
-            this.chats = Vector.deserialize(inputSerializedData, new spb((byte) 3), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.top_donors = Vector.deserialize(inputSerializedData, new vpb((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -998,7 +999,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupCallStreamChannels extends TLObject {
         public static final int constructor = -790330702;
         public ArrayList<TL_groupCallStreamChannel> channels = new ArrayList<>();
@@ -1009,7 +1010,7 @@ public class TL_phone {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channels = Vector.deserialize(inputSerializedData, new zpb((byte) 26), z);
+            this.channels = Vector.deserialize(inputSerializedData, new vpb((byte) 27), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1019,7 +1020,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupCallStreamRtmpUrl extends TLObject {
         public static final int constructor = 767505458;
         public String key;
@@ -1043,7 +1044,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class groupParticipants extends TLObject {
         public static final int constructor = -193506890;
         public int count;
@@ -1060,10 +1061,10 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new zpb((byte) 24), z);
+            this.participants = Vector.deserialize(inputSerializedData, new vpb((byte) 25), z);
             this.next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new spb((byte) 3), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -1079,7 +1080,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class inviteConferenceCallParticipant extends TLObject {
         public static final int constructor = -1124981115;
         public TLRPC.InputGroupCall call;
@@ -1103,7 +1104,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class inviteToGroupCall extends TLObject {
         public static final int constructor = 2067345760;
         public TLRPC.InputGroupCall call;
@@ -1122,7 +1123,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class joinAsPeers extends TLObject {
         public static final int constructor = -1343921601;
         public ArrayList<TLRPC.Peer> peers = new ArrayList<>();
@@ -1135,9 +1136,9 @@ public class TL_phone {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peers = Vector.deserialize(inputSerializedData, new w47((byte) 21), z);
-            this.chats = Vector.deserialize(inputSerializedData, new spb((byte) 3), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.peers = Vector.deserialize(inputSerializedData, new k47((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1149,7 +1150,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class joinGroupCall extends TLObject {
         public static final int constructor = -1883951017;
@@ -1189,7 +1190,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class joinGroupCallPresentation extends TLObject {
         public static final int constructor = -873829436;
@@ -1209,7 +1210,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class leaveGroupCall extends TLObject {
         public static final int constructor = 1342404601;
@@ -1229,7 +1230,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class leaveGroupCallPresentation extends TLObject {
         public static final int constructor = 475058500;
@@ -1247,7 +1248,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class phoneCallRequested extends PhoneCall {
         public static final int constructor = 347139340;
 
@@ -1281,7 +1282,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class receivedCall extends TLObject {
         public static final int constructor = 399855457;
@@ -1299,7 +1300,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class requestCall extends TLObject {
         public static final int constructor = 1124046573;
@@ -1328,7 +1329,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class saveCallDebug extends TLObject {
         public static final int constructor = 662363518;
@@ -1348,7 +1349,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class saveCallLog extends TLObject {
         public static final int constructor = 1092913030;
@@ -1368,7 +1369,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class saveDefaultGroupCallJoinAs extends TLObject {
         public static final int constructor = 1465786252;
         public TLRPC.InputPeer join_as;
@@ -1387,7 +1388,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class sendConferenceCallBroadcast extends TLObject {
         public static final int constructor = -965732096;
@@ -1407,7 +1408,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class sendSignalingData extends TLObject {
         public static final int constructor = -8744061;
@@ -1427,7 +1428,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class setCallRating extends TLObject {
         public static final int constructor = 1508562471;
@@ -1454,7 +1455,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class startScheduledGroupCall extends TLObject {
         public static final int constructor = 1451287362;
         public TLRPC.InputGroupCall call;
@@ -1471,7 +1472,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class toggleGroupCallRecord extends TLObject {
         public static final int constructor = -248985848;
@@ -1505,7 +1506,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class toggleGroupCallStartSubscription extends TLObject {
         public static final int constructor = 563885286;
         public TLRPC.InputGroupCall call;
@@ -1524,7 +1525,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class deleteGroupCallMessages extends TLMethod<TLRPC.Updates> {
         public static final int constructor = -162573065;
         public TLRPC.InputGroupCall call;
@@ -1548,7 +1549,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes3.dex */
     public static class deleteGroupCallParticipantMessages extends TLMethod<TLRPC.Updates> {
         public static final int constructor = 499117216;
@@ -1573,7 +1574,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class getGroupCallStars extends TLMethod<groupCallStars> {
         public static final int constructor = 1868784386;
         public TLRPC.InputGroupCall call;
@@ -1590,7 +1591,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class saveDefaultSendAs extends TLMethod<TLRPC.Bool> {
         public static final int constructor = 1097313745;
         public TLRPC.InputGroupCall call;
@@ -1609,7 +1610,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class sendGroupCallEncryptedMessage extends TLMethod<TLRPC.Bool> {
         public static final int constructor = -441473683;
@@ -1629,7 +1630,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     /* loaded from: classes.dex */
     public static class sendGroupCallMessage extends TLMethod<TLRPC.Updates> {
         public static final int constructor = -1311697904;
@@ -1663,7 +1664,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static class toggleGroupCallSettings extends TLMethod<TLRPC.Updates> {
         public static final int constructor = -1757179150;
         public TLRPC.InputGroupCall call;

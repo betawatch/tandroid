@@ -6,7 +6,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class kn6 extends AnimatedPhoneNumberEditText {
     public final /* synthetic */ byte d2;
@@ -27,11 +27,11 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
         switch (b) {
             case 0:
                 super.onFocusChanged(z, i, rect);
-                c28 c28Var = mn6Var.f;
+                r18 r18Var = mn6Var.f;
                 if (!z && !mn6Var.b.isFocused()) {
                     f = 0.0f;
                 }
-                c28Var.b(f, f, true);
+                r18Var.b(f, f, true);
                 if (z) {
                     mn6Var.h0.c.setEditText(this);
                     break;
@@ -40,11 +40,11 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
             default:
                 super.onFocusChanged(z, i, rect);
                 nn6 nn6Var = mn6Var.h0;
-                c28 c28Var2 = mn6Var.f;
+                r18 r18Var2 = mn6Var.f;
                 if (!z && !mn6Var.a.isFocused()) {
                     f = 0.0f;
                 }
-                c28Var2.b(f, f, true);
+                r18Var2.b(f, f, true);
                 if (!z) {
                     if (mn6Var.F == 2) {
                         mn6Var.setCountryButtonText(null);
@@ -54,7 +54,7 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
                     nn6Var.c.setEditText(this);
                     nn6Var.c.setDispatchBackWhenEmpty(true);
                     if (mn6Var.F == 2) {
-                        mn6Var.setCountryButtonText(kh6.M0(2131742350, null));
+                        mn6Var.setCountryButtonText(jh6.M0(2131742336, null));
                         break;
                     }
                 }
@@ -86,7 +86,7 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
                 if (motionEvent.getAction() == 0) {
                     nn6 nn6Var = this.e2.h0;
                     short s = nn6.C0;
-                    if (!nn6Var.N1(this)) {
+                    if (!nn6Var.O1(this)) {
                         clearFocus();
                         requestFocus();
                     }

@@ -1,19 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class fie implements sy7 {
-    public static final fie a = new fie();
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class fie extends zcd implements Set, j$.util.Set {
+    public static final /* synthetic */ int r = 0;
+    public transient jhe n;
+
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        }
+        if (max < 1073741824) {
+            return TLObject.FLAG_30;
+        }
+        ih6.i("collection too large");
+        return 0;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static fie z(int i, Object... objArr) {
+        if (i == 0) {
+            return tke.G;
         }
-        throw null;
+        if (i == 1) {
+            Object obj = objArr[0];
+            obj.getClass();
+            return new fle(obj);
+        }
+        int y = y(i);
+        Object[] objArr2 = new Object[y];
+        int i2 = y - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                t8d.i(gp9.k(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = rff.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
+                }
+                if (!obj3.equals(obj2)) {
+                    a++;
+                }
+            }
+        }
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new fle(obj4);
+        }
+        if (y(i4) < y / 2) {
+            return z(i4, objArr);
+        }
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new tke(i3, i2, i4, objArr, objArr2);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof fie) && (this instanceof tke) && (((fie) obj) instanceof tke) && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

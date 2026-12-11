@@ -1,152 +1,181 @@
 // default package
 
-import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hkc implements we9, ye9 {
-    public final /* synthetic */ ikc a;
+public final /* synthetic */ class hkc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ikc b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ hkc(ikc ikcVar) {
-        this.a = ikcVar;
+    public /* synthetic */ hkc(ikc ikcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = ikcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // we9
-    public final void c(float f, float f2, int i, View view) {
-        long j;
-        ikc ikcVar = this.a;
-        ls0 ls0Var = ikcVar.U1;
-        lo7 lo7Var = ikcVar.Q1;
-        HashSet hashSet = ikcVar.X1;
-        if (view instanceof gtb) {
-            lb5 lb5Var = ikcVar.n2;
-            if (lb5Var != null) {
-                lb5Var.run();
-                ikcVar.dismiss();
-                return;
-            }
-            return;
-        }
-        if (view instanceof cba) {
-            cba cbaVar = (cba) view;
-            TLRPC.User user = cbaVar.getUser();
-            TLRPC.Chat chat = cbaVar.getChat();
-            if (user != null) {
-                j = user.id;
-            } else if (chat == null) {
-                return;
-            } else {
-                j = -chat.id;
-            }
-            boolean z = false;
-            byte b = 1;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                zkc zkcVar = ikcVar.p2;
-                if (zkcVar != null) {
-                    mi2 mi2Var = ikcVar.T1;
-                    if (mi2Var != null && mi2Var.a.q) {
-                        z = true;
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
+    
+        if (r3 == false) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
+    
+        if (r0 == false) goto L37;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v21 */
+    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                ikc ikcVar = this.b;
+                String str2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                ikcVar.getClass();
+                am.f3(new hkc(ikcVar, str2, z3, z4, (byte) 1));
+                break;
+            case 1:
+                ikc ikcVar2 = this.b;
+                String str3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                ikcVar2.f.g(str3, true, z5, z6, ikcVar2.w.H, 0L, false, 0, 0);
+                cr3 cr3Var = Utilities.g;
+                hkc hkcVar = new hkc(ikcVar2, str3, z6, z5, (byte) 2);
+                ikcVar2.h = hkcVar;
+                cr3Var.b(hkcVar);
+                break;
+            default:
+                ikc ikcVar3 = this.b;
+                String str4 = this.c;
+                boolean z7 = this.d;
+                boolean z8 = this.e;
+                ArrayList arrayList = ikcVar3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    am.f3(new ezb(ikcVar3, new ArrayList(), new ArrayList(), (byte) 10));
+                    break;
+                } else {
+                    boolean z9 = false;
+                    String S0 = jh6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
-                    zkcVar.a(Boolean.valueOf(z), hashSet);
-                    ikcVar.p2 = null;
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        String[] strArr2 = new String[3];
+                        boolean z10 = tLObject instanceof TLRPC.User;
+                        if (!z10) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            strArr2[z9 ? 1 : 0] = chat.title.toLowerCase();
+                            str = chat.username;
+                            break;
+                        } else {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            strArr2[z9 ? 1 : 0] = px2.m(z9 ? 1 : 0, user.first_name, user.last_name).toLowerCase();
+                            str = rjc.p(user);
+                            if (rjc.B(user)) {
+                                strArr2[2] = jh6.M0(2131745922, null).toLowerCase();
+                            } else if (rjc.D(user)) {
+                                if (ikcVar3.w.H) {
+                                    strArr2[2] = jh6.M0(2131745557, null).toLowerCase();
+                                }
+                                z = z8;
+                                z2 = z7;
+                            } else if (user.bot) {
+                            }
+                            z = z8;
+                            String S02 = jh6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
+                            strArr2[1] = S02;
+                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
+                                strArr2[1] = null;
+                            }
+                            int i3 = z9 ? 1 : 0;
+                            int i4 = i3;
+                            boolean z11 = z9;
+                            while (i4 < i) {
+                                String str5 = strArr[i4];
+                                int i5 = i3;
+                                for (?? r8 = z11; r8 < 3; r8++) {
+                                    String str6 = strArr2[r8];
+                                    if (str6 != null) {
+                                        if (str6.startsWith(str5)) {
+                                            z2 = z7;
+                                        } else {
+                                            z2 = z7;
+                                            if (gp9.t(" ", str5, str6)) {
+                                            }
+                                        }
+                                        i3 = 1;
+                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
+                                            i3 = 2;
+                                        }
+                                        if (i3 == 0) {
+                                            if (i3 != 1) {
+                                                arrayList3.add(am.s0(j10.i("@", str), null, "@" + str5));
+                                            } else if (z10) {
+                                                TLRPC.User user2 = (TLRPC.User) tLObject;
+                                                arrayList3.add(am.s0(user2.first_name, user2.last_name, str5));
+                                            } else {
+                                                arrayList3.add(am.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                            }
+                                            arrayList2.add(tLObject);
+                                        } else {
+                                            i4++;
+                                            z7 = z2;
+                                            z11 = false;
+                                        }
+                                    } else {
+                                        z2 = z7;
+                                    }
+                                    z7 = z2;
+                                }
+                                z2 = z7;
+                                i3 = i5;
+                                if (i3 == 0) {
+                                    i3 = 2;
+                                }
+                                if (i3 == 0) {
+                                }
+                            }
+                            z2 = z7;
+                        }
+                        i2++;
+                        z8 = z;
+                        z7 = z2;
+                        z9 = false;
+                    }
+                    am.f3(new ezb(ikcVar3, arrayList2, arrayList3, (byte) 10));
+                    break;
                 }
-                ikcVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                ikcVar.d2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == ikcVar.W0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                ikcVar.Y0();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                ls0Var.setVisibility(0);
-                ls0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? bm.M(12.0f) : 0.0f).setInterpolator(t63.h).setDuration(320L).withEndAction(isEmpty ? new ckc(ikcVar, b) : null).start();
-                laa laaVar = ikcVar.f2;
-                boolean z4 = !z3;
-                if (laaVar.E != z4) {
-                    laaVar.E = z4;
-                    bm.e0(laaVar.f, new jaa(z4));
-                }
-            }
-            ikcVar.T0();
-            lo7Var.b(true, hashSet, new ckc(ikcVar, (byte) 2), null);
-            ikcVar.b1(true, true);
-            ikcVar.U0();
         }
-    }
-
-    @Override // we9
-    public final boolean p0(View view) {
-        return false;
-    }
-
-    public /* synthetic */ hkc(ikc ikcVar, f83 f83Var, int i) {
-        this.a = ikcVar;
-    }
-
-    @Override // ye9
-    public final void j() {
-    }
-
-    @Override // ye9
-    public final void o(float f) {
-    }
-
-    @Override // we9
-    public final void Q(View view, float f, float f2) {
-    }
-
-    @Override // ye9
-    public final boolean c(float f, float f2, int i, View view) {
-        ikc ikcVar = this.a;
-        ls0 ls0Var = ikcVar.U1;
-        HashSet hashSet = ikcVar.X1;
-        if (!(view instanceof cba)) {
-            return false;
-        }
-        cba cbaVar = (cba) view;
-        TLRPC.User user = cbaVar.getUser();
-        long j = user != null ? user.id : -cbaVar.getChat().id;
-        boolean z = !hashSet.isEmpty();
-        if (hashSet.contains(Long.valueOf(j))) {
-            hashSet.remove(Long.valueOf(j));
-        } else {
-            hashSet.add(Long.valueOf(j));
-            ikcVar.d2.put(Long.valueOf(j), user);
-        }
-        if (hashSet.size() == ikcVar.W0() + 1) {
-            hashSet.remove(Long.valueOf(j));
-            ikcVar.Y0();
-            return true;
-        }
-        boolean isEmpty = hashSet.isEmpty();
-        boolean z2 = !isEmpty;
-        if (z != z2) {
-            ls0Var.setVisibility(0);
-            ls0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? bm.M(12.0f) : 0.0f).setInterpolator(t63.h).setDuration(320L).withEndAction(isEmpty ? new ckc(ikcVar, (byte) 6) : null).start();
-            laa laaVar = ikcVar.f2;
-            boolean z3 = !z2;
-            if (laaVar.E != z3) {
-                laaVar.E = z3;
-                bm.e0(laaVar.f, new jaa(z3));
-            }
-        }
-        ikcVar.T0();
-        ikcVar.Q1.b(true, hashSet, new ckc(ikcVar, (byte) 8), null);
-        ikcVar.b1(true, true);
-        ikcVar.U0();
-        return true;
     }
 }

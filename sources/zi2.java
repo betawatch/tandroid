@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zi2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,16 +17,16 @@ public final /* synthetic */ class zi2 implements Runnable {
         aj2 aj2Var = this.b;
         switch (b) {
             case 0:
-                za zaVar = aj2Var.a;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
+                ya yaVar = aj2Var.a;
+                if (yaVar != null) {
+                    yaVar.h3.O(true);
                     break;
                 }
                 break;
             default:
-                za zaVar2 = aj2Var.a;
-                if (zaVar2 != null) {
-                    zaVar2.h3.O(true);
+                ya yaVar2 = aj2Var.a;
+                if (yaVar2 != null) {
+                    yaVar2.h3.O(true);
                     break;
                 }
                 break;

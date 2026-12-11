@@ -1,63 +1,48 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xh2 implements ip6, o3a {
-    public final /* synthetic */ zh2 a;
+public final /* synthetic */ class xh2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yh2 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ xh2(zh2 zh2Var) {
-        this.a = zh2Var;
+    public /* synthetic */ xh2(yh2 yh2Var, String str, byte b) {
+        this.a = b;
+        this.b = yh2Var;
+        this.c = str;
     }
 
-    @Override // o3a
-    public final boolean D1(int i) {
-        return true;
-    }
-
-    @Override // o3a
-    public final wn6 E0() {
-        return null;
-    }
-
-    @Override // o3a
-    public final wn6 Z0() {
-        return null;
-    }
-
-    @Override // ip6
-    public final boolean c(jp6 jp6Var, boolean z) {
-        int intValue = ((Integer) jp6Var.getTag()).intValue();
-        zh2 zh2Var = this.a;
-        TLObject E = zh2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        lp1 lp1Var;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                yh2 yh2Var = this.b;
+                yh2Var.getClass();
+                am.f3(new xh2(yh2Var, this.c, b));
+                break;
+            default:
+                yh2 yh2Var2 = this.b;
+                yh2Var2.n = null;
+                zh2 zh2Var = yh2Var2.E;
+                TLRPC.Chat chat = zh2Var.n;
+                int i = zh2Var.e1;
+                ArrayList arrayList = (ve2.T(chat) || zh2Var.r == null) ? null : new ArrayList(zh2Var.r.participants.participants);
+                ArrayList arrayList2 = i == 1 ? new ArrayList(zh2Var.getContactsController().f0) : null;
+                String str = this.c;
+                if (arrayList == null && arrayList2 == null) {
+                    yh2Var2.s = false;
+                    lp1Var = null;
+                } else {
+                    lp1Var = new lp1(yh2Var2, str, arrayList, arrayList2, (byte) 11);
+                }
+                yh2Var2.h.h(str, i != 0, false, true, false, false, ve2.T(zh2Var.n) ? zh2Var.N : 0L, false, zh2Var.O, 1, 0L, lp1Var);
+                break;
         }
-        return zh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, jp6Var);
-    }
-
-    @Override // o3a
-    public final void p(int i) {
-        zh2 zh2Var = this.a;
-        ai2 ai2Var = zh2Var.E;
-        if (zh2Var.h.e()) {
-            return;
-        }
-        int i2 = zh2Var.r;
-        zh2Var.f();
-        if (zh2Var.r > i2) {
-            ai2Var.C0(i2);
-        }
-        if (zh2Var.s || zh2Var.r != 0 || i == 0) {
-            return;
-        }
-        ai2Var.b.e(false, true);
-    }
-
-    @Override // o3a
-    public final void Y1(ArrayList arrayList) {
     }
 }

@@ -5,9 +5,9 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fj2 extends oab {
+public final class fj2 extends jab {
     public final /* synthetic */ byte a;
     public boolean b;
     public long c;
@@ -23,17 +23,17 @@ public final class fj2 extends oab {
         this.c = 0L;
         this.d = false;
         this.h = new RectF();
-        this.f = dv7.d4;
+        this.f = ru7.d4;
         if (z) {
             Paint paint = new Paint(1);
             this.g = paint;
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(bm.M(2.0f));
+            paint.setStrokeWidth(am.M(2.0f));
         }
     }
 
-    @Override // oab
+    @Override // jab
     public final void b(int i) {
         byte b = this.a;
         Paint paint = this.g;
@@ -54,7 +54,7 @@ public final class fj2 extends oab {
         }
     }
 
-    @Override // oab
+    @Override // jab
     public final void c(boolean z) {
         switch (this.a) {
             case 0:
@@ -65,7 +65,7 @@ public final class fj2 extends oab {
         }
     }
 
-    @Override // oab
+    @Override // jab
     public final void d() {
         switch (this.a) {
             case 0:
@@ -91,35 +91,35 @@ public final class fj2 extends oab {
         switch (b) {
             case 0:
                 float min = Math.min(this.e, 1.0f);
-                float interpolation = t63.i.getInterpolation(min < 0.3f ? min / 0.3f : 1.0f);
-                t63 t63Var = t63.g;
-                float interpolation2 = t63Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
+                float interpolation = r63.i.getInterpolation(min < 0.3f ? min / 0.3f : 1.0f);
+                r63 r63Var = r63.g;
+                float interpolation2 = r63Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
                 if (this.d) {
-                    M = bh4.A(1.0f, interpolation, bm.M(7.0f) - bm.M(2.1f), bm.M(2.1f) * interpolation);
-                    O = (1.0f - t63Var.getInterpolation(this.e / 2.0f)) * bm.O(1.5f);
+                    M = ah4.A(1.0f, interpolation, am.M(7.0f) - am.M(2.1f), am.M(2.1f) * interpolation);
+                    O = (1.0f - r63Var.getInterpolation(this.e / 2.0f)) * am.O(1.5f);
                 } else {
-                    M = ((bm.M(7.0f) - bm.M(2.1f)) * interpolation) + ((1.0f - interpolation) * bm.M(2.1f));
-                    O = bm.O(1.5f) * t63.h.getInterpolation(this.e / 2.0f);
+                    M = ((am.M(7.0f) - am.M(2.1f)) * interpolation) + ((1.0f - interpolation) * am.M(2.1f));
+                    O = am.O(1.5f) * r63.h.getInterpolation(this.e / 2.0f);
                 }
-                float M2 = bm.M(11.0f) / 2.0f;
-                float O2 = bm.O(2.0f);
-                float O3 = (bm.O(0.5f) * interpolation) - (bm.O(0.5f) * interpolation2);
+                float M2 = am.M(11.0f) / 2.0f;
+                float O2 = am.O(2.0f);
+                float O3 = (am.O(0.5f) * interpolation) - (am.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = nwb.d2;
+                    paint = jwb.d2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = nwb.c2;
+                    paint2 = jwb.c2;
                 }
-                if (paint.getStrokeWidth() != bm.M(0.8f)) {
-                    paint.setStrokeWidth(bm.M(0.8f));
+                if (paint.getStrokeWidth() != am.M(0.8f)) {
+                    paint.setStrokeWidth(am.M(0.8f));
                 }
                 int i = 0;
                 for (int i2 = 2; i < i2; i2 = 2) {
                     canvas.save();
-                    canvas.translate(bm.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (bm.M(9.0f) * i) + getBounds().left, bm.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
-                    RectF rectF = bm.P;
-                    rectF.set(0.0f, O3, bm.M(7.0f), bm.M(11.0f) - O3);
+                    canvas.translate(am.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (am.M(9.0f) * i) + getBounds().left, am.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
+                    RectF rectF = am.P;
+                    rectF.set(0.0f, O3, am.M(7.0f), am.M(11.0f) - O3);
                     canvas.drawOval(rectF, paint);
                     canvas.drawCircle(M, M2, O2, paint2);
                     canvas.restore();
@@ -142,13 +142,13 @@ public final class fj2 extends oab {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = nwb.d2;
+                    paint = jwb.d2;
                 }
-                if (paint.getStrokeWidth() != bm.M(2.0f)) {
-                    paint.setStrokeWidth(bm.M(2.0f));
+                if (paint.getStrokeWidth() != am.M(2.0f)) {
+                    paint.setStrokeWidth(am.M(2.0f));
                 }
                 canvas.save();
-                canvas.translate(0.0f, bm.M(this.b ? 1.0f : 2.0f) + (bm.M(14.0f) / 2));
+                canvas.translate(0.0f, am.M(this.b ? 1.0f : 2.0f) + (am.M(14.0f) / 2));
                 for (int i3 = 0; i3 < 4; i3++) {
                     int i4 = this.f;
                     if (i3 == 0) {
@@ -158,7 +158,7 @@ public final class fj2 extends oab {
                     } else {
                         paint.setAlpha(i4);
                     }
-                    float M3 = (bm.M(4.0f) * this.e) + (bm.M(4.0f) * i3);
+                    float M3 = (am.M(4.0f) * this.e) + (am.M(4.0f) * i3);
                     float f2 = -M3;
                     rectF2.set(f2, f2, M3, M3);
                     canvas.drawArc(rectF2, -15.0f, 30.0f, false, paint);
@@ -183,7 +183,7 @@ public final class fj2 extends oab {
         }
     }
 
-    @Override // oab
+    @Override // jab
     public final void e() {
         switch (this.a) {
             case 0:
@@ -199,9 +199,9 @@ public final class fj2 extends oab {
     public final int getIntrinsicHeight() {
         switch (this.a) {
             case 0:
-                return bm.M(18.0f);
+                return am.M(18.0f);
             default:
-                return bm.M(14.0f);
+                return am.M(14.0f);
         }
     }
 
@@ -209,9 +209,9 @@ public final class fj2 extends oab {
     public final int getIntrinsicWidth() {
         switch (this.a) {
             case 0:
-                return bm.M(20.0f);
+                return am.M(20.0f);
             default:
-                return bm.M(18.0f);
+                return am.M(18.0f);
         }
     }
 
@@ -258,6 +258,6 @@ public final class fj2 extends oab {
         this.g = paint;
         this.h = new Paint(1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.2f));
+        paint.setStrokeWidth(am.O(1.2f));
     }
 }

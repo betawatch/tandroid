@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class fe0 implements cc1 {
     public final ee0[] a;
@@ -16,12 +16,12 @@ public final class fe0 implements cc1 {
 
     public final void b() {
         for (ee0 ee0Var : this.a) {
-            or3 or3Var = ee0Var.f;
-            if (or3Var == null) {
-                hx5.e("handle");
+            nr3 nr3Var = ee0Var.f;
+            if (nr3Var == null) {
+                fx5.e("handle");
                 throw null;
             }
-            or3Var.dispose();
+            nr3Var.dispose();
         }
     }
 

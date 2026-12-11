@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class s10 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+    public static final s10 d = new r10().a();
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-    public s10() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+    public s10(r10 r10Var) {
+        this.a = r10Var.a;
+        this.b = r10Var.b;
+        this.c = r10Var.c;
     }
 
-    public final t10 a() {
-        if (this.a || !(this.b || this.c)) {
-            return new t10(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        bqb.d("Secondary offload attribute fields are true but primary isFormatSupported is false");
-        return null;
+        if (obj == null || s10.class != obj.getClass()) {
+            return false;
+        }
+        s10 s10Var = (s10) obj;
+        return this.a == s10Var.a && this.b == s10Var.b && this.c == s10Var.c;
     }
 
-    public /* synthetic */ s10(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public final int hashCode() {
+        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
     }
 }

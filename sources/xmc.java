@@ -1,40 +1,38 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xmc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public /* synthetic */ xmc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public /* synthetic */ xmc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        VideoEncodingService videoEncodingService = this.b;
         switch (b) {
             case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
                 break;
             default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
-                break;
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                au6 au6Var = MediaController.y().b0;
+                if (au6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(au6Var);
+                    break;
+                }
         }
-    }
-
-    public /* synthetic */ xmc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

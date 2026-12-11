@@ -1,13 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class mjd {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
-    public long c;
+    public static final dk6 b = new dk6("DiscoveryManager", null);
+    public final hmd a;
 
-    public mjd(m10 m10Var) {
-        this.a = m10Var.a;
+    public mjd(hmd hmdVar) {
+        this.a = hmdVar;
     }
 }

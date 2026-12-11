@@ -1,34 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum vpe implements x1f {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
+public final class vpe extends c4 {
+    public static final Parcelable.Creator<vpe> CREATOR = new eve((byte) 1);
+    public final int a;
+    public final boolean b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    vpe(int i) {
+    public vpe(int i, boolean z) {
         this.a = i;
+        this.b = z;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + vpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

@@ -1,41 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum v4c extends g5c {
+public enum v4c extends a5c {
     public v4c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("CdataSection", 66);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            q2cVar.c = g5c.z0;
-            return;
-        }
-        if (d == '\"') {
-            q2cVar.m(this);
-            q2cVar.c = g5c.A0;
-            return;
-        }
-        if (d == '\'') {
-            q2cVar.m(this);
-            q2cVar.c = g5c.B0;
-            return;
-        }
-        b3c b3cVar = g5c.a;
-        if (d == '>') {
-            q2cVar.m(this);
-            q2cVar.j();
-            q2cVar.c = b3cVar;
-        } else if (d != 65535) {
-            q2cVar.m(this);
-            q2cVar.j();
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        String c;
+        StringBuilder sb = k2cVar.h;
+        String[] strArr = rl1Var.h;
+        char[] cArr = rl1Var.a;
+        int p = rl1Var.p("]]>");
+        if (p != -1) {
+            c = rl1.c(cArr, strArr, rl1Var.e, p);
+            rl1Var.e += p;
         } else {
-            q2cVar.l(this);
-            q2cVar.j();
-            q2cVar.c = b3cVar;
+            rl1Var.b();
+            int i = rl1Var.e;
+            c = rl1.c(cArr, strArr, i, rl1Var.c - i);
+            rl1Var.e = rl1Var.c;
+        }
+        sb.append(c);
+        if (rl1Var.k("]]>") || rl1Var.j()) {
+            String sb2 = sb.toString();
+            y1c y1cVar = new y1c(5, (byte) 2);
+            y1cVar.e = sb2;
+            k2cVar.g(y1cVar);
+            k2cVar.c = a5c.a;
         }
     }
 }

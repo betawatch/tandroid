@@ -1,17 +1,44 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u5d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ su b;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class u5d implements wo {
-    public static final u5d a = new u5d();
-
-    public final boolean equals(Object obj) {
-        return obj instanceof u5d;
+    public /* synthetic */ u5d(su suVar, byte b) {
+        this.a = b;
+        this.b = suVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{u5d.class});
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        su suVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = suVar.a0;
+                gu0 gu0Var = suVar.c0;
+                if (!z) {
+                    gu0Var.clearFocus();
+                    am.w1(gu0Var);
+                    break;
+                } else {
+                    gu0Var.requestFocus();
+                    am.H3(gu0Var);
+                    break;
+                }
+            default:
+                suVar.B0 = true;
+                if (suVar.getParent() != null) {
+                    suVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    suVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

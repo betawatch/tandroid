@@ -1,7 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface wp4 {
-    Object i(xp4 xp4Var, gz2 gz2Var);
+public final class wp4 extends ez2 {
+    public vp4 a;
+    public kw8 b;
+    public h21 c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public int f;
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= TLObject.FLAG_31;
+        return mve.a(null, null, false, this);
+    }
 }

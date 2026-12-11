@@ -1,11 +1,19 @@
 // default package
 
-import java.io.Closeable;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface wr5 extends Closeable, a96, q18 {
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @xz7(r86.ON_DESTROY)
-    void close();
+public final class wr5 extends em7 implements vr5 {
+    public final hb4 f;
+
+    public wr5(mo6 mo6Var, Executor executor, hb4 hb4Var) {
+        super(mo6Var, executor);
+        this.f = hb4Var;
+    }
+
+    @Override // f18
+    public final hb4[] a() {
+        return new hb4[]{this.f};
+    }
 }

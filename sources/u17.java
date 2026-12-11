@@ -1,170 +1,151 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.view.Display;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class u17 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class u17 extends MediaRouter.Callback {
+    public final bn8 a;
 
-    public u17(Context context, so4 so4Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context == null) {
-            jh6.j("context must not be null");
-            throw null;
-        }
-        this.a = context;
-        if (so4Var == null) {
-            this.d = new so4((Object) new ComponentName(context, getClass()), (byte) 17);
-        } else {
-            this.d = so4Var;
+    public u17(bn8 bn8Var) {
+        this.a = bn8Var;
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        bn8 bn8Var = this.a;
+        if (bn8Var.n(routeInfo)) {
+            bn8Var.y();
         }
     }
 
-    public s17 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        jh6.j("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract t17 d(String str);
-
-    public t17 e(String str, String str2) {
-        if (str == null) {
-            jh6.j("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return d(str);
-        }
-        jh6.j("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(z07 z07Var);
-
-    public final void g(pr4 pr4Var) {
-        d27.b();
-        if (((pr4) this.n) != pr4Var) {
-            this.n = pr4Var;
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            ((d1) this.e).sendEmptyMessage(1);
-        }
-    }
-
-    public final void h(z07 z07Var) {
-        d27.b();
-        if (Objects.equals((z07) this.h, z07Var)) {
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        bn8 bn8Var = this.a;
+        bn8Var.getClass();
+        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
             return;
         }
-        this.h = z07Var;
-        if (this.b) {
+        zm8 zm8Var = (zm8) bn8Var.H.get(o);
+        String str = zm8Var.b;
+        CharSequence name = zm8Var.a.getName(bn8Var.a);
+        k07 k07Var = new k07(str, name != null ? name.toString() : "");
+        bn8Var.u(zm8Var, k07Var);
+        zm8Var.c = k07Var.b();
+        bn8Var.y();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        bn8 bn8Var = this.a;
+        int o = bn8Var.o(routeInfo);
+        if (o >= 0) {
+            zm8 zm8Var = (zm8) bn8Var.H.get(o);
+            Display presentationDisplay = routeInfo.getPresentationDisplay();
+            int displayId = presentationDisplay != null ? presentationDisplay.getDisplayId() : -1;
+            if (displayId != zm8Var.c.a.getInt("presentationDisplayId", -1)) {
+                l07 l07Var = zm8Var.c;
+                if (l07Var == null) {
+                    ih6.i("descriptor must not be null");
+                    return;
+                }
+                Bundle bundle = new Bundle(l07Var.a);
+                ArrayList c = l07Var.c();
+                ArrayList b = l07Var.b();
+                HashSet a = l07Var.a();
+                bundle.putInt("presentationDisplayId", displayId);
+                bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                zm8Var.c = new l07(bundle);
+                bn8Var.y();
+            }
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        bn8 bn8Var = this.a;
+        bn8Var.getClass();
+        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
             return;
         }
-        this.b = true;
-        ((d1) this.e).sendEmptyMessage(2);
+        bn8Var.H.remove(o);
+        bn8Var.y();
     }
 
-    public abstract Object i(hv3 hv3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        p17 a;
+        bn8 bn8Var = this.a;
+        if (routeInfo == bn8Var.s.getSelectedRoute(8388611)) {
+            an8 s = bn8.s(routeInfo);
+            if (s != null) {
+                s.a.l();
                 return;
             }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
+            int o = bn8Var.o(routeInfo);
+            if (o >= 0) {
+                zm8 zm8Var = (zm8) bn8Var.H.get(o);
+                e55 e55Var = bn8Var.r;
+                String str = zm8Var.b;
+                e55Var.a.removeMessages(ru7.k4);
+                o17 d = e55Var.d(e55Var.s);
+                if (d == null || (a = d.a(str)) == null) {
+                    return;
+                }
+                a.l();
             }
         }
     }
 
-    public final Object m() {
-        hv3 hv3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                hv3Var = hv3.c(this.a, hv3.c, (String) this.f);
-            } catch (ev3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    hv3Var = hv3.c(this.a, hv3.b, concat);
-                } catch (ev3 e) {
-                    y0f.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    hv3Var = null;
-                }
-            }
-            if (hv3Var != null) {
-                try {
-                    this.n = i(hv3Var, this.a);
-                } catch (RemoteException | ev3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
-        }
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
+        this.a.getClass();
     }
 
-    public u17(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        bn8 bn8Var = this.a;
+        bn8Var.getClass();
+        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        zm8 zm8Var = (zm8) bn8Var.H.get(o);
+        int volume = routeInfo.getVolume();
+        if (volume != zm8Var.c.a.getInt("volume")) {
+            l07 l07Var = zm8Var.c;
+            if (l07Var == null) {
+                ih6.i("descriptor must not be null");
+                return;
+            }
+            Bundle bundle = new Bundle(l07Var.a);
+            ArrayList c = l07Var.c();
+            ArrayList b = l07Var.b();
+            HashSet a = l07Var.a();
+            bundle.putInt("volume", volume);
+            bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+            bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+            bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+            zm8Var.c = new l07(bundle);
+            bn8Var.y();
+        }
     }
 }

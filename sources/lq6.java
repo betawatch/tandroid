@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class lq6 implements pv4 {
-    public final /* synthetic */ wr3 a;
-    public final /* synthetic */ Object b;
+import java.util.Map;
 
-    public lq6(wr3 wr3Var, Object obj) {
-        this.a = wr3Var;
-        this.b = obj;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class lq6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ oq6 c;
+
+    public lq6(Map.Entry entry, oq6 oq6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = oq6Var;
     }
 
-    @Override // pv4
-    public final Object apply(Object obj) {
-        return ((pv4) this.a.b).apply(obj);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.c(entry.getKey(), entry.getValue());
     }
 }

@@ -1,141 +1,51 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class j03 extends Drawable {
-    public final /* synthetic */ byte a = 0;
-    public final TextPaint b;
-    public String c;
-    public final RectF d;
-    public float e;
-    public final Paint f;
-    public final Object g;
+public final class j03 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
 
-    public j03(dz9 dz9Var) {
-        this.g = dz9Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.f = new Paint(1);
-        String M0 = kh6.M0(2131743059, null);
-        this.c = M0;
-        this.d = new RectF();
-        textPaint.setTextSize(bm.M(11.0f));
-        textPaint.setTypeface(bm.o());
-        textPaint.setColor(-1);
-        this.e = textPaint.measureText(M0);
+    public /* synthetic */ j03(byte b) {
+        this.a = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        Object obj = this.g;
-        Paint paint = this.f;
-        RectF rectF = this.d;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), (TextPaint) paint);
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(bm.M(2.0f) + bounds.left, bm.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + bm.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + bm.M(1.0f) + getBounds().top);
-                drawable.draw(canvas);
-                String str = this.c;
-                if (str != null) {
-                    canvas.drawText(str, bm.M(16.5f) + bounds.left, bm.M(13.0f) + bounds.top, textPaint);
-                    break;
-                }
-                break;
-            default:
-                Rect bounds2 = getBounds();
-                float M = bm.M(6.0f) + bounds2.left;
-                float f = bounds2.top;
-                int M2 = bm.M(6.0f) + bounds2.left;
-                float f2 = this.e;
-                rectF.set(M, f, op9.w(16.0f, (int) Math.ceil(f2), M2), bounds2.bottom);
-                dz9 dz9Var = (dz9) obj;
-                paint.setColor(vo2.f(dz9Var.x0, -12761513, -1163700));
-                canvas.drawRoundRect(rectF, bm.M(9.0f), bm.M(9.0f), paint);
-                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-                canvas.drawText(this.c, rectF.centerX() - (f2 / 2.0f), lu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (dz9Var.w0) {
-                    paint.setColor(-1163700);
-                    canvas.drawCircle(rectF.right + bm.M(10.0f), rectF.centerY(), bm.M(4.0f), paint);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-        }
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return (int) (bm.M(23.0f) + this.e);
-            default:
-                return op9.w(16.0f, (int) Math.ceil(this.e), bm.M(6.0f)) + (((dz9) this.g).w0 ? bm.M(14.0f) : 0);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -1;
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return am.M(16.0f);
+            case 1:
+                return (int) paint.measureText(charSequence, i, i2);
+            case 2:
+                return am.M(12.0f);
+            case 3:
+                return am.M(12.0f);
+            default:
+                return am.M(16.0f);
+        }
     }
 
-    private final void a(int i) {
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    private final void b(int i) {
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    private final void c(ColorFilter colorFilter) {
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    private final void d(ColorFilter colorFilter) {
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    public j03(Context context) {
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        this.d = new RectF();
-        textPaint.setColor(-1);
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint2.setColor(-6915073);
-        this.g = context.getDrawable(R.drawable.mini_boost_badge);
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

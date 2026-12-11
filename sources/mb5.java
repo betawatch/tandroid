@@ -8,9 +8,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, m8, o7 {
+public final /* synthetic */ class mb5 implements oe9, ty7, NativeInstance.AudioLevelsCallback, m8, o7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ xe5 b;
 
@@ -19,7 +19,52 @@ public final /* synthetic */ class mb5 implements xe9, gz7, NativeInstance.Audio
         this.b = xe5Var;
     }
 
-    @Override // xe9
+    @Override // ty7
+    public final kbd F0(View view, kbd kbdVar) {
+        hbd hbdVar = kbdVar.a;
+        xv5 f = hbdVar.f(647);
+        xv5 f2 = hbdVar.f(8);
+        xe5 xe5Var = this.b;
+        dd5 dd5Var = xe5Var.w1;
+        int max = Math.max(f2.d, (dd5Var.N || dd5Var.e) ? dd5Var.getKeyboardHeight() : 0);
+        ViewGroup.LayoutParams layoutParams = xe5Var.Q3.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
+        }
+        if (dd5Var.getEmojiView() != null) {
+            dd5Var.getEmojiView().setBottomInset(f.d);
+        }
+        ViewGroup viewGroup = xe5Var.b;
+        int i = xe5Var.s0;
+        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
+        xe5Var.b.requestLayout();
+        if (max == 0 && !dd5Var.N && !dd5Var.e && !dd5Var.O) {
+            dd5Var.k();
+        }
+        if (max > 0) {
+            ec9 ec9Var = xe5Var.z1;
+            if (ec9Var == null) {
+                e Q = LaunchActivity.Q();
+                ec9Var = null;
+                if (Q != null) {
+                    ec9 ec9Var2 = new ec9(1, xe5Var.a, xe5Var.H0, xe5Var.getContext(), Q);
+                    xe5Var.z1 = ec9Var2;
+                    ec9Var2.setDelegate(new de5(xe5Var));
+                    xe5Var.b.addView(xe5Var.z1, b1f.e(-2, 52, 81));
+                    xe5Var.z1.m(null, null, false);
+                    xe5Var.v1.bringToFront();
+                    xe5Var.u1.bringToFront();
+                    ec9Var = xe5Var.z1;
+                }
+            }
+            xe5Var.z1 = ec9Var;
+        }
+        dd5Var.M(f2.d, false);
+        xe5Var.s3.j(kbdVar);
+        return kbd.b;
+    }
+
+    @Override // oe9
     public final boolean d(int i, View view) {
         byte b = this.a;
         xe5 xe5Var = this.b;
@@ -40,58 +85,13 @@ public final /* synthetic */ class mb5 implements xe9, gz7, NativeInstance.Audio
                     return false;
                 }
                 xe5Var.z1();
-                la9 la9Var = ((mh5) view).f;
-                if (!la9Var.isEnabled()) {
+                ca9 ca9Var = ((mh5) view).f;
+                if (!ca9Var.isEnabled()) {
                     return false;
                 }
-                la9Var.callOnClick();
+                ca9Var.callOnClick();
                 return true;
         }
-    }
-
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        pbd pbdVar = sbdVar.a;
-        yv5 f = pbdVar.f(647);
-        yv5 f2 = pbdVar.f(8);
-        xe5 xe5Var = this.b;
-        dd5 dd5Var = xe5Var.w1;
-        int max = Math.max(f2.d, (dd5Var.N || dd5Var.e) ? dd5Var.getKeyboardHeight() : 0);
-        ViewGroup.LayoutParams layoutParams = xe5Var.Q3.getLayoutParams();
-        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
-        }
-        if (dd5Var.getEmojiView() != null) {
-            dd5Var.getEmojiView().setBottomInset(f.d);
-        }
-        ViewGroup viewGroup = xe5Var.b;
-        int i = xe5Var.s0;
-        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
-        xe5Var.b.requestLayout();
-        if (max == 0 && !dd5Var.N && !dd5Var.e && !dd5Var.O) {
-            dd5Var.k();
-        }
-        if (max > 0) {
-            nc9 nc9Var = xe5Var.z1;
-            if (nc9Var == null) {
-                e Q = LaunchActivity.Q();
-                nc9Var = null;
-                if (Q != null) {
-                    nc9 nc9Var2 = new nc9(1, xe5Var.a, xe5Var.H0, xe5Var.getContext(), Q);
-                    xe5Var.z1 = nc9Var2;
-                    nc9Var2.setDelegate(new de5(xe5Var));
-                    xe5Var.b.addView(xe5Var.z1, k1f.e(-2, 52, 81));
-                    xe5Var.z1.m(null, null, false);
-                    xe5Var.v1.bringToFront();
-                    xe5Var.u1.bringToFront();
-                    nc9Var = xe5Var.z1;
-                }
-            }
-            xe5Var.z1 = nc9Var;
-        }
-        dd5Var.M(f2.d, false);
-        xe5Var.s3.j(sbdVar);
-        return sbd.b;
     }
 
     @Override // m8
@@ -104,13 +104,13 @@ public final /* synthetic */ class mb5 implements xe9, gz7, NativeInstance.Audio
     }
 
     @Override // o7
-    public final void k(int i) {
+    public final void j(int i) {
         this.b.D1.getActionBarMenuOnItemClick().b(i);
     }
 
     @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
     public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        ig9 L;
+        zf9 L;
         xe5 xe5Var = this.b;
         pc5 pc5Var = xe5Var.a4;
         tc5 tc5Var = xe5Var.P3;
@@ -120,7 +120,7 @@ public final /* synthetic */ class mb5 implements xe9, gz7, NativeInstance.Audio
                 if (tc5Var.b) {
                     for (int i2 = 0; i2 < pc5Var.getChildCount(); i2++) {
                         cf5 cf5Var = (cf5) pc5Var.getChildAt(i2);
-                        if (pa7.C1(cf5Var.getParticipant().peer) == pa7.C1(groupCallParticipant.peer)) {
+                        if (ca7.C1(cf5Var.getParticipant().peer) == ca7.C1(groupCallParticipant.peer)) {
                             cf5Var.setAmplitude(fArr[i] * 15.0f);
                         }
                     }

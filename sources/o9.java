@@ -7,7 +7,7 @@ import android.os.Handler;
 import java.lang.reflect.Method;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class o9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class o9 implements Runnable {
                                     Application application = activity.getApplication();
                                     q9 q9Var = new q9(activity);
                                     application.registerActivityLifecycleCallbacks(q9Var);
-                                    handler.post(new qzd(q9Var, obj2, (byte) 1));
+                                    handler.post(new jzd(q9Var, obj2, (byte) 1));
                                     try {
                                         if (i == 26 || i == 27) {
                                             Boolean bool = Boolean.FALSE;
@@ -45,10 +45,10 @@ public final /* synthetic */ class o9 implements Runnable {
                                         } else {
                                             activity.recreate();
                                         }
-                                        handler.post(new iw4(application, q9Var, (byte) 2));
+                                        handler.post(new gw4(application, q9Var, (byte) 2));
                                         break;
                                     } catch (Throwable th) {
-                                        handler.post(new iw4(application, q9Var, (byte) 2));
+                                        handler.post(new gw4(application, q9Var, (byte) 2));
                                         throw th;
                                     }
                                 }
@@ -65,7 +65,7 @@ public final /* synthetic */ class o9 implements Runnable {
                 break;
             case 1:
                 int i2 = ChatActivityEnterView.W7;
-                bm.N3(activity);
+                am.N3(activity);
                 break;
             case 2:
                 v11.u(activity, "https://promote.telegram.org/guidelines");
@@ -77,7 +77,7 @@ public final /* synthetic */ class o9 implements Runnable {
                 v11.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             default:
-                v11.u(activity, kh6.M0(2131744556, null));
+                v11.u(activity, jh6.M0(2131744542, null));
                 break;
         }
     }

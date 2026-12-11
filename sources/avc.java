@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class avc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -19,12 +19,27 @@ public final /* synthetic */ class avc implements ValueAnimator.AnimatorUpdateLi
         bvc bvcVar = this.b;
         switch (b) {
             case 0:
-                bvcVar.getClass();
-                bvcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bvcVar.a(bvcVar.S, bvcVar.T);
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                bvcVar.d = intValue;
+                bvcVar.e = intValue;
+                bvcVar.f = intValue;
+                bvcVar.h = intValue;
+                bvcVar.n = intValue;
+                bvcVar.invalidate();
                 break;
             default:
-                bvcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.d = am.X1(floatValue, bvcVar.G, am.M(56.0f));
+                bvcVar.e = am.X1(floatValue, bvcVar.G, am.M(36.0f));
+                bvcVar.f = am.X1(floatValue, bvcVar.G, am.M(60.0f));
+                bvcVar.h = am.X1(floatValue, bvcVar.G, am.M(36.0f));
+                bvcVar.n = am.X1(floatValue, bvcVar.G, am.M(64.0f));
+                bvcVar.r = am.X1(floatValue, 0, am.M(50.0f));
+                bvcVar.s = am.X1(floatValue, 0, am.M(20.0f));
+                bvcVar.w = am.X1(floatValue, 0, 0);
+                bvcVar.x = am.X1(floatValue, 0, am.M(-20.0f));
+                bvcVar.y = am.X1(floatValue, 0, am.M(-40.0f));
                 bvcVar.invalidate();
                 break;
         }

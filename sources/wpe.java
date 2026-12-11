@@ -1,44 +1,7 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wpe extends sh0 {
-    public final i7e q;
-
-    public wpe(i7e i7eVar, tfd tfdVar) {
-        super(zk2.j, tfdVar);
-        this.q = i7eVar;
-    }
-
-    @Override // sh0
-    public final void n(h55 h55Var) {
-        i7e i7eVar = this.q;
-        v0f v0fVar = (v0f) h55Var;
-        pve pveVar = new pve(this);
-        try {
-            oqe oqeVar = i7eVar.r;
-            int c = oqeVar.c();
-            byte[] bArr = new byte[c];
-            hie.b(oqeVar, bArr, c);
-            i7eVar.b = bArr;
-            fjf fjfVar = (fjf) v0fVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = gud.a;
-            obtain.writeStrongBinder(pveVar);
-            obtain.writeInt(1);
-            i7eVar.writeToParcel(obtain, 0);
-            try {
-                fjfVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
-    }
+public abstract class wpe extends scd implements kve {
+    public static final /* synthetic */ int b = 0;
 }

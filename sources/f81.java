@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class f81 extends i71 {
     public final /* synthetic */ g81 f0;
@@ -38,7 +38,7 @@ public final class f81 extends i71 {
             }
         }
         if (i2 >= 0) {
-            i81Var.b.k1(new te(i2, (byte) 2), 0, true);
+            i81Var.b.k1(new se(i2, (byte) 2), 0, true);
         } else {
             i81Var.b.t1();
         }

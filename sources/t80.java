@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class t80 implements sy7 {
+public final class t80 implements fy7 {
     public static final t80 a = new t80();
-    public static final ce4 b = new ce4("currentCacheSizeBytes", k10.n(k10.m(y49.class, new ty(1))));
-    public static final ce4 c = new ce4("maxCacheSizeBytes", k10.n(k10.m(y49.class, new ty(2))));
+    public static final be4 b = new be4("currentCacheSizeBytes", j10.n(j10.m(n49.class, new sy(1))));
+    public static final be4 c = new be4("maxCacheSizeBytes", j10.n(j10.m(n49.class, new sy(2))));
 
-    @Override // x54
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        qdb qdbVar = (qdb) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.g(b, qdbVar.a);
-        ty7Var.g(c, qdbVar.b);
+        ldb ldbVar = (ldb) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.g(b, ldbVar.a);
+        gy7Var.g(c, ldbVar.b);
     }
 }

@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzaf extends lob implements tv4 {
+final class zzaf extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -14,23 +14,23 @@ final class zzaf extends lob implements tv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzajVar;
         this.zzc = str;
         this.zzd = zzhkVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, dz2Var);
         zzafVar.zze = obj;
         return zzafVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzaf) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     @Override // yg0
@@ -38,9 +38,9 @@ final class zzaf extends lob implements tv4 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        f7f.b(obj);
+        w6f.b(obj);
         if (i == 0) {
-            b03 b03Var = (b03) this.zze;
+            yz2 yz2Var = (yz2) this.zze;
             ArrayList arrayList = new ArrayList();
             zzaj zzajVar = this.zzb;
             String str = this.zzc;
@@ -55,18 +55,18 @@ final class zzaf extends lob implements tv4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(x3e.b(b03Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(q3e.b(yz2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            v06[] v06VarArr = (v06[]) arrayList2.toArray(new v06[0]);
-            v06[] v06VarArr2 = (v06[]) Arrays.copyOf(v06VarArr, v06VarArr.length);
+            t06[] t06VarArr = (t06[]) arrayList2.toArray(new t06[0]);
+            t06[] t06VarArr2 = (t06[]) Arrays.copyOf(t06VarArr, t06VarArr.length);
             this.zza = 1;
-            Object c = r1e.c(v06VarArr2, this);
-            c03 c03Var = c03.a;
-            if (c == c03Var) {
-                return c03Var;
+            Object c = k1e.c(t06VarArr2, this);
+            zz2 zz2Var = zz2.a;
+            if (c == zz2Var) {
+                return zz2Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new dm9(zzp);
+        return new vl9(zzp);
     }
 }

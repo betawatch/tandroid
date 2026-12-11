@@ -1,19 +1,40 @@
 // default package
 
-import android.telephony.PhoneStateListener;
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ut6 extends PhoneStateListener {
-    public final /* synthetic */ MediaController a;
+public final /* synthetic */ class ut6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vt6 b;
 
-    public ut6(MediaController mediaController) {
-        this.a = mediaController;
+    public /* synthetic */ ut6(vt6 vt6Var, byte b) {
+        this.a = b;
+        this.b = vt6Var;
     }
 
-    @Override // android.telephony.PhoneStateListener
-    public final void onCallStateChanged(int i, String str) {
-        bm.f3(new v23((Object) this, i, (byte) 24));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vt6 vt6Var = this.b;
+        switch (b) {
+            case 0:
+                vt6Var.d();
+                am.f3(new ut6(vt6Var, (byte) 1));
+                break;
+            default:
+                vt6Var.X = false;
+                vt6Var.Y = false;
+                vt6Var.Z = null;
+                ArrayList arrayList = vt6Var.a0;
+                vt6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

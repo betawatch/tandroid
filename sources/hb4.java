@@ -1,97 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hb4 implements Application.ActivityLifecycleCallbacks {
-    public final ArrayDeque a = new ArrayDeque(10);
+public final class hb4 extends c4 {
+    public static final Parcelable.Creator<hb4> CREATOR = new bnd(18);
+    public final String a;
+    public final int b;
+    public final long c;
+    public final boolean d;
 
-    public final void a(Intent intent) {
-        ArrayDeque arrayDeque = this.a;
-        Bundle bundle = null;
-        try {
-            Bundle extras = intent.getExtras();
-            if (extras != null) {
-                String string = extras.getString("google.message_id");
-                if (string == null) {
-                    string = extras.getString("message_id");
-                }
-                if (!TextUtils.isEmpty(string)) {
-                    if (arrayDeque.contains(string)) {
-                        return;
-                    } else {
-                        arrayDeque.add(string);
-                    }
-                }
-                bundle = extras.getBundle("gcm.n.analytics_data");
+    public hb4(String str, int i, long j, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = z;
+    }
+
+    public final long b() {
+        long j = this.c;
+        return j == -1 ? this.b : j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hb4) {
+            hb4 hb4Var = (hb4) obj;
+            if (d4f.a(this.a, hb4Var.a) && b() == hb4Var.b() && this.d == hb4Var.d) {
+                return true;
             }
-        } catch (RuntimeException e) {
-            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
         }
-        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
-            if (bundle != null) {
-                if ("1".equals(bundle.getString("google.c.a.tc"))) {
-                    if (sl4.c().b(lk.class) != null) {
-                        ffc.d();
-                        return;
-                    } else {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
-                        }
-                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
-                    }
-                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
-                }
-            }
-            c3f.c("_no", bundle);
-        }
+        return false;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        Intent intent = activity.getIntent();
-        if (intent == null) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT <= 25) {
-            new Handler(Looper.getMainLooper()).post(new i04(this, intent, (byte) 14));
-        } else {
-            a(intent);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
+    public final String toString() {
+        it4 it4Var = new it4(this);
+        it4Var.d(this.a, "name");
+        it4Var.d(Long.valueOf(b()), "version");
+        it4Var.d(Boolean.valueOf(this.d), "is_fully_rolled_out");
+        return it4Var.toString();
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        long b = b();
+        i7f.q(parcel, 3, 8);
+        parcel.writeLong(b);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        i7f.s(parcel, r);
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    public hb4(String str, long j) {
+        this(str, -1, j, false);
     }
 }

@@ -1,27 +1,9 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class o1b extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ h3b b;
-
-    public o1b(h3b h3bVar, long j) {
-        this.b = h3bVar;
-        this.a = j;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.T1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-    }
+public interface o1b {
+    void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z);
 }

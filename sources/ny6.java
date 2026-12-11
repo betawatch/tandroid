@@ -1,63 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class ny6 {
-    public static final ny6 i = new ny6(new my6());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
+public abstract class ny6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    public ny6(my6 my6Var) {
-        this.a = wkc.i0(my6Var.a);
-        this.c = wkc.i0(my6Var.b);
-        this.b = my6Var.a;
-        this.d = my6Var.b;
-        this.e = my6Var.c;
-        this.f = my6Var.d;
-        this.g = my6Var.e;
-        this.h = my6Var.f;
-    }
-
-    public final my6 a() {
-        my6 my6Var = new my6();
-        my6Var.a = this.b;
-        my6Var.b = this.d;
-        my6Var.c = this.e;
-        my6Var.d = this.f;
-        my6Var.e = this.g;
-        my6Var.f = this.h;
-        return my6Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static synchronized void a(String str) {
+        synchronized (ny6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
         }
-        if (!(obj instanceof ny6)) {
-            return false;
-        }
-        ny6 ny6Var = (ny6) obj;
-        return this.b == ny6Var.b && this.d == ny6Var.d && this.e == ny6Var.e && this.f == ny6Var.f && this.g == ny6Var.g && this.h == ny6Var.h;
     }
 
-    public final int hashCode() {
-        long j2 = this.b;
-        int i2 = ((int) (j2 ^ (j2 >>> 32))) * 31;
-        long j3 = this.d;
-        return ((((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+    public static synchronized String b() {
+        String str;
+        synchronized (ny6.class) {
+            str = b;
+        }
+        return str;
     }
 }

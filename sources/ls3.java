@@ -2,43 +2,86 @@
 
 import java.io.File;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ls3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qs3 b;
-    public final /* synthetic */ File c;
+public final class ls3 implements nu7 {
+    public final int a;
+    public final File b;
+    public ca7 c;
+    public final js3 d;
+    public final ks3 e;
+    public final is3 f;
 
-    public /* synthetic */ ls3(qs3 qs3Var, File file, byte b) {
-        this.a = b;
-        this.b = qs3Var;
-        this.c = file;
+    public ls3(int i, kgb kgbVar, File file, js3 js3Var, ks3 ks3Var, is3 is3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = js3Var;
+        this.e = ks3Var;
+        this.f = is3Var;
+        if (this.c != null) {
+            return;
+        }
+        ru7.f(i).a(this, ru7.c2);
+        ru7.f(i).a(this, ru7.d2);
+        ru7.f(i).a(this, ru7.e2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new ca7(i, tL_message, null, false, false);
+        kgbVar.s(new fm3(this, (byte) 4));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        qs3 qs3Var = this.b;
-        switch (b) {
-            case 0:
-                if (qs3Var.c && qs3Var.r != null) {
-                    MediaController.g0(file.getAbsolutePath(), qs3Var.getContext(), 1, null, null, new ms3(qs3Var, (byte) 1));
-                    break;
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        ru7.f(i).n(this, ru7.c2);
+        ru7.f(i).n(this, ru7.d2);
+        ru7.f(i).n(this, ru7.e2);
+        if (z) {
+            MediaController.y().c(this.c);
+        }
+        this.c = null;
+    }
+
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.c2) {
+            return;
+        }
+        if (i != ru7.d2) {
+            if (i == ru7.e2 && ((ca7) objArr[0]) == this.c) {
+                a(false);
+                try {
+                    File file = this.b;
+                    if (file != null) {
+                        file.delete();
+                    }
+                } catch (Exception unused) {
                 }
-                break;
-            case 1:
-                qs3Var.r.c(file);
-                if (qs3Var.c && qs3Var.r != null) {
-                    bm.f3(new ls3(qs3Var, file, b2));
-                    break;
+                this.f.run();
+                return;
+            }
+            return;
+        }
+        if (((ca7) objArr[0]) == this.c) {
+            ((Long) objArr[2]).getClass();
+            long longValue = ((Long) objArr[3]).longValue();
+            Float f = (Float) objArr[4];
+            f.getClass();
+            this.e.a(f);
+            if (longValue > 0) {
+                this.d.run();
+                VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                if (videoEncodingService != null) {
+                    videoEncodingService.stopSelf();
                 }
-                break;
-            default:
-                MediaController.g0(file.getAbsolutePath(), qs3Var.getContext(), 0, null, null, new ms3(qs3Var, (byte) 2));
-                break;
+                a(false);
+            }
         }
     }
 }

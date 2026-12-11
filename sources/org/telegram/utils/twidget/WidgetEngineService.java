@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
@@ -32,32 +32,32 @@ public class WidgetEngineService extends Service {
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(j1c j1cVar, String str) {
+    public static byte[] c(cyb cybVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            jh6.j("Invalid bundle path");
+            ih6.i("Invalid bundle path");
             return null;
         }
-        InputStream o = j1cVar.o("WidgetJS/".concat(str));
+        InputStream m = cybVar.m("WidgetJS/".concat(str));
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[TLObject.FLAG_14];
             while (true) {
-                int read = o.read(bArr);
+                int read = m.read(bArr);
                 if (read == -1) {
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    o.close();
+                    m.close();
                     return byteArray;
                 }
                 byteArrayOutputStream.write(bArr, 0, read);
             }
         } catch (Throwable th) {
-            if (o != null) {
+            if (m != null) {
                 try {
-                    o.close();
+                    m.close();
                 } catch (Throwable th2) {
                     th.addSuppressed(th2);
                 }
@@ -104,12 +104,12 @@ public class WidgetEngineService extends Service {
     public static void f(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            bqb.d("libtwidget is missing");
+            xpb.d("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            g(new j1c(zipFile, (byte) 22));
+            g(new cyb(zipFile, (byte) 23));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -125,10 +125,10 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(j1c j1cVar) {
+    public static synchronized String g(cyb cybVar) {
         String[] strArr;
         int i;
-        j1c j1cVar2 = j1cVar;
+        cyb cybVar2 = cybVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -136,10 +136,10 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream o = j1cVar2.o("manifest.txt");
+                    InputStream m = cybVar2.m("manifest.txt");
                     try {
-                        String a = ead.a(o);
-                        o.close();
+                        String a = w9d.a(m);
+                        m.close();
                         String[] split = a.split("\n");
                         int length = split.length;
                         byte[] bArr = null;
@@ -153,7 +153,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(j1cVar2, split2[1]);
+                                byte[] c2 = c(cybVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -184,7 +184,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            j1cVar2 = j1cVar;
+                            cybVar2 = cybVar;
                             split = strArr;
                             length = i;
                         }
@@ -225,10 +225,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                prd.a();
+                ird.a();
                 d.prestartCoreThread();
                 try {
-                    g(new j1c(assets, (byte) 23));
+                    g(new cyb(assets, (byte) 24));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

@@ -1,26 +1,98 @@
 // default package
 
-import android.os.Parcel;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class w0f extends zcd implements c6f {
-    public w0f() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public abstract class w0f implements Cloneable {
+    public final a1f a;
+    public a1f b;
+    public boolean c = false;
+
+    public w0f(a1f a1fVar) {
+        this.a = a1fVar;
+        this.b = (a1f) a1fVar.d(4);
     }
 
-    @Override // zcd
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    public static void b(a1f a1fVar, a1f a1fVar2) {
+        s9f s9fVar = s9f.c;
+        s9fVar.getClass();
+        s9fVar.a(a1fVar.getClass()).e(a1fVar, a1fVar2);
+    }
+
+    public final void a(a1f a1fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        sje sjeVar = (sje) nud.a(parcel, sje.CREATOR);
-        nud.b(parcel);
-        t(sjeVar);
-        return true;
+        b(this.b, a1fVar);
+    }
+
+    public final void c(byte[] bArr, int i, eye eyeVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            s9f s9fVar = s9f.c;
+            a1f a1fVar = this.b;
+            s9fVar.getClass();
+            kaf a = s9fVar.a(a1fVar.getClass());
+            a1f a1fVar2 = this.b;
+            kod kodVar = new kod();
+            eyeVar.getClass();
+            a.c(a1fVar2, bArr, 0, i, kodVar);
+        } catch (s2f e) {
+            throw e;
+        } catch (IOException e2) {
+            odc.g("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw s2f.a();
+        }
+    }
+
+    public final /* synthetic */ Object clone() {
+        w0f w0fVar = (w0f) this.a.d(5);
+        w0fVar.a(e());
+        return w0fVar;
+    }
+
+    public final void d() {
+        a1f a1fVar = (a1f) this.b.d(4);
+        b(a1fVar, this.b);
+        this.b = a1fVar;
+    }
+
+    public final a1f e() {
+        boolean z = this.c;
+        a1f a1fVar = this.b;
+        if (z) {
+            return a1fVar;
+        }
+        s9f s9fVar = s9f.c;
+        s9fVar.getClass();
+        s9fVar.a(a1fVar.getClass()).b(a1fVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final a1f f() {
+        a1f e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                s9f s9fVar = s9f.c;
+                s9fVar.getClass();
+                z = s9fVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new yr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

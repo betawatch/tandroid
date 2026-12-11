@@ -1,60 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gvd extends tvd {
-    public final transient tvd r;
+public final class gvd extends nvd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ nvd w;
 
-    public gvd(tvd tvdVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gvd(nvd nvdVar, int i, int i2) {
         super((byte) 4);
-        this.r = tvdVar;
-    }
-
-    @Override // tvd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+        this.w = nvdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        tvd tvdVar = this.r;
-        pef.a(i, tvdVar.size());
-        return tvdVar.get((tvdVar.size() - 1) - i);
+        hef.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // tvd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
-        }
-        return -1;
+    @Override // zcd
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    @Override // tvd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
+    @Override // zcd
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.r.size();
+        return this.s;
     }
 
-    @Override // tvd
-    public final tvd y() {
-        return this.r;
+    @Override // zcd
+    public final Object[] v() {
+        return this.w.v();
     }
 
-    @Override // tvd, java.util.List
+    @Override // nvd, java.util.List
     /* renamed from: z */
-    public final tvd subList(int i, int i2) {
-        tvd tvdVar = this.r;
-        pef.b(i, i2, tvdVar.size());
-        return tvdVar.subList(tvdVar.size() - i2, tvdVar.size() - i).y();
+    public final nvd subList(int i, int i2) {
+        hef.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,97 +1,29 @@
 // default package
 
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class as7 implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zs7 b;
-
-    public /* synthetic */ as7(zs7 zs7Var, byte b) {
-        this.a = b;
-        this.b = zs7Var;
+public final class as7 extends rj4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        us7 us7Var;
-        byte b = this.a;
-        byte b2 = 3;
-        zs7 zs7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !zs7Var.h) {
-                    bm.g3(new zr7(zs7Var, b2), 420L);
-                    break;
-                }
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !zs7Var.h) {
-                    bm.g3(new zr7(zs7Var, b2), 420L);
-                    zs7Var.s1(1, true);
-                    break;
-                }
-                break;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = zs7Var.d;
-                if (!zs7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    zs7Var.Y1(zs7Var.b[0]);
-                    zs7Var.Z1(true);
-                    break;
-                }
-                break;
-            case 3:
-                zs7Var.o1((String) obj);
-                break;
-            case 4:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error != null && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text) && !zs7Var.h) {
-                    lu2.u(null, 2131747972, m41.b0(zs7Var), R.raw.error, 36);
-                    break;
-                }
-                break;
-            case 5:
-                zs7Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = zs7Var.j0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                zs7Var.Y1(zs7Var.b[1]);
-                zs7Var.Z1(true);
-                break;
-            case 6:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!zs7Var.h && (us7Var = zs7Var.b[0].g) != null) {
-                    for (int i = 0; i < us7Var.getChildCount(); i++) {
-                        View childAt = us7Var.getChildAt(i);
-                        if (childAt instanceof qc4) {
-                            qc4 qc4Var = (qc4) childAt;
-                            if (qc4Var.getMessage() != null && qc4Var.getMessage().k == message) {
-                                qc4Var.D(true);
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                HashSet hashSet3 = zs7Var.r0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                zs7Var.Y1(zs7Var.b[0]);
-                zs7Var.Z1(true);
-                break;
+    @Override // rj4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (am.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = gp9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (nj4) this.h.get(i3)).a(false), i4);
+            i3++;
         }
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

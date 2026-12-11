@@ -1,50 +1,23 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hr6 extends hs4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+public final class hr6 extends j0c {
+    public final my6 e;
 
-    public hr6(o0c o0cVar, Object obj, Object obj2) {
-        super(o0cVar);
-        this.f = obj;
-        this.g = obj2;
+    public hr6(my6 my6Var) {
+        this.e = my6Var;
     }
 
-    @Override // hs4, o0c
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
+    @Override // j0c
+    public final i0c m(int i, i0c i0cVar, long j) {
+        i0cVar.b(i0c.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        i0cVar.j = true;
+        return i0cVar;
     }
 
-    @Override // hs4, o0c
-    public final l0c f(int i, l0c l0cVar, boolean z) {
-        this.e.f(i, l0cVar, z);
-        if (Objects.equals(l0cVar.b, this.g) && z) {
-            l0cVar.b = h;
-        }
-        return l0cVar;
-    }
-
-    @Override // hs4, o0c
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // hs4, o0c
-    public final n0c m(int i, n0c n0cVar, long j) {
-        this.e.m(i, n0cVar, j);
-        if (Objects.equals(n0cVar.a, this.f)) {
-            n0cVar.a = n0c.p;
-        }
-        return n0cVar;
+    @Override // j0c
+    public final int o() {
+        return 1;
     }
 }

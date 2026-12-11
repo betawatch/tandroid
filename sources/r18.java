@@ -1,117 +1,226 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.ArrayList;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class r18 {
-    public static final ib4[] a = new ib4[0];
-    public static final ib4 b;
-    public static final ib4 c;
-    public static final tmd d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public class r18 extends FrameLayout implements bwb {
+    public static final hua J;
+    public static final hua K;
+    public static final hua L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final ewb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final zxa e;
+    public float f;
+    public final zxa h;
+    public float n;
+    public final zxa r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
     static {
-        ib4 ib4Var = new ib4("vision.barcode", 1L);
-        ib4 ib4Var2 = new ib4("vision.custom.ica", 1L);
-        ib4 ib4Var3 = new ib4("vision.face", 1L);
-        ib4 ib4Var4 = new ib4("vision.ica", 1L);
-        ib4 ib4Var5 = new ib4("vision.ocr", 1L);
-        ib4 ib4Var6 = new ib4("mlkit.langid", 1L);
-        b = ib4Var6;
-        ib4 ib4Var7 = new ib4("mlkit.nlclassifier", 1L);
-        ib4 ib4Var8 = new ib4("tflite_dynamite", 1L);
-        ib4 ib4Var9 = new ib4("mlkit.barcode.ui", 1L);
-        ib4 ib4Var10 = new ib4("mlkit.smartreply", 1L);
-        c = new ib4("mlkit.segmentation.subject", 1L);
-        jq jqVar = new jq((byte) 17);
-        jqVar.C("barcode", ib4Var);
-        jqVar.C("custom_ica", ib4Var2);
-        jqVar.C("face", ib4Var3);
-        jqVar.C("ica", ib4Var4);
-        jqVar.C("ocr", ib4Var5);
-        jqVar.C("langid", ib4Var6);
-        jqVar.C("nlclassifier", ib4Var7);
-        jqVar.C("tflite_dynamite", ib4Var8);
-        jqVar.C("barcode_ui", ib4Var9);
-        jqVar.C("smart_reply", ib4Var10);
-        tkd tkdVar = (tkd) jqVar.d;
-        if (tkdVar != null) {
-            throw tkdVar.a();
-        }
-        tmd c2 = tmd.c(jqVar.b, (Object[]) jqVar.c, jqVar);
-        tkd tkdVar2 = (tkd) jqVar.d;
-        if (tkdVar2 != null) {
-            throw tkdVar2.a();
-        }
-        d = c2;
-        jq jqVar2 = new jq((byte) 17);
-        jqVar2.C("com.google.android.gms.vision.barcode", ib4Var);
-        jqVar2.C("com.google.android.gms.vision.custom.ica", ib4Var2);
-        jqVar2.C("com.google.android.gms.vision.face", ib4Var3);
-        jqVar2.C("com.google.android.gms.vision.ica", ib4Var4);
-        jqVar2.C("com.google.android.gms.vision.ocr", ib4Var5);
-        jqVar2.C("com.google.android.gms.mlkit.langid", ib4Var6);
-        jqVar2.C("com.google.android.gms.mlkit.nlclassifier", ib4Var7);
-        jqVar2.C("com.google.android.gms.tflite_dynamite", ib4Var8);
-        jqVar2.C("com.google.android.gms.mlkit_smartreply", ib4Var10);
-        tkd tkdVar3 = (tkd) jqVar2.d;
-        if (tkdVar3 != null) {
-            throw tkdVar3.a();
-        }
-        tmd.c(jqVar2.b, (Object[]) jqVar2.c, jqVar2);
-        tkd tkdVar4 = (tkd) jqVar2.d;
-        if (tkdVar4 != null) {
-            throw tkdVar4.a();
+        hua huaVar = new hua(new mt7((byte) 9), new mt7((byte) 10));
+        huaVar.c = 100.0f;
+        J = huaVar;
+        hua huaVar2 = new hua(new mt7((byte) 11), new mt7((byte) 12));
+        huaVar2.c = 100.0f;
+        K = huaVar2;
+        hua huaVar3 = new hua(new mt7((byte) 13), new mt7((byte) 14));
+        huaVar3.c = 100.0f;
+        L = huaVar3;
+    }
+
+    public r18(Context context, ewb ewbVar) {
+        super(context);
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new zxa(this, J);
+        this.h = new zxa(this, K);
+        this.r = new zxa(this, L);
+        float max = Math.max(2, am.M(0.5f));
+        this.w = max;
+        this.x = am.M(1.6667f);
+        this.H = ewbVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(am.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, am.M(6.0f), 0, 0);
+    }
+
+    public static void d(zxa zxaVar, float f) {
+        float f2 = f * 100.0f;
+        aya ayaVar = zxaVar.m;
+        if (ayaVar == null || f2 != ((float) ayaVar.i)) {
+            zxaVar.d();
+            aya ayaVar2 = new aya(f2);
+            ayaVar2.b(500.0f);
+            ayaVar2.a(1.0f);
+            ayaVar2.i = f2;
+            zxaVar.m = ayaVar2;
+            zxaVar.h();
         }
     }
 
-    public static void a(Context context) {
-        zjd zjdVar = pkd.n;
-        Object[] objArr = {"ica"};
-        odf.a(1, objArr);
-        zld zldVar = new zld(1, objArr);
-        m55.b.getClass();
-        if (f65.a(context) < 221500000) {
-            Intent intent = new Intent();
-            intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-            intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-            intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", zldVar));
-            intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
-            context.sendBroadcast(intent);
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public final void a(float f) {
+        d(this.r, f);
+    }
+
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.H6));
+        hashSet.add(Integer.valueOf(jwb.I6));
+        hashSet.add(Integer.valueOf(jwb.q7));
+        hashSet.add(Integer.valueOf(jwb.k6));
+        hashSet.add(Integer.valueOf(jwb.l6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        if (z) {
+            d(this.e, f);
+            d(this.h, f2);
             return;
         }
-        int i = zldVar.s;
-        ib4[] ib4VarArr = new ib4[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            ib4 ib4Var = (ib4) d.get(zldVar.get(i2));
-            o5f.h(ib4Var);
-            ib4VarArr[i2] = ib4Var;
+        this.f = f;
+        this.n = f2;
+        if (!this.E) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
         }
-        b(context, ib4VarArr);
+        f();
     }
 
-    public static void b(Context context, ib4[] ib4VarArr) {
-        Task e;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new zif(ib4VarArr, (byte) 0));
-        o5f.a("APIs must not be empty.", !arrayList.isEmpty());
-        ae4 ae4Var = new ae4(context, ae4.p, wo.g, j55.c);
-        ep b2 = ep.b(arrayList, true);
-        if (b2.a.isEmpty()) {
-            e = Tasks.forResult(new zm7(0, false));
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
+    }
+
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = jwb.H6;
+        ewb ewbVar = this.H;
+        int f = vo2.f((!this.E || this.G) ? this.n : 0.0f, jwb.w0(i, ewbVar), jwb.w0(jwb.I6, ewbVar));
+        int i2 = jwb.q7;
+        this.d.setColor(vo2.f(this.s, f, jwb.w0(i2, ewbVar)));
+        setColor(vo2.f(this.s, vo2.f((!this.E || this.G) ? this.f : 0.0f, jwb.w0(jwb.k6, ewbVar), jwb.w0(jwb.l6, ewbVar)), jwb.w0(i2, ewbVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = jwb.H6;
+        ewb ewbVar = this.H;
+        int f2 = vo2.f((!this.E || this.G) ? this.n : 0.0f, jwb.w0(i, ewbVar), jwb.w0(jwb.I6, ewbVar));
+        int i2 = jwb.q7;
+        int f3 = vo2.f(this.s, f2, jwb.w0(i2, ewbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = vo2.f(this.s, vo2.f((!this.E || this.G) ? this.f : 0.0f, jwb.w0(jwb.k6, ewbVar), jwb.w0(jwb.l6, ewbVar)), jwb.w0(i2, ewbVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - am.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.E || this.F;
+        if (z) {
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.I;
         } else {
-            isb b3 = jsb.b();
-            b3.c = new ib4[]{yrd.a};
-            b3.b = true;
-            b3.d = (char) 27304;
-            b3.a = new yxa(ae4Var, b2, (byte) 11);
-            e = ae4Var.e(0, b3.a());
+            f = 0.0f;
         }
-        e.addOnFailureListener(new xid((byte) 4));
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float A = z ? ah4.A(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * A;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(am.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - am.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), paint);
+        canvas.restore();
+        float M = am.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M;
+        canvas.drawLine(((((M + measureText) + am.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - am.M(6.0f), paddingTop2, paint);
+        float M2 = f7 + am.M(4.0f);
+        canvas.drawLine(M, paddingTop2, ((M - M2) * (z ? this.n : 1.0f)) + M2, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(A, A, am.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, am.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
+    }
+
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
+    }
+
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
     }
 }

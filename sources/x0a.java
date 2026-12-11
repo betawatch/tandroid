@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface x0a {
-    int a();
+public abstract class x0a {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    void f();
+    public final boolean a() {
+        return this.a || this.b;
+    }
 
-    boolean j();
-
-    int n(long j);
-
-    int o(dq4 dq4Var, bc3 bc3Var, int i);
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+        } else {
+            this.a = true;
+            this.b = true;
+        }
+    }
 }

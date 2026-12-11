@@ -1,25 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mz9 extends ye3 {
-    @Override // ye3
-    public final void a(Context context, int i, f50 f50Var, Handler handler, w84 w84Var, ArrayList arrayList) {
-        arrayList.add(new lz9(context, this.b, handler, w84Var, f50Var));
+public final class mz9 extends ez2 {
+    public mga a;
+    public kp7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ mga d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mz9(mga mgaVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.d = mgaVar;
     }
 
-    @Override // ye3
-    public final void c(Context context, int i, Handler handler, w84 w84Var, ArrayList arrayList) {
-        vs6 vs6Var = new vs6(context);
-        vs6Var.c = this.b;
-        vs6Var.d = (short) 5000;
-        vs6Var.e = handler;
-        vs6Var.f = w84Var;
-        vs6Var.g = (byte) 50;
-        arrayList.add(new nz9(vs6Var));
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.Z(this);
     }
 }

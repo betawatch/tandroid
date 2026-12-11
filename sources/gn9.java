@@ -1,91 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class gn9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+public final class gn9 extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    public gn9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    static {
+        fgc.h(new gn9());
     }
 
-    public static ArrayList a(String str) {
-        String trim = str == null ? "" : str.trim();
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
-        }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new gn9(R.drawable.iv_h1, kh6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new gn9(R.drawable.iv_h2, kh6.M0(2131754014, null), "##", "/h2"));
-            d.add(new gn9(R.drawable.iv_h3, kh6.M0(2131754013, null), "###", "/h3"));
-            d.add(new gn9(R.drawable.iv_h4, kh6.M0(2131754012, null), "####", "/h4"));
-            d.add(new gn9(R.drawable.iv_h5, kh6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new gn9(R.drawable.iv_h6, kh6.M0(2131754010, null), "######", "/h6"));
-            d.add(new gn9(R.drawable.iv_quote, kh6.M0(2131753981, null), "|", "/quote"));
-            d.add(new gn9(R.drawable.iv_pullquote, kh6.M0(2131753982, null), "/pullquote"));
-            d.add(new gn9(R.drawable.iv_code, kh6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new gn9(R.drawable.iv_footer, kh6.M0(2131754017, null), "/footer"));
-            d.add(new gn9(R.drawable.iv_list, kh6.M0(2131754036, null), "-", "/list"));
-            d.add(new gn9(R.drawable.iv_ordered_list, kh6.M0(2131754033, null), "1."));
-            d.add(new gn9(R.drawable.iv_todo, kh6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new gn9(R.drawable.iv_details, kh6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new gn9(R.drawable.iv_button, kh6.M0(2131745674, null), "/button"));
-            d.add(new gn9(R.drawable.iv_table, kh6.M0(2131754032, null), "/table"));
-            d.add(new gn9(R.drawable.iv_math, kh6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new gn9(R.drawable.iv_divider, kh6.M0(2131754038, null), "---"));
-            d.add(new gn9(R.drawable.iv_media, kh6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new gn9(R.drawable.iv_media, kh6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new gn9(R.drawable.iv_audio, kh6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new gn9(R.drawable.iv_location, kh6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            gn9 gn9Var = (gn9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = gn9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length) {
-                        Iterator it = gn9Var.c.iterator();
-                        while (it.hasNext()) {
-                            String lowerCase2 = ((String) it.next()).toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    } else {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    }
-                }
-            }
-            arrayList.add(gn9Var);
-        }
-        return arrayList;
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        hn9 hn9Var = (hn9) view;
+        wl0 wl0Var = (wl0) ggcVar.H;
+        zo9 zo9Var = (zo9) ggcVar.I;
+        hn9Var.a = wl0Var;
+        hn9Var.w = zo9Var;
+        hn9Var.x = jh6.a0;
+        hn9Var.c(wl0Var);
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new hn9(context, ewbVar);
+    }
+
+    @Override // fgc
+    public final boolean f() {
+        return false;
     }
 }

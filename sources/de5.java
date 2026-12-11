@@ -8,9 +8,9 @@ import android.os.Build;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class de5 implements mc9 {
+public final class de5 implements dc9 {
     private final Path a = new Path();
     public final Paint b;
     public final /* synthetic */ xe5 c;
@@ -22,16 +22,16 @@ public final class de5 implements mc9 {
         paint.setColor(-14603467);
     }
 
-    @Override // mc9
-    public final void m(View view, bd9 bd9Var, boolean z, boolean z2) {
+    @Override // dc9
+    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
         TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = bd9Var.f;
+        String str = sc9Var.f;
         if (str == null) {
             str = "👍";
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         tL_textWithEntities.text = str;
-        long j = bd9Var.g;
+        long j = sc9Var.g;
         if (j != 0) {
             tL_messageEntityCustomEmoji.document_id = j;
             tL_messageEntityCustomEmoji.offset = 0;
@@ -46,7 +46,7 @@ public final class de5 implements mc9 {
         } else {
             dd5Var.l();
         }
-        n73 reactionsWindow = xe5Var.z1.getReactionsWindow();
+        l73 reactionsWindow = xe5Var.z1.getReactionsWindow();
         if (reactionsWindow == null || reactionsWindow.r) {
             return;
         }
@@ -54,17 +54,17 @@ public final class de5 implements mc9 {
         xe5Var.z1.k();
     }
 
-    @Override // mc9
+    @Override // dc9
     public final boolean n() {
         return false;
     }
 
-    @Override // mc9
+    @Override // dc9
     public final boolean o() {
         return false;
     }
 
-    @Override // mc9
+    @Override // dc9
     public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
         Paint paint = this.b;
         if (f > 0.0f) {
@@ -94,12 +94,12 @@ public final class de5 implements mc9 {
         }
     }
 
-    @Override // mc9
-    public final boolean t() {
+    @Override // dc9
+    public final boolean y() {
         return true;
     }
 
-    @Override // mc9
-    public final void s() {
+    @Override // dc9
+    public final void t() {
     }
 }

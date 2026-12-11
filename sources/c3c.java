@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum c3c extends g5c {
+public enum c3c extends a5c {
     public c3c() {
-        super("ScriptDataEscapeStart", 19);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (!ul1Var.m('-')) {
-            q2cVar.c = g5c.f;
-        } else {
-            q2cVar.f('-');
-            q2cVar.a(g5c.K);
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (!rl1Var.o()) {
+            k2cVar.h("</");
+            k2cVar.c = a5c.L;
+            return;
         }
+        k2cVar.d(false);
+        f2c f2cVar = k2cVar.i;
+        char i = rl1Var.i();
+        f2cVar.getClass();
+        f2cVar.y(String.valueOf(i));
+        k2cVar.h.append(rl1Var.i());
+        k2cVar.a(a5c.Q);
     }
 }

@@ -1,39 +1,40 @@
 // default package
 
-import android.text.TextPaint;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class tgc extends wgc {
-    public static boolean h = true;
-    public final int e;
-    public final fvb f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class tgc extends OutputStream {
+    public final FileOutputStream a;
 
-    public tgc(String str, int i, fvb fvbVar) {
-        super(str, (fvb) null);
-        this.e = i;
-        this.f = fvbVar;
+    public tgc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    @Override // wgc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(nwb.x0(null, z ? nwb.Yc : nwb.Wc, false));
-            } else {
-                textPaint.setColor(nwb.x0(null, z ? nwb.Xc : nwb.Vc, false));
-            }
-        }
-        fvb fvbVar = this.f;
-        if (fvbVar != null) {
-            fvbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // java.io.OutputStream, java.io.Flushable
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

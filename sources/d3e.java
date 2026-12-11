@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class d3e implements sy7 {
-    public static final d3e a = new d3e();
+public final class d3e {
+    public final r2e a;
+    public final Integer b;
+    public final g3f c;
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ d3e(r0e r0eVar) {
+        this.a = (r2e) r0eVar.b;
+        this.b = (Integer) r0eVar.c;
+        this.c = (g3f) r0eVar.d;
     }
 }

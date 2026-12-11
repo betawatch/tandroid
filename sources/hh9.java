@@ -1,123 +1,36 @@
 // default package
 
-import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hh9 extends t17 implements dh9 {
-    public final String a;
-    public final String b;
-    public boolean c;
-    public int d = -1;
-    public int e;
-    public ch9 f;
-    public int g;
-    public final /* synthetic */ ih9 h;
+public final class hh9 extends bu5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public hh9(ih9 ih9Var, String str, String str2) {
-        this.h = ih9Var;
-        this.a = str;
-        this.b = str2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hh9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // dh9
-    public final int a() {
-        return this.g;
+    @Override // java.util.List
+    public final Object get(int i) {
+        g5f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // dh9
-    public final void b(ch9 ch9Var) {
-        this.f = ch9Var;
-        int i = ch9Var.e;
-        ch9Var.e = i + 1;
-        Bundle bundle = new Bundle();
-        bundle.putString("routeId", this.a);
-        bundle.putString("routeGroupId", this.b);
-        int i2 = ch9Var.d;
-        ch9Var.d = i2 + 1;
-        ch9Var.b(3, i2, i, null, bundle);
-        this.g = i;
-        if (this.c) {
-            ch9Var.a(i);
-            int i3 = this.d;
-            if (i3 >= 0) {
-                ch9Var.c(this.g, i3);
-                this.d = -1;
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                ch9Var.d(this.g, i4);
-                this.e = 0;
-            }
-        }
+    @Override // vt5
+    public final boolean m() {
+        return true;
     }
 
-    @Override // dh9
-    public final void c() {
-        ch9 ch9Var = this.f;
-        if (ch9Var != null) {
-            int i = this.g;
-            int i2 = ch9Var.d;
-            ch9Var.d = i2 + 1;
-            ch9Var.b(4, i2, i, null, null);
-            this.f = null;
-            this.g = 0;
-        }
-    }
-
-    @Override // t17
-    public final void d() {
-        ih9 ih9Var = this.h;
-        ih9Var.w.remove(this);
-        c();
-        ih9Var.r();
-    }
-
-    @Override // t17
-    public final void e() {
-        this.c = true;
-        ch9 ch9Var = this.f;
-        if (ch9Var != null) {
-            ch9Var.a(this.g);
-        }
-    }
-
-    @Override // t17
-    public final void f(int i) {
-        ch9 ch9Var = this.f;
-        if (ch9Var != null) {
-            ch9Var.c(this.g, i);
-        } else {
-            this.d = i;
-            this.e = 0;
-        }
-    }
-
-    @Override // t17
-    public final void g() {
-        h(0);
-    }
-
-    @Override // t17
-    public final void h(int i) {
-        this.c = false;
-        ch9 ch9Var = this.f;
-        if (ch9Var != null) {
-            int i2 = this.g;
-            Bundle j = j07.j(i, "unselectReason");
-            int i3 = ch9Var.d;
-            ch9Var.d = i3 + 1;
-            ch9Var.b(6, i3, i2, null, j);
-        }
-    }
-
-    @Override // t17
-    public final void i(int i) {
-        ch9 ch9Var = this.f;
-        if (ch9Var != null) {
-            ch9Var.d(this.g, i);
-        } else {
-            this.e += i;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

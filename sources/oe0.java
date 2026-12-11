@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class oe0 extends Drawable {
     public final Paint a;
@@ -30,9 +30,9 @@ public final class oe0 extends Drawable {
         this.i = -1;
         this.j = -9079435;
         this.k = 300.0f;
-        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeWidth(am.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
+        paint2.setStrokeWidth(am.M(2.0f));
         paint2.setColor(-65536);
         this.g = z;
     }
@@ -101,26 +101,26 @@ public final class oe0 extends Drawable {
         Paint paint = this.a;
         paint.setColor(f6);
         canvas.save();
-        canvas.translate(bm.M(24.0f) / 2.0f, bm.M(24.0f) / 2.0f);
+        canvas.translate(am.M(24.0f) / 2.0f, am.M(24.0f) / 2.0f);
         short s = this.l;
         if (s != 0) {
             canvas.rotate(s);
         }
         float f7 = this.e;
-        canvas.translate(-bm.M(0.66f), 0.0f);
+        canvas.translate(-am.M(0.66f), 0.0f);
         float f8 = this.e;
         boolean z = this.b;
         if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : dv7.J2)) + 135.0f);
+            canvas.rotate((f8 * (z ? -180 : ru7.J2)) + 135.0f);
             f7 = 1.0f;
         } else {
-            canvas.rotate(f8 * (z ? -225 : dv7.S1));
+            canvas.rotate(f8 * (z ? -225 : ru7.S1));
         }
         float f9 = 1.0f - f7;
-        canvas.drawLine(bm.M(bm.U1(-6.75f, -8.0f, f7)), 0.0f, bm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
-        float M = bm.M(-0.25f);
-        float M2 = bm.M(bm.U1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
-        float M3 = bm.M(bm.U1(-7.25f, 0.0f, f7));
+        canvas.drawLine(am.M(am.U1(-6.75f, -8.0f, f7)), 0.0f, am.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
+        float M = am.M(-0.25f);
+        float M2 = am.M(am.U1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
+        float M3 = am.M(am.U1(-7.25f, 0.0f, f7));
         canvas.drawLine(M3, -M, 0.0f, -M2, paint);
         canvas.drawLine(M3, M, 0.0f, M2, paint);
         canvas.restore();
@@ -128,12 +128,12 @@ public final class oe0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

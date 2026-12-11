@@ -1,34 +1,9 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mr2 extends w18 implements Serializable {
-    public final l23 a;
-
-    public mr2(l23 l23Var) {
-        this.a = l23Var;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return (obj instanceof mr2) && this.a == ((mr2) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+public final class mr2 extends or2 {
+    public static or2 f(int i) {
+        return i < 0 ? or2.b : i > 0 ? or2.c : or2.a;
     }
 }

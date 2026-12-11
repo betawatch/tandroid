@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class l1f implements sy7 {
-    public static final l1f a = new l1f();
+import android.content.Context;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class l1f {
+    public static es2 a(String str, String str2) {
+        ib0 ib0Var = new ib0(str, str2);
+        ds2 b = es2.b(ib0.class);
+        b.e = true;
+        b.f = new cs2(ib0Var, (byte) 1);
+        return b.b();
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static es2 b(String str, fu3 fu3Var) {
+        ds2 b = es2.b(ib0.class);
+        b.e = true;
+        b.a(zg3.b(Context.class));
+        b.f = new e64(str, fu3Var, (byte) 16);
+        return b.b();
     }
 }

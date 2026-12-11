@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class mg5 extends ViewGroup {
     public final lg5 E;
@@ -25,7 +25,7 @@ public final class mg5 extends ViewGroup {
     public long G;
     public long H;
     public int[] I;
-    public final qw3 J;
+    public final ow3 J;
     public final /* synthetic */ pg5 K;
     public final ArrayList a;
     public final ArrayList b;
@@ -48,10 +48,10 @@ public final class mg5 extends ViewGroup {
         this.a = new ArrayList();
         this.b = new ArrayList();
         this.c = new ArrayList();
-        this.h = bm.M(2.0f);
+        this.h = am.M(2.0f);
         this.r = 1.0f;
         this.E = new lg5(this, (byte) 1);
-        this.J = new qw3(this, (byte) 14);
+        this.J = new ow3(this, (byte) 14);
         setBackgroundColor(-16777216);
         setChildrenDrawingOrderEnabled(true);
         this.n = pg5Var.c;
@@ -59,7 +59,7 @@ public final class mg5 extends ViewGroup {
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(-1);
-        imageView.setBackground(nwb.K(bm.M(28.0f), 1711276032));
+        imageView.setBackground(jwb.K(am.M(28.0f), 1711276032));
         addView(imageView);
         TextView textView = new TextView(launchActivity);
         this.d = textView;
@@ -67,7 +67,7 @@ public final class mg5 extends ViewGroup {
         textView.setTextSize(1, 11.0f);
         textView.setSingleLine();
         textView.setGravity(1);
-        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        textView.setShadowLayer(am.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
         textView.setVisibility(8);
         addView(textView);
         za1 za1Var = new za1(launchActivity);
@@ -91,8 +91,8 @@ public final class mg5 extends ViewGroup {
     }
 
     public final boolean b() {
-        Activity X = bm.X(getContext());
-        return X != null && bm.I1(X) && SystemClock.elapsedRealtime() - this.x > 1000;
+        Activity X = am.X(getContext());
+        return X != null && am.I1(X) && SystemClock.elapsedRealtime() - this.x > 1000;
     }
 
     public final void c(og5 og5Var, int i, int i2) {
@@ -100,7 +100,7 @@ public final class mg5 extends ViewGroup {
         float f = this.r;
         for (int i3 = 0; i3 < 4; i3++) {
             float f2 = og5Var.N[i3];
-            fArr[i3] = bh4.A(og5Var.O[i3], f2, f, f2);
+            fArr[i3] = ah4.A(og5Var.O[i3], f2, f, f2);
         }
         float f3 = this.h / 2.0f;
         float f4 = fArr[0];
@@ -174,13 +174,13 @@ public final class mg5 extends ViewGroup {
             og5 og5Var = (og5) arrayList.get(i2);
             float f = og5Var.K;
             fArr[i2] = f;
-            ve2 ve2Var = og5Var.b;
-            fArr2[i2] = (ve2Var == null || !ve2Var.b) ? 1.0f : 2.0f;
+            ue2 ue2Var = og5Var.b;
+            fArr2[i2] = (ue2Var == null || !ue2Var.b) ? 1.0f : 2.0f;
             boolean z4 = og5Var.M;
             iArr[i2] = z4 ? i2 : -1;
             z3 |= z4 && og5Var.L <= 0.0f && f > 0.0f;
         }
-        hn7 a = n3f.a(fArr, fArr2, 0.45f, 2.35f, iArr, z3 ? 0.0f : this.n);
+        um7 a = e3f.a(fArr, fArr2, 0.45f, 2.35f, iArr, z3 ? 0.0f : this.n);
         int width = getWidth();
         int height = getHeight();
         float f2 = 0.001f;
@@ -188,7 +188,7 @@ public final class mg5 extends ViewGroup {
             z2 = false;
         } else {
             float f3 = width / height;
-            a = n3f.a(fArr, fArr2, f3, f3, iArr, 0.0f);
+            a = e3f.a(fArr, fArr2, f3, f3, iArr, 0.0f);
             z2 = true;
         }
         this.F = a.a;
@@ -198,7 +198,7 @@ public final class mg5 extends ViewGroup {
             sb.append(z2 ? " in the window" : "");
             sb.append(" -> ");
             sb.append(a);
-            mf4.b(sb.toString());
+            lf4.b(sb.toString());
         }
         int size2 = arrayList.size();
         int i3 = 0;
@@ -215,10 +215,10 @@ public final class mg5 extends ViewGroup {
             float[] fArr3 = og5Var2.N;
             for (int i4 = 0; i4 < 4; i4++) {
                 float f6 = fArr3[i4];
-                fArr3[i4] = bh4.A(og5Var2.O[i4], f6, f4, f6);
+                fArr3[i4] = ah4.A(og5Var2.O[i4], f6, f4, f6);
             }
             float f7 = og5Var2.Q;
-            og5Var2.Q = bh4.A(og5Var2.R, f7, f4, f7);
+            og5Var2.Q = ah4.A(og5Var2.R, f7, f4, f7);
             f2 = f5;
         }
         float f8 = f2;
@@ -235,12 +235,12 @@ public final class mg5 extends ViewGroup {
             int i6 = 0;
             while (i6 < i) {
                 float f10 = fArr4[i6];
-                fArr4[i6] = bh4.A(fArr5[i6], f10, f9, f10);
+                fArr4[i6] = ah4.A(fArr5[i6], f10, f9, f10);
                 i6++;
                 i = 4;
             }
             float f11 = og5Var3.Q;
-            og5Var3.Q = bh4.A(og5Var3.R, f11, f9, f11);
+            og5Var3.Q = ah4.A(og5Var3.R, f11, f9, f11);
             System.arraycopy(og5Var3.N, 0, fArr5, 0, 4);
             og5Var3.R = 0.0f;
             i = 4;
@@ -266,9 +266,9 @@ public final class mg5 extends ViewGroup {
         boolean z5 = !z2 && Math.abs(a.a - this.n) > f8;
         if (z5) {
             this.n = a.a;
-            nm8 nm8Var = this.K.a;
-            if (nm8Var != null) {
-                nm8Var.e();
+            dm8 dm8Var = this.K.a;
+            if (dm8Var != null) {
+                dm8Var.e();
             }
         }
         j();
@@ -280,14 +280,14 @@ public final class mg5 extends ViewGroup {
         }
         this.y = false;
         lg5 lg5Var = this.E;
-        bm.r(lg5Var);
+        am.r(lg5Var);
         if (z) {
             this.r = 0.0f;
             if (!z5 || getWidth() <= 0 || getHeight() <= 0 || e(getWidth(), getHeight())) {
                 g();
             } else {
                 this.y = true;
-                bm.g3(lg5Var, 500L);
+                am.g3(lg5Var, 500L);
             }
         } else {
             this.r = 1.0f;
@@ -298,7 +298,7 @@ public final class mg5 extends ViewGroup {
 
     public final void g() {
         this.y = false;
-        bm.r(this.E);
+        am.r(this.E);
         ValueAnimator valueAnimator = this.s;
         if (valueAnimator != null) {
             valueAnimator.removeAllListeners();
@@ -307,9 +307,9 @@ public final class mg5 extends ViewGroup {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.s = ofFloat;
         ofFloat.setDuration(420L);
-        this.s.setInterpolator(t63.h);
-        this.s.addUpdateListener(new gc4(this, (byte) 20));
-        this.s.addListener(new cx4(this, (byte) 7));
+        this.s.setInterpolator(r63.h);
+        this.s.addUpdateListener(new wc4(this, (byte) 18));
+        this.s.addListener(new ax4(this, (byte) 7));
         this.s.start();
     }
 
@@ -375,10 +375,10 @@ public final class mg5 extends ViewGroup {
         if (this.w) {
             int i = 0;
             this.w = false;
-            bm.r(this.J);
+            am.r(this.J);
             this.f.b();
             this.y = false;
-            bm.r(this.E);
+            am.r(this.E);
             ValueAnimator valueAnimator = this.s;
             if (valueAnimator != null) {
                 valueAnimator.removeAllListeners();
@@ -457,7 +457,7 @@ public final class mg5 extends ViewGroup {
         long j2;
         long j3;
         int i4;
-        wn6 wn6Var;
+        vn6 vn6Var;
         long j4;
         int i5;
         int size2;
@@ -468,7 +468,7 @@ public final class mg5 extends ViewGroup {
         boolean z4;
         String str;
         TLRPC.Chat chat;
-        ve2 ve2Var;
+        ue2 ue2Var;
         long j5;
         float f;
         boolean z5;
@@ -476,8 +476,8 @@ public final class mg5 extends ViewGroup {
         if (this.w) {
             VoIPService sharedInstance = VoIPService.getSharedInstance();
             VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-            ue2 ue2Var = sharedInstance2 != null ? sharedInstance2.groupCall : null;
-            if (sharedInstance == null || ue2Var == null) {
+            te2 te2Var = sharedInstance2 != null ? sharedInstance2.groupCall : null;
+            if (sharedInstance == null || te2Var == null) {
                 return;
             }
             long selfId = sharedInstance.getSelfId();
@@ -488,32 +488,32 @@ public final class mg5 extends ViewGroup {
             long c = va1.c();
             if (c != this.H) {
                 this.H = c;
-                nm8 nm8Var = this.K.a;
-                if (nm8Var != null) {
-                    nm8Var.e();
+                dm8 dm8Var = this.K.a;
+                if (dm8Var != null) {
+                    dm8Var.e();
                 }
             }
             int callState = sharedInstance.getCallState();
             if (callState == 5) {
-                textView.setText(kh6.M0(2131742838, null));
+                textView.setText(jh6.M0(2131742824, null));
                 textView.setVisibility(0);
             } else if (callState != 3) {
-                textView.setText(kh6.M0(2131743004, null));
+                textView.setText(jh6.M0(2131742990, null));
                 textView.setVisibility(0);
             } else {
                 textView.setVisibility(8);
             }
             LinkedHashMap linkedHashMap = new LinkedHashMap();
-            ArrayList a = pg5.a(selfId, ue2Var);
+            ArrayList a = pg5.a(selfId, te2Var);
             int size3 = a.size();
             int i8 = 0;
             while (i8 < size3) {
                 Object obj = a.get(i8);
                 i8++;
-                ve2 ve2Var2 = (ve2) obj;
-                boolean z7 = ve2Var2.b;
-                TLRPC.GroupCallParticipant groupCallParticipant = ve2Var2.a;
-                linkedHashMap.put(z7 ? groupCallParticipant.presentationEndpoint : groupCallParticipant.videoEndpoint, ve2Var2);
+                ue2 ue2Var2 = (ue2) obj;
+                boolean z7 = ue2Var2.b;
+                TLRPC.GroupCallParticipant groupCallParticipant = ue2Var2.a;
+                linkedHashMap.put(z7 ? groupCallParticipant.presentationEndpoint : groupCallParticipant.videoEndpoint, ue2Var2);
             }
             boolean isEmpty = linkedHashMap.isEmpty();
             boolean z8 = true;
@@ -521,8 +521,8 @@ public final class mg5 extends ViewGroup {
             boolean z9 = false;
             while (size4 >= 0) {
                 og5 og5Var3 = (og5) this.a.get(size4);
-                yuc yucVar = og5Var3.c;
-                if (!isEmpty ? yucVar == null || linkedHashMap.containsKey(og5Var3.a) : yucVar == null) {
+                puc pucVar = og5Var3.c;
+                if (!isEmpty ? pucVar == null || linkedHashMap.containsKey(og5Var3.a) : pucVar == null) {
                     z6 = z8;
                 } else {
                     this.a.remove(size4);
@@ -553,9 +553,9 @@ public final class mg5 extends ViewGroup {
                 }
             }
             if (!isEmpty) {
-                for (ve2 ve2Var3 : linkedHashMap.values()) {
-                    boolean z11 = ve2Var3.b;
-                    TLRPC.GroupCallParticipant groupCallParticipant3 = ve2Var3.a;
+                for (ue2 ue2Var3 : linkedHashMap.values()) {
+                    boolean z11 = ue2Var3.b;
+                    TLRPC.GroupCallParticipant groupCallParticipant3 = ue2Var3.a;
                     String str2 = z11 ? groupCallParticipant3.presentationEndpoint : groupCallParticipant3.videoEndpoint;
                     ArrayList arrayList = this.a;
                     int size6 = arrayList.size();
@@ -595,7 +595,7 @@ public final class mg5 extends ViewGroup {
                         og5Var = og5Var2;
                     }
                     if (og5Var == null) {
-                        og5 og5Var5 = new og5(this.K, getContext(), str2, ve2Var3);
+                        og5 og5Var5 = new og5(this.K, getContext(), str2, ue2Var3);
                         if (z) {
                             this.a.add(og5Var5);
                             addView(og5Var5);
@@ -607,7 +607,7 @@ public final class mg5 extends ViewGroup {
                             addView(og5Var5);
                         }
                     } else {
-                        og5Var.b = ve2Var3;
+                        og5Var.b = ue2Var3;
                     }
                     sharedInstance = voIPService;
                 }
@@ -698,12 +698,12 @@ public final class mg5 extends ViewGroup {
                 long j7 = 0;
                 i4 = 0;
                 while (true) {
-                    wn6Var = ue2Var.P;
-                    if (i4 < wn6Var.m()) {
+                    vn6Var = te2Var.P;
+                    if (i4 < vn6Var.m()) {
                         break;
                     }
-                    TLRPC.GroupCallParticipant groupCallParticipant4 = (TLRPC.GroupCallParticipant) wn6Var.n(i4);
-                    long j8 = wn6Var.j(i4);
+                    TLRPC.GroupCallParticipant groupCallParticipant4 = (TLRPC.GroupCallParticipant) vn6Var.n(i4);
+                    long j8 = vn6Var.j(i4);
                     if (groupCallParticipant4 == null || j8 == selfId) {
                         j5 = j2;
                     } else {
@@ -722,21 +722,21 @@ public final class mg5 extends ViewGroup {
                 } else if (!isEmpty && !this.a.isEmpty()) {
                     i5 = 0;
                     if (((og5) this.a.get(0)).b != null) {
-                        this.G = pa7.C1(((og5) this.a.get(0)).b.a.peer);
+                        this.G = ca7.C1(((og5) this.a.get(0)).b.a.peer);
                     }
                     if (j3 == j4) {
                         long j9 = this.G;
-                        if (j9 != j4 && ue2Var.d.f(j9) != null) {
+                        if (j9 != j4 && te2Var.d.f(j9) != null) {
                             j3 = this.G;
                         } else if (voIPService2.getChat() != null) {
                             j3 = -voIPService2.getChat().id;
                         } else {
                             int i12 = i5;
                             while (true) {
-                                if (i12 >= ue2Var.e.size()) {
+                                if (i12 >= te2Var.e.size()) {
                                     break;
                                 }
-                                long C12 = pa7.C1(((TLRPC.GroupCallParticipant) ue2Var.e.get(i12)).peer);
+                                long C12 = ca7.C1(((TLRPC.GroupCallParticipant) te2Var.e.get(i12)).peer);
                                 if (C12 != selfId) {
                                     selfId = C12;
                                     break;
@@ -756,12 +756,12 @@ public final class mg5 extends ViewGroup {
                         if (og5Var10.n == null) {
                             og5Var10.b();
                         }
-                        yuc yucVar2 = og5Var10.c;
-                        int i13 = (yucVar2 == null || og5Var10.n == null || !yucVar2.d.c.P || elapsedRealtime - og5Var10.s >= 1500) ? i5 : i3;
-                        yuc yucVar3 = og5Var10.c;
-                        if (yucVar3 != null && og5Var10.n != null && !yucVar3.d.c.P && (ve2Var = og5Var10.b) != null) {
-                            boolean z15 = ve2Var.b;
-                            TLRPC.GroupCallParticipant groupCallParticipant5 = ve2Var.a;
+                        puc pucVar2 = og5Var10.c;
+                        int i13 = (pucVar2 == null || og5Var10.n == null || !pucVar2.d.c.P || elapsedRealtime - og5Var10.s >= 1500) ? i5 : i3;
+                        puc pucVar3 = og5Var10.c;
+                        if (pucVar3 != null && og5Var10.n != null && !pucVar3.d.c.P && (ue2Var = og5Var10.b) != null) {
+                            boolean z15 = ue2Var.b;
+                            TLRPC.GroupCallParticipant groupCallParticipant5 = ue2Var.a;
                             TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = z15 ? groupCallParticipant5.presentation : groupCallParticipant5.video;
                             if (tL_groupCallParticipantVideo != null && !tL_groupCallParticipantVideo.paused && elapsedRealtime - og5Var10.E < 1200) {
                                 i7 = i3;
@@ -780,18 +780,18 @@ public final class mg5 extends ViewGroup {
                                         sb.append(og5Var10.n != null ? i3 : i5);
                                         sb.append(", rendered ");
                                         sb.append(og5Var10.c.d.c.P);
-                                        mf4.b(sb.toString());
+                                        lf4.b(sb.toString());
                                     }
                                     og5Var10.invalidate();
                                 }
-                                ve2 ve2Var4 = og5Var10.b;
-                                C1 = ve2Var4 == null ? pa7.C1(ve2Var4.a.peer) : j3;
+                                ue2 ue2Var4 = og5Var10.b;
+                                C1 = ue2Var4 == null ? ca7.C1(ue2Var4.a.peer) : j3;
                                 if (C1 != og5Var10.G) {
                                     og5Var10.G = C1;
-                                    xi7 s1 = xi7.s1(voIPService2.getAccount());
-                                    if (gi3.D(C1)) {
+                                    li7 s1 = li7.s1(voIPService2.getAccount());
+                                    if (fi3.D(C1)) {
                                         TLRPC.User X1 = s1.X1(Long.valueOf(C1));
-                                        str = bkc.r(X1);
+                                        str = rjc.r(X1);
                                         chat = X1;
                                     } else {
                                         TLRPC.Chat M0 = s1.M0(Long.valueOf(-C1));
@@ -806,8 +806,8 @@ public final class mg5 extends ViewGroup {
                                     og5Var10.d.a(chat);
                                     og5Var10.e.setText(str);
                                 }
-                                TLRPC.GroupCallParticipant groupCallParticipant6 = (TLRPC.GroupCallParticipant) ue2Var.d.f(C1);
-                                z4 = (groupCallParticipant6 != null || ue2Var.P.g(C1, null) == null) ? i5 : i3;
+                                TLRPC.GroupCallParticipant groupCallParticipant6 = (TLRPC.GroupCallParticipant) te2Var.d.f(C1);
+                                z4 = (groupCallParticipant6 != null || te2Var.P.g(C1, null) == null) ? i5 : i3;
                                 wa1 wa1Var = og5Var10.d;
                                 float f3 = z4 == 0 ? groupCallParticipant6.amplitude : 0.0f;
                                 wa1Var.w = z4;
@@ -824,12 +824,12 @@ public final class mg5 extends ViewGroup {
                         }
                         if (og5Var10.F != z3) {
                         }
-                        ve2 ve2Var42 = og5Var10.b;
-                        if (ve2Var42 == null) {
+                        ue2 ue2Var42 = og5Var10.b;
+                        if (ue2Var42 == null) {
                         }
                         if (C1 != og5Var10.G) {
                         }
-                        TLRPC.GroupCallParticipant groupCallParticipant62 = (TLRPC.GroupCallParticipant) ue2Var.d.f(C1);
+                        TLRPC.GroupCallParticipant groupCallParticipant62 = (TLRPC.GroupCallParticipant) te2Var.d.f(C1);
                         if (groupCallParticipant62 != null) {
                         }
                         wa1 wa1Var2 = og5Var10.d;
@@ -880,8 +880,8 @@ public final class mg5 extends ViewGroup {
             long j72 = 0;
             i4 = 0;
             while (true) {
-                wn6Var = ue2Var.P;
-                if (i4 < wn6Var.m()) {
+                vn6Var = te2Var.P;
+                if (i4 < vn6Var.m()) {
                 }
                 i4++;
                 j2 = j5;
@@ -939,15 +939,15 @@ public final class mg5 extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = bm.M(6.0f);
-        int M2 = bm.M(6.0f);
-        int M3 = bm.M(6.0f);
+        int M = am.M(6.0f);
+        int M2 = am.M(6.0f);
+        int M3 = am.M(6.0f);
         ImageView imageView = this.e;
-        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + bm.M(6.0f));
+        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + am.M(6.0f));
         int i5 = i3 - i;
         TextView textView = this.d;
         int measuredWidth = (i5 - textView.getMeasuredWidth()) / 2;
-        textView.layout(measuredWidth, bm.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + bm.M(8.0f));
+        textView.layout(measuredWidth, am.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + am.M(8.0f));
         this.f.layout(0, 0, i5, i4 - i2);
         d();
     }
@@ -957,8 +957,8 @@ public final class mg5 extends ViewGroup {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        this.e.measure(View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), TLObject.FLAG_30));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(64.0f)), TLObject.FLAG_30), 0);
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), TLObject.FLAG_30));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(64.0f)), TLObject.FLAG_30), 0);
         this.f.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
     }
 

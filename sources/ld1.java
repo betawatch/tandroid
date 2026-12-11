@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class ld1 extends View {
     public Layout.Alignment E;
@@ -34,8 +34,8 @@ public final class ld1 extends View {
     public kd1 R;
     public String S;
     public String T;
-    public glc U;
-    public glc V;
+    public xkc U;
+    public xkc V;
     public final kd1[] a;
     public final Paint b;
     public final TextPaint c;
@@ -78,12 +78,12 @@ public final class ld1 extends View {
         if (TextUtils.isEmpty(str) || f5 <= 0.0f || f4 <= 0.0f) {
             return;
         }
-        int r1 = nwb.r1(f5, this.F);
+        int r1 = jwb.r1(f5, this.F);
         TextPaint textPaint = this.c;
         textPaint.setColor(r1);
         float f6 = this.G;
         if (f6 > 0.0f) {
-            textPaint.setShadowLayer(f6, this.H, this.I, nwb.r1(f5 * f5, this.J));
+            textPaint.setShadowLayer(f6, this.H, this.I, jwb.r1(f5 * f5, this.J));
         } else {
             textPaint.clearShadowLayer();
         }
@@ -103,15 +103,15 @@ public final class ld1 extends View {
         fArr[i3 + 1] = textPaint.getTextSize();
         staticLayoutArr[i] = StaticLayout.Builder.obtain(str, 0, str.length(), textPaint, max).setAlignment(this.E).setBreakStrategy(0).setHyphenationFrequency(0).setIncludePad(true).setMaxLines(3).build();
         StaticLayout staticLayout2 = staticLayoutArr[i];
-        float O = bm.O(14.0f) / Math.max(1.0f, textPaint.getTextSize());
+        float O = am.O(14.0f) / Math.max(1.0f, textPaint.getTextSize());
         float f7 = (-staticLayout2.getWidth()) / 2.0f;
         float f8 = (-staticLayout2.getHeight()) / 2.0f;
-        float U1 = bm.U1(this.s, O, f);
+        float U1 = am.U1(this.s, O, f);
         canvas.save();
-        canvas.translate(bm.U1(this.e, kd1Var.f.isEmpty() ? this.e : kd1Var.f.centerX(), f), bm.U1(this.f, kd1Var.a(), f));
-        canvas.rotate(bm.U1(this.r, 0.0f, f));
+        canvas.translate(am.U1(this.e, kd1Var.f.isEmpty() ? this.e : kd1Var.f.centerX(), f), am.U1(this.f, kd1Var.a(), f));
+        canvas.rotate(am.U1(this.r, 0.0f, f));
         canvas.scale(U1, U1);
-        canvas.translate(bm.U1(f2, f7, f), bm.U1(f3, f8, f));
+        canvas.translate(am.U1(f2, f7, f), am.U1(f3, f8, f));
         staticLayout2.draw(canvas);
         canvas.restore();
     }
@@ -123,13 +123,13 @@ public final class ld1 extends View {
         this.R = null;
         for (kd1 kd1Var : this.a) {
             kd1Var.i = null;
-            gn gnVar = kd1Var.e;
-            dtb dtbVar = kd1Var.h;
-            gnVar.e(true, dtbVar == null ? 0.0f : dtbVar.j() + bm.M(31.0f) + bm.M(31.0f));
+            fn fnVar = kd1Var.e;
+            ysb ysbVar = kd1Var.h;
+            fnVar.e(true, ysbVar == null ? 0.0f : ysbVar.j() + am.M(31.0f) + am.M(31.0f));
         }
-        glc glcVar = this.V;
-        if (glcVar != null) {
-            glcVar.a(Float.valueOf(1.0f));
+        xkc xkcVar = this.V;
+        if (xkcVar != null) {
+            xkcVar.a(Float.valueOf(1.0f));
         }
         invalidate();
     }
@@ -201,10 +201,10 @@ public final class ld1 extends View {
                 f = 1.0f;
                 z = false;
             } else {
-                float interpolation = t63.h.getInterpolation(elapsedRealtime);
-                glc glcVar = this.V;
-                if (glcVar != null) {
-                    glcVar.a(Float.valueOf(interpolation));
+                float interpolation = r63.h.getInterpolation(elapsedRealtime);
+                xkc xkcVar = this.V;
+                if (xkcVar != null) {
+                    xkcVar.a(Float.valueOf(interpolation));
                 }
                 invalidate();
                 z = z4;
@@ -219,21 +219,21 @@ public final class ld1 extends View {
         int i = 0;
         while (i < length) {
             kd1 kd1Var2 = kd1VarArr2[i];
-            gn gnVar = kd1Var2.d;
-            gn gnVar2 = kd1Var2.e;
+            fn fnVar = kd1Var2.d;
+            fn fnVar2 = kd1Var2.e;
             Drawable drawable = kd1Var2.b;
             RectF rectF = kd1Var2.f;
             float f7 = f6;
-            float d = gnVar.d(kd1Var2.h != null ? z3 : false);
-            dtb dtbVar = kd1Var2.h;
-            float j = dtbVar == null ? 0.0f : dtbVar.j() + bm.M(31.0f) + bm.M(31.0f);
+            float d = fnVar.d(kd1Var2.h != null ? z3 : false);
+            ysb ysbVar = kd1Var2.h;
+            float j = ysbVar == null ? 0.0f : ysbVar.j() + am.M(31.0f) + am.M(31.0f);
             if (z) {
                 float f8 = kd1Var2.k ? kd1Var2.j : j;
                 if (kd1Var2.h == null) {
                     j = kd1Var2.j;
                 }
-                e = bm.U1(f8, j, f);
-                gnVar2.e(z3, e);
+                e = am.U1(f8, j, f);
+                fnVar2.e(z3, e);
                 if (kd1Var2 == this.R) {
                     f2 = 0.0f;
                     c = f7 - c(f, 0.0f, 0.25f);
@@ -246,7 +246,7 @@ public final class ld1 extends View {
                 f3 = c;
             } else {
                 f2 = 0.0f;
-                e = gnVar2.e(d <= 0.0f ? z3 : false, j);
+                e = fnVar2.e(d <= 0.0f ? z3 : false, j);
                 f3 = 0.0f;
                 f4 = 1.0f;
             }
@@ -256,27 +256,27 @@ public final class ld1 extends View {
                 rectF.setEmpty();
             } else {
                 float a = kd1Var2.a();
-                float M = bm.M(30.0f);
+                float M = am.M(30.0f);
                 float f9 = e / 2.0f;
                 float f10 = f3;
-                float i2 = Utilities.i(this.e, (getWidth() - bm.M(8.0f)) - f9, bm.M(8.0f) + f9);
+                float i2 = Utilities.i(this.e, (getWidth() - am.M(8.0f)) - f9, am.M(8.0f) + f9);
                 float f11 = M / 2.0f;
                 z2 = z;
                 float f12 = i2 + f9;
                 kd1VarArr = kd1VarArr2;
                 rectF.set(i2 - f9, a - f11, f12, a + f11);
-                float U1 = bm.U1(0.8f, 1.0f, d) * kd1Var2.c.a(0.04f);
+                float U1 = am.U1(0.8f, 1.0f, d) * kd1Var2.c.a(0.04f);
                 canvas2.save();
                 canvas2.scale(U1, U1, i2, a);
-                int r1 = nwb.r1(d, -1946157056);
+                int r1 = jwb.r1(d, -1946157056);
                 Paint paint = this.b;
                 paint.setColor(r1);
                 canvas2.drawRoundRect(rectF, f11, f11, paint);
-                int M2 = bm.M(14.0f);
+                int M2 = am.M(14.0f);
                 drawable.setAlpha((int) (217.0f * d));
                 int i3 = 0;
                 while (i3 < 2) {
-                    int M3 = (int) (i3 == 0 ? rectF.left + bm.M(10.0f) : (rectF.right - bm.M(10.0f)) - M2);
+                    int M3 = (int) (i3 == 0 ? rectF.left + am.M(10.0f) : (rectF.right - am.M(10.0f)) - M2);
                     int i4 = (int) (a - (M2 / 2.0f));
                     int i5 = M2;
                     drawable.setBounds(M3, i4, M3 + M2, i4 + i5);
@@ -285,22 +285,22 @@ public final class ld1 extends View {
                     M2 = i5;
                 }
                 canvas2.save();
-                canvas2.clipRect(rectF.left + bm.M(24.0f), rectF.top, rectF.right - bm.M(24.0f), rectF.bottom);
-                dtb dtbVar2 = kd1Var2.i;
-                if (dtbVar2 == null) {
+                canvas2.clipRect(rectF.left + am.M(24.0f), rectF.top, rectF.right - am.M(24.0f), rectF.bottom);
+                ysb ysbVar2 = kd1Var2.i;
+                if (ysbVar2 == null) {
                     kd1Var = kd1Var2;
                     f5 = 0.0f;
                 } else if (f10 > 0.0f) {
                     kd1Var = kd1Var2;
                     f5 = 0.0f;
-                    dtbVar2.c(i2 - (dtbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
+                    ysbVar2.c(i2 - (ysbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
                 } else {
                     kd1Var = kd1Var2;
                     f5 = 0.0f;
                 }
-                dtb dtbVar3 = kd1Var.h;
-                if (dtbVar3 != null && f4 > f5) {
-                    dtbVar3.c(i2 - (dtbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
+                ysb ysbVar3 = kd1Var.h;
+                if (ysbVar3 != null && f4 > f5) {
+                    ysbVar3.c(i2 - (ysbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
                 }
                 canvas.restore();
                 canvas.restore();
@@ -336,7 +336,7 @@ public final class ld1 extends View {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        glc glcVar;
+        xkc xkcVar;
         if (motionEvent.getAction() == 0) {
             this.d = null;
             for (kd1 kd1Var : this.a) {
@@ -357,8 +357,8 @@ public final class ld1 extends View {
                 kd1 kd1Var2 = this.d;
                 this.d = null;
                 kd1Var2.c.c(false);
-                if (motionEvent.getAction() == 1 && (glcVar = this.U) != null) {
-                    glcVar.a(Integer.valueOf(kd1Var2.a));
+                if (motionEvent.getAction() == 1 && (xkcVar = this.U) != null) {
+                    xkcVar.a(Integer.valueOf(kd1Var2.a));
                 }
             }
             return true;
@@ -366,11 +366,11 @@ public final class ld1 extends View {
         return false;
     }
 
-    public void setOnClick(glc glcVar) {
-        this.U = glcVar;
+    public void setOnClick(xkc xkcVar) {
+        this.U = xkcVar;
     }
 
-    public void setOnSwitchProgress(glc glcVar) {
-        this.V = glcVar;
+    public void setOnSwitchProgress(xkc xkcVar) {
+        this.V = xkcVar;
     }
 }

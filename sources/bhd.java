@@ -1,11 +1,24 @@
 // default package
 
-import android.content.DialogInterface;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class bhd extends v86 implements DialogInterface.OnCancelListener {
-    public abstract void a(bv2 bv2Var, int i);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class bhd implements ce8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ qec b;
 
-    public abstract void b();
+    public bhd(qec qecVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(qecVar);
+        this.b = qecVar;
+    }
+
+    @Override // ce8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
+    }
 }

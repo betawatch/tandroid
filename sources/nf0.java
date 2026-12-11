@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class nf0 extends Drawable implements Drawable.Callback {
     public static int[] s;
@@ -26,9 +26,9 @@ public final class nf0 extends Drawable implements Drawable.Callback {
         this.a = context;
         ho hoVar = new ho(false, false, false);
         this.b = hoVar;
-        hoVar.x(bm.q1("fonts/rcondensedbold.ttf"));
-        hoVar.n(0.2f, 160L, t63.h);
-        hoVar.w(bm.M(10.0f));
+        hoVar.x(am.q1("fonts/rcondensedbold.ttf"));
+        hoVar.n(0.2f, 160L, r63.h);
+        hoVar.w(am.M(10.0f));
         hoVar.b = 17;
         hoVar.setCallback(this);
         hoVar.U = true;
@@ -54,12 +54,12 @@ public final class nf0 extends Drawable implements Drawable.Callback {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

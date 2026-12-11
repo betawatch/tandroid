@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dz5 extends z06 {
-    public final fv4 e;
-
-    public dz5(fv4 fv4Var) {
-        this.e = fv4Var;
+public abstract class dz5 extends ii0 {
+    static {
+        ck6.a(dz5.class);
     }
 
-    @Override // z06
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // z06
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

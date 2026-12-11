@@ -1,106 +1,209 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.o;
+import android.animation.ValueAnimator;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Intro;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hw extends View implements fwb {
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Drawable c;
+public final class hw implements kqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hw(Activity activity, ko5 ko5Var) {
-        super(activity);
-        this.b = ko5Var;
-        zo2 zo2Var = new zo2(new ColorDrawable(nwb.x0(null, nwb.Fl, false)), nwb.W0(activity, R.drawable.greydivider_bottom, -16777216));
-        this.c = zo2Var;
-        zo2Var.x = true;
-        setBackgroundDrawable(zo2Var);
-        setImportantForAccessibility(2);
+    public /* synthetic */ hw(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
+    @Override // kqc
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                hashSet.add(Integer.valueOf(nwb.Fl));
+                lw lwVar = (lw) obj;
+                lwVar.x = i;
+                lwVar.d.invalidate();
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
             case 1:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                ct8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), ct8.d().e());
-                float M = bm.M(18.0f) / 2.0f;
-                Drawable drawable = this.c;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
+                ((kx5) obj).I = i;
                 break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
-                zo2 zo2Var = (zo2) this.c;
-                ko5 ko5Var = (ko5) this.b;
-                int i3 = nwb.Fl;
-                ((o) ko5Var).getClass();
-                nwb.B1(zo2Var, nwb.v0(i3), false);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        switch (this.a) {
-            case 0:
-                try {
-                    zo2 zo2Var = (zo2) this.c;
-                    if (zo2Var != null && ((ko5) this.b) != null) {
-                        nwb.B1(zo2Var, nwb.x0(null, nwb.Fl, false), false);
-                        invalidate();
-                        break;
-                    }
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
+            case 2:
+                e28 e28Var = (e28) obj;
+                LinearLayout linearLayout = e28Var.d;
+                kqc kqcVar = e28Var.c;
+                if (kqcVar != null) {
+                    kqcVar.a(i);
+                }
+                int i2 = 0;
+                while (i2 < linearLayout.getChildCount()) {
+                    linearLayout.getChildAt(i2).setSelected(i2 == i);
+                    i2++;
                 }
                 break;
+            case 3:
+            case 4:
+                break;
             default:
-                ((Paint) this.b).setColor(nwb.x0(null, nwb.h5, false));
-                invalidate();
+                ((zyb) obj).c0.invalidate();
                 break;
         }
     }
 
-    private final void a(HashSet hashSet) {
+    @Override // kqc
+    public final void b(float f, int i, int i2) {
+        float f2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                lw lwVar = (lw) obj;
+                float measuredWidth = lwVar.b.getMeasuredWidth();
+                if (measuredWidth != 0.0f) {
+                    lwVar.w = j10.c(lwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
+                    lwVar.d.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                kx5 kx5Var = (kx5) obj;
+                hy0 hy0Var = kx5Var.e;
+                hy0Var.b = f;
+                hy0Var.c = i;
+                hy0Var.invalidate();
+                float measuredWidth2 = kx5Var.d.getMeasuredWidth();
+                if (measuredWidth2 != 0.0f) {
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (kx5Var.I * measuredWidth2)) / measuredWidth2);
+                    break;
+                }
+                break;
+            case 2:
+                e28 e28Var = (e28) obj;
+                e28Var.h = i;
+                e28Var.n = f;
+                if (e28Var.d.getChildAt(i) != null) {
+                    e28Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
+                    e28Var.invalidate();
+                    kqc kqcVar = e28Var.c;
+                    if (kqcVar != null) {
+                        kqcVar.b(f, i, i2);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                w09 w09Var = (w09) obj;
+                if (!w09Var.a && Math.abs(i - w09Var.x) == 1) {
+                    int i3 = w09Var.x;
+                    if (i > i3) {
+                        w09Var.i(0, 1, 1);
+                    } else if (i < i3) {
+                        w09Var.i(1, 0, 0);
+                        w09Var.i(2, 0, -1);
+                    }
+                }
+                int i4 = w09Var.x;
+                int i5 = w09Var.y;
+                w09Var.x = i;
+                w09Var.y = i2;
+                if (i4 != i || i5 != i2) {
+                    w09Var.I = true;
+                    w09Var.postInvalidateOnAnimation();
+                    break;
+                }
+                break;
+            case 4:
+                xba xbaVar = (xba) obj;
+                if (xbaVar.x) {
+                    rba rbaVar = xbaVar.h;
+                    rbaVar.d.abortAnimation();
+                    if (Math.abs(f) <= 1.0f) {
+                        ValueAnimator valueAnimator = rbaVar.N;
+                        if (valueAnimator != null) {
+                            valueAnimator.cancel();
+                            rbaVar.N = null;
+                        }
+                        float f3 = (rbaVar.s / 2.0f) + ((-rbaVar.getMeasuredWidth()) / 2.0f) + ((r4 + rbaVar.n) * i);
+                        if (f > 0.0f) {
+                            f2 = (rbaVar.s / 2.0f) + ((-rbaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + rbaVar.n));
+                        } else {
+                            f2 = (rbaVar.s / 2.0f) + ((-rbaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + rbaVar.n));
+                            f = -f;
+                        }
+                        if (f == 0.0f) {
+                            rbaVar.e = f3;
+                        } else {
+                            rbaVar.e = am.U1(f3, f2, f);
+                        }
+                        rbaVar.M = false;
+                        rbaVar.invalidate();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    public /* synthetic */ hw(Context context) {
-        super(context);
+    @Override // kqc
+    public final void c(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                kx5 kx5Var = (kx5) obj;
+                if (i != 1) {
+                    if (i == 0 || i == 2) {
+                        if (kx5Var.L) {
+                            kx5Var.L = false;
+                        }
+                        if (kx5Var.x != kx5Var.d.getCurrentItem()) {
+                            kx5Var.x = kx5Var.d.getCurrentItem();
+                            break;
+                        }
+                    }
+                } else {
+                    kx5Var.L = true;
+                    kx5Var.d.getCurrentItem();
+                    kx5Var.d.getMeasuredWidth();
+                    break;
+                }
+                break;
+            case 2:
+                e28 e28Var = (e28) obj;
+                if (i == 0) {
+                    e28Var.d(e28Var.e.getCurrentItem(), 0);
+                }
+                kqc kqcVar = e28Var.c;
+                if (kqcVar != null) {
+                    kqcVar.c(i);
+                    break;
+                }
+                break;
+            case 4:
+                xba xbaVar = (xba) obj;
+                if (i == 1) {
+                    xbaVar.x = true;
+                    break;
+                }
+                break;
+        }
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void h(int i) {
+    }
+
+    private final void i(int i) {
+    }
+
+    private final void g(float f, int i, int i2) {
     }
 }

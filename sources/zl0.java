@@ -1,16 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class zl0 extends n74 {
-    public final Thread w;
+import java.util.concurrent.locks.LockSupport;
 
-    public zl0(Thread thread) {
-        this.w = thread;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class zl0 extends c2 {
+    public final Thread e;
+    public final h74 f;
+
+    public zl0(qz2 qz2Var, Thread thread, h74 h74Var) {
+        super(qz2Var, true);
+        this.e = thread;
+        this.f = h74Var;
     }
 
-    @Override // n74
-    public final Thread m() {
-        return this.w;
+    @Override // h16
+    public final void f(Object obj) {
+        Thread currentThread = Thread.currentThread();
+        Thread thread = this.e;
+        if (fx5.a(currentThread, thread)) {
+            return;
+        }
+        LockSupport.unpark(thread);
     }
 }

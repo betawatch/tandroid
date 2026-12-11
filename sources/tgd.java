@@ -1,27 +1,15 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.app.AlertDialog;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tgd {
-    public final byte a;
+public final class tgd extends ucf {
+    public final /* synthetic */ AlertDialog a;
+    public final /* synthetic */ osa b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tgd(int i) {
-        this.a = i;
+    public tgd(osa osaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = osaVar;
     }
-
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
-    }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(vec vecVar, boolean z);
-
-    public abstract void d(qfd qfdVar);
 }

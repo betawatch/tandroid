@@ -1,9 +1,29 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class wrf {
-    public static final HashMap a = new HashMap();
+public final class wrf {
+    public static WeakReference b;
+    public final zd4 a;
+
+    public wrf(Context context) {
+        this.a = new zd4(context, s6e.a, wo.g, new rrf((byte) 19));
+    }
+
+    public static synchronized wrf a(LaunchActivity launchActivity) {
+        wrf wrfVar;
+        synchronized (wrf.class) {
+            WeakReference weakReference = b;
+            wrfVar = weakReference == null ? null : (wrf) weakReference.get();
+            if (wrfVar == null) {
+                wrfVar = new wrf(launchActivity.getApplicationContext());
+                b = new WeakReference(wrfVar);
+            }
+        }
+        return wrfVar;
+    }
 }

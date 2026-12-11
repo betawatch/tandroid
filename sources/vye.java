@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vye implements sy7 {
-    public static final vye a = new vye();
-
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class vye {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, sv5 sv5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new qv5(inputConnection, sv5Var) : ex3.a(editorInfo).length == 0 ? inputConnection : new rv5(inputConnection, sv5Var);
         }
-        throw null;
+        t8d.i("editorInfo must be non-null");
+        return null;
     }
 }

@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sb5 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -14,9 +14,9 @@ public final /* synthetic */ class sb5 implements RequestDelegate {
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ sb5(kh6 kh6Var, boolean z, int i) {
+    public /* synthetic */ sb5(jh6 jh6Var, boolean z, int i) {
         this.a = (byte) 1;
-        this.d = kh6Var;
+        this.d = jh6Var;
         this.b = z;
         this.c = i;
     }
@@ -27,12 +27,12 @@ public final /* synthetic */ class sb5 implements RequestDelegate {
         Object obj = this.d;
         switch (b) {
             case 0:
-                bm.f3(new zt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
+                am.f3(new wt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
                 break;
             case 1:
-                kh6 kh6Var = (kh6) obj;
+                jh6 jh6Var = (jh6) obj;
                 if (tLObject instanceof Vector) {
-                    bm.f3(new zt1((Object) kh6Var, tLObject, this.b, this.c, (byte) 7));
+                    am.f3(new wt1((Object) jh6Var, tLObject, this.b, this.c, (byte) 7));
                     break;
                 }
                 break;
@@ -42,9 +42,9 @@ public final /* synthetic */ class sb5 implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ sb5(zu7 zu7Var, int i, boolean z, byte b) {
+    public /* synthetic */ sb5(nu7 nu7Var, int i, boolean z, byte b) {
         this.a = b;
-        this.d = zu7Var;
+        this.d = nu7Var;
         this.c = i;
         this.b = z;
     }

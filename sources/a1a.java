@@ -1,55 +1,69 @@
 // default package
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class a1a extends h2 {
-    public static final /* synthetic */ so4 f;
-    public static final /* synthetic */ so4 h;
-    public static final /* synthetic */ so4 n;
-    public List e;
+public final class a1a {
+    public long a;
+    public boolean b;
+    public int c;
+    public ca7 d;
+    public int e;
+    public long f;
+    public long g;
+    public long h;
+    public boolean i;
+    public int j;
+    public int k;
 
-    static {
-        cb4 cb4Var = new cb4(a1a.class, "SampleToChunkBox.java");
-        f = cb4Var.e(cb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = cb4Var.e(cb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        cb4Var.e(cb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public static a1a a(int i, TLRPC.Message message) {
+        a1a a1aVar = new a1a();
+        a1aVar.a = ca7.R1(djc.h(i).e(), message);
+        a1aVar.b = false;
+        a1aVar.c = message.id;
+        a1aVar.d = new ca7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        return a1aVar;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = s4e.a(lze.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new z0a(lze.g(byteBuffer), lze.g(byteBuffer), lze.g(byteBuffer)));
+    public static a1a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
+        TLRPC.Message message;
+        a1a a1aVar = new a1a();
+        a1aVar.a = fi3.n(saveddialog.peer);
+        a1aVar.b = saveddialog.pinned;
+        a1aVar.c = saveddialog.top_message;
+        a1aVar.f = saveddialog.unread_count;
+        a1aVar.g = saveddialog.read_inbox_max_id;
+        a1aVar.h = saveddialog.read_outbox_max_id;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= arrayList.size()) {
+                message = null;
+                break;
+            }
+            message = (TLRPC.Message) arrayList.get(i2);
+            if (a1aVar.c == message.id) {
+                break;
+            }
+            i2++;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (z0a z0aVar : this.e) {
-            byteBuffer.putInt((int) z0aVar.a);
-            byteBuffer.putInt((int) z0aVar.b);
-            byteBuffer.putInt((int) z0aVar.c);
+        TLRPC.Message message2 = message;
+        if (message2 != null) {
+            a1aVar.d = new ca7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
         }
+        return a1aVar;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
+    public final int c() {
+        TLRPC.Message message;
+        ca7 ca7Var = this.d;
+        return (ca7Var == null || (message = ca7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
     }
 
-    public final String toString() {
-        uga b = cb4.b(n, this, this);
-        gk9.a().getClass();
-        gk9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+    public final boolean d() {
+        TLRPC.Message message;
+        ca7 ca7Var = this.d;
+        return (ca7Var == null || (message = ca7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
     }
 }

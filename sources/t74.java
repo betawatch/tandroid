@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class t74 {
     public final double a;
-    public double b;
-    public double c;
+    public final s74 b = new s74(9.0d);
+    public final s74 c = new s74(3.0d);
+    public final s74 d = new s74(9.0d);
 
     public t74(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+        this.a = d;
     }
 
     public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
+        s74 s74Var = this.c;
+        return s74Var.c >= 0.001d ? Math.min(s74Var.a(), this.b.a()) : this.a;
     }
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    public final double b() {
+        s74 s74Var = this.d;
+        if (s74Var.c >= 0.001d) {
+            return s74Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

@@ -1,22 +1,28 @@
 // default package
 
-import android.content.Context;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hnb extends zk5 {
-    public final io r;
+public interface hnb {
+    boolean a();
 
-    public hnb(Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        io ioVar = new io(context, true, true, true);
-        this.r = ioVar;
-        ioVar.b(0.45f, 240L, t63.h);
-        ioVar.setGravity(kh6.a0 ? 3 : 5);
-        ioVar.setTextSize(bm.M(15.0f));
-        ioVar.setTypeface(bm.o());
-        lxb.U(ioVar, nwb.L6, iwbVar);
-        addView(ioVar, k1f.d(-2, 24.0f, (kh6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        lxb.h(nwb.h5, iwbVar, this);
-    }
+    void d(TextWatcher textWatcher);
+
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

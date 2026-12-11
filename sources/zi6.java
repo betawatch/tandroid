@@ -2,51 +2,42 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class zi6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ej6 b;
-    public final /* synthetic */ dj6 c;
+    public final /* synthetic */ dj6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ zi6(ej6 ej6Var, dj6 dj6Var, byte b) {
+    public /* synthetic */ zi6(dj6 dj6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = dj6Var;
+        this.b = dj6Var;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        dj6 dj6Var = this.c;
-        ej6 ej6Var = this.b;
+        ArrayList arrayList = this.c;
+        dj6 dj6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = ej6Var.J;
-                arrayList.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList.isEmpty()) {
-                    ej6.s();
+                ArrayList arrayList2 = dj6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    cj6 cj6Var = (cj6) arrayList2.get(i);
+                    dj6Var.a.k(cj6Var.a, cj6Var);
                 }
-                dv7.e().k(dv7.I4, new Object[0]);
-                break;
-            case 1:
-                ArrayList arrayList2 = ej6Var.J;
-                arrayList2.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList2.isEmpty()) {
-                    ej6.s();
-                }
-                dv7.e().k(dv7.I4, new Object[0]);
+                am.f3(new zi6(dj6Var, arrayList, (byte) 1));
                 break;
             default:
-                ArrayList arrayList3 = ej6Var.J;
-                arrayList3.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList3.isEmpty()) {
-                    ej6.s();
+                dj6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    cj6 cj6Var2 = (cj6) arrayList.get(i2);
+                    dj6Var.K.k(cj6Var2.a, cj6Var2);
                 }
-                dv7.e().k(dv7.I4, new Object[0]);
+                dj6.q();
+                ru7.e().k(ru7.I4, new Object[0]);
                 break;
         }
     }

@@ -2,22 +2,39 @@
 
 import android.net.Uri;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class dg6 {
-    public long a;
-    public w93 b;
-    public long c;
-    public Uri d;
-    public Map e = rh9.h;
-    public long f;
-    public long g;
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final u93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public dg6(long j, w93 w93Var, long j2) {
-        this.a = j;
-        this.b = w93Var;
-        this.d = w93Var.a;
-        this.c = j2;
+    public dg6(cg6 cg6Var) {
+        this.a = cg6Var.a;
+        this.b = cg6Var.b;
+        this.c = cg6Var.d;
+        this.d = cg6Var.e;
+        this.e = cg6Var.c;
+        this.f = cg6Var.f;
+        this.g = cg6Var.g;
+    }
+
+    public final cg6 a() {
+        cg6 cg6Var = new cg6();
+        cg6Var.a = this.a;
+        cg6Var.b = this.b;
+        cg6Var.d = this.c;
+        cg6Var.e = this.d;
+        cg6Var.c = this.e;
+        cg6Var.f = this.f;
+        cg6Var.g = this.g;
+        return cg6Var;
     }
 }

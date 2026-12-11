@@ -14,13 +14,13 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class j extends FrameLayout implements oub {
+public final class j extends FrameLayout implements kub {
     public final i a;
-    public final p7d b;
-    public yw c;
-    public yw d;
+    public final g7d b;
+    public xw c;
+    public xw d;
     public int e;
     public int f;
     public int h;
@@ -28,14 +28,14 @@ public final class j extends FrameLayout implements oub {
     public int r;
     public boolean s;
     public TL_iv.pageBlockEmbed w;
-    public final ay x;
+    public final zx x;
     public final /* synthetic */ o y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j(o oVar, Activity activity, ay ayVar) {
+    public j(o oVar, Activity activity, zx zxVar) {
         super(activity);
         this.y = oVar;
-        this.x = ayVar;
+        this.x = zxVar;
         byte b = 0;
         setWillNotDraw(false);
         if (Looper.myLooper() != Looper.getMainLooper()) {
@@ -43,9 +43,9 @@ public final class j extends FrameLayout implements oub {
             this.a = null;
             return;
         }
-        p7d p7dVar = new p7d(activity, false, new nv(this));
-        this.b = p7dVar;
-        addView(p7dVar);
+        g7d g7dVar = new g7d(activity, false, new mv(this));
+        this.b = g7dVar;
+        addView(g7dVar);
         oVar.O.add(this);
         i iVar = new i(this, activity);
         this.a = iVar;
@@ -56,8 +56,8 @@ public final class j extends FrameLayout implements oub {
         iVar.addJavascriptInterface(new ArticleViewer$BlockEmbedCell$TelegramWebviewProxy(this), "TelegramWebviewProxy");
         iVar.getSettings().setMixedContentMode(0);
         CookieManager.getInstance().setAcceptThirdPartyCookies(iVar, true);
-        iVar.setWebChromeClient(new ov(this, b));
-        iVar.setWebViewClient(new pv(this, b));
+        iVar.setWebChromeClient(new nv(this, b));
+        iVar.setWebViewClient(new ov(this, b));
         addView(iVar);
     }
 
@@ -71,38 +71,38 @@ public final class j extends FrameLayout implements oub {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
         }
         this.w = null;
-        p7d p7dVar = this.b;
-        if (p7dVar != null) {
-            p7dVar.b();
+        g7d g7dVar = this.b;
+        if (g7dVar != null) {
+            g7dVar.b();
         }
     }
 
-    @Override // oub
+    @Override // kub
     public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            arrayList.add(xwVar);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            arrayList.add(ywVar2);
+        xw xwVar2 = this.d;
+        if (xwVar2 != null) {
+            arrayList.add(xwVar2);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            xwVar.k(this);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.k(this);
+        xw xwVar2 = this.d;
+        if (xwVar2 != null) {
+            xwVar2.k(this);
         }
     }
 
@@ -112,23 +112,23 @@ public final class j extends FrameLayout implements oub {
         if (!this.y.W) {
             this.w = null;
         }
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        xw xwVar = this.c;
+        if (xwVar != null) {
+            xwVar.h(this);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.h(this);
+        xw xwVar2 = this.d;
+        if (xwVar2 != null) {
+            xwVar2.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.w != null) {
-            yw ywVar = this.c;
+            xw xwVar = this.c;
             o oVar = this.y;
             int i = 0;
-            if (ywVar != null) {
+            if (xwVar != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
                 o.s(oVar, canvas, this, 0);
@@ -150,7 +150,7 @@ public final class j extends FrameLayout implements oub {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(kh6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(jh6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -169,12 +169,12 @@ public final class j extends FrameLayout implements oub {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        p7d p7dVar = this.b;
-        if (p7dVar == null || p7dVar.getParent() != this) {
+        g7d g7dVar = this.b;
+        if (g7dVar == null || g7dVar.getParent() != this) {
             return;
         }
         int i6 = this.n;
-        p7dVar.layout(i6, 0, p7dVar.getMeasuredWidth() + i6, p7dVar.getMeasuredHeight());
+        g7dVar.layout(i6, 0, g7dVar.getMeasuredWidth() + i6, g7dVar.getMeasuredHeight());
     }
 
     /* JADX WARN: Removed duplicated region for block: B:40:0x013a  */
@@ -189,25 +189,25 @@ public final class j extends FrameLayout implements oub {
         int i5;
         int i6;
         int M;
-        yw ywVar;
+        xw xwVar;
         int size = View.MeasureSpec.getSize(i);
         TL_iv.pageBlockEmbed pageblockembed = this.w;
         if (pageblockembed != null) {
             if (pageblockembed.level > 0) {
-                int M2 = bm.M(18.0f) + bm.M(r15 * 14);
+                int M2 = am.M(18.0f) + am.M(r15 * 14);
                 this.n = M2;
                 this.e = M2;
-                i4 = js8.D(18.0f, M2, size);
+                i4 = zr8.D(18.0f, M2, size);
                 i5 = i4;
             } else {
                 this.n = 0;
-                this.e = bm.M(18.0f);
-                int M3 = size - bm.M(36.0f);
+                this.e = am.M(18.0f);
+                int M3 = size - am.M(36.0f);
                 if (this.w.full_width) {
                     i4 = size;
                 } else {
-                    i4 = size - bm.M(36.0f);
-                    this.n = bm.M(18.0f) + this.n;
+                    i4 = size - am.M(36.0f);
+                    this.n = am.M(18.0f) + this.n;
                 }
                 i5 = M3;
             }
@@ -216,27 +216,27 @@ public final class j extends FrameLayout implements oub {
             float f = i7 == 0 ? 1.0f : size / i7;
             int i8 = this.r;
             if (i8 != 0) {
-                i6 = bm.M(i8);
+                i6 = am.M(i8);
             } else {
                 float f2 = pageblockembed2.h;
                 if (i7 == 0) {
-                    f2 = bm.M(f2);
+                    f2 = am.M(f2);
                 }
                 i6 = (int) (f2 * f);
             }
             if (i6 == 0) {
-                i6 = bm.M(10.0f);
+                i6 = am.M(10.0f);
             }
             int i9 = i6;
             i iVar = this.a;
             if (iVar != null) {
                 iVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i9, TLObject.FLAG_30));
             }
-            p7d p7dVar = this.b;
-            if (p7dVar != null && p7dVar.getParent() == this) {
-                p7dVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(10.0f) + i9, TLObject.FLAG_30));
+            g7d g7dVar = this.b;
+            if (g7dVar != null && g7dVar.getParent() == this) {
+                g7dVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(10.0f) + i9, TLObject.FLAG_30));
             }
-            int M4 = bm.M(8.0f) + i9;
+            int M4 = am.M(8.0f) + i9;
             this.f = M4;
             TL_iv.pageBlockEmbed pageblockembed3 = this.w;
             TL_iv.RichText richText = pageblockembed3.caption.text;
@@ -244,46 +244,46 @@ public final class j extends FrameLayout implements oub {
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             o oVar = this.y;
             jVar = this;
-            yw n = o.n(oVar, jVar, null, richText, i5, M4, pageblockembed3, alignment, 0, this.x);
+            xw n = o.n(oVar, jVar, null, richText, i5, M4, pageblockembed3, alignment, 0, this.x);
             jVar.c = n;
             if (n != null) {
-                int height = jVar.c.d.getHeight() + bm.M(4.0f);
+                int height = jVar.c.d.getHeight() + am.M(4.0f);
                 jVar.h = height;
-                i9 = op9.w(4.0f, height, i9);
+                i9 = gp9.w(4.0f, height, i9);
             } else {
                 jVar.h = 0;
             }
             TL_iv.pageBlockEmbed pageblockembed4 = jVar.w;
             TL_iv.RichText richText2 = pageblockembed4.caption.credit;
             if (jVar.x.H) {
-                alignment = z8b.a();
+                alignment = u8b.a();
             }
-            yw n2 = o.n(oVar, jVar, null, richText2, i5, 0, pageblockembed4, alignment, 0, jVar.x);
+            xw n2 = o.n(oVar, jVar, null, richText2, i5, 0, pageblockembed4, alignment, 0, jVar.x);
             jVar.d = n2;
             if (n2 != null) {
-                i9 += jVar.d.d.getHeight() + bm.M(4.0f);
-                yw ywVar2 = jVar.d;
-                ywVar2.s = jVar.e;
-                ywVar2.w = jVar.h;
+                i9 += jVar.d.d.getHeight() + am.M(4.0f);
+                xw xwVar2 = jVar.d;
+                xwVar2.s = jVar.e;
+                xwVar2.w = jVar.h;
             }
-            i3 = bm.M(5.0f) + i9;
+            i3 = am.M(5.0f) + i9;
             TL_iv.pageBlockEmbed pageblockembed5 = jVar.w;
             int i10 = pageblockembed5.level;
             if (i10 <= 0 || pageblockembed5.bottom) {
                 if (i10 == 0 && jVar.c != null) {
-                    M = bm.M(8.0f);
+                    M = am.M(8.0f);
                 }
-                ywVar = jVar.c;
-                if (ywVar != null) {
-                    ywVar.s = jVar.e;
-                    ywVar.w = jVar.f;
+                xwVar = jVar.c;
+                if (xwVar != null) {
+                    xwVar.s = jVar.e;
+                    xwVar.w = jVar.f;
                 }
             } else {
-                M = bm.M(8.0f);
+                M = am.M(8.0f);
             }
             i3 += M;
-            ywVar = jVar.c;
-            if (ywVar != null) {
+            xwVar = jVar.c;
+            if (xwVar != null) {
             }
         } else {
             jVar = this;
@@ -294,11 +294,11 @@ public final class j extends FrameLayout implements oub {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yw ywVar = this.c;
+        xw xwVar = this.c;
         int i = this.e;
         int i2 = this.f;
         o oVar = this.y;
-        if (o.i(oVar, this.x, motionEvent, this, ywVar, i, i2)) {
+        if (o.i(oVar, this.x, motionEvent, this, xwVar, i, i2)) {
             return true;
         }
         return o.i(oVar, this.x, motionEvent, this, this.d, this.e, this.f + this.h) || super.onTouchEvent(motionEvent);

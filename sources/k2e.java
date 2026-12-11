@@ -1,45 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class k2e {
-    public static kve a;
+public final class k2e implements fy7 {
+    public static final k2e a = new k2e();
 
-    public static dl0 a(Bitmap bitmap) {
-        try {
-            kve kveVar = a;
-            o5f.i(kveVar, "IBitmapDescriptorFactory is not initialized");
-            tje tjeVar = (tje) kveVar;
-            Parcel R = tjeVar.R();
-            oud.b(R, bitmap);
-            Parcel Q = tjeVar.Q(R, 6);
-            nq5 T = uy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            c9d.j(e);
-            return null;
-        }
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
     }
 
-    public static dl0 b(int i) {
-        try {
-            kve kveVar = a;
-            o5f.i(kveVar, "IBitmapDescriptorFactory is not initialized");
-            tje tjeVar = (tje) kveVar;
-            Parcel R = tjeVar.R();
-            R.writeInt(i);
-            Parcel Q = tjeVar.Q(R, 1);
-            nq5 T = uy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            c9d.j(e);
-            return null;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

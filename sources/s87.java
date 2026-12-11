@@ -1,23 +1,69 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface s87 {
-    boolean b(nmb nmbVar);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class s87 extends FrameLayout implements bwb {
+    public TLRPC.User a;
+    public hc6 b;
+    public ao4 c;
+    public boolean d;
+    public int e;
 
-    boolean c();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        hc6 hc6Var = this.b;
+        ao4 ao4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(am.M(36.0f), TLObject.FLAG_30);
+        this.d = true;
+        boolean z = ao4Var.getVisibility() == 0;
+        hc6Var.setVisibility(8);
+        if (z) {
+            ao4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            ao4Var.getLayoutParams().width = getMeasuredWidth();
+            ao4Var.setVisibility(0);
+        }
+        hc6Var.setVisibility(0);
+        hc6Var.getLayoutParams().width = getMeasuredWidth() - am.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
+    }
 
-    void e(y77 y77Var, boolean z);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
 
-    boolean f(c87 c87Var);
+    @Override // bwb
+    public final void updateColors() {
+        try {
+            int x0 = jwb.x0(null, jwb.I5, false);
+            if (x0 != this.e) {
+                this.e = x0;
+                jwb.H1(getBackground(), x0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
 
-    void h(r87 r87Var);
-
-    boolean i(c87 c87Var);
-
-    void j();
-
-    void k(Context context, y77 y77Var);
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

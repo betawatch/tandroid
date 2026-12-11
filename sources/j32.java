@@ -1,36 +1,38 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j32 implements c32, elc, flc {
-    public final /* synthetic */ p32 a;
-
-    public /* synthetic */ j32(p32 p32Var) {
-        this.a = p32Var;
+public final class j32 extends fgc {
+    static {
+        fgc.h(new j32());
     }
 
-    @Override // c32
-    public final float get() {
-        p32 p32Var = this.a;
-        float bottom = p32Var.L.getBottom();
-        em3 em3Var = p32Var.O;
-        if (em3Var == null) {
-            return bottom;
-        }
-        return Math.max(bottom, bm.U1(bottom, ((em3Var.getPaddingBottom() + (em3Var.getPaddingTop() + em3Var.getTop())) + em3Var.getMetadata().g.a) - bm.M(14.0f), em3Var.getMetadata().c.a));
+    public static ggc i(CharSequence charSequence, String str) {
+        ggc L = ggc.L(j32.class);
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
-    @Override // elc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.d0((sgc) obj, (View) obj2);
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        k32 k32Var = (k32) view;
+        CharSequence charSequence = ggcVar.m;
+        CharSequence charSequence2 = ggcVar.n;
+        k32Var.b.setText(charSequence);
+        k32Var.c.setText(charSequence2);
     }
 
-    @Override // flc
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        this.a.d0(sgcVar, view);
-        return Boolean.TRUE;
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new k32(context, ewbVar);
+    }
+
+    @Override // fgc
+    public final boolean f() {
+        return false;
     }
 }

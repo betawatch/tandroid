@@ -1,35 +1,31 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class um4 {
-    public final CountDownLatch a;
-    public a13 b = null;
+public final class um4 extends ez2 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public aia c;
+    public LinkedHashMap d;
+    public Object e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ vm4 h;
+    public int n;
 
-    public um4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public um4(vm4 vm4Var, dz2 dz2Var) {
+        super(dz2Var);
+        this.h = vm4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof um4)) {
-            return false;
-        }
-        um4 um4Var = (um4) obj;
-        return this.a.equals(um4Var.a) && hx5.a(this.b, um4Var.b);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        a13 a13Var = this.b;
-        return hashCode + (a13Var == null ? 0 : a13Var.hashCode());
-    }
-
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.b(this);
     }
 }

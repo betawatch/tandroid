@@ -3,23 +3,23 @@ package com.google.mlkit.vision.segmentation.subject.internal;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class SubjectSegmentationRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        es2 b = fs2.b(h7e.class);
-        b.a(ah3.b(mm7.class));
-        b.f = kjf.e;
-        fs2 b2 = b.b();
-        es2 b3 = fs2.b(cvd.class);
-        b3.a(ah3.b(h7e.class));
-        b3.a(ah3.b(z74.class));
+        ds2 b = es2.b(a7e.class);
+        b.a(zg3.b(zl7.class));
+        b.f = cjf.e;
+        es2 b2 = b.b();
+        ds2 b3 = es2.b(wud.class);
+        b3.a(zg3.b(a7e.class));
+        b3.a(zg3.b(y74.class));
         b3.f = pl2.e;
-        fs2 b4 = b3.b();
-        jnd jndVar = znd.f;
+        es2 b4 = b3.b();
+        cnd cndVar = snd.f;
         Object[] objArr = {b2, b4};
-        oef.a(2, objArr);
-        return znd.m(2, objArr);
+        gef.a(2, objArr);
+        return snd.m(2, objArr);
     }
 }

@@ -1,26 +1,19 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wwd extends tvd {
-    public final /* synthetic */ cxd r;
+public final class wwd implements fy7 {
+    public static final wwd a = new wwd();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wwd(cxd cxdVar) {
-        super((byte) 4);
-        this.r = cxdVar;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        kxd kxdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(kxdVar.c.x.get(i), kxdVar.d.get(i));
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.s.d.size();
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

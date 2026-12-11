@@ -1,46 +1,85 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
+import android.os.Parcel;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hmc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class hmc extends gmc {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public hmc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public hmc(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new ot(0), new ot(0), new ot(0));
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    @Override // gmc
+    public final hmc a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
+        }
+        return new hmc(parcel, dataPosition, i, j10.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    @Override // gmc
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 >= this.g) {
+                return i3 == i;
+            }
+            if (i3 == i) {
+                return true;
+            }
+            if (String.valueOf(i3).compareTo(String.valueOf(i)) > 0) {
+                return false;
+            }
+            int i4 = this.j;
+            Parcel parcel = this.e;
+            parcel.setDataPosition(i4);
+            int readInt = parcel.readInt();
+            this.k = parcel.readInt();
+            this.j += readInt;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        imc imcVar = new imc();
-        imcVar.b = (VectorDrawable) this.a.newDrawable();
-        return imcVar;
+    @Override // gmc
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
+        }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        imc imcVar = new imc();
-        imcVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return imcVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        imc imcVar = new imc();
-        imcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return imcVar;
+    public hmc(Parcel parcel, int i, int i2, String str, ot otVar, ot otVar2, ot otVar3) {
+        super(otVar, otVar2, otVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

@@ -1,31 +1,30 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q5d implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l61 b;
+public final class q5d extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public /* synthetic */ q5d(l61 l61Var, byte b) {
-        this.a = b;
-        this.b = l61Var;
+    public final String a() {
+        boolean a = r5d.a();
+        float f = this.d;
+        if (!a) {
+            return gp9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+        }
+        return Math.round(f) + "°C";
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        l61 l61Var = this.b;
-        switch (b) {
-            case 0:
-                mf4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                l61Var.setLoading(false);
-                break;
-            default:
-                mf4.d("wear-auth: /token send failed: " + exc.getMessage());
-                l61Var.setLoading(false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

@@ -1,79 +1,38 @@
 // default package
 
-import java.util.Map;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ild extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ lr2 d;
+public abstract class ild extends zcd implements Set, j$.util.Set {
+    public transient hkd n;
 
-    public ild(lr2 lr2Var, int i) {
-        super((byte) 2, false);
-        this.d = lr2Var;
-        Object[] objArr = lr2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        lr2 lr2Var = this.d;
-        if (i != -1 && i < lr2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = lr2Var.d;
-            objArr.getClass();
-            if (qff.a(obj, objArr[i2])) {
-                return;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
-        Object obj2 = lr2.w;
-        this.c = lr2Var.s(obj);
+        return false;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        lr2 lr2Var = this.d;
-        Map m = lr2Var.m();
-        if (m != null) {
-            return m.get(this.b);
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = lr2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        lr2 lr2Var = this.d;
-        Map m = lr2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            lr2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = lr2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+        return i;
     }
 }

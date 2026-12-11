@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class bp2 {
     public static final String h;
@@ -15,16 +15,16 @@ public final class bp2 {
     public static final String l;
     public static final String m;
     public static final String n;
-    public final hha a;
+    public final zga a;
     public final int b;
     public final int c;
     public final Bundle d;
-    public final yt5 e;
+    public final xt5 e;
     public final boolean f;
     public final Object g;
 
     static {
-        String str = wkc.a;
+        String str = nkc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -34,13 +34,13 @@ public final class bp2 {
         n = "9";
     }
 
-    public bp2(hha hhaVar, int i2, int i3, Bundle bundle, boolean z, yt5 yt5Var, Object obj) {
-        this.a = hhaVar;
+    public bp2(zga zgaVar, int i2, int i3, Bundle bundle, boolean z, xt5 xt5Var, Object obj) {
+        this.a = zgaVar;
         this.b = i2;
         this.c = i3;
         this.d = new Bundle(bundle);
         this.f = z;
-        this.e = yt5Var;
+        this.e = xt5Var;
         this.g = obj;
     }
 
@@ -53,14 +53,14 @@ public final class bp2 {
         return false;
     }
 
-    public static bp2 c(hha hhaVar) {
-        String str = hhaVar.b;
-        Bundle bundle = hhaVar.c;
+    public static bp2 c(zga zgaVar) {
+        String str = zgaVar.b;
+        Bundle bundle = zgaVar.c;
         if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
             int parseInt = Integer.parseInt(str.substring(39));
             Object g = g(h(parseInt), bundle);
             ap2 ap2Var = new ap2();
-            p5f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((hha) ap2Var.d) == null);
+            g5f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((zga) ap2Var.d) == null);
             ap2Var.a = parseInt;
             ap2Var.g = k(h(parseInt), g);
             return ap2Var.a();
@@ -68,29 +68,29 @@ public final class bp2 {
         int parseInt2 = Integer.parseInt(str.substring(40));
         Object g2 = g(parseInt2 == 40010 ? 5 : 0, bundle);
         ap2 ap2Var2 = new ap2();
-        hha hhaVar2 = new hha(parseInt2);
-        p5f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", ap2Var2.a == -1);
-        ap2Var2.d = hhaVar2;
-        ap2Var2.g = k(hhaVar2.a == 40010 ? 5 : 0, g2);
+        zga zgaVar2 = new zga(parseInt2);
+        g5f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", ap2Var2.a == -1);
+        ap2Var2.d = zgaVar2;
+        ap2Var2.g = k(zgaVar2.a == 40010 ? 5 : 0, g2);
         return ap2Var2.a();
     }
 
-    public static mh9 f(List list) {
+    public static dh9 f(List list) {
         int b;
         if (list.isEmpty()) {
-            au5 au5Var = cu5.b;
-            return mh9.e;
+            zt5 zt5Var = bu5.b;
+            return dh9.e;
         }
         int i2 = -1;
         int i3 = -1;
         for (int i4 = 0; i4 < list.size(); i4++) {
             bp2 bp2Var = (bp2) list.get(i4);
             boolean z = bp2Var.f;
-            yt5 yt5Var = bp2Var.e;
+            xt5 xt5Var = bp2Var.e;
             if (z && bp2Var.a()) {
                 int i5 = 0;
                 while (true) {
-                    if (i5 < yt5Var.b && (b = yt5Var.b(i5)) != 6) {
+                    if (i5 < xt5Var.b && (b = xt5Var.b(i5)) != 6) {
                         if (i2 == -1 && b == 2) {
                             i2 = i4;
                             break;
@@ -104,7 +104,7 @@ public final class bp2 {
                 }
             }
         }
-        zt5 p = cu5.p();
+        yt5 p = bu5.p();
         if (i2 != -1) {
             p.c(((bp2) list.get(i2)).d(2));
         }
@@ -136,19 +136,19 @@ public final class bp2 {
             case 5:
                 Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle2.getClass();
-                return za9.a(bundle2);
+                return qa9.a(bundle2);
             case 6:
                 Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle3.getClass();
-                return yy6.a(10, bundle3);
+                return my6.a(10, bundle3);
             case 7:
                 Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle4.getClass();
-                return gz6.b(10, bundle4);
+                return uy6.b(10, bundle4);
             case 8:
                 Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle5.getClass();
-                return oac.b(bundle5);
+                return iac.b(bundle5);
             default:
                 return null;
         }
@@ -201,31 +201,31 @@ public final class bp2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                p5f.e("Parameter has incorrect type.", obj instanceof Long);
+                g5f.e("Parameter has incorrect type.", obj instanceof Long);
                 break;
             case 2:
-                p5f.e("Parameter has incorrect type.", obj instanceof Integer);
+                g5f.e("Parameter has incorrect type.", obj instanceof Integer);
                 break;
             case 3:
-                p5f.e("Parameter has incorrect type.", obj instanceof Boolean);
+                g5f.e("Parameter has incorrect type.", obj instanceof Boolean);
                 break;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                p5f.e("Parameter has incorrect type.", obj instanceof Float);
+                g5f.e("Parameter has incorrect type.", obj instanceof Float);
                 break;
             case 5:
-                p5f.e("Parameter has incorrect type.", obj instanceof za9);
+                g5f.e("Parameter has incorrect type.", obj instanceof qa9);
                 break;
             case 6:
-                p5f.e("Parameter has incorrect type.", obj instanceof yy6);
+                g5f.e("Parameter has incorrect type.", obj instanceof my6);
                 break;
             case 7:
-                p5f.e("Parameter has incorrect type.", obj instanceof gz6);
+                g5f.e("Parameter has incorrect type.", obj instanceof uy6);
                 break;
             case 8:
-                p5f.e("Parameter has incorrect type.", obj instanceof oac);
+                g5f.e("Parameter has incorrect type.", obj instanceof iac);
                 break;
         }
         return obj;
@@ -233,9 +233,9 @@ public final class bp2 {
 
     public final boolean a() {
         Object obj = this.g;
-        hha hhaVar = this.a;
-        if (hhaVar != null) {
-            int i2 = hhaVar.a;
+        zga zgaVar = this.a;
+        if (zgaVar != null) {
+            int i2 = zgaVar.a;
             if (i2 != 0) {
                 return i2 == 40010 && obj != null;
             }
@@ -276,60 +276,60 @@ public final class bp2 {
     public final bp2 d(int i2) {
         String str;
         Bundle bundle = this.d;
-        hha hhaVar = this.a;
-        if (hhaVar != null && hhaVar.a == 0) {
-            yt5 yt5Var = new yt5(new int[]{i2}, 1);
-            if (this.e.equals(yt5Var)) {
+        zga zgaVar = this.a;
+        if (zgaVar != null && zgaVar.a == 0) {
+            xt5 xt5Var = new xt5(new int[]{i2}, 1);
+            if (this.e.equals(xt5Var)) {
                 return this;
             }
-            return new bp2(this.a, this.b, this.c, new Bundle(bundle), this.f, yt5Var, this.g);
+            return new bp2(this.a, this.b, this.c, new Bundle(bundle), this.f, xt5Var, this.g);
         }
         Bundle bundle2 = Bundle.EMPTY;
         if (this.g != null) {
             bundle2 = new Bundle();
             l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
         }
-        if (hhaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + hhaVar.a;
+        if (zgaVar != null) {
+            str = "androidx.media3.session.SESSION_COMMAND_" + zgaVar.a;
         } else {
             str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
         }
-        return new bp2(new hha(str, bundle2), -1, this.c, bundle, this.f, new yt5(new int[]{i2}, 1), null);
+        return new bp2(new zga(str, bundle2), -1, this.c, bundle, this.f, new xt5(new int[]{i2}, 1), null);
     }
 
-    public final void e(eo8 eo8Var) {
+    public final void e(un8 un8Var) {
         if (this.f) {
             Object obj = this.g;
             int i2 = this.b;
             if (i2 == 19) {
                 if (obj != null) {
-                    eo8Var.j0((gz6) obj);
+                    un8Var.j0((uy6) obj);
                     return;
                 }
                 return;
             }
             if (i2 == 24) {
                 if (obj != null) {
-                    eo8Var.R(((Float) obj).floatValue());
+                    un8Var.R(((Float) obj).floatValue());
                     return;
-                } else if (eo8Var.D() == 0.0f) {
-                    eo8Var.a0();
+                } else if (un8Var.D() == 0.0f) {
+                    un8Var.a0();
                     return;
                 } else {
-                    eo8Var.C0();
+                    un8Var.C0();
                     return;
                 }
             }
             if (i2 == 29) {
                 if (obj != null) {
-                    eo8Var.M((oac) obj);
+                    un8Var.M((iac) obj);
                     return;
                 }
                 return;
             }
             if (i2 == 31) {
                 if (obj != null) {
-                    eo8Var.q0((yy6) obj);
+                    un8Var.q0((my6) obj);
                     return;
                 }
                 return;
@@ -337,68 +337,68 @@ public final class bp2 {
             switch (i2) {
                 case 1:
                     if (obj == null) {
-                        eo8Var.V(!eo8Var.s());
+                        un8Var.V(!un8Var.s());
                         break;
                     } else {
-                        eo8Var.V(((Boolean) obj).booleanValue());
+                        un8Var.V(((Boolean) obj).booleanValue());
                         break;
                     }
                 case 2:
-                    eo8Var.a();
+                    un8Var.a();
                     break;
                 case 3:
-                    eo8Var.stop();
+                    un8Var.stop();
                     break;
                 case 4:
-                    eo8Var.E();
+                    un8Var.E();
                     break;
                 case 5:
                     if (obj != null) {
-                        eo8Var.f(((Long) obj).longValue());
+                        un8Var.e(((Long) obj).longValue());
                         break;
                     }
                     break;
                 case 6:
-                    eo8Var.C();
+                    un8Var.C();
                     break;
                 case 7:
-                    eo8Var.S();
+                    un8Var.S();
                     break;
                 case 8:
-                    eo8Var.d0();
+                    un8Var.d0();
                     break;
                 case 9:
-                    eo8Var.J0();
+                    un8Var.J0();
                     break;
                 case 10:
                     if (obj != null) {
-                        eo8Var.W(((Integer) obj).intValue());
+                        un8Var.W(((Integer) obj).intValue());
                         break;
                     }
                     break;
                 case 11:
-                    eo8Var.L0();
+                    un8Var.L0();
                     break;
                 case 12:
-                    eo8Var.K0();
+                    un8Var.K0();
                     break;
                 case 13:
                     if (obj != null) {
-                        eo8Var.d(((Float) obj).floatValue());
+                        un8Var.d(((Float) obj).floatValue());
                         break;
                     }
                     break;
                 case 14:
                     if (obj == null) {
-                        eo8Var.v(!eo8Var.F0());
+                        un8Var.v(!un8Var.F0());
                         break;
                     } else {
-                        eo8Var.v(((Boolean) obj).booleanValue());
+                        un8Var.v(((Boolean) obj).booleanValue());
                         break;
                     }
                 case 15:
                     if (obj != null) {
-                        eo8Var.n0(((Integer) obj).intValue());
+                        un8Var.n0(((Integer) obj).intValue());
                         break;
                     }
                     break;
@@ -423,9 +423,9 @@ public final class bp2 {
 
     public final Bundle j(int i2) {
         Bundle bundle = new Bundle();
-        hha hhaVar = this.a;
-        if (hhaVar != null) {
-            bundle.putBundle(h, hhaVar.a());
+        zga zgaVar = this.a;
+        if (zgaVar != null) {
+            bundle.putBundle(h, zgaVar.a());
         }
         int i3 = this.b;
         if (i3 != -1) {
@@ -443,9 +443,9 @@ public final class bp2 {
         if (!z) {
             bundle.putBoolean(l, z);
         }
-        yt5 yt5Var = this.e;
-        if (yt5Var.b != 1 || yt5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(yt5Var.a, 0, yt5Var.b));
+        xt5 xt5Var = this.e;
+        if (xt5Var.b != 1 || xt5Var.b(0) != 6) {
+            bundle.putIntArray(m, Arrays.copyOfRange(xt5Var.a, 0, xt5Var.b));
         }
         if (this.g != null) {
             l(n, i2, bundle);
@@ -454,8 +454,8 @@ public final class bp2 {
     }
 
     public final void l(String str, int i2, Bundle bundle) {
-        hha hhaVar = this.a;
-        int h2 = hhaVar != null ? hhaVar.a == 40010 ? 5 : 0 : h(this.b);
+        zga zgaVar = this.a;
+        int h2 = zgaVar != null ? zgaVar.a == 40010 ? 5 : 0 : h(this.b);
         Object obj = this.g;
         switch (h2) {
             case 1:
@@ -471,16 +471,16 @@ public final class bp2 {
                 bundle.putFloat(str, ((Float) obj).floatValue());
                 break;
             case 5:
-                bundle.putBundle(str, ((za9) obj).c());
+                bundle.putBundle(str, ((qa9) obj).c());
                 break;
             case 6:
-                bundle.putBundle(str, ((yy6) obj).b(i2, false));
+                bundle.putBundle(str, ((my6) obj).b(i2, false));
                 break;
             case 7:
-                bundle.putBundle(str, ((gz6) obj).c(i2));
+                bundle.putBundle(str, ((uy6) obj).c(i2));
                 break;
             case 8:
-                bundle.putBundle(str, ((oac) obj).c());
+                bundle.putBundle(str, ((iac) obj).c());
                 break;
         }
     }

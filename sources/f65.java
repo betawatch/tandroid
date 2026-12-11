@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class f65 {
     public static boolean b = false;
@@ -36,7 +36,7 @@ public abstract class f65 {
     public static boolean b(Context context) {
         try {
             if (!c) {
-                PackageInfo b2 = ncd.a(context).b(Build.VERSION.SDK_INT >= 28 ? 134217792 : 64, "com.google.android.gms");
+                PackageInfo b2 = fcd.a(context).b(Build.VERSION.SDK_INT >= 28 ? 134217792 : 64, "com.google.android.gms");
                 j65.a(context);
                 if (b2 == null || j65.b(b2, false) || !j65.b(b2, true)) {
                     b = false;
@@ -75,27 +75,27 @@ public abstract class f65 {
             Log.e("GooglePlayServicesUtil", "The Google Play services resources were not found. Check your project configuration to ensure that the resources are included.");
         }
         if (!"com.google.android.gms".equals(context.getPackageName()) && !d.get()) {
-            synchronized (fsd.a) {
-                if (!fsd.b) {
-                    fsd.b = true;
+            synchronized (zrd.a) {
+                if (!zrd.b) {
+                    zrd.b = true;
                     try {
-                        bundle = ncd.a(context).a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+                        bundle = fcd.a(context).a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
                     } catch (PackageManager.NameNotFoundException e2) {
                         Log.wtf("MetadataValueReader", "This should never happen.", e2);
                     }
                     if (bundle != null) {
                         bundle.getString("com.google.app.id");
-                        fsd.c = bundle.getInt("com.google.android.gms.version");
+                        zrd.c = bundle.getInt("com.google.android.gms.version");
                     }
                 }
             }
-            int i2 = fsd.c;
+            int i2 = zrd.c;
             if (i2 == 0) {
                 throw new GooglePlayServicesMissingManifestValueException();
             }
             if (i2 != 12451000) {
                 int i3 = m55.a;
-                StringBuilder sb = new StringBuilder(String.valueOf(i3).length() + dv7.o1 + String.valueOf(i2).length() + dv7.X2);
+                StringBuilder sb = new StringBuilder(String.valueOf(i3).length() + ru7.o1 + String.valueOf(i2).length() + ru7.X2);
                 sb.append("The meta-data tag in your app's AndroidManifest.xml does not have the right value.  Expected ");
                 sb.append(i3);
                 sb.append(" but found ");
@@ -105,15 +105,15 @@ public abstract class f65 {
             }
         }
         try {
-            if (!nre.a(context)) {
-                Boolean bool = nre.c;
+            if (!fre.a(context)) {
+                Boolean bool = fre.c;
                 if (bool == null) {
-                    bool = Boolean.valueOf(j5f.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
-                    nre.c = bool;
+                    bool = Boolean.valueOf(a5f.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
+                    fre.c = bool;
                 }
                 if (!bool.booleanValue()) {
                     z = true;
-                    o5f.b(i < 0);
+                    f5f.b(i < 0);
                     packageName = context.getPackageName();
                     PackageManager packageManager = context.getPackageManager();
                     if (z) {
@@ -129,7 +129,7 @@ public abstract class f65 {
                     j65.a(context);
                     if (!j65.b(packageInfo2, true)) {
                         if (z) {
-                            o5f.h(packageInfo);
+                            f5f.h(packageInfo);
                             if (!j65.b(packageInfo, true)) {
                                 Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature is invalid."));
                             } else if (!packageInfo.signatures[0].equals(packageInfo2.signatures[0])) {
@@ -173,7 +173,7 @@ public abstract class f65 {
             return 1;
         }
         z = false;
-        o5f.b(i < 0);
+        f5f.b(i < 0);
         packageName = context.getPackageName();
         PackageManager packageManager2 = context.getPackageManager();
         if (z) {

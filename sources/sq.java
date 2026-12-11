@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class sq extends es4 {
+public final class sq extends cs4 {
     public final /* synthetic */ br s;
     public final /* synthetic */ er w;
 
@@ -13,12 +13,12 @@ public final class sq extends es4 {
         this.s = brVar;
     }
 
-    @Override // es4
-    public final usa b() {
+    @Override // cs4
+    public final msa b() {
         return this.s;
     }
 
-    @Override // es4
+    @Override // cs4
     public final boolean c() {
         er erVar = this.w;
         if (erVar.getInternalPopup().a()) {

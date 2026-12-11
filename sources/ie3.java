@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class ie3 {
-    public final ig9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public abstract /* synthetic */ class ie3 {
+    public static final /* synthetic */ int[] a;
 
-    public ie3(ig9 ig9Var, int i, int i2, int i3, int i4) {
-        this.a = ig9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    static {
+        int[] iArr = new int[p86.values().length];
+        try {
+            iArr[p86.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[p86.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[p86.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[p86.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[p86.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[p86.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[p86.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

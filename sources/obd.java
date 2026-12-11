@@ -1,34 +1,20 @@
 // default package
 
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class obd extends nbd {
-    public static final sbd s;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = sbd.h(null, windowInsets);
+    @Override // nbd, kcf
+    public final boolean b() {
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
     }
 
-    public obd(sbd sbdVar, WindowInsets windowInsets) {
-        super(sbdVar, windowInsets);
+    @Override // nbd, kcf
+    public final boolean c() {
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
     }
 
-    @Override // nbd, jbd, pbd
-    public yv5 f(int i) {
-        return yv5.c(this.c.getInsets(rbd.a(i)));
-    }
-
-    @Override // nbd, jbd, pbd
-    public yv5 g(int i) {
-        return yv5.c(this.c.getInsetsIgnoringVisibility(rbd.a(i)));
-    }
-
-    @Override // nbd, jbd, pbd
-    public boolean p(int i) {
-        return this.c.isVisible(rbd.a(i));
+    @Override // nbd, kcf
+    public final void f() {
+        this.a.setSystemBarsBehavior(2);
     }
 }

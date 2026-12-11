@@ -1,80 +1,47 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nqf extends lic implements ListIterator {
-    public final int b;
-    public int c;
-    public final etf d;
+public final class nqf extends aqf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nqf(etf etfVar, int i) {
-        super((byte) 4);
-        int size = etfVar.size();
-        if (i < 0 || i > size) {
-            hu3.g(nhf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = etfVar;
+    public nqf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // aqf, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        rqf rqfVar = new rqf(Executors.callable(runnable, null));
+        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mqf mqfVar = new mqf(runnable);
+        return new cqf(mqfVar, this.b.scheduleAtFixedRate(mqfVar, j, j2, timeUnit));
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mqf mqfVar = new mqf(runnable);
+        return new cqf(mqfVar, this.b.scheduleWithFixedDelay(mqfVar, j, j2, timeUnit));
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            pb5.o();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            pb5.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        rqf rqfVar = new rqf(callable);
+        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
     }
 }

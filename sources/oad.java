@@ -1,273 +1,322 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.R;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import androidx.appcompat.widget.ActionBarContainer;
+import androidx.appcompat.widget.ActionBarContextView;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import androidx.appcompat.widget.Toolbar;
 import java.util.ArrayList;
-import org.json.JSONArray;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class oad {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class oad implements e8 {
+    public static final AccelerateInterpolator x = new AccelerateInterpolator();
+    public static final DecelerateInterpolator y = new DecelerateInterpolator();
+    public Context a;
+    public Context b;
+    public ActionBarOverlayLayout c;
+    public ActionBarContainer d;
+    public gc3 e;
+    public ActionBarContextView f;
+    public final View g;
+    public boolean h;
+    public nad i;
+    public nad j;
+    public jj2 k;
+    public boolean l;
+    public boolean p;
+    public boolean q;
+    public irc s;
+    public boolean t;
+    public final ArrayList m = new ArrayList();
+    public int n = 0;
+    public boolean o = true;
+    public boolean r = true;
+    public final mad u = new mad(this, 0);
+    public final mad v = new mad(this, 1);
+    public final uj9 w = new uj9((Object) this, (byte) 19);
 
-    public oad(ArrayList arrayList) {
-        this.a = arrayList;
+    public oad(Activity activity, boolean z) {
+        View decorView = activity.getWindow().getDecorView();
+        b(decorView);
+        if (z) {
+            return;
+        }
+        this.g = decorView.findViewById(R.id.content);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0219  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0221  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x022e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static oad a(String str, j1c j1cVar, float f) {
-        mad madVar;
-        lad ladVar;
-        int i;
-        ArrayList arrayList;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Paint paint;
-        int i2;
-        float f9;
-        JSONArray jSONArray = new JSONArray(str);
-        if (jSONArray.length() == 0) {
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < jSONArray.length()) {
-            int optInt = jSONArray.getJSONArray(i4).optInt(i3);
-            int i5 = i4;
-            while (i5 < jSONArray.length() && jSONArray.getJSONArray(i5).optInt(i3) == optInt) {
-                i5++;
-            }
-            ArrayList arrayList3 = new ArrayList();
-            float[] fArr = new float[64];
-            float f10 = Float.MAX_VALUE;
-            float f11 = -3.4028235E38f;
-            float f12 = -3.4028235E38f;
-            lad ladVar2 = null;
-            float f13 = Float.MAX_VALUE;
-            while (i4 < i5) {
-                JSONArray jSONArray2 = jSONArray.getJSONArray(i4);
-                float optDouble = ((float) jSONArray2.optDouble(1)) * f;
-                JSONArray jSONArray3 = jSONArray;
-                ArrayList arrayList4 = arrayList2;
-                float optDouble2 = ((float) jSONArray2.optDouble(2)) * f;
-                int i6 = i4;
-                float optDouble3 = ((float) jSONArray2.optDouble(3)) * f;
-                float optDouble4 = ((float) jSONArray2.optDouble(4)) * f;
-                ArrayList arrayList5 = arrayList3;
-                float optDouble5 = ((float) jSONArray2.optDouble(7)) * f;
-                float optDouble6 = ((float) jSONArray2.optDouble(8)) * f;
-                String optString = jSONArray2.optString(9);
-                if (!optString.isEmpty()) {
-                    JSONArray optJSONArray = jSONArray2.optJSONArray(10);
-                    if (optJSONArray == null || optJSONArray.length() != 6 || Math.abs(optJSONArray.optDouble(1)) >= 1.0E-4d || Math.abs(optJSONArray.optDouble(2)) >= 1.0E-4d || optJSONArray.optDouble(0) <= 0.0d || optJSONArray.optDouble(3) <= 0.0d) {
-                        f2 = optDouble;
-                        f3 = optDouble4;
-                        f4 = optDouble3;
-                        f5 = optDouble5;
-                        f6 = 1.0f;
-                        f7 = optDouble2;
-                    } else {
-                        f6 = (float) optJSONArray.optDouble(0);
-                        float optDouble7 = (float) optJSONArray.optDouble(3);
-                        f2 = (((float) optJSONArray.optDouble(4)) * f) + (f6 * optDouble);
-                        f7 = (((float) optJSONArray.optDouble(5)) * f) + (optDouble7 * optDouble2);
-                        f4 = optDouble3 * f6;
-                        f3 = optDouble4 * optDouble7;
-                        f5 = optDouble5 * f6;
-                        optDouble6 *= f6;
-                    }
-                    if (f4 > 0.0f || f3 > 0.0f) {
-                        float f14 = (f3 / 2.0f) + f7;
-                        if (ladVar2 != null) {
-                            StringBuilder sb = ladVar2.d;
-                            f8 = f3;
-                            if (f14 >= ladVar2.a && f14 <= ladVar2.b) {
-                                if (f2 - ladVar2.c > 1.0f && ((sb.length() <= 0 || !Character.isWhitespace(sb.charAt(sb.length() - 1))) && !Character.isWhitespace(optString.charAt(0)))) {
-                                    sb.append(' ');
-                                    ladVar2.e.add(Float.valueOf(ladVar2.c));
-                                }
-                                ladVar = ladVar2;
-                                arrayList = arrayList5;
-                                ladVar.a = Math.min(ladVar.a, f7);
-                                float f15 = f4;
-                                float f16 = f7 + f8;
-                                ladVar.b = Math.max(ladVar.b, f16);
-                                float f17 = optDouble6;
-                                paint = (Paint) ((ConcurrentHashMap) j1cVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
-                                i = i5;
-                                if (fArr.length < optString.length()) {
-                                    fArr = new float[optString.length()];
-                                }
-                                if (paint != null) {
-                                    paint.getTextWidths(optString, fArr);
-                                }
-                                float f18 = f2;
-                                i2 = 0;
-                                while (i2 < optString.length()) {
-                                    float[] fArr2 = fArr;
-                                    ladVar.d.append(optString.charAt(i2));
-                                    ladVar.e.add(Float.valueOf(f18));
-                                    if (paint == null) {
-                                        f9 = (((i2 + 1) * f15) / optString.length()) + f2;
-                                    } else {
-                                        f9 = (fArr2[i2] * f6) + (Character.isLowSurrogate(optString.charAt(i2)) ? 0.0f : f5) + f18;
-                                        if (optString.charAt(i2) == ' ' || optString.charAt(i2) == 160) {
-                                            f9 += f17;
-                                        }
-                                    }
-                                    f18 = f9;
-                                    i2++;
-                                    fArr = fArr2;
-                                }
-                                ladVar.c = Math.max(f18, f2 + f15);
-                                float min = Math.min(f10, f2);
-                                float min2 = Math.min(f13, f7);
-                                float max = Math.max(f11, ladVar.c);
-                                f13 = min2;
-                                f10 = min;
-                                f12 = Math.max(f12, f16);
-                                f11 = max;
-                                i4 = i6 + 1;
-                                arrayList3 = arrayList;
-                                jSONArray = jSONArray3;
-                                i5 = i;
-                                ladVar2 = ladVar;
-                                arrayList2 = arrayList4;
-                            }
-                        } else {
-                            f8 = f3;
-                        }
-                        if (ladVar2 != null) {
-                            StringBuilder sb2 = ladVar2.d;
-                            if (sb2.length() > 0 && (sb2.length() <= 0 || !Character.isWhitespace(sb2.charAt(sb2.length() - 1)))) {
-                                sb2.append(' ');
-                                ladVar2.e.add(Float.valueOf(ladVar2.c));
-                            }
-                        }
-                        ladVar = new lad();
-                        arrayList = arrayList5;
-                        arrayList.add(ladVar);
-                        ladVar.a = Math.min(ladVar.a, f7);
-                        float f152 = f4;
-                        float f162 = f7 + f8;
-                        ladVar.b = Math.max(ladVar.b, f162);
-                        float f172 = optDouble6;
-                        paint = (Paint) ((ConcurrentHashMap) j1cVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
-                        i = i5;
-                        if (fArr.length < optString.length()) {
-                        }
-                        if (paint != null) {
-                        }
-                        float f182 = f2;
-                        i2 = 0;
-                        while (i2 < optString.length()) {
-                        }
-                        ladVar.c = Math.max(f182, f2 + f152);
-                        float min3 = Math.min(f10, f2);
-                        float min22 = Math.min(f13, f7);
-                        float max2 = Math.max(f11, ladVar.c);
-                        f13 = min22;
-                        f10 = min3;
-                        f12 = Math.max(f12, f162);
-                        f11 = max2;
-                        i4 = i6 + 1;
-                        arrayList3 = arrayList;
-                        jSONArray = jSONArray3;
-                        i5 = i;
-                        ladVar2 = ladVar;
-                        arrayList2 = arrayList4;
-                    } else if (ladVar2 != null) {
-                        ladVar2.d.append('\n');
-                        ladVar2.e.add(Float.valueOf(ladVar2.c));
-                        ladVar = null;
-                        arrayList = arrayList5;
-                        i = i5;
-                        i4 = i6 + 1;
-                        arrayList3 = arrayList;
-                        jSONArray = jSONArray3;
-                        i5 = i;
-                        ladVar2 = ladVar;
-                        arrayList2 = arrayList4;
-                    }
+    public final void a(boolean z) {
+        grc i;
+        grc grcVar;
+        boolean z2 = this.q;
+        if (z) {
+            if (!z2) {
+                this.q = true;
+                ActionBarOverlayLayout actionBarOverlayLayout = this.c;
+                if (actionBarOverlayLayout != null) {
+                    actionBarOverlayLayout.setShowingForActionMode(true);
                 }
-                ladVar = ladVar2;
-                arrayList = arrayList5;
-                i = i5;
-                i4 = i6 + 1;
-                arrayList3 = arrayList;
-                jSONArray = jSONArray3;
-                i5 = i;
-                ladVar2 = ladVar;
-                arrayList2 = arrayList4;
+                d(false);
             }
-            JSONArray jSONArray4 = jSONArray;
-            ArrayList arrayList6 = arrayList2;
-            ArrayList arrayList7 = arrayList3;
-            int i7 = i5;
-            if (arrayList7.isEmpty()) {
-                madVar = null;
+        } else if (z2) {
+            this.q = false;
+            ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
+            if (actionBarOverlayLayout2 != null) {
+                actionBarOverlayLayout2.setShowingForActionMode(false);
+            }
+            d(false);
+        }
+        ActionBarContainer actionBarContainer = this.d;
+        WeakHashMap weakHashMap = qpc.a;
+        boolean isLaidOut = actionBarContainer.isLaidOut();
+        gc3 gc3Var = this.e;
+        if (!isLaidOut) {
+            if (z) {
+                ((s5c) gc3Var).a.setVisibility(4);
+                this.f.setVisibility(0);
+                return;
             } else {
-                StringBuilder sb3 = new StringBuilder();
-                int[] iArr = new int[arrayList7.size() + 1];
-                int[] iArr2 = new int[arrayList7.size() + 1];
-                float[][] fArr3 = new float[arrayList7.size()][];
-                int floor = (int) Math.floor(f10);
-                int floor2 = (int) Math.floor(f13);
-                int i8 = 0;
-                while (i8 < arrayList7.size()) {
-                    lad ladVar3 = (lad) arrayList7.get(i8);
-                    iArr[i8] = sb3.length();
-                    StringBuilder sb4 = ladVar3.d;
-                    ArrayList arrayList8 = ladVar3.e;
-                    sb3.append((CharSequence) sb4);
-                    iArr2[i8] = Math.round(ladVar3.a) - floor2;
-                    float[] fArr4 = new float[arrayList8.size() + 1];
-                    int i9 = 0;
-                    while (i9 < arrayList8.size()) {
-                        fArr4[i9] = ((Float) arrayList8.get(i9)).floatValue() - floor;
-                        i9++;
-                        sb3 = sb3;
+                ((s5c) gc3Var).a.setVisibility(0);
+                this.f.setVisibility(8);
+                return;
+            }
+        }
+        if (z) {
+            s5c s5cVar = (s5c) gc3Var;
+            i = qpc.a(s5cVar.a);
+            i.a(0.0f);
+            i.c(100L);
+            i.d(new r5c(s5cVar, 4));
+            grcVar = this.f.i(0, 200L);
+        } else {
+            s5c s5cVar2 = (s5c) gc3Var;
+            grc a = qpc.a(s5cVar2.a);
+            a.a(1.0f);
+            a.c(200L);
+            a.d(new r5c(s5cVar2, 0));
+            i = this.f.i(8, 100L);
+            grcVar = a;
+        }
+        irc ircVar = new irc();
+        ArrayList arrayList = (ArrayList) ircVar.c;
+        arrayList.add(i);
+        View view = (View) i.a.get();
+        long duration = view != null ? view.animate().getDuration() : 0L;
+        View view2 = (View) grcVar.a.get();
+        if (view2 != null) {
+            view2.animate().setStartDelay(duration);
+        }
+        arrayList.add(grcVar);
+        ircVar.b();
+    }
+
+    public final void b(View view) {
+        gc3 wrapper;
+        ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(org.telegram.messenger.beta.R.id.decor_content_parent);
+        this.c = actionBarOverlayLayout;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setActionBarVisibilityCallback(this);
+        }
+        KeyEvent.Callback findViewById = view.findViewById(org.telegram.messenger.beta.R.id.action_bar);
+        if (findViewById instanceof gc3) {
+            wrapper = (gc3) findViewById;
+        } else {
+            if (!(findViewById instanceof Toolbar)) {
+                throw new IllegalStateException("Can't make a decor toolbar out of ".concat(findViewById != null ? findViewById.getClass().getSimpleName() : "null"));
+            }
+            wrapper = ((Toolbar) findViewById).getWrapper();
+        }
+        this.e = wrapper;
+        this.f = (ActionBarContextView) view.findViewById(org.telegram.messenger.beta.R.id.action_context_bar);
+        ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(org.telegram.messenger.beta.R.id.action_bar_container);
+        this.d = actionBarContainer;
+        gc3 gc3Var = this.e;
+        if (gc3Var == null || this.f == null || actionBarContainer == null) {
+            xpb.d(oad.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
+            return;
+        }
+        Context context = ((s5c) gc3Var).a.getContext();
+        this.a = context;
+        if ((((s5c) this.e).b & 4) != 0) {
+            this.h = true;
+        }
+        int i = context.getApplicationInfo().targetSdkVersion;
+        this.e.getClass();
+        if (context.getResources().getBoolean(org.telegram.messenger.beta.R.bool.abc_action_bar_embed_tabs)) {
+            this.d.setTabContainer(null);
+            ((s5c) this.e).getClass();
+        } else {
+            ((s5c) this.e).getClass();
+            this.d.setTabContainer(null);
+        }
+        this.e.getClass();
+        ((s5c) this.e).a.setCollapsible(false);
+        this.c.setHasNonEmbeddedTabs(false);
+        TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, u99.a, org.telegram.messenger.beta.R.attr.actionBarStyle, 0);
+        if (obtainStyledAttributes.getBoolean(14, false)) {
+            ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
+            if (!actionBarOverlayLayout2.n) {
+                xpb.d("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
+                return;
+            } else {
+                this.t = true;
+                actionBarOverlayLayout2.setHideOnContentScrollEnabled(true);
+            }
+        }
+        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(12, 0);
+        if (dimensionPixelSize != 0) {
+            ActionBarContainer actionBarContainer2 = this.d;
+            WeakHashMap weakHashMap = qpc.a;
+            ipc.h(actionBarContainer2, dimensionPixelSize);
+        }
+        obtainStyledAttributes.recycle();
+    }
+
+    public final void c(boolean z) {
+        if (this.h) {
+            return;
+        }
+        int i = z ? 4 : 0;
+        s5c s5cVar = (s5c) this.e;
+        int i2 = s5cVar.b;
+        this.h = true;
+        s5cVar.a((i & 4) | (i2 & (-5)));
+    }
+
+    public final void d(boolean z) {
+        boolean z2 = this.q || !this.p;
+        boolean z3 = this.r;
+        byte b = 2;
+        uj9 uj9Var = this.w;
+        View view = this.g;
+        if (!z2) {
+            if (z3) {
+                this.r = false;
+                irc ircVar = this.s;
+                if (ircVar != null) {
+                    ircVar.a();
+                }
+                int i = this.n;
+                mad madVar = this.u;
+                if (i != 0 || !z) {
+                    madVar.c();
+                    return;
+                }
+                this.d.setAlpha(1.0f);
+                this.d.setTransitioning(true);
+                irc ircVar2 = new irc();
+                ArrayList arrayList = (ArrayList) ircVar2.c;
+                float f = -this.d.getHeight();
+                if (z) {
+                    this.d.getLocationInWindow(new int[]{0, 0});
+                    f -= r13[1];
+                }
+                grc a = qpc.a(this.d);
+                a.e(f);
+                View view2 = (View) a.a.get();
+                if (view2 != null) {
+                    view2.animate().setUpdateListener(uj9Var != null ? new jdb(uj9Var, view2, b) : null);
+                }
+                if (!ircVar2.b) {
+                    arrayList.add(a);
+                }
+                if (this.o && view != null) {
+                    grc a2 = qpc.a(view);
+                    a2.e(f);
+                    if (!ircVar2.b) {
+                        arrayList.add(a2);
                     }
-                    fArr4[arrayList8.size()] = ladVar3.c - floor;
-                    fArr3[i8] = fArr4;
-                    i8++;
-                    sb3 = sb3;
                 }
-                StringBuilder sb5 = sb3;
-                iArr[arrayList7.size()] = sb5.length();
-                iArr2[arrayList7.size()] = Math.round(f12) - floor2;
-                for (int i10 = 1; i10 < arrayList7.size(); i10++) {
-                    iArr2[i10] = Math.max(iArr2[i10 - 1], iArr2[i10]);
+                boolean z4 = ircVar2.b;
+                if (!z4) {
+                    ircVar2.d = x;
                 }
-                String sb6 = sb5.toString();
-                int ceil = ((int) Math.ceil(f11)) - floor;
-                int i11 = iArr2[arrayList7.size()];
-                madVar = new mad(sb6, floor, floor2, ceil, iArr, iArr2, fArr3);
+                if (!z4) {
+                    ircVar2.a = 250L;
+                }
+                if (!z4) {
+                    ircVar2.e = madVar;
+                }
+                this.s = ircVar2;
+                ircVar2.b();
+                return;
             }
-            arrayList2 = arrayList6;
-            if (madVar != null) {
-                arrayList2.add(madVar);
+            return;
+        }
+        if (z3) {
+            return;
+        }
+        this.r = true;
+        irc ircVar3 = this.s;
+        if (ircVar3 != null) {
+            ircVar3.a();
+        }
+        this.d.setVisibility(0);
+        int i2 = this.n;
+        mad madVar2 = this.v;
+        if (i2 == 0 && z) {
+            this.d.setTranslationY(0.0f);
+            float f2 = -this.d.getHeight();
+            if (z) {
+                this.d.getLocationInWindow(new int[]{0, 0});
+                f2 -= r13[1];
             }
-            jSONArray = jSONArray4;
-            i4 = i7;
-            i3 = 0;
+            this.d.setTranslationY(f2);
+            irc ircVar4 = new irc();
+            ArrayList arrayList2 = (ArrayList) ircVar4.c;
+            grc a3 = qpc.a(this.d);
+            a3.e(0.0f);
+            View view3 = (View) a3.a.get();
+            if (view3 != null) {
+                view3.animate().setUpdateListener(uj9Var != null ? new jdb(uj9Var, view3, b) : null);
+            }
+            if (!ircVar4.b) {
+                arrayList2.add(a3);
+            }
+            if (this.o && view != null) {
+                view.setTranslationY(f2);
+                grc a4 = qpc.a(view);
+                a4.e(0.0f);
+                if (!ircVar4.b) {
+                    arrayList2.add(a4);
+                }
+            }
+            boolean z5 = ircVar4.b;
+            if (!z5) {
+                ircVar4.d = y;
+            }
+            if (!z5) {
+                ircVar4.a = 250L;
+            }
+            if (!z5) {
+                ircVar4.e = madVar2;
+            }
+            this.s = ircVar4;
+            ircVar4.b();
+        } else {
+            this.d.setAlpha(1.0f);
+            this.d.setTranslationY(0.0f);
+            if (this.o && view != null) {
+                view.setTranslationY(0.0f);
+            }
+            madVar2.c();
         }
-        if (arrayList2.isEmpty()) {
-            return null;
+        ActionBarOverlayLayout actionBarOverlayLayout = this.c;
+        if (actionBarOverlayLayout != null) {
+            WeakHashMap weakHashMap = qpc.a;
+            gpc.c(actionBarOverlayLayout);
         }
-        return new oad(arrayList2);
+    }
+
+    public oad(cq cqVar) {
+        b(cqVar.getWindow().getDecorView());
     }
 }

@@ -1,102 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.ServiceInfo;
-import android.os.Build;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
 import android.os.Bundle;
+import android.os.OutcomeReceiver;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class e53 {
-    public final Context a;
+public final class e53 implements OutcomeReceiver {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ n43 b;
 
-    public e53(Context context, byte b) {
+    public e53(n43 n43Var, f53 f53Var) {
+        this.b = n43Var;
+    }
+
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        n43 n43Var = this.b;
         switch (b) {
-            case 1:
-                this.a = context;
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((no6) n43Var).D(jme.a(createCredentialException.getMessage(), type));
                 break;
             default:
-                context.getClass();
-                this.a = context;
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                n43Var.D(jme.b(getCredentialException.getMessage(), type2));
                 break;
         }
     }
 
-    public static s43 a(e53 e53Var, Object obj) {
-        if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
-            return e53Var.c();
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        n43 n43Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((no6) n43Var).onResult(yne.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                break;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                n43Var.onResult(new bz4(poe.a(type, data2)));
+                break;
         }
-        if (obj instanceof cz4) {
-            Iterator it = ((cz4) obj).a.iterator();
-            while (it.hasNext()) {
-                if (((r43) it.next()) instanceof ez4) {
-                    return e53Var.c();
-                }
-            }
-        }
-        Context context = e53Var.a;
-        context.getClass();
-        if (context.getPackageManager().hasSystemFeature("android.software.leanback") || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
-            return e53Var.c();
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            h53 h53Var = new h53(context);
-            h53 h53Var2 = h53Var.isAvailableOnDevice() ? h53Var : null;
-            return h53Var2 == null ? e53Var.c() : h53Var2;
-        }
-        if (i <= 33) {
-            return e53Var.c();
-        }
-        return null;
     }
 
-    public final PackageInfo b(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
-    }
-
-    public final s43 c() {
-        String string;
-        Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), dv7.P1);
-        ArrayList arrayList = new ArrayList();
-        ServiceInfo[] serviceInfoArr = packageInfo.services;
-        if (serviceInfoArr != null) {
-            for (ServiceInfo serviceInfo : serviceInfoArr) {
-                Bundle bundle = serviceInfo.metaData;
-                if (bundle != null && (string = bundle.getString("androidx.credentials.CREDENTIAL_PROVIDER_KEY")) != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        List k = sn2.k(arrayList);
-        if (k.isEmpty()) {
-            return null;
-        }
-        Iterator it = k.iterator();
-        s43 s43Var = null;
-        while (it.hasNext()) {
-            try {
-                Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
-                newInstance.getClass();
-                s43 s43Var2 = (s43) newInstance;
-                if (!s43Var2.isAvailableOnDevice()) {
-                    continue;
-                } else {
-                    if (s43Var != null) {
-                        Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
-                        return null;
-                    }
-                    s43Var = s43Var2;
-                }
-            } catch (Throwable unused) {
-            }
-        }
-        return s43Var;
+    public e53(no6 no6Var, z33 z33Var, f53 f53Var) {
+        this.b = no6Var;
     }
 }

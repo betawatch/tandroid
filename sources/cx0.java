@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class cx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -30,9 +30,9 @@ public final /* synthetic */ class cx0 implements ValueAnimator.AnimatorUpdateLi
                 paint.setColor(vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 fy0Var.F();
                 fy0Var.f.invalidate();
-                zw zwVar = fy0Var.Z0;
-                if (zwVar != null) {
-                    zwVar.b(bm.B(paint.getColor()) <= 0.721f, false);
+                yw ywVar = fy0Var.Z0;
+                if (ywVar != null) {
+                    ywVar.b(am.B(paint.getColor()) <= 0.721f, false);
                     fy0Var.Z0.setBackgroundColor(paint.getColor());
                 }
                 fy0Var.K();

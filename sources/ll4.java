@@ -6,71 +6,71 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class ll4 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ fid a;
+    public final /* synthetic */ xhd a;
 
-    public ll4(fid fidVar) {
-        this.a = fidVar;
+    public ll4(xhd xhdVar) {
+        this.a = xhdVar;
     }
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((d60) this.a.b).c.a(i, charSequence);
+        ((d60) this.a.a).c.a(i, charSequence);
     }
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((d60) this.a.b).c.a;
-        if (weakReference.get() == null || !((vk0) weakReference.get()).l) {
+        WeakReference weakReference = ((d60) this.a.a).c.a;
+        if (weakReference.get() == null || !((wk0) weakReference.get()).l) {
             return;
         }
-        vk0 vk0Var = (vk0) weakReference.get();
-        qp7 qp7Var = vk0Var.s;
-        if (qp7Var == null) {
-            qp7Var = new qp7();
-            vk0Var.s = qp7Var;
+        wk0 wk0Var = (wk0) weakReference.get();
+        dp7 dp7Var = wk0Var.s;
+        if (dp7Var == null) {
+            dp7Var = new dp7();
+            wk0Var.s = dp7Var;
         }
-        vk0.f(qp7Var, Boolean.TRUE);
+        wk0.f(dp7Var, Boolean.TRUE);
     }
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((d60) this.a.b).c.a;
+        WeakReference weakReference = ((d60) this.a.a).c.a;
         if (weakReference.get() != null) {
-            vk0 vk0Var = (vk0) weakReference.get();
-            qp7 qp7Var = vk0Var.r;
-            if (qp7Var == null) {
-                qp7Var = new qp7();
-                vk0Var.r = qp7Var;
+            wk0 wk0Var = (wk0) weakReference.get();
+            dp7 dp7Var = wk0Var.r;
+            if (dp7Var == null) {
+                dp7Var = new dp7();
+                wk0Var.r = dp7Var;
             }
-            vk0.f(qp7Var, charSequence);
+            wk0.f(dp7Var, charSequence);
         }
     }
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        fid fidVar = this.a;
-        xo3 f = ml4.f(ml4.b(authenticationResult));
-        fidVar.getClass();
-        qk0 qk0Var = null;
+        xhd xhdVar = this.a;
+        wo3 f = ml4.f(ml4.b(authenticationResult));
+        xhdVar.getClass();
+        rk0 rk0Var = null;
         if (f != null) {
             Cipher cipher = (Cipher) f.c;
             if (cipher != null) {
-                qk0Var = new qk0(cipher);
+                rk0Var = new rk0(cipher);
             } else {
                 Signature signature = (Signature) f.b;
                 if (signature != null) {
-                    qk0Var = new qk0(signature);
+                    rk0Var = new rk0(signature);
                 } else {
                     Mac mac = (Mac) f.d;
                     if (mac != null) {
-                        qk0Var = new qk0(mac);
+                        rk0Var = new rk0(mac);
                     }
                 }
             }
         }
-        ((d60) fidVar.b).c.b(new pk0(qk0Var, 2));
+        ((d60) xhdVar.a).c.b(new qk0(rk0Var, 2));
     }
 }

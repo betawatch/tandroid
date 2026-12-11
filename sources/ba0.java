@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ba0 extends e23 {
+public final class ba0 extends c23 {
     public final long a;
     public final String b;
     public final da0 c;
@@ -35,10 +35,10 @@ public final class ba0 extends e23 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof e23)) {
+        if (!(obj instanceof c23)) {
             return false;
         }
-        ba0 ba0Var = (ba0) ((e23) obj);
+        ba0 ba0Var = (ba0) ((c23) obj);
         if (this.a != ba0Var.a || !this.b.equals(ba0Var.b) || !this.c.equals(ba0Var.c) || !this.d.equals(ba0Var.d)) {
             return false;
         }

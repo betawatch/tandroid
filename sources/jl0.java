@@ -1,566 +1,1112 @@
 // default package
 
-import android.app.Activity;
-import android.app.DownloadManager;
 import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.text.TextUtils;
-import android.widget.TextView;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileDescriptor;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.RandomAccessFile;
-import java.nio.channels.FileChannel;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jl0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class jl0 extends jf9 implements ko5 {
+    public final Rect E;
+    public final RectF F;
+    public Bitmap G;
+    public float[] H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public we9 M;
+    public float[] N;
+    public int[] O;
+    public short[] P;
+    public int Q;
+    public int R;
+    public int S;
+    public boolean T;
+    public boolean U;
+    public boolean V;
+    public boolean W;
+    public float X;
+    public float Y;
+    public float[] Z;
+    public final ye9 a;
+    public float[] a0;
+    public final ykc b;
+    public short[] b0;
+    public final ykc c;
+    public int c0;
+    public final vkc d;
+    public int d0;
+    public final int e;
+    public boolean e0;
+    public final float f;
+    public float[] f0;
+    public int g0;
+    public final boolean h;
+    public float[] h0;
+    public int i0;
+    public final boolean j0;
+    public final Paint n = new Paint(3);
+    public final Paint r = new Paint(3);
+    public final Paint s = new Paint();
+    public final Paint w = new Paint();
+    public final Paint x;
+    public final RectF y;
 
-    public /* synthetic */ jl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, glc glcVar, boolean[] zArr2) {
-        this.a = (byte) 3;
-        this.b = i;
-        this.c = file;
-        this.d = str;
-        this.e = deVar;
-        this.f = zArr;
-        this.h = str2;
-        this.n = glcVar;
-        this.r = zArr2;
+    public jl0(ye9 ye9Var, ykc ykcVar, ykc ykcVar2, int i, float f, vkc vkcVar, boolean z, boolean z2, we9 we9Var, boolean z3) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.y = new RectF();
+        this.E = new Rect();
+        this.F = new RectF();
+        this.H = new float[32];
+        this.K = -1.0f;
+        this.N = new float[128];
+        this.O = new int[64];
+        this.P = new short[96];
+        this.Z = new float[128];
+        this.a0 = new float[128];
+        this.b0 = new short[96];
+        this.f0 = new float[48];
+        this.h0 = new float[32];
+        this.a = ye9Var;
+        this.b = ykcVar;
+        this.c = ykcVar2;
+        this.e = i;
+        this.f = f;
+        this.d = vkcVar;
+        this.h = z;
+        this.L = z2;
+        this.M = we9Var;
+        this.j0 = z3;
+        paint.setColor(-1);
     }
 
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x02e3 A[Catch: Exception -> 0x0331, TryCatch #5 {Exception -> 0x0331, blocks: (B:34:0x0108, B:53:0x01d5, B:55:0x01db, B:56:0x01de, B:140:0x02df, B:142:0x02e3, B:146:0x02ef, B:173:0x02da, B:179:0x016b, B:181:0x017e, B:186:0x018c, B:187:0x01c6, B:189:0x01d1, B:191:0x01af, B:194:0x0165), top: B:33:0x0108 }] */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x02ec  */
-    /* JADX WARN: Removed duplicated region for block: B:152:0x031b  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x02e9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0322 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0339  */
-    /* JADX WARN: Removed duplicated region for block: B:49:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x02ba A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:88:? A[Catch: all -> 0x02c3, SYNTHETIC, TRY_LEAVE, TryCatch #13 {all -> 0x02c3, blocks: (B:87:0x02c2, B:86:0x02bf, B:137:0x029a, B:82:0x02ba), top: B:60:0x01ea, inners: #11 }] */
-    /* JADX WARN: Type inference failed for: r1v13, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v14 */
-    /* JADX WARN: Type inference failed for: r1v15 */
-    /* JADX WARN: Type inference failed for: r1v16 */
-    /* JADX WARN: Type inference failed for: r1v17, types: [boolean[]] */
-    /* JADX WARN: Type inference failed for: r1v18 */
-    /* JADX WARN: Type inference failed for: r1v19 */
-    /* JADX WARN: Type inference failed for: r1v25 */
-    /* JADX WARN: Type inference failed for: r1v26 */
-    /* JADX WARN: Type inference failed for: r1v41 */
-    /* JADX WARN: Type inference failed for: r1v42 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        JSONObject jSONObject;
-        c cVar;
-        byte[] bArr;
-        byte[] bArr2;
-        String str;
-        boolean z;
-        File file;
-        byte b;
-        byte b2;
-        boolean[] zArr;
-        Uri fromFile;
-        Throwable th;
-        Throwable th2;
-        long j;
-        Runnable l;
-        switch (this.a) {
-            case 0:
-                nl0 nl0Var = (nl0) this.c;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) this.d;
-                Bitmap bitmap = (Bitmap) this.e;
-                tt5 tt5Var = (tt5) this.f;
-                int i = this.b;
-                RandomAccessFile randomAccessFile = (RandomAccessFile) this.h;
-                ArrayList arrayList = (ArrayList) this.n;
-                CountDownLatch countDownLatch = (CountDownLatch) this.r;
-                try {
-                    if (!nl0Var.o.get() && !atomicBoolean.get()) {
-                        if (bitmap.isRecycled()) {
-                            atomicBoolean.set(true);
-                        } else {
-                            Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.WEBP;
-                            if (Build.VERSION.SDK_INT <= 28) {
-                                compressFormat = Bitmap.CompressFormat.PNG;
-                            }
-                            bitmap.compress(compressFormat, nl0Var.l, tt5Var);
-                            int i2 = tt5Var.b;
-                            synchronized (nl0Var.h) {
-                                ml0 ml0Var = new ml0(i);
-                                ml0Var.c = (int) randomAccessFile.length();
-                                arrayList.add(ml0Var);
-                                randomAccessFile.write(tt5Var.a, 0, i2);
-                                ml0Var.b = i2;
-                            }
-                        }
-                    }
-                } catch (Throwable th3) {
-                    try {
-                        mf4.g(th3, true);
-                        atomicBoolean.set(true);
-                        try {
-                            randomAccessFile.close();
-                        } catch (Exception unused) {
-                        }
-                    } finally {
-                        tt5Var.b();
-                        countDownLatch.countDown();
-                    }
-                }
+    @Override // ko5
+    public final void a(anb anbVar, RectF rectF) {
+        anbVar.b = true;
+    }
+
+    @Override // jf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        int b;
+        if (t(view)) {
+            int i = this.e;
+            rect.right = i;
+            rect.left = i;
+            zf9 U = recyclerView.U(view);
+            df9 adapter = recyclerView.getAdapter();
+            if (U == null || adapter == null || (b = U.b()) == -1) {
                 return;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.c;
-                de deVar = (de) this.d;
-                TLObject tLObject = (TLObject) this.e;
-                int i3 = this.b;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) this.f;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) this.h;
-                String str2 = (String) this.n;
-                String str3 = (String) this.r;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                try {
-                    deVar.dismiss();
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                }
-                if (tLObject != null) {
-                    xi7.s1(i3).k4(authorizationform.users, false);
-                    w88 w88Var = new w88(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str2, str3, (String) null, authorizationform, (TL_account.Password) tLObject);
-                    w88Var.D1 = true;
-                    if (bm.R1()) {
-                        externalActionActivity.d.b(-1, w88Var);
-                    } else {
-                        externalActionActivity.c.b(-1, w88Var);
-                    }
-                    if (!bm.R1()) {
-                        externalActionActivity.e.setVisibility(8);
-                    }
-                    externalActionActivity.c.e0();
-                    if (bm.R1()) {
-                        externalActionActivity.d.e0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                h85 h85Var = (h85) this.c;
-                String str4 = (String) this.d;
-                byte[] bArr3 = (byte[]) this.e;
-                JSONObject jSONObject2 = (JSONObject) this.f;
-                String str5 = (String) this.h;
-                int i4 = this.b;
-                za5 za5Var = (za5) this.n;
-                c cVar2 = (c) this.r;
-                try {
-                    try {
-                        jSONObject = WalletEngine2.signData(h85Var, ab5.e(), str4, bArr3, jSONObject2, str5, i4);
-                    } catch (Exception e2) {
-                        e = e2;
-                        jSONObject = null;
-                    }
-                    try {
-                        byte[] f = ab5.f(h85Var, str4, bArr3);
-                        h85Var.close();
-                        bArr = f;
-                        cVar = cVar2;
-                        bArr2 = bArr3;
-                        str = null;
-                    } catch (Exception e3) {
-                        e = e3;
-                        String h = ma5.h("widget sign data", e);
-                        h85Var.close();
-                        cVar = cVar2;
-                        bArr = null;
-                        bArr2 = bArr3;
-                        str = h;
-                        bm.f3(new rg7((Object) jSONObject, (Object) str, (Object) za5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
-                        return;
-                    }
-                    bm.f3(new rg7((Object) jSONObject, (Object) str, (Object) za5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
-                    return;
-                } catch (Throwable th4) {
-                    h85Var.close();
-                    throw th4;
-                }
-            case 3:
-                ?? r1 = this.b;
-                File file2 = (File) this.c;
-                String str6 = (String) this.d;
-                de deVar2 = (de) this.e;
-                boolean[] zArr2 = (boolean[]) this.f;
-                String str7 = (String) this.h;
-                glc glcVar = (glc) this.n;
-                boolean[] zArr3 = (boolean[]) this.r;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                } catch (Exception e4) {
-                    e = e4;
-                    r1 = zArr3;
-                }
-                try {
-                    try {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            fromFile = MediaController.h0(r1, file2, null);
-                            r5 = fromFile != null ? (byte) 1 : (byte) 0;
-                            r1 = zArr3;
-                        } else {
-                            if (r1 == 0) {
-                                File file3 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
-                                file3.mkdirs();
-                                file = new File(file3, bm.q0(0, hf4.E(file2)));
-                            } else if (r1 == 1) {
-                                File file4 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Telegram");
-                                file4.mkdirs();
-                                file = new File(file4, bm.q0(1, hf4.E(file2)));
-                            } else {
-                                File file5 = new File(r1 == 2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Telegram");
-                                file5.mkdirs();
-                                File file6 = new File(file5, str6);
-                                if (file6.exists()) {
-                                    int lastIndexOf = str6.lastIndexOf(46);
-                                    for (int i5 = 0; i5 < 10; i5++) {
-                                        file6 = new File(file5, lastIndexOf != -1 ? str6.substring(0, lastIndexOf) + "(" + (i5 + 1) + ")" + str6.substring(lastIndexOf) : str6 + "(" + (i5 + 1) + ")");
-                                        if (file6.exists()) {
-                                        }
-                                    }
-                                }
-                                file = file6;
-                            }
-                            if (!file.exists()) {
-                                file.createNewFile();
-                            }
-                            long currentTimeMillis = System.currentTimeMillis() - 500;
-                            try {
-                                try {
-                                    FileInputStream fileInputStream = new FileInputStream(file2);
-                                    try {
-                                        try {
-                                            FileChannel channel = fileInputStream.getChannel();
-                                            try {
-                                                FileChannel channel2 = new FileOutputStream(file).getChannel();
-                                                try {
-                                                    try {
-                                                        long size = channel.size();
-                                                        try {
-                                                            if (bm.J1(null, ((Integer) FileDescriptor.class.getDeclaredMethod("getInt$", null).invoke(fileInputStream.getFD(), null)).intValue())) {
-                                                                if (deVar2 != null) {
-                                                                    bm.f3(new fd(deVar2, (byte) 6));
-                                                                }
-                                                                if (channel2 != null) {
-                                                                    try {
-                                                                        channel2.close();
-                                                                    } catch (Throwable th5) {
-                                                                        th2 = th5;
-                                                                        b = 0;
-                                                                        if (channel != null) {
-                                                                            throw th2;
-                                                                        }
-                                                                        try {
-                                                                            channel.close();
-                                                                            throw th2;
-                                                                        } catch (Throwable th6) {
-                                                                            th2.addSuppressed(th6);
-                                                                            throw th2;
-                                                                        }
-                                                                    }
-                                                                }
-                                                                try {
-                                                                    channel.close();
-                                                                    fileInputStream.close();
-                                                                    return;
-                                                                } catch (Throwable th7) {
-                                                                    th = th7;
-                                                                    b = 0;
-                                                                    try {
-                                                                        fileInputStream.close();
-                                                                        throw th;
-                                                                    } catch (Throwable th8) {
-                                                                        th.addSuppressed(th8);
-                                                                        throw th;
-                                                                    }
-                                                                }
-                                                            }
-                                                        } catch (Throwable th9) {
-                                                            mf4.g(th9, true);
-                                                        }
-                                                        long j2 = 0;
-                                                        while (j2 < size && !zArr2[r5]) {
-                                                            b = r5;
-                                                            long j3 = currentTimeMillis;
-                                                            try {
-                                                                channel2.transferFrom(channel, j2, Math.min(4096L, size - j2));
-                                                                long j4 = j2;
-                                                                if (deVar2 == null || j3 > System.currentTimeMillis() - 500) {
-                                                                    j = 4096;
-                                                                    currentTimeMillis = j3;
-                                                                } else {
-                                                                    long currentTimeMillis2 = System.currentTimeMillis();
-                                                                    j = 4096;
-                                                                    bm.f3(new v23((Object) deVar2, (int) ((j4 / size) * 100.0f), (byte) 23));
-                                                                    currentTimeMillis = currentTimeMillis2;
-                                                                }
-                                                                j2 = j4 + j;
-                                                                r5 = b;
-                                                            } catch (Throwable th10) {
-                                                                th = th10;
-                                                                Throwable th11 = th;
-                                                                if (channel2 == null) {
-                                                                    throw th11;
-                                                                }
-                                                                try {
-                                                                    channel2.close();
-                                                                    throw th11;
-                                                                } catch (Throwable th12) {
-                                                                    th11.addSuppressed(th12);
-                                                                    throw th11;
-                                                                }
-                                                            }
-                                                        }
-                                                        b = r5;
-                                                        if (channel2 != null) {
-                                                            channel2.close();
-                                                        }
-                                                        channel.close();
-                                                        fileInputStream.close();
-                                                        b2 = 1;
-                                                    } catch (Throwable th13) {
-                                                        th = th13;
-                                                        b = 0;
-                                                    }
-                                                } catch (Throwable th14) {
-                                                    th = th14;
-                                                    th2 = th;
-                                                    if (channel != null) {
-                                                    }
-                                                }
-                                            } catch (Throwable th15) {
-                                                th = th15;
-                                                b = 0;
-                                            }
-                                        } catch (Throwable th16) {
-                                            th = th16;
-                                            th = th;
-                                            fileInputStream.close();
-                                            throw th;
-                                        }
-                                    } catch (Throwable th17) {
-                                        th = th17;
-                                        b = 0;
-                                        th = th;
-                                        fileInputStream.close();
-                                        throw th;
-                                    }
-                                } catch (Exception e5) {
-                                    e = e5;
-                                    b = 0;
-                                    mf4.g(e, true);
-                                    b2 = b;
-                                    if (zArr2[b]) {
-                                    }
-                                    if (r5 == 0) {
-                                    }
-                                    fromFile = Uri.fromFile(file);
-                                    r1 = zArr;
-                                    if (r5 != 0) {
-                                        bm.f3(new gt6(glcVar, fromFile, (byte) 1));
-                                    }
-                                    if (deVar2 != null) {
-                                    }
-                                }
-                            } catch (Exception e6) {
-                                e = e6;
-                                mf4.g(e, true);
-                                b2 = b;
-                                if (zArr2[b]) {
-                                }
-                                if (r5 == 0) {
-                                }
-                                fromFile = Uri.fromFile(file);
-                                r1 = zArr;
-                                if (r5 != 0) {
-                                }
-                                if (deVar2 != null) {
-                                }
-                            }
-                            if (zArr2[b]) {
-                                file.delete();
-                                r5 = b;
-                            } else {
-                                r5 = b2;
-                            }
-                            if (r5 == 0) {
-                                zArr = zArr3;
-                            } else if (r1 == 2) {
-                                zArr = zArr3;
-                                ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file.getName(), file.getName(), false, str7, file.getAbsolutePath(), file.length(), true);
-                            } else {
-                                zArr = zArr3;
-                                bm.d(file.getAbsoluteFile());
-                            }
-                            fromFile = Uri.fromFile(file);
-                            r1 = zArr;
-                        }
-                        if (r5 != 0 && glcVar != null) {
-                            bm.f3(new gt6(glcVar, fromFile, (byte) 1));
-                        }
-                    } catch (Exception e7) {
-                        e = e7;
-                        z = true;
-                        r1 = r1;
-                        mf4.g(e, z);
-                        if (deVar2 != null) {
-                        }
-                    }
-                } catch (Exception e8) {
-                    e = e8;
-                    z = true;
-                    r1 = zArr3;
-                    mf4.g(e, z);
-                    if (deVar2 != null) {
-                    }
-                }
-                if (deVar2 != null) {
-                    bm.f3(new et6(deVar2, (boolean[]) r1, (byte) 3));
-                    return;
-                }
-                return;
-            case 4:
-                TLObject tLObject2 = (TLObject) this.c;
-                e eVar = (e) this.d;
-                TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription = (TLRPC.TL_inputStorePaymentPremiumSubscription) this.e;
-                vt8 vt8Var = (vt8) this.f;
-                nj0 nj0Var = (nj0) this.h;
-                int i6 = this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.n;
-                TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = (TLRPC.TL_payments_canPurchaseStore) this.r;
-                if (!(tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                    dk.c0(i6, tL_error, eVar, tL_payments_canPurchaseStore, new Object[0]);
-                    return;
-                }
-                Activity parentActivity = eVar != null ? eVar.getParentActivity() : bm.v0();
-                lj0 h2 = lj0.h();
-                k5 accountInstance = eVar.getAccountInstance();
-                i37 i37Var = new i37((byte) 7, false);
-                i37Var.T(lj0.l);
-                vt8Var.a();
-                String str8 = vt8Var.g.a;
-                if (TextUtils.isEmpty(str8)) {
-                    jh6.j("offerToken can not be empty");
-                    return;
-                } else {
-                    i37Var.c = str8;
-                    h2.l(parentActivity, accountInstance, tL_inputStorePaymentPremiumSubscription, Collections.singletonList(i37Var.f()), nj0Var, false);
-                    return;
-                }
-            default:
-                Runnable[] runnableArr = (Runnable[]) this.c;
-                TextView[] textViewArr = (TextView[]) this.d;
-                int i7 = this.b;
-                iwb iwbVar = (iwb) this.e;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
-                String[] strArr = (String[]) this.h;
-                boolean[] zArr4 = (boolean[]) this.n;
-                byte[] bArr4 = (byte[]) this.r;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                }
-                f fVar = new f((Object) runnableArr, (Object) textViewArr, i7, (Object) iwbVar, (byte) 11);
-                c D = c.D(i7);
-                TL_wallet.nftItem nftitem = wallettransaction.nft;
-                TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-                if (nftitem != null) {
-                    z75 z75Var = new z75(D, walletTransactionPeer.address, nftitem, strArr[0], fVar);
-                    D.D0(z75Var);
-                    l = new k75(z75Var, r5);
-                } else {
-                    l = D.l(walletTransactionPeer.address, wallettransaction.amount, strArr[0], zArr4[0] ? bArr4 : null, fVar);
-                }
-                runnableArr[0] = l;
-                return;
+            }
+            if (b == 0) {
+                rect.top = this.h ? i : am.M(4.0f);
+            }
+            if (b == adapter.b() - 1) {
+                rect.bottom = i;
+            }
         }
     }
 
-    public /* synthetic */ jl0(nl0 nl0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, tt5 tt5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
-        this.a = (byte) 0;
-        this.c = nl0Var;
-        this.d = atomicBoolean;
-        this.e = bitmap;
-        this.f = tt5Var;
-        this.b = i;
-        this.h = randomAccessFile;
-        this.n = arrayList;
-        this.r = countDownLatch;
+    @Override // jf9
+    public final void e(Canvas canvas, RecyclerView recyclerView) {
+        ye9 ye9Var = this.a;
+        if (recyclerView == ye9Var) {
+            int sectionsBackgroundColorForDecoration = ye9Var.getSectionsBackgroundColorForDecoration();
+            Paint paint = this.s;
+            if (paint.getColor() != sectionsBackgroundColorForDecoration) {
+                paint.setColor(sectionsBackgroundColorForDecoration);
+                this.G = null;
+                this.K = -1.0f;
+            }
+            if (!this.L) {
+                o(canvas);
+                return;
+            }
+            int ordinal = this.M.ordinal();
+            if (ordinal == 0) {
+                canvas.drawRect(0.0f, 0.0f, ye9Var.getWidth(), ye9Var.getHeight(), paint);
+                o(canvas);
+                return;
+            }
+            if (ordinal == 1) {
+                int q = q(1.0f);
+                Paint paint2 = this.w;
+                paint2.setColor(q);
+                canvas.drawRect(0.0f, 0.0f, ye9Var.getWidth(), ye9Var.getHeight(), paint2);
+                l(canvas, 0.0f);
+                this.U = true;
+                o(canvas);
+                this.U = false;
+                return;
+            }
+            if (ordinal != 3) {
+                l(canvas, 1.0f);
+                o(canvas);
+                return;
+            }
+            this.Q = 0;
+            this.R = 0;
+            this.S = 0;
+            this.T = true;
+            l(canvas, 0.0f);
+            o(canvas);
+            this.T = false;
+            int i = this.Q;
+            if (i == 0) {
+                return;
+            }
+            canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i, this.N, 0, null, 0, this.O, 0, this.P, 0, this.S, this.x);
+        }
     }
 
-    public /* synthetic */ jl0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, int i, Object obj6, Object obj7, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
-        this.b = i;
-        this.n = obj6;
-        this.r = obj7;
+    @Override // ko5
+    public final void f(Canvas canvas, RectF rectF) {
+        canvas.save();
+        try {
+            canvas.clipRect(rectF);
+            this.V = true;
+            o(canvas);
+        } finally {
+            this.V = false;
+            canvas.restore();
+        }
     }
 
-    public /* synthetic */ jl0(ExternalActionActivity externalActionActivity, de deVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
-        this.a = (byte) 1;
-        this.c = externalActionActivity;
-        this.d = deVar;
-        this.e = tLObject;
-        this.b = i;
-        this.f = authorizationform;
-        this.h = getauthorizationform;
-        this.n = str;
-        this.r = str2;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x0295  */
+    /* JADX WARN: Removed duplicated region for block: B:91:? A[RETURN, SYNTHETIC] */
+    @Override // jf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        int i;
+        jl0 jl0Var;
+        Canvas canvas2;
+        int i2;
+        jl0 jl0Var2 = this;
+        ye9 ye9Var = jl0Var2.a;
+        if (recyclerView != ye9Var) {
+            return;
+        }
+        float f = jl0Var2.f;
+        if (f <= 0.0f || jl0Var2.j0) {
+            return;
+        }
+        int sectionsBackgroundColorForDecoration = ye9Var.getSectionsBackgroundColorForDecoration();
+        Paint paint = jl0Var2.s;
+        if (paint.getColor() != sectionsBackgroundColorForDecoration) {
+            paint.setColor(sectionsBackgroundColorForDecoration);
+            jl0Var2.G = null;
+            jl0Var2.K = -1.0f;
+        }
+        int max = Math.max(1, (int) Math.ceil(f));
+        Bitmap bitmap = jl0Var2.G;
+        Paint paint2 = jl0Var2.r;
+        if (bitmap == null || jl0Var2.J != max || jl0Var2.K != f) {
+            jl0Var2.J = max;
+            jl0Var2.K = f;
+            int i3 = max << 1;
+            jl0Var2.G = Bitmap.createBitmap(i3, i3, Bitmap.Config.ARGB_8888);
+            Canvas canvas3 = new Canvas(jl0Var2.G);
+            canvas3.drawColor(paint.getColor());
+            Paint paint3 = new Paint(1);
+            paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            float f2 = max;
+            canvas3.drawCircle(f2, f2, f, paint3);
+            Bitmap bitmap2 = jl0Var2.G;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint2.setShader(new BitmapShader(bitmap2, tileMode, tileMode));
+        }
+        int i4 = -1;
+        for (int i5 = 0; i5 < ye9Var.getChildCount(); i5++) {
+            View childAt = ye9Var.getChildAt(i5);
+            int max2 = ((childAt instanceof se9) && childAt.getVisibility() == 0) ? Math.max(0, ((era) ((se9) childAt)).getSectionContentAboveTop()) : 0;
+            if (max2 > 0) {
+                if (i4 < 0) {
+                    i4 = canvas.save();
+                }
+                float C1 = ye9.C1(childAt);
+                canvas.clipRect(0.0f, C1 - max2, ye9Var.getWidth(), C1, Region.Op.DIFFERENCE);
+            }
+        }
+        boolean z = jl0Var2.L && jl0Var2.M == we9.b;
+        jl0Var2.e0 = z;
+        if (z) {
+            jl0Var2.c0 = 0;
+            jl0Var2.d0 = 0;
+        }
+        if (ye9Var.d0()) {
+            int paddingLeft = ye9Var.getPaddingLeft();
+            int i6 = jl0Var2.e;
+            float f3 = paddingLeft + i6;
+            float width = (ye9Var.getWidth() - ye9Var.getPaddingRight()) - i6;
+            float f4 = f * 0.2f;
+            int i7 = 0;
+            for (jl0 jl0Var3 = jl0Var2; i7 < jl0Var3.i0; jl0Var3 = jl0Var) {
+                float[] fArr = jl0Var3.h0;
+                float f5 = f3;
+                float f6 = width;
+                float f7 = fArr[i7];
+                float f8 = fArr[i7 + 1];
+                float f9 = fArr[i7 + 2];
+                float f10 = fArr[i7 + 3];
+                if (f4 > 0.0f && i7 > 0) {
+                    f9 = Math.min(f9, ku2.h(f7, fArr[i7 - 3], f4, 1.0f, 0.0f));
+                }
+                float f11 = f9;
+                if (f4 > 0.0f && (i2 = i7 + 4) < jl0Var3.i0) {
+                    f10 = Math.min(f10, ku2.h(jl0Var3.h0[i2], f8, f4, 1.0f, 0.0f));
+                }
+                if (jl0Var3.v(f7)) {
+                    jl0Var = this;
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    jl0Var3.p(f5, f6, f7, f11, canvas2);
+                    jl0Var = this;
+                }
+                jl0Var.j(f5, f6, f8, f10, canvas2);
+                i7 += 4;
+                width = f6;
+                f3 = f5;
+            }
+        } else {
+            int i8 = 0;
+            jl0 jl0Var4 = jl0Var2;
+            while (i8 < ye9Var.getChildCount()) {
+                View childAt2 = ye9Var.getChildAt(i8);
+                zf9 U = ye9Var.U(childAt2);
+                int S = RecyclerView.S(childAt2);
+                if (childAt2 != ye9Var.getEmptyView() && childAt2.getVisibility() == 0 && childAt2.getAlpha() > 0.0f && S != -1 && ((U == null || !U.j()) && jl0Var4.t(childAt2) && !ye9Var.n1(S))) {
+                    float x = childAt2.getX();
+                    float width2 = childAt2.getWidth() + x;
+                    if (!jl0Var4.u(S - 1)) {
+                        if ((((childAt2 instanceof se9) && childAt2.getVisibility() == 0) ? Math.max(0, ((era) ((se9) childAt2)).getSectionContentAboveTop()) : 0) <= 0) {
+                            jl0Var4.p(x, width2, ye9.C1(childAt2), 1.0f, canvas);
+                        }
+                    }
+                    if (!jl0Var4.u(S + 1)) {
+                        jl0Var4.j(x, width2, ye9.L0(childAt2), 1.0f, canvas);
+                    }
+                }
+                i8++;
+                jl0Var4 = this;
+            }
+        }
+        if (ye9Var.L2 != null) {
+            for (int i9 = 0; i9 < ye9Var.L2.size(); i9++) {
+                long longValue = ((Long) ye9Var.L2.get(i9)).longValue();
+                Typeface typeface = am.a;
+                View Z0 = ye9Var.Z0((int) (longValue >> 32));
+                View Z02 = ye9Var.Z0((int) longValue);
+                if (Z0 != 0) {
+                    if ((((Z0 instanceof se9) && Z0.getVisibility() == 0) ? Math.max(0, ((era) ((se9) Z0)).getSectionContentAboveTop()) : 0) <= 0) {
+                        p(Z0.getX(), Z0.getX() + Z0.getWidth(), ye9.C1(Z0), 1.0f, canvas);
+                    }
+                }
+                if (Z02 != null) {
+                    j(Z02.getX(), Z02.getWidth() + Z02.getX(), ye9.L0(Z02), 1.0f, canvas);
+                }
+            }
+        }
+        if (this.e0) {
+            this.e0 = false;
+            int i10 = this.c0;
+            if (i10 != 0) {
+                i = i4;
+                canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i10, this.Z, 0, this.a0, 0, null, 0, this.b0, 0, this.d0, paint2);
+                if (i < 0) {
+                    canvas.restoreToCount(i);
+                    return;
+                }
+                return;
+            }
+        }
+        i = i4;
+        if (i < 0) {
+        }
     }
 
-    public /* synthetic */ jl0(Runnable[] runnableArr, TextView[] textViewArr, int i, iwb iwbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
-        this.a = (byte) 5;
-        this.c = runnableArr;
-        this.d = textViewArr;
-        this.b = i;
-        this.e = iwbVar;
-        this.f = wallettransaction;
-        this.h = strArr;
-        this.n = zArr;
-        this.r = bArr;
+    public final void h(float f, float f2, float f3, float f4, int i) {
+        if (f3 <= f || f4 <= f2) {
+            return;
+        }
+        int i2 = this.Q;
+        int i3 = i2 + 8;
+        float[] fArr = this.N;
+        if (i3 > fArr.length) {
+            float[] fArr2 = new float[fArr.length << 1];
+            System.arraycopy(fArr, 0, fArr2, 0, i2);
+            this.N = fArr2;
+        }
+        int i4 = this.R;
+        int i5 = i4 + 4;
+        int[] iArr = this.O;
+        if (i5 > iArr.length) {
+            int[] iArr2 = new int[iArr.length << 1];
+            System.arraycopy(iArr, 0, iArr2, 0, i4);
+            this.O = iArr2;
+        }
+        int i6 = this.S;
+        int i7 = i6 + 6;
+        short[] sArr = this.P;
+        if (i7 > sArr.length) {
+            short[] sArr2 = new short[sArr.length << 1];
+            System.arraycopy(sArr, 0, sArr2, 0, i6);
+            this.P = sArr2;
+            sArr = sArr2;
+        }
+        int i8 = this.R;
+        float[] fArr3 = this.N;
+        int i9 = this.Q;
+        int i10 = i9 + 1;
+        this.Q = i10;
+        fArr3[i9] = f;
+        int i11 = i9 + 2;
+        this.Q = i11;
+        fArr3[i10] = f2;
+        int i12 = i9 + 3;
+        this.Q = i12;
+        fArr3[i11] = f3;
+        int i13 = i9 + 4;
+        this.Q = i13;
+        fArr3[i12] = f2;
+        int i14 = i9 + 5;
+        this.Q = i14;
+        fArr3[i13] = f;
+        int i15 = i9 + 6;
+        this.Q = i15;
+        fArr3[i14] = f4;
+        int i16 = i9 + 7;
+        this.Q = i16;
+        fArr3[i15] = f3;
+        this.Q = i9 + 8;
+        fArr3[i16] = f4;
+        int[] iArr3 = this.O;
+        int i17 = i8 + 1;
+        this.R = i17;
+        iArr3[i8] = i;
+        int i18 = i8 + 2;
+        this.R = i18;
+        iArr3[i17] = i;
+        int i19 = i8 + 3;
+        this.R = i19;
+        iArr3[i18] = i;
+        this.R = i8 + 4;
+        iArr3[i19] = i;
+        int i20 = this.S;
+        int i21 = i20 + 1;
+        this.S = i21;
+        sArr[i20] = (short) i8;
+        int i22 = i20 + 2;
+        this.S = i22;
+        short s = (short) i17;
+        sArr[i21] = s;
+        int i23 = i20 + 3;
+        this.S = i23;
+        short s2 = (short) i18;
+        sArr[i22] = s2;
+        int i24 = i20 + 4;
+        this.S = i24;
+        sArr[i23] = s2;
+        int i25 = i20 + 5;
+        this.S = i25;
+        sArr[i24] = s;
+        this.S = i20 + 6;
+        sArr[i25] = (short) i19;
+    }
+
+    public final void i(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (f3 <= f || f4 <= f2) {
+            return;
+        }
+        boolean z = this.T;
+        Paint paint = this.s;
+        if (z) {
+            h(f, f2, f3, f4, paint.getColor());
+        } else {
+            canvas.drawRect(f, f2, f3, f4, paint);
+        }
+    }
+
+    public final void j(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (f4 <= 0.0f) {
+            return;
+        }
+        float min = Math.min(1.0f, f4) * this.J;
+        float f5 = f3 - min;
+        k(canvas, 2, f, f5, f + min, f3);
+        k(canvas, 3, f2 - min, f5, f2, f3);
+    }
+
+    public final void k(Canvas canvas, int i, float f, float f2, float f3, float f4) {
+        int i2 = (i & 1) == 0 ? 0 : this.J;
+        int i3 = i < 2 ? 0 : this.J;
+        boolean z = this.e0;
+        int i4 = this.J;
+        if (!z) {
+            Rect rect = this.E;
+            rect.set(i2, i3, i2 + i4, i4 + i3);
+            RectF rectF = this.F;
+            rectF.set(f, f2, f3, f4);
+            canvas.drawBitmap(this.G, rect, rectF, this.n);
+            return;
+        }
+        float f5 = i2;
+        float f6 = i3;
+        float f7 = i2 + i4;
+        float f8 = i3 + i4;
+        int i5 = this.c0;
+        int i6 = i5 + 8;
+        float[] fArr = this.Z;
+        if (i6 > fArr.length) {
+            int length = fArr.length << 1;
+            float[] fArr2 = new float[length];
+            float[] fArr3 = new float[length];
+            System.arraycopy(fArr, 0, fArr2, 0, i5);
+            System.arraycopy(this.a0, 0, fArr3, 0, this.c0);
+            this.Z = fArr2;
+            this.a0 = fArr3;
+        }
+        int i7 = this.d0;
+        int i8 = i7 + 6;
+        short[] sArr = this.b0;
+        if (i8 > sArr.length) {
+            short[] sArr2 = new short[sArr.length << 1];
+            System.arraycopy(sArr, 0, sArr2, 0, i7);
+            this.b0 = sArr2;
+            sArr = sArr2;
+        }
+        int i9 = this.c0;
+        int i10 = i9 >> 1;
+        float[] fArr4 = this.Z;
+        fArr4[i9] = f;
+        float[] fArr5 = this.a0;
+        int i11 = i9 + 1;
+        this.c0 = i11;
+        fArr5[i9] = f5;
+        fArr4[i11] = f2;
+        int i12 = i9 + 2;
+        this.c0 = i12;
+        fArr5[i11] = f6;
+        fArr4[i12] = f3;
+        int i13 = i9 + 3;
+        this.c0 = i13;
+        fArr5[i12] = f7;
+        fArr4[i13] = f2;
+        int i14 = i9 + 4;
+        this.c0 = i14;
+        fArr5[i13] = f6;
+        fArr4[i14] = f;
+        int i15 = i9 + 5;
+        this.c0 = i15;
+        fArr5[i14] = f5;
+        fArr4[i15] = f4;
+        int i16 = i9 + 6;
+        this.c0 = i16;
+        fArr5[i15] = f8;
+        fArr4[i16] = f3;
+        int i17 = i9 + 7;
+        this.c0 = i17;
+        fArr5[i16] = f7;
+        fArr4[i17] = f4;
+        this.c0 = i9 + 8;
+        fArr5[i17] = f8;
+        int i18 = this.d0;
+        int i19 = i18 + 1;
+        this.d0 = i19;
+        sArr[i18] = (short) i10;
+        int i20 = i18 + 2;
+        this.d0 = i20;
+        short s = (short) (i10 + 1);
+        sArr[i19] = s;
+        int i21 = i18 + 3;
+        this.d0 = i21;
+        short s2 = (short) (i10 + 2);
+        sArr[i20] = s2;
+        int i22 = i18 + 4;
+        this.d0 = i22;
+        sArr[i21] = s2;
+        int i23 = i18 + 5;
+        this.d0 = i23;
+        sArr[i22] = s;
+        this.d0 = i18 + 6;
+        sArr[i23] = (short) (i10 + 3);
+    }
+
+    public final void l(Canvas canvas, float f) {
+        jl0 jl0Var;
+        float f2;
+        float f3;
+        ye9 ye9Var = this.a;
+        float width = ye9Var.getWidth();
+        float height = ye9Var.getHeight();
+        int paddingLeft = ye9Var.getPaddingLeft();
+        int i = this.e;
+        float max = Math.max(0.0f, Math.min(width, paddingLeft + i));
+        float max2 = Math.max(max, Math.min(width, (width - ye9Var.getPaddingRight()) - i));
+        if (max >= max2) {
+            i(0.0f, 0.0f, width, height, canvas);
+            return;
+        }
+        this.I = 0;
+        this.X = max;
+        this.Y = max2;
+        this.W = true;
+        try {
+            o(canvas);
+            this.W = false;
+            int i2 = 2;
+            for (int i3 = 2; i3 < this.I; i3 += 2) {
+                float[] fArr = this.H;
+                float f4 = fArr[i3];
+                float f5 = fArr[i3 + 1];
+                int i4 = i3 - 2;
+                while (i4 >= 0) {
+                    float[] fArr2 = this.H;
+                    float f6 = fArr2[i4];
+                    if (f6 > f4) {
+                        fArr2[i4 + 2] = f6;
+                        fArr2[i4 + 3] = fArr2[i4 + 1];
+                        i4 -= 2;
+                    }
+                }
+                float[] fArr3 = this.H;
+                fArr3[i4 + 2] = f4;
+                fArr3[i4 + 3] = f5;
+            }
+            int i5 = 0;
+            for (int i6 = 0; i6 < this.I; i6 += 2) {
+                float max3 = Math.max(0.0f, this.H[i6]);
+                float min = Math.min(height, this.H[i6 + 1]);
+                if (min > max3) {
+                    if (i5 > 0) {
+                        float[] fArr4 = this.H;
+                        int i7 = i5 - 1;
+                        float f7 = fArr4[i7];
+                        if (max3 <= f7) {
+                            fArr4[i7] = Math.max(f7, min);
+                        }
+                    }
+                    float[] fArr5 = this.H;
+                    int i8 = i5 + 1;
+                    fArr5[i5] = max3;
+                    i5 += 2;
+                    fArr5[i8] = min;
+                }
+            }
+            this.I = i5;
+            if (i5 == 0) {
+                i(0.0f, 0.0f, width, height, canvas);
+                return;
+            }
+            float[] fArr6 = this.H;
+            float f8 = fArr6[0];
+            float f9 = fArr6[i5 - 1];
+            if (f8 > 0.0f) {
+                i(0.0f, 0.0f, width, Math.min(height, f8 + f), canvas);
+            }
+            if (f9 < height) {
+                i(0.0f, Math.max(0.0f, f9 - f), width, height, canvas);
+            }
+            float f10 = f8 > 0.0f ? f8 : 0.0f;
+            float f11 = f9 < height ? f9 : height;
+            if (f11 > f10) {
+                i(0.0f, f10, Math.min(width, max + f), f11, canvas);
+                jl0Var = this;
+                jl0Var.i(Math.max(0.0f, max2 - f), f10, width, f11, canvas);
+            } else {
+                jl0Var = this;
+            }
+            while (i2 < jl0Var.I) {
+                float[] fArr7 = jl0Var.H;
+                float f12 = fArr7[i2 - 1];
+                float f13 = fArr7[i2];
+                if (f13 > f12) {
+                    float max4 = Math.max(0.0f, f12 - f);
+                    float min2 = Math.min(height, f13 + f);
+                    f2 = max2;
+                    f3 = max;
+                    jl0Var.i(f3, max4, f2, min2, canvas);
+                } else {
+                    f2 = max2;
+                    f3 = max;
+                }
+                i2 += 2;
+                max = f3;
+                max2 = f2;
+            }
+        } catch (Throwable th) {
+            this.W = false;
+            throw th;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00a7  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void m(Canvas canvas, View view, View view2, boolean z, boolean z2) {
+        boolean z3;
+        if (view == 0 || view2 == null) {
+            return;
+        }
+        float bottomInfoMargin = view2 instanceof b26 ? ((b26) view2).getBottomInfoMargin() : 0.0f;
+        float left = view.getLeft();
+        float f = this.f;
+        ye9 ye9Var = this.a;
+        float max = Math.max((-f) - ye9Var.getSectionsOverscanTop(), ye9.C1(view) - (z ? f : 0.0f));
+        float right = view.getRight();
+        float min = Math.min(ye9Var.getHeight() - (-f), (ye9.L0(view2) + (z2 ? f : 0.0f)) - bottomInfoMargin);
+        RectF rectF = this.y;
+        rectF.set(left, max, right, min);
+        if (rectF.bottom >= rectF.top) {
+            if (!this.j0) {
+                n(canvas, rectF, view.getAlpha());
+                return;
+            }
+            if (this.W) {
+                return;
+            }
+            int S = RecyclerView.S(view);
+            int S2 = RecyclerView.S(view2);
+            boolean z4 = false;
+            if (!z && !u(S - 1)) {
+                if ((((view instanceof se9) && view.getVisibility() == 0) ? Math.max(0, ((era) ((se9) view)).getSectionContentAboveTop()) : 0) <= 0) {
+                    z3 = true;
+                    if (!z2 && !u(S2 + 1)) {
+                        z4 = true;
+                    }
+                    this.d.i(canvas, rectF, Float.valueOf(!z3 ? f : 0.0f), Float.valueOf(z4 ? f : 0.0f), Float.valueOf(view.getAlpha()));
+                }
+            }
+            z3 = false;
+            if (!z2) {
+                z4 = true;
+            }
+            this.d.i(canvas, rectF, Float.valueOf(!z3 ? f : 0.0f), Float.valueOf(z4 ? f : 0.0f), Float.valueOf(view.getAlpha()));
+        }
+    }
+
+    public final void n(Canvas canvas, RectF rectF, float f) {
+        Float valueOf = Float.valueOf(0.0f);
+        if (!this.W) {
+            boolean z = this.V;
+            Paint paint = this.w;
+            if (z) {
+                paint.setColor(vo2.o(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r1))));
+                float f2 = this.f;
+                canvas.drawRoundRect(rectF, f2, f2, paint);
+                return;
+            }
+            if (!this.L) {
+                this.d.i(canvas, rectF, valueOf, valueOf, Float.valueOf(f));
+                return;
+            }
+            paint.setColor(q(f));
+            if (!this.U || f < 1.0f) {
+                if (this.T) {
+                    h(rectF.left, rectF.top, rectF.right, rectF.bottom, paint.getColor());
+                    return;
+                } else {
+                    canvas.drawRect(rectF, paint);
+                    return;
+                }
+            }
+            return;
+        }
+        if (!this.L || rectF.left > this.X || rectF.right < this.Y) {
+            return;
+        }
+        float f3 = rectF.top;
+        float f4 = rectF.bottom;
+        if (f4 > f3) {
+            int i = this.I;
+            int i2 = i + 2;
+            float[] fArr = this.H;
+            if (i2 > fArr.length) {
+                float[] fArr2 = new float[fArr.length << 1];
+                System.arraycopy(fArr, 0, fArr2, 0, i);
+                this.H = fArr2;
+                fArr = fArr2;
+            }
+            int i3 = this.I;
+            int i4 = i3 + 1;
+            this.I = i4;
+            fArr[i3] = f3;
+            this.I = i3 + 2;
+            fArr[i4] = f4;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0095, code lost:
+    
+        if (r6 < r5) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00a0, code lost:
+    
+        if (r7.n1(androidx.recyclerview.widget.RecyclerView.S(r3)) == false) goto L38;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void o(Canvas canvas) {
+        RectF rectF;
+        float f;
+        float f2;
+        RectF rectF2;
+        float f3;
+        RectF rectF3;
+        float f4;
+        View Z0;
+        zf9 U;
+        ye9 ye9Var = this.a;
+        boolean d0 = ye9Var.d0();
+        boolean z = this.j0;
+        RectF rectF4 = this.y;
+        int i = this.e;
+        float f5 = this.f;
+        float f6 = 1.0f;
+        float f7 = 0.0f;
+        if (d0) {
+            this.g0 = 0;
+            this.i0 = 0;
+            int i2 = 0;
+            while (i2 < ye9Var.getChildCount()) {
+                View childAt = ye9Var.getChildAt(i2);
+                if (childAt != ye9Var.getEmptyView() && childAt.getVisibility() == 0 && childAt.getAlpha() > f7 && t(childAt)) {
+                    float C1 = ye9.C1(childAt);
+                    float L0 = ye9.L0(childAt);
+                    zf9 U2 = ye9Var.U(childAt);
+                    if (U2 != null && U2.j() && childAt.getAlpha() < 1.0f) {
+                        int i3 = U2.i;
+                        if (i3 >= 0 && (Z0 = ye9Var.Z0(((int) Math.ceil(i3 / 1000.0d)) + 1)) != null && L0 > Z0.getY() && t(Z0) && (U = ye9Var.U(Z0)) != null && !U.j()) {
+                            C1 -= 1.0f;
+                            L0 = Z0.getY();
+                        }
+                        float alpha = childAt.getAlpha();
+                        int i4 = this.g0;
+                        int i5 = i4 + 3;
+                        float[] fArr = this.f0;
+                        f4 = f7;
+                        if (i5 > fArr.length) {
+                            float[] fArr2 = new float[fArr.length << 1];
+                            System.arraycopy(fArr, 0, fArr2, 0, i4);
+                            this.f0 = fArr2;
+                            fArr = fArr2;
+                        }
+                        int i6 = this.g0;
+                        int i7 = i6 + 1;
+                        this.g0 = i7;
+                        fArr[i6] = C1;
+                        int i8 = i6 + 2;
+                        this.g0 = i8;
+                        fArr[i7] = L0;
+                        this.g0 = i6 + 3;
+                        fArr[i8] = alpha;
+                    }
+                    i2++;
+                    f7 = f4;
+                }
+                f4 = f7;
+                i2++;
+                f7 = f4;
+            }
+            f2 = f7;
+            for (int i9 = 3; i9 < this.g0; i9 += 3) {
+                float[] fArr3 = this.f0;
+                float f8 = fArr3[i9];
+                float f9 = fArr3[i9 + 1];
+                float f10 = fArr3[i9 + 2];
+                int i10 = i9 - 3;
+                while (i10 >= 0) {
+                    float[] fArr4 = this.f0;
+                    float f11 = fArr4[i10];
+                    if (f11 > f8) {
+                        fArr4[i10 + 3] = f11;
+                        fArr4[i10 + 4] = fArr4[i10 + 1];
+                        fArr4[i10 + 5] = fArr4[i10 + 2];
+                        i10 -= 3;
+                    }
+                }
+                float[] fArr5 = this.f0;
+                fArr5[i10 + 3] = f8;
+                fArr5[i10 + 4] = f9;
+                fArr5[i10 + 5] = f10;
+            }
+            int i11 = 0;
+            while (i11 < this.g0) {
+                float f12 = this.f0[i11 + 1];
+                int i12 = i11 + 3;
+                while (i12 < this.g0) {
+                    float[] fArr6 = this.f0;
+                    if (fArr6[i12] > 1.5f + f12) {
+                        break;
+                    }
+                    f12 = Math.max(f12, fArr6[i12 + 1]);
+                    i12 += 3;
+                }
+                float f13 = -3.4028235E38f;
+                int i13 = i11;
+                float f14 = -3.4028235E38f;
+                float f15 = f2;
+                float f16 = Float.MAX_VALUE;
+                float f17 = Float.MAX_VALUE;
+                while (i13 < i12) {
+                    float f18 = f6;
+                    float[] fArr7 = this.f0;
+                    float f19 = fArr7[i13];
+                    int i14 = i11;
+                    float f20 = fArr7[i13 + 1];
+                    float f21 = fArr7[i13 + 2];
+                    f17 = Math.min(f17, f19);
+                    f13 = Math.max(f13, f20);
+                    f15 = Math.max(f15, f21);
+                    if (f21 >= 0.99f) {
+                        f16 = Math.min(f16, f19);
+                        f14 = Math.max(f14, f20);
+                    }
+                    i13 += 3;
+                    f6 = f18;
+                    i11 = i14;
+                }
+                int i15 = i11;
+                float f22 = f6;
+                if (f15 >= 0.001f) {
+                    if (f16 != Float.MAX_VALUE) {
+                        float f23 = f2;
+                        float f24 = f23;
+                        for (int i16 = i15; i16 < i12; i16 += 3) {
+                            float[] fArr8 = this.f0;
+                            float f25 = fArr8[i16];
+                            float f26 = fArr8[i16 + 1];
+                            float f27 = fArr8[i16 + 2];
+                            if (f27 < 0.99f) {
+                                if (f25 < f16) {
+                                    f23 = Math.max(f23, (f16 - f25) * f27);
+                                }
+                                if (f26 > f14) {
+                                    f24 = Math.max(f24, (f26 - f14) * f27);
+                                }
+                            }
+                        }
+                        f17 = f16 - f23;
+                        f13 = f14 + f24;
+                        f15 = f22;
+                    }
+                    if (f13 > f17) {
+                        rectF4.set(ye9Var.getPaddingLeft() + i, f17, (ye9Var.getWidth() - ye9Var.getPaddingRight()) - i, f13);
+                        if (!z) {
+                            rectF3 = rectF4;
+                            n(canvas, rectF3, f15);
+                            if (!this.W) {
+                                int i17 = this.i0;
+                                int i18 = i17 + 4;
+                                float[] fArr9 = this.h0;
+                                if (i18 > fArr9.length) {
+                                    float[] fArr10 = new float[fArr9.length << 1];
+                                    System.arraycopy(fArr9, 0, fArr10, 0, i17);
+                                    this.h0 = fArr10;
+                                    fArr9 = fArr10;
+                                }
+                                int i19 = this.i0;
+                                int i20 = i19 + 1;
+                                this.i0 = i20;
+                                fArr9[i19] = f17;
+                                int i21 = i19 + 2;
+                                this.i0 = i21;
+                                fArr9[i20] = f13;
+                                int i22 = i19 + 3;
+                                this.i0 = i22;
+                                fArr9[i21] = f15;
+                                this.i0 = i19 + 4;
+                                fArr9[i22] = f15;
+                            }
+                        } else if (!this.W) {
+                            RectF rectF5 = rectF4;
+                            this.d.i(canvas, rectF5, Float.valueOf(v(f17) ? f2 : f5 * f15), Float.valueOf(f5 * f15), Float.valueOf(f15));
+                            rectF3 = rectF5;
+                        }
+                        rectF4 = rectF3;
+                        i11 = i12;
+                        f6 = f22;
+                    }
+                }
+                rectF3 = rectF4;
+                rectF4 = rectF3;
+                i11 = i12;
+                f6 = f22;
+            }
+            rectF = rectF4;
+            f = f6;
+        } else {
+            Canvas canvas2 = canvas;
+            rectF = rectF4;
+            f = 1.0f;
+            f2 = 0.0f;
+            int i23 = 0;
+            int i24 = -1;
+            int i25 = -1;
+            View view = null;
+            View view2 = null;
+            while (i23 < ye9Var.getChildCount()) {
+                View childAt2 = ye9Var.getChildAt(i23);
+                if (childAt2 == ye9Var.getEmptyView() || childAt2.getVisibility() != 0 || childAt2.getAlpha() <= 0.0f || !t(childAt2) || ye9Var.n1(RecyclerView.S(childAt2))) {
+                    m(canvas, view, view2, r(i24, view), s(i25, view2));
+                    i24 = -1;
+                    i25 = -1;
+                    view = null;
+                    view2 = null;
+                } else {
+                    if (view != null && Math.abs(view2.getAlpha() - childAt2.getAlpha()) > 0.1f) {
+                        m(canvas2, view, view2, r(i24, view), s(i25, view2));
+                        i24 = -1;
+                        view = null;
+                    }
+                    if (view == null) {
+                        i24 = i23;
+                        view = childAt2;
+                    }
+                    i25 = i23;
+                    view2 = childAt2;
+                }
+                i23++;
+                canvas2 = canvas;
+            }
+            m(canvas, view, view2, r(i24, view), s(i25, view2));
+        }
+        if (ye9Var.L2 != null) {
+            int i26 = 0;
+            while (i26 < ye9Var.L2.size()) {
+                long longValue = ((Long) ye9Var.L2.get(i26)).longValue();
+                Typeface typeface = am.a;
+                int i27 = (int) (longValue >> 32);
+                int i28 = (int) longValue;
+                float height = ye9Var.getHeight() + f5;
+                float f28 = -f5;
+                for (int i29 = 0; i29 < ye9Var.getChildCount(); i29++) {
+                    View childAt3 = ye9Var.getChildAt(i29);
+                    int S = RecyclerView.S(childAt3);
+                    if (S >= i27 && S <= i28) {
+                        height = Math.min(height, ye9.C1(childAt3));
+                        f28 = Math.max(f28, ye9.L0(childAt3));
+                    }
+                }
+                if (height < f28) {
+                    rectF.set(ye9Var.getPaddingLeft() + i, height, (ye9Var.getWidth() - ye9Var.getPaddingRight()) - i, f28);
+                    if (!z) {
+                        rectF2 = rectF;
+                        f3 = f;
+                        n(canvas, rectF2, f3);
+                        i26++;
+                        f = f3;
+                        rectF = rectF2;
+                    } else if (!this.W) {
+                        rectF2 = rectF;
+                        this.d.i(canvas, rectF2, Float.valueOf(v(height) ? f2 : f5), Float.valueOf(f5), Float.valueOf(f));
+                        f3 = f;
+                        i26++;
+                        f = f3;
+                        rectF = rectF2;
+                    }
+                }
+                rectF2 = rectF;
+                f3 = f;
+                i26++;
+                f = f3;
+                rectF = rectF2;
+            }
+        }
+    }
+
+    public final void p(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (f4 <= 0.0f) {
+            return;
+        }
+        float min = Math.min(1.0f, f4) * this.J;
+        float f5 = f3 + min;
+        k(canvas, 0, f, f3, f + min, f5);
+        k(canvas, 1, f2 - min, f3, f2, f5);
+    }
+
+    public final int q(float f) {
+        return vo2.k(vo2.o(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r0))), this.s.getColor());
+    }
+
+    public final boolean r(int i, View view) {
+        if (view == null || i > 0) {
+            return false;
+        }
+        df9 adapter = this.a.getAdapter();
+        int S = RecyclerView.S(view);
+        if (adapter == null || S <= 0) {
+            return false;
+        }
+        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(S - 1)))).booleanValue();
+    }
+
+    public final boolean s(int i, View view) {
+        if (view == null) {
+            return false;
+        }
+        ye9 ye9Var = this.a;
+        if (i < ye9Var.getChildCount() - 1) {
+            return false;
+        }
+        df9 adapter = ye9Var.getAdapter();
+        int S = RecyclerView.S(view);
+        if (adapter == null || S < 0 || S >= adapter.b() - 1) {
+            return false;
+        }
+        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(S + 1)))).booleanValue();
+    }
+
+    public final boolean t(View view) {
+        return ((Boolean) this.b.a(view)).booleanValue();
+    }
+
+    public final boolean u(int i) {
+        ye9 ye9Var = this.a;
+        df9 adapter = ye9Var.getAdapter();
+        if (i < 0 || adapter == null || i >= adapter.b()) {
+            return false;
+        }
+        View Z0 = ye9Var.Z0(i);
+        if (Z0 != null) {
+            return t(Z0) && !ye9Var.n1(i);
+        }
+        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !ye9Var.n1(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean v(float f) {
+        int i = 0;
+        while (true) {
+            ye9 ye9Var = this.a;
+            if (i >= ye9Var.getChildCount()) {
+                return false;
+            }
+            View childAt = ye9Var.getChildAt(i);
+            if ((((childAt instanceof se9) && childAt.getVisibility() == 0) ? Math.max(0, ((era) ((se9) childAt)).getSectionContentAboveTop()) : 0) > 0 && Math.abs(ye9.C1(childAt) - f) < 1.0f) {
+                return true;
+            }
+            i++;
+        }
     }
 }

@@ -1,81 +1,104 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class we implements Runnable {
+public final /* synthetic */ class we implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ glc e;
-    public final /* synthetic */ long f;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ we(int i, long j, long j2, glc glcVar, long j3, byte b) {
+    public /* synthetic */ we(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = glcVar;
-        this.f = j3;
+        this.b = zArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        iwb g83Var;
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                int i = this.b;
-                long j = s5b.v(i, false).m().amount;
-                long j2 = this.c;
-                glc glcVar = this.e;
-                long j3 = this.f;
-                if (j >= j2) {
-                    glcVar.a(Long.valueOf(j3));
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((ri2) view).c(z, true);
+                break;
+            case 1:
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((ri2) view).c(z2, true);
+                break;
+            case 2:
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((ri2) view).c(z3, true);
+                break;
+            case 3:
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((ri2) view).c(z4, true);
+                break;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((ri2) view).c(z5, true);
+                break;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((ri2) view).c(z6, true);
+                break;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((ri2) view).c(z7, true);
+                break;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((ri2) view).c(z8, true);
+                break;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((ri2) view).c(z9, true);
+                break;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((ri2) view).c(z10, true);
+                break;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((ri2) view).c(z11, true);
+                break;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((ri2) view).c(z12, true);
                     break;
-                } else {
-                    Activity v0 = bm.v0();
-                    e S = LaunchActivity.S();
-                    if (!PhotoViewer.r0().V0()) {
-                        if (S == null) {
-                            g83Var = null;
-                        } else if (!S.hasShownSheet()) {
-                            g83Var = S.getResourceProvider();
-                        }
-                        iwb iwbVar = g83Var;
-                        if (v0 == null) {
-                            long j4 = this.d;
-                            new m7b(v0, iwbVar, j2, 13, gi3.r(i, j4), new qf(glcVar, j3, (byte) 0), j4).show();
-                            break;
-                        }
-                    }
-                    g83Var = new g83();
-                    iwb iwbVar2 = g83Var;
-                    if (v0 == null) {
-                    }
+                }
+                break;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((ri2) view).c(z13, true);
+                break;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((ri2) view).c(z14, true);
+                    break;
                 }
                 break;
             default:
-                int i2 = this.b;
-                we weVar = new we(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!s5b.v(i2, false).e) {
-                    s5b v = s5b.v(i2, false);
-                    v.e = false;
-                    v.n(weVar, false, true);
-                    v.e = true;
-                    break;
-                } else {
-                    weVar.run();
-                    break;
-                }
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((ri2) view).c(z15, true);
+                break;
         }
     }
 }

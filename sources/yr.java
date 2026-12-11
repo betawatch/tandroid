@@ -18,7 +18,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class yr {
     public static final RectF l = new RectF();
@@ -121,7 +121,7 @@ public final class yr {
         CharSequence transformation;
         int length = this.f.length;
         if (length == 0) {
-            bqb.d("No available text sizes to choose from.");
+            xpb.d("No available text sizes to choose from.");
             return 0;
         }
         int i = length - 1;

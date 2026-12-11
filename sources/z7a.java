@@ -1,42 +1,36 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class z7a extends gb5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ m9a R;
+public final class z7a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ e9a c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z7a(m9a m9aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = m9aVar;
+    public z7a(e9a e9aVar, Integer num) {
+        this.c = e9aVar;
+        this.b = num;
     }
 
-    @Override // tf9
-    public final void u0(RecyclerView recyclerView, fg9 fg9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    oy3 oy3Var = new oy3((byte) 3, recyclerView.getContext(), this);
-                    oy3Var.a = i;
-                    v0(oy3Var);
-                    break;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                }
-            default:
-                try {
-                    oy3 oy3Var2 = new oy3((byte) 5, recyclerView.getContext(), this);
-                    oy3Var2.a = i;
-                    v0(oy3Var2);
-                    break;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        e9a e9aVar = this.c;
+        byte b = e9aVar.e1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + am.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean m = e9aVar.m();
+        Rect rect = this.a;
+        if (m) {
+            rect.set((int) ((width - (e9aVar.b1 * width)) + view.getPaddingLeft()), (int) ah4.A(1.0f, e9aVar.c1, am.M(b), ah4.A(1.0f, e9aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * e9aVar.b1) + view.getPaddingLeft() + width), (int) ah4.A(1.0f, e9aVar.c1, am.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (e9aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * e9aVar.b1) + view.getPaddingLeft() + width), (int) ((height * e9aVar.c1) + view.getPaddingTop()));
         }
+        outline.setRoundRect(rect, am.M(12.0f));
     }
 }

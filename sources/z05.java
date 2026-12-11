@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class z05 extends ViewGroup {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final class z05 extends ViewGroup {
                 break;
             default:
                 this.c = new HashMap();
-                this.d = t63.h;
+                this.d = r63.h;
                 break;
         }
     }
@@ -43,9 +43,9 @@ public final class z05 extends ViewGroup {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                float U1 = bm.U1(0.1f, 0.75f, bm.S0(getPaddingBottom()));
-                int x0 = nwb.x0(null, nwb.Di, false);
-                int k = vo2.k(nwb.r1(U1, nwb.x0(null, nwb.d6, false)), x0);
+                float U1 = am.U1(0.1f, 0.75f, am.S0(getPaddingBottom()));
+                int x0 = jwb.x0(null, jwb.Di, false);
+                int k = vo2.k(jwb.r1(U1, jwb.x0(null, jwb.d6, false)), x0);
                 Paint paint = (Paint) this.c;
                 paint.setColor(x0);
                 canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
@@ -66,8 +66,8 @@ public final class z05 extends ViewGroup {
             case 0:
                 HashMap hashMap = (HashMap) this.c;
                 int i6 = i3 - i;
-                int M = bm.M(6.0f);
-                int M2 = bm.M(28.0f);
+                int M = am.M(6.0f);
+                int M2 = am.M(28.0f);
                 boolean z2 = this.b;
                 this.b = false;
                 int i7 = 0;
@@ -85,7 +85,7 @@ public final class z05 extends ViewGroup {
                         if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
                             childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
                             childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
-                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((t63) this.d).start();
+                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((r63) this.d).start();
                         }
                         hashMap.put(childAt, new int[]{i7, i8});
                     }
@@ -107,8 +107,8 @@ public final class z05 extends ViewGroup {
         switch (this.a) {
             case 0:
                 int size = View.MeasureSpec.getSize(i);
-                int M = bm.M(6.0f);
-                int M2 = bm.M(28.0f);
+                int M = am.M(6.0f);
+                int M2 = am.M(28.0f);
                 int i3 = 0;
                 int i4 = 0;
                 for (int i5 = 0; i5 < getChildCount(); i5++) {
@@ -123,12 +123,12 @@ public final class z05 extends ViewGroup {
                     i3 += measuredWidth + M;
                 }
                 int min = Math.min(3, getChildCount() == 0 ? 0 : i4 + 1);
-                setMeasuredDimension(size, min != 0 ? nq1.j(min, 1, M, M2 * min) : 0);
+                setMeasuredDimension(size, min != 0 ? kq1.j(min, 1, M, M2 * min) : 0);
                 break;
             default:
                 boolean a = a();
                 int size2 = View.MeasureSpec.getSize(i);
-                int paddingBottom = a ? getPaddingBottom() + bm.M(44.0f) : 0;
+                int paddingBottom = a ? getPaddingBottom() + am.M(44.0f) : 0;
                 setMeasuredDimension(size2, paddingBottom);
                 int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
                 int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
@@ -139,8 +139,8 @@ public final class z05 extends ViewGroup {
                 }
                 if (this.b != a) {
                     this.b = a;
-                    WeakHashMap weakHashMap = aqc.a;
-                    qpc.c(this);
+                    WeakHashMap weakHashMap = qpc.a;
+                    gpc.c(this);
                     break;
                 }
                 break;

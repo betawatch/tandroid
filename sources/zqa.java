@@ -1,146 +1,75 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class zqa {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public int t;
-    public int u;
-    public boolean v;
-    public boolean w;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final ArrayList s = new ArrayList();
-    public final ag9 x = new ag9();
+public final class zqa extends orc {
+    public final /* synthetic */ bra h;
 
-    public final boolean a(pa7 pa7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int f1 = pa7Var.f1();
-        String str = pa7Var.Y;
-        if (sparseArray.indexOfKey(f1) >= 0) {
-            return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zqa(bra braVar, meb mebVar, long j, int i) {
+        super(i, j, mebVar);
+        this.h = braVar;
+    }
+
+    @Override // orc
+    public final void a(ArrayList arrayList) {
+        hoa hoaVar;
+        ca7 messageObject;
+        bra braVar = this.h;
+        era eraVar = braVar.G;
+        int i = 0;
+        while (true) {
+            ypa[] ypaVarArr = eraVar.n0;
+            if (i >= ypaVarArr.length) {
+                hoaVar = null;
+                break;
+            }
+            hoa hoaVar2 = ypaVarArr[i].h;
+            if (hoaVar2 != null && hoaVar2.getAdapter() == braVar) {
+                hoaVar = eraVar.n0[i].h;
+                break;
+            }
+            i++;
         }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
+        if (hoaVar != null) {
+            for (int i2 = 0; i2 < hoaVar.getChildCount(); i2++) {
+                View childAt = hoaVar.getChildAt(i2);
+                if ((childAt instanceof hra) && (messageObject = ((hra) childAt).getMessageObject()) != null && messageObject.x4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
             }
         }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, pa7Var);
-            arrayList3.add(0, pa7Var);
-        } else {
-            arrayList.add(pa7Var);
-            arrayList3.add(pa7Var);
-        }
-        sparseArrayArr[i].put(pa7Var.f1(), pa7Var);
-        int[] iArr = this.j;
-        if (z2) {
-            iArr[i] = Math.max(pa7Var.f1(), iArr[i]);
-            this.k = Math.min(pa7Var.f1(), this.k);
-        } else if (pa7Var.f1() > 0) {
-            iArr[i] = Math.min(pa7Var.f1(), iArr[i]);
-            this.k = Math.max(pa7Var.f1(), this.k);
-        }
-        if (!this.v && pa7.L4(pa7Var.k)) {
-            this.v = true;
-        }
-        if (!this.w && pa7.S3(pa7Var.k)) {
-            this.w = true;
+    }
+
+    @Override // orc
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        feb febVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        febVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                ca7 ca7Var = (ca7) febVar.j.get(num);
+                if (ca7Var != null && (storyItem = ca7Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                febVar.x();
+            }
         }
         return true;
-    }
-
-    public final pa7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        pa7 pa7Var = (pa7) sparseArrayArr[i2].get(i);
-        if (pa7Var == null) {
-            return null;
-        }
-        String str = pa7Var.Y;
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            return null;
-        }
-        arrayList.remove(pa7Var);
-        this.a.remove(pa7Var);
-        sparseArrayArr[i2].remove(pa7Var.f1());
-        if (arrayList.isEmpty()) {
-            hashMap.remove(str);
-            this.c.remove(str);
-        }
-        int[] iArr = this.f;
-        int i3 = iArr[i2] - 1;
-        iArr[i2] = i3;
-        if (i3 < 0) {
-            iArr[i2] = 0;
-        }
-        return pa7Var;
-    }
-
-    public final ArrayList c() {
-        return this.r ? this.s : this.a;
-    }
-
-    public final int d() {
-        return this.r ? this.t : this.m;
-    }
-
-    public final int e() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
-    }
-
-    public final void f(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        pa7 pa7Var = (pa7) sparseArrayArr[i].get(i2);
-        if (pa7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, pa7Var);
-            pa7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
-        }
-    }
-
-    public final void g(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            if (z) {
-                this.t = this.m;
-                this.u = this.n;
-                ArrayList arrayList = this.s;
-                arrayList.clear();
-                arrayList.addAll(this.a);
-            }
-        }
     }
 }

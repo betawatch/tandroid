@@ -10,7 +10,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'e' uses ext
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class l41 {
     public static final l41 E;
@@ -36,35 +36,35 @@ public final class l41 {
 
     static {
         k41 k41Var = k41.e;
-        l41 l41Var = new l41("PHOTO", 0, "PhotoSavedHint", 2131746930, k41Var);
+        l41 l41Var = new l41("PHOTO", 0, "PhotoSavedHint", 2131746922, k41Var);
         e = l41Var;
         l41 l41Var2 = new l41("PHOTOS", 1, "PhotosSavedHint", k41Var);
         f = l41Var2;
-        l41 l41Var3 = new l41("VIDEO", 2, "VideoSavedHint", 2131743170, k41Var);
+        l41 l41Var3 = new l41("VIDEO", 2, "VideoSavedHint", 2131743156, k41Var);
         h = l41Var3;
         l41 l41Var4 = new l41("VIDEOS", 3, "VideosSavedHint", k41Var);
         n = l41Var4;
-        l41 l41Var5 = new l41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748569, k41Var);
+        l41 l41Var5 = new l41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748561, k41Var);
         r = l41Var5;
         l41 l41Var6 = new l41("LIVEPHOTOS", 5, "LivePhotosSavedHint", k41Var);
         s = l41Var6;
         l41 l41Var7 = new l41("MEDIA", 6, "MediaSavedHint", k41Var);
         w = l41Var7;
         k41 k41Var2 = k41.d;
-        l41 l41Var8 = new l41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746929, k41Var2);
+        l41 l41Var8 = new l41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746921, k41Var2);
         x = l41Var8;
-        l41 l41Var9 = new l41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743169, k41Var2);
+        l41 l41Var9 = new l41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743155, k41Var2);
         y = l41Var9;
-        l41 l41Var10 = new l41("GIF", 9, "GifSavedHint", 2131750424, k41.h);
+        l41 l41Var10 = new l41("GIF", 9, "GifSavedHint", 2131750425, k41.h);
         E = l41Var10;
-        l41 l41Var11 = new l41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750423, k41Var2);
+        l41 l41Var11 = new l41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750424, k41Var2);
         F = l41Var11;
         k41 k41Var3 = k41.f;
-        l41 l41Var12 = new l41("AUDIO", 11, "AudioSavedHint", 2131753893, k41Var3);
+        l41 l41Var12 = new l41("AUDIO", 11, "AudioSavedHint", 2131753894, k41Var3);
         G = l41Var12;
         l41 l41Var13 = new l41("AUDIOS", 12, "AudiosSavedHint", k41Var3);
         H = l41Var13;
-        l41 l41Var14 = new l41("UNKNOWN", 13, "FileSavedHintLinked", 2131750786, k41Var2);
+        l41 l41Var14 = new l41("UNKNOWN", 13, "FileSavedHintLinked", 2131750787, k41Var2);
         I = l41Var14;
         l41 l41Var15 = new l41("UNKNOWNS", 14, "FilesSavedHintLinked", k41Var2);
         J = l41Var15;

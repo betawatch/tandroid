@@ -6,10 +6,10 @@ import android.util.Log;
 import android.widget.ListAdapter;
 import androidx.appcompat.app.AlertController$RecycleListView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class xq implements dr, DialogInterface.OnClickListener {
-    public ee a;
+    public de a;
     public yq b;
     public CharSequence c;
     public final /* synthetic */ er d;
@@ -20,9 +20,9 @@ public final class xq implements dr, DialogInterface.OnClickListener {
 
     @Override // dr
     public final boolean a() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            return eeVar.isShowing();
+        de deVar = this.a;
+        if (deVar != null) {
+            return deVar.isShowing();
         }
         return false;
     }
@@ -39,15 +39,15 @@ public final class xq implements dr, DialogInterface.OnClickListener {
 
     @Override // dr
     public final void dismiss() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            eeVar.dismiss();
+        de deVar = this.a;
+        if (deVar != null) {
+            deVar.dismiss();
             this.a = null;
         }
     }
 
     @Override // dr
-    public final CharSequence f() {
+    public final CharSequence e() {
         return this.c;
     }
 
@@ -82,19 +82,19 @@ public final class xq implements dr, DialogInterface.OnClickListener {
             return;
         }
         er erVar = this.d;
-        qd qdVar = new qd(erVar.getPopupContext(), (byte) 0);
-        bd bdVar = (bd) qdVar.c;
+        pd pdVar = new pd(erVar.getPopupContext(), (byte) 0);
+        ad adVar = (ad) pdVar.c;
         CharSequence charSequence = this.c;
         if (charSequence != null) {
-            bdVar.d = charSequence;
+            adVar.d = charSequence;
         }
         yq yqVar = this.b;
         int selectedItemPosition = erVar.getSelectedItemPosition();
-        bdVar.i = yqVar;
-        bdVar.j = this;
-        bdVar.m = selectedItemPosition;
-        bdVar.l = true;
-        ee a0 = qdVar.a0();
+        adVar.i = yqVar;
+        adVar.j = this;
+        adVar.m = selectedItemPosition;
+        adVar.l = true;
+        de a0 = pdVar.a0();
         this.a = a0;
         AlertController$RecycleListView alertController$RecycleListView = a0.f.e;
         vq.d(alertController$RecycleListView, i);

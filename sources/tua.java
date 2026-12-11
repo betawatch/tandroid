@@ -1,26 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tua extends hz2 {
-    public Object a;
-    public xp7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ wua d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tua(wua wuaVar, gz2 gz2Var) {
-        super(gz2Var);
-        this.d = wuaVar;
+public final class tua implements q6a {
+    @Override // q6a
+    public final boolean c() {
+        return true;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.c(null, this);
+    @Override // q6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // q6a
+    public final p6a f(long j) {
+        s6a s6aVar = new s6a(j, 0L);
+        return new p6a(s6aVar, s6aVar);
+    }
+
+    @Override // q6a
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

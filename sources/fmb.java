@@ -1,90 +1,68 @@
 // default package
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fmb extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
+public final class fmb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final /* synthetic */ ya0 g;
 
-    public fmb() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
+    public fmb(ya0 ya0Var, int i) {
+        this.g = ya0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        long duration;
+        ya0 ya0Var = this.g;
+        g0c g0cVar = (g0c) ya0Var.e;
+        gpb gpbVar = (gpb) ya0Var.f;
+        a94 a94Var = (a94) ya0Var.a;
+        j0c y0 = a94Var.y0();
+        Object l = y0.p() ? null : y0.l(a94Var.A());
+        int k0 = a94Var.k0();
+        int L = a94Var.L();
+        long k = a94Var.k();
+        if (l == null || k0 != -1) {
+            duration = k0 != -1 ? a94Var.getDuration() : -9223372036854775807L;
+        } else {
+            y0.g(l, g0cVar);
+            k -= nkc.i0(g0cVar.e);
+            duration = nkc.i0(g0cVar.d);
         }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
+        boolean f = a94Var.f();
+        if (!f || duration == -9223372036854775807L || k < duration) {
+            gpbVar.g(3);
+            if (f && duration != -9223372036854775807L) {
+                gpbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / a94Var.j().a));
             }
+            this.e = false;
+            return;
         }
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
+        ((epb) ya0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.e;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            if (elapsedRealtime - this.f >= i) {
+                ((v84) ya0Var.c).a.t1(new m84(2, new hmb(3, i), 1003));
+                return;
+            }
+            return;
         }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
-        }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
-        }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+        this.e = true;
+        this.f = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        gpbVar.g(3);
+        gpbVar.a.sendEmptyMessageDelayed(3, i);
     }
 }

@@ -1,38 +1,74 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zm1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class zm1 implements qkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
-    public final /* synthetic */ pm1 c;
+    public final /* synthetic */ hw1 b;
 
-    public /* synthetic */ zm1(kw1 kw1Var, pm1 pm1Var, byte b) {
+    public /* synthetic */ zm1(hw1 hw1Var, byte b) {
         this.a = b;
-        this.b = kw1Var;
-        this.c = pm1Var;
+        this.b = hw1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        pm1 pm1Var = this.c;
-        kw1 kw1Var = this.b;
+        hw1 hw1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.Z9 = bm.M(30.0f) * floatValue;
-                kw1Var.N7();
-                pm1Var.setAlpha(floatValue);
+                r45 r45Var = hw1Var.R8;
+                r45Var.b((Bitmap) obj2);
+                em0.d(r45Var, hw1Var.fragmentView);
+                hw1Var.S8.d();
+                break;
+            case 1:
+                hw1Var.T8 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                hw1Var.V8 = paint;
+                Bitmap bitmap = hw1Var.T8;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                hw1Var.U8 = bitmapShader;
+                paint.setShader(bitmapShader);
+                hw1Var.W8 = new Matrix();
+                r45 r45Var2 = hw1Var.R8;
+                r45Var2.b((Bitmap) obj2);
+                em0.d(r45Var2, hw1Var.fragmentView);
+                hw1Var.S8.d();
+                break;
+            case 2:
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                hw1Var.dd = false;
+                if (!hw1Var.isFinished && m41.a(hw1Var)) {
+                    z = true;
+                }
+                m41 b0 = z ? m41.b0(hw1Var) : m41.Y();
+                if (bool.booleanValue()) {
+                    b0.I(R.raw.contact_check, jh6.M0(2131747781, null), jh6.M0(2131747782, null)).j();
+                } else {
+                    b0.Z(tL_error).j();
+                }
+                if (z) {
+                    hw1Var.Cd(true);
+                    break;
+                }
+                break;
+            case 3:
+                hw1Var.A8((Integer) obj, (Boolean) obj2);
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.Z9 = bm.M(30.0f) * floatValue2;
-                kw1Var.N7();
-                kw1Var.P7();
-                pm1Var.setAlpha(floatValue2);
+                hw1Var.B8((Long) obj, (Boolean) obj2);
                 break;
         }
     }

@@ -1,42 +1,68 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class n07 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+public final class n07 {
+    public final Bundle a;
+    public j17 b;
 
-    public /* synthetic */ n07(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+    public n07(j17 j17Var, boolean z) {
+        if (j17Var == null) {
+            ih6.i("selector must not be null");
+            throw null;
+        }
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        this.b = j17Var;
+        bundle.putBundle("selector", j17Var.a);
+        bundle.putBoolean("activeScan", z);
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                u07.o(i2 - ((int) ((i2 - i) * f)), view);
-                break;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = p17.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                break;
+    public final void a() {
+        if (this.b == null) {
+            j17 b = j17.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = j17.c;
+            }
         }
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof n07) {
+            n07 n07Var = (n07) obj;
+            a();
+            j17 j17Var = this.b;
+            n07Var.a();
+            if (j17Var.equals(n07Var.b) && b() == n07Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ (b() ? 1 : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        this.b.a();
+        sb.append(!r2.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

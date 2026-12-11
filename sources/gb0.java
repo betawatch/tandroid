@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class gb0 {
     public final String a;
@@ -63,7 +63,7 @@ public final class gb0 {
         }
         int i = gb0Var.e;
         int i2 = this.e;
-        return i2 == 0 ? i == 0 : js8.c(i2, i);
+        return i2 == 0 ? i == 0 : zr8.c(i2, i);
     }
 
     public final int hashCode() {
@@ -76,7 +76,7 @@ public final class gb0 {
         ac0 ac0Var = this.d;
         int hashCode4 = (hashCode3 ^ (ac0Var == null ? 0 : ac0Var.hashCode())) * 1000003;
         int i = this.e;
-        return hashCode4 ^ (i != 0 ? js8.F(i) : 0);
+        return hashCode4 ^ (i != 0 ? zr8.F(i) : 0);
     }
 
     public final String toString() {

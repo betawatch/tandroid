@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class vk2 implements jva {
+public final class vk2 implements dva {
     public final /* synthetic */ tk2 a;
     public final /* synthetic */ xk2 b;
 
@@ -11,14 +11,14 @@ public final class vk2 implements jva {
         this.a = tk2Var;
     }
 
-    @Override // jva
+    @Override // dva
     public final void k(int i) {
         xk2 xk2Var = this.b;
         xk2Var.p1 = i;
         xk2Var.z0(true);
     }
 
-    @Override // jva
+    @Override // dva
     public final void n() {
         int measuredHeight = this.b.j1.getMeasuredHeight();
         tk2 tk2Var = this.a;

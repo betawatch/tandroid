@@ -1,48 +1,44 @@
 // default package
 
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ta9 extends r61 {
-    public final long d;
+public final class ta9 {
+    public final jy4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public ta9(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
-    }
-
-    public final long e() {
-        return this.d - this.b;
-    }
-
-    @Override // r61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
+    public ta9(jy4 jy4Var, String str, Object[] objArr) {
+        this.a = jy4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        return -1;
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 
-    @Override // r61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        return super.skip(j);
-    }
-
-    @Override // r61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

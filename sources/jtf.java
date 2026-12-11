@@ -1,10 +1,31 @@
 // default package
 
-import android.os.Binder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class jtf extends Binder implements ktf, IInterface {
-    public static final /* synthetic */ int a = 0;
+public final class jtf extends ltf {
+    @Override // ltf
+    public final void a(long j, Object obj) {
+        yqf yqfVar = (yqf) ((qsf) tuf.g(obj, j));
+        if (yqfVar.a) {
+            yqfVar.a = false;
+        }
+    }
+
+    @Override // ltf
+    public final void b(long j, Object obj, Object obj2) {
+        qsf qsfVar = (qsf) tuf.g(obj, j);
+        qsf qsfVar2 = (qsf) tuf.g(obj2, j);
+        int size = qsfVar.size();
+        int size2 = qsfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((yqf) qsfVar).a) {
+                qsfVar = qsfVar.zzg(size2 + size);
+            }
+            qsfVar.addAll(qsfVar2);
+        }
+        if (size > 0) {
+            qsfVar2 = qsfVar;
+        }
+        tuf.i(obj, j, qsfVar2);
+    }
 }

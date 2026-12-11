@@ -1,13 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cmb {
-    public final String a;
-    public final String b;
-
-    public cmb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+public final class cmb extends s7f {
+    public static final cmb b = new cmb();
+    public static final cmb c = new cmb();
+    public static final cmb d = new cmb();
+    public static final cmb e = new cmb();
 }

@@ -1,47 +1,91 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d56 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class d56 extends c4 {
+    public static final Parcelable.Creator<d56> CREATOR = new ktf((byte) 2);
+    public final long a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final q0e e;
 
-    public /* synthetic */ d56(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public d56(long j, int i, boolean z, String str, q0e q0eVar) {
+        this.a = j;
+        this.b = i;
+        this.c = z;
+        this.d = str;
+        this.e = q0eVar;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof d56)) {
+            return false;
         }
+        d56 d56Var = (d56) obj;
+        return this.a == d56Var.a && this.b == d56Var.b && this.c == d56Var.c && d4f.a(this.d, d56Var.d) && d4f.a(this.e, d56Var.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder r = ah4.r("LastLocationRequest[");
+        long j = this.a;
+        if (j != Long.MAX_VALUE) {
+            r.append("maxAge=");
+            h3e.a(j, r);
+        }
+        int i = this.b;
+        if (i != 0) {
+            r.append(", ");
+            if (i == 0) {
+                str = "GRANULARITY_PERMISSION_LEVEL";
+            } else if (i == 1) {
+                str = "GRANULARITY_COARSE";
+            } else {
+                if (i != 2) {
+                    dc8.i();
+                    return null;
+                }
+                str = "GRANULARITY_FINE";
+            }
+            r.append(str);
+        }
+        if (this.c) {
+            r.append(", bypass");
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            r.append(", moduleId=");
+            r.append(str2);
+        }
+        q0e q0eVar = this.e;
+        if (q0eVar != null) {
+            r.append(", impersonation=");
+            r.append(q0eVar);
+        }
+        r.append(']');
+        return r.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        i7f.l(parcel, 4, this.d);
+        i7f.k(parcel, 5, this.e, i);
+        i7f.s(parcel, r);
     }
 }

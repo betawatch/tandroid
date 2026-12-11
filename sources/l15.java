@@ -6,7 +6,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class l15 extends View {
     public final k15 a;
@@ -38,7 +38,7 @@ public final class l15 extends View {
         super.onDetachedFromWindow();
         k15 k15Var = this.a;
         k15Var.d.K();
-        bn.release((View) null, k15Var.q);
+        an.release((View) null, k15Var.q);
         k15Var.q = null;
     }
 

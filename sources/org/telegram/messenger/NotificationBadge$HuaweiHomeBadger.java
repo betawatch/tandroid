@@ -4,19 +4,19 @@ import android.os.Bundle;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class NotificationBadge$HuaweiHomeBadger implements ru7 {
-    @Override // ru7
+public class NotificationBadge$HuaweiHomeBadger implements fu7 {
+    @Override // fu7
     public final void a(int i) {
         Bundle bundle = new Bundle();
         bundle.putString("package", a.b.getPackageName());
-        bundle.putString("class", tu7.d.getClassName());
+        bundle.putString("class", hu7.d.getClassName());
         bundle.putInt("badgenumber", i);
-        bm.f3(new o97(bundle, (byte) 23));
+        am.f3(new qa7(bundle, (byte) 21));
     }
 
-    @Override // ru7
+    @Override // fu7
     public final List b() {
         return Arrays.asList("com.huawei.android.launcher");
     }

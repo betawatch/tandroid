@@ -1,173 +1,121 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseIntArray;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class uz6 {
-    public long b;
-    public final yh9 c;
-    public final yof f;
-    public BasePendingResult k;
-    public BasePendingResult l;
-    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
-    public final ek6 a = new ek6("MediaQueue", null);
-    public ArrayList d = new ArrayList();
-    public final SparseIntArray e = new SparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayDeque h = new ArrayDeque(20);
-    public final eh9 i = new eh9(Looper.getMainLooper(), (byte) 3);
-    public final iz3 j = new iz3(this, 4);
+public final class uz6 implements Comparator {
+    public static final uz6 b = new uz6(0);
+    public static final uz6 c = new uz6(1);
+    public static final uz6 d = new uz6(2);
+    public static final /* synthetic */ uz6 e = new uz6(3);
+    public static final /* synthetic */ uz6 f = new uz6(12);
+    public static final /* synthetic */ uz6 h = new uz6(13);
+    public final /* synthetic */ byte a;
 
-    public uz6(yh9 yh9Var) {
-        this.c = yh9Var;
-        yh9Var.p(new xof(this, (byte) 1));
-        this.f = new yof(this);
-        this.b = d();
-        c();
+    public /* synthetic */ uz6(byte b2) {
+        this.a = b2;
     }
 
-    public static /* bridge */ /* synthetic */ void a(uz6 uz6Var) {
-        SparseIntArray sparseIntArray = uz6Var.e;
-        sparseIntArray.clear();
-        for (int i = 0; i < uz6Var.d.size(); i++) {
-            sparseIntArray.put(((Integer) uz6Var.d.get(i)).intValue(), i);
-        }
-    }
-
-    public final void b() {
-        h();
-        this.d.clear();
-        this.e.clear();
-        this.f.evictAll();
-        this.g.clear();
-        this.i.removeCallbacks(this.j);
-        this.h.clear();
-        BasePendingResult basePendingResult = this.l;
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult2 = this.k;
-        if (basePendingResult2 != null) {
-            basePendingResult2.c();
-            this.k = null;
-        }
-        f();
-        e();
-    }
-
-    public final void c() {
-        BasePendingResult basePendingResult;
-        BasePendingResult basePendingResult2;
-        o5f.e("Must be called from the main thread.");
-        if (this.b == 0 || (basePendingResult = this.l) != null) {
-            return;
-        }
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult3 = this.k;
-        if (basePendingResult3 != null) {
-            basePendingResult3.c();
-            this.k = null;
-        }
-        yh9 yh9Var = this.c;
-        yh9Var.getClass();
-        o5f.e("Must be called from the main thread.");
-        if (yh9Var.w()) {
-            vjd vjdVar = new vjd(yh9Var);
-            yh9.x(vjdVar);
-            basePendingResult2 = vjdVar;
-        } else {
-            basePendingResult2 = yh9.t();
-        }
-        this.l = basePendingResult2;
-        basePendingResult2.i(new gjf(this, (byte) 0));
-    }
-
-    public final long d() {
-        b67 e = this.c.e();
-        if (e == null) {
-            return 0L;
-        }
-        MediaInfo mediaInfo = e.a;
-        int i = mediaInfo == null ? -1 : mediaInfo.b;
-        int i2 = e.e;
-        int i3 = e.f;
-        int i4 = e.x;
-        if (i2 == 1) {
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 != 3) {
-                        return 0L;
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
+    
+        if (r5 == null) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
+    
+        if (r5 != false) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((p17) obj).d.compareToIgnoreCase(((p17) obj2).d);
+            case 1:
+                return ((p17) obj).d.compareToIgnoreCase(((p17) obj2).d);
+            case 2:
+                return ((p17) obj).d.compareToIgnoreCase(((p17) obj2).d);
+            case 3:
+                ((jhd) obj2).getClass();
+                ((jhd) obj).getClass();
+                return 0;
+            case 4:
+                return ((zn2) obj2).b() - ((zn2) obj).b();
+            case 5:
+                uq3 uq3Var = (uq3) obj;
+                uq3 uq3Var2 = (uq3) obj2;
+                int i = uq3Var.a - uq3Var2.a;
+                return i == 0 ? uq3Var.b - uq3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof gr3 ? ((gr3) runnable2).a : 1) - (runnable instanceof gr3 ? ((gr3) runnable).a : 1);
+            case 7:
+                by4 by4Var = (by4) obj;
+                by4 by4Var2 = (by4) obj2;
+                RecyclerView recyclerView = by4Var.d;
+                if ((recyclerView == null) == (by4Var2.d == null)) {
+                    boolean z = by4Var.a;
+                    if (z == by4Var2.a) {
+                        int i2 = by4Var2.b - by4Var.b;
+                        if (i2 == 0 && (i2 = by4Var.c - by4Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
                     }
-                } else if (i != 2) {
-                    return 0L;
                 }
-            }
-            if (i4 == 0) {
-                return 0L;
-            }
-        }
-        return e.b;
-    }
-
-    public final void e() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
+                break;
+            case 8:
+                return ((n8b) obj).d - ((n8b) obj2).d;
+            case 9:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
                 }
-                throw null;
-            }
-        }
-    }
-
-    public final void f() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
-        }
-    }
-
-    public final void g() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
+                return 0;
+            case 10:
+                return ((iqc) obj).b - ((iqc) obj2).b;
+            case 11:
+                jqc jqcVar = (jqc) ((View) obj).getLayoutParams();
+                jqc jqcVar2 = (jqc) ((View) obj2).getLayoutParams();
+                boolean z2 = jqcVar.a;
+                return z2 != jqcVar2.a ? z2 ? 1 : -1 : jqcVar.e - jqcVar2.e;
+            case 12:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 13:
+                hb4 hb4Var = (hb4) obj2;
+                hb4 hb4Var2 = (hb4) obj;
+                return !hb4Var2.a.equals(hb4Var.a) ? hb4Var2.a.compareTo(hb4Var.a) : Long.compare(hb4Var2.b(), hb4Var.b());
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
     }
 }

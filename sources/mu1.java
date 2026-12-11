@@ -1,51 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pa7 b;
+public final class mu1 extends nr0 {
+    public final /* synthetic */ qu1 M;
 
-    public /* synthetic */ mu1(qfa qfaVar, pa7 pa7Var) {
-        this.a = (byte) 2;
-        this.b = pa7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mu1(qu1 qu1Var, Context context, int i, ewb ewbVar) {
+        super(i, ewbVar, context);
+        this.M = qu1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        pa7 pa7Var = this.b;
-        switch (b) {
-            case 0:
-                pa7Var.q = false;
-                break;
-            case 1:
-                gbc.f(pa7Var);
-                break;
-            case 2:
-                if (pa7Var != null && (message = pa7Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                w50 w50Var = (w50) nwb.e5.remove(pa7Var);
-                if (w50Var != null) {
-                    w50Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                dv7.f(pa7Var.K1).k(dv7.C1, pa7Var);
-                break;
-        }
-    }
-
-    public /* synthetic */ mu1(pa7 pa7Var, byte b) {
-        this.a = b;
-        this.b = pa7Var;
+    @Override // nr0
+    public final int getSideMenuWidth() {
+        hw1 hw1Var = this.M.R;
+        int i = hw1.Qd;
+        return hw1Var.o7();
     }
 }

@@ -1,31 +1,36 @@
 // default package
 
+import android.graphics.Path;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class pz5 extends o8 {
-    public final /* synthetic */ ViewGroup p;
-    public final /* synthetic */ wz5 q;
+public final /* synthetic */ class pz5 implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pz5(wz5 wz5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.q = wz5Var;
-        this.p = viewGroup;
+    public /* synthetic */ pz5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.p;
-        wz5 wz5Var = this.q;
-        wz5Var.w(viewGroup);
-        Runnable runnable = wz5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            wz5Var.p = null;
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((qz5) view).b(f2, f, (Path) obj);
+                break;
+            default:
+                ((hra) view).n(f2, f);
+                break;
         }
     }
 }

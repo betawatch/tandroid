@@ -1,48 +1,26 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ei6 extends d6 {
-    public final /* synthetic */ qi6 a;
+public final class ei6 implements InputFilter {
+    public final /* synthetic */ byte a;
 
-    public ei6(qi6 qi6Var) {
-        this.a = qi6Var;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        qi6 qi6Var = this.a;
-        if (i == -1) {
-            qi6Var.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 5) {
-                qi6Var.C0(false);
-                return;
-            }
-            if (i == 6) {
-                qi6Var.B0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && qi6Var.F != null) {
-                qi6Var.D0();
-                qi6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = qi6Var.J0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            qi6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            mf4.g(e, true);
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
         }
     }
 }

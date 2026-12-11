@@ -1,197 +1,238 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class k1c extends e implements zu7 {
-    public gic a;
-    public LinearLayout b;
-    public u75 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class k1c extends mg0 {
+    public final /* synthetic */ byte i;
 
-    public final void Z(ArrayList arrayList, bic bicVar) {
-        boolean z = this.d && !TextUtils.isEmpty(this.e);
-        l1c b = l1c.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            bicVar.V();
-            String M0 = kh6.M0(2131743706, null);
-            sgc sgcVar = new sgc(9);
-            sgcVar.d = -1;
-            sgcVar.m = M0;
-            sgcVar.M(this.h);
-            arrayList.add(sgcVar);
-            bicVar.U();
-            arrayList.add(sgc.D(kh6.a0(null, null, 2131743705, b.d(this.n, true))));
-        }
-        bicVar.V();
-        if (!z) {
-            arrayList.add(sgc.v(kh6.M0(2131743704, null)));
-        }
-        boolean z2 = true;
-        int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = l1c.e(tL_timezone, false);
-            if (z) {
-                String replace = bm.L3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = bm.L3(this.e).toLowerCase();
-                if (op9.t(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = bm.x1(e, this.e, this.resourceProvider);
+    public /* synthetic */ k1c(byte b) {
+        this.i = b;
+    }
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        float f = (float) (i * 4.656612875245797E-10d);
+        byteBuffer.putInt(Float.isNaN(f) ? 0 : Float.floatToIntBits(f));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0180 A[ADDED_TO_REGION, LOOP:9: B:62:0x0180->B:63:0x0182, LOOP_START, PHI: r2
+      0x0180: PHI (r2v24 int) = (r2v23 int), (r2v25 int) binds: [B:19:0x0056, B:63:0x0182] A[DONT_GENERATE, DONT_INLINE]] */
+    @Override // w30
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(ByteBuffer byteBuffer) {
+        ByteBuffer l;
+        int i;
+        switch (this.i) {
+            case 0:
+                int position = byteBuffer.position();
+                int limit = byteBuffer.limit();
+                int i2 = limit - position;
+                int i3 = this.b.c;
+                if (i3 == 2) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(byteBuffer.getShort(position) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 3) {
+                    l = l(i2 << 2);
+                    while (position < limit) {
+                        m(((byteBuffer.get(position) & 255) - 128) << 24, l);
+                        position++;
+                    }
+                } else if (i3 == 21) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(aze.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 22) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(byteBuffer.getInt(position), l);
+                        position += 4;
+                    }
+                } else if (i3 == 268435456) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(Short.reverseBytes(byteBuffer.getShort(position)) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 1342177280) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(aze.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 1610612736) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(Integer.reverseBytes(byteBuffer.getInt(position)), l);
+                        position += 4;
+                    }
+                } else if (i3 == 1879048192) {
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) byteBuffer.getDouble(position));
+                        position += 8;
+                    }
+                } else if (i3 == 1895825408) {
+                    l = l(i2);
+                    while (position < limit) {
+                        l.putFloat(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position))));
+                        position += 4;
+                    }
+                } else if (i3 != 1912602624) {
+                    xpb.b();
+                    break;
                 } else {
-                    i++;
-                }
-            }
-            String f = l1c.f(tL_timezone);
-            sgc sgcVar2 = new sgc(10);
-            sgcVar2.d = i;
-            sgcVar2.m = e;
-            sgcVar2.o = f;
-            sgcVar2.M(TextUtils.equals(tL_timezone.id, this.n));
-            sgcVar2.g = !this.h || z;
-            arrayList.add(sgcVar2);
-            z2 = false;
-            i++;
-        }
-        bicVar.U();
-        if (z2) {
-            arrayList.add(sgc.m(this.b));
-        } else {
-            arrayList.add(sgc.D(null));
-        }
-    }
-
-    public final void a0(sgc sgcVar, View view) {
-        if (sgcVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                u75 u75Var = this.c;
-                if (u75Var != null) {
-                    u75Var.a(str);
-                }
-            }
-            ((ktb) view).setChecked(this.h);
-            this.a.h3.O(true);
-            return;
-        }
-        if (view.isEnabled()) {
-            l1c b = l1c.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = sgcVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(sgcVar.d);
-                    this.h = false;
-                    String str2 = tL_timezone.id;
-                    this.n = str2;
-                    u75 u75Var2 = this.c;
-                    if (u75Var2 != null) {
-                        u75Var2.a(str2);
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position))));
+                        position += 8;
                     }
-                    if (this.d) {
-                        this.simpleActionBar.x(true);
-                    }
-                    this.a.h3.O(true);
                 }
-            }
+                byteBuffer.position(byteBuffer.limit());
+                l.flip();
+                break;
+            default:
+                int position2 = byteBuffer.position();
+                int limit2 = byteBuffer.limit();
+                int i4 = limit2 - position2;
+                int i5 = this.b.c;
+                if (i5 != 3) {
+                    if (i5 != 4) {
+                        if (i5 != 21) {
+                            if (i5 != 22) {
+                                if (i5 != 268435456) {
+                                    if (i5 != 1342177280) {
+                                        if (i5 != 1610612736) {
+                                            if (i5 != 1879048192) {
+                                                if (i5 != 1895825408) {
+                                                    if (i5 != 1912602624) {
+                                                        xpb.b();
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            i4 /= 4;
+                                        }
+                                    }
+                                }
+                                ByteBuffer l2 = l(i4);
+                                i = this.b.c;
+                                if (i == 3) {
+                                    while (position2 < limit2) {
+                                        l2.put((byte) 0);
+                                        l2.put((byte) ((byteBuffer.get(position2) & 255) - 128));
+                                        position2++;
+                                    }
+                                } else if (i == 4) {
+                                    while (position2 < limit2) {
+                                        short h = (short) (nkc.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h & 255));
+                                        l2.put((byte) ((h >> 8) & ru7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 21) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 22) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        l2.put(byteBuffer.get(position2 + 3));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 268435456) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 2;
+                                    }
+                                } else if (i == 1342177280) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 1610612736) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 1879048192) {
+                                    while (position2 < limit2) {
+                                        short max = (short) (Math.max(-1.0d, Math.min(byteBuffer.getDouble(position2), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max & 255));
+                                        l2.put((byte) ((max >> 8) & ru7.d4));
+                                        position2 += 8;
+                                    }
+                                } else if (i == 1895825408) {
+                                    while (position2 < limit2) {
+                                        short h2 = (short) (nkc.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h2 & 255));
+                                        l2.put((byte) ((h2 >> 8) & ru7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i != 1912602624) {
+                                    xpb.b();
+                                    break;
+                                } else {
+                                    while (position2 < limit2) {
+                                        short max2 = (short) (Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position2))), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max2 & 255));
+                                        l2.put((byte) ((max2 >> 8) & ru7.d4));
+                                        position2 += 8;
+                                    }
+                                }
+                                byteBuffer.position(byteBuffer.limit());
+                                l2.flip();
+                                break;
+                            }
+                        }
+                        i4 /= 3;
+                    }
+                    i4 /= 2;
+                    ByteBuffer l22 = l(i4);
+                    i = this.b.c;
+                    if (i == 3) {
+                    }
+                    byteBuffer.position(byteBuffer.limit());
+                    l22.flip();
+                }
+                i4 <<= 1;
+                ByteBuffer l222 = l(i4);
+                i = this.b.c;
+                if (i == 3) {
+                }
+                byteBuffer.position(byteBuffer.limit());
+                l222.flip();
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(kh6.M0(2131743702, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new vv8(this, (byte) 20));
-        eua a = this.simpleActionBar.E().a(1, R.drawable.outline_header_search);
-        a.N();
-        a.E0 = new z20(this, (byte) 23);
-        a.setSearchFieldHint(kh6.M0(2131745500, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        gic gicVar = new gic(this, new u7b(this, (byte) 8), new j1c(this, (byte) 0), null);
-        this.a = gicVar;
-        gicVar.y1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, k1f.c(-1.0f, -1));
-        this.a.setOnScrollListener(new c7b(this, (byte) 6));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(bm.M(500.0f));
-        lf0 lf0Var = new lf0(context);
-        lf0Var.getImageReceiver().A1 = false;
-        dy6.d0(this.currentAccount).f2(lf0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(lf0Var, k1f.t(dv7.N1, dv7.N1, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(kh6.M0(2131743703, null));
-        lxb.X(textView, nwb.y6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, k1f.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        gic gicVar;
-        bic bicVar;
-        if (i != dv7.u3 || (gicVar = this.a) == null || (bicVar = gicVar.h3) == null) {
-            return;
+    @Override // mg0
+    public final s30 h(s30 s30Var) {
+        switch (this.i) {
+            case 0:
+                int i = s30Var.c;
+                if (nkc.N(i)) {
+                    return i != 4 ? new s30(s30Var.a, s30Var.b, 4) : s30.e;
+                }
+                throw new v30(s30Var);
+            default:
+                int i2 = s30Var.c;
+                if (nkc.N(i2)) {
+                    return i2 != 2 ? new s30(s30Var.a, s30Var.b, 2) : s30.e;
+                }
+                throw new v30(s30Var);
         }
-        bicVar.O(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final hf9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        String c = l1c.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, dv7.u3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, dv7.u3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

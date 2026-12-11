@@ -1,72 +1,169 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mb8 implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nb8 b;
+public final class mb8 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = am.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final nm i;
 
-    public /* synthetic */ mb8(nb8 nb8Var, byte b) {
-        this.a = b;
-        this.b = nb8Var;
+    public mb8(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        nm nmVar = new nm(am.M(14.0f), null);
+        this.i = nmVar;
+        nmVar.j(j2, false);
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        int i;
-        zb8 zb8Var;
-        ub8 ub8Var;
-        byte b = this.a;
-        nb8 nb8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                ub8 ub8Var2 = nb8Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) ub8Var2.N.get(num);
-                ub8Var2.L = starGift;
-                bc8 bc8Var = ub8Var2.q0;
-                al9 al9Var = ub8Var2.K;
-                if (starGift == null) {
-                    if (al9Var != null) {
-                        al9Var.i();
-                        ub8Var2.K = null;
-                    }
-                } else if (al9Var == null || !al9Var.k(starGift.id)) {
-                    i = ((e) bc8Var).currentAccount;
-                    al9 al9Var2 = new al9(i, ub8Var2.L.id, new mb8(nb8Var, (byte) 2));
-                    al9Var2.x = true;
-                    ub8Var2.K = al9Var2;
-                    al9Var2.r(false);
-                }
-                ub8Var2.e();
-                (bc8Var.J.getCurrentPosition() == 1 ? bc8Var.n : bc8Var.h).d();
-                break;
-            case 1:
-                ub8 ub8Var3 = nb8Var.e;
-                ub8Var3.h = ((Integer) obj).intValue();
-                ub8Var3.r = null;
-                ub8Var3.s = null;
-                ub8Var3.J = null;
-                ub8Var3.j(true);
-                ub8Var3.i();
-                ub8Var3.f(true);
-                tb8 tb8Var = ub8Var3.E;
-                if (tb8Var != null) {
-                    tb8Var.invalidate();
-                }
-                bc8 bc8Var2 = ub8Var3.q0;
-                ub8 ub8Var4 = bc8Var2.n;
-                if (ub8Var4 != null && (zb8Var = ub8Var4.a) != null && (ub8Var = bc8Var2.h) != null) {
-                    zb8Var.a(ub8Var.h);
-                    break;
-                }
-                break;
-            default:
-                nb8Var.e.d();
-                break;
+    public static mb8 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = jwb.r8;
+            return new mb8(jwb.x0(null, iArr[i2], false), jwb.x0(null, iArr[i2], false), jwb.x0(null, iArr[i2], false));
         }
+        bi7 bi7Var = li7.s1(i).H3;
+        return b(bi7Var != null ? bi7Var.d(i2) : null, false);
+    }
+
+    public static mb8 b(ai7 ai7Var, boolean z) {
+        if (ai7Var == null) {
+            return new mb8(0, 0, 0);
+        }
+        return new mb8(ai7Var.f(), (!z || ai7Var.o(jwb.I.o())) ? ai7Var.g() : ai7Var.f(), z ? ai7Var.f() : ai7Var.i());
+    }
+
+    public static mb8 c(int i, int i2) {
+        bi7 bi7Var = li7.s1(i).I3;
+        return b(bi7Var == null ? null : bi7Var.d(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = am.P;
+            rectF.set(this.a - am.M(3.66f), this.a - am.M(3.66f), this.a + am.M(3.66f), this.a + am.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, am.M(2.33f), am.M(2.33f), this.f);
+        }
+        canvas.restore();
+        nm nmVar = this.i;
+        if (nmVar != null) {
+            int M = am.M(14.0f) / 2;
+            nmVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            nmVar.draw(canvas);
+        }
+    }
+
+    public final void e(View view) {
+        nm nmVar = this.i;
+        if (view != null) {
+            if (nmVar != null) {
+                nmVar.l(view);
+            }
+            view.addOnAttachStateChangeListener(new hd(this, (byte) 13));
+        } else if (nmVar != null) {
+            nmVar.b();
+            nmVar.l(null);
+        }
+    }
+
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
+        }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public mb8(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

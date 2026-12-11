@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class v90 extends h23 {
+public final class v90 extends f23 {
     public final String a;
     public final String b;
     public final String c;
@@ -55,10 +55,10 @@ public final class v90 extends h23 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof h23)) {
+        if (!(obj instanceof f23)) {
             return false;
         }
-        v90 v90Var = (v90) ((h23) obj);
+        v90 v90Var = (v90) ((f23) obj);
         if (!this.a.equals(v90Var.a) || !this.b.equals(v90Var.b)) {
             return false;
         }
@@ -167,6 +167,6 @@ public final class v90 extends h23 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return op9.l(sb, this.l, "}");
+        return gp9.l(sb, this.l, "}");
     }
 }

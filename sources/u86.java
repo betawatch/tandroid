@@ -1,14 +1,15 @@
 // default package
 
 import android.app.Activity;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class u86 {
-    public final Activity a;
-
-    public u86(Activity activity) {
-        o5f.i(activity, "Activity must not be null");
-        this.a = activity;
+public final class u86 extends b54 {
+    @Override // b54, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = nj9.b;
+        lj9.b(activity);
     }
 }

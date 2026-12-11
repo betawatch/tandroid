@@ -1,13 +1,21 @@
 // default package
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ov7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+public abstract class ov7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
+    }
+
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
+
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
+    }
 }

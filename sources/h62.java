@@ -1,66 +1,50 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class h62 extends yf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l62 b;
+public final class h62 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ i62 b;
 
-    public /* synthetic */ h62(l62 l62Var, byte b) {
-        this.a = b;
-        this.b = l62Var;
+    public h62(i62 i62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = i62Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // yf9
-    public final void a(RecyclerView recyclerView, int i) {
-        re9 re9Var;
-        byte b = this.a;
-        l62 l62Var = this.b;
-        switch (b) {
-            case 0:
-                cv cvVar = l62Var.g0;
-                f32 f32Var = l62Var.d;
-                boolean z = i != 0;
-                l62Var.c0 = z;
-                if (!z && l62Var.a0 != null) {
-                    l62Var.a0 = null;
-                }
-                if (i == 0) {
-                    int q0 = f32Var.q0();
-                    int i2 = f32Var.s;
-                    if (((f32Var.f3.b[0] - i2) - q0) + i2 < f32Var.N0() && (re9Var = (re9) cvVar.L(0)) != null) {
-                        View view = re9Var.a;
-                        if (view.getTop() > 0) {
-                            cvVar.A0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (i == 1 && l62Var.u0 && l62Var.v0) {
-                    f32 f32Var2 = l62Var.d;
-                    f32Var2.j(f32Var2.getCurrentFocus());
-                    break;
-                }
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    @Override // yf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                l62 l62Var = this.b;
-                l62Var.w0();
-                if (l62Var.a0 != null) {
-                    l62Var.b0 += i2;
-                }
-                l62Var.d.q1(l62Var, i2);
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        i62 i62Var = this.b;
+        if (i62Var.S && y35.f().a) {
+            i62Var.d.e.g();
         }
     }
 }

@@ -1,204 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class pb7 extends View implements fwb {
-    public final ArrayList a;
-    public float b;
-    public final iwb c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public Drawable h;
-    public float n;
-    public float r;
-    public final RectF s;
-    public glc w;
+public final /* synthetic */ class pb7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dc7 b;
+    public final /* synthetic */ EditText c;
 
-    public pb7(Context context, iwb iwbVar) {
-        super(context);
-        this.a = new ArrayList();
-        this.d = new Paint(1);
-        this.n = bm.M(14.0f);
-        this.r = bm.M(0.0f);
-        this.s = new RectF();
-        this.c = iwbVar;
-        b();
+    public /* synthetic */ pb7(dc7 dc7Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = dc7Var;
+        this.c = editText;
     }
 
-    public final void a(int i, String str) {
-        this.a.add(new ob7(i, str));
-    }
-
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.Ee));
-    }
-
-    public final void b() {
-        int[] iArr;
-        boolean o = nwb.I.o();
-        Paint paint = this.d;
-        if (o) {
-            this.e = -1862270977;
-            this.f = -1325400065;
-            paint.setColor(285212671);
-            return;
-        }
-        int i = nwb.Ee;
-        iwb iwbVar = this.c;
-        int w0 = nwb.w0(i, iwbVar);
-        if ((iwbVar instanceof iw1) && (((iw1) iwbVar).m() instanceof kn7) && (iArr = ((kn7) ((iw1) iwbVar).m()).a) != null) {
-            w0 = bm.x0(bm.x0(iArr[0], iArr[1]), bm.x0(iArr[2], iArr[3]));
-        }
-        this.e = nwb.b(-1606201797, w0);
-        this.f = nwb.b(-448573893, w0);
-        paint.setColor(nwb.b(814980216, w0));
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float f = this.b;
-            double d = f;
-            int floor = (int) Math.floor(d);
-            boolean z = floor >= 0 && floor < arrayList.size();
-            int ceil = (int) Math.ceil(d);
-            boolean z2 = ceil >= 0 && ceil < arrayList.size();
-            RectF rectF = this.s;
-            if (z) {
-                if (z2) {
-                    bm.Y1(f - floor, ((ob7) arrayList.get(floor)).c, ((ob7) arrayList.get(ceil)).c, rectF);
-                } else {
-                    rectF.set(((ob7) arrayList.get(floor)).c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        dc7 dc7Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = 1;
+                if (!dc7Var.t0) {
+                    try {
+                        Window window = dc7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        dc7Var.t0 = true;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                    }
                 }
-            } else if (z2) {
-                rectF.set(((ob7) arrayList.get(ceil)).c);
-            }
-            Drawable drawable = this.h;
-            if (drawable != null) {
-                drawable.draw(canvas);
-            }
-            if (z || z2) {
-                canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), this.d);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                ob7 ob7Var = (ob7) arrayList.get(i);
-                ob7Var.b.c(ob7Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, vo2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b;
-        glc glcVar;
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    b = -1;
-                    break;
-                }
-                if (((ob7) arrayList.get(i)).d.contains(x, y)) {
-                    b = ((ob7) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            }
-            if (motionEvent.getAction() == 0) {
-                if (b != -1) {
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 && b != -1 && (glcVar = this.w) != null) {
-                glcVar.a(Integer.valueOf(b));
-            }
-        }
-        return false;
-    }
-
-    public int getColor() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        super.onMeasure(i, i2);
-        this.n = bm.M(14.0f);
-        float f = 0.0f;
-        this.r = bm.M(0.0f);
-        int i3 = 0;
-        while (true) {
-            arrayList = this.a;
-            if (i3 >= arrayList.size()) {
+                am.g3(new pb7(dc7Var, editText, b2), 100L);
                 break;
-            }
-            if (i3 > 0) {
-                f += this.r;
-            }
-            f += ((ob7) arrayList.get(i3)).b.j() + this.n + this.n;
-            i3++;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        float M = (measuredHeight - bm.M(26.0f)) / 2.0f;
-        float M2 = (bm.M(26.0f) + measuredHeight) / 2.0f;
-        float f2 = measuredWidth;
-        float f3 = (f2 - f) / 2.0f;
-        float f4 = f3;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            float j = ((ob7) arrayList.get(i4)).b.j() + this.n + this.n;
-            ((ob7) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
-            ((ob7) arrayList.get(i4)).d.set(((ob7) arrayList.get(i4)).c);
-            ((ob7) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
-            f4 += j + this.r;
-        }
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            Rect rect = bm.Q;
-            drawable.getPadding(rect);
-            int i5 = measuredHeight / 2;
-            this.h.setBounds((((int) f3) - bm.M(3.0f)) - rect.left, (i5 - bm.M(16.0f)) - rect.top, bm.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, bm.M(16.0f) + i5 + rect.bottom);
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        this.h = drawable;
-    }
-
-    public void setOnTabClick(glc glcVar) {
-        this.w = glcVar;
-    }
-
-    public void setSelectedTab(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        try {
-            b();
-            invalidate();
-        } catch (Exception e) {
-            mf4.g(e, true);
+            default:
+                am.H3(editText);
+                if (dc7Var.W != null) {
+                    dc7Var.b(dc7Var.r0);
+                    dc7Var.X.setScaleX(dc7Var.W.getScaleX());
+                    dc7Var.X.setScaleY(dc7Var.W.getScaleY());
+                    break;
+                }
+                break;
         }
     }
 }

@@ -13,9 +13,9 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class tg5 extends m28 {
+public final class tg5 extends b28 {
     public final /* synthetic */ byte c;
     public final /* synthetic */ Object d;
 
@@ -24,28 +24,28 @@ public final class tg5 extends m28 {
         this.d = obj;
     }
 
-    @Override // m28
-    public final void a(wqc wqcVar, Object obj) {
+    @Override // b28
+    public final void a(mqc mqcVar, Object obj) {
         switch (this.c) {
             case 0:
-                wqcVar.removeView((View) obj);
+                mqcVar.removeView((View) obj);
                 break;
             case 1:
-                wqcVar.removeView((View) obj);
+                mqcVar.removeView((View) obj);
                 break;
             case 2:
-                wqcVar.removeView((View) obj);
+                mqcVar.removeView((View) obj);
                 break;
             case 3:
-                wqcVar.removeView((View) obj);
+                mqcVar.removeView((View) obj);
                 break;
             default:
-                wqcVar.removeView((View) obj);
+                mqcVar.removeView((View) obj);
                 break;
         }
     }
 
-    @Override // m28
+    @Override // b28
     public final int b() {
         byte b = this.c;
         Object obj = this.d;
@@ -53,17 +53,17 @@ public final class tg5 extends m28 {
             case 0:
                 return ((ud5) obj).k1.length;
             case 1:
-                return ((mx5) obj).G.length;
+                return ((kx5) obj).G.length;
             case 2:
-                return ((ys8) obj).j1.size();
+                return ((os8) obj).j1.size();
             case 3:
-                return ((bw8) obj).f.length;
+                return ((sv8) obj).f.length;
             default:
-                return ((dzb) obj).b != 0 ? 1 : 2;
+                return ((zyb) obj).b != 0 ? 1 : 2;
         }
     }
 
-    @Override // m28
+    @Override // b28
     public final int c(Object obj) {
         switch (this.c) {
             case 4:
@@ -75,9 +75,9 @@ public final class tg5 extends m28 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v34, types: [android.view.View, android.view.ViewGroup, android.widget.FrameLayout] */
-    /* JADX WARN: Type inference failed for: r23v0, types: [android.view.View, android.view.ViewGroup, wqc] */
-    @Override // m28
-    public final Object e(wqc wqcVar, int i) {
+    /* JADX WARN: Type inference failed for: r23v0, types: [android.view.View, android.view.ViewGroup, mqc] */
+    @Override // b28
+    public final Object e(mqc mqcVar, int i) {
         ImageView imageView;
         byte b = this.c;
         byte b2 = 10;
@@ -87,159 +87,159 @@ public final class tg5 extends m28 {
         Object obj = this.d;
         switch (b) {
             case 0:
-                pk4 pk4Var = new pk4(this, ((ud5) obj).getContext(), i, b3);
-                pk4Var.setOnClickListener(new w0(this, i, b2));
-                pk4Var.setFocusable(true);
-                pk4Var.setTag(Integer.valueOf(i));
-                pk4Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-                pk4Var.setScaleType(ImageView.ScaleType.FIT_XY);
-                pk4Var.setLayoutParams(new ViewGroup.LayoutParams(bm.M(200.0f), -1));
+                ok4 ok4Var = new ok4(this, ((ud5) obj).getContext(), i, b3);
+                ok4Var.setOnClickListener(new w0(this, i, b2));
+                ok4Var.setFocusable(true);
+                ok4Var.setTag(Integer.valueOf(i));
+                ok4Var.setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+                ok4Var.setScaleType(ImageView.ScaleType.FIT_XY);
+                ok4Var.setLayoutParams(new ViewGroup.LayoutParams(am.M(200.0f), -1));
                 if (i == 0) {
-                    pk4Var.setContentDescription(kh6.M0(2131742837, null));
+                    ok4Var.setContentDescription(jh6.M0(2131742823, null));
                 } else if (i == 1) {
-                    pk4Var.setContentDescription(kh6.M0(2131742835, null));
+                    ok4Var.setContentDescription(jh6.M0(2131742821, null));
                 } else {
-                    pk4Var.setContentDescription(kh6.M0(2131742836, null));
+                    ok4Var.setContentDescription(jh6.M0(2131742822, null));
                 }
-                tob h = uob.h(bm.y2(null, i == 0 ? R.raw.record_audio : i == 1 ? R.raw.record_video_p : R.raw.record_video_l));
+                pob h = qob.h(am.y2(null, i == 0 ? R.raw.record_audio : i == 1 ? R.raw.record_video_p : R.raw.record_video_l));
                 h.s = false;
-                pk4Var.setImageDrawable(h);
-                if (pk4Var.getParent() != null) {
-                    ((ViewGroup) pk4Var.getParent()).removeView(pk4Var);
+                ok4Var.setImageDrawable(h);
+                if (ok4Var.getParent() != null) {
+                    ((ViewGroup) ok4Var.getParent()).removeView(ok4Var);
                 }
-                wqcVar.addView(pk4Var, 0);
-                return pk4Var;
+                mqcVar.addView(ok4Var, 0);
+                return ok4Var;
             case 1:
-                TextView textView = new TextView(wqcVar.getContext());
-                mx5 mx5Var = (mx5) obj;
-                textView.setTag(mx5Var.a);
-                TextView textView2 = new TextView(wqcVar.getContext());
-                textView2.setTag(mx5Var.b);
-                pu puVar = new pu(wqcVar.getContext(), textView, textView2);
-                int i3 = nwb.G6;
-                bh4.w(textView, i3, null, 1, 26.0f);
+                TextView textView = new TextView(mqcVar.getContext());
+                kx5 kx5Var = (kx5) obj;
+                textView.setTag(kx5Var.a);
+                TextView textView2 = new TextView(mqcVar.getContext());
+                textView2.setTag(kx5Var.b);
+                f6a f6aVar = new f6a(mqcVar.getContext(), textView, textView2);
+                int i3 = jwb.G6;
+                ah4.w(textView, i3, null, 1, 26.0f);
                 textView.setGravity(17);
-                puVar.addView(textView, k1f.d(-1, -2.0f, 51, 18.0f, 244.0f, 18.0f, 0.0f));
-                lxb.X(textView2, i3, null);
+                f6aVar.addView(textView, b1f.d(-1, -2.0f, 51, 18.0f, 244.0f, 18.0f, 0.0f));
+                hxb.X(textView2, i3, null);
                 textView2.setTextSize(1, 15.0f);
-                textView2.setLineSpacing(bm.O(2.33f), 1.0f);
+                textView2.setLineSpacing(am.O(2.33f), 1.0f);
                 textView2.setGravity(17);
-                puVar.addView(textView2, k1f.d(-1, -2.0f, 51, 16.0f, 286.0f, 16.0f, 0.0f));
-                wqcVar.addView(puVar, 0);
-                textView.setText(mx5Var.G[i]);
-                textView2.setText(bm.V2(mx5Var.H[i]));
-                return puVar;
+                f6aVar.addView(textView2, b1f.d(-1, -2.0f, 51, 16.0f, 286.0f, 16.0f, 0.0f));
+                mqcVar.addView(f6aVar, 0);
+                textView.setText(kx5Var.G[i]);
+                textView2.setText(am.V2(kx5Var.H[i]));
+                return f6aVar;
             case 2:
-                ys8 ys8Var = (ys8) obj;
-                xs8 xs8Var = new xs8(ys8Var, ys8Var.getContext(), i);
-                wqcVar.addView(xs8Var);
-                xs8Var.a = i;
-                ut8 ut8Var = (ut8) ys8Var.j1.get(i);
-                byte b4 = ut8Var.a;
-                String str = ut8Var.d;
-                String str2 = ut8Var.c;
-                TextView textView3 = xs8Var.b;
-                ic6 ic6Var = xs8Var.c;
+                os8 os8Var = (os8) obj;
+                ns8 ns8Var = new ns8(os8Var, os8Var.getContext(), i);
+                mqcVar.addView(ns8Var);
+                ns8Var.a = i;
+                kt8 kt8Var = (kt8) os8Var.j1.get(i);
+                byte b4 = kt8Var.a;
+                String str = kt8Var.d;
+                String str2 = kt8Var.c;
+                TextView textView3 = ns8Var.b;
+                hc6 hc6Var = ns8Var.c;
                 if (b4 == 0 || b4 == 14 || b4 == 28) {
                     textView3.setText("");
-                    ic6Var.setText("");
-                    xs8Var.h = true;
-                } else if (ys8Var.u1) {
-                    byte b5 = ys8Var.t1;
+                    hc6Var.setText("");
+                    ns8Var.h = true;
+                } else if (os8Var.u1) {
+                    byte b5 = os8Var.t1;
                     if (b5 == 4) {
-                        textView3.setText(kh6.M0(2131754346, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131754345, null)));
+                        textView3.setText(jh6.M0(2131754346, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131754345, null)));
                     } else if (b5 == 3) {
-                        textView3.setText(kh6.M0(2131746660, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746658, null)));
+                        textView3.setText(jh6.M0(2131746652, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746650, null)));
                     } else if (b5 == 24) {
-                        textView3.setText(kh6.M0(2131746640, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746638, null)));
+                        textView3.setText(jh6.M0(2131746632, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746630, null)));
                     } else if (b5 == 10) {
-                        textView3.setText(kh6.M0(2131746688, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746686, null)));
+                        textView3.setText(jh6.M0(2131746680, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746678, null)));
                     } else if (b5 == 2) {
-                        textView3.setText(kh6.M0(2131746680, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746678, null)));
+                        textView3.setText(jh6.M0(2131746672, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746670, null)));
                     } else if (b5 == 9) {
-                        textView3.setText(kh6.M0(2131746693, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746691, null)));
+                        textView3.setText(jh6.M0(2131746685, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746683, null)));
                     } else if (b5 == 8) {
-                        textView3.setText(kh6.M0(2131746630, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746628, null)));
+                        textView3.setText(jh6.M0(2131746622, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746620, null)));
                     } else if (b5 == 13) {
-                        textView3.setText(kh6.M0(2131746634, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746633, null)));
+                        textView3.setText(jh6.M0(2131746626, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746625, null)));
                     } else if (b5 == 38) {
-                        textView3.setText(kh6.M0(2131746677, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746676, null)));
+                        textView3.setText(jh6.M0(2131746669, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746668, null)));
                     } else if (b5 == 22) {
-                        textView3.setText(kh6.M0(2131746627, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746626, null)));
+                        textView3.setText(jh6.M0(2131746619, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746618, null)));
                     } else if (b5 == 23) {
-                        textView3.setText(kh6.M0(2131746653, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746652, null)));
+                        textView3.setText(jh6.M0(2131746645, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746644, null)));
                     } else if (b5 == 41) {
-                        textView3.setText(kh6.M0(2131746646, null));
-                        ic6Var.setText(bm.V2(kh6.M0(2131746645, null)));
+                        textView3.setText(jh6.M0(2131746638, null));
+                        hc6Var.setText(am.V2(jh6.M0(2131746637, null)));
                     } else {
                         textView3.setText(str2);
-                        ic6Var.setText(bm.V2(str));
+                        hc6Var.setText(am.V2(str));
                     }
-                    xs8Var.h = false;
+                    ns8Var.h = false;
                 } else {
                     textView3.setText(str2);
-                    ic6Var.setText(bm.V2(str));
-                    xs8Var.h = false;
+                    hc6Var.setText(am.V2(str));
+                    ns8Var.h = false;
                 }
-                ic6Var.setMaxWidth(yl5.a(ic6Var.getText(), ic6Var.getPaint()));
-                xs8Var.requestLayout();
-                boolean z = ut8Var.a == 40;
-                if (z && xs8Var.d == null) {
-                    LinearLayout linearLayout = new LinearLayout(xs8Var.getContext());
-                    xs8Var.d = linearLayout;
+                hc6Var.setMaxWidth(xl5.a(hc6Var.getText(), hc6Var.getPaint()));
+                ns8Var.requestLayout();
+                boolean z = kt8Var.a == 40;
+                if (z && ns8Var.d == null) {
+                    LinearLayout linearLayout = new LinearLayout(ns8Var.getContext());
+                    ns8Var.d = linearLayout;
                     linearLayout.setOrientation(1);
-                    Context context = xs8Var.getContext();
-                    int i4 = ys8.E1;
-                    ec ecVar = new ec(ys8Var.H0, context, true);
-                    ecVar.a(R.drawable.menu_feature_unique, kh6.M0(2131749329, null), kh6.M0(2131749330, null));
-                    xs8Var.d.addView(r2[0], k1f.o(-1, -2));
-                    ec ecVar2 = new ec(ys8Var.H0, xs8Var.getContext(), true);
-                    ecVar2.a(R.drawable.menu_feature_tradable, kh6.M0(2131749327, null), kh6.M0(2131749328, null));
-                    xs8Var.d.addView(r2[1], k1f.o(-1, -2));
-                    ec ecVar3 = new ec(ys8Var.H0, xs8Var.getContext(), true);
-                    ec[] ecVarArr = {ecVar, ecVar2, ecVar3};
-                    ecVar3.a(R.drawable.menu_wear, kh6.M0(2131749325, null), kh6.M0(2131749326, null));
-                    xs8Var.d.addView(ecVarArr[2], k1f.o(-1, -2));
-                    xs8Var.addView(xs8Var.d, k1f.k(0.0f, -4.0f, 0.0f, 0.0f, -1, -2));
+                    Context context = ns8Var.getContext();
+                    int i4 = os8.E1;
+                    dc dcVar = new dc(os8Var.H0, context, true);
+                    dcVar.a(R.drawable.menu_feature_unique, jh6.M0(2131749321, null), jh6.M0(2131749322, null));
+                    ns8Var.d.addView(r2[0], b1f.o(-1, -2));
+                    dc dcVar2 = new dc(os8Var.H0, ns8Var.getContext(), true);
+                    dcVar2.a(R.drawable.menu_feature_tradable, jh6.M0(2131749319, null), jh6.M0(2131749320, null));
+                    ns8Var.d.addView(r2[1], b1f.o(-1, -2));
+                    dc dcVar3 = new dc(os8Var.H0, ns8Var.getContext(), true);
+                    dc[] dcVarArr = {dcVar, dcVar2, dcVar3};
+                    dcVar3.a(R.drawable.menu_wear, jh6.M0(2131749317, null), jh6.M0(2131749318, null));
+                    ns8Var.d.addView(dcVarArr[2], b1f.o(-1, -2));
+                    ns8Var.addView(ns8Var.d, b1f.k(0.0f, -4.0f, 0.0f, 0.0f, -1, -2));
                 }
-                LinearLayout linearLayout2 = xs8Var.d;
+                LinearLayout linearLayout2 = ns8Var.d;
                 if (linearLayout2 != null) {
                     linearLayout2.setVisibility(z ? 0 : 8);
                 }
-                ((ViewGroup.MarginLayoutParams) ic6Var.getLayoutParams()).topMargin = bm.M(z ? 6.0f : 10.0f);
-                return xs8Var;
+                ((ViewGroup.MarginLayoutParams) hc6Var.getLayoutParams()).topMargin = am.M(z ? 6.0f : 10.0f);
+                return ns8Var;
             case 3:
-                bw8 bw8Var = (bw8) obj;
-                boolean z2 = bw8Var.E;
+                sv8 sv8Var = (sv8) obj;
+                boolean z2 = sv8Var.E;
                 if (z2 && i == 0) {
-                    ?? frameLayout = new FrameLayout(bw8Var.getContext());
-                    frameLayout.setBackground(new kn7(false, -14602694, -13935795, -14395293, -14203560));
-                    ImageView imageView2 = new ImageView(bw8Var.getContext());
+                    ?? frameLayout = new FrameLayout(sv8Var.getContext());
+                    frameLayout.setBackground(new xm7(false, -14602694, -13935795, -14395293, -14203560));
+                    ImageView imageView2 = new ImageView(sv8Var.getContext());
                     imageView2.setScaleType(ImageView.ScaleType.CENTER);
                     imageView2.setImageResource(R.drawable.screencast_big);
-                    frameLayout.addView(imageView2, k1f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
-                    TextView textView4 = new TextView(bw8Var.getContext());
-                    textView4.setText(kh6.M0(2131742808, null));
+                    frameLayout.addView(imageView2, b1f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+                    TextView textView4 = new TextView(sv8Var.getContext());
+                    textView4.setText(jh6.M0(2131742794, null));
                     textView4.setGravity(17);
-                    textView4.setLineSpacing(bm.M(2.0f), 1.0f);
+                    textView4.setLineSpacing(am.M(2.0f), 1.0f);
                     textView4.setTextColor(-1);
                     textView4.setTextSize(1, 15.0f);
-                    textView4.setTypeface(bm.o());
-                    frameLayout.addView(textView4, k1f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
+                    textView4.setTypeface(am.o());
+                    frameLayout.addView(textView4, b1f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
                     imageView = frameLayout;
                 } else {
-                    ImageView imageView3 = new ImageView(bw8Var.getContext());
+                    ImageView imageView3 = new ImageView(sv8Var.getContext());
                     imageView3.setTag(Integer.valueOf(i));
                     try {
                         File h2 = a.h();
@@ -263,17 +263,17 @@ public final class tg5 extends m28 {
                 if (imageView.getParent() != null) {
                     ((ViewGroup) imageView.getParent()).removeView(imageView);
                 }
-                wqcVar.addView(imageView, 0);
+                mqcVar.addView(imageView, 0);
                 return imageView;
             default:
-                dzb dzbVar = (dzb) obj;
-                View view = i == 0 ? dzbVar.v0 : dzbVar.o0;
-                wqcVar.addView(view);
+                zyb zybVar = (zyb) obj;
+                View view = i == 0 ? zybVar.v0 : zybVar.o0;
+                mqcVar.addView(view);
                 return view;
         }
     }
 
-    @Override // m28
+    @Override // b28
     public final boolean f(View view, Object obj) {
         switch (this.c) {
             case 0:
@@ -289,13 +289,13 @@ public final class tg5 extends m28 {
         }
     }
 
-    @Override // m28
+    @Override // b28
     public final void h(int i) {
         switch (this.c) {
             case 1:
-                mx5 mx5Var = (mx5) this.d;
-                mx5Var.e.setCurrentPage(i);
-                mx5Var.I = i;
+                kx5 kx5Var = (kx5) this.d;
+                kx5Var.e.setCurrentPage(i);
+                kx5Var.I = i;
                 break;
         }
     }

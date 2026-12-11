@@ -1,26 +1,19 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class csa extends hz2 {
-    public String a;
-    public asa b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ dsa d;
-    public int e;
+public final class csa extends c4 {
+    public static final Parcelable.Creator<csa> CREATOR = new jid((byte) 22);
+    public ArrayList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public csa(dsa dsaVar, gz2 gz2Var) {
-        super(gz2Var);
-        this.d = dsaVar;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, null, this);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.n(parcel, 1, this.a);
+        i7f.s(parcel, r);
     }
 }

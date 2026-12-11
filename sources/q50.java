@@ -3,7 +3,7 @@
 import android.media.AudioTrack;
 import android.media.AudioTrack$StreamEventCallback;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class q50 extends AudioTrack$StreamEventCallback {
     public final /* synthetic */ r50 a;
@@ -13,14 +13,14 @@ public final class q50 extends AudioTrack$StreamEventCallback {
     }
 
     public final void onDataRequest(AudioTrack audioTrack, int i) {
-        this.a.c.i.e(-1, new g10((byte) 4));
+        this.a.c.i.e(-1, new f10((byte) 4));
     }
 
     public final void onPresentationEnded(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new g10((byte) 5));
+        this.a.c.i.e(-1, new f10((byte) 5));
     }
 
     public final void onTearDown(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new g10((byte) 4));
+        this.a.c.i.e(-1, new f10((byte) 4));
     }
 }

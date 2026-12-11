@@ -1,68 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class qh3 extends efb {
-    public final /* synthetic */ yh3 S;
+public final class qh3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xh3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qh3(yh3 yh3Var) {
-        super(null, false);
-        this.S = yh3Var;
+    public /* synthetic */ qh3(xh3 xh3Var, byte b) {
+        this.a = b;
+        this.b = xh3Var;
     }
 
-    @Override // efb
-    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.O0) ? false : true;
-    }
-
-    @Override // efb
-    public final boolean d(long j) {
-        yh3 yh3Var = this.S;
-        bm3 bm3Var = yh3Var.D4;
-        if (bm3Var == null || yh3Var.O0) {
-            return false;
-        }
-        int i = yh3Var.F0;
-        if (j > 0) {
-            TLRPC.User X1 = xi7.s1(i).X1(Long.valueOf(j));
-            if (X1 == null || X1.linked_community_id == 0) {
-                return false;
-            }
-            bm3Var.showDialog(new xq2(bm3Var, X1.linked_community_id));
-            return true;
-        }
-        TLRPC.Chat M0 = xi7.s1(i).M0(Long.valueOf(-j));
-        if (M0 == null || M0.linked_community_id == 0) {
-            return false;
-        }
-        bm3Var.showDialog(new xq2(bm3Var, M0.linked_community_id));
-        return true;
-    }
-
-    @Override // efb
-    public final void e() {
-        yh3 yh3Var = this.S;
-        uh3 uh3Var = yh3Var.d0;
-        if (uh3Var == null) {
-            return;
-        }
-        uh3Var.v(yh3Var);
-    }
-
-    @Override // efb
-    public final void f(long j) {
-        yh3 yh3Var = this.S;
-        uh3 uh3Var = yh3Var.d0;
-        if (uh3Var == null) {
-            return;
-        }
-        if (yh3Var.J0 != 0) {
-            uh3Var.r();
-        } else {
-            uh3Var.k(yh3Var);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xh3 xh3Var = this.b;
+        switch (b) {
+            case 0:
+                xh3Var.V3 = 1.0f;
+                xh3Var.Y3 = null;
+                xh3Var.Z3 = null;
+                xh3Var.a4 = null;
+                xh3Var.invalidate();
+                break;
+            case 1:
+                xh3Var.W3 = 1.0f;
+                xh3Var.invalidate();
+                break;
+            default:
+                int i = (xh3Var.S2 ? 1 : 0) + (xh3Var.Q2 ? 2 : 0) + (xh3Var.R2 ? 4 : 0);
+                int i2 = xh3Var.v4;
+                if (i2 != i) {
+                    xh3Var.E(i2, i);
+                } else {
+                    xh3Var.z4 = false;
+                    xh3Var.x4 = i2;
+                }
+                xh3Var.invalidate();
+                break;
         }
     }
 }

@@ -1,51 +1,26 @@
 // default package
 
 import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class a13 {
-    public final y83 a;
-    public final j37 b;
+public final class a13 implements Callable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ b13 b;
 
-    public a13(y83 y83Var, rg4 rg4Var) {
-        this.a = y83Var;
-        this.b = new j37(rg4Var);
+    public a13(b13 b13Var, long j) {
+        this.b = b13Var;
+        this.a = j;
     }
 
-    public final String a(String str) {
-        String substring;
-        j37 j37Var = this.b;
-        synchronized (j37Var) {
-            if (Objects.equals((String) j37Var.c, str)) {
-                return (String) j37Var.d;
-            }
-            rg4 rg4Var = (rg4) j37Var.b;
-            z03 z03Var = j37.n;
-            File file = new File((File) rg4Var.d, str);
-            file.mkdirs();
-            List g = rg4.g(file.listFiles(z03Var));
-            if (g.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(g, j37.r)).getName().substring(4);
-            }
-            return substring;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        xz6.j(1, "fatal").putLong("timestamp", this.a);
+        ((cl5) this.b.k.a.a).getClass();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
         }
-    }
-
-    public final void b(String str) {
-        j37 j37Var = this.b;
-        synchronized (j37Var) {
-            if (!Objects.equals((String) j37Var.c, str)) {
-                j37.g0((rg4) j37Var.b, str, (String) j37Var.d);
-                j37Var.c = str;
-            }
-        }
+        return null;
     }
 }

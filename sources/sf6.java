@@ -1,332 +1,544 @@
 // default package
 
 import android.content.Context;
-import android.media.AudioManager;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Display;
+import android.view.TextureView;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FileOutputStream;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.MediaStreamTrack;
+import org.webrtc.RendererCommon;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class sf6 implements zu7 {
-    public static sf6 N;
-    public int E;
-    public volatile boolean F;
-    public volatile boolean G;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class sf6 extends FrameLayout implements RendererCommon.RendererEvents, nu7 {
+    public long E;
+    public k40 F;
+    public boolean G;
+    public float H;
     public boolean I;
-    public Runnable J;
-    public Runnable K;
-    public ArrayList L;
-    public ArrayList M;
-    public final TL_stories.StoryItem a;
-    public final long b;
-    public final int c;
-    public final Context d;
-    public final int e;
-    public final TLRPC.InputGroupCall f;
-    public final boolean h;
-    public boolean n;
-    public TLRPC.GroupCall s;
-    public boolean x;
-    public TLRPC.GroupCallParticipant y;
-    public boolean r = false;
-    public boolean w = false;
-    public float H = 1.0f;
+    public int a;
+    public final ml3 b;
+    public lvb c;
+    public TextureView d;
+    public yf6 e;
+    public k91 f;
+    public Bitmap h;
+    public long n;
+    public boolean r;
+    public final lf0 s;
+    public View w;
+    public Runnable x;
+    public boolean y;
 
-    public sf6(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.d = context;
-        this.e = i;
-        this.f = inputGroupCall;
-        this.a = storyItem;
-        this.b = j;
-        this.c = i2;
-        this.h = z;
-        this.n = z2;
-        mf4.b("[LivePlayer] setup to call " + inputGroupCall.id);
-        dv7.f(i).a(this, dv7.y2);
+    public sf6(Context context, int i) {
+        super(context);
+        this.a = i;
+        lf0 lf0Var = new lf0(context);
+        this.s = lf0Var;
+        lf0Var.setAlpha(0.75f);
+        addView(lf0Var, b1f.e(-1, -1, ru7.D1));
+        ml3 ml3Var = new ml3(context);
+        this.b = ml3Var;
+        ml3Var.setAlpha(0.0f);
+        ml3Var.setVisibility(8);
+        addView(ml3Var, b1f.e(-1, -1, ru7.D1));
     }
 
-    public static sf6 g(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        sf6 cy9Var;
-        if (!z || z2) {
-            cy9Var = new cy9(context, i, storyItem, j, i2, z, inputGroupCall, z2, z3);
-        } else {
-            cy9Var = new jy9(context, i, storyItem, j, i2, true, inputGroupCall, false);
-            jy9.Z.add(cy9Var);
-            AudioManager audioManager = (AudioManager) context.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
+    private void setStreamMode(boolean z) {
+        View view = this.b;
+        if (z) {
+            if (this.e == null) {
+                int indexOfChild = indexOfChild(view);
+                k91 k91Var = new k91(getContext());
+                this.f = k91Var;
+                addView(k91Var, indexOfChild, b1f.e(-1, -1, ru7.D1));
+                yf6 yf6Var = new yf6(getContext(), new dd3((Object) this, (byte) 18));
+                this.e = yf6Var;
+                addView(yf6Var, indexOfChild + 1, b1f.e(-1, -1, ru7.D1));
+                this.e.setAlpha(0.0f);
+            }
+        } else if (this.d == null) {
+            int indexOfChild2 = indexOfChild(view);
+            TextureView textureView = new TextureView(getContext());
+            this.d = textureView;
+            addView(textureView, indexOfChild2, b1f.e(-1, -1, ru7.D1));
+            lvb lvbVar = new lvb(getContext());
+            this.c = lvbVar;
+            lvbVar.setOpaque(false);
+            this.c.setEnableHardwareScaler(true);
+            this.c.setIsCamera(true);
+            this.c.setRotateTextureWithScreen(true);
+            this.c.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+            addView(this.c, indexOfChild2 + 1, b1f.e(-1, -1, ru7.D1));
+            this.c.setAlpha(1.0f);
+            if (isAttachedToWindow()) {
+                c();
+            }
         }
-        cy9Var.n();
-        return cy9Var;
+        yf6 yf6Var2 = this.e;
+        if (yf6Var2 != null) {
+            yf6Var2.setVisibility(z ? 0 : 8);
+            this.f.setVisibility(z ? 0 : 8);
+        }
+        lvb lvbVar2 = this.c;
+        if (lvbVar2 == null) {
+            lvbVar2 = null;
+        }
+        if (lvbVar2 != null) {
+            lvbVar2.setVisibility(z ? 8 : 0);
+            this.d.setVisibility(z ? 8 : 0);
+        }
+        if (this.r != z) {
+            this.r = z;
+            this.y = false;
+            f(false, false);
+            requestLayout();
+        }
     }
 
-    public final void A() {
-        this.J = null;
-        if (this.w) {
+    public final void a(rf6 rf6Var) {
+        if (rf6Var instanceof ay9) {
+            setStreamMode(true);
+            ((ay9) rf6Var).L(this.e);
+        } else if (rf6Var instanceof tx9) {
+            setStreamMode(false);
+            ((tx9) rf6Var).L(getSink());
+        }
+    }
+
+    public final void b(View view, int i, int i2) {
+        float measuredWidth = view.getMeasuredWidth();
+        float f = i;
+        float measuredHeight = view.getMeasuredHeight();
+        float f2 = i2;
+        float max = Math.max(measuredWidth / f, measuredHeight / f2);
+        view.setScaleX(max);
+        view.setScaleY(max);
+        view.setTranslationX((f - (measuredWidth * max)) / 2.0f);
+        view.setTranslationY(((f2 - (measuredHeight * max)) / 2.0f) - (this.H / 2.0f));
+    }
+
+    public final void c() {
+        lvb lvbVar = this.c;
+        if (lvbVar != null) {
+            lvbVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), this);
+            this.c.setBackgroundRenderer(this.d);
+        }
+    }
+
+    public final void d(Runnable runnable, boolean z) {
+        if (this.I == z) {
             return;
         }
-        z(a.o());
-        TL_phone.checkGroupCall checkgroupcall = new TL_phone.checkGroupCall();
-        checkgroupcall.call = this.f;
-        int i = this.E;
-        checkgroupcall.sources.add(Integer.valueOf(i));
-        ConnectionsManager.getInstance(this.e).sendRequest(checkgroupcall, new rf6(this, i, (byte) 0));
+        this.I = z;
+        ml3 ml3Var = this.b;
+        ml3Var.setVisibility(0);
+        l61 l61Var = (l61) ml3Var.d;
+        ml3Var.animate().alpha(this.I ? 1.0f : 0.0f).setInterpolator(r63.h).setDuration(320L).withEndAction(new cjc((byte) 23, this, z)).start();
+        l61Var.setVisibility((!z || runnable == null) ? 8 : 0);
+        l61Var.setOnClickListener(runnable == null ? null : new kn3(runnable, (byte) 6));
     }
 
-    public final void B() {
-        this.K = null;
-        if (this.w) {
-            return;
-        }
-        TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
-        getgroupcall.call = this.f;
-        ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new pf6(this, (byte) 1));
-    }
-
-    public final void C(boolean z) {
-        if (this.w || this.r == z) {
-            return;
-        }
-        if (this.n && z) {
-            return;
-        }
-        this.r = z;
-        dv7.f(this.e).k(dv7.H2, Long.valueOf(j()));
-    }
-
-    public final void E(boolean z) {
-        if (this.w) {
-            z = false;
-        }
-        if (this.I != z) {
-            this.I = z;
-            Runnable runnable = this.J;
-            if (!z) {
-                if (runnable != null) {
-                    bm.r(runnable);
-                    this.J = null;
-                }
-                Runnable runnable2 = this.K;
-                if (runnable2 != null) {
-                    bm.r(runnable2);
-                    this.K = null;
-                    return;
-                }
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        rf6 rf6Var;
+        pf6 pf6Var;
+        if (i == ru7.H2) {
+            long longValue = ((Long) objArr[0]).longValue();
+            k40 k40Var = this.F;
+            if (k40Var == null || (rf6Var = (rf6) k40Var.b) == null || rf6Var.j() != longValue) {
                 return;
             }
-            if (runnable != null) {
-                bm.r(runnable);
+            boolean p = ((rf6) this.F.b).p();
+            if (((rf6) this.F.b).b()) {
+                rf6 rf6Var2 = (rf6) this.F.b;
+                Objects.requireNonNull(rf6Var2);
+                pf6Var = new pf6(rf6Var2, (byte) 9);
+            } else {
+                pf6Var = null;
             }
-            qf6 qf6Var = new qf6(this, (byte) 1);
-            this.J = qf6Var;
-            bm.g3(qf6Var, 4000L);
-            Runnable runnable3 = this.K;
-            if (runnable3 != null) {
-                bm.r(runnable3);
-            }
-            qf6 qf6Var2 = new qf6(this, (byte) 2);
-            this.K = qf6Var2;
-            bm.g3(qf6Var2, o() ? 5000 : 20000);
+            d(pf6Var, p);
         }
     }
 
-    public final void F(float f) {
-        nm8 nm8Var;
-        float l = Utilities.l(f);
-        wf6 wf6Var = wf6.E;
-        if (wf6Var != null && wf6Var.b == this && (nm8Var = wf6Var.a) != null && nm8Var.f() && wf6Var.a.c != 0) {
-            wf6 wf6Var2 = wf6.E;
-            l = (wf6Var2 == null || !wf6Var2.y) ? 1.0f : 0.0f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap;
+        if (!am.n0) {
+            super.draw(canvas);
+            return;
         }
-        mf4.b("setVolume(" + l + ")");
-        if (Math.abs(l - this.H) >= 0.01f) {
-            this.H = l;
-            if (this.w) {
+        if (this.r) {
+            if (this.f != null) {
+                canvas.save();
+                canvas.translate(this.f.getX(), this.f.getY());
+                this.f.draw(canvas);
+                canvas.restore();
                 return;
             }
-            a();
+            return;
         }
+        TextureView textureView = this.d;
+        if (textureView == null || (bitmap = textureView.getBitmap()) == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.d.getX(), this.d.getY());
+        canvas.scale((this.d.getScaleX() * this.d.getWidth()) / bitmap.getWidth(), (this.d.getScaleY() * this.d.getHeight()) / bitmap.getHeight());
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
-    public final void G() {
-        TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-        int i = this.e;
-        tL_updateStory.peer = xi7.s1(i).y1(this.b);
-        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
-        tL_updateStory.story = tL_storyItemDeleted;
-        tL_storyItemDeleted.id = this.c;
-        xi7.s1(i).O1().b0(tL_updateStory);
-        h();
-    }
-
-    public abstract void a();
-
-    public boolean b() {
-        return false;
-    }
-
-    public boolean c() {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!am.n0 || !(view instanceof TextureView) || view.getVisibility() != 0) {
+            return super.drawChild(canvas, view, j);
+        }
+        TextureView textureView = (TextureView) view;
+        Bitmap bitmap = textureView.getBitmap();
+        if (bitmap == null) {
+            return true;
+        }
+        canvas.save();
+        canvas.translate(textureView.getX(), textureView.getY());
+        canvas.scale((textureView.getScaleX() * textureView.getWidth()) / bitmap.getWidth(), (textureView.getScaleY() * textureView.getHeight()) / bitmap.getHeight());
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
         return true;
     }
 
-    public abstract void d();
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00b2  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void e(long j, k40 k40Var) {
+        int i;
+        pf6 pf6Var;
+        rf6 rf6Var;
+        rf6 rf6Var2;
+        int M;
+        int width;
+        TextureView videoTextureView = getVideoTextureView();
+        if (k40Var == null) {
+            long j2 = this.E;
+            if (j2 != 0 && this.y && videoTextureView != null) {
+                File file = new File(gf4.A(4), zr8.n(j2, "live", ".jpg"));
+                Bitmap bitmap = videoTextureView.getBitmap();
+                if (bitmap != null) {
+                    Paint paint = new Paint(3);
+                    if (bitmap.getWidth() > bitmap.getHeight()) {
+                        width = am.M(100.0f);
+                        i = 4;
+                        M = (int) ((bitmap.getHeight() / bitmap.getWidth()) * am.M(100.0f));
+                    } else {
+                        i = 4;
+                        M = am.M(100.0f);
+                        width = (int) ((bitmap.getWidth() / bitmap.getHeight()) * am.M(100.0f));
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(width, M, Bitmap.Config.ARGB_8888);
+                    Canvas canvas = new Canvas(createBitmap);
+                    float width2 = width / bitmap.getWidth();
+                    canvas.scale(width2, width2);
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    Utilities.stackBlurBitmap(createBitmap, am.M(4.0f));
+                    try {
+                        createBitmap.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                    }
+                    if (this.E != j) {
+                        lf0 lf0Var = this.s;
+                        if (j == 0) {
+                            lf0Var.c();
+                        } else {
+                            String absolutePath = new File(gf4.A(i), zr8.n(j, "live", ".jpg")).getAbsolutePath();
+                            int i2 = this.a;
+                            if (j > 0) {
+                                TLRPC.User X1 = li7.s1(i2).X1(Long.valueOf(j));
+                                vs5 l = vs5.l(this.a, 1, X1);
+                                int c = X1 != null ? zc0.c(X1.id) : vo2.f(0.2f, -16777216, -1);
+                                lf0Var.getImageReceiver().Y(vs5.g(absolutePath), "500_500_nocache", l, "50_50_b2", null, null, new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{vo2.f(0.2f, c, -16777216), vo2.f(0.4f, c, -16777216)}), 0L, null, X1, 0);
+                            } else {
+                                TLRPC.Chat M0 = li7.s1(i2).M0(Long.valueOf(-j));
+                                vs5 a = vs5.a(1, M0);
+                                int c2 = M0 != null ? zc0.c(M0.id) : vo2.f(0.2f, -16777216, -1);
+                                lf0Var.getImageReceiver().Y(vs5.g(absolutePath), "500_500_nocache", a, "50_50_b2", null, null, new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{vo2.f(0.2f, c2, -16777216), vo2.f(0.4f, c2, -16777216)}), 0L, null, M0, 0);
+                            }
+                        }
+                    }
+                    this.E = j;
+                    this.F = k40Var;
+                    if (this.y && k40Var != null && !k40Var.a) {
+                        k40Var.a = true;
+                        k40Var.m();
+                    }
+                    boolean z = k40Var == null && (rf6Var2 = (rf6) k40Var.b) != null && rf6Var2.p();
+                    if (k40Var == null && (rf6Var = (rf6) k40Var.b) != null && rf6Var.b()) {
+                        rf6 rf6Var3 = (rf6) k40Var.b;
+                        Objects.requireNonNull(rf6Var3);
+                        pf6Var = new pf6(rf6Var3, (byte) 9);
+                    } else {
+                        pf6Var = null;
+                    }
+                    d(pf6Var, z);
+                }
+            }
+        }
+        i = 4;
+        if (this.E != j) {
+        }
+        this.E = j;
+        this.F = k40Var;
+        if (this.y) {
+            k40Var.a = true;
+            k40Var.m();
+        }
+        if (k40Var == null) {
+        }
+        if (k40Var == null) {
+        }
+        pf6Var = null;
+        d(pf6Var, z);
+    }
 
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.y2) {
-            long longValue = ((Long) objArr[0]).longValue();
-            TLRPC.GroupCall groupCall = (TLRPC.GroupCall) objArr[1];
-            if (this.b == longValue) {
-                p1c.a(this.s, groupCall);
-                this.s = groupCall;
-                dv7.f(this.e).k(dv7.H2, Long.valueOf(groupCall.id));
+    public final void f(boolean z, boolean z2) {
+        View textureView;
+        if ((z || !z2) && (textureView = getTextureView()) != null) {
+            if (z2) {
+                zr8.t(textureView.animate().alpha(z ? 1.0f : 0.0f), r63.h, 320L);
+            } else {
+                textureView.animate().cancel();
+                textureView.setAlpha(z ? 1.0f : 0.0f);
             }
         }
     }
 
-    public final boolean e() {
-        if (this.s == null || o()) {
-            return false;
-        }
-        return !this.s.messages_enabled;
-    }
-
-    public final void h() {
-        if (this.w) {
+    public final void g() {
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        if (!isAttachedToWindow() || measuredWidth <= 0 || measuredHeight <= 0) {
             return;
         }
-        this.w = true;
-        E(false);
-        int i = this.e;
-        dv7.f(i).n(this, dv7.y2);
-        mf4.b("[LivePlayer] destroyed");
-        if (this.x) {
-            TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
-            leavegroupcall.call = this.f;
-            leavegroupcall.source = this.E;
-            ConnectionsManager.getInstance(i).sendRequest(leavegroupcall, new pf6(this, (byte) 3));
-        }
-        t();
-        if (N == this) {
-            N = null;
-            dv7.f(i).k(dv7.H2, Long.valueOf(j()));
-        }
-    }
-
-    public final boolean i(TLRPC.InputGroupCall inputGroupCall) {
-        TLRPC.InputGroupCall inputGroupCall2 = this.f;
-        return inputGroupCall2 == inputGroupCall || inputGroupCall2.id == inputGroupCall.id;
-    }
-
-    public final long j() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null) {
-            return groupCall.id;
-        }
-        TLRPC.InputGroupCall inputGroupCall = this.f;
-        if (inputGroupCall != null) {
-            return inputGroupCall.id;
-        }
-        return 0L;
-    }
-
-    public final int k() {
-        TLRPC.GroupCall groupCall = this.s;
-        return (groupCall == null || (groupCall.flags & 16) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : groupCall.stream_dc_id;
-    }
-
-    public final TLRPC.Peer l() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return null;
-        }
-        return groupCall.default_send_as;
-    }
-
-    public final long m() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return 0L;
-        }
-        return groupCall.send_paid_messages_stars;
-    }
-
-    public void n() {
-        if (this.w) {
+        if (this.r) {
+            if (this.e != null) {
+                this.f.setTranslationY((-this.H) / 2.0f);
+                b(this.e, measuredWidth, measuredHeight);
+                return;
+            }
             return;
         }
-        int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
-        s(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": " + nextInt + ", \"ssrc-groups\": []}");
-    }
-
-    public final boolean o() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null && groupCall.creator) {
-            return true;
+        TextureView textureView = this.d;
+        if (textureView != null) {
+            lvb lvbVar = this.c;
+            if (lvbVar == null) {
+                lvbVar = null;
+            }
+            int measuredWidth2 = textureView.getMeasuredWidth();
+            int measuredHeight2 = this.d.getMeasuredHeight();
+            this.d.setPivotX(0.0f);
+            this.d.setPivotY(0.0f);
+            float f = measuredWidth;
+            float f2 = measuredWidth2;
+            float f3 = measuredHeight;
+            float f4 = measuredHeight2;
+            float max = Math.max(f / f2, f3 / f4);
+            this.d.setScaleX(max);
+            this.d.setScaleY(max);
+            this.d.setTranslationX((f - (f2 * max)) / 2.0f);
+            this.d.setTranslationY(j10.c(f4, max, f3, 2.0f) - (this.H / 2.0f));
+            b(lvbVar, measuredWidth, measuredHeight);
         }
-        long j = this.b;
-        int i = this.e;
-        return j >= 0 ? njc.h(i).e() == j : we2.w(14, xi7.s1(i).M0(Long.valueOf(-j)));
     }
 
-    public final boolean p() {
-        return !this.w && this.r;
+    public Bitmap getBitmap() {
+        TextureView videoTextureView = getVideoTextureView();
+        if (videoTextureView != null) {
+            return videoTextureView.getBitmap();
+        }
+        return null;
     }
 
-    public boolean q() {
-        return false;
+    public View getPlaceholderView() {
+        if (this.w == null) {
+            View view = new View(getContext());
+            this.w = view;
+            addView(view, b1f.g());
+        }
+        return this.w;
     }
 
-    public boolean r() {
-        return false;
+    public VideoSink getSink() {
+        setStreamMode(false);
+        lvb lvbVar = this.c;
+        if (lvbVar != null) {
+            return lvbVar;
+        }
+        return null;
     }
 
-    public final void s(int i, String str) {
-        this.E = i;
-        this.F = true;
-        TL_phone.joinGroupCall joingroupcall = new TL_phone.joinGroupCall();
-        boolean z = !this.n;
-        joingroupcall.muted = z;
-        joingroupcall.video_stopped = z;
-        joingroupcall.call = this.f;
-        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-        joingroupcall.params = tL_dataJSON;
-        tL_dataJSON.data = str;
-        TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
-        joingroupcall.join_as = tL_inputPeerUser;
-        tL_inputPeerUser.user_id = njc.h(k5.a(this.e).a).e();
-        ConnectionsManager.getInstance(this.e).sendRequest(joingroupcall, new rf6(this, i, (byte) 1));
+    public View getTextureView() {
+        if (this.r) {
+            return this.e;
+        }
+        lvb lvbVar = this.c;
+        if (lvbVar != null) {
+            return lvbVar;
+        }
+        return null;
     }
 
-    public abstract void t();
-
-    public abstract void x();
-
-    public abstract void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z);
-
-    public abstract void z(boolean z);
-
-    public void H() {
+    public TextureView getVideoTextureView() {
+        return this.r ? this.e : this.c;
     }
 
-    public void f() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c();
+        ru7.f(this.a).b(this, ru7.H2);
     }
 
-    public void u() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        f(false, false);
+        lvb lvbVar = this.c;
+        if (lvbVar != null) {
+            lvbVar.e();
+        }
+        ru7.f(this.a).n(this, ru7.H2);
     }
 
-    public void v() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    public void D(boolean z) {
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        if (!this.y) {
+            k40 k40Var = this.F;
+            if (k40Var != null && !k40Var.a) {
+                k40Var.a = true;
+                k40Var.m();
+            }
+            this.y = true;
+        }
+        f(true, true);
+        Runnable runnable = this.x;
+        if (runnable != null) {
+            runnable.run();
+            this.x = null;
+        }
     }
 
-    public void w(TLRPC.TL_error tL_error) {
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        this.s.layout(0, 0, i5, i6);
+        this.b.layout(0, 0, i5, i6);
+        View view = this.w;
+        if (view != null) {
+            view.layout(0, 0, i5, i6);
+        }
+        TextureView textureView = this.d;
+        if (textureView != null) {
+            textureView.layout(0, 0, textureView.getMeasuredWidth(), this.d.getMeasuredHeight());
+            lvb lvbVar = this.c;
+            if (lvbVar == null) {
+                lvbVar = null;
+            }
+            lvbVar.layout(0, 0, lvbVar.getMeasuredWidth(), lvbVar.getMeasuredHeight());
+        }
+        if (this.e != null) {
+            this.f.layout(0, 0, i5, i6);
+            yf6 yf6Var = this.e;
+            yf6Var.layout(0, 0, yf6Var.getMeasuredWidth(), this.e.getMeasuredHeight());
+        }
+        g();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.r || this.d == null) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        this.G = true;
+        Display defaultDisplay = ((WindowManager) getContext().getSystemService("window")).getDefaultDisplay();
+        lvb lvbVar = this.c;
+        if (lvbVar != null) {
+            lvbVar.setScreenRotation(defaultDisplay.getRotation());
+        }
+        this.G = false;
+        super.onMeasure(i, i2);
+        lvb lvbVar2 = this.c;
+        if (lvbVar2 == null) {
+            lvbVar2 = null;
+        }
+        this.d.getLayoutParams().width = lvbVar2.getMeasuredWidth();
+        this.d.getLayoutParams().height = lvbVar2.getMeasuredHeight();
+        super.onMeasure(i, i2);
+        lvb lvbVar3 = this.c;
+        if (lvbVar3 != null) {
+            lvbVar3.f();
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.G) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setAccount(int i) {
+        if (this.a == i) {
+            return;
+        }
+        if (!isAttachedToWindow()) {
+            this.a = i;
+            return;
+        }
+        ru7 f = ru7.f(this.a);
+        int i2 = ru7.H2;
+        f.n(this, i2);
+        this.a = i;
+        ru7.f(i).b(this, i2);
+    }
+
+    public void setKeyboardOffset(float f) {
+        this.H = f;
+        g();
+    }
+
+    public void setOnFirstFrameCallback(Runnable runnable) {
+        this.x = runnable;
+    }
+
+    public void setSecure(boolean z) {
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

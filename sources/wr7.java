@@ -1,31 +1,46 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wr7 implements ke9, gz7 {
-    public final /* synthetic */ zs7 a;
+public final /* synthetic */ class wr7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms7 b;
+    public final /* synthetic */ ns7 c;
 
-    public /* synthetic */ wr7(zs7 zs7Var) {
-        this.a = zs7Var;
+    public /* synthetic */ wr7(ms7 ms7Var, ns7 ns7Var, byte b) {
+        this.a = b;
+        this.b = ms7Var;
+        this.c = ns7Var;
     }
 
-    @Override // ke9
-    public final void e() {
-        this.a.e2();
-    }
-
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        yv5 I0 = bm.I0(sbdVar, false);
-        int i = I0.d;
-        zs7 zs7Var = this.a;
-        zs7Var.H = i;
-        zs7Var.Q = sbdVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        zs7Var.Z1(false);
-        view.post(new zr7(zs7Var, (byte) 2));
-        return sbd.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ns7 ns7Var = this.c;
+        ms7 ms7Var = this.b;
+        switch (b) {
+            case 0:
+                ms7Var.z0(ns7Var.g);
+                break;
+            case 1:
+                ms7Var.z0(ns7Var.h);
+                break;
+            case 2:
+                ms7Var.z0(ns7Var.d);
+                break;
+            default:
+                ms7Var.getClass();
+                if (!ns7Var.j) {
+                    ns7Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        hs7 hs7Var = ms7Var.b[i].g;
+                        if (hs7Var != null) {
+                            hs7Var.h3.O(true);
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

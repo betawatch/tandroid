@@ -1,44 +1,94 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class gc7 extends l02 {
-    public final /* synthetic */ boolean A0;
-    public final /* synthetic */ pc7 B0;
-    public final /* synthetic */ l02 z0;
+public final /* synthetic */ class gc7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nc7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gc7(pc7 pc7Var, Context context, int i, iwb iwbVar, l02 l02Var, boolean z) {
-        super(i, iwbVar, context, false);
-        this.B0 = pc7Var;
-        this.z0 = l02Var;
-        this.A0 = z;
+    public /* synthetic */ gc7(nc7 nc7Var, byte b) {
+        this.a = b;
+        this.b = nc7Var;
     }
 
-    @Override // l02
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override // l02
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override // l02
-    public final boolean f() {
-        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
-    }
-
-    @Override // l02
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override // l02
-    public final boolean j() {
-        return this.z0.j();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final nc7 nc7Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                am.f3(new Runnable() { // from class: fc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b3) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 1;
+                am.f3(new Runnable() { // from class: fc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b32) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b4 = 2;
+                am.f3(new Runnable() { // from class: fc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b32) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

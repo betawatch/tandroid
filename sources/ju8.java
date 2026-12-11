@@ -1,38 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ju8 {
+    public static final ju8 a;
+    public static final ju8 b;
+    public static final ju8 c;
+    public static final /* synthetic */ ju8[] d;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class ju8 extends ImageView {
-    public final byte a;
-    public final /* synthetic */ lu8 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ju8(lu8 lu8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = lu8Var;
-        this.a = i;
-        setBackground(nwb.f0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new lb(this, i, (byte) 5));
+    static {
+        ju8 ju8Var = new ju8("DEFAULT", 0);
+        a = ju8Var;
+        ju8 ju8Var2 = new ju8("VERY_LOW", 1);
+        b = ju8Var2;
+        ju8 ju8Var3 = new ju8("HIGHEST", 2);
+        c = ju8Var3;
+        d = new ju8[]{ju8Var, ju8Var2, ju8Var3};
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    public static ju8 valueOf(String str) {
+        return (ju8) Enum.valueOf(ju8.class, str);
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(40.0f), bm.M(40.0f));
+    public static ju8[] values() {
+        return (ju8[]) d.clone();
     }
 }

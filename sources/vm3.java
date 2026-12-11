@@ -1,118 +1,59 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class vm3 extends bic {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final ed3 f0;
+public final /* synthetic */ class vm3 implements ViewSwitcher.ViewFactory {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public vm3(hf9 hf9Var, Activity activity, int i, int i2) {
-        super(hf9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        f5a f5aVar = (f5a) this;
-        this.f0 = new ed3(f5aVar, (byte) 14);
-        this.w = new ka2(f5aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public /* synthetic */ vm3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void W(boolean z) {
-        this.Z = true;
-        int i = this.d0 + 1;
-        this.d0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = true;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
+    @Override // android.widget.ViewSwitcher.ViewFactory
+    public final View makeView() {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView((Context) obj);
+                hxb.X(textView, jwb.g9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(am.M(2.0f), 1.0f);
+                return textView;
+            case 1:
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(am.M(16.0f), am.M(12.0f), am.M(16.0f), am.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                hxb.X(textView2, jwb.G6, null);
+                hxb.D(textView2, jwb.H6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity((jh6.a0 ? 5 : 3) | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                hxb.X(textView3, jwb.D6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(am.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return new kk8(photoViewer.F, photoViewer.U1, photoViewer.R, new sh8(photoViewer, (byte) 0), new fn6(photoViewer, b2));
         }
-        tL_messages_searchGlobal.q = this.e0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
-        if (z) {
-            ArrayList arrayList = this.S;
-            if (!arrayList.isEmpty()) {
-                pa7 pa7Var = (pa7) k10.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = pa7Var.f1();
-                if (pa7Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = xi7.s1(i3).m1(pa7Var.k.peer_id);
-                }
-                bm.g3(new zt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-                if (z) {
-                    this.a0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 20;
-                    tL_contacts_search.broadcasts = true;
-                    tL_contacts_search.q = this.e0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new tc((byte) 0), new pg2(this, tL_contacts_search, (byte) 12));
-                    return;
-                }
-                return;
-            }
-        }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        bm.g3(new zt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-        if (z) {
-        }
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = xi7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = xi7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && we2.V(M0) && we2.t0(M0) && !we2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
-                }
-            }
-        }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

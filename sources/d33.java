@@ -1,11 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class d33 extends Exception {
-    public static final /* synthetic */ int a = 0;
-
-    public d33(CharSequence charSequence, String str) {
-        super(charSequence != null ? charSequence.toString() : null);
+public final class d33 extends b33 {
+    public d33(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
     }
 }

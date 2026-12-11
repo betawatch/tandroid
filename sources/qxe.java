@@ -1,38 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qxe extends yfe {
-    private static final qxe zzb;
+public enum qxe {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    static {
-        qxe qxeVar = new qxe();
-        zzb = qxeVar;
-        yfe.k(qxe.class, qxeVar);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    qxe(int i) {
+        this.a = i;
     }
 
-    public static qxe n() {
-        return zzb;
-    }
-
-    @Override // yfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new qoe(zzb, "\u0004\u0000", null);
-        }
-        if (i2 == 3) {
-            return new qxe();
-        }
-        if (i2 == 4) {
-            return new a3e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

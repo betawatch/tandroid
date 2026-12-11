@@ -1,26 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class v4e extends c4 {
-    public static final Parcelable.Creator<v4e> CREATOR = new n3e((byte) 3);
-    public final int a;
-    public final nmd b;
+public final class v4e extends c5e {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ c5e e;
 
-    public v4e(int i, nmd nmdVar) {
-        this.a = i;
-        this.b = nmdVar;
+    public v4e(c5e c5eVar, int i, int i2) {
+        this.e = c5eVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.k(parcel, 3, this.b, i);
-        r7f.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        eff.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // p4e
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override // p4e
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override // p4e
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override // c5e, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final c5e subList(int i, int i2) {
+        eff.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

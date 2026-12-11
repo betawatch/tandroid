@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class ml0 {
-    public final int a;
-    public int b;
-    public int c;
+import android.graphics.Bitmap;
 
-    public ml0(int i) {
-        this.a = i;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface ml0 {
+    int a(Bitmap bitmap);
+
+    void b();
+
+    void c();
 }

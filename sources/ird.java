@@ -1,8 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
 public abstract class ird {
-    public static final sv2 a = new sv2("NONE", (byte) 3);
-    public static final sv2 b = new sv2("PENDING", (byte) 3);
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
+
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new fta((byte) 25), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
+    }
 }

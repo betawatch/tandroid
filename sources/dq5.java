@@ -1,21 +1,27 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dq5 extends ActionBarLayout {
-    public final /* synthetic */ m0 z1;
+public final class dq5 {
+    public static final dq5 a;
+    public static final dq5 b;
+    public static final /* synthetic */ dq5[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dq5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
+    static {
+        dq5 dq5Var = new dq5("BACK", 0);
+        a = dq5Var;
+        dq5 dq5Var2 = new dq5("MENU", 1);
+        b = dq5Var2;
+        c = new dq5[]{dq5Var, dq5Var2};
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, jq5
-    public final vy0 getBottomSheet() {
-        return ((vy0[]) this.z1.b)[0];
+    public static dq5 valueOf(String str) {
+        return (dq5) Enum.valueOf(dq5.class, str);
+    }
+
+    public static dq5[] values() {
+        return (dq5[]) c.clone();
     }
 }

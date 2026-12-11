@@ -1,147 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import java.util.HashSet;
-import java.util.Locale;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cke implements OnSuccessListener, vid, OnCompleteListener {
-    public Object a;
+public final class cke {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public /* synthetic */ cke(Object obj) {
-        this.a = obj;
-    }
-
-    @Override // vid
-    public final void f(Bitmap bitmap) {
-        ek6 ek6Var = fuf.v;
-        Bitmap bitmap2 = null;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            float f = width;
-            int height = bitmap.getHeight();
-            int d = (int) j07.d(f, 9.0f, 16.0f, 0.5f);
-            float f2 = (d - height) / 2.0f;
-            RectF rectF = new RectF(0.0f, f2, f, height + f2);
-            Bitmap.Config config = bitmap.getConfig();
-            if (config == null) {
-                config = Bitmap.Config.ARGB_8888;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public cke(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length <= 0) {
+                throw new IllegalArgumentException("x (0) must be > 0");
             }
-            Bitmap createBitmap = Bitmap.createBitmap(width, d, config);
-            new Canvas(createBitmap).drawBitmap(bitmap, (Rect) null, rectF, (Paint) null);
-            bitmap2 = createBitmap;
-        }
-        ((fuf) this.a).e(0, bitmap2);
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        xe1.h((xe1) ((pjd) this.a).c, "launchApplication", task);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ejf ejfVar;
-        gff b;
-        te1 te1Var = (te1) this.a;
-        Bundle bundle = (Bundle) obj;
-        if (bke.j) {
-            Context context = te1Var.a;
-            ae4 ae4Var = te1Var.f;
-            bke bkeVar = new bke(context, ae4Var, te1Var.c, te1Var.j, te1Var.g);
-            int i = bundle.containsKey("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE") ? bundle.getInt("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", 0) : (bundle.containsKey("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED") && bundle.getBoolean("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", false)) ? 1 : 0;
-            boolean z = bundle.getBoolean("com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED", false);
-            if (i == 0) {
-                if (!z) {
+            switch (gle.a[roundingMode.ordinal()]) {
+                case 1:
+                    if (((length - 1) & length) != 0) {
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    }
+                case 2:
+                case 3:
+                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i2 = 1 << (3 - numberOfTrailingZeros);
+                    this.e = i2;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr = new boolean[i2];
+                    for (i = 0; i < this.f; i++) {
+                        int i3 = this.d;
+                        RoundingMode roundingMode2 = RoundingMode.CEILING;
+                        zArr[zff.a(i << 3, i3)] = true;
+                    }
+                    this.h = z;
                     return;
-                }
-                i = 0;
-                z = true;
-            }
-            String packageName = context.getPackageName();
-            Locale locale = Locale.ROOT;
-            String o = bh4.o(packageName, ".client_cast_analytics_data");
-            bkeVar.h = bundle.getLong("com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE") == 0 ? (byte) 1 : (byte) 2;
-            udc.b(context);
-            bkeVar.g = udc.a().c(z61.e).a("CAST_SENDER_SDK", new z54("proto"), kjf.f);
-            if (bundle.containsKey("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE")) {
-                bkeVar.e = Long.valueOf(bundle.getLong("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE"));
-            }
-            SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(o, 0);
-            if (i != 0) {
-                isb b2 = jsb.b();
-                b2.a = new sm9(ae4Var, new String[]{"com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", "com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON"});
-                b2.c = new ib4[]{isd.c};
-                b2.b = false;
-                b2.d = (char) 8426;
-                ae4Var.e(0, b2.a()).addOnSuccessListener(new duf(bkeVar, packageName, i, sharedPreferences));
-            }
-            if (z) {
-                o5f.h(sharedPreferences);
-                ek6 ek6Var = ejf.i;
-                synchronized (ejf.class) {
-                    ejfVar = ejf.k;
-                    if (ejfVar == null) {
-                        ejfVar = new ejf(sharedPreferences, bkeVar, packageName);
-                        ejf.k = ejfVar;
+                case 4:
+                case 5:
+                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i22 = 1 << (3 - numberOfTrailingZeros2);
+                    this.e = i22;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr2 = new boolean[i22];
+                    while (i < this.f) {
                     }
-                }
-                String str = ejfVar.c;
-                SharedPreferences sharedPreferences2 = ejfVar.b;
-                HashSet hashSet = ejfVar.f;
-                String string = sharedPreferences2.getString("feature_usage_sdk_version", null);
-                String string2 = sharedPreferences2.getString("feature_usage_package_name", null);
-                hashSet.clear();
-                HashSet hashSet2 = ejfVar.g;
-                hashSet2.clear();
-                ejfVar.h = 0L;
-                String str2 = ejf.j;
-                if (str2.equals(string) && str.equals(string2)) {
-                    ejfVar.h = sharedPreferences2.getLong("feature_usage_last_report_time", 0L);
-                    long currentTimeMillis = System.currentTimeMillis();
-                    HashSet hashSet3 = new HashSet();
-                    for (String str3 : sharedPreferences2.getAll().keySet()) {
-                        if (str3.startsWith("feature_usage_timestamp_")) {
-                            long j = sharedPreferences2.getLong(str3, 0L);
-                            if (j != 0 && currentTimeMillis - j > 1209600000) {
-                                hashSet3.add(str3);
-                            } else if (str3.startsWith("feature_usage_timestamp_reported_feature_")) {
-                                gff b3 = ejf.b(str3.substring(41));
-                                if (b3 != null) {
-                                    hashSet2.add(b3);
-                                    hashSet.add(b3);
-                                }
-                            } else if (str3.startsWith("feature_usage_timestamp_detected_feature_") && (b = ejf.b(str3.substring(41))) != null) {
-                                hashSet.add(b);
-                            }
-                        }
+                    this.h = z;
+                    return;
+                case 6:
+                case 7:
+                case 8:
+                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i222 = 1 << (3 - numberOfTrailingZeros22);
+                    this.e = i222;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr22 = new boolean[i222];
+                    while (i < this.f) {
                     }
-                    ejfVar.c(hashSet3);
-                    ejfVar.e.post(ejfVar.d);
-                } else {
-                    HashSet hashSet4 = new HashSet();
-                    for (String str4 : sharedPreferences2.getAll().keySet()) {
-                        if (str4.startsWith("feature_usage_timestamp_")) {
-                            hashSet4.add(str4);
-                        }
-                    }
-                    hashSet4.add("feature_usage_last_report_time");
-                    ejfVar.c(hashSet4);
-                    sharedPreferences2.edit().putString("feature_usage_sdk_version", str2).putString("feature_usage_package_name", str).apply();
-                }
-                ejf.a(gff.h);
+                    this.h = z;
+                    return;
+                default:
+                    throw new AssertionError();
             }
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(gp9.k(cArr.length, "Illegal alphabet length "), e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof cke)) {
+            return false;
+        }
+        cke ckeVar = (cke) obj;
+        return this.h == ckeVar.h && Arrays.equals(this.b, ckeVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public cke(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                ih6.i(ief.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                ih6.i(ief.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
         }
     }
 }

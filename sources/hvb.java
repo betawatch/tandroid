@@ -1,216 +1,56 @@
 // default package
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class hvb extends c4 {
-    public static final Parcelable.Creator<hvb> CREATOR = new n3e((byte) 6);
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
-    public int s;
-    public int w;
-    public String x;
-    public JSONObject y;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class hvb extends TextView {
+    public boolean a;
+    public final fn b;
+    public final bk2 c;
 
-    public hvb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 == null) {
-            this.y = null;
-            return;
+    public hvb(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new fn(320L, this, r63.h);
+        this.c = new bk2(-1);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, am.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        try {
-            this.y = new JSONObject(this.x);
-        } catch (JSONException unused) {
-            this.y = null;
-            this.x = null;
+        if (d > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = width - ((int) ((1.0f - d) * am.M(6.0f)));
+            bk2 bk2Var = this.c;
+            bk2Var.setAlpha((int) (d * 255.0f));
+            bk2Var.setBounds(M - (bk2Var.getIntrinsicWidth() / 2), height - (bk2Var.getIntrinsicWidth() / 2), (bk2Var.getIntrinsicWidth() / 2) + M, (bk2Var.getIntrinsicHeight() / 2) + height);
+            bk2Var.draw(canvas2);
+            invalidate();
         }
     }
 
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return 0;
-    }
-
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 == 0) {
-                jSONObject.put("edgeType", "NONE");
-            } else if (i3 == 1) {
-                jSONObject.put("edgeType", "OUTLINE");
-            } else if (i3 == 2) {
-                jSONObject.put("edgeType", "DROP_SHADOW");
-            } else if (i3 == 3) {
-                jSONObject.put("edgeType", "RAISED");
-            } else if (i3 == 4) {
-                jSONObject.put("edgeType", "DEPRESSED");
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 == 0) {
-                jSONObject.put("windowType", "NONE");
-            } else if (i5 == 1) {
-                jSONObject.put("windowType", "NORMAL");
-            } else if (i5 == 2) {
-                jSONObject.put("windowType", "ROUNDED_CORNERS");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 == 0) {
-                jSONObject.put("fontStyle", "NORMAL");
-            } else if (i7 == 1) {
-                jSONObject.put("fontStyle", "BOLD");
-            } else if (i7 == 2) {
-                jSONObject.put("fontStyle", "ITALIC");
-            } else if (i7 == 3) {
-                jSONObject.put("fontStyle", "BOLD_ITALIC");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hvb)) {
-            return false;
-        }
-        hvb hvbVar = (hvb) obj;
-        JSONObject jSONObject = this.y;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = hvbVar.y;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || q26.a(jSONObject, jSONObject2)) && this.a == hvbVar.a && this.b == hvbVar.b && this.c == hvbVar.c && this.d == hvbVar.d && this.e == hvbVar.e && this.f == hvbVar.f && this.h == hvbVar.h && this.n == hvbVar.n && bf1.d(this.r, hvbVar.r) && this.s == hvbVar.s && this.w == hvbVar.w;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.y;
-        this.x = jSONObject == null ? null : jSONObject.toString();
-        int r = r7f.r(parcel, 20293);
-        float f = this.a;
-        r7f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        r7f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        r7f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        r7f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        r7f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        r7f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        r7f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        r7f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        r7f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        r7f.l(parcel, 13, this.x);
-        r7f.s(parcel, r);
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

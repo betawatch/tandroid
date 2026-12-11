@@ -1,46 +1,19 @@
 // default package
 
-import java.io.File;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lg4 extends s46 implements dv4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class lg4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final kga a;
+    public final dv4 b;
+    public final bv4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lg4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
-    }
-
-    @Override // dv4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                Object obj = mg4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    mg4.d.remove(file.getAbsolutePath());
-                }
-                return whc.a;
-            case 1:
-                ((xj5) this.c).dispose();
-                return whc.a;
-            case 2:
-                File file2 = (File) ((zr8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
-            default:
-                return rqd.c((kqc) this.c);
-        }
+    public lg4(kga kgaVar, dv4 dv4Var, bv4 bv4Var) {
+        this.a = kgaVar;
+        this.b = dv4Var;
+        this.c = bv4Var;
     }
 }

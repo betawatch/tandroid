@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class h94 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final vsa d;
+    public boolean a;
+    public en8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public h94(int i, int i2, int i3, vsa vsaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = vsaVar;
+    public h94(en8 en8Var) {
+        this.b = en8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

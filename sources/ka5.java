@@ -1,55 +1,56 @@
 // default package
 
-import android.util.Base64;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class ka5 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final boolean f;
+    public final long a;
+    public final List b;
+    public final long c;
 
     public ka5(JSONObject jSONObject) {
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
-            jh6.j("Expected a friendly destination address");
-            throw null;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
+            throw new JSONException("Invalid transaction");
         }
-        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-        Object obj = jSONObject.get("amount");
-        if (obj instanceof String) {
-            String str = (String) obj;
-            if (str.matches("[0-9]+")) {
-                long parseLong = Long.parseLong(str);
-                this.e = parseLong;
-                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                    jh6.j("Extra currencies are not supported");
-                    throw null;
-                }
-                if (parseLong < 0) {
-                    jh6.j("Transfer amount must not be negative");
-                    throw null;
-                }
-                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
-                this.b = string2;
-                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
-                this.c = string3;
-                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
-                    this.d = WalletEngine2.textCommentFromBody(string2);
-                    return;
-                } else {
-                    jh6.j("Invalid transaction cell");
-                    throw null;
-                }
+        ArrayList arrayList = new ArrayList();
+        long j = 0;
+        int i = 0;
+        while (i < jSONArray.length()) {
+            ja5 ja5Var = new ja5(jSONArray.getJSONObject(i));
+            long j2 = ja5Var.e;
+            long j3 = j + j2;
+            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
+                throw new ArithmeticException();
             }
+            arrayList.add(ja5Var);
+            i++;
+            j = j3;
         }
-        jh6.j("Invalid transfer amount");
-        throw null;
+        this.c = j;
+        this.b = DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public final String[] a() {
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            ja5 ja5Var = (ja5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = ja5Var.a;
+            strArr[i2 + 1] = Long.toString(ja5Var.e);
+            strArr[i2 + 2] = ja5Var.b;
+            strArr[i2 + 3] = ja5Var.c;
+            strArr[i2 + 4] = ja5Var.f ? "1" : "0";
+        }
+        return strArr;
     }
 }

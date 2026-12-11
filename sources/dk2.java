@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dk2 implements uqc {
+public final class dk2 implements kqc {
     public final /* synthetic */ byte a;
     public int b;
     public final /* synthetic */ View c;
@@ -16,23 +16,23 @@ public final class dk2 implements uqc {
         this.c = view;
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void a(int i) {
         switch (this.a) {
             case 0:
                 break;
             default:
-                g09 g09Var = (g09) this.c;
-                ProfileActivity profileActivity = g09Var.n;
+                wz8 wz8Var = (wz8) this.c;
+                ProfileActivity profileActivity = wz8Var.n;
                 int k = profileActivity.o0.E0.k(i);
-                g09Var.a(this.b != k);
+                wz8Var.a(this.b != k);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (!profileActivity.T0.y()) {
-                        g09Var.c();
+                        wz8Var.c();
                         break;
                     } else {
-                        bm.g3(new mk8(g09Var, (byte) 24), 500L);
+                        am.g3(new ok8(wz8Var, (byte) 22), 500L);
                         break;
                     }
                 }
@@ -40,26 +40,26 @@ public final class dk2 implements uqc {
         }
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void b(float f, int i, int i2) {
         y35 y35Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((p19) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((e19) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     break;
                 }
                 break;
             default:
-                y35Var = ((e) ((g09) view).n).glassEngine;
+                y35Var = ((e) ((wz8) view).n).glassEngine;
                 y35Var.g();
                 break;
         }
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void c(int i) {
         switch (this.a) {
             case 0:
@@ -72,12 +72,12 @@ public final class dk2 implements uqc {
     }
 
     public final void d() {
-        p19 p19Var = (p19) this.c;
-        if (p19Var.x0 != null) {
-            int currentItem = p19Var.getCurrentItem();
-            int k = p19Var.x0.k(currentItem) + p19Var.x0.j();
+        e19 e19Var = (e19) this.c;
+        if (e19Var.x0 != null) {
+            int currentItem = e19Var.getCurrentItem();
+            int k = e19Var.x0.k(currentItem) + e19Var.x0.j();
             if (currentItem != k) {
-                p19Var.x(k, false);
+                e19Var.x(k, false);
             }
         }
     }

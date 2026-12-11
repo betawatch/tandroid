@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class wi2 extends z06 implements vi2 {
+public final class wi2 extends x06 implements vi2 {
     public final yi2 e;
 
     public wi2(yi2 yi2Var) {
@@ -15,17 +15,17 @@ public final class wi2 extends z06 implements vi2 {
     }
 
     @Override // vi2
-    public final v06 getParent() {
+    public final t06 getParent() {
         return j();
     }
 
-    @Override // z06
+    @Override // x06
     public final boolean k() {
         return true;
     }
 
-    @Override // z06
+    @Override // x06
     public final void l(Throwable th) {
-        ((j16) this.e).i(j());
+        ((h16) this.e).i(j());
     }
 }

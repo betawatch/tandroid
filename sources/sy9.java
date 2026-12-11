@@ -1,28 +1,51 @@
 // default package
 
-import android.view.Surface;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class sy9 implements oz9 {
-    public final /* synthetic */ dz9 a;
+public final /* synthetic */ class sy9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ty9 b;
 
-    public sy9(dz9 dz9Var) {
-        this.a = dz9Var;
+    public /* synthetic */ sy9(ty9 ty9Var, byte b) {
+        this.a = b;
+        this.b = ty9Var;
     }
 
-    @Override // oz9
-    public final void a(int i, int i2) {
-        bm.f3(new fu(this, i / i2, (byte) 4));
-    }
-
-    @Override // oz9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // oz9
-    public final Surface getSurface() {
-        return this.a.r0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ty9 ty9Var = this.b;
+        switch (b) {
+            case 0:
+                ty9Var.requestLayout();
+                break;
+            default:
+                uy9 uy9Var = ty9Var.P;
+                OverScroller overScroller = ty9Var.r;
+                if (!overScroller.computeScrollOffset()) {
+                    if (uy9Var.e0 + uy9Var.i0 < a.getCurrentActionBarHeight() + uy9Var.R.b && uy9Var.i0 > (-ty9Var.f())) {
+                        ty9Var.l(-ty9Var.f(), 0.0f, 180.0f);
+                        break;
+                    }
+                } else {
+                    int currY = overScroller.getCurrY();
+                    float f = -ty9Var.f();
+                    float f2 = currY;
+                    ty9Var.k(f2);
+                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
+                        ty9Var.postOnAnimation(ty9Var.s);
+                        break;
+                    } else {
+                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), am.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), am.M(2400.0f));
+                        overScroller.abortAnimation();
+                        ty9Var.l(currY < 0 ? f : 0.0f, min, 380.0f);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,37 +1,30 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t03 implements cu4, gz7 {
-    public final /* synthetic */ y03 a;
+public final class t03 extends jf9 {
+    public final q65 a = new q65(2);
+    public final /* synthetic */ ewb b;
+    public final /* synthetic */ v03 c;
 
-    public /* synthetic */ t03(y03 y03Var) {
-        this.a = y03Var;
+    public t03(v03 v03Var, ewb ewbVar) {
+        this.c = v03Var;
+        this.b = ewbVar;
     }
 
-    @Override // cu4
-    public final void a(int i) {
-        int min = Math.min(i, bm.M(144.0f));
-        if (i > 0) {
-            min -= bm.M(8.0f);
-        }
-        y03 y03Var = this.a;
-        if (y03Var.c2 != min) {
-            y03Var.c2 = min;
-            y03Var.O1.a(min);
-            y03Var.Y1.postOnAnimation(new ab2(y03Var, (byte) 22));
-        }
-    }
-
-    @Override // gz7
-    public final sbd f0(View view, sbd sbdVar) {
-        WindowInsets g = sbdVar.g();
-        y03 y03Var = this.a;
-        y03Var.m0(g);
-        y03Var.P1.a(sbdVar.a.f(8).d > 0, true);
-        return sbd.b;
+    @Override // jf9
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        v03 v03Var = this.c;
+        int max = Math.max(0, am.M(80.0f) + ((int) v03Var.X1.getTranslationY()) + ((int) v03Var.O1.f));
+        int w0 = jwb.w0(jwb.h5, this.b);
+        q65 q65Var = this.a;
+        q65Var.b(w0);
+        q65Var.setBounds(0, max, recyclerView.getWidth(), am.M(8.0f) + max);
+        q65Var.draw(canvas);
+        v03Var.T0();
+        v03Var.U0();
     }
 }

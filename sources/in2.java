@@ -3,7 +3,7 @@
 import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class in2 extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
@@ -35,11 +35,11 @@ public final class in2 extends VideoPlayerHolderBase {
                 jn2Var.p.invalidate();
                 break;
             default:
-                roc rocVar = (roc) obj;
-                TextureView textureView = rocVar.K;
-                if (textureView != null && !rocVar.G) {
+                hoc hocVar = (hoc) obj;
+                TextureView textureView = hocVar.K;
+                if (textureView != null && !hocVar.G) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new tcb(this, (byte) 23)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new ocb(this, (byte) 22)).setDuration(200L);
                     break;
                 }
                 break;
@@ -50,8 +50,8 @@ public final class in2 extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 1:
-                roc rocVar = (roc) this.b;
-                in2 in2Var = rocVar.I;
+                hoc hocVar = (hoc) this.b;
+                in2 in2Var = hocVar.I;
                 if (in2Var != null) {
                     if (i != 4) {
                         if (i == 1) {
@@ -60,7 +60,7 @@ public final class in2 extends VideoPlayerHolderBase {
                         }
                     } else {
                         in2Var.seekTo(0L);
-                        rocVar.I.play();
+                        hocVar.I.play();
                         break;
                     }
                 }
@@ -75,7 +75,7 @@ public final class in2 extends VideoPlayerHolderBase {
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
         switch (this.a) {
             case 0:
-                bm.f3(new hn2(this, i, i2, i3, (byte) 0));
+                am.f3(new hn2(this, i, i2, i3, (byte) 0));
                 break;
             default:
                 super.onVideoSizeChanged(i, i2, i3, f);

@@ -1,77 +1,71 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ew2 extends d6 {
-    public final /* synthetic */ iw2 a;
+public final class ew2 extends btb {
+    public final /* synthetic */ byte b0 = 1;
+    public final /* synthetic */ Object c0;
 
-    public ew2(iw2 iw2Var) {
-        this.a = iw2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ew2(gw2 gw2Var, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.c0 = gw2Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        iw2 iw2Var = this.a;
-        if (i == -1) {
-            iw2Var.finishFragment();
-            return;
+    @Override // btb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.b0;
+        Object obj = this.c0;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int M = am.M(21.0f);
+                gw2 gw2Var = (gw2) obj;
+                int measuredHeight = (getMeasuredHeight() - gw2Var.V.getMeasuredHeight()) / 2;
+                lf0 lf0Var = gw2Var.V;
+                lf0Var.layout(M, measuredHeight, lf0Var.getMeasuredWidth() + M, gw2Var.V.getMeasuredHeight() + measuredHeight);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                int M2 = am.M(21.0f);
+                int measuredHeight2 = getMeasuredHeight();
+                PrivacyControlActivity privacyControlActivity = ((gv8) obj).d;
+                int measuredHeight3 = (measuredHeight2 - privacyControlActivity.x0.getMeasuredHeight()) / 2;
+                lf0 lf0Var2 = privacyControlActivity.x0;
+                lf0Var2.layout(M2, measuredHeight3, lf0Var2.getMeasuredWidth() + M2, privacyControlActivity.x0.getMeasuredHeight() + measuredHeight3);
+                break;
         }
-        if (i != 1 || iw2Var.b.getText().length() == 0) {
-            return;
+    }
+
+    @Override // btb, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.b0;
+        Object obj = this.c0;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                gw2 gw2Var = (gw2) obj;
+                gw2Var.V.measure(View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30));
+                gw2Var.V.setRoundRadius(am.M(30.0f));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                PrivacyControlActivity privacyControlActivity = ((gv8) obj).d;
+                privacyControlActivity.x0.measure(View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30));
+                privacyControlActivity.x0.setRoundRadius(am.M(30.0f));
+                break;
         }
-        TLRPC.User X1 = iw2Var.getMessagesController().X1(Long.valueOf(iw2Var.I));
-        TLRPC.UserFull Y1 = iw2Var.getMessagesController().Y1(iw2Var.I);
-        X1.first_name = iw2Var.b.getText().toString();
-        X1.last_name = iw2Var.c.getText().toString();
-        X1.contact = true;
-        TLRPC.TL_textWithEntities textWithEntities = iw2Var.d.getTextWithEntities();
-        iw2Var.getMessagesController().j4(X1, false, false);
-        sx2 contactsController = iw2Var.getContactsController();
-        boolean z = iw2Var.L && iw2Var.Y;
-        contactsController.getClass();
-        TLRPC.TL_contacts_addContact tL_contacts_addContact = new TLRPC.TL_contacts_addContact();
-        tL_contacts_addContact.id = contactsController.getMessagesController().q1(X1);
-        tL_contacts_addContact.first_name = X1.first_name;
-        tL_contacts_addContact.last_name = X1.last_name;
-        String str = X1.phone;
-        tL_contacts_addContact.phone = str;
-        tL_contacts_addContact.add_phone_privacy_exception = z;
-        if (str == null) {
-            tL_contacts_addContact.phone = "";
-        } else if (str.length() > 0 && !tL_contacts_addContact.phone.startsWith("+")) {
-            tL_contacts_addContact.phone = "+" + tL_contacts_addContact.phone;
-        }
-        if (textWithEntities != null) {
-            tL_contacts_addContact.flags |= 2;
-            tL_contacts_addContact.note = textWithEntities;
-        }
-        contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new km(contactsController, X1, (byte) 27), 6);
-        i2 = ((e) iw2Var).currentAccount;
-        xi7.s1(i2).Z3.edit().putInt("dialog_bar_vis3" + iw2Var.I, 3).commit();
-        iw2Var.getNotificationCenter().k(2, 1);
-        iw2Var.getNotificationCenter().k(dv7.S0, Long.valueOf(iw2Var.I));
-        if (Y1 != null) {
-            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
-                Y1.flags2 &= -4194305;
-                Y1.note = null;
-            } else {
-                Y1.flags2 |= TLObject.FLAG_22;
-                Y1.note = textWithEntities;
-            }
-            i3 = ((e) iw2Var).currentAccount;
-            ml7.a0(i3).m2(Y1, true);
-            iw2Var.getNotificationCenter().k(dv7.G0, Long.valueOf(Y1.id), Y1);
-        }
-        iw2Var.finishFragment();
-        hw2 hw2Var = iw2Var.P;
-        if (hw2Var != null) {
-            hw2Var.a();
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ew2(gv8 gv8Var, Activity activity) {
+        super(activity);
+        this.c0 = gv8Var;
     }
 }

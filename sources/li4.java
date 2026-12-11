@@ -1,126 +1,34 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class li4 extends oa {
-    public final /* synthetic */ mi4 d;
+public final class li4 extends io {
+    public final Paint s;
+    public final /* synthetic */ mi4 w;
 
-    public li4(mi4 mi4Var) {
-        this.d = mi4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public li4(mi4 mi4Var, Context context) {
+        super(context, false, true, true);
+        this.w = mi4Var;
+        this.s = new Paint(1);
     }
 
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        return i == 8 || i == 7;
-    }
-
-    public final mf9 F() {
-        return this.d.j1.getAdapter();
-    }
-
-    @Override // mf9
-    public final int b() {
-        return this.d.V1.size();
-    }
-
-    @Override // mf9
-    public final int d(int i) {
-        return ((qi4) this.d.V1.get(i)).a;
-    }
-
-    @Override // mf9
-    public final void f() {
-        F().f();
-    }
-
-    @Override // mf9
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override // mf9
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override // mf9
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override // mf9
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override // mf9
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override // mf9
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        int i2;
-        int i3 = ig9Var.f;
-        View view = ig9Var.a;
-        ArrayList arrayList = this.d.V1;
-        qi4 qi4Var = (qi4) arrayList.get(i);
-        int i4 = i + 1;
-        boolean z = (i4 >= arrayList.size() || (i2 = ((qi4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
-        if (i3 == 7) {
-            ((ti4) view).e(qi4Var.m, z);
-            return;
-        }
-        if (i3 == 6 || i3 == 3) {
-            wtb wtbVar = (wtb) view;
-            if (i3 == 6) {
-                wtbVar.setFixedSize(0);
-                wtbVar.setText(qi4Var.d);
-                return;
-            } else {
-                wtbVar.setFixedSize(12);
-                wtbVar.setText("");
-                return;
-            }
-        }
-        if (i3 == 0 || i3 != 8) {
-            return;
-        }
-        hi4 hi4Var = (hi4) view;
-        hi4Var.a.setText(kh6.M0(2131751672, null));
-        if (hi4Var.c != z) {
-            hi4Var.c = z;
-            hi4Var.setWillNotDraw(!z);
-        }
-    }
-
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View wtbVar;
-        mi4 mi4Var = this.d;
-        if (i == 8) {
-            wtbVar = new hi4(mi4Var.getContext());
-            lxb.h(nwb.h5, null, wtbVar);
-        } else if (i == 7) {
-            ki4 ki4Var = new ki4(this, mi4Var.getContext(), mi4Var.a, mi4Var.P1.a);
-            lxb.h(nwb.h5, null, ki4Var);
-            wtbVar = ki4Var;
-        } else if (i == 6 || i == 3) {
-            wtbVar = new wtb(mi4Var.getContext());
-            lxb.h(nwb.a7, null, wtbVar);
-        } else {
-            wtbVar = new kd(mi4Var, mi4Var.getContext());
-        }
-        return new re9(wtbVar);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        mi4 mi4Var = this.w;
+        int a = mi4Var.x.a(mi4Var.w, false);
+        setTextColor(a);
+        int r1 = jwb.r1(jwb.I.o() ? 0.2f : 0.1f, a);
+        Paint paint = this.s;
+        paint.setColor(r1);
+        RectF rectF = am.P;
+        rectF.set((getWidth() - getDrawable().c()) - am.O(9.32f), (getHeight() - am.O(14.66f)) / 2.0f, getWidth(), (am.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,37 +1,48 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class gl1 extends kr5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final kr5[] f;
+public final class gl1 {
+    public static final char[] a = new char[ru7.B1];
+    public static final byte[] b = new byte[ru7.J1];
 
-    public gl1(String str, boolean z, boolean z2, String[] strArr, kr5[] kr5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = kr5VarArr;
+    static {
+        int i = 0;
+        for (int i2 = 0; i2 < 32; i2++) {
+        }
+        a('b', 8);
+        a('t', 9);
+        a('n', 10);
+        a('f', 12);
+        a('r', 13);
+        a('/', 47);
+        a('\"', 34);
+        a('\\', 92);
+        while (true) {
+            byte[] bArr = b;
+            if (i >= 33) {
+                bArr[9] = 3;
+                bArr[10] = 3;
+                bArr[13] = 3;
+                bArr[32] = 3;
+                bArr[44] = 4;
+                bArr[58] = 5;
+                bArr[123] = 6;
+                bArr[125] = 7;
+                bArr[91] = 8;
+                bArr[93] = 9;
+                bArr[34] = 1;
+                bArr[92] = 2;
+                return;
+            }
+            bArr[i] = Byte.MAX_VALUE;
+            i++;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void a(char c, int i) {
+        if (c != 'u') {
+            a[c] = (char) i;
         }
-        if (obj == null || gl1.class != obj.getClass()) {
-            return false;
-        }
-        gl1 gl1Var = (gl1) obj;
-        return this.c == gl1Var.c && this.d == gl1Var.d && this.b.equals(gl1Var.b) && Arrays.equals(this.e, gl1Var.e) && Arrays.equals(this.f, gl1Var.f);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

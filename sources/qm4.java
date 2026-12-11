@@ -3,9 +3,9 @@
 import android.content.Context;
 import java.io.File;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qm4 implements dv4 {
+public final /* synthetic */ class qm4 implements bv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -14,17 +14,17 @@ public final /* synthetic */ class qm4 implements dv4 {
         this.b = context;
     }
 
-    @Override // dv4
+    @Override // bv4
     public final Object invoke() {
         byte b = this.a;
         Context context = this.b;
         switch (b) {
             case 0:
-                File a = vqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                File a = nqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
                 rm4.b(a);
                 return a;
             default:
-                File a2 = vqe.a(context, "firebaseSessions/sessionDataStore.data");
+                File a2 = nqe.a(context, "firebaseSessions/sessionDataStore.data");
                 rm4.b(a2);
                 return a2;
         }

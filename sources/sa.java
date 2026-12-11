@@ -1,34 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sa implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ta b;
-    public final /* synthetic */ v73 c;
+public final class sa extends ReplacementSpan {
+    public final TextPaint a;
+    public final RectF b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final ewb h;
 
-    public /* synthetic */ sa(ta taVar, v73 v73Var, byte b) {
-        this.a = b;
-        this.b = taVar;
-        this.c = v73Var;
+    public sa(ewb ewbVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new RectF();
+        this.h = ewbVar;
+        textPaint.setTextSize(am.M(15.0f));
+        textPaint.setColor(jwb.w0(jwb.C6, ewbVar));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        v73 v73Var = this.c;
-        ta taVar = this.b;
-        switch (b) {
-            case 0:
-                taVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                v73Var.invalidate();
-                break;
-            default:
-                taVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                v73Var.invalidate();
-                break;
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(jh6.M0(2131746066, null), this.a, am.q.x, jh6.a0 ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        this.a.setColor(jwb.w0(jwb.C6, this.h));
+        Rect clipBounds = canvas.getClipBounds();
+        RectF rectF = this.b;
+        rectF.set(clipBounds);
+        canvas.saveLayerAlpha(rectF, this.f, 31);
+        canvas.translate(f + am.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (am.M(8.0f) + this.d);
     }
 }

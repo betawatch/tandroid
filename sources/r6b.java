@@ -1,43 +1,31 @@
 // default package
 
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r6b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l7b b;
+public final class r6b extends ClickableSpan {
+    public final /* synthetic */ vy0[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ r6b(l7b l7bVar, byte b) {
-        this.a = b;
-        this.b = l7bVar;
+    public r6b(vy0[] vy0VarArr, Context context, boolean z) {
+        this.a = vy0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        l7b l7bVar = this.b;
-        switch (b) {
-            case 0:
-                if (l7bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    jh0 jh0Var = new jh0();
-                    jh0Var.a = true;
-                    Q.showAsSheet(new y7b(), jh0Var);
-                    break;
-                }
-                break;
-            default:
-                if (l7bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    jh0 jh0Var2 = new jh0();
-                    jh0Var2.a = true;
-                    Q2.showAsSheet(new y7b(), jh0Var2);
-                    break;
-                }
-                break;
-        }
+        this.a[0].dismiss();
+        v11.u(this.b, jh6.M0(this.c ? 2131744503 : 2131744500, null));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

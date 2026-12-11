@@ -3,17 +3,17 @@
 import android.os.Build;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class l21 {
     public static final /* synthetic */ int a = 0;
 
     static {
         if (Build.VERSION.SDK_INT >= 30) {
-            ssa.g(30);
-            ssa.g(31);
-            ssa.g(33);
-            ssa.g(1000000);
+            ksa.g(30);
+            ksa.g(31);
+            ksa.g(33);
+            ksa.g(1000000);
         }
     }
 

@@ -8,7 +8,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.view.ViewGroup;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class an6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final class an6 extends AnimatorListenerAdapter {
         bn6 bn6Var = this.b;
         switch (b) {
             case 0:
-                if (bm.D1()) {
+                if (am.D1()) {
                     bn6Var.h.requestFocus();
                     break;
                 }
@@ -50,9 +50,9 @@ public final class an6 extends AnimatorListenerAdapter {
                 Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(nwb.x0(null, nwb.d6, false));
+                canvas.drawColor(jwb.x0(null, jwb.d6, false));
                 bn6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / dv7.f2));
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / ru7.f2));
                 bn6Var.d.setBackground(new BitmapDrawable(bn6Var.getContext().getResources(), createBitmap));
                 bn6Var.d.setAlpha(0.0f);
                 bn6Var.d.setVisibility(0);

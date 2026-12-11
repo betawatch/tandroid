@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class rs extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -28,36 +28,36 @@ public final class rs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    hf4.K.b(new mjc((byte) 17, hf4.H(i), p));
+                    gf4.K.b(new cjc((byte) 17, gf4.H(i), p));
                 }
                 break;
             case 1:
-                be6.h(intent);
+                ae6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().U(MediaController.z().v0, true);
+                    MediaController.y().Q(MediaController.y().v0, true);
                     break;
                 }
                 break;
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (o21.a) {
-                        mf4.b("screen off");
+                        lf4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(njc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(djc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (o21.a) {
-                        mf4.b("screen on");
+                        lf4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(njc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(djc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                dv7.e().k(dv7.P4, new Object[0]);
+                ru7.e().k(ru7.P4, new Object[0]);
                 break;
             default:
-                Utilities.d.b(new mta((byte) 0));
+                Utilities.d.b(new fta((byte) 0));
                 break;
         }
     }

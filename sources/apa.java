@@ -1,21 +1,22 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class apa extends kbb {
-    public final /* synthetic */ kra L;
+public final class apa implements View.OnLayoutChangeListener {
+    public final /* synthetic */ era a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public apa(kra kraVar, Context context, yoa yoaVar, iwb iwbVar) {
-        super(context, yoaVar, 1, iwbVar);
-        this.L = kraVar;
+    public apa(era eraVar) {
+        this.a = eraVar;
     }
 
-    @Override // kbb
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        t7 t7Var = this.a.q0;
+        if (t7Var == null) {
+            return;
+        }
+        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

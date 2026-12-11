@@ -1,93 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class oi4 extends zk5 {
-    public final /* synthetic */ zi4 E;
-    public final TextView r;
-    public final ni4 s;
-    public int w;
-    public final fm x;
-    public boolean y;
+public final class oi4 extends ma {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oi4(zi4 zi4Var, Context context) {
-        super(context, r2, 22, 15, false, r6);
-        iwb iwbVar;
-        this.E = zi4Var;
-        int i = nwb.L6;
-        iwbVar = ((e) zi4Var).resourceProvider;
-        TextView textView = new TextView(getContext());
-        this.r = textView;
-        textView.setTextSize(1, 14.0f);
-        lxb.X(textView, nwb.z6, zi4Var.getResourceProvider());
-        textView.setText(kh6.M0(zi4Var.getUserConfig().p() ? 2131750573 : 2131750572, null));
-        textView.setGravity(5);
-        int i2 = (kh6.a0 ? 3 : 5) | 48;
-        float f = this.b;
-        addView(textView, k1f.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
-        textView.setAlpha(0.0f);
-        ni4 ni4Var = new ni4(this, getContext());
-        this.s = ni4Var;
-        this.x = new fm(ni4Var, 320L, t63.h, 0);
-        ni4Var.setTextSize(bm.M(10.0f));
-        ni4Var.setTypeface(bm.o());
-        ni4Var.setGravity(5);
-        ni4Var.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
-        int i3 = kh6.a0 ? 3 : 5;
-        float f2 = this.b;
-        addView(ni4Var, k1f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
+    public static oi4 b(int i, String str, boolean z) {
+        oi4 oi4Var = new oi4(4, false);
+        oi4Var.k = i;
+        oi4Var.d = str;
+        oi4Var.l = z;
+        return oi4Var;
     }
 
-    public final void d(int i, boolean z) {
-        zi4 zi4Var = this.E;
-        String M0 = kh6.M0(zi4Var.getUserConfig().p() ? 2131750573 : 2131750572, null);
-        TextView textView = this.r;
-        textView.setText(M0);
-        int i2 = 0;
-        boolean z2 = i < 0;
-        if (!z2) {
-            int[] iArr = nwb.r8;
-            i2 = zi4Var.getThemedColor(iArr[i % iArr.length]);
-        }
-        this.w = i2;
-        ni4 ni4Var = this.s;
-        if (!z2) {
-            ni4Var.setEmojiColor(i2);
-        }
-        if (!z) {
-            this.x.a(this.w, true);
-        }
-        if (z2 != this.y) {
-            this.y = z2;
-            ViewPropertyAnimator duration = textView.animate().alpha(z2 ? 1.0f : 0.0f).setDuration(320L);
-            t63 t63Var = t63.h;
-            duration.setInterpolator(t63Var).start();
-            ni4Var.animate().alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(t63Var).start();
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public static oi4 c(int i, String str, String str2, boolean z) {
+        oi4 oi4Var = new oi4(1, false);
+        oi4Var.g = z;
+        oi4Var.d = str;
+        oi4Var.i = str2;
+        oi4Var.j = i;
+        return oi4Var;
     }
 
-    public final void e(CharSequence charSequence, boolean z) {
-        if (charSequence == null) {
-            charSequence = "";
+    public static oi4 d(String str) {
+        oi4 oi4Var = new oi4(TextUtils.isEmpty(str) ? 3 : 6, false);
+        oi4Var.d = str;
+        return oi4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj == null || oi4.class != obj.getClass()) {
+                return false;
+            }
+            oi4 oi4Var = (oi4) obj;
+            int i = this.a;
+            if (i != oi4Var.a) {
+                return false;
+            }
+            if (i == 11) {
+                if (!TextUtils.equals(this.d, oi4Var.d) || !TextUtils.equals(this.e, oi4Var.e)) {
+                    return false;
+                }
+            } else {
+                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, oi4Var.d)) {
+                    return false;
+                }
+                int i2 = this.a;
+                if (i2 == 0) {
+                    if (this.f != oi4Var.f) {
+                        return false;
+                    }
+                } else if (i2 == 1) {
+                    if (this.h != oi4Var.h || !TextUtils.equals(this.i, oi4Var.i) || this.j != oi4Var.j) {
+                        return false;
+                    }
+                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = oi4Var.m)) {
+                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                        return false;
+                    }
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                    boolean z = tL_exportedChatlistInvite3.revoked;
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = oi4Var.m;
+                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != oi4Var.m.peers.size()) {
+                        return false;
+                    }
+                }
+            }
         }
-        boolean z2 = false;
-        if (charSequence.length() > 12) {
-            charSequence = charSequence.subSequence(0, 12);
-        }
-        ni4 ni4Var = this.s;
-        CharSequence m = dy3.m(charSequence, ni4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !kh6.a0) {
-            z2 = true;
-        }
-        ni4Var.c(m, z2, true);
+        return true;
     }
 }

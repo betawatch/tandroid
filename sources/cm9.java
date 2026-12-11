@@ -1,29 +1,21 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cm9 implements Serializable {
-    public final Throwable a;
+public final class cm9 extends x06 {
+    public final gc1 e;
 
-    public cm9(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public cm9(gc1 gc1Var) {
+        this.e = gc1Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cm9) {
-            return hx5.a(this.a, ((cm9) obj).a);
-        }
+    @Override // x06
+    public final boolean k() {
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+    @Override // x06
+    public final void l(Throwable th) {
+        this.e.resumeWith(mhc.a);
     }
 }

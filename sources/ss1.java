@@ -1,39 +1,36 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.Components.FragmentContextView;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ss1 extends FragmentContextView {
-    public final /* synthetic */ byte X0;
-    public final /* synthetic */ kw1 Y0;
+public final class ss1 extends pw1 {
+    public final /* synthetic */ byte f;
+    public boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss1(kw1 kw1Var, Context context, kw1 kw1Var2, iwb iwbVar, byte b) {
-        super(context, kw1Var2, null, true, iwbVar);
-        this.X0 = b;
-        switch (b) {
-            case 1:
-                this.Y0 = kw1Var;
-                super(context, kw1Var2, null, false, iwbVar);
-                break;
-            default:
-                this.Y0 = kw1Var;
-                break;
-        }
+    public /* synthetic */ ss1(Context context, iq5 iq5Var, Bundle bundle, byte b) {
+        super(context, iq5Var, bundle);
+        this.f = b;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        kw1 kw1Var = this.Y0;
-        switch (b) {
+    @Override // pw1
+    public final void a() {
+        switch (this.f) {
             case 0:
-                kw1Var.b1.j(kw1Var.p2, i == 0, true);
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    break;
+                }
                 break;
             default:
-                kw1Var.b1.j(kw1Var.n2, i == 0, true);
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    break;
+                }
                 break;
         }
     }

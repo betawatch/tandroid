@@ -1,27 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class h5e extends c4 {
-    public static final Parcelable.Creator<h5e> CREATOR = new n3e((byte) 5);
-    public final int a;
-    public final ParcelFileDescriptor b;
+public abstract class h5e {
+    protected int zza;
 
-    public h5e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public final byte[] a() {
+        try {
+            rfe rfeVar = (rfe) this;
+            int e = rfeVar.e();
+            byte[] bArr = new byte[e];
+            r9e r9eVar = new r9e(e, bArr);
+            ooe a = wne.c.a(rfeVar.getClass());
+            r6d r6dVar = r9eVar.a;
+            if (r6dVar == null) {
+                r6dVar = new r6d(r9eVar);
+            }
+            a.a(rfeVar, r6dVar);
+            if (e - r9eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            odc.g(ah4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.k(parcel, 3, this.b, i);
-        r7f.s(parcel, r);
-    }
+    public abstract int b(ooe ooeVar);
 }

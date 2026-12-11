@@ -1,43 +1,36 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class tyc implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ gwc b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ jl0 d;
+public final class tyc extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hzc b;
 
-    public tyc(String[] strArr, gwc gwcVar, Runnable[] runnableArr, jl0 jl0Var) {
-        this.a = strArr;
-        this.b = gwcVar;
-        this.c = runnableArr;
-        this.d = jl0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tyc(hzc hzcVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = hzcVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        hzc hzcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                hzcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(24.0f)), TLObject.FLAG_30), 0);
+                setMeasuredDimension(size, am.M(36.0f) + hzcVar.f0.getMeasuredHeight());
+                break;
+            default:
+                hzcVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), hzcVar.e.getMeasuredHeight());
+                break;
         }
-        jl0 jl0Var = this.d;
-        bm.r(jl0Var);
-        bm.g3(jl0Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

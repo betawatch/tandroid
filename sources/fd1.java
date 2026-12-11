@@ -2,43 +2,43 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class fd1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wjb b;
+    public final /* synthetic */ rjb b;
 
-    public /* synthetic */ fd1(wjb wjbVar, byte b) {
+    public /* synthetic */ fd1(rjb rjbVar, byte b) {
         this.a = b;
-        this.b = wjbVar;
+        this.b = rjbVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wjb wjbVar = this.b;
+        rjb rjbVar = this.b;
         switch (b) {
             case 0:
-                wjbVar.n();
+                rjbVar.n();
                 break;
             case 1:
-                wjbVar.K0 = false;
-                wjbVar.L0 = TLObject.FLAG_31;
-                wjbVar.invalidate();
-                wjbVar.S0.setVisibility(0);
-                wjbVar.T0.setVisibility(0);
+                rjbVar.K0 = false;
+                rjbVar.L0 = TLObject.FLAG_31;
+                rjbVar.invalidate();
+                rjbVar.S0.setVisibility(0);
+                rjbVar.T0.setVisibility(0);
                 break;
             default:
-                gkb gkbVar = wjbVar.S1;
-                vjb vjbVar = gkbVar.Y0;
-                if (vjbVar != null) {
-                    vjbVar.P = false;
-                    vjbVar.b();
-                    vjb vjbVar2 = gkbVar.Y0;
-                    vjbVar2.m(0L);
-                    y0c y0cVar = vjbVar2.G;
-                    if (y0cVar != null) {
-                        y0cVar.setProgress(0L);
+                bkb bkbVar = rjbVar.S1;
+                qjb qjbVar = bkbVar.Y0;
+                if (qjbVar != null) {
+                    qjbVar.P = false;
+                    qjbVar.b();
+                    qjb qjbVar2 = bkbVar.Y0;
+                    qjbVar2.m(0L);
+                    t0c t0cVar = qjbVar2.G;
+                    if (t0cVar != null) {
+                        t0cVar.setProgress(0L);
                         break;
                     }
                 }

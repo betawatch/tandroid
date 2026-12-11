@@ -1,61 +1,67 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p5a implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class p5a extends Fade {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t5a b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ de d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ SecretMediaViewer d;
 
-    public /* synthetic */ p5a(t5a t5aVar, Activity activity, de deVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p5a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = t5aVar;
-        this.c = activity;
-        this.d = deVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        de deVar = this.d;
-        Activity activity = this.c;
-        t5a t5aVar = this.b;
         switch (b) {
-            case 0:
-                t5aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
-                }
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 break;
             default:
-                if (!activity.isFinishing()) {
-                    t5aVar.n = false;
-                    try {
-                        deVar.dismiss();
-                    } catch (Exception e2) {
-                        mf4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = kh6.M0(R.string.AppName, null);
-                    de deVar2 = alertDialog$Builder.a;
-                    deVar2.S = M0;
-                    deVar2.U = kh6.M0(2131751708, null);
-                    alertDialog$Builder.j(kh6.M0(2131747497, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    break;
-                }
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
                 break;
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new w29((Object) this, (byte) 12));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new e39(this, (byte) 23));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new w29((Object) this, (byte) 13));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new e39(this, (byte) 24));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

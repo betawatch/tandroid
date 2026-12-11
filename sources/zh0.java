@@ -1,29 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class zh0 implements cs6 {
-    public final long a;
-    public final long b;
-    public long c;
+public abstract class zh0 extends as6 {
+    public int[] E;
+    public final long w;
+    public final long x;
+    public jj2 y;
 
-    public zh0(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j - 1;
+    public zh0(o93 o93Var, u93 u93Var, sr4 sr4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(o93Var, u93Var, sr4Var, i, obj, j, j2, j5, null);
+        this.w = j3;
+        this.x = j4;
     }
 
-    public final void b() {
-        long j = this.c;
-        if (j < this.a || j > this.b) {
-            pb5.o();
-        }
-    }
-
-    @Override // cs6
-    public final boolean next() {
-        long j = this.c + 1;
-        this.c = j;
-        return !(j > this.b);
+    public final int e(int i) {
+        int[] iArr = this.E;
+        iArr.getClass();
+        return iArr[i];
     }
 }

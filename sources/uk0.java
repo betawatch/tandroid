@@ -1,37 +1,53 @@
 // default package
 
-import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class uk0 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+public final class uk0 extends c60 {
+    public final WeakReference a;
 
-    public uk0(vk0 vk0Var) {
-        this.b = new WeakReference(vk0Var);
+    public uk0(wk0 wk0Var) {
+        this.a = new WeakReference(wk0Var);
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((vk0) weakReference.get()).e(true);
-                    break;
-                }
-                break;
-            default:
-                ((kl4) obj).D0.e(true);
-                break;
+    @Override // c60
+    public final void a(int i, CharSequence charSequence) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || ((wk0) weakReference.get()).m || !((wk0) weakReference.get()).l) {
+            return;
         }
+        wk0 wk0Var = (wk0) weakReference.get();
+        ak0 ak0Var = new ak0(i, charSequence);
+        dp7 dp7Var = wk0Var.q;
+        if (dp7Var == null) {
+            dp7Var = new dp7();
+            wk0Var.q = dp7Var;
+        }
+        wk0.f(dp7Var, ak0Var);
     }
 
-    public uk0(kl4 kl4Var) {
-        this.b = kl4Var;
+    @Override // c60
+    public final void b(qk0 qk0Var) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || !((wk0) weakReference.get()).l) {
+            return;
+        }
+        int i = -1;
+        if (qk0Var.b == -1) {
+            rk0 rk0Var = qk0Var.a;
+            int c = ((wk0) weakReference.get()).c();
+            if ((c & 32767) != 0 && !j1e.b(c)) {
+                i = 2;
+            }
+            qk0Var = new qk0(rk0Var, i);
+        }
+        wk0 wk0Var = (wk0) weakReference.get();
+        dp7 dp7Var = wk0Var.p;
+        if (dp7Var == null) {
+            dp7Var = new dp7();
+            wk0Var.p = dp7Var;
+        }
+        wk0.f(dp7Var, qk0Var);
     }
 }

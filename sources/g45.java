@@ -12,7 +12,7 @@ import android.graphics.Shader;
 import android.os.SystemClock;
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public abstract class g45 {
     public static final Paint a;
@@ -50,7 +50,7 @@ public abstract class g45 {
         ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
         if (colorFilter == null) {
             float f9 = round / 48.0f;
-            int e2 = z ? pp3.e(vo2.f(f9, -14717953, -7447553)) : vo2.f(f9, e, f);
+            int e2 = z ? op3.e(vo2.f(f9, -14717953, -7447553)) : vo2.f(f9, e, f);
             ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
             colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
             colorFilterArr2[round] = colorFilter;

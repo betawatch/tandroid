@@ -1,28 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nm6 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rm6 b;
+public final class nm6 extends zl2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ qm6 n;
 
-    public /* synthetic */ nm6(rm6 rm6Var, byte b) {
-        this.a = b;
-        this.b = rm6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nm6(qm6 qm6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = qm6Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        rm6 rm6Var = this.b;
+    @Override // zl2
+    public final void a() {
+        byte b = this.h;
+        qm6 qm6Var = this.n;
         switch (b) {
             case 0:
-                rm6Var.v0.finishFragment();
+                qm6Var.h(null);
                 break;
             default:
-                rm6Var.v0.finishFragment();
+                qm6Var.h(null);
                 break;
         }
     }

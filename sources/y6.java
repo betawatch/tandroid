@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y6 implements View.OnKeyListener {
     public final /* synthetic */ byte a;
@@ -30,19 +30,19 @@ public final /* synthetic */ class y6 implements View.OnKeyListener {
                 }
                 break;
             case 1:
-                kw1 kw1Var = (kw1) obj;
-                kw1Var.getClass();
+                hw1 hw1Var = (hw1) obj;
+                hw1Var.getClass();
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor.length() == 0) {
-                    kw1Var.Ja();
+                    hw1Var.Ka();
                     break;
                 }
                 break;
             case 2:
-                v82 v82Var = (v82) obj;
+                s82 s82Var = (s82) obj;
                 EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor2.length() == 0) {
-                    ImageView imageView = v82Var.f;
+                    ImageView imageView = s82Var.f;
                     if (imageView != null) {
                         imageView.callOnClick();
                     }
@@ -50,27 +50,27 @@ public final /* synthetic */ class y6 implements View.OnKeyListener {
                 }
                 break;
             case 3:
-                oz3 oz3Var = (oz3) obj;
-                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && oz3Var.isShowing()) {
-                    oz3Var.dismiss();
+                mz3 mz3Var = (mz3) obj;
+                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && mz3Var.isShowing()) {
+                    mz3Var.dismiss();
                     break;
                 }
                 break;
             case 4:
-                w88 w88Var = (w88) obj;
-                if (i == 67 && w88Var.Z[2].length() == 0) {
-                    w88Var.Z[1].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor3 = w88Var.Z[1];
+                m88 m88Var = (m88) obj;
+                if (i == 67 && m88Var.Z[2].length() == 0) {
+                    m88Var.Z[1].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor3 = m88Var.Z[1];
                     editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                    w88Var.Z[1].dispatchKeyEvent(keyEvent);
+                    m88Var.Z[1].dispatchKeyEvent(keyEvent);
                     break;
                 }
                 break;
             default:
-                up8 up8Var = (up8) obj;
+                kp8 kp8Var = (kp8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
-                    ImageView imageView2 = up8Var.f;
+                    ImageView imageView2 = kp8Var.f;
                     if (imageView2 != null) {
                         imageView2.callOnClick();
                     }

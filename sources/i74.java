@@ -1,44 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class i74 extends wz2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public jt e;
+public final class i74 extends k74 {
+    public final gc1 c;
+    public final /* synthetic */ m74 d;
 
-    public final void f(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i74(m74 m74Var, long j, gc1 gc1Var) {
+        super(j);
+        this.d = m74Var;
+        this.c = gc1Var;
     }
 
-    public final void g(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
-        }
-        this.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.C(this.d);
     }
 
-    public abstract long h();
-
-    public final boolean i() {
-        jt jtVar = this.e;
-        if (jtVar == null) {
-            return false;
-        }
-        kr3 kr3Var = (kr3) (jtVar.isEmpty() ? null : jtVar.removeFirst());
-        if (kr3Var == null) {
-            return false;
-        }
-        kr3Var.run();
-        return true;
+    @Override // k74
+    public final String toString() {
+        return super.toString() + this.c;
     }
-
-    public abstract void shutdown();
 }

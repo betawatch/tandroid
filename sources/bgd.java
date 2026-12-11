@@ -1,15 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class bgd {
-    public final tgd a;
-    public final int b;
-    public final k55 c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-    public bgd(tgd tgdVar, int i, k55 k55Var) {
-        this.a = tgdVar;
-        this.b = i;
-        this.c = k55Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class bgd extends BasePendingResult {
+    public final Status o;
+
+    public bgd(Status status) {
+        super(null);
+        this.o = status;
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final wl9 d(Status status) {
+        return this.o;
     }
 }

@@ -1,28 +1,38 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mcb implements elc, flc {
-    public final /* synthetic */ StickersActivity a;
+public final /* synthetic */ class mcb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ adb b;
 
-    @Override // elc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.l0((sgc) obj, (View) obj2);
+    public /* synthetic */ mcb(adb adbVar, byte b) {
+        this.a = b;
+        this.b = adbVar;
     }
 
-    @Override // flc
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (sgcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.r0((bcb) view);
-            z = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        adb adbVar = this.b;
+        switch (b) {
+            case 0:
+                adbVar.j1.f();
+                break;
+            case 1:
+                adbVar.j1.f();
+                break;
+            case 2:
+                adbVar.dismiss();
+                rx6.d0(adbVar.a).i2(adbVar.getContext(), adbVar.I1, 1, adbVar.B1, false, false);
+                break;
+            case 3:
+                li7.s1(adbVar.a).I3("stickers", adbVar.B1, 1, null);
+                break;
+            default:
+                adbVar.dismiss();
+                rx6.d0(adbVar.a).i2(adbVar.getContext(), adbVar.I1, 1, adbVar.B1, false, false);
+                break;
         }
-        return Boolean.valueOf(z);
     }
 }

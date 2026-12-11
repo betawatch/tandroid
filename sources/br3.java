@@ -1,13 +1,16 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class br3 implements Handler.Callback {
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        return true;
+public final class br3 {
+    public final boolean a;
+    public final Runnable b;
+    public final long c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public br3(int i, long j, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
+        this.c = j;
     }
 }

@@ -1,61 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class sxc extends o0d {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+public final /* synthetic */ class sxc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sxc(f2d f2dVar, Context context, e2d e2dVar) {
-        super(context, e2dVar, 0);
-        this.F = f2dVar;
+    public /* synthetic */ sxc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // o0d
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                txc txcVar = (txc) obj;
-                txcVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                txcVar.a.invalidate();
+                v11.w((Activity) obj, "https://fragment.com/", false);
                 break;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((f2d) obj).a.setVisibility(0);
-                break;
-        }
-    }
-
-    @Override // o0d, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
             case 1:
-                ImageView imageView = ((f2d) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
+                ((eyc) obj).dismiss();
+                break;
+            case 2:
+                m0d m0dVar = (m0d) obj;
+                if (!m0dVar.y && m0dVar.r && !m0dVar.h.b()) {
+                    m0dVar.h.setProgress(0.0f);
+                    m0dVar.h.d();
                     break;
                 }
                 break;
+            case 3:
+                ((y1d) obj).b(!r2.E);
+                break;
+            case 4:
+                k2d k2dVar = ((o2d) obj).c;
+                k2dVar.requestFocus();
+                am.H3(k2dVar);
+                break;
+            case 5:
+                ((nxc) obj).run();
+                break;
             default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                b6d b6dVar = (b6d) obj;
+                b6dVar.a.c(!r3.b(), true);
+                b6dVar.c.setEnabled(b6dVar.a.b());
+                b6dVar.c.animate().alpha(b6dVar.a.b() ? 1.0f : 0.5f).start();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sxc(txc txcVar, Context context, pxc pxcVar) {
-        super(context, pxcVar, 2);
-        this.F = txcVar;
     }
 }

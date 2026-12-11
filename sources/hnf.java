@@ -1,51 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hnf extends c4 {
-    public static final Parcelable.Creator<hnf> CREATOR = new ydf((byte) 19);
-    public final long a;
-    public final loe b;
-    public final loe c;
-    public final loe d;
+public final class hnf extends isf {
+    private static final hnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public hnf(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        o5f.h(bArr);
-        loe o = loe.o(bArr.length, bArr);
-        o5f.h(bArr2);
-        loe o2 = loe.o(bArr2.length, bArr2);
-        o5f.h(bArr3);
-        loe o3 = loe.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
+    static {
+        hnf hnfVar = new hnf();
+        zzb = hnfVar;
+        isf.e(hnf.class, hnfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hnf)) {
-            return false;
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        hnf hnfVar = (hnf) obj;
-        return this.a == hnfVar.a && m4f.a(this.b, hnfVar.b) && m4f.a(this.c, hnfVar.c) && m4f.a(this.d, hnfVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        r7f.c(parcel, 2, this.b.p());
-        r7f.c(parcel, 3, this.c.p());
-        r7f.c(parcel, 4, this.d.p());
-        r7f.s(parcel, r);
+        if (i2 == 2) {
+            cl5 cl5Var = cl5.w;
+            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", cl5Var, "zzf", cl5Var});
+        }
+        if (i2 == 3) {
+            return new hnf();
+        }
+        if (i2 == 4) {
+            return new jmf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

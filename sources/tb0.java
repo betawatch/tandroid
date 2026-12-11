@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class tb0 {
     public final nl2 a;
@@ -13,9 +13,9 @@ public final class tb0 {
         this.b = hashMap;
     }
 
-    public final long a(su8 su8Var, long j, int i) {
+    public final long a(ju8 ju8Var, long j, int i) {
         long d = j - this.a.d();
-        ub0 ub0Var = (ub0) this.b.get(su8Var);
+        ub0 ub0Var = (ub0) this.b.get(ju8Var);
         long j2 = ub0Var.a;
         return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), d), ub0Var.b);
     }

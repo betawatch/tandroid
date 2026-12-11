@@ -1,27 +1,65 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class jz1 extends pc7 {
-    public final /* synthetic */ dwc E0;
-    public final /* synthetic */ ChatActivityEnterView F0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jz1 implements View.OnKeyListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w05 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz1(ChatActivityEnterView chatActivityEnterView, Context context, iwb iwbVar, dwc dwcVar) {
-        super(context, iwbVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = dwcVar;
+    public /* synthetic */ jz1(w05 w05Var, byte b) {
+        this.a = b;
+        this.b = w05Var;
     }
 
-    @Override // pc7
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        dwc dwcVar = this.E0;
-        if (dwcVar != null) {
-            dwcVar.invalidate();
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        w05 w05Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !w05Var.d()) {
+                        w05Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 1:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !w05Var.d()) {
+                        w05Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !w05Var.d()) {
+                        w05Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        w05Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            default:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        w05Var.c(null);
+                    }
+                    break;
+                }
+                break;
         }
+        return true;
     }
 }

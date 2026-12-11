@@ -1,121 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
-import android.os.WorkSource;
-import android.util.Log;
-import java.lang.reflect.Method;
+import java.util.Random;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class mcd {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final Method d;
-    public static Boolean e;
+public final class mcd extends Random {
+    public long a;
+    public long b;
 
-    static {
-        Method method;
-        Method method2;
-        Method method3;
-        Method method4;
-        Class<?> cls = Integer.TYPE;
-        Process.myUid();
-        try {
-            method = WorkSource.class.getMethod("add", cls);
-        } catch (Exception unused) {
-            method = null;
-        }
-        a = method;
-        try {
-            method2 = WorkSource.class.getMethod("add", cls, String.class);
-        } catch (Exception unused2) {
-            method2 = null;
-        }
-        b = method2;
-        try {
-            method3 = WorkSource.class.getMethod("size", null);
-        } catch (Exception unused3) {
-            method3 = null;
-        }
-        c = method3;
-        try {
-            WorkSource.class.getMethod("get", cls);
-        } catch (Exception unused4) {
-        }
-        try {
-            WorkSource.class.getMethod("getName", cls);
-        } catch (Exception unused5) {
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                WorkSource.class.getMethod("createWorkChain", null);
-            } catch (Exception e2) {
-                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
-            } catch (Exception e3) {
-                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                method4 = WorkSource.class.getMethod("isEmpty", null);
-                try {
-                    method4.setAccessible(true);
-                } catch (Exception unused6) {
+    @Override // java.util.Random
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
+    }
+
+    @Override // java.util.Random
+    public final boolean nextBoolean() {
+        return nextLong() >= 0;
+    }
+
+    @Override // java.util.Random
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
                 }
-            } catch (Exception unused7) {
-            }
-            d = method4;
-            e = null;
-        }
-        method4 = null;
-        d = method4;
-        e = null;
-    }
-
-    public static void a(WorkSource workSource, int i, String str) {
-        Method method = b;
-        if (method != null) {
-            if (str == null) {
-                str = "";
-            }
-            try {
-                method.invoke(workSource, Integer.valueOf(i), str);
-                return;
-            } catch (Exception e2) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
-                return;
-            }
-        }
-        Method method2 = a;
-        if (method2 != null) {
-            try {
-                method2.invoke(workSource, Integer.valueOf(i));
-            } catch (Exception e3) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
             }
         }
     }
 
-    public static synchronized boolean b(Context context) {
-        synchronized (mcd.class) {
-            Boolean bool = e;
-            if (bool != null) {
-                return bool.booleanValue();
-            }
-            if (context == null) {
-                return false;
-            }
-            boolean z = td.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
-            e = Boolean.valueOf(z);
-            return z;
+    @Override // java.util.Random
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    }
+
+    @Override // java.util.Random
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    }
+
+    @Override // java.util.Random
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override // java.util.Random
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override // java.util.Random
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
+            return;
         }
+        ul4.i("No seed set");
     }
 }

@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c91 extends yma {
+public final class c91 extends rma {
     public final /* synthetic */ x81 m0;
     public final /* synthetic */ d91 n0;
 
@@ -15,7 +15,7 @@ public final class c91 extends yma {
         this.m0 = x81Var;
     }
 
-    @Override // yma
+    @Override // rma
     public final void a() {
         g91 g91Var = this.n0.n;
         x81 x81Var = this.m0;

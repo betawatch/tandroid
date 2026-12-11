@@ -1,7 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e94 {
-    public final /* synthetic */ l94 a;
+public final class e94 {
+    public final /* synthetic */ k94 a;
+
+    public e94(k94 k94Var) {
+        this.a = k94Var;
+    }
+
+    public final void a() {
+        k94 k94Var = this.a;
+        if (!k94Var.M) {
+            if (k94Var.U) {
+                k94Var.T.getClass();
+            } else if (!k94Var.k0) {
+                return;
+            }
+        }
+        k94Var.h.h(2);
+    }
 }

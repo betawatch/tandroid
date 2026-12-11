@@ -2,35 +2,53 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ju5 extends lic {
-    public int b;
-    public Object c;
-    public final /* synthetic */ lic d;
+public final class ju5 extends ut5 {
+    public cy7 a;
+    public boolean b;
 
-    public ju5(lic licVar) {
-        super((byte) 0);
-        this.d = licVar;
+    @Override // ut5
+    public final ut5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            oy7 oy7Var = (oy7) this.d.next();
-            this.c = oy7Var.a;
-            i = oy7Var.a();
-            this.b = i;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
+    
+        r3 = -1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, Object obj) {
+        int i2;
+        Objects.requireNonNull(this.a);
+        if (i == 0) {
+            return;
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+        if (this.b) {
+            cy7 cy7Var = this.a;
+            cy7 cy7Var2 = new cy7();
+            cy7Var2.d(cy7Var.c);
+            if (cy7Var.c != 0) {
+                i2 = 0;
+                while (i2 != -1) {
+                    g5f.j(i2, cy7Var.c);
+                    Object obj2 = cy7Var.a[i2];
+                    g5f.j(i2, cy7Var.c);
+                    cy7Var2.e(cy7Var.b[i2], obj2);
+                    i2++;
+                    if (i2 >= cy7Var.c) {
+                    }
+                }
+                this.a = cy7Var2;
+            }
+            i2 = -1;
+        }
+        this.b = false;
+        obj.getClass();
+        cy7 cy7Var3 = this.a;
+        cy7Var3.e(cy7Var3.b(obj) + i, obj);
     }
 }

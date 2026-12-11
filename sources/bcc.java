@@ -1,42 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bcc extends View {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bcc(Context context, byte b) {
-        super(context);
-        this.a = b;
+public final class bcc extends fgc {
+    static {
+        fgc.h(new bcc());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.drawLine(kh6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    public static ggc i(int i, String str, String str2, String str3, zbc zbcVar) {
+        return j(i, str, str2, str3, zbcVar, false, null, null);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    public static ggc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
+        ggc L = ggc.L(bcc.class);
+        L.d = i;
+        L.m = str;
+        L.n = str2;
+        L.o = str3;
+        L.E = onClickListener;
+        L.e = z;
+        L.F = onClickListener2;
+        L.H = b0Var;
+        return L;
+    }
+
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ccc cccVar = (ccc) view;
+        CharSequence charSequence = ggcVar.m;
+        CharSequence charSequence2 = ggcVar.n;
+        CharSequence charSequence3 = ggcVar.o;
+        View.OnClickListener onClickListener = ggcVar.E;
+        boolean z2 = ggcVar.e;
+        View.OnClickListener onClickListener2 = ggcVar.F;
+        Object obj = ggcVar.H;
+        cccVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
+    }
+
+    @Override // fgc
+    public final boolean c(ggc ggcVar, ggc ggcVar2) {
+        return TextUtils.equals(ggcVar.m, ggcVar2.m) && TextUtils.equals(ggcVar.n, ggcVar2.n) && TextUtils.equals(ggcVar.o, ggcVar2.o) && ggcVar.F == ggcVar2.F;
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new ccc(context, ewbVar);
+    }
+
+    @Override // fgc
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.d == ggcVar2.d;
+    }
+
+    @Override // fgc
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k90 extends i23 {
+public final class k90 extends g23 {
     public final String b;
     public final String c;
     public final int d;
@@ -53,10 +53,10 @@ public final class k90 extends i23 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof i23)) {
+        if (!(obj instanceof g23)) {
             return false;
         }
-        k90 k90Var = (k90) ((i23) obj);
+        k90 k90Var = (k90) ((g23) obj);
         if (!this.b.equals(k90Var.b) || !this.c.equals(k90Var.c) || this.d != k90Var.d || !this.e.equals(k90Var.e)) {
             return false;
         }

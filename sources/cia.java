@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.media.session.MediaSession;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface cia {
-    void B(vga vgaVar);
+public final class cia {
+    public static final String b;
+    public static final String c;
+    public final dia a;
 
-    void C(vga vgaVar, boolean z);
+    static {
+        ny6.a("media3.session");
+        String str = nkc.a;
+        b = "0";
+        c = "1";
+    }
 
-    void D(vga vgaVar, int i);
+    public cia(int i, String str, y47 y47Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new dia(i, str, y47Var, bundle, token);
+    }
 
-    void K(vga vgaVar, int i);
+    public final boolean equals(Object obj) {
+        if (obj instanceof cia) {
+            return this.a.equals(((cia) obj).a);
+        }
+        return false;
+    }
 
-    void O(vga vgaVar, String str);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 
-    void P(vga vgaVar, String str);
-
-    void l(vga vgaVar, int i);
-
-    void m(vga vgaVar);
-
-    void p(vga vgaVar, int i);
+    public final String toString() {
+        return this.a.toString();
+    }
 }

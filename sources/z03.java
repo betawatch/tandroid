@@ -1,40 +1,65 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
 import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
+import java.io.IOException;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z03 implements FilenameFilter {
-    public final /* synthetic */ byte a;
+public final class z03 implements Callable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ Throwable b;
+    public final /* synthetic */ Thread c;
+    public final /* synthetic */ rd1 d;
+    public final /* synthetic */ b13 e;
 
-    public /* synthetic */ z03(byte b) {
-        this.a = b;
+    public z03(b13 b13Var, long j, Throwable th, Thread thread, rd1 rd1Var) {
+        this.e = b13Var;
+        this.a = j;
+        this.b = th;
+        this.c = thread;
+        this.d = rd1Var;
     }
 
-    @Override // java.io.FilenameFilter
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                return str.startsWith("event") && !str.endsWith("_");
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        long j = this.a;
+        long j2 = j / 1000;
+        b13 b13Var = this.e;
+        String e = b13Var.e();
+        if (e == null) {
+            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
+            return Tasks.forResult(null);
         }
+        b13Var.c.r();
+        xha xhaVar = b13Var.m;
+        String concat = "Persisting fatal event for session ".concat(e);
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", concat, null);
+        }
+        xhaVar.g(this.b, this.c, "crash", new o74(e, j2, i54.a), true);
+        try {
+            if (!new File((File) b13Var.g.c, ".ae" + j).createNewFile()) {
+                throw new IOException("Create new file failed.");
+            }
+        } catch (IOException e2) {
+            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
+        }
+        rd1 rd1Var = this.d;
+        b13Var.a(false, rd1Var, false);
+        b13Var.b(new a71().a, Boolean.FALSE);
+        if (!b13Var.b.a()) {
+            return Tasks.forResult(null);
+        }
+        Task task = ((TaskCompletionSource) ((AtomicReference) rd1Var.h).get()).getTask();
+        m23 m23Var = (m23) b13Var.e.b;
+        xhd xhdVar = new xhd();
+        xhdVar.a = this;
+        return task.onSuccessTask(m23Var, xhdVar);
     }
 }

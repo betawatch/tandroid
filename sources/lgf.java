@@ -1,56 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class lgf {
-    public static String a(v8e v8eVar) {
-        StringBuilder sb = new StringBuilder(v8eVar.j());
-        for (int i = 0; i < v8eVar.j(); i++) {
-            byte h = v8eVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class lgf {
+    public final String a;
+    public final String b;
+    public final boolean c;
+
+    public lgf(String str, String str2, boolean z) {
+        f5f.f(str);
+        this.a = str;
+        f5f.f(str2);
+        this.b = str2;
+        this.c = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return sb.toString();
+        if (!(obj instanceof lgf)) {
+            return false;
+        }
+        lgf lgfVar = (lgf) obj;
+        return d4f.a(this.a, lgfVar.a) && d4f.a(this.b, lgfVar.b) && d4f.a(null, null) && this.c == lgfVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str = this.a;
+        if (str != null) {
+            return str;
+        }
+        f5f.h(null);
+        throw null;
     }
 }

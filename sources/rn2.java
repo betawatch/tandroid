@@ -4,19 +4,19 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rn2 extends bo4 {
+public final class rn2 extends ao4 {
     public static int W;
     public final /* synthetic */ byte V;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rn2(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
+    public /* synthetic */ rn2(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
         this.V = b;
     }
 
-    @Override // bo4
+    @Override // ao4
     public final int getColumnsCount() {
         switch (this.V) {
             case 1:
@@ -28,7 +28,7 @@ public final class rn2 extends bo4 {
         }
     }
 
-    @Override // bo4
+    @Override // ao4
     public final int getViewType() {
         switch (this.V) {
             case 3:
@@ -38,7 +38,7 @@ public final class rn2 extends bo4 {
         }
     }
 
-    @Override // bo4, android.view.View
+    @Override // ao4, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.V) {
             case 0:
@@ -48,7 +48,7 @@ public final class rn2 extends bo4 {
                     int i4 = 0;
                     while (i3 < viewGroup.getChildCount()) {
                         View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof h1d) && childAt.getMeasuredHeight() > 0) {
+                        if ((childAt instanceof y0d) && childAt.getMeasuredHeight() > 0) {
                             i4 = Math.max(i4, childAt.getMeasuredHeight());
                         }
                         i3++;
@@ -70,7 +70,7 @@ public final class rn2 extends bo4 {
                 super.onMeasure(i, i2);
                 break;
             case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(104.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(104.0f));
                 break;
         }
     }

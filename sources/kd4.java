@@ -1,22 +1,32 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kd4 implements sr4 {
-    @Override // sr4
-    public final void a() {
-        od4.b = SystemClock.elapsedRealtime();
+public final /* synthetic */ class kd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vf b;
+
+    public /* synthetic */ kd4(vf vfVar, byte b) {
+        this.a = b;
+        this.b = vfVar;
     }
 
-    @Override // sr4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = od4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            od4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vf vfVar = this.b;
+        switch (b) {
+            case 0:
+                ((sd4) vfVar.c).a(vfVar.b, -4, (ArrayList) vfVar.d);
+                break;
+            case 1:
+                ((sd4) vfVar.c).a(vfVar.b, -3, (ArrayList) vfVar.d);
+                break;
+            default:
+                ((sd4) vfVar.c).a(vfVar.b, -4, (ArrayList) vfVar.d);
+                break;
         }
-        od4.b = 0L;
     }
 }

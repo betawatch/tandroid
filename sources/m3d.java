@@ -1,413 +1,303 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.PathInterpolator;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class m3d {
-    public final f32 a;
-    public final ViewGroup b;
-    public final View c;
-    public final v0d d;
-    public final ozc e;
-    public final TL_wallet.walletTransaction f;
-    public final Runnable g;
-    public final k3d h;
-    public final v0d i;
-    public final c3d j = new c3d();
-    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-    public final float l;
-    public final AnimatorSet m;
-    public final RectF n;
-    public final RectF o;
-    public xac p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public final long t;
-    public final j3d u;
+public final class m3d extends e {
+    public final String[] a;
+    public final int[] b;
+    public final jnc c;
+    public final ArrayList d;
+    public ScrollView e;
+    public ImageView f;
+    public l61 h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public boolean y;
 
-    /* JADX WARN: Type inference failed for: r1v3, types: [j3d] */
-    public m3d(ViewGroup viewGroup, View view, v0d v0dVar, ozc ozcVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, f32 f32Var) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.m = animatorSet;
-        this.o = new RectF();
-        this.t = SystemClock.uptimeMillis();
+    public m3d(ArrayList arrayList, jnc jncVar) {
+        super(null);
+        this.b = new int[3];
+        this.d = new ArrayList();
+        int i = 0;
+        String[] strArr = (String[]) arrayList.toArray(new String[0]);
+        this.a = strArr;
+        if (strArr.length != 12 && strArr.length != 24) {
+            ih6.i("Expected a 12- or 24-word recovery phrase");
+            throw null;
+        }
+        this.c = jncVar;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i2 = 0; i2 < this.a.length; i2 = ah4.g(i2, i2, 1, arrayList2)) {
+        }
+        Collections.shuffle(arrayList2);
+        while (true) {
+            int[] iArr = this.b;
+            if (i >= iArr.length) {
+                Arrays.sort(iArr);
+                return;
+            } else {
+                iArr[i] = ((Integer) arrayList2.get(i)).intValue();
+                i++;
+            }
+        }
+    }
+
+    public final void a0() {
+        if (this.h == null) {
+            return;
+        }
+        ArrayList arrayList = this.d;
+        boolean z = false;
+        boolean z2 = arrayList.size() == this.b.length;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z2 &= !((t3d) obj).getWord().isEmpty();
+        }
+        this.h.setVisibility(z2 ? 0 : 4);
+        l61 l61Var = this.h;
+        if (z2 && !this.y) {
+            z = true;
+        }
+        l61Var.setEnabled(z);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
         final byte b = 0;
-        this.u = new Runnable(this) { // from class: j3d
-            public final /* synthetic */ m3d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                xac xacVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b2 = b;
-                m3d m3dVar = this.b;
-                switch (b2) {
-                    case 0:
-                        v0d v0dVar2 = m3dVar.d;
-                        ViewGroup viewGroup2 = m3dVar.b;
-                        AnimatorSet animatorSet2 = m3dVar.m;
-                        v0d v0dVar3 = m3dVar.i;
-                        RectF rectF = m3dVar.o;
-                        RectF rectF2 = m3dVar.n;
-                        if (!m3dVar.s && !m3dVar.r) {
-                            m3dVar.e();
-                            m3dVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            ozc ozcVar2 = m3dVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = m3dVar.f;
-                            gic gicVar = ozcVar2.z0[0];
-                            xac xacVar2 = null;
-                            if (gicVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < gicVar.getChildCount()) {
-                                        View childAt = gicVar.getChildAt(i);
-                                        if ((childAt instanceof xac) && (wallettransaction2 = (xacVar = (xac) childAt).W) != null && vac.j(wallettransaction2, wallettransaction3)) {
-                                            xacVar2 = xacVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (xacVar2 != null && xacVar2.getWidth() > 0) {
-                                xac xacVar3 = m3dVar.p;
-                                if (xacVar3 != xacVar2) {
-                                    if (xacVar3 != null) {
-                                        xacVar3.f(false);
-                                    }
-                                    m3dVar.p = xacVar2;
-                                    xacVar2.f(true);
-                                }
-                                v0d pendingDiamond = m3dVar.p.getPendingDiamond();
-                                if (m3dVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !m3dVar.p.isLayoutRequested()) {
-                                    rectF.set(m3dVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        m3dVar.r = true;
-                                        v0dVar3.c(v0dVar2);
-                                        v0dVar3.setAlpha(1.0f);
-                                        v0dVar2.setAlpha(0.0f);
-                                        m3dVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        break;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - m3dVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                m3dVar.h.postOnAnimation(m3dVar.u);
-                                break;
-                            } else {
-                                m3dVar.r = true;
-                                v0dVar3.setAlpha(0.0f);
-                                animatorSet2.setDuration(180L);
-                                animatorSet2.start();
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        m3dVar.q = true;
-                        break;
-                }
-            }
-        };
-        this.a = f32Var;
-        this.b = viewGroup;
-        this.c = view;
-        this.d = v0dVar;
-        this.l = v0dVar.getAlpha();
-        this.e = ozcVar;
-        this.f = wallettransaction;
-        this.g = runnable;
-        RectF a = a(v0dVar, viewGroup);
-        this.n = a;
-        k3d k3dVar = new k3d(this, viewGroup.getContext());
-        this.h = k3dVar;
-        k3dVar.setClipChildren(false);
-        k3dVar.setClipToPadding(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        bva bvaVar = new bva(context, null);
+        bvaVar.setDelegate(new gx0(this, (byte) 3));
+        hxb.h(jwb.d6, this.resourceProvider, bvaVar);
+        this.fragmentView = bvaVar;
+        ScrollView scrollView = new ScrollView(context);
+        this.e = scrollView;
         final byte b2 = 1;
-        k3dVar.setClickable(true);
-        v0d v0dVar2 = new v0d(60, viewGroup.getContext(), true);
-        this.i = v0dVar2;
-        v0dVar2.setContinuousRotation(540.0f);
-        v0dVar2.c(v0dVar);
-        v0dVar2.setAlpha(0.0f);
-        k3dVar.addView(v0dVar2, k1f.e(60, 60, 51));
-        viewGroup.addView(k3dVar, new ViewGroup.LayoutParams(-1, -1));
-        c(a.centerX(), a.centerY(), a.width());
-        v0dVar2.l(new Runnable(this) { // from class: j3d
+        scrollView.setFillViewport(true);
+        this.e.setVerticalScrollBarEnabled(false);
+        this.e.setClipToPadding(false);
+        this.e.setPadding(0, am.M(96.0f), 0, 0);
+        bvaVar.addView(this.e, b1f.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(am.M(36.0f), 0, am.M(36.0f), am.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.e.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.f;
+        int i = jwb.G6;
+        hxb.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.f.setImageResource(R.drawable.ic_ab_close);
+        ImageView imageView3 = this.f;
+        int i2 = jwb.i6;
+        hxb.R(imageView3, jwb.f0(jwb.w0(i2, this.resourceProvider), 3, -1), null, hxb.M(i2), this.resourceProvider);
+        this.f.setOnClickListener(new View.OnClickListener(this) { // from class: l3d
             public final /* synthetic */ m3d b;
 
             {
                 this.b = this;
             }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                xac xacVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b22 = b2;
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
                 m3d m3dVar = this.b;
-                switch (b22) {
+                switch (b3) {
                     case 0:
-                        v0d v0dVar22 = m3dVar.d;
-                        ViewGroup viewGroup2 = m3dVar.b;
-                        AnimatorSet animatorSet2 = m3dVar.m;
-                        v0d v0dVar3 = m3dVar.i;
-                        RectF rectF = m3dVar.o;
-                        RectF rectF2 = m3dVar.n;
-                        if (!m3dVar.s && !m3dVar.r) {
-                            m3dVar.e();
-                            m3dVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            ozc ozcVar2 = m3dVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = m3dVar.f;
-                            gic gicVar = ozcVar2.z0[0];
-                            xac xacVar2 = null;
-                            if (gicVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < gicVar.getChildCount()) {
-                                        View childAt = gicVar.getChildAt(i);
-                                        if ((childAt instanceof xac) && (wallettransaction2 = (xacVar = (xac) childAt).W) != null && vac.j(wallettransaction2, wallettransaction3)) {
-                                            xacVar2 = xacVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (xacVar2 != null && xacVar2.getWidth() > 0) {
-                                xac xacVar3 = m3dVar.p;
-                                if (xacVar3 != xacVar2) {
-                                    if (xacVar3 != null) {
-                                        xacVar3.f(false);
-                                    }
-                                    m3dVar.p = xacVar2;
-                                    xacVar2.f(true);
-                                }
-                                v0d pendingDiamond = m3dVar.p.getPendingDiamond();
-                                if (m3dVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !m3dVar.p.isLayoutRequested()) {
-                                    rectF.set(m3dVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        m3dVar.r = true;
-                                        v0dVar3.c(v0dVar22);
-                                        v0dVar3.setAlpha(1.0f);
-                                        v0dVar22.setAlpha(0.0f);
-                                        m3dVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        break;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - m3dVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                m3dVar.h.postOnAnimation(m3dVar.u);
-                                break;
-                            } else {
-                                m3dVar.r = true;
-                                v0dVar3.setAlpha(0.0f);
-                                animatorSet2.setDuration(180L);
-                                animatorSet2.start();
-                                break;
-                            }
-                        }
+                        m3dVar.finishFragment();
                         break;
                     default:
-                        m3dVar.q = true;
+                        int[] iArr = m3dVar.b;
+                        ArrayList arrayList = m3dVar.d;
+                        if (!m3dVar.y && arrayList.size() == iArr.length) {
+                            boolean z = o21.a;
+                            int size = arrayList.size();
+                            int i3 = 0;
+                            while (i3 < size) {
+                                Object obj = arrayList.get(i3);
+                                i3++;
+                                if (((t3d) obj).getWord().isEmpty()) {
+                                    break;
+                                }
+                            }
+                            boolean z2 = true;
+                            for (int i4 = 0; i4 < iArr.length; i4++) {
+                                t3d t3dVar = (t3d) arrayList.get(i4);
+                                boolean equalsIgnoreCase = m3dVar.a[iArr[i4]].equalsIgnoreCase(t3dVar.getWord());
+                                if (!equalsIgnoreCase && t3dVar.w) {
+                                    am.E3(t3dVar);
+                                }
+                                t3dVar.setError(!equalsIgnoreCase);
+                                z2 &= equalsIgnoreCase;
+                            }
+                            if (z2) {
+                                m3dVar.y = true;
+                                m3dVar.a0();
+                                am.w1(m3dVar.fragmentView);
+                                jnc jncVar = m3dVar.c;
+                                if (jncVar != null) {
+                                    jncVar.run();
+                                    break;
+                                }
+                            }
+                        }
                         break;
                 }
             }
         });
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setDuration(600L);
-        ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new u2d(this, b2));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.addListener(new l3d(this, f32Var, v0dVar));
-        ozcVar.W0();
-        ozcVar.f1(false);
-        za zaVar = ozcVar.a;
-        if (zaVar != null) {
-            zaVar.G0();
-            ozcVar.a.g3.g1(0, 0);
-            gic gicVar = ozcVar.z0[0];
-            if (gicVar != null) {
-                bic bicVar = gicVar.h3;
-                gicVar.G0();
-                bicVar.O(false);
-                for (int i = 0; i < bicVar.E.size(); i++) {
-                    sgc G = bicVar.G(i);
-                    if (G != null) {
-                        Object obj = G.H;
-                        if (obj instanceof TL_wallet.walletTransaction) {
-                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                            int i2 = vac.b;
-                            if ((wallettransaction2 instanceof uac ? ((uac) wallettransaction2).a : wallettransaction2) == wallettransaction || c.z0((TL_wallet.walletTransaction) obj, wallettransaction)) {
-                                gicVar.g3.g1(i, 0);
-                                break;
+        bvaVar.addView(this.f, b1f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        lf0 lf0Var = new lf0(context);
+        lf0Var.setAspectFit(true);
+        lf0Var.getImageReceiver().d = am.u0();
+        rx6.d0(am.u0()).f2(lf0Var, "RestrictedEmoji", "👨\u200d🏫", "100_100");
+        lf0Var.getImageReceiver().N(1);
+        linearLayout.addView(lf0Var, b1f.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(am.o());
+        textView.setGravity(1);
+        zr8.x(textView, i, this.resourceProvider, null, 2131742496);
+        TextView m = zr8.m(linearLayout, textView, b1f.t(-1, -2, 1, 32, 0, 32, 10), context);
+        m.setTextSize(1, 14.0f);
+        m.setGravity(1);
+        hxb.X(m, jwb.z6, this.resourceProvider);
+        int[] iArr = this.b;
+        gp9.r(null, null, 2131742495, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
+        linearLayout.addView(m, b1f.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(1);
+        linearLayout2.setClipChildren(false);
+        linearLayout.addView(linearLayout2, b1f.t(-1, -2, 1, 0, 16, 0, 0));
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList2.get(i3);
+            i3++;
+            arrayList.add(((t3d) obj).getWord());
+        }
+        arrayList2.clear();
+        int i4 = 0;
+        while (i4 < iArr.length) {
+            t3d t3dVar = new t3d(iArr[i4], this.resourceProvider, context, false);
+            if (i4 < arrayList.size()) {
+                t3dVar.setText((String) arrayList.get(i4));
+            }
+            t3dVar.setOnTextChangedListener(new j2d(this, (byte) 1));
+            t3dVar.setOnNextListener(new o1c(this, i4, t3dVar, (byte) 7));
+            linearLayout2.addView(t3dVar, b1f.t(-1, 50, 1, 0, i4 == 0 ? 0 : 12, 0, 0));
+            arrayList2.add(t3dVar);
+            i4++;
+        }
+        linearLayout.addView(new View(context), b1f.l(1.0f, -1, 0));
+        l61 l61Var = new l61(this.resourceProvider, context, true);
+        this.h = l61Var;
+        l61Var.f();
+        this.h.setText(jh6.M0(2131742724, null));
+        this.h.setOnClickListener(new View.OnClickListener(this) { // from class: l3d
+            public final /* synthetic */ m3d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                m3d m3dVar = this.b;
+                switch (b3) {
+                    case 0:
+                        m3dVar.finishFragment();
+                        break;
+                    default:
+                        int[] iArr2 = m3dVar.b;
+                        ArrayList arrayList3 = m3dVar.d;
+                        if (!m3dVar.y && arrayList3.size() == iArr2.length) {
+                            boolean z = o21.a;
+                            int size2 = arrayList3.size();
+                            int i32 = 0;
+                            while (i32 < size2) {
+                                Object obj2 = arrayList3.get(i32);
+                                i32++;
+                                if (((t3d) obj2).getWord().isEmpty()) {
+                                    break;
+                                }
                             }
-                        } else {
-                            continue;
+                            boolean z2 = true;
+                            for (int i42 = 0; i42 < iArr2.length; i42++) {
+                                t3d t3dVar2 = (t3d) arrayList3.get(i42);
+                                boolean equalsIgnoreCase = m3dVar.a[iArr2[i42]].equalsIgnoreCase(t3dVar2.getWord());
+                                if (!equalsIgnoreCase && t3dVar2.w) {
+                                    am.E3(t3dVar2);
+                                }
+                                t3dVar2.setError(!equalsIgnoreCase);
+                                z2 &= equalsIgnoreCase;
+                            }
+                            if (z2) {
+                                m3dVar.y = true;
+                                m3dVar.a0();
+                                am.w1(m3dVar.fragmentView);
+                                jnc jncVar = m3dVar.c;
+                                if (jncVar != null) {
+                                    jncVar.run();
+                                    break;
+                                }
+                            }
                         }
-                    }
+                        break;
                 }
             }
-        }
-        this.h.post(this.u);
+        });
+        linearLayout.addView(this.h, b1f.t(-1, 48, 1, 0, 24, 0, 0));
+        a0();
+        return this.fragmentView;
     }
 
-    public static RectF a(View view, ViewGroup viewGroup) {
-        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF);
-            rectF.offset(view.getLeft(), view.getTop());
-            Object parent = view.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view = (View) parent;
-            rectF.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        return rectF;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
-        if (!view.isAttachedToWindow() || view.getWidth() <= 0 || view.getHeight() <= 0) {
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.r = i;
+        this.s = i2;
+        this.w = i3;
+        this.x = i4;
+        ScrollView scrollView = this.e;
+        if (scrollView != null) {
+            scrollView.setPadding(i, am.M(96.0f) + i2, i3, i4 + this.n);
         }
-        RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF2);
-            if (view == view2) {
-                rectF2.offset(0.0f, -view2.getTranslationY());
-            }
-            rectF2.offset(view.getLeft(), view.getTop());
-            Object parent = view.getParent();
-            if (!(parent instanceof View)) {
-                return;
-            }
-            view = (View) parent;
-            rectF2.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        rectF.set(rectF2);
-    }
-
-    public final void b() {
-        TL_wallet.walletTransaction wallettransaction;
-        if (this.s) {
-            return;
-        }
-        this.s = true;
-        j3d j3dVar = this.u;
-        k3d k3dVar = this.h;
-        k3dVar.removeCallbacks(j3dVar);
-        v0d v0dVar = this.i;
-        v0dVar.l(null);
-        xac xacVar = this.p;
-        if (xacVar != null && (wallettransaction = xacVar.W) != null && vac.j(wallettransaction, this.f)) {
-            v0d pendingDiamond = this.p.getPendingDiamond();
-            if (pendingDiamond != null) {
-                pendingDiamond.c(v0dVar);
-            }
-            this.p.f(false);
-            RectF rectF = this.o;
-            if (!rectF.isEmpty()) {
-                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - bm.M(150.0f))) * 2.0f) / 0.6f) / bm.p;
-                xac xacVar2 = this.p;
-                xacVar2.d();
-                fya fyaVar = new fya(new fo4(0.0f));
-                xacVar2.M = fyaVar;
-                gya gyaVar = new gya(0.0f);
-                gyaVar.a(0.65f);
-                gyaVar.b(200.0f);
-                fyaVar.m = gyaVar;
-                xacVar2.M.f(0.001f);
-                xacVar2.M.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
-                xacVar2.M.b(new q20(xacVar2, (byte) 18));
-                xacVar2.M.h();
-            }
-        }
-        v0dVar.setPaused(true);
-        k3dVar.removeView(v0dVar);
-        k3dVar.setClickable(false);
-        this.d.setAlpha(this.l);
-        f32 f32Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (f32Var == null) {
-            this.c.setTranslationY(0.0f);
-        } else {
-            f32Var.V0(1.0f);
-            if (this.j.d()) {
-                ozc ozcVar = this.e;
-                if (ozcVar.getParentLayout() != null) {
-                    ViewGroup view = ozcVar.getParentLayout().getView();
-                    if (view.isAttachedToWindow()) {
-                        viewGroup.getLocationOnScreen(new int[2]);
-                        view.getLocationOnScreen(new int[2]);
-                        viewGroup.removeView(k3dVar);
-                        k3dVar.setTranslationX(r6[0] - r4[0]);
-                        k3dVar.setTranslationY(r6[1] - r4[1]);
-                        view.addView(k3dVar, new ViewGroup.LayoutParams(-1, -1));
-                        viewGroup = view;
-                    }
-                }
-            }
-        }
-        this.g.run();
-        bm.g3(new gwc(this, viewGroup, (byte) 22), 650L);
-    }
-
-    public final void c(float f, float f2, float f3) {
-        float M = bm.M(60.0f);
-        k3d k3dVar = this.h;
-        float f4 = M / 2.0f;
-        v0d v0dVar = this.i;
-        v0dVar.setTranslationX((f - k3dVar.getLeft()) - f4);
-        v0dVar.setTranslationY((f2 - k3dVar.getTop()) - f4);
-        float f5 = f3 / M;
-        v0dVar.setScaleX(f5);
-        v0dVar.setScaleY(f5);
-    }
-
-    public final RectF d(v0d v0dVar) {
-        f32 f32Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (f32Var == null) {
-            return a(v0dVar, viewGroup);
-        }
-        ViewGroup viewGroup2 = (ViewGroup) v0dVar.getRootView();
-        RectF a = a(v0dVar, viewGroup2);
-        int[] iArr = new int[2];
-        viewGroup2.getLocationOnScreen(iArr);
-        a.offset(iArr[0], iArr[1]);
-        viewGroup.getLocationOnScreen(iArr);
-        a.offset(-iArr[0], -iArr[1]);
-        return a;
-    }
-
-    public final void e() {
-        RectF rectF = this.n;
-        ViewGroup viewGroup = this.b;
-        f32 f32Var = this.a;
-        v0d v0dVar = this.d;
-        if (f32Var == null) {
-            f(v0dVar, this.c, viewGroup, rectF);
-        } else if (v0dVar.isAttachedToWindow() && v0dVar.getRootView() == viewGroup.getRootView()) {
-            rectF.set(a(v0dVar, viewGroup));
-            rectF.offset(0.0f, -f32Var.E1);
+        ImageView imageView = this.f;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = am.M(4.0f) + i;
+            layoutParams.topMargin = am.M(12.0f) + i2;
+            this.f.setLayoutParams(layoutParams);
         }
     }
 }

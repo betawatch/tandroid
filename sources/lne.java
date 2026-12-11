@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lne implements sy7 {
-    public static final lne a = new lne();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class lne {
+    public static uke a(int i) {
+        if (i == 0) {
+            return uke.b;
         }
-        throw null;
+        if (i == 1) {
+            return uke.c;
+        }
+        if (i == 2) {
+            return uke.d;
+        }
+        if (i == 3) {
+            return uke.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return uke.f;
     }
 }

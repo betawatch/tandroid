@@ -1,108 +1,113 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pu6 extends MediaController.Callback {
-    public final WeakReference a;
+public final /* synthetic */ class pu6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rx6 b;
+    public final /* synthetic */ SharedPreferences c;
 
-    public pu6(r07 r07Var) {
-        this.a = new WeakReference(r07Var);
+    public /* synthetic */ pu6(rx6 rx6Var, SharedPreferences sharedPreferences, byte b) {
+        this.a = b;
+        this.b = rx6Var;
+        this.c = sharedPreferences;
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((r07) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final rx6 rx6Var = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new tb5(this.b, tL_error, tLObject, this.c, (byte) 25));
+                break;
+            case 1:
+                final byte b2 = 1;
+                am.f3(new Runnable() { // from class: tv6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        rx6 rx6Var2 = rx6Var;
+                        switch (b3) {
+                            case 0:
+                                rx6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    rx6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    rx6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                rx6Var.getClass();
+                final byte b3 = 0;
+                am.f3(new Runnable() { // from class: tv6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        rx6 rx6Var2 = rx6Var;
+                        switch (b32) {
+                            case 0:
+                                rx6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    rx6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    rx6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onExtrasChanged(Bundle bundle) {
-        j37.E(bundle);
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        r07 r07Var = (r07) this.a.get();
-        if (r07Var != null) {
-            ot otVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            r07Var.a(mediaMetadataCompat);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        r07 r07Var = (r07) this.a.get();
-        if (r07Var == null || r07Var.c != null) {
-            return;
-        }
-        r07Var.b(PlaybackStateCompat.a(playbackState));
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((r07) this.a.get()) == null || list == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList(list.size());
-        for (Object obj : list) {
-            if (obj != null) {
-                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(f37.b(queueItem)), f37.c(queueItem));
-            } else {
-                mediaSessionCompat$QueueItem = null;
-            }
-            arrayList.add(mediaSessionCompat$QueueItem);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionDestroyed() {
-        r07 r07Var = (r07) this.a.get();
-        if (r07Var != null) {
-            r07Var.d();
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionEvent(String str, Bundle bundle) {
-        j37.E(bundle);
     }
 }

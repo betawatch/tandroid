@@ -1,38 +1,44 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nh9 extends cu5 {
-    public final /* synthetic */ oh9 c;
+public final class nh9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
 
-    public nh9(oh9 oh9Var) {
-        this.c = oh9Var;
+    public nh9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oh9 oh9Var = this.c;
-        p5f.j(i, oh9Var.h);
-        Object[] objArr = oh9Var.e;
-        int i2 = i << 1;
-        boolean z = oh9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // wt5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    public static RemoteInput[] a(nh9[] nh9VarArr) {
+        if (nh9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[nh9VarArr.length];
+        for (int i = 0; i < nh9VarArr.length; i++) {
+            nh9 nh9Var = nh9VarArr[i];
+            nh9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(nh9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(nh9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = nh9Var.c.iterator();
+                while (it.hasNext()) {
+                    q10.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                sd.t(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
     }
 }

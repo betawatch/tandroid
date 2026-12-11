@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.widget.TextView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class kd5 extends TextView {
     public final RectF a;
@@ -27,7 +27,7 @@ public final class kd5 extends TextView {
         float measuredHeight = getMeasuredHeight();
         RectF rectF = this.a;
         rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.b);
         super.dispatchDraw(canvas);
     }
 
@@ -39,7 +39,7 @@ public final class kd5 extends TextView {
         float measuredHeight = getMeasuredHeight();
         RectF rectF = this.a;
         rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), paint);
         super.onDraw(canvas);
     }
 

@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class ip2 {
     public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
@@ -88,18 +88,18 @@ public abstract class ip2 {
         return resources.getIdentifier(str, str2, packageName);
     }
 
-    public static int f(kf1 kf1Var) {
-        int f = kf1Var.f(4);
+    public static int f(jf1 jf1Var) {
+        int f = jf1Var.f(4);
         if (f == 15) {
-            if (kf1Var.b() >= 24) {
-                return kf1Var.f(24);
+            if (jf1Var.b() >= 24) {
+                return jf1Var.f(24);
             }
-            throw c68.a("AAC header insufficient data", null);
+            throw r58.a("AAC header insufficient data", null);
         }
         if (f < 13) {
             return b[f];
         }
-        throw c68.a("AAC header wrong Sampling Frequency Index", null);
+        throw r58.a("AAC header wrong Sampling Frequency Index", null);
     }
 
     public static String g(byte[] bArr) {
@@ -125,29 +125,29 @@ public abstract class ip2 {
     public static boolean i() {
         boolean h = h();
         String str = Build.TAGS;
-        if ((h || str == null || !str.contains("test-keys")) && !nq1.u("/system/app/Superuser.apk")) {
+        if ((h || str == null || !str.contains("test-keys")) && !kq1.u("/system/app/Superuser.apk")) {
             return !h && new File("/system/xbin/su").exists();
         }
         return true;
     }
 
-    public static h1 j(kf1 kf1Var, boolean z) {
-        int f = kf1Var.f(5);
+    public static h1 j(jf1 jf1Var, boolean z) {
+        int f = jf1Var.f(5);
         if (f == 31) {
-            f = kf1Var.f(6) + 32;
+            f = jf1Var.f(6) + 32;
         }
-        int f2 = f(kf1Var);
-        int f3 = kf1Var.f(4);
-        String k = op9.k(f, "mp4a.40.");
+        int f2 = f(jf1Var);
+        int f3 = jf1Var.f(4);
+        String k = gp9.k(f, "mp4a.40.");
         if (f == 5 || f == 29) {
-            f2 = f(kf1Var);
-            int f4 = kf1Var.f(5);
+            f2 = f(jf1Var);
+            int f4 = jf1Var.f(5);
             if (f4 == 31) {
-                f4 = kf1Var.f(6) + 32;
+                f4 = jf1Var.f(6) + 32;
             }
             f = f4;
             if (f == 22) {
-                f3 = kf1Var.f(4);
+                f3 = jf1Var.f(4);
             }
         }
         if (z) {
@@ -160,31 +160,31 @@ public abstract class ip2 {
                     case 23:
                         break;
                     default:
-                        throw c68.d("Unsupported audio object type: " + f);
+                        throw r58.d("Unsupported audio object type: " + f);
                 }
             }
-            if (kf1Var.e()) {
-                ood.f("AacUtil", "Unexpected frameLengthFlag = 1");
+            if (jf1Var.e()) {
+                hod.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
-            if (kf1Var.e()) {
-                kf1Var.n(14);
+            if (jf1Var.e()) {
+                jf1Var.n(14);
             }
-            boolean e = kf1Var.e();
+            boolean e = jf1Var.e();
             if (f3 == 0) {
-                c9d.b();
+                t8d.b();
                 return null;
             }
             if (f == 6 || f == 20) {
-                kf1Var.n(3);
+                jf1Var.n(3);
             }
             if (e) {
                 if (f == 22) {
-                    kf1Var.n(16);
+                    jf1Var.n(16);
                 }
                 if (f == 17 || f == 19 || f == 20 || f == 23) {
-                    kf1Var.n(3);
+                    jf1Var.n(3);
                 }
-                kf1Var.n(1);
+                jf1Var.n(1);
             }
             switch (f) {
                 case 17:
@@ -193,15 +193,15 @@ public abstract class ip2 {
                 case 21:
                 case 22:
                 case 23:
-                    int f5 = kf1Var.f(2);
+                    int f5 = jf1Var.f(2);
                     if (f5 == 2 || f5 == 3) {
-                        throw c68.d("Unsupported epConfig: " + f5);
+                        throw r58.d("Unsupported epConfig: " + f5);
                     }
             }
         }
         int i = c[f3];
         if (i == -1) {
-            throw c68.a(null, null);
+            throw r58.a(null, null);
         }
         h1 h1Var = new h1();
         h1Var.a = f2;

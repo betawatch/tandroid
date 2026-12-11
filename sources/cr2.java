@@ -1,64 +1,114 @@
 // default package
 
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cr2 implements zkc {
+public final /* synthetic */ class cr2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fr2 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ cr2(fr2 fr2Var, byte b) {
+    public /* synthetic */ cr2(nu7 nu7Var, boolean z, long j, byte b) {
         this.a = b;
-        this.b = fr2Var;
+        this.d = nu7Var;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override // zkc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fr2 fr2Var = this.b;
+        byte b2 = 2;
+        byte b3 = 0;
+        boolean z = this.b;
+        long j = this.c;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                fr2Var.q.dismiss();
-                fr2Var.q = null;
-                fr2Var.r = 0;
-                if (tL_error == null) {
-                    er2 er2Var = fr2Var.h;
-                    if (er2Var != null) {
-                        er2Var.close();
-                        break;
+                er2 er2Var = (er2) obj;
+                er2Var.i = null;
+                er2Var.g.l(j);
+                for (int size = er2Var.j.size() - 1; size >= 0; size--) {
+                    if (fi3.n(((TL_communities.CommunityPeerRequest) er2Var.j.get(size)).peer) == j) {
+                        er2Var.j.remove(size);
                     }
-                } else {
-                    fr2Var.c.g0(tL_error, false);
-                    break;
                 }
+                er2Var.a();
+                dr2 dr2Var = er2Var.h;
+                if (dr2Var != null) {
+                    dr2Var.Z();
+                }
+                li7 s1 = li7.s1(er2Var.d);
+                long j2 = er2Var.e;
+                br2 br2Var = new br2(er2Var, b2);
+                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
+                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
+                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
+                tL_communities_togglePeerLinkRequestApproval.reject = !z;
+                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new sc(b3), new iz4((Object) s1, j2, (Object) br2Var, (byte) 3));
                 break;
             case 1:
-                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
-                fr2Var.m = false;
-                if (peerLinkRequests != null) {
-                    fr2Var.j.addAll(peerLinkRequests.requests);
-                    String str = peerLinkRequests.next_offset;
-                    fr2Var.k = str;
-                    fr2Var.l = peerLinkRequests.total_count;
-                    fr2Var.n = str == null;
-                    fr2Var.a();
-                    er2 er2Var2 = fr2Var.h;
-                    if (er2Var2 != null) {
-                        er2Var2.b0();
-                        break;
-                    }
+                HashSet hashSet = ((pw7) obj).y;
+                if (z) {
+                    hashSet.add(Long.valueOf(j));
+                    break;
+                } else {
+                    hashSet.remove(Long.valueOf(j));
+                    break;
                 }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    fr2Var.c.g0(tL_error2, false);
+            case 2:
+                k8b k8bVar = (k8b) obj;
+                k8bVar.v1 = j;
+                k8bVar.u1 = j;
+                if (z) {
+                    hf6 hf6Var = k8bVar.w1;
+                    hf6Var.c = j;
+                    k8bVar.x1.set(hf6Var);
+                }
+                k8bVar.C0();
+                k8bVar.z1.a(true, true);
+                j8b j8bVar = k8bVar.t1;
+                if (j8bVar != null) {
+                    j8bVar.setMyPrivacy(k8bVar.u1);
                     break;
                 }
                 break;
+            case 3:
+                zhb zhbVar = (zhb) obj;
+                eib eibVar = zhbVar.a0;
+                if (z) {
+                    int i = eib.T1;
+                    li7.s1(eibVar.a).c3(Long.valueOf(j), new n14(zhbVar, j, b2), ru7.d3);
+                    break;
+                } else {
+                    int i2 = eib.T1;
+                    li7.s1(eibVar.a).e3(0, j, true);
+                    break;
+                }
+            default:
+                z6c z6cVar = (z6c) obj;
+                z6cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                z6cVar.a.l(j);
+                z6cVar.b.l(j);
+                z6cVar.d.delete(j);
+                z6cVar.s.l(j);
+                TLRPC.Chat M0 = z6cVar.getMessagesController().M0(Long.valueOf(j));
+                if (M0 != null && (M0.forum || M0.monoforum)) {
+                    z6cVar.n(0, j, z);
+                }
+                z6cVar.y(j, true);
+                break;
         }
+    }
+
+    public /* synthetic */ cr2(Object obj, long j, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = z;
     }
 }

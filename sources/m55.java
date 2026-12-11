@@ -7,7 +7,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class m55 {
     public static final int a;
@@ -29,7 +29,7 @@ public class m55 {
             intent.setData(fromParts);
             return intent;
         }
-        if (context != null && nre.a(context)) {
+        if (context != null && fre.a(context)) {
             Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
             intent2.setPackage("com.google.android.wearable.app");
             return intent2;
@@ -47,7 +47,7 @@ public class m55 {
         sb.append("-");
         if (context != null) {
             try {
-                sb.append(ncd.a(context).b(0, context.getPackageName()).versionCode);
+                sb.append(fcd.a(context).b(0, context.getPackageName()).versionCode);
             } catch (PackageManager.NameNotFoundException unused) {
             }
         }

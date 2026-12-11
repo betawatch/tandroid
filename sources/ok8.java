@@ -1,101 +1,210 @@
 // default package
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
+import android.graphics.RectF;
+import android.provider.Settings;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.b0;
+import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ok8 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ PhotoViewer d;
+public final /* synthetic */ class ok8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ok8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public /* synthetic */ ok8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        if (this.d.E8 == this) {
-            int C = MediaController.C(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z = false;
-            this.d.r8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
-            PhotoViewer photoViewer = this.d;
-            if (C == -1) {
-                C = iArr[3];
-            }
-            photoViewer.n8 = C;
-            photoViewer.o8 = C;
-            if (this.d.r8) {
-                PhotoViewer photoViewer2 = this.d;
-                int i = iArr[1];
-                photoViewer2.j8 = i;
-                photoViewer2.l8 = i;
-                PhotoViewer photoViewer3 = this.d;
-                int i2 = iArr[2];
-                photoViewer3.k8 = i2;
-                photoViewer3.m8 = i2;
-                PhotoViewer photoViewer4 = this.d;
-                int max = Math.max(photoViewer4.j8, this.d.k8);
-                if (max > 1280) {
-                    photoViewer4.g8 = 4;
-                } else if (max > 854) {
-                    photoViewer4.g8 = 3;
-                } else if (max > 640) {
-                    photoViewer4.g8 = 2;
-                } else {
-                    photoViewer4.g8 = 1;
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pk8) obj).d = true;
+                break;
+            case 1:
+                z zVar = (z) obj;
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.O0.getLayoutParams();
+                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                int E = zr8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer = zVar.a;
+                int i = E + (!photoViewer.s ? am.m : 0);
+                if (i != layoutParams.topMargin) {
+                    layoutParams.topMargin = i;
+                    photoViewer.O0.setLayoutParams(layoutParams);
                 }
-                PhotoViewer photoViewer5 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer5.E1();
+                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.P0.getLayoutParams();
+                int E2 = zr8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer2 = zVar.a;
+                int i2 = E2 + (photoViewer2.s ? 0 : am.m);
+                if (layoutParams2.topMargin != i2) {
+                    layoutParams2.topMargin = i2;
+                    photoViewer2.P0.setLayoutParams(layoutParams2);
+                    break;
                 }
-                photoViewer5.f8 = i3;
-                PhotoViewer photoViewer6 = this.d;
-                if (photoViewer6.n8 != 0 && photoViewer6.d2 != 1) {
-                    Size h = photoViewer6.h();
-                    if (h.getWidth() == photoViewer6.j8 && h.getHeight() == photoViewer6.k8) {
-                        MediaController.s(h.getWidth(), h.getHeight(), photoViewer6.o8, false);
-                    } else {
-                        MediaController.s(h.getWidth(), h.getHeight(), MediaController.T(photoViewer6.k8, photoViewer6.j8, photoViewer6.o8, h.getHeight(), h.getWidth()), false);
-                    }
+                break;
+            case 2:
+                ((bl8) obj).h = null;
+                break;
+            case 3:
+                bl8 bl8Var = (bl8) ((it4) obj).c;
+                bl8Var.d.p0(bl8Var.e, false);
+                break;
+            case 4:
+                ck8 ck8Var = (ck8) obj;
+                if (ck8Var.y) {
+                    ck8Var.h("pollPosition();");
                 }
-                PhotoViewer photoViewer7 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int t = MediaController.t(mediaExtractor, false);
-                        if (t >= 0) {
-                            if (mediaExtractor.getTrackFormat(t).getString("mime").equals("video/avc")) {
-                                z = true;
-                            }
+                if (ck8Var.H) {
+                    am.g3(ck8Var.M, 500L);
+                    break;
+                }
+                break;
+            case 5:
+                ne3 ne3Var = (ne3) obj;
+                ArrayList arrayList = (ArrayList) ne3Var.c;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    dm8 dm8Var = (dm8) arrayList.get(i3);
+                    ep4 ep4Var = dm8Var.e;
+                    if (ep4Var != null && dm8Var.c == 1 && ep4Var.h && !ep4Var.N) {
+                        if ((!ep4Var.d && ep4Var.b.G() && Settings.canDrawOverlays(ep4Var.c)) != ep4Var.g) {
+                            ep4Var.m();
+                            ep4Var.a();
                         }
-                    } catch (Exception e) {
-                        mf4.g(e, true);
                     }
-                    mediaExtractor.release();
-                    photoViewer7.s8 = z;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
                 }
-            }
-            if (this.d.E8 != this) {
-                return;
-            }
-            bm.f3(new wd8(this, this, iArr, (byte) 6));
+                ne3Var.d();
+                break;
+            case 6:
+                ((am8) obj).l0();
+                break;
+            case 7:
+                dm8 dm8Var2 = (dm8) obj;
+                if (dm8Var2.c == 1) {
+                    dm8Var2.a.t0();
+                    break;
+                }
+                break;
+            case 8:
+                ((on8) obj).m--;
+                break;
+            case 9:
+                ((go8) obj).f();
+                break;
+            case 10:
+                am.H3(((oo8) obj).a);
+                break;
+            case 11:
+                ca9 ca9Var = ((fs8) obj).G;
+                ca9Var.getAnimatedDrawable().J(0, true, false);
+                ca9Var.d();
+                break;
+            case 12:
+                ((os8) ((ls8) obj).c).y0();
+                break;
+            case 13:
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
+                premiumPreviewFragment.showDialog(new jj5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
+                break;
+            case 14:
+                wt8 wt8Var = (wt8) obj;
+                int size = 1073741823 - (1073741823 % wt8Var.g3.size());
+                pa6 pa6Var = wt8Var.h3;
+                wt8Var.u3 = size;
+                pa6Var.g1(size, (wt8Var.getMeasuredHeight() - wt8Var.getChildAt(0).getMeasuredHeight()) >> 1);
+                wt8Var.G1(null, false);
+                break;
+            case 15:
+                ((qjb) obj).r();
+                break;
+            case 16:
+                iw8 iw8Var = (iw8) obj;
+                b96 b96Var = iw8Var.f;
+                if (iw8Var.b == 0) {
+                    iw8Var.c = true;
+                    b96Var.e(p86.ON_PAUSE);
+                }
+                if (iw8Var.a == 0 && iw8Var.c) {
+                    b96Var.e(p86.ON_STOP);
+                    iw8Var.d = true;
+                    break;
+                }
+                break;
+            case 17:
+                RectF rectF = ProfileActivity.s7;
+                ((uw8) obj).a(0);
+                break;
+            case 18:
+                sx8 sx8Var = (sx8) obj;
+                sx8Var.X0(sx8Var.getTabProgress());
+                break;
+            case 19:
+                vx8 vx8Var = (vx8) obj;
+                vx8Var.G.getNotificationCenter().j(vx8Var.F);
+                break;
+            case 20:
+                ProfileActivity profileActivity = (ProfileActivity) ((f6a) obj).c;
+                if (profileActivity.t5 != 1.0f) {
+                    ey8 ey8Var = profileActivity.o0;
+                    while (ey8Var.E0.k(r2) != ey8Var.getRealCount() - 1) {
+                        r2++;
+                    }
+                    ey8Var.x(r2, true);
+                    break;
+                }
+                break;
+            case 21:
+                ProfileActivity profileActivity2 = ((zy8) obj).b;
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new nq2(profileActivity2, true, b2));
+                break;
+            case 22:
+                ((wz8) obj).c();
+                break;
+            case 23:
+                ((n09) obj).a();
+                break;
+            case 24:
+                k09 k09Var = (k09) obj;
+                k09Var.f.add(k09Var.c);
+                k09Var.a();
+                break;
+            case 25:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                runnableArr[0].run();
+                runnableArr[0] = null;
+                break;
+            case 26:
+                ((a39) obj).invalidate();
+                break;
+            case 27:
+                b39 b39Var = (b39) obj;
+                if (b39Var.getParent() instanceof ye9) {
+                    ((ye9) b39Var.getParent()).getOnItemClickListener().d(RecyclerView.S(b39Var), b39Var);
+                    break;
+                } else {
+                    b39Var.callOnClick();
+                    break;
+                }
+            case 28:
+                ((beb) obj).f();
+                break;
+            default:
+                int i4 = ProfileStoriesView.t0;
+                am.Z3((ProfileStoriesView) obj);
+                break;
         }
     }
 }

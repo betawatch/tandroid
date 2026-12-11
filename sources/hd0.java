@@ -3,9 +3,9 @@
 import android.content.Intent;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hd0 implements zu7 {
+public final class hd0 implements nu7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,7 +14,7 @@ public final class hd0 implements zu7 {
         this.b = obj;
     }
 
-    @Override // zu7
+    @Override // nu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
         Object obj = this.b;
@@ -27,35 +27,35 @@ public final class hd0 implements zu7 {
                 }
                 break;
             case 1:
-                al6 al6Var = (al6) obj;
+                zk6 zk6Var = (zk6) obj;
                 int intValue = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent = (Intent) objArr[2];
-                dv7.e().n(this, dv7.h5);
+                ru7.e().n(this, ru7.h5);
                 if (intValue == 200) {
                     try {
-                        al6Var.G = (GoogleSignInAccount) lxe.b(intent).getResult(ap.class);
-                        al6Var.h(null);
+                        zk6Var.G = (GoogleSignInAccount) dxe.b(intent).getResult(ap.class);
+                        zk6Var.h(null);
                         break;
                     } catch (ap e) {
-                        mf4.g(e, true);
+                        lf4.g(e, true);
                         return;
                     }
                 }
                 break;
             default:
-                dm6 dm6Var = (dm6) obj;
+                cm6 cm6Var = (cm6) obj;
                 int intValue2 = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent2 = (Intent) objArr[2];
-                dv7.e().n(this, dv7.h5);
+                ru7.e().n(this, ru7.h5);
                 if (intValue2 == 200) {
                     try {
-                        dm6Var.E = (GoogleSignInAccount) lxe.b(intent2).getResult(ap.class);
-                        dm6Var.h(null);
+                        cm6Var.E = (GoogleSignInAccount) dxe.b(intent2).getResult(ap.class);
+                        cm6Var.h(null);
                         break;
                     } catch (ap e2) {
-                        mf4.g(e2, true);
+                        lf4.g(e2, true);
                     }
                 }
                 break;

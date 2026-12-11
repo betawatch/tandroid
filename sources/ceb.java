@@ -1,24 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class ceb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ glc b;
-    public final /* synthetic */ reb c;
+public final /* synthetic */ class ceb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ feb b;
 
-    public ceb(reb rebVar, long j, glc glcVar) {
-        this.c = rebVar;
-        this.a = j;
-        this.b = glcVar;
+    public /* synthetic */ ceb(feb febVar, byte b) {
+        this.a = b;
+        this.b = febVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new g99((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        feb febVar = this.b;
+        switch (b) {
+            case 0:
+                febVar.u = false;
+                febVar.w = true;
+                ru7.f(febVar.c).k(ru7.C5, febVar, Boolean.FALSE);
+                break;
+            case 1:
+                febVar.z = false;
+                break;
+            case 2:
+                febVar.k.clear();
+                febVar.d(true);
+                break;
+            default:
+                ru7.f(febVar.c).k(ru7.C5, febVar);
+                break;
+        }
     }
 }

@@ -1,151 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.BaseInterpolator;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class src implements lsf {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class src extends FrameLayout {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public src() {
-        this.a = -1L;
-        this.f = new rrc(this);
-        this.c = new ArrayList();
+    public src(Context context) {
+        super(context);
+        this.d = 68;
+        this.e = true;
     }
 
-    public final void a() {
-        if (this.b) {
-            ArrayList arrayList = (ArrayList) this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((qrc) obj).b();
-            }
-            this.b = false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
     }
 
-    public final void b() {
-        View view;
-        if (this.b) {
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                View childAt = getChildAt(i5);
+                if (childAt.getVisibility() != 8) {
+                    int i6 = this.c;
+                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+                }
+            }
             return;
         }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            qrc qrcVar = (qrc) obj;
-            long j = this.a;
-            if (j >= 0) {
-                qrcVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) qrcVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((urc) this.e) != null) {
-                qrcVar.d((rrc) this.f);
-            }
-            View view2 = (View) qrcVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
+        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < getChildCount(); i8++) {
+            View childAt2 = getChildAt(i8);
+            if (childAt2.getVisibility() != 8) {
+                int i9 = i7 * measuredWidth;
+                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
+                i7++;
             }
         }
-        this.b = true;
     }
 
-    @Override // lsf
-    public final oy zza() {
-        r0f r0fVar = (r0f) this.c;
-        long j = this.a;
-        ijf ijfVar = (ijf) this.d;
-        boolean z = this.b;
-        wv5 wv5Var = (wv5) this.e;
-        otf otfVar = (otf) this.f;
-        byte b = 21;
-        boolean z2 = false;
-        ao2 ao2Var = new ao2(b, z2);
-        z0e z0eVar = new z0e((byte) 10);
-        z0eVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        z0eVar.c = ijfVar;
-        z0eVar.d = Boolean.valueOf(z);
-        ao2Var.b = new xhf(z0eVar);
-        r0f.x.getClass();
-        Bitmap bitmap = wv5Var.a;
-        o5f.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        vec vecVar = new vec(b, z2);
-        vecVar.b = jhf.b;
-        vecVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ao2Var.c = new mhf(vecVar);
-        ao2Var.d = r0fVar.e.a();
-        if (otfVar != null) {
-            ArrayList arrayList = otfVar.d;
-            jnd jndVar = znd.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            oef.a(length, array);
-            ao2Var.f = znd.m(length, array);
-            ArrayList arrayList2 = otfVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    mtf mtfVar = (mtf) obj;
-                    uga ugaVar = new uga(b, z2);
-                    ugaVar.b = Integer.valueOf(mtfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    ugaVar.c = Integer.valueOf(mtfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    ugaVar.d = Integer.valueOf(mtfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    ugaVar.e = Integer.valueOf(mtfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    gqf gqfVar = new gqf(ugaVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    objArr[i] = gqfVar;
-                    i = i3;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
+        }
+        this.b = am.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
                 }
-                ao2Var.e = znd.m(i, objArr);
             }
         }
-        rg4 rg4Var = new rg4();
-        rg4Var.c = rif.b;
-        rg4Var.f = new epf(ao2Var);
-        return new oy(rg4Var, 0);
+        setMeasuredDimension(size, Math.max(i4, am.M(80.0f)));
     }
 
-    public /* synthetic */ src(r0f r0fVar, long j, ijf ijfVar, boolean z, wv5 wv5Var, otf otfVar) {
-        this.c = r0fVar;
-        this.a = j;
-        this.d = ijfVar;
-        this.b = z;
-        this.e = wv5Var;
-        this.f = otfVar;
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class t1e extends p0e {
-    @Override // p0e
-    public final void a(long j, Object obj) {
-        ((cod) ((jyd) qde.l(j, obj))).a = false;
+public final class t1e implements fy7 {
+    public static final t1e a = new t1e();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
     }
 
-    @Override // p0e
-    public final void b(swd swdVar, swd swdVar2, long j) {
-        jyd jydVar = (jyd) qde.l(j, swdVar);
-        jyd jydVar2 = (jyd) qde.l(j, swdVar2);
-        int size = jydVar.size();
-        int size2 = jydVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((cod) jydVar).a) {
-                jydVar = jydVar.f(size2 + size);
-            }
-            jydVar.addAll(jydVar2);
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            jydVar2 = jydVar;
-        }
-        qde.d(j, swdVar, jydVar2);
+        throw null;
     }
 }

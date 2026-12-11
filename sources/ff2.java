@@ -1,82 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ff2 extends FrameLayout implements fwb {
-    public final iwb a;
-    public final ImageView b;
-    public final qua c;
-    public final qua d;
-    public final qua e;
-    public final ef2 f;
-    public boolean h;
-    public boolean n;
+public final /* synthetic */ class ff2 implements ud, wh7, tk7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ of2 b;
 
-    public ff2(Context context, iwb iwbVar) {
-        super(context);
-        this.a = iwbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, k1f.e(52, 46, 51));
-        qua quaVar = new qua(context);
-        this.c = quaVar;
-        quaVar.setTextSize(14);
-        quaVar.setTypeface(bm.o());
-        addView(quaVar, k1f.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        qua quaVar2 = new qua(context);
-        this.d = quaVar2;
-        quaVar2.setTextSize(14);
-        dv7.i(quaVar2);
-        addView(quaVar2, k1f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        qua quaVar3 = new qua(context);
-        this.e = quaVar3;
-        quaVar3.setTextSize(14);
-        quaVar3.l(kh6.M0(2131743858, null), false);
-        quaVar3.setAlpha(0.0f);
-        addView(quaVar3, k1f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        ef2 ef2Var = new ef2(this, context, new wxa());
-        this.f = ef2Var;
-        ef2Var.setRoundRadius(bm.M(6.0f));
-        addView(ef2Var, k1f.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        updateColors();
+    public /* synthetic */ ff2(of2 of2Var, byte b) {
+        this.a = b;
+        this.b = of2Var;
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.lf));
-        hashSet.add(Integer.valueOf(nwb.nf));
-        hashSet.add(Integer.valueOf(nwb.Ml));
-        hashSet.add(Integer.valueOf(nwb.Xc));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.n) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // wh7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        of2 of2Var = this.b;
+        switch (b) {
+            case 2:
+                of2Var.r0(false);
+                return true;
+            case 3:
+                of2Var.r0(false);
+                return true;
+            default:
+                return of2Var.o0(tL_error);
         }
-        return false;
     }
 
-    @Override // fwb
-    public final void updateColors() {
-        int i = nwb.lf;
-        iwb iwbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(nwb.w0(i, iwbVar), PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(nwb.w0(nwb.nf, iwbVar));
-        int i2 = nwb.Ml;
-        int w0 = nwb.w0(i2, iwbVar);
-        qua quaVar = this.d;
-        quaVar.setTextColor(w0);
-        quaVar.setLinkTextColor(nwb.w0(nwb.Xc, iwbVar));
-        this.e.setTextColor(nwb.w0(i2, iwbVar));
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        byte b2 = 0;
+        of2 of2Var = this.b;
+        switch (b) {
+            case 0:
+                of2Var.p0(true);
+                break;
+            case 1:
+                of2 of2Var2 = this.b;
+                of2Var2.r0(true);
+                hf2 hf2Var = new hf2(of2Var2, b2);
+                if (!of2Var2.L && !of2Var2.M) {
+                    of2Var2.getMessagesController().k(of2Var2.x.id, of2Var2.w, of2Var2.Z0, of2Var2, true, hf2Var, new ff2(of2Var2, (byte) 3));
+                    break;
+                } else {
+                    of2Var2.getMessagesController().e5(of2Var2.x.id, of2Var2.w, of2Var2.L ? of2Var2.N : of2.f0(false), of2Var2.T, false, of2Var2, of2Var2.a1, of2Var2.L, of2Var2.Z0, hf2Var, new ff2(of2Var2, (byte) 2));
+                    break;
+                }
+            case 2:
+            case 3:
+            default:
+                of2Var.getClass();
+                of2Var.presentFragment(new tfc(6, null));
+                break;
+            case 4:
+                of2Var.finishFragment();
+                break;
+            case 5:
+                of2Var.getClass();
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                l92 l92Var = new l92(of2Var, twoStepVerificationActivity, (byte) 5);
+                twoStepVerificationActivity.Z = (byte) 0;
+                twoStepVerificationActivity.b0 = l92Var;
+                of2Var.presentFragment(twoStepVerificationActivity);
+                break;
+        }
+    }
+
+    @Override // tk7
+    public final void run(long j) {
+        this.b.n0(j);
     }
 }

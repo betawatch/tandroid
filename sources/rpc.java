@@ -1,40 +1,41 @@
 // default package
 
+import android.R;
+import android.content.Context;
 import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rpc implements View.OnApplyWindowInsetsListener {
-    public sbd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ gz7 c;
+public abstract class rpc {
+    public static final Method a;
 
-    public rpc(View view, gz7 gz7Var) {
-        this.b = view;
-        this.c = gz7Var;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        sbd h = sbd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        gz7 gz7Var = this.c;
-        if (i < 30) {
-            spc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return gz7Var.f0(view, h).g();
+    static {
+        if (Build.VERSION.SDK_INT == 25) {
+            try {
+                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
             }
         }
-        this.a = h;
-        sbd f0 = gz7Var.f0(view, h);
-        if (i >= 30) {
-            return f0.g();
+    }
+
+    public static float a(ViewConfiguration viewConfiguration, Context context) {
+        Method method;
+        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+            try {
+                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
         }
-        WeakHashMap weakHashMap = aqc.a;
-        qpc.c(view);
-        return f0.g();
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
+            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        }
+        return 0.0f;
     }
 }

@@ -1,32 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public class im9 implements Parcelable {
-    public static final Parcelable.Creator<im9> CREATOR = new e37(18);
-    public pq5 a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class im9 implements TextWatcher {
+    public final /* synthetic */ jm9 a;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public im9(jm9 jm9Var) {
+        this.a = jm9Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            pq5 pq5Var = this.a;
-            if (pq5Var == null) {
-                pq5Var = new hm9(this);
-                this.a = pq5Var;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        jm9 jm9Var = this.a;
+        if (jm9Var.Z1 != null) {
+            jm9Var.Z1 = null;
+            jm9Var.W1.i(jh6.M0(2131754044, null), true, true);
+            rhc rhcVar = jm9Var.Q1;
+            if (rhcVar != null) {
+                rhcVar.O(true);
             }
-            parcel.writeStrongBinder(pq5Var.asBinder());
         }
+        jm9Var.T0();
     }
 
-    public void a(int i, Bundle bundle) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

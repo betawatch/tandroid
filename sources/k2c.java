@@ -1,28 +1,315 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.Arrays;
+import java.util.Map;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class k2c extends l2c {
-    @Override // l2c
-    /* renamed from: B */
-    public final l2c s() {
-        super.s();
-        this.m = new qz();
-        return this;
+public final class k2c {
+    public static final char[] r;
+    public static final int[] s = {8364, ru7.M1, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, ru7.W5, 8249, ru7.I5, ru7.W1, 381, ru7.Y1, ru7.Z1, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, ru7.X5, 8250, ru7.J5, ru7.m2, 382, 376};
+    public final rl1 a;
+    public final p58 b;
+    public xz5 d;
+    public f2c i;
+    public final e2c j;
+    public final d2c k;
+    public final z1c l;
+    public final b2c m;
+    public final a2c n;
+    public String o;
+    public final int[] p;
+    public final int[] q;
+    public a5c c = a5c.a;
+    public boolean e = false;
+    public String f = null;
+    public final StringBuilder g = new StringBuilder(1024);
+    public final StringBuilder h = new StringBuilder(1024);
+
+    static {
+        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
+        r = cArr;
+        Arrays.sort(cArr);
     }
 
-    @Override // l2c, zz5
-    public final /* bridge */ /* synthetic */ zz5 s() {
-        s();
-        return this;
+    public k2c(rl1 rl1Var, p58 p58Var) {
+        e2c e2cVar = new e2c(2);
+        e2cVar.m = new oz();
+        this.j = e2cVar;
+        this.k = new d2c(3);
+        this.l = new z1c(5, (byte) 2);
+        this.m = new b2c();
+        this.n = new a2c();
+        this.p = new int[1];
+        this.q = new int[2];
+        this.a = rl1Var;
+        this.b = p58Var;
     }
 
-    @Override // zz5
-    public final String toString() {
-        qz qzVar = this.m;
-        if (qzVar == null || qzVar.a <= 0) {
-            return "<" + z() + ">";
+    public final void a(a5c a5cVar) {
+        this.a.a();
+        this.c = a5cVar;
+    }
+
+    public final void b(String str) {
+        p58 p58Var = this.b;
+        if (p58Var.size() < 0) {
+            rl1 rl1Var = this.a;
+            p58Var.add(new bo5(rl1Var.f + rl1Var.e, "Invalid character reference: %s", new Object[]{str}));
         }
-        return "<" + z() + " " + this.m.toString() + ">";
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x002d, code lost:
+    
+        if (java.util.Arrays.binarySearch(k2c.r, r3[r1.e]) >= 0) goto L11;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int[] c(Character ch, boolean z) {
+        int i;
+        char c;
+        int i2;
+        char c2;
+        char c3;
+        char c4;
+        char c5;
+        int[] iArr;
+        int i3;
+        String c6;
+        char c7;
+        int i4;
+        int i5;
+        rl1 rl1Var = this.a;
+        String[] strArr = rl1Var.h;
+        char[] cArr = rl1Var.a;
+        if (!rl1Var.j() && (ch == null || ch.charValue() != rl1Var.i())) {
+            rl1Var.b();
+            if (!rl1Var.j()) {
+            }
+            rl1Var.g = rl1Var.e;
+            boolean k = rl1Var.k("#");
+            int[] iArr2 = this.p;
+            if (k) {
+                boolean l = rl1Var.l("X");
+                if (l) {
+                    rl1Var.b();
+                    int i6 = rl1Var.e;
+                    while (true) {
+                        i5 = rl1Var.e;
+                        iArr = null;
+                        if (i5 >= rl1Var.c) {
+                            c5 = 0;
+                            break;
+                        }
+                        char c8 = cArr[i5];
+                        if (c8 < '0' || c8 > '9') {
+                            c5 = 0;
+                            if (c8 >= 'A') {
+                                if (c8 <= 'F') {
+                                    continue;
+                                }
+                            }
+                            if (c8 < 'a' || c8 > 'f') {
+                                break;
+                            }
+                        }
+                        rl1Var.e = i5 + 1;
+                    }
+                    c6 = rl1.c(cArr, strArr, i6, i5 - i6);
+                } else {
+                    c5 = 0;
+                    iArr = null;
+                    rl1Var.b();
+                    int i7 = rl1Var.e;
+                    while (true) {
+                        i3 = rl1Var.e;
+                        if (i3 >= rl1Var.c || (c7 = cArr[i3]) < '0' || c7 > '9') {
+                            break;
+                        }
+                        rl1Var.e = i3 + 1;
+                    }
+                    c6 = rl1.c(cArr, strArr, i7, i3 - i7);
+                }
+                if (c6.length() == 0) {
+                    b("numeric reference with no numerals");
+                    rl1Var.e = rl1Var.g;
+                    return iArr;
+                }
+                if (!rl1Var.k(";")) {
+                    b("missing semicolon");
+                }
+                try {
+                    i4 = Integer.valueOf(c6, l ? 16 : 10).intValue();
+                } catch (NumberFormatException unused) {
+                    i4 = -1;
+                }
+                if (i4 == -1 || ((i4 >= 55296 && i4 <= 57343) || i4 > 1114111)) {
+                    b("character outside of valid range");
+                    iArr2[c5] = 65533;
+                    return iArr2;
+                }
+                if (i4 >= 128 && i4 < 160) {
+                    b("character is not a valid unicode code point");
+                    i4 = s[i4 - 128];
+                }
+                iArr2[c5] = i4;
+                return iArr2;
+            }
+            rl1Var.b();
+            int i8 = rl1Var.e;
+            while (true) {
+                int i9 = rl1Var.e;
+                if (i9 >= rl1Var.c || (((c4 = cArr[i9]) < 'A' || c4 > 'Z') && ((c4 < 'a' || c4 > 'z') && !Character.isLetter(c4)))) {
+                    break;
+                }
+                rl1Var.e++;
+            }
+            while (true) {
+                i = rl1Var.e;
+                if (i >= rl1Var.c || (c3 = cArr[i]) < '0' || c3 > '9') {
+                    break;
+                }
+                rl1Var.e = i + 1;
+            }
+            String c9 = rl1.c(cArr, strArr, i8, i - i8);
+            boolean m = rl1Var.m(';');
+            Map map = ep2.a;
+            if (!map.containsKey(c9) || !m) {
+                rl1Var.e = rl1Var.g;
+                if (!m) {
+                    return null;
+                }
+                b("invalid named referenece '" + c9 + "'");
+                return null;
+            }
+            if (z && (rl1Var.o() || ((!rl1Var.j() && (c2 = cArr[rl1Var.e]) >= '0' && c2 <= '9') || rl1Var.n('=', '-', '_')))) {
+                rl1Var.e = rl1Var.g;
+                return null;
+            }
+            if (!rl1Var.k(";")) {
+                b("missing semicolon");
+            }
+            String str = (String) map.get(c9);
+            int[] iArr3 = this.q;
+            if (str != null) {
+                i2 = str.length();
+                c = 0;
+                if (i2 == 1) {
+                    iArr3[0] = str.charAt(0);
+                } else {
+                    iArr3[0] = str.charAt(0);
+                    iArr3[1] = str.charAt(1);
+                }
+            } else {
+                c = 0;
+                i2 = 0;
+            }
+            if (i2 == 1) {
+                iArr2[c] = iArr3[c];
+                return iArr2;
+            }
+            if (i2 == 2) {
+                return iArr3;
+            }
+            ih6.i("Unexpected characters returned for ".concat(c9));
+            return null;
+        }
+        return null;
+    }
+
+    public final f2c d(boolean z) {
+        f2c f2cVar;
+        if (z) {
+            f2cVar = this.j;
+            f2cVar.s();
+        } else {
+            f2cVar = this.k;
+            f2cVar.s();
+        }
+        this.i = f2cVar;
+        return f2cVar;
+    }
+
+    public final void e() {
+        xz5.t(this.h);
+    }
+
+    public final void f(char c) {
+        h(String.valueOf(c));
+    }
+
+    public final void g(xz5 xz5Var) {
+        if (this.e) {
+            ih6.i("There is an unread token pending!");
+            return;
+        }
+        this.d = xz5Var;
+        this.e = true;
+        int i = xz5Var.b;
+        if (i == 2) {
+            this.o = ((e2c) xz5Var).e;
+            return;
+        }
+        if (i != 3 || ((d2c) xz5Var).m == null) {
+            return;
+        }
+        p58 p58Var = this.b;
+        if (p58Var.size() < 0) {
+            rl1 rl1Var = this.a;
+            int i2 = rl1Var.f + rl1Var.e;
+            bo5 bo5Var = new bo5();
+            bo5Var.b = i2;
+            bo5Var.c = "Attributes incorrectly present on end tag";
+            p58Var.add(bo5Var);
+        }
+    }
+
+    public final void h(String str) {
+        if (this.f == null) {
+            this.f = str;
+            return;
+        }
+        StringBuilder sb = this.g;
+        if (sb.length() == 0) {
+            sb.append(this.f);
+        }
+        sb.append(str);
+    }
+
+    public final void i() {
+        g(this.n);
+    }
+
+    public final void j() {
+        g(this.m);
+    }
+
+    public final void k() {
+        f2c f2cVar = this.i;
+        if (f2cVar.g != null) {
+            f2cVar.A();
+        }
+        g(this.i);
+    }
+
+    public final void l(a5c a5cVar) {
+        p58 p58Var = this.b;
+        if (p58Var.size() < 0) {
+            rl1 rl1Var = this.a;
+            p58Var.add(new bo5(rl1Var.f + rl1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{a5cVar}));
+        }
+    }
+
+    public final void m(a5c a5cVar) {
+        p58 p58Var = this.b;
+        if (p58Var.size() < 0) {
+            rl1 rl1Var = this.a;
+            p58Var.add(new bo5(rl1Var.f + rl1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(rl1Var.i()), a5cVar}));
+        }
+    }
+
+    public final boolean n() {
+        return this.o != null && this.i.z().equalsIgnoreCase(this.o);
     }
 }

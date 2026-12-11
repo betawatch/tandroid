@@ -1,16 +1,17 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kq0 extends LinearLayout {
-    public TextView a;
-    public ac b;
-    public String c;
+public final class kq0 extends o77 {
+    public final /* synthetic */ nq0 p;
 
-    public String getCommand() {
-        return this.c;
+    public kq0(nq0 nq0Var) {
+        this.p = nq0Var;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

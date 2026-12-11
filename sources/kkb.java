@@ -1,33 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kkb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nkb b;
+public final class kkb extends fo5 {
+    public final /* synthetic */ ukb S0;
 
-    public /* synthetic */ kkb(nkb nkbVar, byte b) {
-        this.a = b;
-        this.b = nkbVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nkb nkbVar = this.b;
-        switch (b) {
-            case 0:
-                zkb zkbVar = nkbVar.i0;
-                zkbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.V();
-                break;
-            default:
-                zkb zkbVar2 = nkbVar.i0;
-                zkbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar2.V();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kkb(ukb ukbVar, int i, Context context, ukb ukbVar2, e83 e83Var) {
+        super(i, context, ukbVar2, e83Var);
+        this.S0 = ukbVar;
     }
 }

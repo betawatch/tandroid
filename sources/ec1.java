@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ec1 extends gz2 {
-    sv2 b(Object obj, vv4 vv4Var);
+public interface ec1 extends dz2 {
+    qv2 b(Object obj, tv4 tv4Var);
 
     void e(Object obj);
 }

@@ -1,51 +1,135 @@
 // default package
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class m28 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public abstract class m28 extends ye9 {
+    public static final Paint l3;
+    public static final Paint m3;
+    private static Path n3;
+    public static final Paint o3;
+    public final Paint g3;
+    public final Paint h3;
+    public int i3;
+    public le8 j3;
+    public tv2 k3;
 
-    public void a(wqc wqcVar, Object obj) {
-        wqcVar.removeView(((jw) obj).b);
+    static {
+        Paint paint = new Paint(1);
+        l3 = paint;
+        Paint paint2 = new Paint(1);
+        m3 = paint2;
+        paint.setColor(-2013265920);
+        paint2.setColor(-1996488705);
+        n3 = new Path();
+        o3 = new Paint(1);
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
+    public m28(Context context) {
+        super(context, null);
+        this.g3 = new Paint(1);
+        Paint paint = new Paint(1);
+        this.h3 = paint;
+        this.i3 = -1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(am.M(2.0f));
+        setPadding(am.M(8.0f), am.M(8.0f), am.M(8.0f), am.M(8.0f));
+        setLayoutManager(new gb5(7));
+        setAdapter(new k28(this, context));
+        setOverScrollMode(2);
+        setOnItemClickListener(new lk4(this, (byte) 15));
     }
 
-    public CharSequence d(int i) {
-        return null;
+    public static void G1(Canvas canvas, RectF rectF, int i) {
+        float f = rectF.left;
+        while (f <= rectF.right) {
+            float f2 = rectF.top;
+            while (f2 <= rectF.bottom) {
+                float f3 = i;
+                float f4 = f + f3;
+                float f5 = f2 + f3;
+                Paint paint = l3;
+                Canvas canvas2 = canvas;
+                canvas2.drawRect(f, f2, f4, f5, paint);
+                float f6 = i << 1;
+                float f7 = f + f6;
+                Paint paint2 = m3;
+                float f8 = f2;
+                canvas2.drawRect(f4, f8, f7, f5, paint2);
+                float f9 = f8 + f6;
+                canvas2.drawRect(f4, f5, f7, f9, paint);
+                canvas2.drawRect(f, f5, f4, f9, paint2);
+                canvas = canvas2;
+                f2 = f9;
+            }
+            f += i << 1;
+            canvas = canvas;
+        }
     }
 
-    public abstract Object e(wqc wqcVar, int i);
-
-    public boolean f(View view, Object obj) {
-        return ((jw) obj).b == view;
+    public static void H1(float f, float f2, float f3, int i, Canvas canvas) {
+        Paint paint = o3;
+        paint.setColor(i);
+        if (paint.getAlpha() == 255) {
+            canvas.drawCircle(f, f2, f3, paint);
+            return;
+        }
+        RectF rectF = am.P;
+        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+        paint.setAlpha(ru7.d4);
+        canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
+        n3.rewind();
+        n3.moveTo(rectF.centerX(), rectF.centerY());
+        n3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+        n3.moveTo(rectF.centerX(), rectF.centerY());
+        n3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+        n3.addArc(rectF, -45.0f, 180.0f);
+        canvas.save();
+        canvas.clipPath(n3);
+        G1(canvas, rectF, am.M(4.0f));
+        canvas.restore();
+        paint.setColor(i);
+        canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
     }
 
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
+    public final void I1(boolean z, float f) {
+        float interpolation = z ? r63.g.getInterpolation(f) : r63.i.getInterpolation(f);
+        float childCount = 1.0f / (getChildCount() - 1);
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (i == 0) {
+                childAt.setAlpha(interpolation == 1.0f ? 1.0f : 0.0f);
+            } else {
+                float f2 = i * childCount;
+                float min = Math.min(interpolation, f2) / f2;
+                childAt.setScaleX(min);
+                childAt.setScaleY(min);
             }
         }
-        this.a.notifyChanged();
+        invalidate();
     }
 
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
+    public int getSelectedColorIndex() {
+        return this.i3;
     }
 
-    public void h(int i) {
+    public void setColorListener(tv2 tv2Var) {
+        this.k3 = tv2Var;
+    }
+
+    public void setColorPalette(le8 le8Var) {
+        this.j3 = le8Var;
+        getAdapter().f();
+    }
+
+    public void setSelectedColorIndex(int i) {
+        this.i3 = i;
+        getAdapter().f();
     }
 }

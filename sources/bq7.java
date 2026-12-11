@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class bq7 {
-    public final cu5 a;
-    public final int[] b;
+import java.io.IOException;
 
-    public bq7(mh9 mh9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = cu5.q(mh9Var);
-                this.b = iArr;
-                break;
-            default:
-                this.a = cu5.q(mh9Var);
-                this.b = iArr;
-                break;
-        }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class bq7 extends Exception {
+    public final int a;
+
+    public bq7(String str) {
+        super(str);
+        this.a = 13;
+    }
+
+    public bq7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

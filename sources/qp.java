@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class qp extends urc {
+public final class qp extends krc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class qp extends urc {
         this.b = obj;
     }
 
-    @Override // urc, trc
+    @Override // krc, jrc
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class qp extends urc {
                 aqVar.E.setVisibility(0);
                 if (aqVar.E.getParent() instanceof View) {
                     View view = (View) aqVar.E.getParent();
-                    WeakHashMap weakHashMap = aqc.a;
-                    qpc.c(view);
+                    WeakHashMap weakHashMap = qpc.a;
+                    gpc.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // trc
+    @Override // jrc
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -62,15 +62,15 @@ public final class qp extends urc {
                     popupWindow.dismiss();
                 } else if (aqVar3.E.getParent() instanceof View) {
                     View view = (View) aqVar3.E.getParent();
-                    WeakHashMap weakHashMap = aqc.a;
-                    qpc.c(view);
+                    WeakHashMap weakHashMap = qpc.a;
+                    gpc.c(view);
                 }
                 aqVar3.E.e();
                 aqVar3.H.d(null);
                 aqVar3.H = null;
                 ViewGroup viewGroup = aqVar3.K;
-                WeakHashMap weakHashMap2 = aqc.a;
-                qpc.c(viewGroup);
+                WeakHashMap weakHashMap2 = qpc.a;
+                gpc.c(viewGroup);
                 break;
         }
     }

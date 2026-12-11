@@ -1,57 +1,80 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class cpd extends Binder implements IInterface {
-    @Override // android.os.Binder
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        m1e m1eVar = (m1e) this;
-        if (i == 1) {
-            m1eVar.init(uy7.T(parcel.readStrongBinder()));
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 2) {
-            String readString = parcel.readString();
-            int i3 = kud.a;
-            boolean booleanFlagValue = m1eVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        if (i == 3) {
-            int intFlagValue = m1eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(intFlagValue);
-            return true;
-        }
-        if (i == 4) {
-            long longFlagValue = m1eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeLong(longFlagValue);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        String stringFlagValue = m1eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-        parcel2.writeNoException();
-        parcel2.writeString(stringFlagValue);
-        return true;
+public final class cpd extends c4 {
+    public static final Parcelable.Creator<cpd> CREATOR = new ktf(13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public cpd() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    @Override // android.os.IInterface
-    public IBinder asBinder() {
-        return this;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            zr8.z("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            zr8.z("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        int i2 = this.a;
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.l(parcel, 3, this.c);
+        i7f.l(parcel, 4, this.d);
+        i7f.c(parcel, 5, this.e);
+        i7f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        i7f.s(parcel, r);
+    }
+
+    public cpd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

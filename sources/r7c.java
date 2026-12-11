@@ -1,211 +1,161 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class r7c extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ f8c b;
+public final class r7c extends na {
+    public final /* synthetic */ z7c d;
 
-    public r7c(f8c f8cVar, Context context) {
-        this.b = f8cVar;
-        this.a = context;
+    public r7c(z7c z7cVar) {
+        this.d = z7cVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
+    @Override // xe9
+    public final boolean D(zf9 zf9Var) {
+        int i = zf9Var.f;
+        return i == 0 || i == 3;
+    }
+
+    @Override // df9
+    public final int b() {
+        return this.d.b.size() + 1;
+    }
+
+    @Override // df9
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
+        }
+        return ((s7c) this.d.b.get(i)).a;
+    }
+
+    @Override // df9
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x010b  */
+    @Override // df9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(zf9 zf9Var, int i) {
+        w7c w7cVar;
         int i2;
-        TLRPC.ChatParticipants chatParticipants;
-        f7c f7cVar;
-        int i3;
         boolean z;
-        c8c c8cVar;
-        TLRPC.TL_forumTopic tL_forumTopic;
-        f8c f8cVar = this.b;
-        f7c f7cVar2 = f8cVar.s;
-        ArrayList arrayList = f8cVar.b;
-        HashSet hashSet = f8cVar.b0;
-        long j = f8cVar.a;
-        if (i == -1) {
-            if (hashSet.size() <= 0) {
-                f8cVar.finishFragment();
+        int i3;
+        z7c z7cVar = this.d;
+        ArrayList arrayList = z7cVar.b;
+        long j = z7cVar.a;
+        int i4 = zf9Var.f;
+        View view = zf9Var.a;
+        if (i4 != 0) {
+            boolean z2 = true;
+            if (i4 == 3) {
+                w7c w7cVar2 = (w7c) view;
+                w7cVar2.setCurrentDialogId(-j);
+                if (i == arrayList.size() - 1 && !z7cVar.O.X0()) {
+                    z2 = false;
+                }
+                w7cVar2.a5 = z2;
+                w7cVar2.b5 = i;
                 return;
             }
-            f8cVar.D0();
+            return;
         }
-        TLRPC.TL_forumTopic tL_forumTopic2 = null;
-        int i4 = 0;
-        switch (i) {
-            case 1:
-                f7c f7cVar3 = f8cVar.getMessagesController().j4;
-                f7cVar3.getClass();
-                TLRPC.TL_channels_toggleViewForumAsMessages tL_channels_toggleViewForumAsMessages = new TLRPC.TL_channels_toggleViewForumAsMessages();
-                tL_channels_toggleViewForumAsMessages.channel_id = f7cVar3.getMessagesController().h1(j);
-                tL_channels_toggleViewForumAsMessages.enabled = true;
-                f7cVar3.getConnectionsManager().sendRequest(tL_channels_toggleViewForumAsMessages, new uu9(f7cVar3, (byte) 16));
-                f8cVar.J = true;
-                kw1 kw1Var = new kw1(j07.k(j, "chat_id"));
-                kw1Var.Ia = true;
-                f8cVar.presentFragment(kw1Var);
-                break;
-            case 2:
-                TLRPC.ChatFull N0 = f8cVar.getMessagesController().N0(j);
-                TLRPC.ChatFull chatFull = f8cVar.K;
-                if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
-                    N0.participants = chatParticipants;
+        TLRPC.TL_forumTopic tL_forumTopic = ((s7c) z7cVar.b.get(i)).c;
+        int i5 = i + 1;
+        TLRPC.TL_forumTopic tL_forumTopic2 = i5 < z7cVar.b.size() ? ((s7c) z7cVar.b.get(i5)).c : null;
+        w7c w7cVar3 = (w7c) view;
+        TLRPC.Message message = tL_forumTopic.topMessage;
+        TLRPC.TL_forumTopic tL_forumTopic3 = w7cVar3.N;
+        int i6 = tL_forumTopic3 == null ? 0 : tL_forumTopic3.id;
+        int i7 = tL_forumTopic.id;
+        boolean z3 = i6 == i7 && w7cVar3.b5 == i && z7cVar.H;
+        if (message != null) {
+            i3 = ((e) z7cVar).currentAccount;
+            ca7 ca7Var = new ca7(i3, message, false, false);
+            if (!z7cVar.getMessagesController().B2(-j)) {
+                TLRPC.TL_forumTopic tL_forumTopic4 = tL_forumTopic2;
+                w7cVar = w7cVar3;
+                i2 = i7;
+                boolean z4 = z3;
+                w7cVar.f0(tL_forumTopic, -j, ca7Var, z7cVar.isInPreviewMode(), z4);
+                z = z4;
+                w7cVar.a5 = i != arrayList.size() - 1 || z7cVar.O.X0();
+                boolean z5 = tL_forumTopic.pinned;
+                w7cVar.t2 = z5 && (tL_forumTopic4 == null || !tL_forumTopic4.pinned);
+                w7cVar.setPinForced(z5 && !tL_forumTopic.hidden);
+                w7cVar.b5 = i;
+                if (!z7cVar.getMessagesController().B2(-j)) {
+                    w7cVar.setTopicIcon(tL_forumTopic);
                 }
-                if (N0 != null) {
-                    wn6 wn6Var = new wn6();
-                    if (N0.participants != null) {
-                        while (i4 < N0.participants.participants.size()) {
-                            wn6Var.k(N0.participants.participants.get(i4).user_id, null);
-                            i4++;
-                        }
-                    }
-                    long j2 = N0.id;
-                    i2 = ((e) f8cVar).currentAccount;
-                    p7c p7cVar = new p7c(this, this.a, i2, wn6Var, N0.id, f8cVar, j2);
-                    p7cVar.b2 = new q12((Object) this, j2, (byte) 13);
-                    p7cVar.show();
-                    break;
-                }
-                break;
-            case 3:
-                l6c f0 = l6c.f0(j, 0L);
-                f8cVar.presentFragment(f0);
-                bm.g3(new g6c(f0, (byte) 1), 200L);
-                break;
-            case 4:
-            case 5:
-                if (hashSet.size() > 0) {
-                    f8cVar.D0 = true;
-                    f8cVar.O0 = true;
-                    f7c f7cVar4 = f8cVar.s;
-                    long j3 = f8cVar.a;
-                    int intValue = ((Integer) hashSet.iterator().next()).intValue();
-                    if (i == 4) {
-                        f7cVar = f7cVar4;
-                        i3 = intValue;
-                        z = true;
-                    } else {
-                        f7cVar = f7cVar4;
-                        i3 = intValue;
-                        z = false;
-                    }
-                    f7cVar.t(j3, i3, z, f8cVar);
-                }
-                f8cVar.D0();
-                break;
-            case 6:
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    f8cVar.getNotificationsController().G(-j, ((Integer) it.next()).intValue(), f8cVar.C0);
-                }
-                f8cVar.D0();
-                break;
-            case 7:
-                f8cVar.E0(hashSet, new psb(this, (byte) 16));
-                break;
-            case 8:
-                ArrayList arrayList2 = new ArrayList(hashSet);
-                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                    TLRPC.TL_forumTopic f = f7cVar2.f(j, ((Integer) arrayList2.get(i5)).intValue());
-                    if (f != null) {
-                        f8cVar.getMessagesController().w3(-j, f.id);
-                        xi7 messagesController = f8cVar.getMessagesController();
-                        long j4 = -j;
-                        int i6 = f.top_message;
-                        TLRPC.Message message = f.topMessage;
-                        messagesController.r3(j4, i6, 0, message != null ? message.date : 0, false, f.id, 0, true, 0);
-                        f8cVar.getMessagesStorage().g2(f.top_message, 0, f8cVar.a, f.id);
-                    }
-                }
-                f8cVar.D0();
-                break;
-            case 9:
-            case 10:
-                f8cVar.O0 = true;
-                ArrayList arrayList3 = new ArrayList(hashSet);
-                for (int i7 = 0; i7 < arrayList3.size(); i7++) {
-                    f7cVar2.z(((Integer) arrayList3.get(i7)).intValue(), j, i == 9);
-                }
-                f8cVar.D0();
-                break;
-            case 11:
-                TLRPC.Chat M0 = f8cVar.getMessagesController().M0(Long.valueOf(j));
-                dk.r(f8cVar, false, M0, null, false, true, false, false, new v7a(this, M0, (byte) 14));
-                break;
-            case 12:
-            case 13:
-                int i8 = 0;
-                while (true) {
-                    if (i8 < f8cVar.O.getChildCount()) {
-                        View childAt = f8cVar.O.getChildAt(i8);
-                        if ((childAt instanceof c8c) && (tL_forumTopic = (c8cVar = (c8c) childAt).N) != null && tL_forumTopic.id == 1) {
-                            tL_forumTopic2 = tL_forumTopic;
-                        } else {
-                            i8++;
-                        }
-                    } else {
-                        c8cVar = null;
-                    }
-                }
-                if (tL_forumTopic2 == null) {
-                    while (true) {
-                        if (i4 < arrayList.size()) {
-                            if (arrayList.get(i4) == null || ((y7c) arrayList.get(i4)).c == null || ((y7c) arrayList.get(i4)).c.id != 1) {
-                                i4++;
-                            } else {
-                                tL_forumTopic2 = ((y7c) arrayList.get(i4)).c;
-                            }
-                        }
-                    }
-                }
-                if (tL_forumTopic2 != null) {
-                    if (f8cVar.y <= 0) {
-                        f8cVar.F = true;
-                        f8cVar.E = (byte) 2;
-                    }
-                    f8cVar.getMessagesController().j4.A(1, j, tL_forumTopic2.hidden);
-                    if (c8cVar != null) {
-                        f8cVar.d1 = c8cVar;
-                    }
-                    s7c s7cVar = f8cVar.O;
-                    boolean z2 = !tL_forumTopic2.hidden;
-                    int i9 = d8c.p3;
-                    s7cVar.I1(z2, c8cVar);
-                    f8cVar.Z0(true, true);
-                    if (c8cVar != null) {
-                        c8cVar.setTopicIcon(c8cVar.c5);
-                    }
-                }
-                f8cVar.D0();
-                break;
-            case 14:
-                if (we2.N(f8cVar.getMessagesController().M0(Long.valueOf(j)))) {
-                    tp0 tp0Var = new tp0(-j);
-                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = f8cVar.Y;
-                    tp0Var.U = tL_premium_boostsStatus;
-                    if (tL_premium_boostsStatus != null) {
-                        tp0Var.getMessagesController().G0().b(tp0Var.S, tp0Var.U, new kp0(tp0Var, (byte) 0));
-                    }
-                    f8cVar.presentFragment(tp0Var);
-                    break;
-                } else {
-                    f8cVar.getNotificationCenter().k(dv7.q3, Long.valueOf(-j));
-                    break;
-                }
-            case 15:
-                tj9.A0(-j, f8cVar);
-                break;
+                w7cVar.c0(z7cVar.b0.contains(Integer.valueOf(i2)), z);
+                w7cVar.setDialogSelected(z7cVar.R0 != ((long) i2));
+                w7cVar.Z(z7cVar.c0, true);
+            }
+            w7cVar3.q0 = true;
+            w7cVar3.x = true;
+            w7cVar3.N = tL_forumTopic;
+            w7cVar3.I = (byte) 72;
+            w7cVar3.U = 42.0f;
+            w7cVar3.J = (byte) 72;
+            w7cVar3.K = (byte) 78;
+            long n = fi3.n(tL_forumTopic.from_id);
+            int i8 = message.date;
+            i2 = i7;
+            w7cVar3.d0(n, ca7Var, i8, false, false);
+            w7cVar3.s0 = true;
+            w7cVar3.s2 = i5 < b();
+            w7cVar = w7cVar3;
+        } else {
+            w7cVar = w7cVar3;
+            i2 = i7;
         }
+        z = z3;
+        if (!z7cVar.getMessagesController().B2(-j)) {
+        }
+        w7cVar.c0(z7cVar.b0.contains(Integer.valueOf(i2)), z);
+        w7cVar.setDialogSelected(z7cVar.R0 != ((long) i2));
+        w7cVar.Z(z7cVar.c0, true);
+    }
+
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        z7c z7cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                q7c q7cVar = new q7c(this, z7cVar.getParentActivity());
+                z7cVar.F0 = q7cVar;
+                return new ie9(q7cVar);
+            }
+            ao4 ao4Var = new ao4(viewGroup.getContext(), null);
+            ao4Var.setViewType(24);
+            ao4Var.setIsSingleCell(true);
+            ao4Var.x = true;
+            return new ie9(ao4Var);
+        }
+        w7c w7cVar = new w7c(z7cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) z7cVar).currentAccount;
+            boolean x = rjc.x(li7.s1(i2).X1(Long.valueOf(-z7cVar.a)));
+            w7cVar.setForumIcon(zr4.e(wr4.k[0], ""));
+            w7cVar.setTitleOverride(jh6.M0(!x ? 2131753053 : 2131753055, null));
+            w7cVar.setCustomMessage(jh6.M0(!x ? 2131753054 : 2131753056, null));
+        }
+        z = ((e) z7cVar).inPreviewMode;
+        w7cVar.k0 = z;
+        w7cVar.setArchivedPullAnimation(z7cVar.x);
+        return new ie9(w7cVar);
     }
 }

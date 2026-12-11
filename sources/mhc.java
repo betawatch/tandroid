@@ -1,74 +1,11 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class mhc {
+    public static final mhc a = new mhc();
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class mhc extends TextView {
-    public boolean a;
-    public final gn b;
-    public bk2 c;
-
-    public mhc(Activity activity) {
-        super(activity);
-        this.b = new gn(this, 0L, 350L, t63.h);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d <= 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        if (d < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            float f = 1.0f - (0.2f * d);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, bm.M(-12.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c == null) {
-            bk2 bk2Var = new bk2(bm.M(16.0f), bm.M(2.0f), getCurrentTextColor());
-            this.c = bk2Var;
-            bk2Var.setCallback(this);
-        }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - d;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (bm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * bm.M(12.0f))));
-        this.c.setAlpha((int) (d * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    public final String toString() {
+        return "kotlin.Unit";
     }
 }

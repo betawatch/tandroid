@@ -1,32 +1,23 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.util.Size;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class zu9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class zu9 {
+    public final pw9 a;
+    public final qw9 b;
+    public final rw9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
 
-    public zu9(int i) {
-        this.b = i;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.O(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
-        }
-    }
-
-    public zu9(float f) {
-        this.b = f;
+    public zu9(pw9 pw9Var, qw9 qw9Var, rw9 rw9Var, Size size, float f, boolean z) {
+        this.a = pw9Var;
+        this.b = qw9Var;
+        this.c = rw9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

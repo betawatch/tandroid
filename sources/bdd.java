@@ -1,41 +1,51 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class bdd extends oed {
-    public final /* synthetic */ IBinder h;
-    public final /* synthetic */ tga n;
+public final class bdd extends cdd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ cdd w;
 
-    public bdd(tga tgaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = tgaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bdd(cdd cddVar, int i, int i2) {
+        super((byte) 0);
+        this.w = cddVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // oed
-    public final void b() {
-        ddd dddVar = (ddd) this.n.b;
-        dddVar.n = (IInterface) dddVar.i.a(this.h);
-        med medVar = dddVar.b;
-        int i = 0;
-        medVar.b("linkToDeath", new Object[0]);
-        try {
-            dddVar.n.asBinder().linkToDeath(dddVar.k, 0);
-        } catch (RemoteException e) {
-            medVar.a(e, "linkToDeath failed", new Object[0]);
-        }
-        dddVar.g = false;
-        ArrayList arrayList = dddVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        dddVar.d.clear();
+    @Override // java.util.List
+    public final Object get(int i) {
+        qcf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // zcd
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override // zcd
+    public final int j() {
+        return this.w.j() + this.r;
+    }
+
+    @Override // zcd
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // cdd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final cdd subList(int i, int i2) {
+        qcf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

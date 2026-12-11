@@ -1,45 +1,51 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class sf8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+public final class sf8 extends ro {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ wf8 c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, TLObject.FLAG_30), js8.B(2.0f, this.d, TLObject.FLAG_30));
-    }
-
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(R.drawable.permissions_camera1);
-            imageView.setImageResource(R.drawable.permissions_camera2);
-            textView.setText(kh6.M0(2131752567, null));
-            imageView2.setLayoutParams(k1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(k1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sf8(wf8 wf8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = wf8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
+                break;
+            default:
+                this.c = wf8Var;
+                break;
         }
-        imageView2.setImageResource(R.drawable.permissions_gallery1);
-        imageView.setImageResource(R.drawable.permissions_gallery2);
-        textView.setText(kh6.M0(2131750430, null));
-        imageView2.setLayoutParams(k1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(k1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+    }
+
+    @Override // ro
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        wf8 wf8Var = this.c;
+        switch (b) {
+            case 0:
+                wf8Var.r = f;
+                ((wf8) obj).invalidate();
+                break;
+            default:
+                wf8Var.n = f;
+                ((wf8) obj).invalidate();
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        wf8 wf8Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(wf8Var.r);
+            default:
+                return Float.valueOf(wf8Var.n);
+        }
     }
 }

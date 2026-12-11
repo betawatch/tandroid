@@ -1,30 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g46 extends si9 {
-    public final /* synthetic */ Bitmap F;
-    public final /* synthetic */ ek8 G;
+public final class g46 extends m28 {
+    private Path p3;
+    public final /* synthetic */ vj8 q3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g46(ek8 ek8Var, Context context, i58 i58Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, i58Var, bitmap, null, null);
-        this.G = ek8Var;
-        this.F = bitmap2;
+    public g46(vj8 vj8Var, Context context) {
+        super(context);
+        this.q3 = vj8Var;
+        this.p3 = new Path();
     }
 
-    @Override // si9
-    public final void g(e21 e21Var) {
-        int indexOf = e21.a.indexOf(e21Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
-        }
-        ek8 ek8Var = this.G;
-        ek8Var.T0.b(indexOf);
-        ek8Var.s(e21Var);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.q3.getBarView();
+        RectF rectF = am.P;
+        rectF.set(am.X1(r0.n1, barView.getLeft() - getLeft(), 0), am.X1(r0.n1, barView.getTop() - getTop(), 0), am.X1(r0.n1, barView.getRight() - getLeft(), getWidth()), am.X1(r0.n1, barView.getBottom() - getTop(), getHeight()));
+        this.p3.rewind();
+        this.p3.addRoundRect(rectF, am.M(32.0f), am.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.p3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

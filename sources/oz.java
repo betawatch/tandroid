@@ -1,45 +1,76 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum oz implements Parcelable {
-    b("none"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF19("indirect"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF29("direct");
+public final class oz implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public static final Parcelable.Creator<oz> CREATOR = new ind((byte) 10);
-    public final String a;
-
-    oz(String str) {
-        this.a = str;
+    public oz() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
     }
 
-    public static oz a(String str) {
-        for (oz ozVar : values()) {
-            if (str.equals(ozVar.a)) {
-                return ozVar;
+    public final Object clone() {
+        try {
+            oz ozVar = (oz) super.clone();
+            ozVar.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return ozVar;
+        } catch (CloneNotSupportedException e) {
+            xpb.f(e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || oz.class != obj.getClass()) {
+            return false;
+        }
+        oz ozVar = (oz) obj;
+        if (this.a == ozVar.a && Arrays.equals(this.b, ozVar.b)) {
+            return Arrays.equals(this.c, ozVar.c);
+        }
+        return false;
+    }
+
+    public final int h(String str) {
+        if (str == null) {
+            ih6.i("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
             }
         }
-        throw new nz(bh4.y("Attestation conveyance preference ", str, " not supported"));
+        return -1;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w2(this);
     }
 }

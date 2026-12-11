@@ -1,41 +1,41 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzfs extends lob implements tv4 {
+final class zzfs extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzgb zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfs(zzgb zzgbVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzfs(zzgb zzgbVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzgbVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzfs(this.zzb, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzfs(this.zzb, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfs) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzfs) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        ur2 ur2Var;
+        tr2 tr2Var;
         int i = this.zza;
-        f7f.b(obj);
+        w6f.b(obj);
         if (i == 0) {
-            ur2Var = this.zzb.zzb;
+            tr2Var = this.zzb.zzb;
             this.zza = 1;
-            Object h = ((vr2) ur2Var).h(this);
-            c03 c03Var = c03.a;
-            if (h == c03Var) {
-                return c03Var;
+            Object h = ((ur2) tr2Var).h(this);
+            zz2 zz2Var = zz2.a;
+            if (h == zz2Var) {
+                return zz2Var;
             }
         }
-        return whc.a;
+        return mhc.a;
     }
 }

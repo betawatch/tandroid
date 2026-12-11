@@ -1,46 +1,54 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jo7 implements View.OnClickListener {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class jo7 extends hob implements rv4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ po7 b;
+    public final /* synthetic */ no7 b;
 
-    public /* synthetic */ jo7(po7 po7Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jo7(no7 no7Var, dz2 dz2Var, byte b) {
+        super(2, dz2Var);
         this.a = b;
-        this.b = po7Var;
+        this.b = no7Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // yg0
+    public final dz2 create(Object obj, dz2 dz2Var) {
         byte b = this.a;
-        po7 po7Var = this.b;
+        no7 no7Var = this.b;
         switch (b) {
             case 0:
-                oo7 oo7Var = po7Var.h2;
-                HashSet hashSet = po7Var.U1;
-                if (hashSet.size() != 0 && oo7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : po7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    oo7Var.a(arrayList);
-                    po7Var.dismiss();
-                    break;
-                }
-                break;
+                return new jo7(no7Var, dz2Var, (byte) 0);
             default:
-                po7Var.U1.clear();
-                po7Var.P1.d.b(true);
-                po7Var.W0(true, false);
-                break;
+                return new jo7(no7Var, dz2Var, (byte) 1);
+        }
+    }
+
+    @Override // rv4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        mhc mhcVar = mhc.a;
+        yz2 yz2Var = (yz2) obj;
+        dz2 dz2Var = (dz2) obj2;
+        switch (b) {
+        }
+        return ((jo7) create(yz2Var, dz2Var)).invokeSuspend(mhcVar);
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = vma.b;
+        no7 no7Var = this.b;
+        w6f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((vma) no7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((vma) no7Var.i.getValue()).a));
         }
     }
 }

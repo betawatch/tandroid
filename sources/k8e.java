@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class k8e implements sy7 {
-    public static final k8e a = new k8e();
+public interface k8e {
+    Object a();
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, kod kodVar);
+
+    void d(lwd lwdVar, lwd lwdVar2);
+
+    int e(lwd lwdVar);
+
+    boolean f(lwd lwdVar, lwd lwdVar2);
+
+    boolean g(Object obj);
 }

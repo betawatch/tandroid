@@ -1,94 +1,75 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class blb extends alb {
-    public final nib a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final wb9 c;
-    public final /* synthetic */ elb d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class blb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<blb> CREATOR = new s27((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public blb(elb elbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = elbVar;
-        nib nibVar = new nib(null);
-        this.a = nibVar;
-        wb9 wb9Var = new wb9(null);
-        this.c = wb9Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            nibVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            nibVar.a();
-        }
-        wb9Var.i = true;
-        wb9Var.e(bd9.d(tL_mediaAreaSuggestedReaction.reaction));
+    static {
+        String str = nkc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // alb
-    public final void a(Canvas canvas, float f) {
-        wb9 wb9Var = this.c;
-        qm qmVar = wb9Var.b;
-        ImageReceiver imageReceiver = qmVar != null ? qmVar.k : wb9Var.a;
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            ia9 y = imageReceiver.y();
-            if (y == null || !y.u()) {
-                elb elbVar = this.d;
-                double d = elbVar.b;
-                double d2 = elbVar.d;
-                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-                double d3 = elbVar.c;
-                double d4 = elbVar.e;
-                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-                nib nibVar = this.a;
-                nibVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-                nibVar.e = (int) (255.0f * f);
-                canvas.save();
-                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-                if (d5 != 0.0d) {
-                    canvas.rotate((float) d5, f2, f3);
-                }
-                Rect rect = bm.Q;
-                float height = (nibVar.getBounds().height() * 0.61f) / 2.0f;
-                rect.set((int) (nibVar.getBounds().centerX() - height), (int) (nibVar.getBounds().centerY() - height), (int) (nibVar.getBounds().centerX() + height), (int) (nibVar.getBounds().centerY() + height));
-                nibVar.c(1.0f);
-                nibVar.draw(canvas);
-                wb9Var.c(rect);
-                wb9Var.h = f;
-                wb9Var.d(nibVar.a == 1 ? -1 : -16777216);
-                wb9Var.a(canvas);
-                canvas.restore();
+    public blb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        blb blbVar = (blb) obj;
+        int i = this.a - blbVar.a;
+        return (i == 0 && (i = this.b - blbVar.b) == 0) ? this.c - blbVar.c : i;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && blb.class == obj.getClass()) {
+            blb blbVar = (blb) obj;
+            if (this.a == blbVar.a && this.b == blbVar.b && this.c == blbVar.c) {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override // alb
-    public final void b(boolean z) {
-        this.c.b(z);
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
     }
 
-    @Override // alb
-    public final void c(View view) {
-        wb9 wb9Var = this.c;
-        if (wb9Var.f == view) {
-            return;
-        }
-        if (!wb9Var.g) {
-            wb9Var.f = view;
-            return;
-        }
-        wb9Var.b(false);
-        wb9Var.f = view;
-        wb9Var.b(true);
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public blb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

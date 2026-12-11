@@ -1,96 +1,10 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class okb extends fo5 {
-    public final /* synthetic */ zkb d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public okb(zkb zkbVar, Context context) {
-        super(context);
-        this.d = zkbVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        zkb zkbVar = this.d;
-        ie8 currentPeerView = zkbVar.o0.getCurrentPeerView();
-        eca ecaVar = zkbVar.x;
-        if (ecaVar != null && currentPeerView != null) {
-            od8 od8Var = currentPeerView.C0;
-            ecaVar.setOffset(zkbVar.f0);
-            float f = zkbVar.x.f;
-            pkb pkbVar = zkbVar.o0;
-            if (f == 1.0f) {
-                pkbVar.setVisibility(4);
-            } else {
-                pkbVar.setVisibility(0);
-            }
-            zkbVar.o0.B();
-            float top = od8Var.getTop() + currentPeerView.getTop();
-            float f2 = zkbVar.x.f;
-            getMeasuredHeight();
-            getMeasuredHeight();
-            if (od8Var.getMeasuredHeight() > 0) {
-                zkbVar.q1 = od8Var.getMeasuredHeight();
-            }
-            float U1 = bm.U1(1.0f, zkbVar.x.n / zkbVar.q1, f2);
-            zkbVar.o0.setPivotY(top);
-            zkbVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
-            zkbVar.o0.setScaleX(U1);
-            zkbVar.o0.setScaleY(U1);
-            currentPeerView.v2 = true;
-            if (zkbVar.f0 == 0.0f) {
-                currentPeerView.M0(0.0f, 0.0f, null);
-            } else {
-                currentPeerView.M0(f2, U1, zkbVar.x.getCrossfadeToImage());
-            }
-            currentPeerView.invalidate();
-            currentPeerView.Y0.b = (int) bm.U1(10.0f, 6.0f / r6, zkbVar.x.f);
-            od8Var.invalidateOutline();
-            zkbVar.o0.setTranslationY((zkbVar.x.b - top) * f2);
-        }
-        if (currentPeerView != null) {
-            zkbVar.d1.setTranslationY(((currentPeerView.C0.getY() + currentPeerView.getY()) - zkbVar.d1.getTop()) - bm.M(4.0f));
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        zkb zkbVar = this.d;
-        if (!zkbVar.b || zkbVar.c) {
-            View rootView = getRootView();
-            Rect rect = bm.Q;
-            getWindowVisibleDisplayFrame(rect);
-            int i3 = 0;
-            if (rect.bottom != 0 || rect.top != 0) {
-                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.r1(rootView)) - (rect.bottom - rect.top));
-            }
-            zkbVar.g(i3);
-            size += zkbVar.q0;
-        }
-        int size2 = View.MeasureSpec.getSize(i);
-        int i4 = (int) ((size2 * 16.0f) / 9.0f);
-        pkb pkbVar = zkbVar.o0;
-        if (size > i4) {
-            pkbVar.getLayoutParams().width = -1;
-            size = i4;
-        } else {
-            int i5 = (int) ((size / 16.0f) * 9.0f);
-            pkbVar.getLayoutParams().width = i5;
-            size2 = i5;
-        }
-        zkbVar.z0.getLayoutParams().height = size + 1;
-        zkbVar.z0.getLayoutParams().width = size2;
-        ((FrameLayout.LayoutParams) zkbVar.z0.getLayoutParams()).topMargin = bm.m;
-        super.onMeasure(i, i2);
-    }
+public interface okb {
+    void c(float f, Canvas canvas, RectF rectF, boolean z);
 }

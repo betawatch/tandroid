@@ -1,64 +1,89 @@
 // default package
 
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eq8 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ kq8 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ TLRPC.PollAnswer d;
-    public final /* synthetic */ e e;
-    public final /* synthetic */ ArrayList f;
-
-    public /* synthetic */ eq8(kq8 kq8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = kq8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        kq8 kq8Var = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList, null);
-                } else {
-                    eVar.getSendMessagesHelper().v0(kq8Var.I, null, null);
+public abstract class eq8 {
+    public static int a(ca7 ca7Var) {
+        if (ca7Var.D == 17) {
+            TLRPC.Message message = ca7Var.k;
+            int i = ca7Var.K1;
+            TLRPC.MessageMedia o1 = ca7.o1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                int i2 = poll.closed ? 8 : 0;
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    TLRPC.Chat M0 = li7.s1(i).M0(Long.valueOf(-(messageFwdHeader != null ? fi3.n(messageFwdHeader.from_id) : ca7.B0(ca7Var.k))));
+                    if (M0 != null) {
+                        if (M0.left || M0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - M0.date < 86400) {
+                            i2 |= 2;
+                        }
+                    }
                 }
-                kq8Var.b(true);
-                break;
-            default:
-                if (z) {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList, null);
-                } else {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList2, null);
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    return i2;
                 }
-                kq8Var.b(true);
-                break;
+                return !tL_messageMediaPoll.poll.countries_iso2.contains(li7.s1(i).n4.b0.f) ? i2 | 4 : i2;
+            }
         }
+        return 0;
     }
 
-    public /* synthetic */ eq8(kq8 kq8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = kq8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public static SpannableStringBuilder b(int i, ca7 ca7Var) {
+        if (ca7Var.D == 17) {
+            TLRPC.Message message = ca7Var.k;
+            int i2 = ca7Var.K1;
+            TLRPC.MessageMedia o1 = ca7.o1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
+            if (tL_messageMediaPoll != null) {
+                if (h2e.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        String str = arrayList2.get(i3);
+                        i3++;
+                        String str2 = str;
+                        String i0 = jh6.i0(2131750475, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        return am.V2(jh6.a0(null, null, z ? 2131746775 : 2131746772, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i4));
+                    }
+                    return am.V2(jh6.a0(null, null, z ? 2131746774 : 2131746771, stringBuffer, j10.g(1, arrayList)));
+                }
+                if (h2e.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    return am.V2(jh6.a0(null, null, 2131746776, fi3.t(li7.s1(i2).M0(Long.valueOf(-(messageFwdHeader != null ? fi3.n(messageFwdHeader.from_id) : ca7.B0(ca7Var.k)))))));
+                }
+                if (h2e.a(i, 2)) {
+                    return am.V2(jh6.M0(2131746773, null));
+                }
+            }
+        }
+        return null;
     }
 }

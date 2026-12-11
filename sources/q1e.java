@@ -1,36 +1,21 @@
 // default package
 
-import android.os.Build;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public abstract class q1e {
-    public static int a(rk0 rk0Var, qk0 qk0Var) {
-        byte b = rk0Var.d;
-        if (b != 0) {
-            return b;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        if (qk0Var != null) {
-            return 15;
-        }
-        return dv7.d4;
+        return Base64.decode(str, 11);
     }
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
-    }
-
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
-            return true;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
-        }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        return Base64.encodeToString(bArr, 11);
     }
 }

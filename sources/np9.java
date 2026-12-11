@@ -1,50 +1,80 @@
 // default package
 
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class np9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jq9 b;
-    public final /* synthetic */ vl0 c;
+public final class np9 implements er9 {
+    public final /* synthetic */ w57 a;
+    public final /* synthetic */ wl0 b;
+    public final /* synthetic */ cq9 c;
 
-    public /* synthetic */ np9(jq9 jq9Var, vl0 vl0Var, byte b) {
-        this.a = b;
-        this.b = jq9Var;
-        this.c = vl0Var;
+    public np9(cq9 cq9Var, w57 w57Var, wl0 wl0Var) {
+        this.c = cq9Var;
+        this.a = w57Var;
+        this.b = wl0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vl0 vl0Var = this.c;
-        jq9 jq9Var = this.b;
-        switch (b) {
-            case 0:
-                View J1 = jq9Var.J1(vl0Var);
-                if (J1 instanceof fu9) {
-                    fu9 fu9Var = (fu9) J1;
-                    fu9Var.A();
-                    fu9Var.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 1:
-                jq9Var.g3(vl0Var);
-                break;
-            case 2:
-                jq9Var.g3(vl0Var);
-                break;
-            case 3:
-                jq9Var.h3(vl0Var);
-                break;
-            case 4:
-                jq9Var.g3(vl0Var);
-                break;
-            default:
-                jq9Var.g3(vl0Var);
-                break;
+    @Override // er9
+    public final void a() {
+        w57 w57Var = this.a;
+        w57Var.a = (byte) 3;
+        cq9 cq9Var = this.c;
+        cq9Var.i4.remove(w57Var);
+        ArrayList arrayList = cq9Var.u3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            cq9Var.h3.O(true);
         }
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void f(TLRPC.Document document) {
+        w57 w57Var = this.a;
+        w57Var.h = document;
+        w57Var.i = document;
+        w57Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockAudio) {
+            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+        }
+        cq9 cq9Var = this.c;
+        cq9Var.i4.remove(w57Var);
+        cq9Var.h3.O(false);
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        cq9 cq9Var = this.c;
+        View J1 = cq9Var.J1(wl0Var);
+        if (J1 instanceof lm9) {
+            ((lm9) J1).o(false);
+            J1.invalidate();
+        }
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void c(TLRPC.Photo photo) {
+    }
+
+    @Override // er9
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // er9
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override // er9
+    public final void b(int i, int i2) {
     }
 }

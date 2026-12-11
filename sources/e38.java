@@ -2,61 +2,70 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Path;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class e38 extends TextView {
-    public boolean a;
-    public Drawable b;
+public final class e38 extends ye9 implements nu7 {
+    private Path g3;
+    public tv2 h3;
 
     public e38(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+        super(context, null);
+        this.g3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new pa6());
+        setAdapter(new d38());
+        setPadding(0, am.M(8.0f), 0, am.M(8.0f));
+        setClipToPadding(false);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int E = js8.E(16.0f, getHeight(), 2);
-            boolean z = kh6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(bm.M(7.0f), E, bm.M(23.0f), bm.M(16.0f) + E);
-            } else {
-                drawable.setBounds(getWidth() - bm.M(23.0f), E, getWidth() - bm.M(7.0f), bm.M(16.0f) + E);
-            }
-            this.b.draw(canvas);
+    @Override // ye9
+    public final Integer b1(int i) {
+        return 285212671;
+    }
+
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.H5) {
+            getAdapter().f();
         }
     }
 
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(bm.M(kh6.a0 ? 27.0f : 12.0f), bm.M(6.0f), bm.M(kh6.a0 ? 12.0f : 27.0f), bm.M(6.0f));
-            setBackground(ewb.d(0, ewb.b(1090519039), bm.M(32.0f)));
-        } else {
-            setPadding(bm.M(24.0f), bm.M(14.0f), bm.M(24.0f), bm.M(14.0f));
-            setBackground(ewb.d(0, ewb.b(-14145495), 0.0f));
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        tv2 tv2Var = this.h3;
+        if (tv2Var != null) {
+            tv2Var.accept(this.g3);
+            canvas.save();
+            canvas.clipPath(this.g3);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        super.draw(canvas);
+        if (this.h3 != null) {
+            canvas.restore();
         }
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ru7.e().b(this, ru7.H5);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ru7.e().n(this, ru7.H5);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, zr8.B(16.0f, am.M(48.0f) * Math.min(c38.a().size(), 6), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(tv2 tv2Var) {
+        this.h3 = tv2Var;
         invalidate();
     }
 }

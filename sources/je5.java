@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class je5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,16 +17,16 @@ public final /* synthetic */ class je5 implements Runnable {
         ke5 ke5Var = this.b;
         switch (b) {
             case 0:
-                wb wbVar = ke5Var.b;
-                if (wbVar != null) {
-                    wbVar.setVisibility(0);
+                vb vbVar = ke5Var.b;
+                if (vbVar != null) {
+                    vbVar.setVisibility(0);
                 }
-                bm.g3(new je5(ke5Var, (byte) 2), 16L);
+                am.g3(new je5(ke5Var, (byte) 2), 16L);
                 break;
             case 1:
-                wb wbVar2 = ke5Var.b;
-                if (wbVar2 != null) {
-                    wbVar2.setVisibility(4);
+                vb vbVar2 = ke5Var.b;
+                if (vbVar2 != null) {
+                    vbVar2.setVisibility(4);
                     break;
                 }
                 break;

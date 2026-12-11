@@ -1,45 +1,56 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3b b;
+public final class h1b extends ClickableSpan {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ ewb d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
 
-    public /* synthetic */ h1b(h3b h3bVar, byte b) {
-        this.a = b;
-        this.b = h3bVar;
+    public h1b(boolean[] zArr, int i, Context context, ewb ewbVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = ewbVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h3b h3bVar = this.b;
-        switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                long j = h3bVar.O1;
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                if (j == njc.h(h3bVar.a).e()) {
-                    bundle.putBoolean("my_profile", true);
-                }
-                bundle.putBoolean("open_gifts", true);
-                bundle.putBoolean("open_gifts_upgradable", true);
-                h3b.b2(new ProfileActivity(bundle, null));
-                break;
-            case 1:
-                h3bVar.onBackPressed();
-                break;
-            default:
-                new kj5(h3bVar.getContext()).show();
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        String str = this.f;
+        if (j != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+        getuniquestargift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new g1b(fVar, str, (byte) 0));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

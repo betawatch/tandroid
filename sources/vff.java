@@ -1,22 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class vff {
-    public static SharedPreferences a;
+public final class vff extends isf {
+    private static final msf zzb = new ypd();
+    private static final vff zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private lsf zzh = jsf.d;
 
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) iff.a(new vm7(context, (byte) 4));
-                a = sharedPreferences;
-            }
+    static {
+        vff vffVar = new vff();
+        zzd = vffVar;
+        isf.e(vff.class, vffVar);
+    }
+
+    @Override // isf
+    public final Object h(int i, isf isfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return sharedPreferences;
+        if (i2 == 2) {
+            return new fuf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", wcf.E});
+        }
+        if (i2 == 3) {
+            return new vff();
+        }
+        if (i2 == 4) {
+            return new ime(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

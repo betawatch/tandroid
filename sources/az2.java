@@ -1,134 +1,119 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class az2 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ cz2 b;
+public final class az2 extends View implements bwb {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public int d;
+    public long e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public az2(cz2 cz2Var, boolean z) {
-        this.b = cz2Var;
-        this.a = z;
+    public az2(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.d = 0;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(am.M(2.0f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(am.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        if (i == 0) {
+            this.f = jwb.B7;
+            this.h = jwb.C7;
+        } else if (i == 1) {
+            this.f = jwb.D7;
+            this.h = jwb.E7;
+        } else if (i == 2) {
+            this.f = jwb.F7;
+            this.h = jwb.G7;
+        } else if (i == 3) {
+            this.f = jwb.H7;
+            this.h = jwb.I7;
+        }
+        updateColors();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        File file;
-        File file2;
-        String str;
-        String s;
-        File K;
-        TLRPC.Document document;
-        cz2 cz2Var = this.b;
-        int i = cz2Var.d;
-        byte b = cz2Var.Q;
-        String str2 = null;
-        if (b == 5 || b == 3) {
-            TLRPC.Document document2 = cz2Var.M;
-            if (document2 != null) {
-                str2 = hf4.s(null, document2);
-                hf4.H(i);
-                file = hf4.K(cz2Var.M);
-            } else {
-                if (cz2Var.K.content instanceof TLRPC.TL_webDocument) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(Utilities.a(cz2Var.K.content.url));
-                    sb.append(".");
-                    sb.append(vs5.x(cz2Var.K.content.url, cz2Var.Q == 5 ? "mp3" : "ogg"));
-                    str2 = sb.toString();
-                    file = new File(hf4.A(4), str2);
-                }
-                str = null;
-                file2 = null;
-            }
-            file2 = file;
-            str = str2;
-        } else {
-            if (cz2Var.R) {
-                TLRPC.BotInlineResult botInlineResult = cz2Var.K;
-                if (botInlineResult != null) {
-                    TLRPC.Document document3 = botInlineResult.document;
-                    if (document3 instanceof TLRPC.TL_document) {
-                        s = hf4.s(null, document3);
-                        hf4.H(i);
-                        K = hf4.K(cz2Var.K.document);
-                    } else {
-                        TLRPC.Photo photo = botInlineResult.photo;
-                        if (photo instanceof TLRPC.TL_photo) {
-                            TLRPC.PhotoSize x = hf4.x(photo.sizes, bm.a1(false), true, null, false);
-                            cz2Var.P = x;
-                            s = hf4.s(null, x);
-                            hf4.H(i);
-                            K = hf4.K(cz2Var.P);
-                        } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
-                            StringBuilder sb2 = new StringBuilder();
-                            sb2.append(Utilities.a(cz2Var.K.content.url));
-                            sb2.append(".");
-                            TLRPC.WebDocument webDocument = cz2Var.K.content;
-                            sb2.append(vs5.x(webDocument.url, hf4.I(webDocument.mime_type)));
-                            s = sb2.toString();
-                            K = new File(hf4.A(4), s);
-                            if (cz2Var.Q == 2) {
-                                TLRPC.WebDocument webDocument2 = cz2Var.K.thumb;
-                                if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
-                                    s = null;
-                                }
-                            }
-                        } else {
-                            if (botInlineResult.thumb instanceof TLRPC.TL_webDocument) {
-                                StringBuilder sb3 = new StringBuilder();
-                                sb3.append(Utilities.a(cz2Var.K.thumb.url));
-                                sb3.append(".");
-                                TLRPC.WebDocument webDocument3 = cz2Var.K.thumb;
-                                sb3.append(vs5.x(webDocument3.url, hf4.I(webDocument3.mime_type)));
-                                s = sb3.toString();
-                                K = new File(hf4.A(4), s);
-                            }
-                            K = null;
-                            s = null;
-                        }
-                    }
-                    document = cz2Var.M;
-                    if (document == null && cz2Var.Q == 2 && pa7.K0(document) != null) {
-                        file2 = K;
-                        str = str2;
-                    } else {
-                        file2 = K;
-                        str = s;
-                    }
-                } else {
-                    TLRPC.Document document4 = cz2Var.M;
-                    if (document4 != null) {
-                        s = hf4.s(null, document4);
-                        hf4.H(i);
-                        K = hf4.K(cz2Var.M);
-                        document = cz2Var.M;
-                        if (document == null) {
-                        }
-                        file2 = K;
-                        str = s;
-                    }
-                    K = null;
-                    s = null;
-                    document = cz2Var.M;
-                    if (document == null) {
-                    }
-                    file2 = K;
-                    str = s;
-                }
-            }
-            str = null;
-            file2 = null;
+    public final void a(int i, int i2) {
+        this.f = -1;
+        this.h = -1;
+        this.n = i;
+        this.r = i2;
+        updateColors();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (getVisibility() != 0) {
+            return;
         }
-        bm.f3(new mb1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        this.d = (int) (((j * 360) / 1000.0f) + this.d);
+        int measuredWidth = (getMeasuredWidth() / 2) - am.M(9.0f);
+        int measuredHeight = (getMeasuredHeight() / 2) - am.M(9.0f);
+        float f = measuredWidth;
+        float f2 = measuredHeight;
+        float M = am.M(18.0f) + measuredWidth;
+        float M2 = am.M(18.0f) + measuredHeight;
+        RectF rectF = this.c;
+        rectF.set(f, f2, M, M2);
+        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, am.M(9.0f), this.a);
+        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        int i = this.f;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor(jwb.x0(null, i, false));
+        } else {
+            paint.setColor(this.n);
+        }
+        int i2 = this.h;
+        Paint paint2 = this.b;
+        if (i2 >= 0) {
+            paint2.setColor(jwb.x0(null, i2, false));
+        } else {
+            paint2.setColor(this.r);
+        }
+        invalidate();
+    }
+
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

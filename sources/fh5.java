@@ -5,10 +5,10 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fh5 extends gf9 {
-    public ue2 c;
+public final class fh5 extends xe9 {
+    public te2 c;
     public final int d;
     public ArrayList f;
     public tc5 h;
@@ -16,14 +16,14 @@ public final class fh5 extends gf9 {
     public final ArrayList e = new ArrayList();
     public boolean r = false;
 
-    public fh5(ue2 ue2Var, int i, xe5 xe5Var) {
-        this.c = ue2Var;
+    public fh5(te2 te2Var, int i, xe5 xe5Var) {
+        this.c = te2Var;
         this.d = i;
         this.n = xe5Var;
     }
 
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
+    @Override // xe9
+    public final boolean D(zf9 zf9Var) {
         return false;
     }
 
@@ -39,9 +39,9 @@ public final class fh5 extends gf9 {
     }
 
     public final int F() {
-        hf9 hf9Var = this.n.b4;
+        ye9 ye9Var = this.n.b4;
         int size = this.e.size();
-        return size <= 1 ? hf9Var.getMeasuredHeight() : size <= 4 ? hf9Var.getMeasuredHeight() / 2 : (int) (hf9Var.getMeasuredHeight() / 2.5f);
+        return size <= 1 ? ye9Var.getMeasuredHeight() : size <= 4 ? ye9Var.getMeasuredHeight() / 2 : (int) (ye9Var.getMeasuredHeight() / 2.5f);
     }
 
     public final void G(ArrayList arrayList, tc5 tc5Var) {
@@ -49,11 +49,11 @@ public final class fh5 extends gf9 {
         this.h = tc5Var;
     }
 
-    public final void H(hf9 hf9Var, boolean z, boolean z2) {
+    public final void H(ye9 ye9Var, boolean z, boolean z2) {
         this.r = z;
         if (z2) {
-            for (int i = 0; i < hf9Var.getChildCount(); i++) {
-                View childAt = hf9Var.getChildAt(i);
+            for (int i = 0; i < ye9Var.getChildCount(); i++) {
+                View childAt = ye9Var.getChildAt(i);
                 if (childAt instanceof ef5) {
                     ef5 ef5Var = (ef5) childAt;
                     if (ef5Var.getParticipant() != null) {
@@ -64,7 +64,7 @@ public final class fh5 extends gf9 {
         }
     }
 
-    public final void I(hf9 hf9Var, boolean z) {
+    public final void I(ye9 ye9Var, boolean z) {
         if (this.c == null) {
             return;
         }
@@ -78,12 +78,12 @@ public final class fh5 extends gf9 {
             arrayList2.addAll(arrayList);
             arrayList.clear();
             arrayList.addAll(this.c.f);
-            x58.a(new d72(this, arrayList2, (byte) 4), true).c(this);
-            bm.Y3(hf9Var);
+            m58.a(new a72(this, arrayList2, (byte) 4), true).c(this);
+            am.Y3(ye9Var);
         }
     }
 
-    @Override // mf9
+    @Override // df9
     public final int b() {
         return this.e.size();
     }
@@ -95,17 +95,17 @@ public final class fh5 extends gf9 {
     /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
     /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
     /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
-    @Override // mf9
+    @Override // df9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         int i2;
-        ef5 ef5Var = (ef5) ig9Var.a;
-        ve2 participant = ef5Var.getParticipant();
+        ef5 ef5Var = (ef5) zf9Var.a;
+        ue2 participant = ef5Var.getParticipant();
         ArrayList arrayList = this.e;
-        ve2 ve2Var = (ve2) arrayList.get(i);
-        TLRPC.GroupCallParticipant groupCallParticipant = ((ve2) arrayList.get(i)).a;
+        ue2 ue2Var = (ue2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((ue2) arrayList.get(i)).a;
         int size = arrayList.size();
         if (size > 1 && size != 2) {
             i2 = 3;
@@ -120,8 +120,8 @@ public final class fh5 extends gf9 {
             }
             k5.a(this.d);
             TLRPC.Peer peer = this.c.J;
-            ef5Var.d = ve2Var;
-            if (participant == null && !participant.equals(ve2Var) && ef5Var.e && ef5Var.getRenderer() != null) {
+            ef5Var.d = ue2Var;
+            if (participant == null && !participant.equals(ue2Var) && ef5Var.e && ef5Var.getRenderer() != null) {
                 E(ef5Var, false);
                 E(ef5Var, true);
                 return;
@@ -140,15 +140,15 @@ public final class fh5 extends gf9 {
         }
         k5.a(this.d);
         TLRPC.Peer peer2 = this.c.J;
-        ef5Var.d = ve2Var;
+        ef5Var.d = ue2Var;
         if (participant == null) {
         }
         if (ef5Var.getRenderer() == null) {
         }
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        return new re9(new re5(this, viewGroup.getContext()));
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        return new ie9(new re5(this, viewGroup.getContext()));
     }
 }

@@ -1,28 +1,56 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import org.telegram.tgnet.TLObject;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class h4e {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[TLObject.FLAG_13];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
+    public static final gc1 a(dz2 dz2Var) {
+        Unsafe unsafe;
+        gc1 gc1Var;
+        gc1 gc1Var2;
+        if (!(dz2Var instanceof hr3)) {
+            return new gc1(1, dz2Var);
         }
-    }
-
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(TLObject.FLAG_13, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+        hr3 hr3Var = (hr3) dz2Var;
+        long j = hr3.n;
+        loop0: while (true) {
+            unsafe = ay.a;
+            Object objectVolatile = unsafe.getObjectVolatile(hr3Var, j);
+            gc1Var = null;
+            qv2 qv2Var = vfc.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(hr3Var, j, qv2Var);
+                gc1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof gc1) {
+                do {
+                    unsafe = ay.a;
+                    if (unsafe.compareAndSwapObject(hr3Var, hr3.n, objectVolatile, qv2Var)) {
+                        gc1Var2 = (gc1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(hr3Var, j) == objectVolatile);
+            } else if (objectVolatile != qv2Var && !(objectVolatile instanceof Throwable)) {
+                pb5.i(objectVolatile, "Inconsistent state ");
+                return null;
+            }
+        }
+        if (gc1Var2 != null) {
+            long j2 = gc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(gc1Var2, j2);
+            if (!(objectVolatile2 instanceof vr2) || ((vr2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(gc1Var2, gc1.f, 536870911);
+                unsafe.putObjectVolatile(gc1Var2, j2, j9.a);
+                gc1Var = gc1Var2;
+            } else {
+                gc1Var2.n();
+            }
+            if (gc1Var != null) {
+                return gc1Var;
+            }
+        }
+        return new gc1(2, dz2Var);
     }
 }

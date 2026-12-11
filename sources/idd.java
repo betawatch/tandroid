@@ -1,51 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class idd extends jdd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ jdd w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public idd(jdd jddVar, int i, int i2) {
-        super((byte) 0);
-        this.w = jddVar;
-        this.r = i;
-        this.s = i2;
+public abstract class idd extends Binder implements IInterface {
+    public idd(String str) {
+        attachInterface(this, str);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ycf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
+        }
+        return a(i, parcel, parcel2, i2);
     }
 
-    @Override // gdd
-    public final int i() {
-        return this.w.j() + this.r + this.s;
-    }
-
-    @Override // gdd
-    public final int j() {
-        return this.w.j() + this.r;
-    }
-
-    @Override // gdd
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // jdd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final jdd subList(int i, int i2) {
-        ycf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

@@ -1,53 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class tqb extends TableLayout {
-    public final /* synthetic */ iwb a;
-    public final /* synthetic */ vqb b;
+public final class tqb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tqb(vqb vqbVar, Context context, iwb iwbVar) {
-        super(context);
-        this.b = vqbVar;
-        this.a = iwbVar;
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
+        }
+        return Math.max(1, i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        vqb vqbVar = this.b;
-        RectF rectF = vqbVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = vqbVar.s;
-        path.rewind();
-        path2 = vqbVar.s;
-        path2.addRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = vqbVar.r;
-        paint.setColor(vo2.f(0.1f, nwb.w0(nwb.d7, this.a), -1));
-        paint.setStrokeWidth(bm.M(1.0f));
-        float height = getHeight() / (vqbVar.E.getVisibility() == 0 ? 5.0f : 4.0f);
-        for (int i = 1; i <= 4; i++) {
-            float f = height * i;
-            canvas.drawLine(0.0f, f, getWidth(), f, paint);
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
         }
-        boolean z = kh6.a0;
-        TextView textView = vqbVar.e;
-        float right = z ? textView.getRight() : textView.getLeft();
-        canvas.drawLine(right, 0.0f, right, getHeight(), paint);
-        paint.setStrokeWidth(bm.M(2.0f));
-        path3 = vqbVar.s;
-        canvas.drawPath(path3, paint);
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

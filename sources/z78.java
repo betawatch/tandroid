@@ -1,83 +1,120 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class z78 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ zu7 e;
+public final /* synthetic */ class z78 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c88 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z78(fdb fdbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = fdbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public /* synthetic */ z78(c88 c88Var, byte b) {
+        this.a = b;
+        this.b = c88Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                w88 w88Var = (w88) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == w88Var.u1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                w88Var.P0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = w88Var.Z[intValue];
-                if (intValue == 6) {
-                    w88Var.R0(true);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+        final byte b2 = 1;
+        final c88 c88Var = this.b;
+        switch (b) {
             case 0:
+                am.f3(new Runnable() { // from class: b88
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b2) {
+                            case 0:
+                                c88 c88Var2 = c88Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) c88Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new z78(c88Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new fi7(c88Var2, c88Var2.b, c88Var2.d, (byte) 26));
+                                    break;
+                                }
+                                break;
+                            default:
+                                c88 c88Var3 = c88Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                m88 m88Var = c88Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) m88Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new z78(c88Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (m88Var.E == null) {
+                                        m88Var.E = new TL_account.authorizationForm();
+                                    }
+                                    c88Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                am.f3(new a88(c88Var, tLObject, tL_error));
+                break;
+            case 2:
+                final byte b3 = 0;
+                am.f3(new Runnable() { // from class: b88
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b3) {
+                            case 0:
+                                c88 c88Var2 = c88Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) c88Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new z78(c88Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new fi7(c88Var2, c88Var2.b, c88Var2.d, (byte) 26));
+                                    break;
+                                }
+                                break;
+                            default:
+                                c88 c88Var3 = c88Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                m88 m88Var = c88Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) m88Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new z78(c88Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (m88Var.E == null) {
+                                        m88Var.E = new TL_account.authorizationForm();
+                                    }
+                                    c88Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 3:
+                am.f3(new a88(c88Var, tL_error, tLObject, b2));
                 break;
             default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((fdb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
-                }
+                am.f3(new a88(c88Var, tL_error, tLObject, (byte) 2));
                 break;
         }
-    }
-
-    public z78(w88 w88Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = w88Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,62 +1,47 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public abstract class l3e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
-
-    public static ArrayList a(glc glcVar) {
-        boolean z;
-        if (glcVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
+    public static Object a(rv4 rv4Var) {
+        Thread currentThread = Thread.currentThread();
+        pl2 pl2Var = pl2.b;
+        h74 a = mzb.a();
+        qz2 a2 = ume.a(e54.a, a, true);
+        ye3 ye3Var = kr3.a;
+        if (a2 != ye3Var && a2.get(pl2Var) == null) {
+            a2 = a2.plus(ye3Var);
+        }
+        zl0 zl0Var = new zl0(a2, currentThread, a);
+        zl0Var.R(b03.a, zl0Var, rv4Var);
+        h74 h74Var = zl0Var.f;
+        if (h74Var != null) {
+            int i = h74.f;
+            h74Var.g(false);
+        }
+        while (!Thread.interrupted()) {
+            try {
+                long h = h74Var != null ? h74Var.h() : Long.MAX_VALUE;
+                if (!(zl0Var.v() instanceof tu5)) {
+                    Object a3 = cod.a(zl0Var.v());
+                    xr2 xr2Var = a3 instanceof xr2 ? (xr2) a3 : null;
+                    if (xr2Var == null) {
+                        return a3;
+                    }
+                    throw xr2Var.a;
+                }
+                LockSupport.parkNanos(zl0Var, h);
+            } finally {
+                if (h74Var != null) {
+                    int i2 = h74.f;
+                    h74Var.f(false);
+                }
             }
-            arrayList.add(glcVar);
-            z = true;
         }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
-    }
-
-    public static void b() {
-        if (a || b) {
-            return;
-        }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.b(new vc((byte) 12));
-    }
-
-    public static void c(w11 w11Var) {
-        if (w11Var == null || w11Var.d == null) {
-            return;
-        }
-        b();
-        w11 w11Var2 = (w11) d.get(w11Var.a);
-        if (w11Var2 != null) {
-            w11Var2.d = w11Var.d;
-        } else {
-            c.add(w11Var);
-            d.put(w11Var.a, w11Var);
-        }
-        byte b2 = 11;
-        bm.r(new vc(b2));
-        bm.g3(new vc(b2), 1000L);
+        InterruptedException interruptedException = new InterruptedException();
+        zl0Var.i(interruptedException);
+        throw interruptedException;
     }
 }

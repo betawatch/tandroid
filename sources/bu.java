@@ -4,17 +4,17 @@ import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bu implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
-    public final /* synthetic */ zu7 c;
+    public final /* synthetic */ nu7 c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ bu(zu7 zu7Var, Object obj, float f, byte b) {
+    public /* synthetic */ bu(nu7 nu7Var, Object obj, float f, byte b) {
         this.a = b;
-        this.c = zu7Var;
+        this.c = nu7Var;
         this.d = obj;
         this.b = f;
     }
@@ -24,22 +24,22 @@ public final /* synthetic */ class bu implements Runnable {
         byte b = this.a;
         float f = this.b;
         Object obj = this.d;
-        zu7 zu7Var = this.c;
+        nu7 nu7Var = this.c;
         switch (b) {
             case 0:
-                o oVar = (o) zu7Var;
-                wz5 wz5Var = (wz5) obj;
+                o oVar = (o) nu7Var;
+                uz5 uz5Var = (uz5) obj;
                 oVar.i0.N.c(true, 0.0f);
-                wz5Var.p = new fu(oVar, f, (byte) 0);
-                wz5Var.c0();
+                uz5Var.p = new fu(oVar, f, (byte) 0);
+                uz5Var.c0();
                 break;
             default:
-                MediaController mediaController = (MediaController) zu7Var;
-                pa7 pa7Var = (pa7) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                MediaController mediaController = (MediaController) nu7Var;
+                ca7 ca7Var = (ca7) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
                 if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(pa7Var)) {
-                        mediaController.k0(mediaController.v0, f);
+                    if (mediaController.L(ca7Var)) {
+                        mediaController.g0(mediaController.v0, f);
                     }
                     mediaController.j0.g0();
                     break;

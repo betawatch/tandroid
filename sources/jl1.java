@@ -1,48 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class jl1 {
-    public static final char[] a = new char[dv7.B1];
-    public static final byte[] b = new byte[dv7.J1];
+import java.util.Arrays;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class jl1 extends ol1 {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+
+    public jl1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
+    }
+
+    @Override // ol1
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
+            default:
+                return !((ol1) obj).b(c);
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
+    @Override // ol1
+    public final ol1 c() {
+        switch (this.a) {
+            case 1:
+                return (ol1) this.b;
+            default:
+                return super.c();
         }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(ol1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((ol1) obj) + ".negate()";
+        }
+    }
+
+    public jl1(ol1 ol1Var) {
+        this.b = ol1Var;
     }
 }

@@ -1,69 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class hha {
-    public static final mh9 d;
-    public static final mh9 e;
-    public static final mh9 f;
-    public static final mh9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+public final class hha implements kga {
+    public final rha a;
 
-    static {
-        au5 au5Var = cu5.b;
-        mh9 mh9Var = mh9.e;
-        d = mh9Var;
-        e = cu5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        e4f.a(7, objArr);
-        f = cu5.o(7, objArr);
-        g = mh9Var;
-        String str = wkc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public hha(rha rhaVar) {
+        rhaVar.getClass();
+        this.a = rhaVar;
     }
 
-    public hha(int i2) {
-        p5f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
+    @Override // kga
+    public final Object d() {
+        return new gha(this.a.a(null), null, null);
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
+    @Override // kga
+    public final void o(Object obj, tgc tgcVar) {
+        byte[] bytes = e26.d.b(gha.Companion.serializer(), (gha) obj).getBytes(tl1.a);
+        bytes.getClass();
+        tgcVar.a.write(bytes);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hha)) {
-            return false;
+    @Override // kga
+    public final Object s(FileInputStream fileInputStream) {
+        try {
+            e26 e26Var = e26.d;
+            String str = new String(a4e.b(fileInputStream), tl1.a);
+            psf psfVar = e26Var.b;
+            return (gha) e26Var.a(gha.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new d03("Cannot parse session data", e);
         }
-        hha hhaVar = (hha) obj;
-        return this.a == hhaVar.a && TextUtils.equals(this.b, hhaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public hha(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
     }
 }

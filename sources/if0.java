@@ -2,21 +2,21 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class if0 extends jv5 {
-    public static final Pattern e = dr6.m;
+public final class if0 extends iv5 {
+    public static final Pattern e = cr6.m;
 
-    @Override // jv5
-    public final vo6 b() {
+    @Override // iv5
+    public final uo6 b() {
         int i = this.d + 1;
         this.d = i;
-        dr6 dr6Var = this.a;
-        dr6Var.g = i;
-        if (dr6Var.d() == '\n') {
-            b54 b54Var = new b54((byte) 1);
+        cr6 cr6Var = this.a;
+        cr6Var.g = i;
+        if (cr6Var.d() == '\n') {
+            z44 z44Var = new z44((byte) 1);
             this.d++;
-            return b54Var;
+            return z44Var;
         }
         if (this.d < this.c.length()) {
             String str = this.c;
@@ -25,15 +25,15 @@ public final class if0 extends jv5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                etb etbVar = new etb(str2.substring(i3, i3 + 1));
+                zsb zsbVar = new zsb(str2.substring(i3, i3 + 1));
                 this.d++;
-                return etbVar;
+                return zsbVar;
             }
         }
         return e("\\");
     }
 
-    @Override // jv5
+    @Override // iv5
     public final char c() {
         return '\\';
     }

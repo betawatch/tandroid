@@ -1,25 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.webrtc.RenderSynchronizer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class ci9 extends hz2 {
-    public xp7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ di9 c;
-    public int d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ci9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ci9(di9 di9Var, hz2 hz2Var) {
-        super(hz2Var);
-        this.c = di9Var;
+    public /* synthetic */ ci9(RenderSynchronizer renderSynchronizer, byte b) {
+        this.a = b;
+        this.b = renderSynchronizer;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RenderSynchronizer renderSynchronizer = this.b;
+        switch (b) {
+            case 0:
+                renderSynchronizer.lambda$registerListener$1();
+                break;
+            default:
+                renderSynchronizer.lambda$new$0();
+                break;
+        }
     }
 }

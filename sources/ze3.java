@@ -1,17 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class ze3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public static final Logger f = Logger.getLogger(pdc.class.getName());
+    public final wo3 a;
+    public final Executor b;
+    public final ll7 c;
+    public final rz9 d;
+    public final rz9 e;
 
-    public ze3(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public ze3(Executor executor, ll7 ll7Var, wo3 wo3Var, rz9 rz9Var, rz9 rz9Var2) {
+        this.b = executor;
+        this.c = ll7Var;
+        this.a = wo3Var;
+        this.d = rz9Var;
+        this.e = rz9Var2;
     }
 }

@@ -13,9 +13,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ci5 extends pe9 {
+public final class ci5 extends ge9 {
     public int E;
     public int F;
     public int G;
@@ -23,7 +23,7 @@ public final class ci5 extends pe9 {
     public int I;
     public final /* synthetic */ ei5 J;
     public final Context c;
-    public final p3a f;
+    public final g3a f;
     public Runnable h;
     public boolean n;
     public int s;
@@ -40,7 +40,7 @@ public final class ci5 extends pe9 {
         this.J = ei5Var;
         this.c = context;
         HashSet hashSet = new HashSet();
-        sx2 contactsController = ei5Var.getContactsController();
+        px2 contactsController = ei5Var.getContactsController();
         boolean z = ei5Var.R;
         ArrayList arrayList = contactsController.f0;
         for (int i = 0; i < arrayList.size(); i++) {
@@ -56,7 +56,7 @@ public final class ci5 extends pe9 {
                 int size = arrayList2.size();
                 for (int i2 = 0; i2 < size; i2++) {
                     TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i2);
-                    if (gi3.D(dialog.id) && !hashSet.contains(Long.valueOf(dialog.id)) && (X1 = ei5Var.getMessagesController().X1(Long.valueOf(dialog.id))) != null && !bkc.z(X1) && !bkc.D(X1) && !bkc.v(X1) && !bkc.C(dialog.id) && !xi7.K2(X1)) {
+                    if (fi3.D(dialog.id) && !hashSet.contains(Long.valueOf(dialog.id)) && (X1 = ei5Var.getMessagesController().X1(Long.valueOf(dialog.id))) != null && !rjc.z(X1) && !rjc.D(X1) && !rjc.v(X1) && !rjc.C(dialog.id) && !li7.K2(X1)) {
                         this.r.add(X1);
                         hashSet.add(Long.valueOf(X1.id));
                     }
@@ -65,7 +65,7 @@ public final class ci5 extends pe9 {
                 int size2 = arrayList2.size();
                 for (int i3 = 0; i3 < size2; i3++) {
                     TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList2.get(i3);
-                    if (gi3.y(dialog2.id) && (M0 = ei5Var.getMessagesController().M0(Long.valueOf(-dialog2.id))) != null && M0.migrated_to == null && (!we2.T(M0) || M0.megagroup)) {
+                    if (fi3.y(dialog2.id) && (M0 = ei5Var.getMessagesController().M0(Long.valueOf(-dialog2.id))) != null && M0.migrated_to == null && (!ve2.T(M0) || M0.megagroup)) {
                         this.r.add(M0);
                     }
                 }
@@ -91,37 +91,37 @@ public final class ci5 extends pe9 {
                 tLObject = tLObject2;
             }
         }
-        p3a p3aVar = new p3a(false);
-        this.f = p3aVar;
-        p3aVar.a = new c35((Object) this, (byte) 9);
+        g3a g3aVar = new g3a(false);
+        this.f = g3aVar;
+        g3aVar.a = new c35((Object) this, (byte) 9);
     }
 
-    @Override // mf9
-    public final void A(ig9 ig9Var) {
-        View view = ig9Var.a;
-        if (view instanceof ni5) {
-            ((ni5) view).a.getImageReceiver().c();
+    @Override // df9
+    public final void A(zf9 zf9Var) {
+        View view = zf9Var.a;
+        if (view instanceof mi5) {
+            ((mi5) view).a.getImageReceiver().c();
         }
     }
 
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        if (ig9Var.f == 0) {
+    @Override // xe9
+    public final boolean D(zf9 zf9Var) {
+        if (zf9Var.f == 0) {
             return false;
         }
         ei5 ei5Var = this.J;
         if (ei5Var.K == null) {
             return true;
         }
-        View view = ig9Var.a;
-        if (!(view instanceof ni5)) {
+        View view = zf9Var.a;
+        if (!(view instanceof mi5)) {
             return true;
         }
-        Object object = ((ni5) view).getObject();
+        Object object = ((mi5) view).getObject();
         return !(object instanceof TLRPC.User) || ei5Var.K.h(((TLRPC.User) object).id) < 0;
     }
 
-    @Override // pe9
+    @Override // ge9
     public final String F(int i) {
         String str;
         String str2;
@@ -146,7 +146,7 @@ public final class ci5 extends pe9 {
             str = ((TLRPC.Chat) tLObject).title;
             str2 = "";
         }
-        if (kh6.b0 == 1) {
+        if (jh6.b0 == 1) {
             if (!TextUtils.isEmpty(str)) {
                 return str.substring(0, 1).toUpperCase();
             }
@@ -164,8 +164,8 @@ public final class ci5 extends pe9 {
         return "";
     }
 
-    @Override // pe9
-    public final void G(hf9 hf9Var, float f, int[] iArr) {
+    @Override // ge9
+    public final void G(ye9 ye9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
@@ -178,25 +178,25 @@ public final class ci5 extends pe9 {
         this.d.clear();
         this.e.clear();
         this.f.f(null, null);
-        p3a p3aVar = this.f;
+        g3a g3aVar = this.f;
         ei5 ei5Var = this.J;
         byte b = 0;
-        p3aVar.g(null, true, ei5Var.P || ei5Var.Q, false, false, 0L, false, 0, 0);
+        g3aVar.g(null, true, ei5Var.P || ei5Var.Q, false, false, 0L, false, 0, 0);
         f();
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        dr3 dr3Var = Utilities.g;
+        cr3 cr3Var = Utilities.g;
         ai5 ai5Var = new ai5(this, str, b);
         this.h = ai5Var;
-        dr3Var.c(ai5Var, 300L);
+        cr3Var.c(ai5Var, 300L);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v4 */
     /* JADX WARN: Type inference failed for: r0v5 */
     /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // mf9
+    @Override // df9
     public final int b() {
         int i;
         boolean z;
@@ -211,9 +211,9 @@ public final class ci5 extends pe9 {
         this.E = -1;
         if (this.n) {
             int size = this.d.size();
-            p3a p3aVar = this.f;
-            int size2 = p3aVar.d.size();
-            int size3 = p3aVar.e.size();
+            g3a g3aVar = this.f;
+            int size2 = g3aVar.d.size();
+            int size3 = g3aVar.e.size();
             int i2 = size + size2;
             if (size3 != 0) {
                 i2 += size3 + 1;
@@ -246,12 +246,12 @@ public final class ci5 extends pe9 {
         int size4 = this.r.size() + i;
         if (ei5Var.S) {
             if (j2 != 0) {
-                boolean y = we2.y(3, ei5Var.getMessagesController().M0(Long.valueOf(j2)));
+                boolean y = ve2.y(3, ei5Var.getMessagesController().M0(Long.valueOf(j2)));
                 this.G = y ? 1 : 0;
                 z = y;
             } else if (j != 0) {
                 TLRPC.Chat M0 = ei5Var.getMessagesController().M0(Long.valueOf(j));
-                ?? r0 = (!we2.y(3, M0) || we2.t0(M0)) ? 0 : 2;
+                ?? r0 = (!ve2.y(3, M0) || ve2.t0(M0)) ? 0 : 2;
                 this.G = r0 == true ? 1 : 0;
                 z = r0;
             } else {
@@ -271,7 +271,7 @@ public final class ci5 extends pe9 {
         return size4;
     }
 
-    @Override // mf9
+    @Override // df9
     public final int d(int i) {
         if (this.n) {
             return i == this.f.d.size() + this.d.size() ? 0 : 1;
@@ -299,79 +299,79 @@ public final class ci5 extends pe9 {
         return (i2 >= arrayList.size() || !(arrayList.get(i - this.F) instanceof di5)) ? 1 : 0;
     }
 
-    @Override // mf9
+    @Override // df9
     public final void f() {
         super.f();
-        this.J.w0();
+        this.J.x0();
     }
 
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
+    @Override // df9
+    public final void t(zf9 zf9Var, int i) {
         TLObject tLObject;
         CharSequence charSequence;
         CharSequence charSequence2;
         String K;
-        int i2 = ig9Var.f;
-        View view = ig9Var.a;
+        int i2 = zf9Var.f;
+        View view = zf9Var.a;
         ArrayList arrayList = this.r;
         ei5 ei5Var = this.J;
         CharSequence charSequence3 = null;
         if (i2 == 0) {
-            bb5 bb5Var = (bb5) view;
+            ab5 ab5Var = (ab5) view;
             if (this.n) {
-                bb5Var.setText(kh6.M0(2131749290, null));
+                ab5Var.setText(jh6.M0(2131749282, null));
             } else if (i == this.s) {
-                bb5Var.setText(kh6.M0(2131746436, null));
+                ab5Var.setText(jh6.M0(2131746428, null));
             } else {
                 int i3 = i - this.F;
                 if (i3 >= 0 && i3 < arrayList.size()) {
                     TLObject tLObject2 = (TLObject) arrayList.get(i - this.F);
                     if (tLObject2 instanceof di5) {
-                        bb5Var.setText(((di5) tLObject2).a.toUpperCase());
+                        ab5Var.setText(((di5) tLObject2).a.toUpperCase());
                     }
                 }
             }
             if (i == this.w) {
-                bb5Var.a((ei5Var.Y == null && ei5Var.a0.i()) ? "" : kh6.M0(2131751415, null), new tf5(this, (byte) 7));
+                ab5Var.a((ei5Var.Y == null && ei5Var.a0.i()) ? "" : jh6.M0(2131751416, null), new tf5(this, (byte) 7));
                 return;
             }
             return;
         }
         if (i2 != 1) {
             if (i2 == 2) {
-                gtb gtbVar = (gtb) view;
+                btb btbVar = (btb) view;
                 if (i == this.x) {
-                    gtbVar.o(R.drawable.menu_link_create2, kh6.M0(2131749223, null), false);
-                    gtbVar.g(nwb.v6, nwb.u6);
+                    btbVar.o(R.drawable.menu_link_create2, jh6.M0(2131749215, null), false);
+                    btbVar.g(jwb.v6, jwb.u6);
                     return;
                 } else if (this.G == 2) {
-                    gtbVar.o(R.drawable.msg_link2, kh6.M0(2131752367, null), false);
-                    gtbVar.g(nwb.m6, nwb.G6);
+                    btbVar.o(R.drawable.msg_link2, jh6.M0(2131752368, null), false);
+                    btbVar.g(jwb.m6, jwb.G6);
                     return;
                 } else {
-                    gtbVar.o(R.drawable.msg_link2, kh6.M0(2131748848, null), false);
-                    gtbVar.g(nwb.m6, nwb.G6);
+                    btbVar.o(R.drawable.msg_link2, jh6.M0(2131748840, null), false);
+                    btbVar.g(jwb.m6, jwb.G6);
                     return;
                 }
             }
             return;
         }
-        ni5 ni5Var = (ni5) view;
+        mi5 mi5Var = (mi5) view;
         if (this.n) {
             int size = this.d.size();
-            p3a p3aVar = this.f;
-            ArrayList arrayList2 = p3aVar.e;
-            ArrayList arrayList3 = p3aVar.d;
+            g3a g3aVar = this.f;
+            ArrayList arrayList2 = g3aVar.e;
+            ArrayList arrayList3 = g3aVar.d;
             int size2 = arrayList2.size();
             int size3 = arrayList3.size();
-            tLObject = (i < 0 || i >= size) ? (i < size || i >= size3 + size) ? (i <= size + size3 || i > (size2 + size) + size3) ? null : (TLObject) p3aVar.e.get(((i - size) - size3) - 1) : (TLObject) arrayList3.get(i - size) : (TLObject) this.d.get(i);
+            tLObject = (i < 0 || i >= size) ? (i < size || i >= size3 + size) ? (i <= size + size3 || i > (size2 + size) + size3) ? null : (TLObject) g3aVar.e.get(((i - size) - size3) - 1) : (TLObject) arrayList3.get(i - size) : (TLObject) this.d.get(i);
             if (tLObject != null) {
                 if (tLObject instanceof TLRPC.User) {
                     K = ((TLRPC.User) tLObject).username;
                 } else if (!(tLObject instanceof TLRPC.Chat)) {
                     return;
                 } else {
-                    K = we2.K((TLRPC.Chat) tLObject, false);
+                    K = ve2.K((TLRPC.Chat) tLObject, false);
                 }
                 if (i < size) {
                     charSequence2 = (CharSequence) this.e.get(i);
@@ -382,7 +382,7 @@ public final class ci5 extends pe9 {
                         }
                     }
                 } else if (i > size && !TextUtils.isEmpty(K)) {
-                    String str = p3aVar.c;
+                    String str = g3aVar.c;
                     if (str.startsWith("@")) {
                         str = str.substring(1);
                     }
@@ -390,7 +390,7 @@ public final class ci5 extends pe9 {
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                         spannableStringBuilder.append((CharSequence) "@");
                         spannableStringBuilder.append((CharSequence) K);
-                        int B1 = bm.B1(K, str);
+                        int B1 = am.B1(K, str);
                         if (B1 != -1) {
                             int length = str.length();
                             if (B1 == 0) {
@@ -398,7 +398,7 @@ public final class ci5 extends pe9 {
                             } else {
                                 B1++;
                             }
-                            spannableStringBuilder.setSpan(new rr4(nwb.q6, null), B1, length + B1, 33);
+                            spannableStringBuilder.setSpan(new pr4(jwb.q6, null), B1, length + B1, 33);
                         }
                         charSequence2 = null;
                         charSequence3 = spannableStringBuilder;
@@ -417,76 +417,76 @@ public final class ci5 extends pe9 {
             charSequence = charSequence42;
         } else {
             if (i == this.y) {
-                ni5Var.r = true;
-                ni5Var.f = "premium";
-                ni5Var.a.setImageDrawable(ni5.b(ni5Var.getContext(), false));
-                ni5Var.b.l(kh6.M0(2131746448, null), false);
-                qua quaVar = ni5Var.c;
-                int i4 = nwb.y6;
-                quaVar.setTag(Integer.valueOf(i4));
-                if (ni5Var.L) {
-                    i4 = nwb.dh;
+                mi5Var.r = true;
+                mi5Var.f = "premium";
+                mi5Var.a.setImageDrawable(mi5.b(mi5Var.getContext(), false));
+                mi5Var.b.l(jh6.M0(2131746440, null), false);
+                kua kuaVar = mi5Var.c;
+                int i4 = jwb.y6;
+                kuaVar.setTag(Integer.valueOf(i4));
+                if (mi5Var.L) {
+                    i4 = jwb.dh;
                 }
-                lxb.W(quaVar, i4, ni5Var.N);
-                quaVar.setEmojiColor(quaVar.getTextColor());
-                quaVar.l(kh6.M0(2131746446, null), false);
-                ni5Var.c(ei5Var.Y != null, false);
+                hxb.W(kuaVar, i4, mi5Var.N);
+                kuaVar.setEmojiColor(kuaVar.getTextColor());
+                kuaVar.l(jh6.M0(2131746438, null), false);
+                mi5Var.c(ei5Var.Y != null, false);
                 return;
             }
             if (i == this.E) {
-                ni5Var.s = true;
-                ni5Var.f = "miniapps";
-                lf0 lf0Var = ni5Var.a;
-                ni5Var.getContext();
-                lf0Var.setImageDrawable(ni5.a(false));
-                ni5Var.b.l(kh6.M0(2131746474, null), false);
-                qua quaVar2 = ni5Var.c;
-                int i5 = nwb.y6;
-                quaVar2.setTag(Integer.valueOf(i5));
-                if (ni5Var.L) {
-                    i5 = nwb.dh;
+                mi5Var.s = true;
+                mi5Var.f = "miniapps";
+                lf0 lf0Var = mi5Var.a;
+                mi5Var.getContext();
+                lf0Var.setImageDrawable(mi5.a(false));
+                mi5Var.b.l(jh6.M0(2131746466, null), false);
+                kua kuaVar2 = mi5Var.c;
+                int i5 = jwb.y6;
+                kuaVar2.setTag(Integer.valueOf(i5));
+                if (mi5Var.L) {
+                    i5 = jwb.dh;
                 }
-                lxb.W(quaVar2, i5, ni5Var.N);
-                quaVar2.setEmojiColor(quaVar2.getTextColor());
-                quaVar2.l(kh6.M0(2131746473, null), false);
-                ni5Var.c(ei5Var.Z != null, false);
+                hxb.W(kuaVar2, i5, mi5Var.N);
+                kuaVar2.setEmojiColor(kuaVar2.getTextColor());
+                kuaVar2.l(jh6.M0(2131746465, null), false);
+                mi5Var.c(ei5Var.Z != null, false);
                 return;
             }
             tLObject = (TLObject) arrayList.get(i - this.F);
             charSequence = null;
         }
-        ni5Var.d(tLObject, charSequence3, charSequence);
+        mi5Var.d(tLObject, charSequence3, charSequence);
         long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
         if (j != 0) {
-            wn6 wn6Var = ei5Var.K;
-            if (wn6Var == null || wn6Var.h(j) < 0) {
-                ni5Var.c(ei5Var.a0.h(j) >= 0, false);
-                ni5Var.setCheckBoxEnabled(true);
+            vn6 vn6Var = ei5Var.K;
+            if (vn6Var == null || vn6Var.h(j) < 0) {
+                mi5Var.c(ei5Var.a0.h(j) >= 0, false);
+                mi5Var.setCheckBoxEnabled(true);
             } else {
-                ni5Var.c(true, false);
-                ni5Var.setCheckBoxEnabled(false);
+                mi5Var.c(true, false);
+                mi5Var.setCheckBoxEnabled(false);
             }
         }
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View bb5Var;
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        View ab5Var;
         Context context = this.c;
         if (i == 0) {
-            bb5Var = new bb5(context, null);
+            ab5Var = new ab5(context, null);
         } else if (i == 1) {
-            bb5Var = new ni5(context, 1, 0, false);
+            ab5Var = new mi5(context, 1, 0, false);
         } else if (i != 3) {
-            bb5Var = new gtb(context);
+            ab5Var = new btb(context);
         } else {
             bi5 bi5Var = new bi5(context, null, 0, null, (byte) 0);
-            bi5Var.setLayoutParams(new uf9(-1, -1));
+            bi5Var.setLayoutParams(new lf9(-1, -1));
             bi5Var.e.setVisibility(8);
-            bi5Var.d.setText(kh6.M0(2131747893, null));
+            bi5Var.d.setText(jh6.M0(2131747885, null));
             bi5Var.setAnimateLayoutChange(true);
-            bb5Var = bi5Var;
+            ab5Var = bi5Var;
         }
-        return new re9(bb5Var);
+        return new ie9(ab5Var);
     }
 }

@@ -1,61 +1,90 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jja implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tja b;
+public final class jja extends LinearLayout implements bwb {
+    public final ewb a;
+    public final za7 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
+    public boolean r;
 
-    public /* synthetic */ jja(tja tjaVar, byte b) {
-        this.a = b;
-        this.b = tjaVar;
+    public jja(Context context, ewb ewbVar) {
+        super(context);
+        this.n = true;
+        this.a = ewbVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        za7 za7Var = new za7((byte) 1);
+        this.b = za7Var;
+        frameLayout.setBackground(za7Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, b1f.e(24, 24, 17));
+        LinearLayout j = gp9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = zr8.m(j, textView, b1f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setTextSize(1, 13.0f);
+        TextView m2 = zr8.m(j, m, b1f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = m2;
+        m2.setTextSize(1, 16.0f);
+        if (jh6.a0) {
+            addView(m2, b1f.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(j, b1f.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, b1f.t(28, 28, 21, 0, 0, 18, 0));
+        } else {
+            addView(frameLayout, b1f.t(28, 28, 19, 18, 0, 0, 0));
+            addView(j, b1f.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(m2, b1f.t(-2, -2, 16, 0, 0, 20, 0));
+        }
+        updateColors();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        tja tjaVar = this.b;
-        switch (b) {
-            case 0:
-                v11.u(tjaVar.getParentActivity(), tjaVar.getMessagesController().n4.z2.f);
-                tjaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
-                break;
-            case 1:
-                tjaVar.getClass();
-                tjaVar.presentFragment(new w8(3));
-                break;
-            case 2:
-                tjaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                tjaVar.getClass();
-                tjaVar.presentFragment(new fgc(8, null));
-                break;
-            case 4:
-                tjaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                tjaVar.d0();
-                break;
-            default:
-                int i = tjaVar.R + 1;
-                tjaVar.R = i;
-                if (i >= 2) {
-                    tjaVar.presentFragment(new tb3());
-                    break;
-                } else {
-                    boolean z = o21.a;
-                    try {
-                        Toast.makeText(tjaVar.getParentActivity(), kh6.M0(2131751583, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
-                }
-        }
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.G6));
+        hashSet.add(Integer.valueOf(jwb.y6));
+        hashSet.add(Integer.valueOf(jwb.n6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        int i = jwb.G6;
+        ewb ewbVar = this.a;
+        this.e.setTextColor(jwb.w0(i, ewbVar));
+        this.f.setTextColor(jwb.w0(jwb.y6, ewbVar));
+        this.h.setTextColor(jwb.w0(jwb.n6, ewbVar));
+        this.b.b = this.n && (ewbVar == null ? jwb.I.o() : ewbVar.b());
     }
 }

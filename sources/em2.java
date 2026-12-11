@@ -4,7 +4,7 @@ import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class em2 extends CharacterStyle {
     public final int a;
@@ -16,8 +16,8 @@ public final class em2 extends CharacterStyle {
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         int i;
-        HashMap hashMap = av8.b;
-        int i2 = this.a & dv7.d4;
+        HashMap hashMap = ru8.b;
+        int i2 = this.a & ru7.d4;
         switch (i2) {
             case 8:
             case 18:
@@ -48,32 +48,32 @@ public final class em2 extends CharacterStyle {
         }
         switch (i2) {
             case 1:
-                i = nwb.xl;
+                i = jwb.xl;
                 break;
             case 2:
-                i = nwb.yl;
+                i = jwb.yl;
                 break;
             case 3:
-                i = nwb.zl;
+                i = jwb.zl;
                 break;
             case 4:
-                i = nwb.Al;
+                i = jwb.Al;
                 break;
             case 5:
-                i = nwb.Bl;
+                i = jwb.Bl;
                 break;
             case 6:
-                i = nwb.Cl;
+                i = jwb.Cl;
                 break;
             case 7:
-                i = nwb.Dl;
+                i = jwb.Dl;
                 break;
             default:
                 i = -1;
                 break;
         }
         if (i >= 0) {
-            textPaint.setColor(nwb.x0(null, i, false));
+            textPaint.setColor(jwb.x0(null, i, false));
         }
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class r74 {
-    public final o74[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+public enum r74 implements qx7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
 
-    public r74(String str, String str2, long[] jArr, o74[] o74VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = o74VarArr;
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    r74(int i) {
+        this.a = i;
     }
 
-    public final String a() {
-        return this.c + "/" + this.d;
+    @Override // qx7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

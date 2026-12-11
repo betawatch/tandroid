@@ -1,14 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ixd {
-    public static final ixd b = new ixd(new hxd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final ixd c = new ixd(new hxd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class ixd extends vef {
+    @Override // vef
+    public final cxd a(i2e i2eVar) {
+        cxd cxdVar;
+        cxd cxdVar2 = cxd.d;
+        synchronized (i2eVar) {
+            cxdVar = i2eVar.b;
+            if (cxdVar != cxdVar2) {
+                i2eVar.b = cxdVar2;
+            }
+        }
+        return cxdVar;
+    }
 
-    public ixd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    @Override // vef
+    public final kxd b(i2e i2eVar) {
+        kxd kxdVar;
+        kxd kxdVar2 = kxd.c;
+        synchronized (i2eVar) {
+            kxdVar = i2eVar.c;
+            if (kxdVar != kxdVar2) {
+                i2eVar.c = kxdVar2;
+            }
+        }
+        return kxdVar;
+    }
+
+    @Override // vef
+    public final void c(kxd kxdVar, kxd kxdVar2) {
+        kxdVar.b = kxdVar2;
+    }
+
+    @Override // vef
+    public final void d(kxd kxdVar, Thread thread) {
+        kxdVar.a = thread;
+    }
+
+    @Override // vef
+    public final boolean e(i2e i2eVar, cxd cxdVar, cxd cxdVar2) {
+        synchronized (i2eVar) {
+            if (i2eVar.b != cxdVar) {
+                return false;
+            }
+            i2eVar.b = cxdVar2;
+            return true;
+        }
+    }
+
+    @Override // vef
+    public final boolean f(qxd qxdVar, Object obj, Object obj2) {
+        synchronized (qxdVar) {
+            if (qxdVar.a != obj) {
+                return false;
+            }
+            qxdVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // vef
+    public final boolean g(qxd qxdVar, kxd kxdVar, kxd kxdVar2) {
+        synchronized (qxdVar) {
+            if (qxdVar.c != kxdVar) {
+                return false;
+            }
+            qxdVar.c = kxdVar2;
+            return true;
+        }
     }
 }

@@ -2,7 +2,7 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ws0 {
     public final /* synthetic */ zs0 a;
@@ -14,16 +14,16 @@ public final class ws0 {
     public final void a() {
         y35 y35Var;
         zs0 zs0Var = this.a;
-        ts0 ts0Var = zs0Var.n;
+        us0 us0Var = zs0Var.n;
         y35Var = ((e) zs0Var).glassEngine;
         y35Var.g();
-        pu puVar = zs0Var.c;
-        if (puVar != null) {
-            puVar.invalidate();
+        f6a f6aVar = zs0Var.c;
+        if (f6aVar != null) {
+            f6aVar.invalidate();
         }
         if (zs0Var.s == null) {
-            bm.r(ts0Var);
-            bm.g3(ts0Var, 300L);
+            am.r(us0Var);
+            am.g3(us0Var, 300L);
         }
     }
 }

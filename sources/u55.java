@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class u55 {
-    public final /* synthetic */ cp5 a;
+    public final /* synthetic */ bp5 a;
 
-    public u55(cp5 cp5Var) {
-        this.a = cp5Var;
+    public u55(bp5 bp5Var) {
+        this.a = bp5Var;
     }
 }

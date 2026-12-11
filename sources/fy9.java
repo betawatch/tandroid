@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fy9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ Runnable c;
+import android.content.DialogInterface;
 
-    public /* synthetic */ fy9(int[] iArr, Runnable runnable, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fy9 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uy9 b;
+
+    public /* synthetic */ fy9(uy9 uy9Var, byte b) {
         this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+        this.b = uy9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        byte b2 = 1;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
+        uy9 uy9Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new fy9(iArr, runnable, b2));
+                uy9Var.K0 = null;
                 break;
             default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                uy9Var.dismiss();
                 break;
         }
     }

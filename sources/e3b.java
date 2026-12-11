@@ -1,82 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class e3b extends rr2 {
-    public final l61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class e3b {
+    public final float a;
+    public final ysb b;
+    public final ysb c;
 
-    public e3b(l61 l61Var, int i) {
-        super(l61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = l61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-bm.O(2.91f), bm.O(1.08f));
-        path.lineTo(0.0f, -bm.O(1.08f));
-        path.lineTo(bm.O(2.91f), bm.O(1.08f));
+    public e3b(float f, String str, CharSequence charSequence) {
+        this.b = new ysb(str, 12.0f, null);
+        this.c = new ysb(charSequence, 12.0f, am.o());
+        this.a = (a() / 2.0f) + f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(bm.O(1.33f));
-        canvas.save();
-        op9.n(nq1.g(1.166f, 2.0f, bm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float U1 = bm.U1(0.5f, 1.0f, f);
-            canvas.scale(U1, U1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, bm.O(3.3260002f) * f);
-            i++;
-        }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        l61 l61Var = this.c;
-        if (l61Var != null) {
-            l61Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // rr2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
     }
 }

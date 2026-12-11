@@ -5,7 +5,7 @@ import android.provider.Settings;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lb5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class lb5 implements Runnable {
             case 0:
                 if (!xe5Var.d1()) {
                     LaunchActivity launchActivity = xe5Var.X1;
-                    Typeface typeface = bm.a;
+                    Typeface typeface = am.a;
                     if (Settings.canDrawOverlays(launchActivity)) {
                         fg5.g0 = false;
                         break;
@@ -41,7 +41,7 @@ public final /* synthetic */ class lb5 implements Runnable {
                     } catch (Exception unused) {
                     }
                     xe5Var.C1(1, true);
-                    bm.g3(xe5Var.l4, 80L);
+                    am.g3(xe5Var.l4, 80L);
                     xe5Var.G3 = false;
                     xe5Var.H3 = true;
                     break;
@@ -67,7 +67,7 @@ public final /* synthetic */ class lb5 implements Runnable {
                 break;
             case 6:
                 xe5Var.D1();
-                bm.g3(xe5Var.t3, 1000L);
+                am.g3(xe5Var.t3, 1000L);
                 break;
             case 7:
                 yd5 yd5Var = xe5Var.g2;
@@ -84,7 +84,7 @@ public final /* synthetic */ class lb5 implements Runnable {
                 xe5Var.k1();
                 break;
             default:
-                xi7.s1(xe5Var.j1.a).j0(null);
+                li7.s1(xe5Var.j1.a).j0(null);
                 break;
         }
     }

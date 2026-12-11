@@ -1,37 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nda implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qfa b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ifa b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ nda(qfa qfaVar, long j, ArrayList arrayList, byte b) {
+    public /* synthetic */ nda(ifa ifaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = qfaVar;
-        this.c = j;
-        this.d = arrayList;
+        this.b = ifaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        qfa qfaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        ifa ifaVar = this.b;
         switch (b) {
             case 0:
-                qfaVar.getMessagesController().t3(arrayList, j);
-                break;
-            case 1:
-                qfaVar.getMessagesController().t3(arrayList, j);
+                message.send_state = 2;
+                ifaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ifaVar.c0(message.id);
+                ifaVar.h0(message.id, i != 0);
                 break;
             default:
-                qfaVar.getMessagesController().t3(arrayList, j);
+                message.send_state = 0;
+                ifaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 break;
         }
     }

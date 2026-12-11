@@ -1,105 +1,176 @@
 // default package
 
-import android.graphics.Point;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ks9 extends js9 {
-    public final TL_iv.pageBlockPhoto t0;
-    public final TLRPC.Photo u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
+public class ks9 extends qr9 {
+    public final ts9 Z;
+    public final ts9[] a0;
+    public final boolean b0;
+    public int c0;
+    public int d0;
+    public int e0;
 
-    public ks9(bt9 bt9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
-        super(bt9Var, rect, i, z);
-        int i2;
-        int i3;
-        this.t0 = pageblockphoto;
-        TLRPC.Photo u = bt9Var.u(pageblockphoto.photo_id);
-        this.u0 = u;
-        TLRPC.PhotoSize photoSize = null;
-        if (u != null) {
-            photoSize = hf4.x(u.sizes, bm.a1(false), false, null, false);
-            this.v0 = photoSize;
-            this.w0 = hf4.S(u.sizes);
-        } else {
-            this.v0 = null;
-            this.w0 = null;
-        }
-        if (photoSize != null) {
-            i2 = photoSize.w;
-            i3 = photoSize.h;
-        } else {
-            i2 = 100;
-            i3 = 100;
-        }
-        int i4 = this.c;
-        int max = (int) ((i4 / Math.max(1, i2)) * i3);
-        Point point = bm.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
-            max = max2;
-        }
-        this.e0 = i4;
-        this.f0 = max;
-        n0();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ks9(us9 us9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
+        super(us9Var, rect, i);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.e0 = -1;
+        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+        this.b0 = false;
+        ts9 ts9Var = new ts9(us9Var, spannableStringBuilder, this.c, alignment);
+        this.Z = ts9Var;
+        this.a0 = new ts9[]{ts9Var};
     }
 
-    @Override // js9
-    public final void k0(boolean z) {
-        TLRPC.PhotoSize photoSize;
-        TLRPC.Photo photo = this.u0;
-        if (photo == null || (photoSize = this.v0) == null) {
-            return;
+    @Override // qr9
+    public final int I() {
+        return this.c0;
+    }
+
+    @Override // qr9
+    public int J() {
+        Rect rect = this.b;
+        return this.Z.b.getHeight() + rect.top + this.c0 + this.d0 + rect.bottom;
+    }
+
+    @Override // qr9
+    public final int K() {
+        Rect rect = this.b;
+        return this.Z.q() + rect.left + rect.right;
+    }
+
+    @Override // qr9
+    public final int L() {
+        Rect rect = this.b;
+        return this.Z.r() + rect.left + rect.right;
+    }
+
+    @Override // qr9
+    public final vub[] M() {
+        return this.a0;
+    }
+
+    @Override // qr9
+    public final void U() {
+        this.Z.k(this.Y);
+    }
+
+    @Override // qr9
+    public final void W() {
+        this.Z.h(this.Y);
+    }
+
+    @Override // qr9
+    public void X(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        ts9 ts9Var = this.Z;
+        if (j0 != 0) {
+            ts9Var.c = (this.b.left + j0) - ts9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            ts9Var.d(canvas, ts9Var.T);
+            canvas.restore();
+        } else {
+            ts9Var.d(canvas, ts9Var.T);
         }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        ws5 i = tL_photoStrippedSize != null ? ws5.i(tL_photoStrippedSize, photo) : null;
-        ws5 i2 = ws5.i(photoSize, photo);
-        ImageReceiver imageReceiver = this.a0;
-        imageReceiver.O = i2;
-        bt9 bt9Var = this.a;
+        canvas.restore();
+    }
+
+    @Override // qr9
+    public final void Y(Canvas canvas, int i, float f) {
+        canvas.save();
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        ts9 ts9Var = this.Z;
+        if (j0 != 0) {
+            ts9Var.c = (this.b.left + j0) - ts9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            ts9Var.m(canvas, i, f);
+            canvas.restore();
+        } else {
+            ts9Var.m(canvas, i, f);
+        }
+        canvas.restore();
+    }
+
+    @Override // qr9
+    public boolean Z(MotionEvent motionEvent) {
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -this.c0);
+        boolean t = this.Z.t(motionEvent);
+        motionEvent.offsetLocation(j0, this.c0);
+        return t;
+    }
+
+    @Override // qr9, fo7
+    public final Layout a() {
+        return this.Z.b;
+    }
+
+    @Override // qr9
+    public final void a0(int i, int i2, int i3) {
+        super.a0(i, i2 + this.c0, i3);
+        int j0 = j0();
+        if (j0 != 0) {
+            ts9 ts9Var = this.Z;
+            ts9Var.c = (i + j0) - ts9Var.f;
+        }
+    }
+
+    public final int j0() {
+        int M;
+        int r;
+        Rect rect = this.b;
+        ts9 ts9Var = this.Z;
+        boolean z = this.b0;
+        us9 us9Var = this.a;
         if (z) {
-            imageReceiver.Y(null, null, ws5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, bt9Var.b, 1);
+            M = (((us9Var.C + us9Var.T) - us9Var.S) - ts9Var.r()) / 2;
+            r = rect.left;
         } else {
-            imageReceiver.Y(null, null, null, null, i, "b1", null, photoSize.size, null, bt9Var.b, 1);
+            if (!us9Var.H()) {
+                return 0;
+            }
+            M = (((us9Var.C + us9Var.T) - am.M(14.0f)) - rect.right) - rect.left;
+            r = ts9Var.r();
         }
+        return M - r;
     }
 
-    @Override // js9
-    public final boolean m0() {
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            bt9 bt9Var = this.a;
-            hf4.H(bt9Var.a);
-            File L = hf4.L(photoSize, null, true, true);
-            hf4.H(bt9Var.a);
-            File L2 = hf4.L(photoSize, null, false, true);
-            if (!L.exists() && (L2 == null || !L2.exists())) {
-                return false;
-            }
+    public final void k0(int i, int i2) {
+        this.c0 = i;
+        this.d0 = i2;
+        h0();
+    }
+
+    @Override // qr9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        qr9.n(spannableStringBuilder, this.Z, this.a0);
+    }
+
+    @Override // qr9
+    public final boolean v(CharacterStyle characterStyle, int i, ir9 ir9Var) {
+        if (!this.Z.o(characterStyle, ir9Var)) {
+            return false;
         }
+        Rect rect = this.b;
+        ir9Var.e = (j0() + rect.left) - r0.f;
+        ir9Var.f = i + rect.top + this.c0;
         return true;
     }
 
-    @Override // js9
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override // js9
-    public final String p0() {
-        return hf4.s(null, this.v0);
-    }
-
-    @Override // js9
-    public final boolean s0() {
-        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
-        return pageblockphoto != null && pageblockphoto.spoiler;
+    @Override // qr9
+    public final boolean w() {
+        return this.b0;
     }
 }

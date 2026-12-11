@@ -1,34 +1,32 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class yl7 {
-    public final dq4 a;
-    public final j37 b;
-    public final HashMap c;
+public final class yl7 extends jga {
+    public final ArrayList a;
 
-    public yl7(Context context, j37 j37Var) {
-        dq4 dq4Var = new dq4(context);
-        this.c = new HashMap();
-        this.a = dq4Var;
-        this.b = j37Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yl7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
+        }
+        this.a = arrayList;
     }
 
-    public final synchronized qdc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (qdc) this.c.get(str);
-        }
-        CctBackendFactory j = this.a.j(str);
-        if (j == null) {
-            return null;
-        }
-        j37 j37Var = this.b;
-        qdc create = j.create(new wa0((Context) j37Var.b, (nl2) j37Var.c, (nl2) j37Var.d, str));
-        this.c.put(str, create);
-        return create;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yl7(ArrayList arrayList, String str, yl7 yl7Var) {
+        super(str, yl7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

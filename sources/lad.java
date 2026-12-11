@@ -1,13 +1,11 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.Window;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class lad {
-    public float c;
-    public float a = Float.MAX_VALUE;
-    public float b = -3.4028235E38f;
-    public final StringBuilder d = new StringBuilder();
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class lad {
+    public static void a(Window.Callback callback, boolean z) {
+        callback.onPointerCaptureChanged(z);
+    }
 }

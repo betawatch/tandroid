@@ -10,9 +10,9 @@ import java.util.NoSuchElementException;
 import java.util.concurrent.ExecutorService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pb5 implements xx7, hr5, py4, sn4, vd, uv2 {
+public final /* synthetic */ class pb5 implements kx7, gr5, ny4, rn4, ud, sv2 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ pb5(byte b) {
@@ -23,11 +23,11 @@ public final /* synthetic */ class pb5 implements xx7, hr5, py4, sn4, vd, uv2 {
         return (BlendMode) obj;
     }
 
-    public static /* synthetic */ void i() {
+    public static /* synthetic */ void h() {
         throw new AssertionError();
     }
 
-    public static /* synthetic */ void j(Object obj, String str) {
+    public static /* synthetic */ void i(Object obj, String str) {
         throw new IllegalStateException((str + obj).toString());
     }
 
@@ -35,15 +35,15 @@ public final /* synthetic */ class pb5 implements xx7, hr5, py4, sn4, vd, uv2 {
         throw new IndexOutOfBoundsException(str + i + obj + i2);
     }
 
-    public static /* synthetic */ void o() {
+    public static /* synthetic */ void n() {
         throw new NoSuchElementException();
     }
 
-    public static /* synthetic */ void p(Object obj, String str) {
+    public static /* synthetic */ void o(Object obj, String str) {
         throw new IllegalStateException(str + obj);
     }
 
-    @Override // hr5
+    @Override // gr5
     public final boolean a(int i, int i2, int i3, int i4, int i5) {
         switch (this.a) {
             case 2:
@@ -53,26 +53,26 @@ public final /* synthetic */ class pb5 implements xx7, hr5, py4, sn4, vd, uv2 {
         }
     }
 
-    @Override // uv2
+    @Override // sv2
     public final void accept(Object obj) {
         ((ExecutorService) obj).shutdown();
     }
 
-    @Override // xx7
+    @Override // kx7
     public final String d(int i) {
         switch (this.a) {
         }
         return String.format("%02d", Integer.valueOf(i));
     }
 
-    @Override // py4
-    public final Object h(Object obj) {
+    @Override // ny4
+    public final Object j(Object obj) {
         switch (this.a) {
             case 13:
-                int M = bm.M(150.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(bm.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                int M = am.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(am.M(200.0f), M, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
-                canvas.drawColor(nwb.x0(null, nwb.d6, false));
+                canvas.drawColor(jwb.x0(null, jwb.d6, false));
                 Paint paint = new Paint(1);
                 paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
                 canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
@@ -80,32 +80,32 @@ public final /* synthetic */ class pb5 implements xx7, hr5, py4, sn4, vd, uv2 {
             case 14:
                 Paint paint2 = new Paint(1);
                 paint2.setColor(-14509328);
-                int M2 = bm.M(150.0f);
+                int M2 = am.M(150.0f);
                 Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
                 float f = M2 / 2.0f;
                 new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
                 return createBitmap2;
             default:
-                String str = LaunchActivity.C1;
-                return new cp6();
+                String str = LaunchActivity.D1;
+                return new bp6();
         }
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
+    @Override // ud
+    public final void p(ce ceVar, int i) {
         switch (this.a) {
             case 20:
-                deVar.dismiss();
+                ceVar.dismiss();
                 break;
             default:
-                deVar.dismiss();
+                ceVar.dismiss();
                 break;
         }
     }
 
-    @Override // sn4
+    @Override // rn4
     public final boolean run() {
-        String str = LaunchActivity.C1;
-        return bna.r.length() > 0 && !bna.z;
+        String str = LaunchActivity.D1;
+        return uma.r.length() > 0 && !uma.z;
     }
 }

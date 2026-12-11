@@ -1,20 +1,19 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Vector;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class e98 {
-    public double a;
-    public Vector b;
-    public int c;
-    public float d;
-    public e21 e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class e98 extends c4 {
+    public static final Parcelable.Creator<e98> CREATOR = new ktf((byte) 16);
+    public PendingIntent a;
 
-    public e98(wo8[] wo8VarArr) {
-        Vector vector = new Vector();
-        this.b = vector;
-        vector.addAll(Arrays.asList(wo8VarArr));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.s(parcel, r);
     }
 }

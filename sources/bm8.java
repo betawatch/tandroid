@@ -1,13 +1,55 @@
 // default package
 
-import android.view.TextureView;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public interface bm8 {
-    void b(pa7 pa7Var);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class bm8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    TextureView j();
+    public bm8(em8 em8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        em8Var.setSurfaceTextureListener(new ix5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = em8Var.getSurfaceTexture();
+        if (surfaceTexture == null || em8Var.a == null) {
+            return;
+        }
+        int width = em8Var.getWidth();
+        int height = em8Var.getHeight();
+        if (this.c || this.b == surfaceTexture) {
+            return;
+        }
+        this.b = surfaceTexture;
+        if (width > 0 && height > 0) {
+            eglRenderer.setLayoutAspectRatio(width / height);
+        }
+        eglRenderer.createEglSurface(surfaceTexture);
+    }
 
-    void l(pa7 pa7Var);
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        if (this.c) {
+            return;
+        }
+        this.a.onFrame(videoFrame);
+    }
 }

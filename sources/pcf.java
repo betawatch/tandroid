@@ -1,27 +1,25 @@
 // default package
 
-import android.content.Context;
+import org.xmlpull.v1.XmlPullParser;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pcf implements lbf {
-    public final b86 a;
-    public final daf b;
-
-    public pcf(Context context, daf dafVar) {
-        this.b = dafVar;
-        z61 z61Var = z61.e;
-        udc.b(context);
-        sdc c = udc.a().c(z61Var);
-        if (z61.d.contains(new z54("json"))) {
-            new b86(new fcf(c, (byte) 0));
+public abstract class pcf {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
         }
-        this.a = new b86(new fcf(c, (byte) 1));
+        return null;
     }
 
-    @Override // lbf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((tdc) this.a.get()).a(oyVar.b ? xa0.a(oyVar.k()) : new xa0(null, oyVar.k(), su8.b, null), new bqb((byte) 26));
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

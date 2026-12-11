@@ -5,10 +5,10 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class jp2 extends wz0 {
-    public bic O1;
+    public rhc O1;
     public boolean P1;
     public final FrameLayout Q1;
     public final boolean R1;
@@ -20,61 +20,61 @@ public final class jp2 extends wz0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public jp2(Context context, TLRPC.Chat chat, long j, glc glcVar) {
-        super((iwb) null, context, false);
-        m39 m39Var;
+    public jp2(Context context, TLRPC.Chat chat, long j, xkc xkcVar) {
+        super((ewb) null, context, false);
+        b39 b39Var;
         int i;
         int i2;
-        m39 m39Var2;
-        TLRPC.User X1 = xi7.s1(this.a).X1(Long.valueOf(j));
-        TLRPC.Chat M0 = xi7.s1(this.a).M0(Long.valueOf(-j));
-        this.S1 = bkc.v(X1);
-        this.R1 = we2.V(M0);
+        b39 b39Var2;
+        TLRPC.User X1 = li7.s1(this.a).X1(Long.valueOf(j));
+        TLRPC.Chat M0 = li7.s1(this.a).M0(Long.valueOf(-j));
+        this.S1 = rjc.v(X1);
+        this.R1 = ve2.V(M0);
         this.B1 = false;
-        this.A1 = bm.M(12.0f);
+        this.A1 = am.M(12.0f);
         this.k1.setTitle(E0());
-        p0(nwb.a7);
+        p0(jwb.a7);
         FrameLayout frameLayout = new FrameLayout(context);
         this.Q1 = frameLayout;
-        frameLayout.setPadding(0, bm.M(3.0f), 0, bm.M(3.0f));
-        frameLayout.setLayoutParams(new uf9(-1, -2));
-        m39 m39Var3 = new m39(context, null);
+        frameLayout.setPadding(0, am.M(3.0f), 0, am.M(3.0f));
+        frameLayout.setLayoutParams(new lf9(-1, -2));
+        b39 b39Var3 = new b39(context, null);
         if (M0 != null) {
-            m39Var = m39Var3;
+            b39Var = b39Var3;
             i = -1;
-            m39Var.x(M0, null, M0.title, kh6.H(' ', "Members", M0.participants_count), false, false);
+            b39Var.x(M0, null, M0.title, jh6.H(' ', "Members", M0.participants_count), false, false);
         } else {
-            m39Var = m39Var3;
+            b39Var = b39Var3;
             i = -1;
             if (X1 != null) {
                 i2 = -1;
-                m39Var2 = m39Var;
-                m39Var2.x(X1, null, gi3.l(X1), kh6.M0(2131753142, null), false, false);
-                frameLayout.addView(m39Var2, k1f.c(-2.0f, i2));
-                hf9 hf9Var = this.j1;
+                b39Var2 = b39Var;
+                b39Var2.x(X1, null, fi3.l(X1), jh6.M0(2131753143, null), false, false);
+                frameLayout.addView(b39Var2, b1f.c(-2.0f, i2));
+                ye9 ye9Var = this.j1;
                 int i3 = this.s0;
-                hf9Var.setPadding(i3, 0, i3, bm.M(64.0f) + bm.n);
+                ye9Var.setPadding(i3, 0, i3, am.M(64.0f) + am.n);
                 this.j1.y1();
                 this.j1.setClipToPadding(false);
                 this.j1.setOnItemClickListener(new u(this, (byte) 15));
                 l61 l61Var = new l61(this.H0, context, true);
                 if (chat == null) {
-                    l61Var.setText(kh6.M0(we2.w(27, chat) ? 2131751932 : 2131751929, null));
+                    l61Var.setText(jh6.M0(ve2.w(27, chat) ? 2131751933 : 2131751930, null));
                 } else {
-                    l61Var.setText(kh6.M0(2131751897, null));
+                    l61Var.setText(jh6.M0(2131751898, null));
                 }
                 l61Var.f();
-                l61Var.setOnClickListener(new c0(this, glcVar, chat, (byte) 25));
-                this.b.addView(l61Var, k1f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+                l61Var.setOnClickListener(new c0(this, xkcVar, chat, (byte) 25));
+                this.b.addView(l61Var, b1f.f(48.0f, -1, 80, am.M(12.0f) + this.s0, 0, am.M(12.0f) + this.s0, am.M(12.0f) + am.n));
                 this.O1.O(false);
             }
         }
         i2 = i;
-        m39Var2 = m39Var;
-        frameLayout.addView(m39Var2, k1f.c(-2.0f, i2));
-        hf9 hf9Var2 = this.j1;
+        b39Var2 = b39Var;
+        frameLayout.addView(b39Var2, b1f.c(-2.0f, i2));
+        ye9 ye9Var2 = this.j1;
         int i32 = this.s0;
-        hf9Var2.setPadding(i32, 0, i32, bm.M(64.0f) + bm.n);
+        ye9Var2.setPadding(i32, 0, i32, am.M(64.0f) + am.n);
         this.j1.y1();
         this.j1.setClipToPadding(false);
         this.j1.setOnItemClickListener(new u(this, (byte) 15));
@@ -82,29 +82,29 @@ public final class jp2 extends wz0 {
         if (chat == null) {
         }
         l61Var2.f();
-        l61Var2.setOnClickListener(new c0(this, glcVar, chat, (byte) 25));
-        this.b.addView(l61Var2, k1f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        l61Var2.setOnClickListener(new c0(this, xkcVar, chat, (byte) 25));
+        this.b.addView(l61Var2, b1f.f(48.0f, -1, 80, am.M(12.0f) + this.s0, 0, am.M(12.0f) + this.s0, am.M(12.0f) + am.n));
         this.O1.O(false);
     }
 
     @Override // wz0
-    public final gf9 B0(hf9 hf9Var) {
-        bic bicVar = new bic(this.j1, getContext(), this.a, 0, false, new ka2(this, (byte) 7), this.H0);
-        this.O1 = bicVar;
-        bicVar.r = false;
-        return bicVar;
+    public final xe9 B0(ye9 ye9Var) {
+        rhc rhcVar = new rhc(this.j1, getContext(), this.a, 0, false, new ia2(this, (byte) 7), this.H0);
+        this.O1 = rhcVar;
+        rhcVar.r = false;
+        return rhcVar;
     }
 
     @Override // wz0
     public final CharSequence E0() {
-        return kh6.M0(this.S1 ? 2131751940 : 2131751935, null);
+        return jh6.M0(this.S1 ? 2131751941 : 2131751936, null);
     }
 
-    public final void T0(glc glcVar, boolean z, boolean z2) {
+    public final void T0(xkc xkcVar, boolean z, boolean z2) {
         if (z2 && !z && !this.S1) {
-            dk.M(getContext(), this.H0, kh6.M0(2131751928, null), kh6.M0(this.R1 ? 2131751931 : 2131751930, null), kh6.M0(2131754479, null), new bg7((Object) this, (Object) glcVar, z, (byte) 15)).show();
+            ck.M(getContext(), this.H0, jh6.M0(2131751929, null), jh6.M0(this.R1 ? 2131751932 : 2131751931, null), jh6.M0(2131754479, null), new pf7((Object) this, (Object) xkcVar, z, (byte) 15)).show();
         } else {
-            glcVar.a(Boolean.valueOf(z));
+            xkcVar.a(Boolean.valueOf(z));
             dismiss();
         }
     }
@@ -114,17 +114,17 @@ public final class jp2 extends wz0 {
         if (this.P1 != z) {
             this.P1 = z;
             int i = this.T1 + 1;
-            hf9 hf9Var = this.j1;
-            View Z0 = hf9Var.Z0(i);
-            if (Z0 instanceof oa9) {
-                ((oa9) Z0).a(!z);
+            ye9 ye9Var = this.j1;
+            View Z0 = ye9Var.Z0(i);
+            if (Z0 instanceof fa9) {
+                ((fa9) Z0).a(!z);
                 z2 = false;
             } else {
                 z2 = true;
             }
-            View Z02 = hf9Var.Z0(this.T1 + 2);
-            if (Z02 instanceof oa9) {
-                ((oa9) Z02).a(z);
+            View Z02 = ye9Var.Z0(this.T1 + 2);
+            if (Z02 instanceof fa9) {
+                ((fa9) Z02).a(z);
             } else {
                 z2 = true;
             }

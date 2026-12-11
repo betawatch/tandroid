@@ -1,186 +1,157 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.opengl.GLU;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Message;
-import java.util.Arrays;
-import java.util.Locale;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dn8 extends HandlerThread implements Handler.Callback {
-    public lv3 a;
-    public Handler b;
-    public Error c;
-    public RuntimeException d;
-    public en8 e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class dn8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = ru7.d4;
+    public float h = 300.0f;
 
-    public final void a(int i) {
-        EGLSurface eglCreatePbufferSurface;
-        this.a.getClass();
-        lv3 lv3Var = this.a;
-        int[] iArr = lv3Var.b;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        cxe.a("eglGetDisplay failed", eglGetDisplay != null);
-        int[] iArr2 = new int[2];
-        cxe.a("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
-        lv3Var.c = eglGetDisplay;
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr3 = new int[1];
-        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, lv3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
-        boolean z = eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null;
-        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
-        String str = wkc.a;
-        cxe.a(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z);
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        EGLContext eglCreateContext = EGL14.eglCreateContext(lv3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
-        cxe.a("eglCreateContext failed", eglCreateContext != null);
-        lv3Var.d = eglCreateContext;
-        EGLDisplay eGLDisplay = lv3Var.c;
-        if (i == 1) {
-            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
-        } else {
-            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
-            cxe.a("eglCreatePbufferSurface failed", eglCreatePbufferSurface != null);
-        }
-        cxe.a("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
-        lv3Var.e = eglCreatePbufferSurface;
-        GLES20.glGenTextures(1, iArr, 0);
-        StringBuilder sb = new StringBuilder();
-        s5e.b(4, "initialCapacity");
-        Object[] objArr2 = new Object[4];
-        boolean z2 = false;
-        int i2 = 0;
-        while (true) {
-            int glGetError = GLES20.glGetError();
-            if (glGetError == 0) {
-                break;
-            }
-            if (z2) {
-                sb.append('\n');
-            }
-            String gluErrorString = GLU.gluErrorString(glGetError);
-            if (gluErrorString == null) {
-                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
-            }
-            sb.append("glError: ");
-            sb.append(gluErrorString);
-            Integer valueOf = Integer.valueOf(glGetError);
-            int i3 = i2 + 1;
-            int b = vt5.b(objArr2.length, i3);
-            if (b > objArr2.length) {
-                objArr2 = Arrays.copyOf(objArr2, b);
-            }
-            objArr2[i2] = valueOf;
-            i2 = i3;
-            z2 = true;
-        }
-        if (z2) {
-            throw new j35(sb.toString(), cu5.o(i2, objArr2));
-        }
-        SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
-        lv3Var.f = surfaceTexture;
-        surfaceTexture.setOnFrameAvailableListener(lv3Var);
-        SurfaceTexture surfaceTexture2 = this.a.f;
-        surfaceTexture2.getClass();
-        this.e = new en8(this, surfaceTexture2, i != 0);
+    public dn8(int i) {
+        this.b = am.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        this.a.getClass();
-        lv3 lv3Var = this.a;
-        lv3Var.a.removeCallbacks(lv3Var);
-        try {
-            SurfaceTexture surfaceTexture = lv3Var.f;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
-                GLES20.glDeleteTextures(1, lv3Var.b, 0);
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
             }
-        } finally {
-            EGLDisplay eGLDisplay = lv3Var.c;
-            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGLDisplay eGLDisplay2 = lv3Var.c;
-                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-            }
-            EGLSurface eGLSurface2 = lv3Var.e;
-            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
-                EGL14.eglDestroySurface(lv3Var.c, lv3Var.e);
-            }
-            EGLContext eGLContext = lv3Var.d;
-            if (eGLContext != null) {
-                EGL14.eglDestroyContext(lv3Var.c, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-            EGLDisplay eGLDisplay3 = lv3Var.c;
-            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGL14.eglTerminate(lv3Var.c);
-            }
-            lv3Var.c = null;
-            lv3Var.d = null;
-            lv3Var.e = null;
-            lv3Var.f = null;
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        try {
-            if (i == 1) {
-                try {
-                    try {
-                        a(message.arg1);
-                        synchronized (this) {
-                            notify();
-                        }
-                        return true;
-                    } catch (RuntimeException e) {
-                        ood.d("PlaceholderSurface", "Failed to initialize placeholder surface", e);
-                        this.d = e;
-                        synchronized (this) {
-                            notify();
-                        }
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        a98 a98Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
+        }
+        boolean z = this.c;
+        if (z) {
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
+                } else {
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
                     }
-                } catch (j35 e2) {
-                    ood.d("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
-                    this.d = new IllegalStateException(e2);
-                    synchronized (this) {
-                        notify();
-                    }
-                } catch (Error e3) {
-                    ood.d("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
-                    this.c = e3;
-                    synchronized (this) {
-                        notify();
-                    }
+                    invalidateSelf();
                 }
-            } else if (i == 2) {
-                try {
-                    b();
-                } finally {
-                    try {
-                        return true;
-                    } finally {
-                    }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
                 }
-                return true;
-            }
-            return true;
-        } catch (Throwable th) {
-            synchronized (this) {
-                notify();
-                throw th;
+                canvas2.translate(ah4.A(1.0f, this.d, am.M(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? r63.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (r63.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / am.M(28.0f), (i2 * 1.5f) / am.M(28.0f));
+                canvas2.rotate(interpolation);
+                a98Var = jwb.x3;
+                if (a98Var != null) {
+                    Paint paint = this.a;
+                    a98Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    jwb.x3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
             }
         }
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
+                }
+            }
+        }
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
+        }
+        canvas2.translate(ah4.A(1.0f, this.d, am.M(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / am.M(28.0f), (i22 * 1.5f) / am.M(28.0f));
+        canvas2.rotate(interpolation);
+        a98Var = jwb.x3;
+        if (a98Var != null) {
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

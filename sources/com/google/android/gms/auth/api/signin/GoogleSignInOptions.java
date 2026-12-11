@@ -14,14 +14,14 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 @Deprecated
 /* loaded from: classes.dex */
 public class GoogleSignInOptions extends c4 implements wo, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
     public static final Scope E;
     public static final Scope F;
-    public static final g07 G;
+    public static final uz6 G;
     public static final GoogleSignInOptions w;
     public static final Scope x;
     public static final Scope y;
@@ -66,8 +66,8 @@ public class GoogleSignInOptions extends c4 implements wo, ReflectedParcelable {
             }
         }
         new GoogleSignInOptions(3, new ArrayList(hashSet2), null, false, false, false, null, null, hashMap2, null);
-        CREATOR = new xed((byte) 8);
-        G = new g07((byte) 14);
+        CREATOR = new qed((byte) 8);
+        G = new uz6((byte) 14);
     }
 
     public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, HashMap hashMap, String str3) {
@@ -173,21 +173,21 @@ public class GoogleSignInOptions extends c4 implements wo, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        r7f.p(parcel, 2, new ArrayList(this.b));
-        r7f.k(parcel, 3, this.c, i);
-        r7f.q(parcel, 4, 4);
+        i7f.p(parcel, 2, new ArrayList(this.b));
+        i7f.k(parcel, 3, this.c, i);
+        i7f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        r7f.q(parcel, 5, 4);
+        i7f.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        r7f.q(parcel, 6, 4);
+        i7f.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        r7f.l(parcel, 7, this.h);
-        r7f.l(parcel, 8, this.n);
-        r7f.p(parcel, 9, this.r);
-        r7f.l(parcel, 10, this.s);
-        r7f.s(parcel, r);
+        i7f.l(parcel, 7, this.h);
+        i7f.l(parcel, 8, this.n);
+        i7f.p(parcel, 9, this.r);
+        i7f.l(parcel, 10, this.s);
+        i7f.s(parcel, r);
     }
 }

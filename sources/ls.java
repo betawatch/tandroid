@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class ls extends ImageView {
     public Drawable a;
@@ -17,8 +17,8 @@ public class ls extends ImageView {
     public ls(Context context) {
         super(context);
         this.b = new Path();
-        this.c = bm.M(5.0f);
-        this.d = bm.M(42.0f);
+        this.c = am.M(5.0f);
+        this.d = am.M(42.0f);
     }
 
     @Override // android.view.View

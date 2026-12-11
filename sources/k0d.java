@@ -1,117 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class k0d extends Drawable {
-    public static float[] k;
-    public static Bitmap l;
-    public static Bitmap m;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public float f;
-    public float g;
-    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
-    public static final int[] n = new int[2];
-    public static final int[] o = new int[2];
-    public final Paint a = new Paint(3);
-    public float e = -1.0f;
-    public int h = dv7.d4;
-    public float i = 1.0f;
+public final class k0d extends rw4 {
+    public final /* synthetic */ m0d j0;
 
-    public k0d(int i, int i2) {
-        this.b = i;
-        this.c = i2;
-        Drawable e = k10.e(a.b, R.drawable.wallet_card_diamond);
-        this.d = e;
-        if (l != null) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k0d(m0d m0dVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = m0dVar;
+    }
+
+    @Override // rw4
+    public final void h() {
+        m0d m0dVar = this.j0;
+        if (m0dVar.e == this) {
+            m0dVar.h();
         }
-        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
-        e.setBounds(0, 0, 84, 84);
-        e.draw(new Canvas(createBitmap));
-        Paint paint = new Paint();
-        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
-        l = createBitmap.extractAlpha(paint, n);
-        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
-        m = createBitmap.extractAlpha(paint, o);
-        createBitmap.recycle();
     }
 
-    public static float[] a(float f, float f2, float f3) {
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = max - Math.min(f, Math.min(f2, f3));
-        float f4 = 0.55f * max;
-        if (min > f4) {
-            float f5 = f4 / min;
-            f = bh4.A(f, max, f5, max);
-            f2 = bh4.A(f2, max, f5, max);
-            f3 = bh4.A(f3, max, f5, max);
+    @Override // rw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override // rw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override // rw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
         }
-        return new float[]{f, f2, f3};
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.h <= 0 || this.e < 0.0f) {
-            return;
-        }
-        Rect bounds = getBounds();
-        if (this.i > 0.0f) {
-            float width = bounds.width() / 84.0f;
-            canvas.save();
-            canvas.translate(bounds.left, bounds.top);
-            canvas.scale(width, bounds.height() / 84.0f);
-            Paint paint = this.a;
-            paint.setColor(-16777216);
-            paint.setAlpha((int) (this.h * 0.35f * this.i));
-            Bitmap bitmap = l;
-            int[] iArr = n;
-            canvas.drawBitmap(bitmap, iArr[0], (bm.M(1.0f) / width) + iArr[1], paint);
-            paint.setAlpha((int) (this.h * 0.55f * this.i));
-            Bitmap bitmap2 = m;
-            int[] iArr2 = o;
-            canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
-            canvas.restore();
-        }
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.h);
-        drawable.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.c;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // rw4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

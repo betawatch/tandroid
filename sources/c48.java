@@ -1,30 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import android.graphics.PointF;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y48 b;
-    public final /* synthetic */ nx9 c;
+public final class c48 extends m97 {
+    public final /* synthetic */ m48 O0;
 
-    public /* synthetic */ c48(y48 y48Var, nx9 nx9Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
-        this.c = nx9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nx9 nx9Var = this.c;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                y48Var.x0(nx9Var, true);
-                break;
-            default:
-                y48Var.v0(nx9Var);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c48(m48 m48Var, Context context, PointF pointF, ArrayList arrayList, cn0 cn0Var, boolean z, v10 v10Var) {
+        super(context, pointF, arrayList, cn0Var, z, v10Var);
+        this.O0 = m48Var;
     }
 }

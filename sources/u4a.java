@@ -1,26 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class u4a extends x1 {
-    public static final Parcelable.Creator<u4a> CREATOR = new w1((byte) 2);
-    public boolean c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class u4a extends pf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hl3 b;
 
-    public u4a(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
+    public /* synthetic */ u4a(hl3 hl3Var, byte b) {
+        this.a = b;
+        this.b = hl3Var;
     }
 
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
-    }
-
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
+    @Override // pf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        hl3 hl3Var = this.b;
+        switch (b) {
+            case 0:
+                hl3Var.S();
+                break;
+            default:
+                hl3Var.S();
+                break;
+        }
     }
 }

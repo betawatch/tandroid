@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class rwd {
+public final class rwd implements fy7 {
+    public static final rwd a = new rwd();
+
     static {
-        int i = ysd.a;
-        Class cls = rsd.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = ysd.a;
+        throw null;
     }
 }

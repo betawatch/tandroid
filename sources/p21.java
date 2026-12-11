@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p21 extends vc6 {
+public final class p21 extends uc6 {
     public char g;
 
-    @Override // vc6, vo6
-    public final void a(ozd ozdVar) {
-        ozdVar.b(this);
+    @Override // uc6, uo6
+    public final void a(hzd hzdVar) {
+        hzdVar.b(this);
     }
 }

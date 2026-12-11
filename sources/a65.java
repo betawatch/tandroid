@@ -9,258 +9,257 @@ import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class a65 {
-    public kt4 a;
+    public it4 a;
     public HashMap b;
     public HashMap c;
 
-    public final z55 a(so4 so4Var) {
-        gjd nvfVar;
-        kt4 kt4Var = this.a;
-        br6 br6Var = (br6) so4Var.b;
-        kt4Var.getClass();
+    public final z55 a(fj4 fj4Var) {
+        yid fvfVar;
+        it4 it4Var = this.a;
+        ar6 ar6Var = (ar6) fj4Var.b;
+        it4Var.getClass();
         try {
-            o5f.i(br6Var, "MarkerOptions must not be null.");
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel R = wjeVar.R();
-            oud.b(R, br6Var);
-            Parcel Q = wjeVar.Q(R, 11);
+            f5f.i(ar6Var, "MarkerOptions must not be null.");
+            pje pjeVar = (pje) it4Var.b;
+            Parcel R = pjeVar.R();
+            iud.b(R, ar6Var);
+            Parcel Q = pjeVar.Q(R, 11);
             IBinder readStrongBinder = Q.readStrongBinder();
-            int i = uvf.b;
+            int i = mvf.b;
             if (readStrongBinder == null) {
-                nvfVar = null;
+                fvfVar = null;
             } else {
                 IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                nvfVar = queryLocalInterface instanceof gjd ? (gjd) queryLocalInterface : new nvf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                fvfVar = queryLocalInterface instanceof yid ? (yid) queryLocalInterface : new fvf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
             }
             Q.recycle();
-            ar6 ar6Var = nvfVar != null ? new ar6(nvfVar) : null;
-            z55 z55Var = new z55(ar6Var);
-            this.b.put(ar6Var, z55Var);
+            zq6 zq6Var = fvfVar != null ? new zq6(fvfVar) : null;
+            z55 z55Var = new z55(zq6Var);
+            this.b.put(zq6Var, z55Var);
             return z55Var;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return null;
         }
     }
 
-    public final void b(fp5 fp5Var) {
-        kt4 kt4Var = this.a;
-        dl0 dl0Var = ((x55) fp5Var).a;
-        kt4Var.getClass();
+    public final void b(ep5 ep5Var) {
+        it4 it4Var = this.a;
+        el0 el0Var = ((x55) ep5Var).a;
+        it4Var.getClass();
         try {
-            o5f.i(dl0Var, "CameraUpdate must not be null.");
-            wje wjeVar = (wje) kt4Var.b;
-            nq5 nq5Var = dl0Var.a;
-            Parcel R = wjeVar.R();
-            oud.c(R, nq5Var);
-            wjeVar.V(R, 5);
+            f5f.i(el0Var, "CameraUpdate must not be null.");
+            pje pjeVar = (pje) it4Var.b;
+            mq5 mq5Var = el0Var.a;
+            Parcel R = pjeVar.R();
+            iud.c(R, mq5Var);
+            pjeVar.V(R, 5);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
-    public final void c(fp5 fp5Var) {
-        kt4 kt4Var = this.a;
-        dl0 dl0Var = ((x55) fp5Var).a;
-        kt4Var.getClass();
+    public final void c(ep5 ep5Var) {
+        it4 it4Var = this.a;
+        el0 el0Var = ((x55) ep5Var).a;
+        it4Var.getClass();
         try {
-            o5f.i(dl0Var, "CameraUpdate must not be null.");
-            wje wjeVar = (wje) kt4Var.b;
-            nq5 nq5Var = dl0Var.a;
-            Parcel R = wjeVar.R();
-            oud.c(R, nq5Var);
+            f5f.i(el0Var, "CameraUpdate must not be null.");
+            pje pjeVar = (pje) it4Var.b;
+            mq5 mq5Var = el0Var.a;
+            Parcel R = pjeVar.R();
+            iud.c(R, mq5Var);
             R.writeInt(500);
-            oud.c(R, null);
-            wjeVar.V(R, 7);
+            iud.c(R, null);
+            pjeVar.V(R, 7);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
     public final p05 d() {
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel Q = wjeVar.Q(wjeVar.R(), 1);
+            pje pjeVar = (pje) it4Var.b;
+            Parcel Q = pjeVar.Q(pjeVar.R(), 1);
             Parcelable.Creator<CameraPosition> creator = CameraPosition.CREATOR;
-            int i = oud.a;
+            int i = iud.a;
             CameraPosition createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
             Q.recycle();
             LatLng latLng = createFromParcel.a;
-            return new p05(new np5(latLng.a, latLng.b), createFromParcel.b);
+            return new p05(new mp5(latLng.a, latLng.b), createFromParcel.b);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return null;
         }
     }
 
     public final float e() {
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel Q = wjeVar.Q(wjeVar.R(), 2);
+            pje pjeVar = (pje) it4Var.b;
+            Parcel Q = pjeVar.Q(pjeVar.R(), 2);
             float readFloat = Q.readFloat();
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return 0.0f;
         }
     }
 
     public final float f() {
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel Q = wjeVar.Q(wjeVar.R(), 3);
+            pje pjeVar = (pje) it4Var.b;
+            Parcel Q = pjeVar.Q(pjeVar.R(), 3);
             float readFloat = Q.readFloat();
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return 0.0f;
         }
     }
 
-    public final cv4 g() {
-        dud dudVar;
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+    public final av4 g() {
+        xtd xtdVar;
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wl8 wl8Var = (wl8) kt4Var.c;
-            if (wl8Var == null) {
-                wje wjeVar = (wje) kt4Var.b;
-                byte b = 25;
-                Parcel Q = wjeVar.Q(wjeVar.R(), 25);
+            tf8 tf8Var = (tf8) it4Var.c;
+            if (tf8Var == null) {
+                pje pjeVar = (pje) it4Var.b;
+                Parcel Q = pjeVar.Q(pjeVar.R(), 25);
                 IBinder readStrongBinder = Q.readStrongBinder();
                 if (readStrongBinder == null) {
-                    dudVar = null;
+                    xtdVar = null;
                 } else {
                     IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IUiSettingsDelegate");
-                    dudVar = queryLocalInterface instanceof dud ? (dud) queryLocalInterface : new dud(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
+                    xtdVar = queryLocalInterface instanceof xtd ? (xtd) queryLocalInterface : new xtd(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
                 }
                 Q.recycle();
-                wl8Var = new wl8(dudVar, b);
-                kt4Var.c = wl8Var;
+                tf8Var = new tf8(xtdVar, (byte) 28);
+                it4Var.c = tf8Var;
             }
-            cv4 cv4Var = new cv4();
-            cv4Var.a = wl8Var;
-            return cv4Var;
+            av4 av4Var = new av4();
+            av4Var.a = tf8Var;
+            return av4Var;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return null;
         }
     }
 
-    public final void h(fp5 fp5Var) {
-        kt4 kt4Var = this.a;
-        dl0 dl0Var = ((x55) fp5Var).a;
-        kt4Var.getClass();
+    public final void h(ep5 ep5Var) {
+        it4 it4Var = this.a;
+        el0 el0Var = ((x55) ep5Var).a;
+        it4Var.getClass();
         try {
-            o5f.i(dl0Var, "CameraUpdate must not be null.");
-            wje wjeVar = (wje) kt4Var.b;
-            nq5 nq5Var = dl0Var.a;
-            Parcel R = wjeVar.R();
-            oud.c(R, nq5Var);
-            wjeVar.V(R, 4);
+            f5f.i(el0Var, "CameraUpdate must not be null.");
+            pje pjeVar = (pje) it4Var.b;
+            mq5 mq5Var = el0Var.a;
+            Parcel R = pjeVar.R();
+            iud.c(R, mq5Var);
+            pjeVar.V(R, 4);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
-    public final void i(jp5 jp5Var) {
-        kt4 kt4Var = this.a;
-        iq6 iq6Var = jp5Var == null ? null : ((b65) jp5Var).a;
-        kt4Var.getClass();
+    public final void i(ip5 ip5Var) {
+        it4 it4Var = this.a;
+        hq6 hq6Var = ip5Var == null ? null : ((b65) ip5Var).a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel R = wjeVar.R();
-            oud.b(R, iq6Var);
-            Parcel Q = wjeVar.Q(R, 91);
+            pje pjeVar = (pje) it4Var.b;
+            Parcel R = pjeVar.R();
+            iud.b(R, hq6Var);
+            Parcel Q = pjeVar.Q(R, 91);
             Q.readInt();
             Q.recycle();
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
     public final void j(int i) {
-        kt4 kt4Var = this.a;
+        it4 it4Var = this.a;
         if (i == 0) {
-            kt4Var.P(1);
+            it4Var.S(1);
         } else if (i == 1) {
-            kt4Var.P(2);
+            it4Var.S(2);
         } else {
             if (i != 2) {
                 return;
             }
-            kt4Var.P(4);
+            it4Var.S(4);
         }
     }
 
     public final void k(boolean z) {
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel R = wjeVar.R();
-            int i = oud.a;
+            pje pjeVar = (pje) it4Var.b;
+            Parcel R = pjeVar.R();
+            int i = iud.a;
             R.writeInt(z ? 1 : 0);
-            wjeVar.V(R, 22);
+            pjeVar.V(R, 22);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
-    public final void l(op5 op5Var) {
-        kt4 kt4Var = this.a;
-        c35 c35Var = new c35((Object) op5Var, (byte) 7);
-        kt4Var.getClass();
+    public final void l(np5 np5Var) {
+        it4 it4Var = this.a;
+        c35 c35Var = new c35((Object) np5Var, (byte) 7);
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            pid pidVar = new pid(c35Var, 0);
-            Parcel R = wjeVar.R();
-            oud.c(R, pidVar);
-            wjeVar.V(R, 96);
+            pje pjeVar = (pje) it4Var.b;
+            hid hidVar = new hid(c35Var, 0);
+            Parcel R = pjeVar.R();
+            iud.c(R, hidVar);
+            pjeVar.V(R, 96);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
-    public final void m(t32 t32Var) {
-        kt4 kt4Var = this.a;
-        c35 c35Var = new c35(this, t32Var);
-        kt4Var.getClass();
+    public final void m(p32 p32Var) {
+        it4 it4Var = this.a;
+        c35 c35Var = new c35(this, p32Var);
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            pid pidVar = new pid(c35Var);
-            Parcel R = wjeVar.R();
-            oud.c(R, pidVar);
-            wjeVar.V(R, 30);
+            pje pjeVar = (pje) it4Var.b;
+            hid hidVar = new hid(c35Var);
+            Parcel R = pjeVar.R();
+            iud.c(R, hidVar);
+            pjeVar.V(R, 30);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
     public final void n(int i, int i2, int i3, int i4) {
-        kt4 kt4Var = this.a;
-        kt4Var.getClass();
+        it4 it4Var = this.a;
+        it4Var.getClass();
         try {
-            wje wjeVar = (wje) kt4Var.b;
-            Parcel R = wjeVar.R();
+            pje pjeVar = (pje) it4Var.b;
+            Parcel R = pjeVar.R();
             R.writeInt(i);
             R.writeInt(i2);
             R.writeInt(i3);
             R.writeInt(i4);
-            wjeVar.V(R, 39);
+            pjeVar.V(R, 39);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 }

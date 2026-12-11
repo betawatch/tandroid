@@ -1,15 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ax5 {
-    Object a(wa3 wa3Var);
+public abstract class ax5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    Object b(gz2 gz2Var);
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new tm2(bArr, 0, 0, false).e(0);
+        } catch (nx5 e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
-    Object c(fv4 fv4Var, gz2 gz2Var);
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        t8d.i(str);
+    }
 
-    wp4 d();
-
-    Object e(tv4 tv4Var, gz2 gz2Var);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
 }

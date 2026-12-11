@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzio extends lob implements tv4 {
+final class zzio extends hob implements rv4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -14,21 +14,21 @@ final class zzio extends lob implements tv4 {
     final /* synthetic */ String zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzio(zziz zzizVar, zzip zzipVar, String str, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzio(zziz zzizVar, zzip zzipVar, String str, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzd = zzizVar;
         this.zze = zzipVar;
         this.zzf = str;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzio(this.zzd, this.zze, this.zzf, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzio(this.zzd, this.zze, this.zzf, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzio) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzio) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0079, code lost:
@@ -46,7 +46,7 @@ final class zzio extends lob implements tv4 {
         zzzq zzzqVar;
         zzmf zzmfVar;
         int i = this.zzc;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         try {
         } catch (Exception e) {
             zzip zzipVar = this.zze;
@@ -57,7 +57,7 @@ final class zzio extends lob implements tv4 {
             zzh = zzipVar.zzh(e, zzizVar, this);
         }
         if (i == 0) {
-            f7f.b(obj);
+            w6f.b(obj);
             zziz zzizVar2 = this.zzd;
             zzizVar2.zza = new zzcs();
             zzzq zzi = zzzq.zzi(zzpp.zzh().zzj(this.zzf));
@@ -71,22 +71,22 @@ final class zzio extends lob implements tv4 {
             this.zzb = zzb;
             this.zzc = 1;
             zzg = zzipVar2.zzg(zzi2, zzizVar2, this);
-            if (zzg != c03Var) {
+            if (zzg != zz2Var) {
                 zzzqVar = zzi;
                 zzmfVar = zzb;
             }
-            return c03Var;
+            return zz2Var;
         }
         if (i != 1) {
-            f7f.b(obj);
-            return whc.a;
+            w6f.b(obj);
+            return mhc.a;
         }
         zzmfVar = (zzmf) this.zzb;
         zzzqVar = (zzzq) this.zza;
-        f7f.b(obj);
+        w6f.b(obj);
         zzmfVar.zzf();
         new Long(zzmfVar.zza(TimeUnit.MICROSECONDS));
         zzzqVar.zzf();
-        return whc.a;
+        return mhc.a;
     }
 }

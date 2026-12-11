@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class d21 extends e21 {
     public static final List c = Arrays.asList(new d21(2), new d21(3), new d21(4), new d21(1), new d21(0));
@@ -73,15 +73,15 @@ public final class d21 extends e21 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return kh6.M0(2131747342, null);
+                return jh6.M0(2131747334, null);
             case 1:
-                return kh6.M0(2131747340, null);
+                return jh6.M0(2131747332, null);
             case 2:
-                return kh6.M0(2131747339, null);
+                return jh6.M0(2131747331, null);
             case 3:
-                return kh6.M0(2131747328, null);
+                return jh6.M0(2131747320, null);
             default:
-                return kh6.M0(2131747327, null);
+                return jh6.M0(2131747319, null);
         }
     }
 

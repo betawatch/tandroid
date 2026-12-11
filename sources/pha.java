@@ -1,38 +1,24 @@
 // default package
 
-import java.io.FileInputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class pha implements sga {
-    public final zha a;
+public final class pha extends ez2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ qha b;
+    public int c;
 
-    public pha(zha zhaVar) {
-        zhaVar.getClass();
-        this.a = zhaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pha(qha qhaVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.b = qhaVar;
     }
 
-    @Override // sga
-    public final Object d() {
-        return new oha(this.a.a(null), null, null);
-    }
-
-    @Override // sga
-    public final void n(Object obj, fhc fhcVar) {
-        byte[] bytes = g26.d.b(oha.Companion.serializer(), (oha) obj).getBytes(wl1.a);
-        bytes.getClass();
-        fhcVar.a.write(bytes);
-    }
-
-    @Override // sga
-    public final Object p(FileInputStream fileInputStream) {
-        try {
-            g26 g26Var = g26.d;
-            String str = new String(h4e.b(fileInputStream), wl1.a);
-            xsf xsfVar = g26Var.b;
-            return (oha) g26Var.a(oha.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new g03("Cannot parse session data", e);
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

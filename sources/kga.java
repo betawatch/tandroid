@@ -1,26 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.io.FileInputStream;
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class kga extends mga {
-    public static List a(fga fgaVar) {
-        fgaVar.getClass();
-        Iterator it = fgaVar.iterator();
-        if (!it.hasNext()) {
-            return j54.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return tn2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
-    }
+public interface kga {
+    Object d();
+
+    void o(Object obj, tgc tgcVar);
+
+    Object s(FileInputStream fileInputStream);
 }

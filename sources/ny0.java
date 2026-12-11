@@ -14,7 +14,7 @@ import j$.util.Objects;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ny0 extends TextView {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class ny0 extends TextView {
         switch (b) {
             case 5:
                 super(context);
-                this.b = new ux2(this, (byte) 2);
+                this.b = new rx2(this, (byte) 2);
                 break;
             default:
                 break;
@@ -41,8 +41,8 @@ public final class ny0 extends TextView {
     public final void b(int i) {
         FragmentContextView fragmentContextView = (FragmentContextView) this.b;
         if (fragmentContextView.N != i) {
-            ct4 ct4Var = fragmentContextView.d;
-            ct4Var.setPadding(ct4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
+            at4 at4Var = fragmentContextView.d;
+            at4Var.setPadding(at4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
             fragmentContextView.N = i;
         }
     }
@@ -52,23 +52,23 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 3:
                 super.draw(canvas);
-                int M = bm.M(1.0f);
-                RectF rectF = bm.P;
+                int M = am.M(1.0f);
+                RectF rectF = am.P;
                 float f = M;
                 rectF.set(f, f, getWidth() - M, getHeight() - M);
-                ((FragmentContextView) this.b).O.a(bm.M(16.0f), canvas, rectF, this);
+                ((FragmentContextView) this.b).O.a(am.M(16.0f), canvas, rectF, this);
                 break;
             case 6:
                 super.draw(canvas);
-                yia yiaVar = (yia) this.b;
-                qf1 qf1Var = yiaVar.c;
-                if (qf1Var.g <= 1.0f) {
-                    SessionsActivity sessionsActivity = yiaVar.f;
+                ria riaVar = (ria) this.b;
+                pf1 pf1Var = riaVar.c;
+                if (pf1Var.g <= 1.0f) {
+                    SessionsActivity sessionsActivity = riaVar.f;
                     if (sessionsActivity.W && sessionsActivity.X) {
-                        RectF rectF2 = bm.P;
+                        RectF rectF2 = am.P;
                         rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                        qf1Var.f = getMeasuredWidth();
-                        qf1Var.a(bm.M(8.0f), canvas, rectF2, null);
+                        pf1Var.f = getMeasuredWidth();
+                        pf1Var.a(am.M(8.0f), canvas, rectF2, null);
                         invalidate();
                         break;
                     }
@@ -85,7 +85,7 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onAttachedToWindow();
-                dv7.e().b((ux2) this.b, dv7.n4);
+                ru7.e().b((rx2) this.b, ru7.n4);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -98,7 +98,7 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onDetachedFromWindow();
-                dv7.e().n((ux2) this.b, dv7.n4);
+                ru7.e().n((rx2) this.b, ru7.n4);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -111,33 +111,33 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 1:
                 super.onDraw(canvas);
-                qf1 qf1Var = (qf1) this.b;
-                if (qf1Var == null) {
-                    qf1Var = new qf1();
-                    this.b = qf1Var;
-                    qf1Var.k = false;
-                    qf1Var.m = 2.0f;
+                pf1 pf1Var = (pf1) this.b;
+                if (pf1Var == null) {
+                    pf1Var = new pf1();
+                    this.b = pf1Var;
+                    pf1Var.k = false;
+                    pf1Var.m = 2.0f;
                 }
-                qf1Var.f = getMeasuredWidth();
-                RectF rectF = bm.P;
+                pf1Var.f = getMeasuredWidth();
+                RectF rectF = am.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((qf1) this.b).a(bm.M(22.0f), canvas, rectF, null);
+                ((pf1) this.b).a(am.M(22.0f), canvas, rectF, null);
                 invalidate();
                 break;
             case 7:
                 super.onDraw(canvas);
                 Paint paint = (Paint) this.b;
                 paint.setColor(getCurrentTextColor());
-                RectF rectF2 = bm.P;
-                rectF2.set(bm.M(1.0f), bm.M(1.0f), getMeasuredWidth() - bm.M(1.0f), getMeasuredHeight() - bm.M(1.0f));
-                canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), paint);
+                RectF rectF2 = am.P;
+                rectF2.set(am.M(1.0f), am.M(1.0f), getMeasuredWidth() - am.M(1.0f), getMeasuredHeight() - am.M(1.0f));
+                canvas.drawRoundRect(rectF2, am.M(4.0f), am.M(4.0f), paint);
                 break;
             case 10:
-                b0d b0dVar = (b0d) this.b;
-                float e = b0dVar.h0.e(false, b0dVar.f0);
+                tzc tzcVar = (tzc) this.b;
+                float e = tzcVar.h0.e(false, tzcVar.f0);
                 TextPaint paint2 = getPaint();
                 Objects.requireNonNull(paint2);
-                b0dVar.c(e, new od1(paint2, (byte) 2), new gwc(this, canvas, (byte) 11));
+                tzcVar.c(e, new od1(paint2, (byte) 2), new xvc(this, canvas, (byte) 11));
                 break;
             default:
                 super.onDraw(canvas);
@@ -151,7 +151,7 @@ public final class ny0 extends TextView {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
                 if (z) {
-                    ((etc) this.b).y();
+                    ((vsc) this.b).y();
                     break;
                 }
                 break;
@@ -178,7 +178,7 @@ public final class ny0 extends TextView {
                             View childAt = vy0Var.b.getChildAt(i3);
                             if (childAt instanceof py0) {
                                 ((ViewGroup.MarginLayoutParams) childAt.getLayoutParams()).topMargin = measuredHeight;
-                                measuredHeight = bm.M(48.0f) + measuredHeight;
+                                measuredHeight = am.M(48.0f) + measuredHeight;
                             }
                         }
                         break;
@@ -191,18 +191,18 @@ public final class ny0 extends TextView {
                 break;
             case 8:
                 super.onMeasure(i, i2);
-                if (kh6.a0) {
-                    ((acc) this.b).b.setPivotX(getMeasuredWidth());
+                if (jh6.a0) {
+                    ((ubc) this.b).b.setPivotX(getMeasuredWidth());
                     break;
                 }
                 break;
             case 11:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((a3d) this.b).Y));
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((p2d) this.b).Y));
                 break;
             case 12:
                 super.onMeasure(i, i2);
-                ((o6d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                ((e6d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -240,7 +240,7 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 2:
                 super.setText(charSequence, bufferType);
-                ((f32) this.b).F(true);
+                ((b32) this.b).E(true);
                 break;
             default:
                 super.setText(charSequence, bufferType);

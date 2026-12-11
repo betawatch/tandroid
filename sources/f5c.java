@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public enum f5c extends g5c {
-    public f5c() {
-        super("EndTagOpen", 8);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class f5c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j5c b;
+
+    public /* synthetic */ f5c(j5c j5cVar, byte b) {
+        this.a = b;
+        this.b = j5cVar;
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        boolean j = ul1Var.j();
-        b3c b3cVar = g5c.a;
-        if (j) {
-            q2cVar.l(this);
-            q2cVar.h("</");
-            q2cVar.c = b3cVar;
-        } else if (ul1Var.o()) {
-            q2cVar.d(false);
-            q2cVar.c = g5c.r;
-        } else if (ul1Var.m('>')) {
-            q2cVar.m(this);
-            q2cVar.a(b3cVar);
-        } else {
-            q2cVar.m(this);
-            q2cVar.a(g5c.g0);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j5c j5cVar = this.b;
+        switch (b) {
+            case 0:
+                j5cVar.w = 0;
+                j5cVar.n.setVisibility(8);
+                break;
+            case 1:
+                j5cVar.w = 0;
+                break;
+            default:
+                j5cVar.G.setVisibility(8);
+                break;
         }
     }
 }

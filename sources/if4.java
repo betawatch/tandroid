@@ -1,103 +1,138 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class if4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jf4 b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class if4 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public /* synthetic */ if4(jf4 jf4Var, byte b) {
-        this.a = b;
-        this.b = jf4Var;
+    public if4(View view) {
+        this.h = new Paint(1);
+        this.d = new fn(350L, view, r63.h);
+        this.f = new m99(view);
+        this.g = new e61(view);
+        ho hoVar = new ho(false, false, false);
+        this.e = hoVar;
+        hoVar.w(am.M(11.0f));
+        hoVar.r(true, true);
+        hoVar.setCallback(view);
+        hoVar.N = (int) (am.q.x * 0.3f);
+        this.b = false;
+        hoVar.t(jh6.M0(2131746097, null), false, true);
+        String M0 = jh6.M0(2131746096, null);
+        TextPaint textPaint = hoVar.a;
+        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(jh6.M0(2131746097, null))));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
-    
-        if (r6 < r8) goto L28;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        re4 re4Var;
-        int i;
-        int i2;
-        byte b = this.a;
-        jf4 jf4Var = this.b;
-        switch (b) {
-            case 0:
-                jf4Var.b(false);
-                break;
-            default:
-                boolean z = jf4Var.b;
-                int i3 = jf4Var.a;
-                int f = (z ? xi7.s1(i3).n4.q3 : xi7.s1(i3).n4.r3).f();
-                ((ArrayList) jf4Var.e).clear();
-                if (jf4Var.b && !((ArrayList) jf4Var.d).isEmpty()) {
-                    re4Var = (re4) ((ArrayList) jf4Var.d).get(0);
-                    if (re4Var.j && re4Var.W0 >= 1048576 && !re4Var.a && re4Var.Y != 3) {
-                        if (re4Var.k) {
-                            long j = re4Var.a0;
-                            int i4 = re4Var.J;
-                            if (i4 <= 0) {
-                                i4 = 1048576;
-                            }
-                            break;
-                        }
-                        ((dr3) jf4Var.f).a((if4) jf4Var.g);
-                        ((dr3) jf4Var.f).c((if4) jf4Var.g, 250L);
-                        i = 0;
-                        boolean z2 = false;
-                        int i5 = 0;
-                        while (i < ((ArrayList) jf4Var.d).size()) {
-                            re4 re4Var2 = i > 0 ? (re4) ((ArrayList) jf4Var.d).get(i - 1) : null;
-                            re4 re4Var3 = (re4) ((ArrayList) jf4Var.d).get(i);
-                            if (re4Var == null || re4Var3 == re4Var || (re4Var3.p0 == re4Var.p0 && at3.d())) {
-                                if (i > 0 && !z2) {
-                                    if (jf4Var.b && re4Var2 != null && re4Var2.j && re4Var2.W0 >= 1048576 && re4Var3.W0 <= 0) {
-                                        z2 = true;
-                                    }
-                                    if (i5 > 0 && re4Var3.W0 == 0) {
-                                        z2 = true;
-                                    }
-                                }
-                                if (re4Var3.a) {
-                                    f++;
-                                } else {
-                                    if (!z2 && i < f) {
-                                        ((ArrayList) jf4Var.e).add(re4Var3);
-                                    } else if (re4Var3.S && !re4Var3.Z) {
-                                        re4Var3.j();
-                                    }
-                                    i5 = re4Var3.W0;
-                                }
-                            } else if (re4Var3.S && !re4Var3.Z) {
-                                re4Var3.j();
-                            }
-                            i++;
-                        }
-                        for (i2 = 0; i2 < ((ArrayList) jf4Var.e).size(); i2++) {
-                            ((re4) ((ArrayList) jf4Var.e).get(i2)).p();
-                        }
-                        jf4Var.c = false;
-                        break;
-                    }
-                }
-                re4Var = null;
-                i = 0;
-                boolean z22 = false;
-                int i52 = 0;
-                while (i < ((ArrayList) jf4Var.d).size()) {
-                }
-                while (i2 < ((ArrayList) jf4Var.e).size()) {
-                }
-                jf4Var.c = false;
-                break;
+    public final void a(qe4 qe4Var) {
+        ArrayList arrayList = (ArrayList) this.d;
+        int i = 0;
+        int i2 = 0;
+        while (i2 < arrayList.size()) {
+            if (arrayList.get(i2) == qe4Var) {
+                arrayList.remove(i2);
+                i2--;
+            }
+            i2++;
         }
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            } else if (qe4Var.W0 > ((qe4) arrayList.get(i)).W0) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (i >= 0) {
+            arrayList.add(i, qe4Var);
+        } else {
+            arrayList.add(qe4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        cr3 cr3Var = (cr3) this.f;
+        hf4 hf4Var = (hf4) this.h;
+        if (z) {
+            cr3Var.a(hf4Var);
+            hf4Var.run();
+        } else {
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            cr3Var.a(hf4Var);
+            cr3Var.c(hf4Var, 20L);
+        }
+    }
+
+    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
+        Paint paint = (Paint) this.h;
+        m99 m99Var = (m99) this.f;
+        ho hoVar = (ho) this.e;
+        if (z != this.b) {
+            this.b = z;
+            hoVar.t(jh6.M0(z ? 2131746096 : 2131746097, null), true, true);
+        }
+        int c = (int) (hoVar.c() + am.M(23.66f));
+        float M = am.M(17.66f);
+        rectF.set(f - c, f2 - M, f, f2);
+        float a = ((e61) this.g).a(0.02f) * ((fn) this.d).d(z2);
+        if (a > 0.0f) {
+            paint.setColor(vo2.o(i, 30));
+            canvas.save();
+            canvas.scale(a, a, f, f2);
+            float f3 = M / 2.0f;
+            canvas.drawRoundRect(rectF, f3, f3, paint);
+            hoVar.setBounds((int) (rectF.left + am.M(6.0f)), (int) rectF.top, (int) (rectF.right - am.M(17.66f)), (int) rectF.bottom);
+            hoVar.u(i);
+            hoVar.draw(canvas);
+            float M2 = am.M(14.0f);
+            int M3 = (int) ((rectF.right - am.M(3.33f)) - M2);
+            float f4 = M2 / 2.0f;
+            m99Var.setBounds(M3, (int) ((rectF.centerY() - f4) + am.M(0.33f)), (int) (rectF.right - am.M(3.33f)), (int) (rectF.centerY() + f4 + am.M(0.33f)));
+            Paint paint2 = m99Var.b;
+            paint2.setColor(i);
+            paint2.setAlpha(m99Var.d);
+            boolean z3 = !z;
+            if (m99Var.e != z3) {
+                m99Var.e = z3;
+                m99Var.a.invalidate();
+            }
+            m99Var.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void d(boolean z) {
+        this.c = z;
+        ((e61) this.g).c(z);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public if4(int i, int i2, cr3 cr3Var) {
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.c = false;
+        this.g = new hf4(this, (byte) 0);
+        this.h = new hf4(this, (byte) 1);
+        this.a = i;
+        this.b = i2;
+        this.f = cr3Var;
     }
 }

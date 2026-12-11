@@ -1,34 +1,108 @@
 // default package
 
+import android.content.Context;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class l24 extends xp {
-    public final /* synthetic */ a54 c;
+public final class l24 extends g34 {
+    public final /* synthetic */ e F0;
+    public final /* synthetic */ boolean G0;
+    public final /* synthetic */ y44 H0;
 
-    public l24(a54 a54Var) {
-        this.c = a54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l24(y44 y44Var, Context context, ewb ewbVar, e eVar, boolean z) {
+        super(y44Var, context, ewbVar);
+        this.H0 = y44Var;
+        this.F0 = eVar;
+        this.G0 = z;
     }
 
-    @Override // xp
-    public final int i(int i) {
-        a54 a54Var = this.c;
-        v44 v44Var = a54Var.A0;
-        mf9 adapter = a54Var.E0.getAdapter();
-        s44 s44Var = a54Var.z0;
-        if (adapter != s44Var) {
-            if (i == v44Var.y || !(v44Var.r.get(i) == null || (v44Var.r.get(i) instanceof TLRPC.Document))) {
-                return s44Var.d;
+    @Override // l2a
+    public final void j() {
+        m24 m24Var = this.H0.D0;
+        if (m24Var != null) {
+            m24Var.invalidate();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // l2a
+    public final void o(int i, int i2) {
+        y44 y44Var = this.H0;
+        ow3 ow3Var = y44Var.g2;
+        int i3 = y44Var.F1;
+        int i4 = i - i3;
+        int i5 = i2 - i3;
+        int i6 = y44Var.d1;
+        rx6 d0 = rx6.d0(i6);
+        ArrayList arrayList = y44Var.e1;
+        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
+        byte b = 0;
+        Collections.sort(d0.t0(0), new s01(this, (byte) 4));
+        ArrayList arrayList2 = y44Var.F2;
+        if (arrayList2 != null) {
+            arrayList2.clear();
+            y44Var.F2.addAll(arrayList);
+        }
+        y44Var.C();
+        am.r(ow3Var);
+        am.g3(ow3Var, 1500L);
+        rx6 d02 = rx6.d0(i6);
+        d02.Y[0] = rx6.s(d02.H[0]);
+        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
+        tL_messages_reorderStickerSets.masks = false;
+        tL_messages_reorderStickerSets.emojis = false;
+        for (int i7 = y44Var.f0; i7 < arrayList.size(); i7 = z7f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
+        }
+        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new vg2(b));
+        ru7 f = ru7.f(i6);
+        byte b2 = 2;
+        f.k(ru7.z0, 0, Boolean.TRUE);
+        y44Var.Y(true);
+        if (uma.W) {
+            uma.N();
+            e eVar = this.F0;
+            if (eVar != null) {
+                m41.b0(eVar).L(R.raw.filter_reorder, jh6.M0(2131751296, null), jh6.M0(2131751295, null), jh6.N0("Settings"), new hh0(eVar, b2)).j();
+                return;
             }
-            return 1;
+            FrameLayout frameLayout = y44Var.r;
+            if (frameLayout != null) {
+                new m41(frameLayout, y44Var.a2).I(R.raw.filter_reorder, jh6.M0(2131751296, null), jh6.M0(2131751295, null)).j();
+            }
         }
-        if (i == 0) {
-            return s44Var.d;
+    }
+
+    @Override // l2a
+    public final void p() {
+        y44 y44Var = this.H0;
+        y44Var.Z();
+        m24 m24Var = y44Var.D0;
+        if (m24Var != null) {
+            m24Var.invalidate();
         }
-        if (i == s44Var.s || !(s44Var.h.get(i) == null || (s44Var.h.get(i) instanceof TLRPC.Document))) {
-            return s44Var.d;
+        invalidate();
+        z34 z34Var = y44Var.u1;
+        if (z34Var != null) {
+            z34Var.t();
         }
-        return 1;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            if (this.G0) {
+                return;
+            }
+            this.H0.y0.invalidate();
+        }
     }
 }

@@ -1,23 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class led extends pdd {
-    @Override // pdd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) udd.a(parcel);
-        udd.b(parcel);
-        b(bundle);
-        return true;
+public final class led extends hed {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ hed n;
+    public final /* synthetic */ wcd r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public led(wcd wcdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, hed hedVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = hedVar;
+        this.r = wcdVar;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // hed
+    public final void b() {
+        synchronized (this.r.f) {
+            wcd wcdVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            wcdVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new sxa(wcdVar, taskCompletionSource, (byte) 9));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            wcd.b(this.r, this.n);
+        }
+    }
 }

@@ -1,42 +1,27 @@
 // default package
 
+import android.util.Base64InputStream;
+import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FileInputStream;
+import java.io.FilterInputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jo6 extends FileInputStream {
-    public final long a;
+public final class jo6 {
+    public final HashMap a = new HashMap();
+    public File b;
+    public long c;
+    public long d;
 
-    public jo6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j <= 0 || skip(j) == j) {
-            return;
+    public final FilterInputStream a() {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(new io6(this.c, this.d, this.b));
+        HashMap hashMap = this.a;
+        ko6 ko6Var = (ko6) hashMap.get("content-transfer-encoding");
+        if ("base64".equals(ko6Var == null ? null : ko6Var.a)) {
+            return new Base64InputStream(bufferedInputStream, 0);
         }
-        ul4.j("BoundedInputStream failed to skip");
-        throw null;
-    }
-
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
-        }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
-    }
-
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
-        }
-        return super.read();
+        ko6 ko6Var2 = (ko6) hashMap.get("content-transfer-encoding");
+        return "quoted-printable".equalsIgnoreCase(ko6Var2 != null ? ko6Var2.a : null) ? new lo6(bufferedInputStream, (byte) 0) : bufferedInputStream;
     }
 }

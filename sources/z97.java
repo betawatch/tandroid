@@ -1,426 +1,319 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.util.SparseIntArray;
-import android.view.TextureView;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class z97 extends r64 {
-    public int A0;
-    public int B0;
-    public boolean C0;
-    public boolean D0;
-    public final SparseIntArray E0;
-    public final x97 F0;
-    public n97 G0;
-    public n97 H0;
-    public n97 I0;
-    public n97 J0;
-    public n97 K0;
-    public n97 L0;
-    public n97 M0;
-    public n97 N0;
-    public final r97 s0;
-    public final s97 t0;
-    public final ArrayList u0;
-    public final ka7 v0;
-    public boolean w0;
-    public boolean x0;
-    public TextureView y0;
-    public boolean z0;
+public final class z97 implements fo7 {
+    public float E;
+    public ca7 F;
+    public int G;
+    public e61 H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public String L;
+    public ysb M;
+    public int N;
+    public boolean O;
+    public int P;
+    public Drawable Q;
+    public ysb R;
+    public int S;
+    public pg0 T;
+    public Paint U;
+    public boolean V;
+    public Paint W;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public StaticLayout e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public byte x;
+    public final AtomicReference d = new AtomicReference();
+    public final ArrayList y = new ArrayList();
 
-    public z97(Context context, PointF pointF, ArrayList arrayList, bn0 bn0Var, boolean z, w10 w10Var) {
-        super(context, pointF);
-        sx4 sx4Var;
-        TLRPC.Message message;
-        TLRPC.Message tL_messageService;
-        Boolean C;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        TLRPC.Peer peer;
-        this.u0 = new ArrayList();
-        this.A0 = 1;
-        this.B0 = 1;
-        this.C0 = true;
-        this.D0 = nwb.I.o();
-        this.E0 = new SparseIntArray();
-        o48 o48Var = (o48) this;
-        this.F0 = new x97(o48Var);
-        setRotation(0.0f);
-        setScale(1.0f);
-        byte b = 0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            pa7 pa7Var = (pa7) arrayList.get(i);
-            TLRPC.Message message2 = pa7Var.k;
-            int i2 = message2.date;
-            if (message2 instanceof TLRPC.TL_message) {
-                tL_messageService = new TLRPC.TL_message();
-            } else if (message2 instanceof TLRPC.TL_messageService) {
-                tL_messageService = new TLRPC.TL_messageService();
-            } else {
-                message = message2;
-                C = pgb.C(pa7Var);
-                if (C != null && C.booleanValue() && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
-                    message.from_id = peer;
-                    message.peer_id = peer;
-                    message.flags &= -5;
-                    message.fwd_from = null;
-                }
-                message.voiceTranscriptionOpen = false;
-                int i3 = pa7Var.K1;
-                pa7 pa7Var2 = new pa7(i3, message, pa7Var.C, xi7.s1(i3).d, xi7.s1(pa7Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-                pa7Var2.M5();
-                this.u0.add(pa7Var2);
-            }
-            tL_messageService.id = message2.id;
-            tL_messageService.from_id = message2.from_id;
-            tL_messageService.peer_id = message2.peer_id;
-            tL_messageService.date = message2.date;
-            tL_messageService.expire_date = message2.expire_date;
-            tL_messageService.action = message2.action;
-            tL_messageService.message = message2.message;
-            tL_messageService.media = message2.media;
-            tL_messageService.flags = message2.flags;
-            tL_messageService.flags2 = message2.flags2;
-            tL_messageService.rich_message = message2.rich_message;
-            tL_messageService.translatedRichMessage = message2.translatedRichMessage;
-            tL_messageService.mentioned = message2.mentioned;
-            tL_messageService.media_unread = message2.media_unread;
-            tL_messageService.out = message2.out;
-            tL_messageService.unread = message2.unread;
-            tL_messageService.entities = message2.entities;
-            tL_messageService.via_bot_name = message2.via_bot_name;
-            tL_messageService.reply_markup = message2.reply_markup;
-            tL_messageService.views = message2.views;
-            tL_messageService.forwards = message2.forwards;
-            tL_messageService.replies = message2.replies;
-            tL_messageService.edit_date = message2.edit_date;
-            tL_messageService.silent = message2.silent;
-            tL_messageService.post = message2.post;
-            tL_messageService.from_scheduled = message2.from_scheduled;
-            tL_messageService.legacy = message2.legacy;
-            tL_messageService.edit_hide = message2.edit_hide;
-            tL_messageService.pinned = message2.pinned;
-            tL_messageService.fwd_from = message2.fwd_from;
-            tL_messageService.via_bot_id = message2.via_bot_id;
-            tL_messageService.reply_to = message2.reply_to;
-            tL_messageService.post_author = message2.post_author;
-            tL_messageService.grouped_id = message2.grouped_id;
-            tL_messageService.reactions = message2.reactions;
-            tL_messageService.restriction_reason = message2.restriction_reason;
-            tL_messageService.ttl_period = message2.ttl_period;
-            tL_messageService.noforwards = message2.noforwards;
-            tL_messageService.invert_media = message2.invert_media;
-            tL_messageService.send_state = message2.send_state;
-            tL_messageService.fwd_msg_id = message2.fwd_msg_id;
-            tL_messageService.attachPath = message2.attachPath;
-            tL_messageService.params = message2.params;
-            tL_messageService.random_id = message2.random_id;
-            tL_messageService.local_id = message2.local_id;
-            tL_messageService.dialog_id = message2.dialog_id;
-            tL_messageService.ttl = message2.ttl;
-            tL_messageService.destroyTime = message2.destroyTime;
-            tL_messageService.destroyTimeMillis = message2.destroyTimeMillis;
-            tL_messageService.layer = message2.layer;
-            tL_messageService.seq_in = message2.seq_in;
-            tL_messageService.seq_out = message2.seq_out;
-            tL_messageService.with_my_score = message2.with_my_score;
-            tL_messageService.replyMessage = message2.replyMessage;
-            tL_messageService.reqId = message2.reqId;
-            tL_messageService.realId = message2.realId;
-            tL_messageService.stickerVerified = message2.stickerVerified;
-            tL_messageService.isThreadMessage = message2.isThreadMessage;
-            tL_messageService.voiceTranscription = message2.voiceTranscription;
-            tL_messageService.voiceTranscriptionOpen = message2.voiceTranscriptionOpen;
-            tL_messageService.voiceTranscriptionRated = message2.voiceTranscriptionRated;
-            tL_messageService.voiceTranscriptionFinal = message2.voiceTranscriptionFinal;
-            tL_messageService.voiceTranscriptionForce = message2.voiceTranscriptionForce;
-            tL_messageService.voiceTranscriptionId = message2.voiceTranscriptionId;
-            tL_messageService.premiumEffectWasPlayed = message2.premiumEffectWasPlayed;
-            tL_messageService.originalLanguage = message2.originalLanguage;
-            tL_messageService.translatedToLanguage = message2.translatedToLanguage;
-            tL_messageService.translatedText = message2.translatedText;
-            tL_messageService.replyStory = message2.replyStory;
-            message = tL_messageService;
-            C = pgb.C(pa7Var);
-            if (C != null) {
-                message.from_id = peer;
-                message.peer_id = peer;
-                message.flags &= -5;
-                message.fwd_from = null;
-            }
-            message.voiceTranscriptionOpen = false;
-            int i32 = pa7Var.K1;
-            pa7 pa7Var22 = new pa7(i32, message, pa7Var.C, xi7.s1(i32).d, xi7.s1(pa7Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-            pa7Var22.M5();
-            this.u0.add(pa7Var22);
-        }
-        this.v0 = null;
-        if (this.u0.size() > 1) {
-            ka7 ka7Var = new ka7();
-            this.v0 = ka7Var;
-            ka7Var.d.addAll(this.u0);
-            ka7Var.a = ((pa7) this.u0.get(0)).d1();
-            ka7Var.a();
-        }
-        r97 r97Var = new r97(o48Var, context);
-        this.s0 = r97Var;
-        addView(r97Var, k1f.c(-1.0f, -1));
-        s97 s97Var = new s97(o48Var, context, this.F0);
-        this.t0 = s97Var;
-        s97Var.setAdapter(new v97(o48Var, context, bn0Var, w10Var, z));
-        w97 w97Var = new w97(o48Var, b);
-        byte b2 = 8;
-        w97Var.O = new ls1(o48Var, b2);
-        s97Var.setLayoutManager(w97Var);
-        s97Var.i(new ms1(b2));
-        r97Var.addView(s97Var, k1f.c(-1.0f, -1));
-        if (w10Var != null && w10Var.g) {
-            gm3 gm3Var = new gm3(o48Var, (byte) 26);
-            sx4 sx4Var2 = new sx4((Object) o48Var, (byte) 18);
-            w10Var.b = gm3Var;
-            w10Var.c = sx4Var2;
-            TextureView textureView = (TextureView) w10Var.a;
-            if (textureView != null) {
-                gm3Var.a(textureView);
-            }
-            if (w10Var.d && (sx4Var = (sx4) w10Var.c) != null) {
-                sx4Var.a(Integer.valueOf(w10Var.e), Integer.valueOf(w10Var.f));
-            }
-        }
-        k();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public vd2 getCell() {
-        s97 s97Var = this.t0;
-        if (s97Var == null) {
+    public static String b(String str) {
+        if (str == null) {
             return null;
         }
-        for (int i = 0; i < s97Var.getChildCount(); i++) {
-            if (s97Var.getChildAt(i) instanceof vd2) {
-                return (vd2) s97Var.getChildAt(i);
-            }
+        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
+        replaceAll.getClass();
+        switch (replaceAll) {
+            case "actionscript":
+                return "ActionScript";
+            case "aspnet":
+                return "ASP.NET";
+            case "bbcode":
+                return "BBCode";
+            case "csharp":
+            case "cs":
+                return "C#";
+            case "fsharp":
+                return "F#";
+            case "matlab":
+            case "r":
+            case "tl":
+            case "asm":
+            case "css":
+            case "csv":
+            case "ini":
+            case "jsx":
+            case "php":
+            case "qml":
+            case "sql":
+            case "tsx":
+            case "xml":
+            case "yml":
+            case "glsl":
+            case "hlsl":
+            case "html":
+            case "http":
+            case "json":
+            case "less":
+            case "nasm":
+            case "sass":
+            case "scss":
+            case "wasm":
+            case "yaml":
+            case "cobol":
+            case "json5":
+            case "jsonp":
+                return str.toUpperCase();
+            case "python":
+            case "py":
+                return "Python";
+            case "typescript":
+            case "ts":
+                return "TypeScript";
+            case "js":
+            case "javascript":
+                return "JavaScript";
+            case "md":
+            case "markdown":
+                return "Markdown";
+            case "rb":
+            case "ruby":
+                return "Ruby";
+            case "cpp":
+                return "C++";
+            case "tlb":
+            case "tl-b":
+                return "TL-B";
+            case "func":
+                return "FunC";
+            case "objc":
+            case "objectivec":
+                return "Objective-C";
+            case "vbnet":
+                return "VB.NET";
+            case "autohotkey":
+                return "AutoHotKey";
+            case "visual-basic":
+                return "Visual Basic";
+            case "gdscript":
+                return "GDScript";
+            default:
+                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
         }
+    }
+
+    @Override // fo7
+    public final Layout a() {
+        return this.e;
+    }
+
+    public final int c() {
+        return am.M(this.V ? 28.0f : 15.0f);
+    }
+
+    public final float d(ae2 ae2Var) {
+        boolean h;
+        if (ae2Var.f3) {
+            HashSet hashSet = ae2Var.e3;
+            h = true;
+            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
+                h = false;
+            }
+        } else {
+            h = h();
+        }
+        return am.U1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, ae2Var.L1);
+    }
+
+    @Override // fo7
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // fo7
+    public final View f() {
         return null;
     }
 
-    @Override // r64
-    public final q64 a() {
-        return new y97(this, getContext());
+    @Override // fo7
+    public final String g() {
+        return null;
     }
 
-    @Override // r64
-    public float getBounceScale() {
-        return 0.02f;
+    public final boolean h() {
+        HashSet hashSet;
+        ca7 ca7Var = this.F;
+        return ca7Var == null || (hashSet = ca7Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
     }
 
-    @Override // r64
-    public ee9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ee9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        return new ee9(((getPositionX() * scaleX) - (((getScale() * getMeasuredWidth()) / 2.0f) * scaleX)) - bm.M(35.5f), ((getPositionY() * scaleX) - (((getScale() * getMeasuredHeight()) / 2.0f) * scaleX)) - bm.M(35.5f), (getScale() * getMeasuredWidth() * scaleX) + bm.M(71.0f), (getScale() * getMeasuredHeight() * scaleX) + bm.M(71.0f));
+    public final int i() {
+        return am.M(this.M != null ? 32.0f : 12.0f);
     }
 
-    @Override // r64
-    public final void k() {
-        setX(getPositionX() - (getMeasuredWidth() / 2.0f));
-        setY(getPositionY() - (getMeasuredHeight() / 2.0f));
-        m();
-        if (this.x0) {
-            s();
-        }
+    public final int j() {
+        StaticLayout staticLayout;
+        return (this.M != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? am.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (am.M(18.0f) / 2.0f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002b, code lost:
-    
-        if (((pa7) r0.get(0)).U == 1) goto L11;
-     */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        r97 r97Var = this.s0;
-        r97Var.measure(i, i2);
-        setMeasuredDimension(r97Var.getMeasuredWidth(), r97Var.getMeasuredHeight());
-        k();
-        if (this.C0) {
-            ArrayList arrayList = this.u0;
-            if (arrayList != null) {
-                z = true;
-                if (arrayList.size() == 1) {
-                }
-            }
-            z = false;
-            float min = Math.min((View.MeasureSpec.getSize(i) - bm.M(z ? 0.0f : 44.0f)) / getMeasuredWidth(), (View.MeasureSpec.getSize(i2) - bm.M(z ? 0.0f : 192.0f)) / getMeasuredHeight());
-            if (min < 1.0f) {
-                setScale(min);
-            }
-            PointF position = getPosition();
-            if (!z) {
-                position.x -= Math.min(1.0f, min) * bm.M(19.0f);
-            }
-            setPosition(position);
-            this.C0 = false;
-        }
-    }
-
-    public final float r(RectF rectF) {
-        float y;
-        float f;
-        float f2;
+    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
+        Canvas canvas2;
+        int i3;
         float f3;
-        float f4 = 2.1474836E9f;
-        float f5 = -2.1474836E9f;
-        int i = 0;
-        float f6 = 2.1474836E9f;
-        float f7 = -2.1474836E9f;
-        while (true) {
-            s97 s97Var = this.t0;
-            if (i >= s97Var.getChildCount()) {
-                rectF.set(f4, f6, f7, f5);
-                return bm.M(bna.T0);
+        Paint paint = this.W;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.W = paint;
+        }
+        paint.setColor(jwb.r1(f2, i));
+        RectF rectF = am.P;
+        rectF.set(0.0f, -i(), f, am.M(12.0f) + this.w);
+        canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), this.W);
+        int M = this.O ? am.M(28.0f) : 0;
+        ysb ysbVar = this.M;
+        if (ysbVar != null) {
+            ysbVar.p = xz6.x(26.0f, (int) f, M);
+            canvas2 = canvas;
+            i3 = i2;
+            f3 = f2;
+            ysbVar.c(am.M(14.0f), am.M(17.0f) + (-i()), f3, i3, canvas2);
+        } else {
+            canvas2 = canvas;
+            i3 = i2;
+            f3 = f2;
+        }
+        if (this.O) {
+            if (this.P != i3) {
+                Drawable drawable = this.Q;
+                this.P = i3;
+                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
             }
-            View childAt = s97Var.getChildAt(i);
-            boolean z = childAt instanceof vd2;
-            r97 r97Var = this.s0;
-            if (z) {
-                vd2 vd2Var = (vd2) childAt;
-                if (vd2Var.getMessageObject() == null || !vd2Var.getMessageObject().h4() || vd2Var.getPhotoImage() == null) {
-                    float x = childAt.getX() + r97Var.getX() + vd2Var.getBackgroundDrawableLeft() + bm.M(1.0f);
-                    if (this.v0 == null) {
-                        x += bm.M(8.0f);
-                    }
-                    float x2 = ((childAt.getX() + r97Var.getX()) + vd2Var.getBackgroundDrawableRight()) - bm.M(1.66f);
-                    float M = bm.M(2.0f) + childAt.getY() + r97Var.getY() + vd2Var.getBackgroundDrawableTop();
-                    y = ((childAt.getY() + r97Var.getY()) + vd2Var.getBackgroundDrawableBottom()) - bm.M(1.0f);
-                    f = x;
-                    f2 = x2;
-                    f3 = M;
-                } else {
-                    f = vd2Var.getX() + r97Var.getX() + vd2Var.getPhotoImage().L0;
-                    f2 = vd2Var.getPhotoImage().w() + vd2Var.getX() + r97Var.getX();
-                    f3 = vd2Var.getY() + r97Var.getY() + vd2Var.getPhotoImage().M0;
-                    y = vd2Var.getPhotoImage().x() + vd2Var.getY() + r97Var.getY();
-                }
-                f4 = Math.min(Math.min(f4, f), f2);
-                f7 = Math.max(Math.max(f7, f), f2);
-                f6 = Math.min(Math.min(f6, f3), y);
-                f5 = Math.max(Math.max(f5, f3), y);
-            } else if (childAt instanceof pm1) {
-                pm1 pm1Var = (pm1) childAt;
-                if (pm1Var.R()) {
-                    float x3 = pm1Var.getX() + r97Var.getX() + pm1Var.getBoundsLeft();
-                    float x4 = pm1Var.getX() + r97Var.getX() + pm1Var.getBoundsRight();
-                    float y2 = pm1Var.getY() + r97Var.getY();
-                    float y3 = pm1Var.getY() + r97Var.getY() + pm1Var.getMeasuredHeight();
-                    f4 = Math.min(Math.min(f4, x3), x4);
-                    f7 = Math.max(Math.max(f7, x3), x4);
-                    f6 = Math.min(Math.min(f6, y2), y3);
-                    f5 = Math.max(Math.max(f5, y2), y3);
-                }
-            }
-            i++;
+            this.Q.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
+            int M2 = ((int) f) - am.M(10.0f);
+            int j = j();
+            this.Q.setBounds(M2 - am.M(18.0f), j, M2, am.M(18.0f) + j);
+            this.Q.draw(canvas2);
         }
     }
 
-    public final void s() {
-        s97 s97Var = this.t0;
-        s97Var.invalidate();
-        for (int i = 0; i < s97Var.getChildCount(); i++) {
-            s97Var.getChildAt(i).invalidate();
+    public final int l(ae2 ae2Var) {
+        boolean z = this.K;
+        int i = this.w;
+        if (!z) {
+            return i;
         }
+        return am.X1(d(ae2Var), i, this.G);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00aa A[LOOP:1: B:36:0x00a4->B:38:0x00aa, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0070  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void setupTheme(pgb pgbVar) {
-        SparseIntArray S0;
-        int[] iArr;
-        int i;
-        lwb i2;
-        if (pgbVar == null) {
-            this.E0.clear();
+    public final boolean m(float f, float f2, float f3) {
+        if (!this.O || f < f3 - am.M(38.0f) || f > f3 || f2 < (-i())) {
+            return false;
+        }
+        return f2 <= ((float) (am.M(26.0f) + j()));
+    }
+
+    public final boolean n() {
+        byte b = this.x;
+        return (b & 1) != 0 && (b & 2) == 0;
+    }
+
+    public final void o(int i, String str, boolean z) {
+        boolean z2 = i >= 75 && !z;
+        this.O = z2;
+        if (z2) {
+            this.R = new ysb(jh6.M0(2131751724, null).toUpperCase(), uma.R0 - 3, am.o());
+            Drawable e = j10.e(a.b, R.drawable.msg_copy);
+            this.Q = e;
+            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
+            this.T = jwb.a0(this.S, 0, 0, Math.min(5, uma.T0), 0);
+            this.U = new Paint(1);
+        }
+        if (TextUtils.isEmpty(str)) {
+            this.L = null;
+            this.M = null;
             return;
         }
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-        String str = "Blue";
-        String string = sharedPreferences.getString("lastDayTheme", "Blue");
-        if (nwb.P0(string) == null || nwb.P0(string).o()) {
-            string = "Blue";
+        this.L = str;
+        String b = b(str);
+        int i2 = uma.R0 - 1;
+        qu8 qu8Var = lm2.a;
+        ysb ysbVar = new ysb(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), am.o());
+        this.M = ysbVar;
+        this.N = am.M(4.0f) + ((int) (ysbVar.a.getTextSize() * 1.714f));
+    }
+
+    public final void p(String str, boolean z) {
+        this.V = true;
+        this.O = !z;
+        if (!z) {
+            Drawable e = j10.e(a.b, R.drawable.msg_copy);
+            this.Q = e;
+            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
+            this.T = jwb.a0(this.S, 0, 0, Math.min(5, uma.T0), 0);
         }
-        String str2 = "Dark Blue";
-        String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-        if (nwb.P0(string2) == null || !nwb.P0(string2).o()) {
-            string2 = "Dark Blue";
+        if (TextUtils.isEmpty(str)) {
+            str = null;
         }
-        mwb mwbVar = nwb.I;
-        if (!string.equals(string2)) {
-            str2 = string2;
-        } else if (mwbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-            str2 = string2;
-            boolean z = pgbVar.y0;
-            this.D0 = z;
-            mwb P0 = !z ? nwb.P0(str2) : nwb.P0(str);
-            String[] strArr = new String[1];
-            String str3 = P0.d;
-            S0 = str3 == null ? nwb.S0(null, str3, strArr) : nwb.S0(new File(P0.b), null, strArr);
-            this.E0.clear();
-            iArr = nwb.fm;
-            if (iArr != null) {
-                for (int i3 = 0; i3 < iArr.length; i3++) {
-                    this.E0.put(i3, iArr[i3]);
-                }
-            }
-            for (i = 0; i < S0.size(); i++) {
-                this.E0.put(S0.keyAt(i), S0.valueAt(i));
-            }
-            i2 = P0.i(false);
-            if (i2 != null) {
-                i2.d(S0, this.E0);
-            }
-            s();
+        this.L = str;
+        this.M = str != null ? new ysb(str, Math.max(8, uma.R0 - 4), null) : null;
+        this.N = 0;
+    }
+
+    public final float q(ArrayList arrayList) {
+        z97 z97Var;
+        if (arrayList == null) {
+            return 0.0f;
         }
-        str = string;
-        boolean z2 = pgbVar.y0;
-        this.D0 = z2;
-        if (!z2) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size() && (z97Var = (z97) arrayList.get(i2)) != this; i2++) {
+            i += ((z97Var.K && z97Var.h()) ? z97Var.G : z97Var.w) + z97Var.f + z97Var.h;
         }
-        String[] strArr2 = new String[1];
-        String str32 = P0.d;
-        if (str32 == null) {
+        return i;
+    }
+
+    public final float r(ArrayList arrayList, ae2 ae2Var) {
+        z97 z97Var;
+        if (arrayList == null) {
+            return 0.0f;
         }
-        this.E0.clear();
-        iArr = nwb.fm;
-        if (iArr != null) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size() && (z97Var = (z97) arrayList.get(i2)) != this; i2++) {
+            i += z97Var.l(ae2Var) + z97Var.f + z97Var.h;
         }
-        while (i < S0.size()) {
-        }
-        i2 = P0.i(false);
-        if (i2 != null) {
-        }
-        s();
+        return i;
     }
 }

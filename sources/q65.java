@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class q65 extends Drawable {
     public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
@@ -20,7 +20,7 @@ public final class q65 extends Drawable {
     public int g;
     public final Paint c = new Paint(1);
     public final Rect d = new Rect();
-    public int h = dv7.d4;
+    public int h = ru7.d4;
 
     /* JADX WARN: Multi-variable type inference failed */
     public q65(int i2) {
@@ -58,7 +58,7 @@ public final class q65 extends Drawable {
         int[] iArr = this.f;
         a(pathInterpolator, i2, iArr);
         this.b.setColors(iArr);
-        this.c.setColor(nwb.r1(this.h / 255.0f, this.g));
+        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
     }
 
     public final void c(int i2, int i3) {
@@ -141,7 +141,7 @@ public final class q65 extends Drawable {
     public final void setAlpha(int i2) {
         this.h = i2;
         this.b.setAlpha(i2);
-        this.c.setColor(nwb.r1(this.h / 255.0f, this.g));
+        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
     }
 
     @Override // android.graphics.drawable.Drawable

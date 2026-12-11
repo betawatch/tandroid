@@ -1,12 +1,13 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.media.MediaMetadataRetriever;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class j84 {
-    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
-        mediaMetadataRetriever.setDataSource(mediaDataSource);
+public final class j84 {
+    public final byte[] a;
+    public final String b;
+
+    public j84(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
     }
 }

@@ -1,39 +1,29 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ak5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class ak5 extends c4 {
+    public static final Parcelable.Creator<ak5> CREATOR = new ytd(3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public ak5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new eh9(looper, (byte) 4);
+    public ak5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((eh9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new m0a(runnable, (byte) 0));
-                break;
-            default:
-                ((eh9) obj).post(runnable);
-                break;
-        }
-    }
-
-    public /* synthetic */ ak5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.c(parcel, 3, this.b);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        i7f.s(parcel, r);
     }
 }

@@ -1,12 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.TextureView;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public abstract class go5 extends lfb {
+public abstract class go5 extends TextureView {
     @Override // android.view.View
-    public final void invalidate() {
-        if (fo5.c) {
-            fo5.b.add(this);
+    public void invalidate() {
+        if (eo5.c) {
+            eo5.b.add(this);
         } else {
             super.invalidate();
         }
@@ -14,8 +16,8 @@ public abstract class go5 extends lfb {
 
     @Override // android.view.View
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (fo5.c) {
-            fo5.b.add(this);
+        if (eo5.c) {
+            eo5.b.add(this);
         } else {
             super.invalidate(i, i2, i3, i4);
         }

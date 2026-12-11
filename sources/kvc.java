@@ -1,186 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class kvc extends View {
-    public boolean E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public final bsc I;
-    public final Paint J;
-    public final Rect K;
-    public final boolean L;
-    public final zwc[] a;
-    public final zwc[] b;
-    public ValueAnimator c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+public final class kvc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mvc b;
 
-    public kvc(Activity activity, TLRPC.User user, bsc bscVar) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.J = paint;
-        this.K = new Rect();
-        boolean e = be6.e(512);
-        this.L = e;
-        this.I = bscVar;
-        if (e) {
-            this.a = new zwc[]{new zwc(user, this, bm.M(32.0f)), new zwc(user, this, bm.M(28.0f)), new zwc(user, this, bm.M(35.0f)), new zwc(user, this, bm.M(28.0f)), new zwc(user, this, bm.M(26.0f))};
-            this.b = new zwc[]{new zwc(user, this, bm.M(32.0f)), new zwc(user, this, bm.M(28.0f)), new zwc(user, this, bm.M(35.0f)), new zwc(user, this, bm.M(28.0f)), new zwc(user, this, bm.M(26.0f))};
-            bscVar.a(this);
-            setLayerType(2, null);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
+    public /* synthetic */ kvc(mvc mvcVar, byte b) {
+        this.a = b;
+        this.b = mvcVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.L) {
-            for (zwc zwcVar : this.a) {
-                om omVar = zwcVar.a;
-                if (omVar != null) {
-                    omVar.a();
-                    ValueAnimator valueAnimator = zwcVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.start();
-                    }
-                }
-            }
-            for (zwc zwcVar2 : this.b) {
-                om omVar2 = zwcVar2.a;
-                if (omVar2 != null) {
-                    omVar2.a();
-                    ValueAnimator valueAnimator2 = zwcVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.start();
-                    }
-                }
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mvc mvcVar = this.b;
+        switch (b) {
+            case 0:
+                mvcVar.r = 0;
+                mvcVar.invalidate();
+                break;
+            default:
+                mvcVar.s = 0;
+                mvcVar.invalidate();
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.L) {
-            for (zwc zwcVar : this.a) {
-                om omVar = zwcVar.a;
-                if (omVar != null) {
-                    ValueAnimator valueAnimator = zwcVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        zwcVar.b = null;
-                    }
-                    omVar.b();
-                }
-            }
-            for (zwc zwcVar2 : this.b) {
-                om omVar2 = zwcVar2.a;
-                if (omVar2 != null) {
-                    ValueAnimator valueAnimator2 = zwcVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                        zwcVar2.b = null;
-                    }
-                    omVar2.b();
-                }
-            }
-            ValueAnimator valueAnimator3 = this.c;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (!this.L || this.H) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        Rect rect = this.K;
-        rect.set(0, 0, width, height);
-        float x = getX();
-        float y = getY();
-        bsc bscVar = this.I;
-        bscVar.d(x, y);
-        int measuredWidth = getMeasuredWidth() / 2;
-        zwc[] zwcVarArr = this.a;
-        zwcVarArr[0].b((measuredWidth - bm.M(120.0f)) - this.d, bm.M(120.0f) - this.r);
-        zwcVarArr[1].b((measuredWidth - bm.M(180.0f)) - this.e, bm.M(150.0f) - this.s);
-        zwcVarArr[2].b((measuredWidth - bm.M(150.0f)) - this.f, bm.M(185.0f) - this.w);
-        zwcVarArr[3].b((measuredWidth - bm.M(176.0f)) - this.h, bm.M(240.0f) - this.x);
-        zwcVarArr[4].b((measuredWidth - bm.M(130.0f)) - this.n, bm.M(265.0f) - this.y);
-        for (zwc zwcVar : zwcVarArr) {
-            zwcVar.a(canvas);
-        }
-        zwc[] zwcVarArr2 = this.b;
-        zwcVarArr2[0].b(bm.M(50.0f) + measuredWidth + this.d, bm.M(120.0f) - this.r);
-        zwcVarArr2[1].b(bm.M(110.0f) + measuredWidth + this.e, bm.M(150.0f) - this.s);
-        zwcVarArr2[2].b(bm.M(80.0f) + measuredWidth + this.f, bm.M(185.0f) - this.w);
-        zwcVarArr2[3].b(bm.M(106.0f) + measuredWidth + this.h, bm.M(240.0f) - this.x);
-        zwcVarArr2[4].b(bm.M(60.0f) + measuredWidth + this.n, bm.M(265.0f) - this.y);
-        for (zwc zwcVar2 : zwcVarArr2) {
-            zwcVar2.a(canvas);
-        }
-        int alpha = bscVar.b().getAlpha();
-        Paint paint = this.J;
-        paint.setAlpha(dv7.d4);
-        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
-        bscVar.b().setAlpha(dv7.d4);
-        canvas.drawRect(rect, bscVar.b());
-        bscVar.b().setAlpha(alpha);
-        if (bscVar.e) {
-            int alpha2 = ((Paint) bscVar.d.a).getAlpha();
-            ((Paint) bscVar.d.a).setAlpha(dv7.d4);
-            canvas.drawRect(rect, (Paint) bscVar.d.a);
-            ((Paint) bscVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.L) {
-            for (zwc zwcVar : this.a) {
-                int measuredWidth = getMeasuredWidth();
-                getMeasuredHeight();
-                zwcVar.o = measuredWidth;
-                zwcVar.k.invalidate();
-            }
-            for (zwc zwcVar2 : this.b) {
-                int measuredWidth2 = getMeasuredWidth();
-                getMeasuredHeight();
-                zwcVar2.o = measuredWidth2;
-                zwcVar2.k.invalidate();
-            }
-        }
-    }
-
-    public void setState(boolean z) {
-        this.H = z;
-        invalidate();
     }
 }

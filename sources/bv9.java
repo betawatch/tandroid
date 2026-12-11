@@ -1,116 +1,111 @@
 // default package
 
-import android.os.Handler;
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mv9 b;
+public final class bv9 extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ cv9 f;
 
-    public /* synthetic */ bv9(mv9 mv9Var, byte b) {
-        this.a = b;
-        this.b = mv9Var;
+    public bv9(cv9 cv9Var, CameraDevice.StateCallback stateCallback, boolean z) {
+        this.f = cv9Var;
+        this.a = stateCallback;
+        this.b = z;
+        cv9Var.y0++;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vv9 vv9Var;
-        byte b = this.a;
-        mv9 mv9Var = this.b;
-        switch (b) {
-            case 0:
-                mv9Var.U = false;
-                mv9Var.f();
-                pv9 pv9Var = mv9Var.w;
-                if (pv9Var != null) {
-                    long p = pv9Var.p();
-                    vv9 vv9Var2 = mv9Var.v;
-                    if (vv9Var2 != null && p != Long.MAX_VALUE) {
-                        vv9Var2.q = Math.max(0L, p) * 1000;
-                        Handler handler = vv9Var2.u;
-                        if (handler != null) {
-                            handler.removeCallbacks(vv9Var2.y0);
-                        }
-                    }
-                }
-                mv9Var.k();
-                pv9 pv9Var2 = mv9Var.w;
-                if (pv9Var2 != null) {
-                    pv9Var2.u();
-                    mv9Var.w = null;
-                }
-                mv9Var.Y = false;
-                fx9 fx9Var = (fx9) mv9Var.k.b;
-                fx9Var.i.post(new qw9(fx9Var, (byte) 3));
-                break;
-            case 1:
-                mv9Var.H();
-                break;
-            case 2:
-                mv9Var.r();
-                break;
-            case 3:
-                int x = mv9Var.x();
-                if (x != mv9Var.D0 && (vv9Var = mv9Var.v) != null) {
-                    mv9Var.D0 = x;
-                    vv9Var.s0 = x;
-                    Handler handler2 = vv9Var.u;
-                    if (vv9Var.r0 && handler2 != null) {
-                        handler2.post(new xh7((Object) vv9Var, x, (byte) 19));
-                    }
-                    mv9Var.j.b("display rotation applied: degrees=" + x);
-                    break;
-                }
-                break;
-            case 4:
-                mv9Var.c0();
-                break;
-            case 5:
-                mv9Var.d0 = true;
-                Handler handler3 = mv9Var.n;
-                if (handler3 != null) {
-                    handler3.post(new bv9(mv9Var, (byte) 6));
-                    break;
-                }
-                break;
-            case 6:
-                mv9Var.W();
-                break;
-            case 7:
-                pv9 pv9Var3 = mv9Var.x;
-                if (mv9Var.U && !mv9Var.Y && pv9Var3 != null && mv9Var.w == pv9Var3) {
-                    mv9Var.x = null;
-                    mv9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
-                    break;
-                }
-                break;
-            case 8:
-                if (mv9Var.U && !mv9Var.Y && !mv9Var.d0 && mv9Var.z != null) {
-                    mv9Var.j.b("active camera first frame timeout: dualActive=" + mv9Var.m0 + ", captureFrames=" + mv9Var.Z0 + ", retried=" + mv9Var.e0 + ", segmentElapsedMs=" + mv9.y(mv9Var.E0));
-                    if (!mv9Var.e0) {
-                        mv9Var.e0 = true;
-                        if (!mv9Var.m0) {
-                            mv9Var.j("active camera delivered no frames", null);
-                            break;
-                        } else {
-                            mv9Var.z("active camera delivered no frames", null, false);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (mv9Var.m0 && mv9Var.M > 0.0f) {
-                    if (mv9Var.U && !mv9Var.V && mv9Var.z != null && mv9Var.n0) {
-                        mv9Var.w("zoom requested", null, 5);
-                        break;
-                    }
-                } else {
-                    mv9Var.a();
-                    break;
-                }
-                break;
+    public final void a() {
+        boolean z = this.b;
+        cv9 cv9Var = this.f;
+        if (z) {
+            if (cv9Var.x0 == this) {
+                cv9Var.x0 = null;
+            }
+        } else if (cv9Var.w0 == this) {
+            cv9Var.w0 = null;
         }
+    }
+
+    public final boolean b() {
+        if (this.f.v0) {
+            return false;
+        }
+        boolean z = this.b;
+        cv9 cv9Var = this.f;
+        return (z ? cv9Var.x0 : cv9Var.w0) == this;
+    }
+
+    public final void c() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        cv9 cv9Var = this.f;
+        int i = cv9Var.y0 - 1;
+        cv9Var.y0 = i;
+        HandlerThread handlerThread = cv9Var.z0;
+        if (i > 0 || handlerThread == null) {
+            return;
+        }
+        cv9Var.z0 = null;
+        cv9Var.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.v0) {
+            return;
+        }
+        this.a.onClosed(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.v0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
+        }
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.v0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
+        }
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + cv9.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.t0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
+        }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.v0);
+        cameraDevice.close();
     }
 }

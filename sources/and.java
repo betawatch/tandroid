@@ -1,23 +1,82 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class and {
-    public static final /* synthetic */ int a = 0;
+public final class and extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ kr2 d;
 
-    static {
-        and.class.getClassLoader();
+    public and(kr2 kr2Var, int i) {
+        super((byte) 1, false);
+        this.d = kr2Var;
+        Object[] objArr = kr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        kr2 kr2Var = this.d;
+        if (i != -1 && i < kr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = kr2Var.d;
+            objArr.getClass();
+            if (aif.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = kr2.w;
+        this.c = kr2Var.x(obj);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        kr2 kr2Var = this.d;
+        Map n = kr2Var.n();
+        if (n != null) {
+            return n.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
             return null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        Object[] objArr = kr2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        kr2 kr2Var = this.d;
+        Map n = kr2Var.n();
+        Object obj2 = this.b;
+        if (n != null) {
+            return n.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            kr2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = kr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        int i2 = this.c;
+        Object[] objArr2 = kr2Var.e;
+        objArr2.getClass();
+        objArr2[i2] = obj;
+        return obj3;
     }
 }

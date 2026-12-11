@@ -1,42 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class l5b {
-    public final long a;
-    public final int b;
+public final /* synthetic */ class l5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m5b b;
+    public final /* synthetic */ long c;
 
-    public l5b(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ l5b(m5b m5bVar, long j, byte b) {
+        this.a = b;
+        this.b = m5bVar;
+        this.c = j;
     }
 
-    public static l5b a(int i, long j) {
-        return new l5b(j, i);
-    }
-
-    public static l5b b(pa7 pa7Var) {
-        if (pa7Var == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m5b m5bVar = this.b;
+        switch (b) {
+            case 0:
+                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                break;
+            default:
+                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                break;
         }
-        TLRPC.Message message = pa7Var.k;
-        return (message == null || !(message.isThreadMessage || pa7Var.l3()) || pa7Var.k.fwd_from == null) ? new l5b(pa7.B0(pa7Var.k), pa7Var.f1()) : new l5b(pa7Var.a1(), pa7Var.k.fwd_from.saved_from_msg_id);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l5b) {
-            l5b l5bVar = (l5b) obj;
-            if (l5bVar.a == this.a && l5bVar.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

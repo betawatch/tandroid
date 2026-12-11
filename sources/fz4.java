@@ -1,28 +1,37 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fz4 implements x8b {
-    public final TaskCompletionSource a;
+public final class fz4 extends p43 {
+    public final String e;
 
-    public fz4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override // x8b
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // x8b
-    public final boolean b(qb0 qb0Var) {
-        int i = qb0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public fz4(String str) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, k54.a);
+        str.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        Bundle bundle2 = new Bundle();
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        this.a.trySetResult(qb0Var.a);
-        return true;
+        ih6.i("requestJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

@@ -10,7 +10,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class bn2 extends Drawable {
     public final Paint a;
@@ -31,16 +31,16 @@ public final class bn2 extends Drawable {
         this.e = new float[8];
         this.f = z;
         paint.setColor(-1);
-        float O = bm.O(13.333333f);
-        float O2 = bm.O(18.666666f);
-        float O3 = bm.O(3.0f);
-        float O4 = bm.O(10.0f);
-        float O5 = bm.O(15.333333f);
-        float O6 = bm.O(1.0f);
+        float O = am.O(13.333333f);
+        float O2 = am.O(18.666666f);
+        float O3 = am.O(3.0f);
+        float O4 = am.O(10.0f);
+        float O5 = am.O(15.333333f);
+        float O6 = am.O(1.0f);
         float f = 1.33f;
-        float O7 = bm.O(1.33f);
+        float O7 = am.O(1.33f);
         path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         float f2 = 2.0f;
         rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
         path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
@@ -64,7 +64,7 @@ public final class bn2 extends Drawable {
             int i9 = i - 1;
             int i10 = i2;
             float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = bm.P;
+            RectF rectF2 = am.P;
             ArrayList arrayList2 = arrayList;
             float f5 = (-O4) / f4;
             int i11 = i;
@@ -80,7 +80,7 @@ public final class bn2 extends Drawable {
             float f14 = O5;
             float f15 = f13 + f12;
             float f16 = O6;
-            rectF2.set(f8 + f7, f15, lu2.g(max, i6 + 1, f5, f8), lu2.g(max2, i5 + 1, f9, f13));
+            rectF2.set(f8 + f7, f15, ku2.g(max, i6 + 1, f5, f8), ku2.g(max2, i5 + 1, f9, f13));
             float[] fArr = this.e;
             float f17 = 0.0f;
             float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
@@ -113,10 +113,10 @@ public final class bn2 extends Drawable {
         Paint paint2 = this.b;
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);
-        this.b.setStrokeWidth(bm.M(3.33f));
+        this.b.setStrokeWidth(am.M(3.33f));
         this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         this.c.setStyle(style);
-        this.c.setStrokeWidth(bm.M(f));
+        this.c.setStrokeWidth(am.M(f));
         this.c.setColor(-1);
         this.c.setStrokeCap(Paint.Cap.ROUND);
         this.c.setStrokeJoin(Paint.Join.ROUND);
@@ -126,27 +126,27 @@ public final class bn2 extends Drawable {
     public final void draw(Canvas canvas) {
         boolean z = this.f;
         if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, dv7.d4, 31);
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, ru7.d4, 31);
         } else {
             canvas.save();
         }
         canvas.translate(getBounds().centerX(), getBounds().centerY());
         canvas.drawPath(this.d, this.a);
         if (z) {
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.b);
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.c);
+            canvas.drawLine(-am.M(8.66f), -am.M(8.66f), am.M(8.66f), am.M(8.66f), this.b);
+            canvas.drawLine(-am.M(8.66f), -am.M(8.66f), am.M(8.66f), am.M(8.66f), this.c);
         }
         canvas.restore();
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
+        return am.M(32.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
+        return am.M(32.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

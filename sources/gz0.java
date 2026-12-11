@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class gz0 {
     public boolean A;
@@ -20,8 +20,8 @@ public class gz0 {
     public o J;
     public ft0 K;
     public boolean L;
-    public n8d a;
-    public vw0 b;
+    public e8d a;
+    public uw0 b;
     public m c;
     public Object d;
     public boolean e;
@@ -49,9 +49,9 @@ public class gz0 {
 
     public final void a() {
         try {
-            vw0 vw0Var = this.b;
-            if (vw0Var != null) {
-                vw0Var.destroy();
+            uw0 uw0Var = this.b;
+            if (uw0Var != null) {
+                uw0Var.destroy();
                 this.b = null;
             }
             o oVar = this.J;
@@ -59,15 +59,15 @@ public class gz0 {
                 oVar.p();
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? kh6.M0(2131742417, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? jh6.M0(2131742403, null) : this.E;
         }
-        n8d n8dVar = this.a;
-        return n8dVar == null ? "" : n8dVar.g == 6 ? n8dVar.e : bkc.r(xi7.s1(n8dVar.a).X1(Long.valueOf(this.a.c)));
+        e8d e8dVar = this.a;
+        return e8dVar == null ? "" : e8dVar.g == 6 ? e8dVar.e : rjc.r(li7.s1(e8dVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

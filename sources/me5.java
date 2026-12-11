@@ -8,21 +8,21 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class me5 {
     public final int a;
-    public zx3 c;
-    public qm d;
+    public wx3 c;
+    public pm d;
     public boolean e;
     public boolean f;
     public long g;
     public String l;
     public final Drawable[] b = new Drawable[6];
-    public final xo3 h = new xo3((byte) 8);
+    public final wo3 h = new wo3((byte) 8);
     public final HashSet i = new HashSet();
     public boolean j = false;
-    public final gd2 k = new gd2(this, 1);
+    public final ed2 k = new ed2(this, 1);
     public final RectF m = new RectF();
 
     public me5(int i) {
@@ -34,7 +34,7 @@ public final class me5 {
                 this.g = System.currentTimeMillis();
                 return;
             } else {
-                drawableArr[i2] = dy3.g(xe5.W0());
+                drawableArr[i2] = ay3.g(xe5.W0());
                 i2++;
             }
         }
@@ -45,14 +45,14 @@ public final class me5 {
         boolean z = !isEmpty;
         if (this.j != z) {
             this.j = z;
-            qm qmVar = this.d;
-            gd2 gd2Var = this.k;
+            pm pmVar = this.d;
+            ed2 ed2Var = this.k;
             if (isEmpty) {
-                if (qmVar != null) {
-                    qmVar.n(gd2Var);
+                if (pmVar != null) {
+                    pmVar.n(ed2Var);
                 }
-            } else if (qmVar != null) {
-                qmVar.a(gd2Var);
+            } else if (pmVar != null) {
+                pmVar.a(ed2Var);
             }
         }
     }
@@ -60,12 +60,12 @@ public final class me5 {
     public final boolean b(Canvas canvas, RectF rectF, float f) {
         long j;
         float f2;
-        float M = bm.M(6.0f);
+        float M = am.M(6.0f);
         RectF rectF2 = this.m;
         rectF2.set(rectF);
         float f3 = -M;
         rectF2.inset(f3, f3);
-        canvas.saveLayerAlpha(rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, dv7.d4, 31);
+        canvas.saveLayerAlpha(rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, ru7.d4, 31);
         long currentTimeMillis = (this.a * 45) + System.currentTimeMillis();
         long j2 = currentTimeMillis - this.g;
         float f4 = j2 / 180.0f;
@@ -80,9 +80,9 @@ public final class me5 {
             rectF2.offset(0.0f, (rectF.height() + M) * (min - 1.0f));
             canvas.translate(rectF2.left, rectF2.top);
             drawableArr[1].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-            drawableArr[1].setAlpha(dv7.K1);
+            drawableArr[1].setAlpha(ru7.K1);
             drawableArr[1].draw(canvas);
-            drawableArr[1].setAlpha(dv7.d4);
+            drawableArr[1].setAlpha(ru7.d4);
             canvas.restore();
         } else {
             rectF2.set(rectF);
@@ -95,7 +95,7 @@ public final class me5 {
                 canvas.translate(rectF2.left, rectF2.top);
                 this.c.setAlpha((int) ((1.0f - f) * 255.0f));
                 this.c.draw(canvas);
-                this.c.setAlpha(dv7.d4);
+                this.c.setAlpha(ru7.d4);
                 canvas.restore();
             } else {
                 j = j2;
@@ -103,12 +103,12 @@ public final class me5 {
             }
             if (f > f2) {
                 canvas.save();
-                rectF2.inset(bm.M(-4.0f), bm.M(-4.0f));
+                rectF2.inset(am.M(-4.0f), am.M(-4.0f));
                 this.d.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
                 canvas.translate(rectF2.left, rectF2.top);
                 this.d.setAlpha((int) (f * 255.0f));
                 this.d.draw(canvas);
-                this.d.setAlpha(dv7.d4);
+                this.d.setAlpha(ru7.d4);
                 canvas.restore();
             }
         }
@@ -117,9 +117,9 @@ public final class me5 {
         canvas.save();
         canvas.translate(rectF2.left, rectF2.top);
         drawableArr[0].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-        drawableArr[0].setAlpha(dv7.K1);
+        drawableArr[0].setAlpha(ru7.K1);
         drawableArr[0].draw(canvas);
-        drawableArr[0].setAlpha(dv7.d4);
+        drawableArr[0].setAlpha(ru7.d4);
         canvas.restore();
         if (f4 >= 1.0f) {
             if (this.f && this.e) {
@@ -132,7 +132,7 @@ public final class me5 {
                     drawableArr[i] = drawableArr[i2];
                     i = i2;
                 }
-                drawableArr[drawableArr.length - 1] = dy3.g(xe5.W0());
+                drawableArr[drawableArr.length - 1] = ay3.g(xe5.W0());
                 if (this.f) {
                     this.e = true;
                 }
@@ -144,14 +144,14 @@ public final class me5 {
         float f6 = rectF2.left;
         float f7 = rectF2.top;
         rectF2.set(f6, f7, rectF2.right, f7 + M);
-        xo3 xo3Var = this.h;
-        xo3Var.r(canvas, rectF2, 1, 1.0f);
+        wo3 wo3Var = this.h;
+        wo3Var.r(canvas, rectF2, 1, 1.0f);
         rectF2.set(rectF);
         rectF2.inset(f5, f5);
         float f8 = rectF2.left;
         float f9 = rectF2.bottom;
         rectF2.set(f8, f9 - M, rectF2.right, f9);
-        xo3Var.r(canvas, rectF2, 3, 1.0f);
+        wo3Var.r(canvas, rectF2, 3, 1.0f);
         canvas.restore();
         return !z2;
     }
@@ -161,10 +161,10 @@ public final class me5 {
         if (this.d == null || this.l == null) {
             return;
         }
-        int k = njc.k();
+        int k = djc.k();
         TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = "StaticEmoji";
-        TLRPC.TL_messages_stickerSet m0 = dy6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new gm3(this, (byte) 16));
+        TLRPC.TL_messages_stickerSet m0 = rx6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new fm3(this, (byte) 16));
         if (m0 != null) {
             String replace = this.l.replace("️", "");
             ArrayList<TLRPC.Document> arrayList = m0.documents;
@@ -178,17 +178,17 @@ public final class me5 {
                 TLRPC.Document document2 = arrayList.get(i);
                 i++;
                 TLRPC.Document document3 = document2;
-                if (TextUtils.equals(pa7.V(document3, null, null).replace("️", ""), replace)) {
+                if (TextUtils.equals(ca7.V(document3, null, null).replace("️", ""), replace)) {
                     document = document3;
                     break;
                 }
             }
             if (document != null) {
-                qm qmVar = this.d;
-                qmVar.e = document;
-                qmVar.i(false);
+                pm pmVar = this.d;
+                pmVar.e = document;
+                pmVar.i(false);
             } else {
-                mf4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
+                lf4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
             }
         }
     }

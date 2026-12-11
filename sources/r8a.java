@@ -1,34 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r8a implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class r8a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u8a b;
+    public final /* synthetic */ zz b;
 
-    public /* synthetic */ r8a(u8a u8aVar, byte b) {
+    public /* synthetic */ r8a(zz zzVar, byte b) {
         this.a = b;
-        this.b = u8aVar;
+        this.b = zzVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        u8a u8aVar = this.b;
+        zz zzVar = this.b;
         switch (b) {
             case 0:
-                u8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u8aVar.W.i0.invalidate();
-                break;
-            case 1:
-                u8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u8aVar.W.i0.invalidate();
+                am.H3(((v7a) zzVar.g2).h);
                 break;
             default:
-                u8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u8aVar.W.i0.invalidate();
+                zzVar.requestFocus();
                 break;
         }
     }

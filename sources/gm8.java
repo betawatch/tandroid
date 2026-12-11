@@ -1,32 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gm8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ im8 b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class gm8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ gm8(im8 im8Var, byte b) {
-        this.a = b;
-        this.b = im8Var;
+    public gm8() {
+        this.b = DesugarCollections.synchronizedMap(new ot(0));
+        this.a = (byte) 0;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        im8 im8Var = this.b;
-        switch (b) {
-            case 0:
-                im8Var.getClass();
-                im8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                im8Var.invalidate();
-                break;
-            default:
-                im8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                im8Var.invalidate();
-                break;
+    public final void a(String str, t86 t86Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            ih6.i(xz6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
         }
+        map.put(str, t86Var);
+        if (this.a > 0) {
+            new vg9(Looper.getMainLooper(), (byte) 4).post(new b02(this, t86Var, str, (byte) 4));
+        }
+    }
+
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((t86) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((t86) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public gm8(int i) {
+        this.a = i;
     }
 }

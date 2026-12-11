@@ -1,35 +1,35 @@
 // default package
 
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class duc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ duc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ duc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = tL_error;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
+        String str = this.d;
+        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
                 break;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
                 break;
         }
     }

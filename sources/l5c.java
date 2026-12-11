@@ -1,33 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class l5c extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l5c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p5c b;
+    public final /* synthetic */ Toolbar b;
 
-    public /* synthetic */ l5c(p5c p5cVar, byte b) {
+    public /* synthetic */ l5c(Toolbar toolbar, byte b) {
         this.a = b;
-        this.b = p5cVar;
+        this.b = toolbar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        p5c p5cVar = this.b;
+        Toolbar toolbar = this.b;
         switch (b) {
             case 0:
-                p5cVar.w = 0;
-                p5cVar.n.setVisibility(8);
-                break;
-            case 1:
-                p5cVar.w = 0;
+                n5c n5cVar = toolbar.f0;
+                q77 q77Var = n5cVar == null ? null : n5cVar.b;
+                if (q77Var != null) {
+                    q77Var.collapseActionView();
+                    break;
+                }
                 break;
             default:
-                p5cVar.G.setVisibility(8);
+                toolbar.m();
                 break;
         }
     }

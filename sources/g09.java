@@ -1,148 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g09 extends View {
-    public static final /* synthetic */ int r = 0;
-    public final RectF a;
-    public final TextPaint b;
-    public final Paint c;
-    public final ValueAnimator d;
-    public final float[] e;
-    public final m28 f;
-    public boolean h;
-    public final /* synthetic */ ProfileActivity n;
+public final class g09 extends TextView implements bwb {
+    public final /* synthetic */ ProfileActivity a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public g09(ProfileActivity profileActivity, Context context) {
         super(context);
-        this.n = profileActivity;
-        this.a = new RectF();
-        this.e = new float[]{0.0f, 1.0f};
-        m28 adapter = profileActivity.o0.getAdapter();
-        this.f = adapter;
-        setVisibility(8);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTypeface(Typeface.SANS_SERIF);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(bm.O(15.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setColor(637534208);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.setInterpolator(t63.j);
-        ofFloat.addUpdateListener(new f09(this, (byte) 0));
-        ofFloat.addListener(new si4((byte) 25, this, profileActivity.n1));
-        profileActivity.o0.b(new dk2(this, (byte) 1));
-        adapter.a.registerObserver(new d73(this, (byte) 2));
+        this.a = profileActivity;
+        updateColors();
     }
 
-    public final void a(boolean z) {
-        a aVar;
-        int i;
-        a aVar2;
-        ProfileActivity profileActivity = this.n;
-        if (z) {
-            e09 e09Var = profileActivity.N;
-            e09Var.K = e09Var.M;
-            e09Var.L = e09Var.N;
-            e09Var.O = 0.0f;
-            e09Var.P = 1;
-        }
-        profileActivity.N.invalidate();
-        float measureText = this.b.measureText(((String) this.f.d(profileActivity.o0.getCurrentItem())).toString());
-        float measuredWidth = getMeasuredWidth() - bm.M(54.0f);
-        RectF rectF = this.a;
-        rectF.right = measuredWidth;
-        rectF.left = measuredWidth - (bm.O(16.0f) + measureText);
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) profileActivity).actionBar;
-            if (aVar2.getOccupyStatusBar()) {
-                i = bm.m;
-                float M = bm.M(15.0f) + i;
-                rectF.top = M;
-                rectF.bottom = M + bm.M(26.0f);
-                setPivotX(rectF.centerX());
-                setPivotY(rectF.centerY());
-                invalidate();
-            }
-        }
-        i = 0;
-        float M2 = bm.M(15.0f) + i;
-        rectF.top = M2;
-        rectF.bottom = M2 + bm.M(26.0f);
-        setPivotX(rectF.centerX());
-        setPivotY(rectF.centerY());
-        invalidate();
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.G6));
     }
 
-    public final void b(float f) {
-        ProfileActivity profileActivity = this.n;
-        boolean z = profileActivity.q2 && profileActivity.o0.getRealCount() > 20;
-        if (z != this.h) {
-            this.h = z;
-            ValueAnimator valueAnimator = this.d;
-            valueAnimator.cancel();
-            float animatedFraction = valueAnimator.getAnimatedFraction();
-            float[] fArr = this.e;
-            float V1 = bm.V1(animatedFraction, fArr);
-            if (f <= 0.0f) {
-                valueAnimator.setDuration(0L);
-            } else if (z) {
-                valueAnimator.setDuration((long) (((1.0f - V1) * 250.0f) / f));
-            } else {
-                valueAnimator.setDuration((long) ((250.0f * V1) / f));
-            }
-            fArr[0] = V1;
-            fArr[1] = z ? 1.0f : 0.0f;
-            valueAnimator.start();
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public final void c() {
-        ny8 ny8Var;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.T0 == null || (ny8Var = profileActivity.o0) == null || !profileActivity.q2) {
-            return;
-        }
-        int realPosition = ny8Var.getRealPosition();
-        eua euaVar = profileActivity.T0;
-        if (realPosition == 0) {
-            euaVar.u(33);
-            profileActivity.T0.S(36);
-        } else {
-            euaVar.S(33);
-            profileActivity.T0.u(36);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float O = bm.O(12.0f);
-        Paint paint = this.c;
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, O, O, paint);
-        canvas.drawText(((String) this.f.d(this.n.o0.getCurrentItem())).toString(), rectF.centerX(), bm.O(18.5f) + rectF.top, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        a(false);
+    @Override // bwb
+    public final void updateColors() {
+        setTextColor(jwb.w0(jwb.G6, this.a.O5));
     }
 }

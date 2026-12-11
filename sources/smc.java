@@ -1,44 +1,162 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class smc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ kv9 c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class smc extends TextureView implements TextureView.SurfaceTextureListener {
+    public tnc a;
+    public cj4 b;
+    public final vd9 c;
+    public int d;
+    public int e;
+    public jgb f;
+    public rmc h;
+    public int n;
+    public int r;
+    public cn0 s;
 
-    public smc(kv9 kv9Var, View view) {
-        this.c = kv9Var;
-        fya fyaVar = new fya((Object) view, (do4) fya.p, 0.0f);
-        kv9Var.c = fyaVar;
-        fyaVar.m.a(1.0f);
-        ((fya) kv9Var.c).m.b(350.0f);
+    public smc(tnc tncVar, Context context) {
+        super(context);
+        this.c = new vd9();
+        this.a = tncVar;
+        setSurfaceTextureListener(this);
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = bm.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+    public final void a(float f, float f2, float f3, float f4) {
+        vd9 vd9Var = this.c;
+        vd9Var.a = f;
+        vd9Var.b = f2;
+        vd9Var.c = f3;
+        vd9Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        hn0 hn0Var;
+        cj4 cj4Var = this.b;
+        if (cj4Var == null || (hn0Var = cj4Var.J) == null) {
+            return null;
         }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
+        synchronized (hn0Var.n) {
+            if (hn0Var.q) {
+                return hn0Var.p;
+            }
+            return null;
+        }
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b != null || surfaceTexture == null || this.a == null) {
             return;
         }
-        kv9 kv9Var = this.c;
-        ((fya) kv9Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
+        cj4 cj4Var = new cj4(surfaceTexture, new cyb(this, (byte) 11), this.f, this.s, i, i2);
+        this.b = cj4Var;
+        cj4Var.f(this.n, this.r);
+        cj4 cj4Var2 = this.b;
+        cn0 cn0Var = this.s;
+        hn0 hn0Var = cj4Var2.J;
+        if (hn0Var != null) {
+            cn0 cn0Var2 = hn0Var.t;
+            if (cn0Var2 != null && cn0Var2.m != null) {
+                cn0Var2.m = null;
+            }
+            hn0Var.t = cn0Var;
+            if (cn0Var != null && cn0Var.m != hn0Var) {
+                cn0Var.m = hn0Var;
+                cn0Var.d();
+            }
         }
-        ((fya) kv9Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((fya) kv9Var.c).h();
+        int i4 = this.d;
+        byte b = 0;
+        if (i4 != 0 && (i3 = this.e) != 0) {
+            cj4 cj4Var3 = this.b;
+            cj4Var3.getClass();
+            cj4Var3.postRunnable(new zi4(cj4Var3, i4, i3, b));
+        }
+        this.b.b(true, true, false);
+        rmc rmcVar = this.h;
+        if (rmcVar != null) {
+            rmcVar.a(this.b);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        cj4 cj4Var = this.b;
+        if (cj4Var == null) {
+            return true;
+        }
+        cj4Var.postRunnable(new aj4(cj4Var, (byte) 0));
+        this.b = null;
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        cj4 cj4Var = this.b;
+        if (cj4Var != null) {
+            cj4Var.postRunnable(new zi4(cj4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new hub(this, (byte) 27));
+        }
+    }
+
+    public void setDelegate(rmc rmcVar) {
+        this.h = rmcVar;
+        cj4 cj4Var = this.b;
+        if (cj4Var != null) {
+            if (rmcVar == null) {
+                cj4Var.c(null);
+            } else {
+                rmcVar.a(cj4Var);
+            }
+        }
+    }
+
+    public void setHDRInfo(jgb jgbVar) {
+        this.f = jgbVar;
+        cj4 cj4Var = this.b;
+        if (cj4Var != null) {
+            cj4Var.postRunnable(new ci4(cj4Var, jgbVar, (byte) 3));
+        }
+    }
+
+    @Override // android.view.TextureView
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        cj4 cj4Var = this.b;
+        if (cj4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            hn0 hn0Var = cj4Var.J;
+            if (hn0Var != null) {
+                Matrix matrix2 = hn0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                hn0Var.c(matrix2);
+                cj4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

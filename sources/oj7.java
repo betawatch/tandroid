@@ -1,36 +1,67 @@
 // default package
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class oj7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ml7 b;
-    public final /* synthetic */ TLRPC.TL_chatFull c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ oj7(ml7 ml7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
-        this.a = b;
-        this.b = ml7Var;
-        this.c = tL_chatFull;
+    public /* synthetic */ oj7(zk7 zk7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.e = zk7Var;
+        this.b = j;
+        this.d = z;
+        this.f = inputPeer;
+        this.c = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        TLRPC.PeerSettings peerSettings;
         byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        ml7 ml7Var = this.b;
+        TLObject tLObject = this.f;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                dv7 notificationCenter = ml7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
+                ((zk7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
                 break;
             default:
-                dv7 notificationCenter2 = ml7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
+                o5b o5bVar = (o5b) obj;
+                int i = o5bVar.a;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j = this.b;
+                    long j2 = this.c;
+                    if (j == 0) {
+                        TLRPC.UserFull Y1 = li7.s1(i).Y1(j2);
+                        if (Y1 != null && (peerSettings = Y1.settings) != null) {
+                            peerSettings.flags &= -16385;
+                            peerSettings.charge_paid_message_stars = 0L;
+                        }
+                        li7.s1(i).Z3.edit().putLong(xz6.n(j2, "dialog_bar_paying_"), 0L).apply();
+                        li7.s1(i).i3(li7.s1(i).X1(Long.valueOf(j2)), li7.s1(i).M0(Long.valueOf(-j2)), true);
+                        px2.r(i).D(true);
+                        ru7.f(i).k(ru7.R3, Long.valueOf(j2));
+                        break;
+                    } else {
+                        o5bVar.a0(-j, j2, this.d);
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ oj7(o5b o5bVar, TLObject tLObject, long j, long j2, boolean z) {
+        this.e = o5bVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
     }
 }

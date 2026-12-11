@@ -3,18 +3,18 @@ package org.telegram.ui;
 import android.app.Activity;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class k extends wqc {
-    public final /* synthetic */ mw x0;
+public final class k extends mqc {
+    public final /* synthetic */ lw x0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k(mw mwVar, Activity activity) {
+    public k(lw lwVar, Activity activity) {
         super(activity);
-        this.x0 = mwVar;
+        this.x0 = lwVar;
     }
 
-    @Override // wqc, android.view.ViewGroup
+    @Override // mqc, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         o oVar = this.x0.E;
         if (motionEvent.getActionMasked() == 0) {
@@ -26,7 +26,7 @@ public final class k extends wqc {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // wqc, android.view.View
+    @Override // mqc, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         o oVar = this.x0.E;
         if (motionEvent.getActionMasked() == 0) {

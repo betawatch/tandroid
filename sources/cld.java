@@ -1,41 +1,33 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cld {
-    public final Context a;
+public final class cld extends c4 {
+    public static final Parcelable.Creator<cld> CREATOR = new jid(20);
+    public final String a;
     public final String b;
-    public final pjd c;
-    public final we1 d;
-    public final nqd e;
+    public final int c;
+    public final int d;
 
-    public cld(Context context, we1 we1Var, nqd nqdVar) {
-        String j;
-        boolean isEmpty = DesugarCollections.unmodifiableList(we1Var.b).isEmpty();
-        String str = we1Var.a;
-        if (isEmpty) {
-            j = p4e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(we1Var.b);
-            if (str == null) {
-                jh6.j("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                jh6.j("namespaces cannot be null");
-                throw null;
-            }
-            j = yxa.j(new yxa(str, unmodifiableList));
-        }
-        this.c = new pjd(this);
-        this.a = context.getApplicationContext();
-        o5f.f(j);
-        this.b = j;
-        this.d = we1Var;
-        this.e = nqdVar;
+    public cld(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        i7f.s(parcel, r);
     }
 }

@@ -1,20 +1,17 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jt1 extends hy3 {
-    public final /* synthetic */ kw1 O;
+public final class jt1 extends cb2 {
+    public boolean U0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jt1(kw1 kw1Var, kw1 kw1Var2, FrameLayout frameLayout, hs1 hs1Var, int i, long j, long j2) {
-        super(kw1Var2, frameLayout, hs1Var, i, j, j2);
-        this.O = kw1Var;
-    }
-
-    @Override // hy3
-    public final void h() {
-        this.O.ed();
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.U0) {
+            return;
+        }
+        o0();
+        this.U0 = true;
     }
 }

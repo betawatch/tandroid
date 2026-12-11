@@ -1,137 +1,44 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class bef extends sic {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bef(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // sic
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!fef.g) {
-                    break;
-                } else {
-                    break;
+public abstract class bef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = cef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ih6.i(gp9.k(i2, "negative size: "));
+                    return;
                 }
-            default:
-                if (!fef.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return fef.o(j, obj);
-    }
-
-    @Override // sic
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!fef.g) {
-                    fef.j(obj, j, b);
-                    break;
-                } else {
-                    fef.h(j, obj, b);
-                    break;
-                }
-            default:
-                if (!fef.g) {
-                    fef.j(obj, j, b);
-                    break;
-                } else {
-                    fef.h(j, obj, b);
-                    break;
-                }
+                a = cef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    @Override // sic
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            fu3.g(d(i, i2, "index"));
         }
     }
 
-    @Override // sic
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : cef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
     }
 
-    @Override // sic
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!fef.g) {
-                    fef.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    fef.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!fef.g) {
-                    fef.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    fef.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return cef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-    }
-
-    @Override // sic
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (fef.g) {
-                    if (fef.n(j, obj) == 0) {
-                    }
-                } else if (fef.o(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (fef.g) {
-                    if (fef.n(j, obj) == 0) {
-                    }
-                } else if (fef.o(j, obj) == 0) {
-                }
-                break;
+        if (i2 >= 0) {
+            return cef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        return true;
-    }
-
-    @Override // sic
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // sic
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
+        ih6.i(gp9.k(i2, "negative size: "));
+        return null;
     }
 }

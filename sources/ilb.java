@@ -1,52 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class ilb {
-    public jac b;
-    public oa4 c;
-    public ez7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final cz7 a = new cz7();
-    public dq4 j = new dq4((byte) 28);
+    public static final String[] a;
+    public static final byte[] b;
 
-    public void a(long j) {
-        this.g = j;
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+        }
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
     }
 
-    public long b(z58 z58Var) {
-        byte[] bArr = z58Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
-        }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            z58Var.O(4);
-            z58Var.I();
-        }
-        int b = xue.b(i, z58Var);
-        z58Var.N(0);
-        return b;
-    }
-
-    public abstract boolean c(z58 z58Var, long j, dq4 dq4Var);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new dq4((byte) 28);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
-        }
-        this.e = -1L;
-        this.g = 0L;
+    public static final char a(int i) {
+        int i2 = i & 15;
+        return (char) (i2 < 10 ? i2 + 48 : i2 + 87);
     }
 }

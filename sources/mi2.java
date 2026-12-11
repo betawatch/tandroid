@@ -9,16 +9,16 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public class mi2 extends View {
     public final CheckBoxBase a;
     public Drawable b;
     public int c;
 
-    public mi2(int i, iwb iwbVar, Context context) {
+    public mi2(int i, ewb ewbVar, Context context) {
         super(context);
-        this.a = new CheckBoxBase(i, iwbVar, this);
+        this.a = new CheckBoxBase(i, ewbVar, this);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -62,13 +62,13 @@ public class mi2 extends View {
         int measuredWidth = getMeasuredWidth() >> 1;
         int measuredHeight = getMeasuredHeight() >> 1;
         Drawable drawable = this.b;
-        drawable.setBounds(nq1.A(2, measuredWidth, drawable), nq1.z(2, measuredHeight, this.b), nq1.x(2, measuredWidth, this.b), nq1.k(2, measuredHeight, this.b));
+        drawable.setBounds(kq1.A(2, measuredWidth, drawable), kq1.z(2, measuredHeight, this.b), kq1.x(2, measuredWidth, this.b), kq1.k(2, measuredHeight, this.b));
         this.b.draw(canvas);
         Paint paint = new Paint();
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.2f));
-        paint.setColor(nwb.x0(null, nwb.U6, false));
-        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - bm.M(1.5f), paint);
+        paint.setStrokeWidth(am.M(1.2f));
+        paint.setColor(jwb.x0(null, jwb.U6, false));
+        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - am.M(1.5f), paint);
     }
 
     @Override // android.view.View
@@ -85,12 +85,12 @@ public class mi2 extends View {
         this.a.e(0, 0, i3 - i, i4 - i2);
     }
 
-    public void setCirclePaintProvider(py4 py4Var) {
+    public void setCirclePaintProvider(ny4 ny4Var) {
         CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.G == py4Var) {
+        if (checkBoxBase.G == ny4Var) {
             return;
         }
-        checkBoxBase.G = py4Var;
+        checkBoxBase.G = ny4Var;
         checkBoxBase.b();
     }
 
@@ -134,7 +134,7 @@ public class mi2 extends View {
             }
             Drawable mutate = getContext().getDrawable(i).mutate();
             this.b = mutate;
-            lxb.x(this, mutate, nwb.U6, null, PorterDuff.Mode.MULTIPLY);
+            hxb.x(this, mutate, jwb.U6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 

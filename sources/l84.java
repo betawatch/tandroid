@@ -1,13 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class l84 {
-    public final byte[] a;
-    public final String b;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-    public l84(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public interface l84 {
+    Map c(byte[] bArr);
+
+    k84 e();
+
+    wu4 f(byte[] bArr);
+
+    byte[] g();
+
+    void i(byte[] bArr, byte[] bArr2);
+
+    void k(byte[] bArr);
+
+    void l(xhd xhdVar);
+
+    byte[] n(byte[] bArr, byte[] bArr2);
+
+    void p(byte[] bArr);
+
+    j84 q(byte[] bArr, List list, int i, HashMap hashMap);
+
+    void release();
+
+    int t();
+
+    void u(byte[] bArr, zn8 zn8Var);
+
+    boolean x(String str, byte[] bArr);
 }

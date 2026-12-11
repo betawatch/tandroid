@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class p11 implements v01 {
     public final HandlerThread a;
@@ -35,7 +35,7 @@ public final class p11 implements v01 {
     @Override // v01
     public final void a(String str) {
         if (o21.a) {
-            mf4.b("[BroadcastListener] ".concat(str));
+            lf4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -98,16 +98,16 @@ public final class p11 implements v01 {
     }
 
     @Override // v01
-    public final qh i(z01 z01Var, y01 y01Var) {
+    public final ph i(z01 z01Var, y01 y01Var) {
         return this.c.a(z01Var, new o(z01Var, y01Var, (byte) 28));
     }
 
     @Override // v01
     public final u01 j(Runnable runnable, long j) {
         byte b = 27;
-        f40 f40Var = new f40(this, runnable, b);
-        this.b.postDelayed(f40Var, Math.max(0L, j));
-        return new o(this, f40Var, b);
+        d40 d40Var = new d40(this, runnable, b);
+        this.b.postDelayed(d40Var, Math.max(0L, j));
+        return new o(this, d40Var, b);
     }
 
     public final void k() {
@@ -125,7 +125,7 @@ public final class p11 implements v01 {
             n11Var.e((String) obj);
         }
         n11Var.e.clear();
-        this.b.post(new ct0(this, (byte) 12));
+        this.b.post(new ct0(this, (byte) 11));
     }
 
     @Override // v01

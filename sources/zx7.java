@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public interface zx7 {
-    void i(by7 by7Var, int i);
+public final class zx7 extends s2e {
+    public final /* synthetic */ l61 a;
+
+    public zx7(l61 l61Var) {
+        this.a = l61Var;
+    }
+
+    @Override // s2e, qy0
+    public final boolean b() {
+        return !this.a.R;
+    }
 }

@@ -1,31 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uo8 implements dv4 {
-    public final /* synthetic */ byte a = 1;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class uo8 extends qo8 {
+    public final vt6 b;
+    public final hfa c;
 
-    public /* synthetic */ uo8() {
-    }
-
-    @Override // dv4
-    public final Object invoke() {
-        oga[] ogaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
-                }
-                return (arrayList == null || (ogaVarArr = (oga[]) arrayList.toArray(new oga[0])) == null) ? aqd.a : ogaVarArr;
-            default:
-                olb olbVar = olb.a;
-                return new nc6(iw8.a);
+    public uo8(hfa hfaVar) {
+        vs5 vs5Var;
+        this.c = hfaVar;
+        vt6 vt6Var = hfaVar.y;
+        this.b = vt6Var;
+        this.a.q0(am.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(0, 0, true);
+        String str = vt6Var.g;
+        int i = vt6Var.C;
+        if (str != null) {
+            vs5Var = vs5.g(str);
+        } else {
+            String str2 = vt6Var.c;
+            if (str2 != null) {
+                vs5Var = vs5.g(str2);
+            } else if (vt6Var.I == null) {
+                imageReceiver.f();
+                vs5Var = null;
+            } else if (!vt6Var.b || vt6Var.d()) {
+                StringBuilder m = gp9.m(i, "thumb://", ":");
+                m.append(vt6Var.I);
+                vs5Var = vs5.g(m.toString());
+                imageReceiver.o0(vt6Var.J, vt6Var.K, true);
+            } else {
+                StringBuilder m2 = gp9.m(i, "vthumb://", ":");
+                m2.append(vt6Var.I);
+                vs5Var = vs5.g(m2.toString());
+            }
         }
-    }
-
-    public /* synthetic */ uo8(vo8 vo8Var) {
+        vs5 vs5Var2 = vs5Var;
+        if (vs5Var2 != null) {
+            imageReceiver.d0(vs5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
+        }
     }
 }

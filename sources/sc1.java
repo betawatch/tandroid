@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sc1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,9 +40,9 @@ public final /* synthetic */ class sc1 implements Runnable {
                         valueAnimator.cancel();
                         ad1Var.q0 = null;
                     }
-                    glc glcVar = ad1Var.k0;
-                    if (glcVar != null) {
-                        glcVar.a(Boolean.valueOf(z));
+                    xkc xkcVar = ad1Var.k0;
+                    if (xkcVar != null) {
+                        xkcVar.a(Boolean.valueOf(z));
                     }
                     ad1Var.d(z);
                     if (z) {
@@ -56,21 +56,21 @@ public final /* synthetic */ class sc1 implements Runnable {
                     }
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(ad1Var.o0, z ? 1.0f : 0.0f);
                     ad1Var.q0 = ofFloat;
-                    ofFloat.addUpdateListener(new g0(ad1Var, (byte) 27));
+                    ofFloat.addUpdateListener(new g0(ad1Var, (byte) 26));
                     if (!z) {
                         uc1Var.getEditText().setAllowDrawCursor(false);
                     }
                     ad1Var.q0.addListener(new a8((byte) 11, (Object) ad1Var, z));
                     ValueAnimator valueAnimator2 = ad1Var.q0;
                     if (z) {
-                        valueAnimator2.setInterpolator(kb.w);
+                        valueAnimator2.setInterpolator(jb.w);
                         ad1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new fb4((byte) 1));
+                        valueAnimator2.setInterpolator(new eb4((byte) 1));
                         ad1Var.q0.setDuration(420L);
                     }
                     ad1Var.q0.start();
-                    jw3 editText = uc1Var.getEditText();
+                    hw3 editText = uc1Var.getEditText();
                     if (editText != null && editText.getLayout() != null) {
                         ObjectAnimator objectAnimator = ad1Var.g0;
                         if (objectAnimator != null) {
@@ -82,14 +82,14 @@ public final /* synthetic */ class sc1 implements Runnable {
                         ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, z ? editText.getLayout().getLineTop(editText.getLineCount()) - ((editText.getHeight() - editText.getPaddingTop()) - editText.getPaddingBottom()) : 0);
                         ad1Var.g0 = ofInt;
                         ofInt.setDuration(360L);
-                        ad1Var.g0.setInterpolator(t63.h);
+                        ad1Var.g0.setInterpolator(r63.h);
                         ad1Var.g0.start();
                     }
                     uc1Var.setSuggestionsEnabled(z);
                     if (!z) {
                         uc1Var.getEditText().j(false, true);
                         break;
-                    } else if (bna.o() >= 1 && !be6.f()) {
+                    } else if (uma.o() >= 1 && !ae6.f()) {
                         Bitmap bitmap = ad1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

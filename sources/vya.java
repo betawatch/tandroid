@@ -1,32 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class vya {
-    public static final /* synthetic */ int a = 0;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    static {
-        Object cm9Var;
-        Object cm9Var2;
-        Exception exc = new Exception();
-        String simpleName = xcd.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class vya implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ r18 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ TextView f;
+
+    public vya(int i, EditTextBoldCursor editTextBoldCursor, r18 r18Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = r18Var;
+        this.e = iArr;
+        this.f = textView;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        double d;
+        if (this.a) {
+            return;
+        }
         try {
-            cm9Var = yg0.class.getCanonicalName();
-        } catch (Throwable th) {
-            cm9Var = new cm9(th);
+            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
+            try {
+                if (d > li7.s1(this.b).n4.X2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = li7.s1(this.b).n4.X2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+                    r18 r18Var = this.d;
+                    int[] iArr = this.e;
+                    int i = -iArr[0];
+                    iArr[0] = i;
+                    am.D3(i, r18Var, null);
+                } else if (d > 0.0d && d < li7.s1(this.b).n4.W2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = li7.s1(this.b).n4.W2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    r18 r18Var2 = this.d;
+                    int[] iArr2 = this.e;
+                    int i2 = -iArr2[0];
+                    iArr2[0] = i2;
+                    am.D3(i2, r18Var2, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
+                this.a = false;
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.f;
+                if (d != 0.0d) {
+                }
+            }
+        } catch (Exception unused2) {
+            d = 0.0d;
         }
-        if (dm9.a(cm9Var) != null) {
-            cm9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        this.a = false;
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.f;
+        if (d != 0.0d) {
+            textView2.animate().alpha(0.0f).start();
+            this.f.setText("");
+            return;
         }
-        try {
-            cm9Var2 = vya.class.getCanonicalName();
-        } catch (Throwable th2) {
-            cm9Var2 = new cm9(th2);
-        }
-        if (dm9.a(cm9Var2) != null) {
-            cm9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
+        textView2.animate().alpha(1.0f).start();
+        TextView textView3 = this.f;
+        StringBuilder sb = new StringBuilder("≈");
+        mj0.h();
+        sb.append(mj0.f("USD", 2, (long) (d * li7.s1(this.b).n4.k.i * 100.0d), false));
+        textView3.setText(sb.toString());
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

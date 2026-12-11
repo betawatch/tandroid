@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum d3c extends g5c {
+public enum d3c extends a5c {
     public d3c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (!ul1Var.m('-')) {
-            q2cVar.c = g5c.f;
-        } else {
-            q2cVar.f('-');
-            q2cVar.a(g5c.N);
-        }
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a5c.b(k2cVar, rl1Var, a5c.L);
     }
 }

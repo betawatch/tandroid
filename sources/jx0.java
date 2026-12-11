@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class jx0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class jx0 implements View.OnClickListener {
         fy0 fy0Var = this.b;
         switch (b) {
             case 0:
-                vw0 webView = fy0Var.E.getWebView();
+                uw0 webView = fy0Var.E.getWebView();
                 if (webView != null) {
                     webView.reload();
                     break;

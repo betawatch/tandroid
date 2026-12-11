@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class ar0 {
     public final long a;
-    public final long b;
-    public final int c;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public Runnable f;
+    public TLRPC.TL_textWithEntities g;
+    public ca7 h;
 
-    public ar0(long j, int i, long j2) {
+    public ar0(long j, int i) {
         this.a = j;
-        this.b = j2;
-        this.c = i;
+        this.b = i;
     }
 }

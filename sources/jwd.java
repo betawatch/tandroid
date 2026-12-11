@@ -1,127 +1,52 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class jwd extends gdd implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient tvd n;
+public abstract class jwd implements Cloneable {
+    public final lwd a;
+    public lwd b;
+    public boolean c = false;
 
-    public static jwd y(int i, Object... objArr) {
-        if (i == 0) {
-            return rzd.G;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new v0e(obj);
-        }
-        int z = z(i);
-        Object[] objArr2 = new Object[z];
-        int i2 = z - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                c9d.i(op9.k(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-            while (true) {
-                int i6 = rotateLeft & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    rotateLeft++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new v0e(obj4);
-        }
-        if (z(i4) < z / 2) {
-            return y(i4, objArr);
-        }
-        if (i4 <= 0) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new rzd(i3, i2, i4, objArr, objArr2);
+    public jwd(lwd lwdVar) {
+        this.a = lwdVar;
+        this.b = (lwd) lwdVar.a(4);
     }
 
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        jh6.j("collection too large");
-        return 0;
+    public final void a(lwd lwdVar) {
+        b();
+        lwd lwdVar2 = this.b;
+        i7e i7eVar = i7e.c;
+        i7eVar.getClass();
+        i7eVar.a(lwdVar2.getClass()).d(lwdVar2, lwdVar);
     }
 
-    public tvd A() {
-        tvd tvdVar = this.n;
-        if (tvdVar != null) {
-            return tvdVar;
-        }
-        tvd B = B();
-        this.n = B;
-        return B;
-    }
-
-    public tvd B() {
-        Object[] array = toArray(gdd.f);
-        ztd ztdVar = tvd.n;
-        return tvd.A(array.length, array);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof jwd) && (this instanceof rzd) && (((jwd) obj) instanceof rzd) && ((rzd) this).w != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (size() == set.size()) {
-                return containsAll(set);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+    public final void b() {
+        if (this.c) {
+            lwd lwdVar = (lwd) this.b.a(4);
+            lwd lwdVar2 = this.b;
+            i7e i7eVar = i7e.c;
+            i7eVar.getClass();
+            i7eVar.a(lwdVar.getClass()).d(lwdVar, lwdVar2);
+            this.b = lwdVar;
+            this.c = false;
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return hff.a(this);
+    public final lwd c() {
+        boolean z = this.c;
+        lwd lwdVar = this.b;
+        if (z) {
+            return lwdVar;
+        }
+        i7e i7eVar = i7e.c;
+        i7eVar.getClass();
+        i7eVar.a(lwdVar.getClass()).b(lwdVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        jwd jwdVar = (jwd) this.a.a(5);
+        jwdVar.a(c());
+        return jwdVar;
     }
 }

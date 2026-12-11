@@ -1,46 +1,23 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fv7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final wh9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+public final class fv7 extends nv7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fv7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, wh9[] wh9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
+    @Override // nv7
+    public final void b(z41 z41Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) z41Var.c;
+        if (i >= 34) {
+            uu7.d(builder, uu7.b(vu7.a(uu7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            uu7.d(builder, uu7.b(uu7.a(), this.e, this.f));
         }
-        this.h = qv7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = wh9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
-    }
-
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
-        }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
     }
 }

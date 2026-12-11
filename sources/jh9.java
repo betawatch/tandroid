@@ -1,22 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jh9 {
-    public vh9 a;
-    public vh9 b;
-    public td6 c;
-    public ib4[] d;
-    public boolean e;
-    public short f;
+public final class jh9 extends lu5 {
+    public static final jh9 n;
+    public final transient cy7 e;
+    public final transient int f;
+    public transient ku5 h;
 
-    public final dq4 a() {
-        boolean z = false;
-        o5f.a("Must set register function", this.a != null);
-        o5f.a("Must set unregister function", this.b != null);
-        o5f.a("Must set holder", this.c != null);
-        rd6 rd6Var = this.c.b;
-        o5f.i(rd6Var, "Key must not be null");
-        return new dq4(new dgd(this, this.c, this.d, this.e, this.f), new yxa(this, rd6Var, z, (byte) 10), (byte) 20);
+    static {
+        cy7 cy7Var = new cy7();
+        cy7Var.d(3);
+        n = new jh9(cy7Var);
+    }
+
+    public jh9(cy7 cy7Var) {
+        this.e = cy7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = cy7Var.c;
+            if (i >= i2) {
+                this.f = aze.d(j);
+                return;
+            } else {
+                g5f.j(i, i2);
+                j += cy7Var.b[i];
+                i++;
+            }
+        }
+    }
+
+    @Override // vt5
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.f;
     }
 }

@@ -1,53 +1,20 @@
 // default package
 
-import java.util.Iterator;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class tl1 implements Iterable {
-    public final char a;
-    public final char b;
+public abstract class tl1 {
+    public static final Charset a;
 
     static {
-        new tl1((char) 1, (char) 0);
-    }
-
-    public tl1(char c, char c2) {
-        this.a = c;
-        this.b = (char) e6f.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tl1)) {
-            return false;
-        }
-        char c = this.a;
-        char c2 = this.b;
-        if (hx5.b(c, c2) > 0) {
-            tl1 tl1Var = (tl1) obj;
-            if (hx5.b(tl1Var.a, tl1Var.b) > 0) {
-                return true;
-            }
-        }
-        tl1 tl1Var2 = (tl1) obj;
-        return c == tl1Var2.a && c2 == tl1Var2.b;
-    }
-
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (hx5.b(c, c2) > 0) {
-            return -1;
-        }
-        return (c * 31) + c2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new sl1(this.a, this.b);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class wo5 {
-    public int a;
-    public int b;
-    public byte c;
-    public boolean d;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    public final String toString() {
-        return String.format("%s[version=%s, totalTagSize=%d]", wo5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class wo5 implements yo5, IInterface {
+    public final IBinder a;
+
+    public wo5(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

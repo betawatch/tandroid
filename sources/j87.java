@@ -1,18 +1,7 @@
 // default package
 
-import android.widget.PopupWindow;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class j87 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ l87 a;
-
-    public j87(l87 l87Var) {
-        this.a = l87Var;
-    }
-
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
-    }
+public interface j87 {
+    void b(m77 m77Var);
 }

@@ -1,10 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class cy6 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class cy6 extends by6 {
+    public static final cy6 r = new cy6(new ay6());
 }

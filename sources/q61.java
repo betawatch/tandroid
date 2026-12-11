@@ -2,7 +2,7 @@
 
 import java.io.OutputStream;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class q61 extends OutputStream {
     public final String toString() {
@@ -12,7 +12,7 @@ public final class q61 extends OutputStream {
     @Override // java.io.OutputStream
     public final void write(byte[] bArr, int i, int i2) {
         bArr.getClass();
-        p5f.n(i, i2 + i, bArr.length);
+        g5f.n(i, i2 + i, bArr.length);
     }
 
     @Override // java.io.OutputStream

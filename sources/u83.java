@@ -2,160 +2,52 @@
 
 import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.net.Uri;
 import android.text.TextUtils;
-import android.view.View;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.widget.TextView;
 import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u83 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public final class u83 extends sr6 {
+    public final /* synthetic */ int e;
+    public final /* synthetic */ rtb f;
+    public final /* synthetic */ ftb[] h;
+    public final /* synthetic */ AnimatorSet[] n;
+    public final /* synthetic */ DataAutoDownloadActivity r;
 
-    public /* synthetic */ u83(l61 l61Var, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, boolean[] zArr, vy0 vy0Var, l61 l61Var2, zw0 zw0Var, int i) {
-        this.c = l61Var;
-        this.d = tL_messages_requestUrlAuth;
-        this.e = zArr;
-        this.f = vy0Var;
-        this.h = l61Var2;
-        this.n = zw0Var;
-        this.b = i;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        JSONObject jSONObject = null;
-        int i = this.b;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                ((DataAutoDownloadActivity) obj6).o0((htb) obj5, (htb[]) obj4, this.b, (tr6[]) obj3, (ktb[]) obj2, (AnimatorSet[]) obj, view);
-                break;
-            case 1:
-                TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                vy0 vy0Var = (vy0) obj3;
-                l61 l61Var = (l61) obj2;
-                zw0 zw0Var = (zw0) obj;
-                if (!((l61) obj6).R) {
-                    if (tL_messages_requestUrlAuth != null && !TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
-                        if (!l61Var.R) {
-                            l61Var.setLoading(true);
-                            if (zw0Var != null) {
-                                boolean z = zw0.R0;
-                                try {
-                                    jSONObject = new JSONObject();
-                                } catch (Exception unused) {
-                                }
-                                zw0Var.v("oauth_result_failed", jSONObject);
-                            }
-                            TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
-                            tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
-                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new tc((byte) 0), new lg7(zArr, vy0Var, (byte) 4));
-                            break;
-                        }
-                    } else {
-                        zArr[0] = true;
-                        vy0Var.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                l61 l61Var2 = (l61) obj6;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
-                vy0[] vy0VarArr = (vy0[]) obj4;
-                iwb iwbVar = (iwb) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                Activity activity = (Activity) obj;
-                if (!l61Var2.R) {
-                    l61Var2.setLoading(true);
-                    if (starsSubscription.chat_invite_hash == null) {
-                        if (starsSubscription.invoice_slug != null) {
-                            zArr2[0] = true;
-                            v11.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new z6b(l61Var2), null, false, true, false, false);
-                            break;
-                        }
-                    } else {
-                        TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
-                        tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
-                        int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new nv0(l61Var2, vy0VarArr, iwbVar, i2, tL_messages_checkChatInvite));
-                        break;
-                    }
-                }
-                break;
-            default:
-                boolean[] zArr3 = (boolean[]) obj6;
-                lr7[] lr7VarArr = (lr7[]) obj5;
-                iwb iwbVar2 = (iwb) obj4;
-                dya dyaVar = (dya) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                String str = (String) obj;
-                if (!zArr3[0]) {
-                    zArr3[0] = true;
-                    wv0 wv0Var = new wv0(zArr3, lr7VarArr, iwbVar2, dyaVar, (byte) 17);
-                    if (!wallettransaction.comment_encrypted_preparing) {
-                        c D = c.D(i);
-                        String str2 = wallettransaction.comment;
-                        c.S("decrypting transaction comment");
-                        D.F(true, false, false, new p(D, wv0Var, str, str2));
-                        break;
-                    } else {
-                        wv0Var.a(wallettransaction.comment, null);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ u83(l61 l61Var, TL_stars.StarsSubscription starsSubscription, int i, vy0[] vy0VarArr, iwb iwbVar, boolean[] zArr, Activity activity) {
-        this.c = l61Var;
-        this.d = starsSubscription;
-        this.b = i;
-        this.e = vy0VarArr;
-        this.f = iwbVar;
-        this.h = zArr;
-        this.n = activity;
-    }
-
-    public /* synthetic */ u83(DataAutoDownloadActivity dataAutoDownloadActivity, htb htbVar, htb[] htbVarArr, int i, tr6[] tr6VarArr, ktb[] ktbVarArr, AnimatorSet[] animatorSetArr) {
-        this.c = dataAutoDownloadActivity;
-        this.d = htbVar;
-        this.e = htbVarArr;
-        this.b = i;
-        this.f = tr6VarArr;
-        this.h = ktbVarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u83(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, rtb rtbVar, ftb[] ftbVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = rtbVar;
+        this.h = ftbVarArr;
         this.n = animatorSetArr;
-    }
-
-    public /* synthetic */ u83(boolean[] zArr, lr7[] lr7VarArr, iwb iwbVar, dya dyaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
-        this.c = zArr;
-        this.d = lr7VarArr;
-        this.e = iwbVar;
-        this.f = dyaVar;
-        this.h = wallettransaction;
-        this.b = i;
-        this.n = str;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        hxb.X(textView, jwb.j5, null);
+        zr8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((jh6.a0 ? 5 : 3) | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        addView(textView, b1f.d(-1, -1.0f, (jh6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        hxb.X(textView2, jwb.n5, null);
+        zr8.w(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity((jh6.a0 ? 3 : 5) | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, b1f.d(-2, -1.0f, (jh6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        k01 k01Var = new k01(activity);
+        this.c = k01Var;
+        k01Var.setReportChanges(true);
+        k01Var.setDelegate(new dd3(this, (byte) 21));
+        k01Var.setImportantForAccessibility(2);
+        addView(k01Var, b1f.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(k01Var.getSeekBarAccessibilityDelegate());
     }
 }

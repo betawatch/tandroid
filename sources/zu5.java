@@ -1,62 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zu5 implements b7a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final yu5 d;
+public final class zu5 extends bu5 {
+    public final /* synthetic */ ku5 c;
 
-    public zu5(long j, long j2, long j3) {
-        this.d = new yu5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = o3f.a(j3 - j2, j);
+    public zu5(ku5 ku5Var) {
+        this.c = ku5Var;
     }
 
-    @Override // b7a
-    public final long a() {
-        return this.b;
-    }
-
-    @Override // b7a
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // w6a
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override // w6a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // b7a
-    public final long e(long j) {
-        yu5 yu5Var = this.d;
-        qd qdVar = yu5Var.b;
-        if (qdVar.b == 0) {
-            return -9223372036854775807L;
+    @Override // java.util.List
+    public final Object get(int i) {
+        ku5 ku5Var = this.c;
+        switch (ku5Var.d) {
+            case 0:
+                cy7 cy7Var = ((jh9) ku5Var.e).e;
+                g5f.j(i, cy7Var.c);
+                return new by7(cy7Var, i);
+            default:
+                cy7 cy7Var2 = ((jh9) ku5Var.e).e;
+                g5f.j(i, cy7Var2.c);
+                return cy7Var2.a[i];
         }
-        return qdVar.i0(wkc.c(yu5Var.a, j));
     }
 
-    @Override // w6a
-    public final v6a f(long j) {
-        return this.d.f(j);
+    @Override // vt5
+    public final boolean m() {
+        return this.c.m();
     }
 
-    @Override // b7a
-    public final int g() {
-        return this.c;
-    }
-
-    @Override // w6a
-    public final long h() {
-        return this.d.c;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

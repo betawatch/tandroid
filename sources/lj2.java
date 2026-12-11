@@ -26,14 +26,14 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class lj2 extends pq7 {
+public final class lj2 extends cq7 {
     public static final nj2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
-    public final t32 f;
-    public final kjf g;
+    public final p32 f;
+    public final cjf g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -55,8 +55,8 @@ public final class lj2 extends pq7 {
         this.i = null;
         this.j = false;
         this.k = new AtomicInteger();
-        this.f = new t32((byte) 13);
-        this.g = new kjf((byte) 19);
+        this.f = new p32((byte) 13);
+        this.g = new cjf((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -76,22 +76,22 @@ public final class lj2 extends pq7 {
                     }
                 }
             } catch (SocketException e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
         }
-        return (String.valueOf(ipAddress & dv7.d4) + '.' + ((ipAddress >> 8) & dv7.d4) + '.' + ((ipAddress >> 16) & dv7.d4) + '.' + ((ipAddress >> 24) & dv7.d4)).concat(":61578");
+        return (String.valueOf(ipAddress & ru7.d4) + '.' + ((ipAddress >> 8) & ru7.d4) + '.' + ((ipAddress >> 16) & ru7.d4) + '.' + ((ipAddress >> 24) & ru7.d4)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return bh4.y("http://", str, str2);
+        return ah4.y("http://", str, str2);
     }
 
-    @Override // pq7
-    public final nq7 d(lq7 lq7Var) {
+    @Override // cq7
+    public final aq7 d(yp7 yp7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder m2 = op9.m(incrementAndGet, "Request ", " ");
-        switch (lq7Var.g) {
+        StringBuilder m2 = gp9.m(incrementAndGet, "Request ", " ");
+        switch (yp7Var.g) {
             case 1:
                 str = "GET";
                 break;
@@ -146,26 +146,26 @@ public final class lj2 extends pq7 {
         }
         m2.append(str);
         m2.append(" ");
-        m2.append(lq7Var.f);
+        m2.append(yp7Var.f);
         m2.append(" ");
-        m2.append((String) lq7Var.i.get("range"));
+        m2.append((String) yp7Var.i.get("range"));
         Log.d("CAST_SERVER", m2.toString());
         try {
-            nq7 j = j(lq7Var);
-            p02 p02Var = j.e;
-            p02Var.put("Access-Control-Allow-Origin", "*");
-            p02Var.put("Access-Control-Max-Age", "3628800");
-            p02Var.put("Access-Control-Allow-Methods", "*");
-            p02Var.put("Access-Control-Allow-Headers", "*");
+            aq7 j = j(yp7Var);
+            m02 m02Var = j.e;
+            m02Var.put("Access-Control-Allow-Origin", "*");
+            m02Var.put("Access-Control-Max-Age", "3628800");
+            m02Var.put("Access-Control-Allow-Methods", "*");
+            m02Var.put("Access-Control-Allow-Headers", "*");
             return j;
         } catch (Throwable unused) {
             Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            nq7 b = pq7.b(29, "text/plain", "Error reading file");
-            p02 p02Var2 = b.e;
-            p02Var2.put("Access-Control-Allow-Origin", "*");
-            p02Var2.put("Access-Control-Max-Age", "3628800");
-            p02Var2.put("Access-Control-Allow-Methods", "*");
-            p02Var2.put("Access-Control-Allow-Headers", "*");
+            aq7 b = cq7.b(29, "text/plain", "Error reading file");
+            m02 m02Var2 = b.e;
+            m02Var2.put("Access-Control-Allow-Origin", "*");
+            m02Var2.put("Access-Control-Max-Age", "3628800");
+            m02Var2.put("Access-Control-Allow-Methods", "*");
+            m02Var2.put("Access-Control-Allow-Headers", "*");
             return b;
         }
     }
@@ -182,29 +182,29 @@ public final class lj2 extends pq7 {
                 this.j = true;
                 return;
             } catch (IOException e) {
-                bqb.f(e);
+                xpb.f(e);
                 return;
             }
         }
         if (z) {
             try {
-                pq7.c(this.a);
+                cq7.c(this.a);
                 ArrayList arrayList = new ArrayList((List) this.c.c);
                 int size = arrayList.size();
                 int i = 0;
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    hq7 hq7Var = (hq7) obj;
-                    pq7.c(hq7Var.a);
-                    pq7.c(hq7Var.b);
+                    up7 up7Var = (up7) obj;
+                    cq7.c(up7Var.a);
+                    cq7.c(up7Var.b);
                 }
                 Thread thread = this.b;
                 if (thread != null) {
                     thread.join();
                 }
             } catch (Exception e2) {
-                pq7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
+                cq7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
             }
             this.j = false;
         }
@@ -217,21 +217,21 @@ public final class lj2 extends pq7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final nq7 j(lq7 lq7Var) {
+    public final aq7 j(yp7 yp7Var) {
         String str;
         a01 a01Var;
         long j;
         long j2;
-        nq7 b;
+        aq7 b;
         long parseLong;
         long j3;
         long j4;
-        String str2 = (String) lq7Var.i.get("host");
-        StringBuilder l2 = k10.l("http://", str2);
-        l2.append(lq7Var.f);
+        String str2 = (String) yp7Var.i.get("host");
+        StringBuilder l2 = j10.l("http://", str2);
+        l2.append(yp7Var.f);
         String path = Uri.parse(l2.toString()).getPath();
-        if (js8.c(6, lq7Var.g)) {
-            return pq7.b(2, "text/plain", "");
+        if (zr8.c(6, yp7Var.g)) {
+            return cq7.b(2, "text/plain", "");
         }
         boolean equals = TextUtils.equals(path, "/");
         HashMap hashMap = this.h;
@@ -251,12 +251,12 @@ public final class lj2 extends pq7 {
                         sb.append('\n');
                     }
                     sb.append(i(str2, (String) entry.getKey()));
-                    fz6 fz6Var = ((nj2) entry.getValue()).b;
-                    if (fz6Var != null) {
-                        Bundle bundle = fz6Var.b;
-                        fz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
+                    ty6 ty6Var = ((nj2) entry.getValue()).b;
+                    if (ty6Var != null) {
+                        Bundle bundle = ty6Var.b;
+                        ty6.c(1, "com.google.android.gms.cast.metadata.TITLE");
                         String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
-                        fz6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                        ty6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
                         String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
                         if (string != null) {
                             sb.append(' ');
@@ -271,7 +271,7 @@ public final class lj2 extends pq7 {
                 }
                 i++;
             }
-            return pq7.b(2, "text/plain", sb.toString());
+            return cq7.b(2, "text/plain", sb.toString());
         }
         nj2 nj2Var = (nj2) hashMap2.get(path);
         if (nj2Var == null) {
@@ -280,23 +280,23 @@ public final class lj2 extends pq7 {
         if (nj2Var == null) {
             Pair pair = this.i;
             File file = (pair == null || !((String) pair.first).equalsIgnoreCase(path)) ? null : (File) this.i.second;
-            return file != null ? new nq7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : pq7.b(16, "text/plain", "file not found");
+            return file != null ? new aq7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : cq7.b(16, "text/plain", "file not found");
         }
         Uri uri = nj2Var.c;
-        String str3 = (String) lq7Var.i.get("host");
+        String str3 = (String) yp7Var.i.get("host");
         String str4 = nj2Var.a;
         if (uri.toString().startsWith("data:application/x-mpegurl;base64,")) {
-            return pq7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
+            return cq7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
         }
-        q93 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
+        o93 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
         Map map = Collections.EMPTY_MAP;
         long j5 = 0;
         long j6 = -1;
-        long open = createDataSource.open(new w93(uri, 1, null, map, 0L, -1L, null, 0));
+        long open = createDataSource.open(new u93(uri, 1, null, map, 0L, -1L, null, 0));
         createDataSource.close();
         boolean equals2 = TextUtils.equals(str4, "application/x-mpegURL");
         if (!equals2) {
-            String str5 = (String) lq7Var.i.get("range");
+            String str5 = (String) yp7Var.i.get("range");
             if (!TextUtils.isEmpty(str5)) {
                 String substring = str5.trim().substring(6);
                 if (substring.startsWith("-")) {
@@ -329,23 +329,23 @@ public final class lj2 extends pq7 {
                 if (!equals2) {
                     int i2 = (int) j;
                     byte[] bArr = new byte[i2];
-                    createDataSource.open(new w93(uri, 1, null, map, j5, j6, null, 0));
+                    createDataSource.open(new u93(uri, 1, null, map, j5, j6, null, 0));
                     createDataSource.read(bArr, 0, i2);
                     createDataSource.close();
-                    return pq7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
+                    return cq7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
                 }
                 if (j != 0) {
                     j2 = open;
-                    b = new nq7(a01Var != null ? 6 : 2, nj2Var.a, new kj2(createDataSource, new w93(uri, 1, null, map, j5, j6, null, 0)), j);
+                    b = new aq7(a01Var != null ? 6 : 2, nj2Var.a, new kj2(createDataSource, new u93(uri, 1, null, map, j5, j6, null, 0)), j);
                 } else {
                     j2 = open;
-                    b = pq7.b(5, str4, str);
+                    b = cq7.b(5, str4, str);
                 }
-                nq7 nq7Var = b;
+                aq7 aq7Var = b;
                 if (a01Var != null) {
-                    nq7Var.e.put("Content-Range", "bytes " + a01Var.a + "-" + a01Var.b + "/" + j2);
+                    aq7Var.e.put("Content-Range", "bytes " + a01Var.a + "-" + a01Var.b + "/" + j2);
                 }
-                return nq7Var;
+                return aq7Var;
             }
         }
         str = "";

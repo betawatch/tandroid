@@ -1,33 +1,43 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zib implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class zib implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gkb b;
+    public final /* synthetic */ bjb b;
 
-    public /* synthetic */ zib(gkb gkbVar, byte b) {
+    public /* synthetic */ zib(bjb bjbVar, byte b) {
         this.a = b;
-        this.b = gkbVar;
+        this.b = bjbVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        gkb gkbVar = this.b;
+        bjb bjbVar = this.b;
         switch (b) {
             case 0:
-                gkbVar.Y0.x(3, false);
-                gkbVar.r0 = null;
-                break;
-            default:
-                vjb vjbVar = gkbVar.Y0;
-                if (vjbVar != null) {
-                    vjbVar.x(4, false);
+                bkb bkbVar = bjbVar.a;
+                rd1 rd1Var = bkbVar.D0;
+                if (rd1Var != null) {
+                    rd1Var.g(false);
+                }
+                if (bkbVar.R1 && bkbVar.S1 && bkbVar.C0 != null) {
+                    bkbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(bkbVar.C0.getCameraSessionRecording(), false, false);
                     break;
                 }
+                break;
+            case 1:
+                bjbVar.a.J(1, true);
+                break;
+            case 2:
+                bjbVar.a.J(1, true);
+                break;
+            default:
+                bjbVar.a.J(1, true);
                 break;
         }
     }

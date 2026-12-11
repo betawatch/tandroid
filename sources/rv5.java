@@ -1,31 +1,69 @@
 // default package
 
-import android.os.Build;
+import android.content.ClipDescription;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class rv5 extends InputConnectionWrapper {
-    public final /* synthetic */ tv5 a;
+    public final /* synthetic */ sv5 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv5(InputConnection inputConnection, tv5 tv5Var) {
+    public rv5(InputConnection inputConnection, sv5 sv5Var) {
         super(inputConnection, false);
-        this.a = tv5Var;
+        this.a = sv5Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        wr3 wr3Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            wr3Var = new wr3((Object) new uv5(inputContentInfo), (byte) 11);
+    public final boolean performPrivateCommand(String str, Bundle bundle) {
+        Object[] objArr;
+        ResultReceiver resultReceiver;
+        sv5 sv5Var = this.a;
+        boolean z = false;
+        z = false;
+        z = false;
+        z = false;
+        if (bundle != null) {
+            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = false;
+            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = true;
+            }
+            try {
+                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
+                try {
+                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
+                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
+                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
+                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
+                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
+                    if (uri != null && clipDescription != null) {
+                        z = sv5Var.e(new dd3(uri, clipDescription, uri2), i, bundle2);
+                    }
+                    if (resultReceiver != null) {
+                        resultReceiver.send(z ? 1 : 0, null);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (resultReceiver != null) {
+                        resultReceiver.send(0, null);
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                resultReceiver = null;
+            }
         }
-        if (this.a.e(wr3Var, i, bundle)) {
+        if (z) {
             return true;
         }
-        return super.commitContent(inputContentInfo, i, bundle);
+        return super.performPrivateCommand(str, bundle);
     }
 }

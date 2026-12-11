@@ -1,85 +1,63 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yj8 implements Runnable {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class yj8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w41 b;
+    public final /* synthetic */ zj8 b;
 
-    public /* synthetic */ yj8(w41 w41Var, byte b) {
+    public /* synthetic */ yj8(zj8 zj8Var, byte b) {
         this.a = b;
-        this.b = w41Var;
+        this.b = zj8Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        bo2 bo2Var;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        w41 w41Var = this.b;
+        zj8 zj8Var = this.b;
         switch (b) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) w41Var.c;
-                yk8 yk8Var = photoViewer.F2;
-                if (yk8Var != null) {
-                    doc docVar = photoViewer.G2;
-                    if (yk8Var.e != docVar) {
-                        yk8Var.c = false;
-                        yk8Var.d = false;
-                        if (yk8Var.b) {
-                            yk8Var.a++;
-                            yk8Var.b = false;
-                        }
-                        yk8Var.setImageResource(R.color.transparent);
-                    }
-                    if (docVar != null) {
-                        b94 b94Var = docVar.d;
-                        if (b94Var != null) {
-                            try {
-                                b94Var.y1();
-                                ur4 ur4Var = b94Var.S;
-                                if (ur4Var != null && (bo2Var = ur4Var.L) != null) {
-                                    int i = bo2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = docVar.U() - docVar.S();
-                        if (!yk8Var.c && !yk8Var.d && !yk8Var.b && U < 5250.0f) {
-                            Uri uri = docVar.G;
-                            int i2 = yk8Var.a + 1;
-                            yk8Var.a = i2;
-                            Utilities.e.b(new yb5((Object) yk8Var, (Object) uri, i2, (byte) 26));
-                            yk8Var.b = true;
-                        }
-                    }
-                    yk8Var.e = docVar;
+                PhotoViewer photoViewer = (PhotoViewer) zj8Var.b;
+                photoViewer.R1.getNextView().setText((CharSequence) null);
+                wj8 wj8Var = photoViewer.U1;
+                wj8Var.l0 = false;
+                if (wj8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) wj8Var.o0.getLayoutParams()).topMargin = wj8Var.m0;
+                    wj8Var.m0 = -1;
+                    wj8Var.requestLayout();
                     break;
                 }
                 break;
-            case 1:
-                yk8 yk8Var2 = ((PhotoViewer) w41Var.c).F2;
-                int i3 = yk8.r;
-                yk8Var2.a();
+            default:
+                ((PhotoViewer) zj8Var.b).R1.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                wj8 wj8Var = ((PhotoViewer) this.b.b).U1;
+                Method method = wj8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(wj8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        return;
+                    }
+                }
                 break;
             default:
-                yk8 yk8Var3 = ((PhotoViewer) w41Var.c).F2;
-                int i4 = yk8.r;
-                yk8Var3.a();
+                super.onAnimationStart(animator);
                 break;
         }
     }

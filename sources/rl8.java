@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class rl8 {
-    public final boolean a;
+import android.view.TextureView;
 
-    public rl8(boolean z) {
-        this.a = z;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public interface rl8 {
+    void B(ca7 ca7Var);
+
+    void l(ca7 ca7Var);
+
+    TextureView v();
 }

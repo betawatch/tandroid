@@ -2,28 +2,28 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class p25 extends jl9 {
-    public final /* synthetic */ ViewTreeObserver S;
-    public final /* synthetic */ h25 T;
+public final class p25 extends bl9 {
+    public final /* synthetic */ ViewTreeObserver P;
+    public final /* synthetic */ h25 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p25(long j, String str, long j2, iwb iwbVar, ViewTreeObserver viewTreeObserver, h25 h25Var) {
-        super(j, str, j2, iwbVar);
-        this.S = viewTreeObserver;
-        this.T = h25Var;
+    public p25(long j, String str, long j2, ewb ewbVar, ViewTreeObserver viewTreeObserver, h25 h25Var) {
+        super(j, str, j2, ewbVar);
+        this.P = viewTreeObserver;
+        this.Q = h25Var;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onPause() {
         super.onPause();
-        this.S.removeOnPreDrawListener(this.T);
+        this.P.removeOnPreDrawListener(this.Q);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        this.S.addOnPreDrawListener(this.T);
+        this.P.addOnPreDrawListener(this.Q);
     }
 }

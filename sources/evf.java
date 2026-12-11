@@ -1,158 +1,141 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
+
 /* loaded from: classes.dex */
 public abstract class evf {
-    public static final kpd a;
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    static {
-        if (bvf.e && bvf.d) {
-            int i = irf.a;
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (evf.class) {
+            if (!hashMap.containsKey(str)) {
+                return null;
+            }
+            Object obj2 = hashMap.get(str);
+            if (obj2 != null) {
+                obj = obj2;
+            }
+            return obj;
         }
-        a = new kpd((byte) 4);
     }
 
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
-        }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                pb5.i();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
     
-        return r11 + r0;
+        if (r14 != null) goto L54;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
+    public static String b(ContentResolver contentResolver, String str) {
+        Cursor query;
+        String str2;
+        synchronized (evf.class) {
+            c(contentResolver);
+            Object obj = k;
+            if (f.containsKey(str)) {
+                String str3 = (String) f.get(str);
+                return str3 != null ? str3 : null;
             }
-            bArr[i5] = (byte) charAt;
-            i6++;
-        }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new cvf(i6, length);
+            for (String str4 : m) {
+                if (str.startsWith(str4)) {
+                    if (!l || f.isEmpty()) {
+                        String[] strArr = m;
+                        HashMap hashMap = f;
+                        query = contentResolver.query(b, null, null, strArr, null);
+                        TreeMap treeMap = new TreeMap();
+                        if (query != null) {
+                            while (query.moveToNext()) {
+                                try {
+                                    treeMap.put(query.getString(0), query.getString(1));
+                                } finally {
+                                    query.close();
+                                }
+                            }
                         }
-                        c9d.l(charAt2, i7);
-                        return 0;
-                    }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | dv7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
+                        hashMap.putAll(treeMap);
+                        l = true;
+                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
+                            r3 = str2;
                         }
                     }
-                    throw new cvf(i6 - 1, length);
+                    return r3;
                 }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
             }
-            i6++;
+            query = contentResolver.query(a, null, null, new String[]{str}, null);
+            if (query != null) {
+                try {
+                    if (query.moveToFirst()) {
+                        String string = query.getString(1);
+                        if (string != null && string.equals(null)) {
+                            string = null;
+                        }
+                        d(obj, str, string);
+                        if (string != null) {
+                            r3 = string;
+                        }
+                        return r3;
+                    }
+                } finally {
+                }
+            }
+            d(obj, str, null);
         }
-        return i7;
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new ze1(null, (byte) 1));
+            return;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new cvf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
+        if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
+    }
+
+    public static void d(Object obj, String str, String str2) {
+        synchronized (evf.class) {
+            if (obj == k) {
+                f.put(str, str2);
             }
         }
-        if (i2 >= length) {
-            return i2;
+    }
+
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (evf.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
         }
-        dvf.a(i2 + 4294967296L);
-        return 0;
     }
 }

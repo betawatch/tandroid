@@ -1,28 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zif implements q18 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ib4[] b;
+import sun.misc.Unsafe;
 
-    public /* synthetic */ zif(ib4[] ib4VarArr, byte b) {
-        this.a = b;
-        this.b = ib4VarArr;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class zif {
+    public static lcf a;
+
+    public static synchronized ohf a(vgf vgfVar) {
+        ohf ohfVar;
+        synchronized (zif.class) {
+            lcf lcfVar = a;
+            if (lcfVar == null) {
+                lcfVar = new lcf((byte) 2);
+                a = lcfVar;
+            }
+            ohfVar = (ohf) lcfVar.c(vgfVar);
+        }
+        return ohfVar;
     }
 
-    @Override // q18
-    public final ib4[] a() {
-        byte b = this.a;
-        ib4[] ib4VarArr = this.b;
-        switch (b) {
-            case 0:
-                ib4[] ib4VarArr2 = r18.a;
-                break;
-            default:
-                ib4[] ib4VarArr3 = r18.a;
-                break;
+    public static /* synthetic */ boolean b(Unsafe unsafe, ipf ipfVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(ipfVar, j, obj, obj2)) {
+            if (unsafe.getObject(ipfVar, j) != obj && unsafe.getObject(ipfVar, j) != obj) {
+                return false;
+            }
         }
-        return ib4VarArr;
+        return true;
+    }
+
+    public static synchronized ohf c() {
+        ohf a2;
+        synchronized (zif.class) {
+            a2 = a(new vgf());
+        }
+        return a2;
     }
 }

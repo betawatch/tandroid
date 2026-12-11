@@ -1,109 +1,15 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.MediaController;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class it1 implements bm8, xj1 {
-    public final /* synthetic */ kw1 a;
+public final class it1 extends lcc {
+    public final /* synthetic */ hw1 E;
 
-    public /* synthetic */ it1(kw1 kw1Var) {
-        this.a = kw1Var;
-    }
-
-    @Override // bm8
-    public final void b(pa7 pa7Var) {
-        kw1 kw1Var = this.a;
-        kw1Var.A0.N0(true);
-        kw1Var.A0.G0();
-        if (MediaController.z().H(pa7Var)) {
-            kw1Var.m1.removeView(kw1Var.K8);
-            kw1Var.K8 = null;
-            kw1Var.N8 = null;
-            kw1Var.M8 = null;
-        }
-        for (int i = 0; i < kw1Var.A0.getChildCount(); i++) {
-            if (kw1Var.A0.getChildAt(i) instanceof vd2) {
-                vd2 vd2Var = (vd2) kw1Var.A0.getChildAt(i);
-                if (vd2Var.getMessageObject() != null && vd2Var.getMessageObject().f1() == pa7Var.f1()) {
-                    vd2Var.getPhotoImage().v0(false, true);
-                }
-            }
-        }
-    }
-
-    @Override // bm8
-    public final TextureView j() {
-        return this.a.N8;
-    }
-
-    @Override // bm8
-    public final void l(pa7 pa7Var) {
-        kw1 kw1Var;
-        if (pa7Var == null) {
-            return;
-        }
-        if (MediaController.z().H(pa7Var)) {
-            int i = 0;
-            while (true) {
-                int childCount = this.a.A0.getChildCount();
-                kw1Var = this.a;
-                if (i >= childCount) {
-                    break;
-                }
-                if (kw1Var.A0.getChildAt(i) instanceof vd2) {
-                    vd2 vd2Var = (vd2) this.a.A0.getChildAt(i);
-                    if (vd2Var.getMessageObject() != null && vd2Var.getMessageObject().f1() == pa7Var.f1()) {
-                        fn m = vd2Var.getPhotoImage().m();
-                        if (m.c0) {
-                            m.stop();
-                        }
-                        Bitmap m2 = m.m();
-                        if (m2 != null) {
-                            try {
-                                ht1 ht1Var = this.a.Va;
-                                int width = m2.getWidth();
-                                int height = m2.getHeight();
-                                dm8 dm8Var = ht1Var.d;
-                                Bitmap bitmap = dm8Var == null ? null : dm8Var.b.getBitmap(width, height);
-                                new Canvas(m2).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                                bitmap.recycle();
-                            } catch (Throwable th) {
-                                mf4.g(th, true);
-                            }
-                        }
-                    }
-                }
-                i++;
-            }
-            kw1Var.e6(true);
-            MediaController z = MediaController.z();
-            kw1 kw1Var2 = this.a;
-            z.s0(kw1Var2.N8, kw1Var2.M8, kw1Var2.K8, true);
-        }
-        this.a.A0.invalidate();
-    }
-
-    @Override // xj1
-    public final void u(boolean z) {
-        yb2 yb2Var = this.a.U;
-        yb2Var.e = !z;
-        yb2Var.invalidate();
-    }
-
-    @Override // xj1
-    public final void v(RectF rectF) {
-        rectF.set(this.a.U.r.T.m);
-    }
-
-    @Override // xj1
-    public final View z() {
-        return this.a.U;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public it1(hw1 hw1Var, Activity activity, hw1 hw1Var2, ewb ewbVar) {
+        super(hw1Var2, ewbVar, activity);
+        this.E = hw1Var;
     }
 }

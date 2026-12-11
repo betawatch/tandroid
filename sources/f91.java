@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class f91 extends FrameLayout {
-    public final hf9 a;
+    public final ye9 a;
 
-    public f91(hf9 hf9Var, Context context) {
+    public f91(ye9 ye9Var, Context context) {
         super(context);
-        this.a = hf9Var;
+        this.a = ye9Var;
         setClipChildren(false);
         setClipToPadding(false);
         setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(hf9Var, new FrameLayout.LayoutParams(-1, -1));
+        addView(ye9Var, new FrameLayout.LayoutParams(-1, -1));
     }
 }

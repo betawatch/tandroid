@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class w5e implements sy7 {
-    public static final w5e a = new w5e();
-
-    static {
-        kwb.y(kwb.n(eld.class, new bkd(1)));
-    }
-
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class w5e {
+    public static int a(int i) {
+        if (i == 0) {
+            return 0;
         }
-        throw null;
+        if (i == 90) {
+            return 1;
+        }
+        if (i == 180) {
+            return 2;
+        }
+        if (i == 270) {
+            return 3;
+        }
+        ih6.i(gp9.k(i, "Invalid rotation: "));
+        return 0;
     }
 }

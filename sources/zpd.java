@@ -1,15 +1,17 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class zpd {
-    public static Task a(BasePendingResult basePendingResult, me8 me8Var) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        basePendingResult.b(new chd(basePendingResult, taskCompletionSource, me8Var));
-        return taskCompletionSource.getTask();
+public final class zpd implements ss2, msf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // ss2
+    public final Object d0(ao2 ao2Var) {
+        return new pl2((byte) 0);
     }
 }

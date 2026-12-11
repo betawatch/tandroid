@@ -1,25 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ux9 implements o11, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ cy9 a;
-    public final /* synthetic */ NativeInstance b;
+public final class ux9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
 
-    public /* synthetic */ ux9(cy9 cy9Var, NativeInstance nativeInstance) {
-        this.a = cy9Var;
-        this.b = nativeInstance;
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        bm.f3(new mb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
-    }
-
-    @Override // o11
-    public final void onRejoinRequested() {
-        bm.f3(new hj9(this.a, this.b, (byte) 29));
+    public final void a(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        this.h = true;
+        if (this.g) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.a = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.b = i;
+                return;
+            }
+            return;
+        }
+        if (i != Integer.MIN_VALUE) {
+            this.a = i;
+        }
+        if (i2 != Integer.MIN_VALUE) {
+            this.b = i2;
+        }
     }
 }

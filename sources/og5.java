@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class og5 extends ViewGroup {
     public static final /* synthetic */ int W = 0;
@@ -38,8 +38,8 @@ public final class og5 extends ViewGroup {
     public final ya1 U;
     public final /* synthetic */ pg5 V;
     public final String a;
-    public ve2 b;
-    public final yuc c;
+    public ue2 b;
+    public final puc c;
     public final wa1 d;
     public final TextView e;
     public final Paint f;
@@ -52,7 +52,7 @@ public final class og5 extends ViewGroup {
     public long y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og5(pg5 pg5Var, Context context, String str, ve2 ve2Var) {
+    public og5(pg5 pg5Var, Context context, String str, ue2 ue2Var) {
         super(context);
         Context context2;
         this.V = pg5Var;
@@ -68,25 +68,25 @@ public final class og5 extends ViewGroup {
         this.P = new float[4];
         this.U = new ya1(this, (byte) 1);
         this.a = str;
-        this.b = ve2Var;
+        this.b = ue2Var;
         setBackgroundColor(-14999773);
-        setOutlineProvider(new sj((byte) 4));
+        setOutlineProvider(new rj((byte) 4));
         setClipToOutline(true);
-        if (ve2Var != null) {
+        if (ue2Var != null) {
             context2 = context;
-            yuc yucVar = new yuc(context2, false, false, false, false);
-            this.c = yucVar;
+            puc pucVar = new puc(context2, false, false, false, false);
+            this.c = pucVar;
             RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-            xuc xucVar = yucVar.d;
-            xucVar.setScalingType(scalingType);
-            xucVar.setEnableHardwareScaler(true);
-            yucVar.b0 = (byte) 1;
-            xucVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new ng5(this));
-            View view = yucVar.h;
+            ouc oucVar = pucVar.d;
+            oucVar.setScalingType(scalingType);
+            oucVar.setEnableHardwareScaler(true);
+            pucVar.b0 = (byte) 1;
+            oucVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new ng5(this));
+            View view = pucVar.h;
             if (view != null) {
                 view.setVisibility(8);
             }
-            addView(yucVar);
+            addView(pucVar);
         } else {
             context2 = context;
             this.c = null;
@@ -101,11 +101,11 @@ public final class og5 extends ViewGroup {
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(1);
-        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        textView.setShadowLayer(am.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
         addView(textView);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setColor(nwb.x0(null, nwb.fh, false));
+        paint.setStrokeWidth(am.M(2.0f));
+        paint.setColor(jwb.x0(null, jwb.fh, false));
         setWillNotDraw(false);
         b();
     }
@@ -117,25 +117,25 @@ public final class og5 extends ViewGroup {
             sharedInstance.removeExtraRemoteSink(groupCallParticipant, this.r, this.U);
         }
         this.n = null;
-        yuc yucVar = this.c;
-        if (yucVar != null) {
-            yucVar.d.e();
+        puc pucVar = this.c;
+        if (pucVar != null) {
+            pucVar.d.e();
         }
     }
 
     public final void b() {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ve2 ve2Var = this.b;
-        if (ve2Var == null || this.c == null || this.n != null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(ve2Var.a, ve2Var.b, this.U)) {
+        ue2 ue2Var = this.b;
+        if (ue2Var == null || this.c == null || this.n != null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(ue2Var.a, ue2Var.b, this.U)) {
             return;
         }
-        ve2 ve2Var2 = this.b;
-        this.n = ve2Var2.a;
-        this.r = ve2Var2.b;
+        ue2 ue2Var2 = this.b;
+        this.n = ue2Var2.a;
+        this.r = ue2Var2.b;
     }
 
     public final void c(boolean z) {
-        ve2 ve2Var;
+        ue2 ue2Var;
         int i;
         int i2;
         int i3 = this.w;
@@ -144,18 +144,18 @@ public final class og5 extends ViewGroup {
             this.K = i3 / i4;
             return;
         }
-        yuc yucVar = this.c;
-        if (yucVar != null) {
-            xuc xucVar = yucVar.d;
-            if (xucVar.c.P && (i = xucVar.e) > 0 && (i2 = xucVar.f) > 0) {
+        puc pucVar = this.c;
+        if (pucVar != null) {
+            ouc oucVar = pucVar.d;
+            if (oucVar.c.P && (i = oucVar.e) > 0 && (i2 = oucVar.f) > 0) {
                 this.K = i / i2;
                 return;
             }
         }
-        if (!z || this.K > 0.0f || (ve2Var = this.b) == null) {
+        if (!z || this.K > 0.0f || (ue2Var = this.b) == null) {
             return;
         }
-        float f = ve2Var.c;
+        float f = ue2Var.c;
         if (f > 0.0f) {
             this.K = f;
         }
@@ -178,7 +178,7 @@ public final class og5 extends ViewGroup {
             RectF rectF = this.h;
             rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
             paint.setAlpha((int) (this.I * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+            canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
         }
         if (Math.abs(f - this.I) > 0.01f) {
             invalidate();
@@ -193,22 +193,22 @@ public final class og5 extends ViewGroup {
         int i5 = i3 - i;
         int i6 = i4 - i2;
         this.d.layout(0, 0, i5, i6);
-        yuc yucVar = this.c;
-        if (yucVar != null) {
-            int measuredWidth = yucVar.getMeasuredWidth();
-            int measuredHeight = yucVar.getMeasuredHeight();
+        puc pucVar = this.c;
+        if (pucVar != null) {
+            int measuredWidth = pucVar.getMeasuredWidth();
+            int measuredHeight = pucVar.getMeasuredHeight();
             int i7 = (i5 - measuredWidth) / 2;
             int i8 = (i6 - measuredHeight) / 2;
-            yucVar.layout(i7, i8, i7 + measuredWidth, i8 + measuredHeight);
+            pucVar.layout(i7, i8, i7 + measuredWidth, i8 + measuredHeight);
             float max = Math.max(i5 / measuredWidth, i6 / measuredHeight);
-            yucVar.setScaleX(max);
-            yucVar.setScaleY(max);
+            pucVar.setScaleX(max);
+            pucVar.setScaleY(max);
         }
-        int i9 = i5 >= bm.M(72.0f) && i6 >= bm.M(48.0f) ? 0 : 8;
+        int i9 = i5 >= am.M(72.0f) && i6 >= am.M(48.0f) ? 0 : 8;
         TextView textView = this.e;
         textView.setVisibility(i9);
-        int M = (i6 - bm.M(6.0f)) - textView.getMeasuredHeight();
-        textView.layout(bm.M(6.0f), M, textView.getMeasuredWidth() + bm.M(6.0f), textView.getMeasuredHeight() + M);
+        int M = (i6 - am.M(6.0f)) - textView.getMeasuredHeight();
+        textView.layout(am.M(6.0f), M, textView.getMeasuredWidth() + am.M(6.0f), textView.getMeasuredHeight() + M);
         invalidateOutline();
     }
 
@@ -218,9 +218,9 @@ public final class og5 extends ViewGroup {
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
         this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        this.e.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(12.0f)), TLObject.FLAG_30), 0);
-        yuc yucVar = this.c;
-        if (yucVar != null) {
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(12.0f)), TLObject.FLAG_30), 0);
+        puc pucVar = this.c;
+        if (pucVar != null) {
             int i3 = this.S;
             if (i3 > 0) {
                 size = i3;
@@ -229,10 +229,10 @@ public final class og5 extends ViewGroup {
             if (i4 > 0) {
                 size2 = i4;
             }
-            if (yucVar.getMeasuredWidth() == size && yucVar.getMeasuredHeight() == size2 && !yucVar.isLayoutRequested()) {
+            if (pucVar.getMeasuredWidth() == size && pucVar.getMeasuredHeight() == size2 && !pucVar.isLayoutRequested()) {
                 return;
             }
-            yucVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+            pucVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
         }
     }
 }

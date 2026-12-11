@@ -1,58 +1,86 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.lang.reflect.Modifier;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ey7 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+public abstract class ey7 {
+    public static final Logger a = Logger.getLogger(ey7.class.getName());
+    public static final HashMap b = new HashMap();
 
-    public ey7(dj0 dj0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
-    }
-
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new m0a(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new m0a(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    static {
+        HashSet hashSet = new HashSet();
+        hashSet.add(ec3.class);
+        hashSet.add(nz9.class);
+        hashSet.add(bh0.class);
+        hashSet.add(aa4.class);
+        hashSet.add(dy7.class);
+        hashSet.add(o29.class);
+        hashSet.add(g50.class);
+        hashSet.add(ba4.class);
+        hashSet.add(kv3.class);
+        hashSet.add(vb3.class);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Class cls = (Class) it.next();
+            bh3 bh3Var = (bh3) cls.getAnnotation(bh3.class);
+            int[] tags = bh3Var.tags();
+            int objectTypeIndication = bh3Var.objectTypeIndication();
+            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
+            if (map == null) {
+                map = new HashMap();
+            }
+            for (int i : tags) {
+                map.put(Integer.valueOf(i), cls);
+            }
+            b.put(Integer.valueOf(objectTypeIndication), map);
         }
     }
 
-    public ey7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
-    }
-
-    public ey7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    public static bh0 a(int i, ByteBuffer byteBuffer) {
+        bh0 xhcVar;
+        int i2 = cze.i(byteBuffer);
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = b;
+        Map map = (Map) hashMap.get(valueOf);
+        if (map == null) {
+            map = (Map) hashMap.get(-1);
+        }
+        Class cls = (Class) map.get(Integer.valueOf(i2));
+        Logger logger = a;
+        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
+            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
+            xhcVar = new xhc();
+        } else {
+            try {
+                xhcVar = (bh0) cls.newInstance();
+            } catch (Exception e) {
+                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
+                xpb.f(e);
+                return null;
+            }
+        }
+        xhcVar.a = i2;
+        int a2 = cze.a(byteBuffer.get());
+        xhcVar.b = a2 & ru7.K1;
+        int i3 = 1;
+        while ((a2 >>> 7) == 1) {
+            a2 = cze.a(byteBuffer.get());
+            i3++;
+            xhcVar.b = (xhcVar.b << 7) | (a2 & ru7.K1);
+        }
+        xhcVar.c = i3;
+        ByteBuffer slice = byteBuffer.slice();
+        slice.limit(xhcVar.b);
+        xhcVar.b(slice);
+        byteBuffer.position(byteBuffer.position() + xhcVar.b);
+        return xhcVar;
     }
 }

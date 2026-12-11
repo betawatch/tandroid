@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nk4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,10 +24,10 @@ public final /* synthetic */ class nk4 implements Runnable {
                 filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 break;
             case 1:
-                filtersSetupActivity.a.j1(new nw3(filtersSetupActivity, (byte) 21));
+                filtersSetupActivity.a.j1(new lw3(filtersSetupActivity, (byte) 21));
                 break;
             case 2:
-                filtersSetupActivity.showDialog(new ys8((e) filtersSetupActivity, 9, true));
+                filtersSetupActivity.showDialog(new os8((e) filtersSetupActivity, 9, true));
                 break;
             default:
                 filtersSetupActivity.getMessagesController().k3(true, null);

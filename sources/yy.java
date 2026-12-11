@@ -1,70 +1,35 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yy implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iz b;
+public final class yy extends tbd {
+    public final /* synthetic */ byte J;
+    public final /* synthetic */ Object K;
 
-    public /* synthetic */ yy(iz izVar, byte b) {
-        this.a = b;
-        this.b = izVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yy(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.J = b;
+        this.K = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iz izVar = this.b;
+    @Override // tbd
+    public final kbd b(kbd kbdVar) {
+        byte b = this.J;
+        Object obj = this.K;
         switch (b) {
             case 0:
-                izVar.b.invalidate();
-                o22 o22Var = izVar.d;
-                if (o22Var != null) {
-                    o22Var.invalidate();
-                    break;
+                if (kbdVar == null || ((gz) obj).i(kbdVar)) {
+                    return kbdVar;
                 }
-                break;
-            case 1:
-                izVar.q();
-                break;
-            case 2:
-                izVar.U = false;
-                if (!izVar.N) {
-                    izVar.q();
-                    break;
-                }
-                break;
-            case 3:
-                if (!izVar.N) {
-                    if (izVar.b0 >= 0 && izVar.T.g > 0) {
-                        izVar.u();
-                        break;
-                    } else {
-                        izVar.f();
-                        break;
-                    }
-                }
-                break;
+                int i = Build.VERSION.SDK_INT;
+                abd zadVar = i >= 34 ? new zad(kbdVar) : i >= 30 ? new yad(kbdVar) : i >= 29 ? new xad(kbdVar) : new wad(kbdVar);
+                zadVar.c(8, xv5.e);
+                return zadVar.b();
             default:
-                DecelerateInterpolator decelerateInterpolator = iz.q0;
-                fz fzVar = izVar.b;
-                if (izVar.b0 >= 0 && fzVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) fzVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(fzVar.getWindowToken(), 0, new dz(izVar, izVar.c0)) && !izVar.d0) {
-                            yy yyVar = izVar.e0;
-                            bm.r(yyVar);
-                            bm.g3(yyVar, 2500L);
-                            break;
-                        }
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                    }
-                }
-                break;
+                return ((hw1) obj).R6(kbdVar);
         }
     }
 }

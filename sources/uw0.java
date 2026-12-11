@@ -1,68 +1,467 @@
 // default package
 
-import android.net.Uri;
-import android.webkit.DownloadListener;
-import android.webkit.URLUtil;
-import android.widget.TextView;
-import java.util.List;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.webkit.CookieManager;
+import android.webkit.WebView;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class uw0 implements DownloadListener {
-    public final /* synthetic */ vw0 a;
+public final class uw0 extends WebView {
+    public static final /* synthetic */ int W = 0;
+    public String E;
+    public boolean F;
+    public vy0 G;
+    public int H;
+    public int I;
+    public Runnable J;
+    public boolean K;
+    public String L;
+    public String M;
+    public boolean N;
+    public boolean O;
+    public Bitmap P;
+    public final HashMap Q;
+    public zw0 R;
+    public boolean S;
+    public tf8 T;
+    public yw0 U;
+    public Runnable V;
+    public final int a;
+    public boolean b;
+    public final boolean c;
+    public String d;
+    public w11 e;
+    public uw0 f;
+    public boolean h;
+    public String n;
+    public String r;
+    public boolean s;
+    public boolean w;
+    public int x;
+    public int y;
 
-    public uw0(vw0 vw0Var) {
-        this.a = vw0Var;
+    public uw0(Context context, boolean z, long j) {
+        super(context);
+        int i = zw0.S0;
+        zw0.S0 = i + 1;
+        this.a = i;
+        this.E = "about:blank";
+        this.Q = new HashMap();
+        this.c = z;
+        b("created new webview " + this);
+        setOnLongClickListener(new gw0(this));
+        setWebViewClient(new iw0(this, z, context));
+        setWebChromeClient(new rw0(this, context, z, j));
+        setFindListener(new sw0(this));
+        if (z) {
+            return;
+        }
+        setDownloadListener(new tw0(this));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0046, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r1.substring(r2 + 1)) != false) goto L9;
-     */
-    @Override // android.webkit.DownloadListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDownloadStart(String str, String str2, String str3, String str4, long j) {
-        String guessFileName;
-        StringBuilder l = kwb.l("onDownloadStart ", str, " ", str2, " ");
-        j07.u(l, str3, " ", str4, " ");
-        l.append(j);
-        String sb = l.toString();
-        vw0 vw0Var = this.a;
-        vw0Var.b(sb);
-        try {
-            if (str.startsWith("blob:")) {
-                return;
-            }
-            try {
-                List<String> pathSegments = Uri.parse(str).getPathSegments();
-                guessFileName = pathSegments.get(pathSegments.size() - 1);
-                int lastIndexOf = guessFileName.lastIndexOf(".");
-                if (lastIndexOf > 0) {
+    public final void a(v6d v6dVar) {
+        cw0 cw0Var;
+        if (v6dVar != null) {
+            zw0 zw0Var = this.R;
+            boolean z = false;
+            if (zw0Var != null && (cw0Var = zw0Var.c) != null) {
+                int i = v6dVar.e;
+                if (i != 0) {
+                    cw0Var.o(i, true);
+                    this.s = true;
                 }
-            } catch (Exception unused) {
+                int i2 = v6dVar.f;
+                if (i2 != 0) {
+                    this.R.c.o(i2, false);
+                    this.w = true;
+                } else {
+                    i2 = -1;
+                }
+                Bitmap bitmap = v6dVar.i;
+                if (bitmap != null) {
+                    zw0 zw0Var2 = this.R;
+                    this.P = bitmap;
+                    zw0Var2.getClass();
+                    this.N = true;
+                }
+                if (!TextUtils.isEmpty(v6dVar.d)) {
+                    String str = v6dVar.d;
+                    this.r = str;
+                    zw0 zw0Var3 = this.R;
+                    this.L = str;
+                    zw0Var3.F();
+                    z = true;
+                }
+                if (uma.r0) {
+                    setBackgroundColor(i2);
+                }
             }
-            guessFileName = URLUtil.guessFileName(str, str3, str4);
-            String V = bm.V(guessFileName);
-            ig7 ig7Var = new ig7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
-            if (ws3.q(njc.t0).c(8, j)) {
-                ig7Var.run();
+            if (z) {
                 return;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vw0Var.getContext());
-            de deVar = alertDialog$Builder.a;
-            deVar.S = kh6.M0(2131742421, null);
-            deVar.U = bm.V2(j > 0 ? kh6.a0(null, null, 2131742422, V, bm.j0(j, false, false)) : kh6.a0(null, null, 2131742423, V));
-            alertDialog$Builder.j(kh6.M0(2131742420, null), new lh0(ig7Var, (byte) 15));
-            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-            TextView textView = (TextView) alertDialog$Builder.o().d(-2);
-            if (textView != null) {
-                lxb.X(textView, nwb.q7, null);
+            setTitle(null);
+            zw0 zw0Var4 = this.R;
+            if (zw0Var4 != null) {
+                zw0Var4.F();
             }
-        } catch (Exception e) {
-            mf4.g(e, true);
+        }
+    }
+
+    public final void b(String str) {
+        lf4.b("[webview] #" + this.a + " " + str);
+    }
+
+    public final void c(String str) {
+        evaluateJavascript(str, new dw0());
+    }
+
+    @Override // android.webkit.WebView
+    public final void clearHistory() {
+        b("clearHistory");
+        super.clearHistory();
+    }
+
+    public final void d(String str, v6d v6dVar) {
+        vy0 vy0Var = this.G;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            this.G = null;
+        }
+        a(v6dVar);
+        this.d = str;
+        String X = zw0.X(str);
+        b("loadUrl " + X + " with cached meta");
+        super.loadUrl(X);
+        zw0 zw0Var = this.R;
+        if (zw0Var != null) {
+            zw0Var.G(!super.canGoBack(), !canGoForward());
+        }
+    }
+
+    @Override // android.webkit.WebView
+    public final void destroy() {
+        b("destroy");
+        super.destroy();
+    }
+
+    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    public final void e() {
+        if (this.c) {
+            return;
+        }
+        v6d a = v6d.a(this);
+        qa4 c = qa4.c();
+        if (a == null) {
+            c.getClass();
+        } else {
+            if (((HashMap) c.d) == null) {
+                c.d = new HashMap();
+            }
+            if (!TextUtils.isEmpty(a.b)) {
+                ((HashMap) c.d).put(a.b, a);
+                c.d();
+                c.e();
+            }
+        }
+        w11 w11Var = this.e;
+        if (w11Var == null || a == null) {
+            return;
+        }
+        w11Var.d = a;
+        e3e.c(w11Var);
+    }
+
+    public final void f(zw0 zw0Var, yw0 yw0Var) {
+        b("setContainers(" + zw0Var + ", " + yw0Var + ")");
+        boolean z = this.R == null && zw0Var != null;
+        this.R = zw0Var;
+        this.U = yw0Var;
+        if (!z || this.c) {
+            return;
+        }
+        c("window.__tg__postBackgroundChange && window.__tg__postBackgroundChange()");
+    }
+
+    @Override // android.webkit.WebView
+    public Bitmap getFavicon() {
+        if (this.h) {
+            return null;
+        }
+        return this.P;
+    }
+
+    public String getOpenURL() {
+        return this.d;
+    }
+
+    public float getScrollProgress() {
+        float max = Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent());
+        if (max <= getHeight()) {
+            return 0.0f;
+        }
+        return Utilities.l(getScrollY() / max);
+    }
+
+    public int getSearchCount() {
+        return this.I;
+    }
+
+    public int getSearchIndex() {
+        return this.H;
+    }
+
+    @Override // android.webkit.WebView
+    public String getTitle() {
+        return this.L;
+    }
+
+    @Override // android.webkit.WebView
+    public String getUrl() {
+        return this.F ? this.E : super.getUrl();
+    }
+
+    @Override // android.webkit.WebView
+    public final void goBack() {
+        b("goBack");
+        super.goBack();
+    }
+
+    @Override // android.webkit.WebView
+    public final void goForward() {
+        b("goForward");
+        super.goForward();
+    }
+
+    @Override // android.webkit.WebView
+    public final void loadData(String str, String str2, String str3) {
+        this.d = null;
+        StringBuilder l = gwb.l("loadData ", str, " ", str2, " ");
+        l.append(str3);
+        b(l.toString());
+        super.loadData(str, str2, str3);
+    }
+
+    @Override // android.webkit.WebView
+    public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
+        this.d = null;
+        StringBuilder l = gwb.l("loadDataWithBaseURL ", str, " ", str2, " ");
+        xz6.u(l, str3, " ", str4, " ");
+        l.append(str5);
+        b(l.toString());
+        super.loadDataWithBaseURL(str, str2, str3, str4, str5);
+    }
+
+    @Override // android.webkit.WebView
+    public final void loadUrl(String str, Map map) {
+        vy0 vy0Var = this.G;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            this.G = null;
+        }
+        if (!this.c) {
+            a(qa4.c().b(am.K0(str, true)));
+        }
+        this.d = str;
+        String X = zw0.X(str);
+        b("loadUrl " + X + " " + map);
+        super.loadUrl(X, map);
+        zw0 zw0Var = this.R;
+        if (zw0Var != null) {
+            zw0Var.G(!super.canGoBack(), !canGoForward());
+        }
+    }
+
+    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        b("attached");
+        am.u(getContext(), true);
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onCheckIsTextEditor() {
+        zw0 zw0Var = this.R;
+        if (zw0Var == null) {
+            b("onCheckIsTextEditor: no container");
+            return false;
+        }
+        boolean isFocusable = zw0Var.isFocusable();
+        b("onCheckIsTextEditor: " + isFocusable);
+        return isFocusable;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        b("detached");
+        am.u(getContext(), false);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    }
+
+    @Override // android.webkit.WebView
+    public final void onPause() {
+        b("onPause");
+        super.onPause();
+    }
+
+    @Override // android.webkit.WebView
+    public final void onResume() {
+        b("onResume");
+        super.onResume();
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        yw0 yw0Var = this.U;
+        if (yw0Var != null) {
+            getScrollX();
+            getScrollY();
+            ((m) ((ou9) yw0Var).b).M.d0();
+        }
+        getScrollX();
+        getScrollY();
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.R != null && motionEvent.getAction() == 0) {
+            this.R.Q = System.currentTimeMillis();
+            if (this.R.Q0 == null) {
+                getSettings().setMediaPlaybackRequiresUserGesture(false);
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.webkit.WebView
+    public final void pauseTimers() {
+        b("pauseTimers");
+        super.pauseTimers();
+    }
+
+    @Override // android.webkit.WebView
+    public final void postUrl(String str, byte[] bArr) {
+        b("postUrl " + str + " " + bArr);
+        super.postUrl(str, bArr);
+    }
+
+    @Override // android.webkit.WebView
+    public final void reload() {
+        CookieManager.getInstance().flush();
+        b("reload");
+        super.reload();
+    }
+
+    @Override // android.webkit.WebView
+    public final void resumeTimers() {
+        b("resumeTimers");
+        super.resumeTimers();
+    }
+
+    public void setCloseListener(Runnable runnable) {
+        this.V = runnable;
+    }
+
+    @Override // android.view.View
+    public void setFocusable(int i) {
+        b("setFocusable " + i);
+        super.setFocusable(i);
+    }
+
+    @Override // android.view.View
+    public void setFocusableInTouchMode(boolean z) {
+        b("setFocusableInTouchMode " + z);
+        super.setFocusableInTouchMode(z);
+    }
+
+    @Override // android.view.View
+    public void setFocusedByDefault(boolean z) {
+        b("setFocusedByDefault " + z);
+        super.setFocusedByDefault(z);
+    }
+
+    public void setScrollProgress(float f) {
+        setScrollY((int) (f * Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent())));
+    }
+
+    @Override // android.view.View
+    public void setScrollX(int i) {
+        super.setScrollX(i);
+    }
+
+    @Override // android.view.View
+    public void setScrollY(int i) {
+        super.setScrollY(i);
+    }
+
+    public void setTitle(String str) {
+        this.L = str;
+    }
+
+    @Override // android.webkit.WebView
+    public final void stopLoading() {
+        b("stopLoading");
+        super.stopLoading();
+    }
+
+    @Override // android.view.View
+    public final void stopNestedScroll() {
+        b("stopNestedScroll");
+        super.stopNestedScroll();
+    }
+
+    @Override // android.view.View
+    public void setFocusable(boolean z) {
+        b("setFocusable " + z);
+        super.setFocusable(z);
+    }
+
+    @Override // android.webkit.WebView
+    public final void loadUrl(String str) {
+        vy0 vy0Var = this.G;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            this.G = null;
+        }
+        if (!this.c) {
+            a(qa4.c().b(am.K0(str, true)));
+        }
+        this.d = str;
+        String X = zw0.X(str);
+        b("loadUrl " + X);
+        super.loadUrl(X);
+        zw0 zw0Var = this.R;
+        if (zw0Var != null) {
+            zw0Var.G(!super.canGoBack(), !canGoForward());
         }
     }
 }

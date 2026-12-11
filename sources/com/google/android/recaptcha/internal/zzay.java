@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzay extends lob implements tv4 {
+final class zzay extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzba zzb;
     final /* synthetic */ zzxp zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzay(zzba zzbaVar, zzxp zzxpVar, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzay(zzba zzbaVar, zzxp zzxpVar, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzbaVar;
         this.zzc = zzxpVar;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzay zzayVar = new zzay(this.zzb, this.zzc, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzay zzayVar = new zzay(this.zzb, this.zzc, dz2Var);
         zzayVar.zzd = obj;
         return zzayVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzay) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzay) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0069, code lost:
@@ -50,9 +50,9 @@ final class zzay extends lob implements tv4 {
         zzbo zzboVar;
         zzbo zzboVar2;
         int i = this.zza;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         if (i == 0) {
-            f7f.b(obj);
+            w6f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzba zzbaVar = this.zzb;
             zzdaVar = zzbaVar.zzb;
@@ -73,11 +73,11 @@ final class zzay extends lob implements tv4 {
             throw new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null);
         }
         if (i != 1) {
-            f7f.b(obj);
-            return whc.a;
+            w6f.b(obj);
+            return mhc.a;
         }
         zzhkVar = (zzhk) this.zzd;
-        f7f.b(obj);
+        w6f.b(obj);
         this.zzd = null;
         this.zza = 2;
     }

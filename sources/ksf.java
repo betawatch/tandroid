@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class ksf {
-    public static final jsf a = new jsf();
-    public static final jsf b;
+import android.content.Context;
 
-    static {
-        jsf jsfVar = null;
-        try {
-            jsfVar = (jsf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class ksf implements zrf {
+    public final z76 a;
+    public final trf b;
+
+    public ksf(Context context, trf trfVar) {
+        this.b = trfVar;
+        z61 z61Var = z61.e;
+        pdc.b(context);
+        mdc c = pdc.a().c(z61Var);
+        if (z61.d.contains(new x54("json"))) {
+            new z76(new xbf(c, (byte) 6));
         }
-        b = jsfVar;
+        this.a = new z76(new xbf(c, (byte) 7));
+    }
+
+    @Override // zrf
+    public final void a(ny nyVar) {
+        this.b.getClass();
+        ((ndc) this.a.get()).a(nyVar.b ? xa0.a(nyVar.k()) : new xa0(null, nyVar.k(), ju8.b, null), new xpb((byte) 27));
     }
 }

@@ -1,29 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class gs5 {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class gs5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hs5 b;
 
-    static {
-        Bitmap.CompressFormat compressFormat;
-        int[] iArr = new int[Bitmap.CompressFormat.values().length];
-        a = iArr;
-        try {
-            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            int[] iArr2 = a;
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            iArr2[compressFormat.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+    public /* synthetic */ gs5(hs5 hs5Var, byte b) {
+        this.a = b;
+        this.b = hs5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hs5 hs5Var = this.b;
+        switch (b) {
+            case 0:
+                hs5Var.e.Q(true);
+                break;
+            default:
+                hs5Var.e.Q(true);
+                break;
         }
     }
 }

@@ -1,66 +1,51 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class xkd {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+public abstract class xkd implements isd {
+    public transient tid a;
+    public transient e3 b;
 
-    public static Intent a(Context context, tgf tgfVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = tgfVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
         }
-        if (tgfVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient == null) {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
-            }
-            try {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new mkd(new bv2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
-            } catch (Throwable th) {
-                acquireUnstableContentProviderClient.release();
-                throw th;
-            }
+        ald aldVar = (ald) this;
+        e3 e3Var2 = new e3(aldVar, aldVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
+    }
+
+    public final Set b() {
+        tid tidVar = this.a;
+        if (tidVar != null) {
+            return tidVar;
         }
-        return intent == null ? new Intent(str).setPackage(tgfVar.b) : intent;
+        ald aldVar = (ald) this;
+        tid tidVar2 = new tid(aldVar, aldVar.c);
+        this.a = tidVar2;
+        return tidVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof isd) {
+            return a().equals(((xkd) ((isd) obj)).a());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((kr2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((kr2) ((e3) a()).d).toString();
     }
 }

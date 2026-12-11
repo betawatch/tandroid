@@ -1,102 +1,164 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class q1b extends mrc {
-    public final /* synthetic */ h3b W;
+public final /* synthetic */ class q1b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b2b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q1b(h3b h3bVar, Context context) {
-        super(context, null);
-        this.W = h3bVar;
+    public /* synthetic */ q1b(b2b b2bVar, byte b) {
+        this.a = b;
+        this.b = b2bVar;
     }
 
-    @Override // mrc
-    public final void F(View view, float f) {
-        View view2;
-        o25 o25Var;
-        o25 o25Var2;
-        s1b s1bVar;
-        s1b s1bVar2;
-        s1b s1bVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
-            return;
-        }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        h3b h3bVar = this.W;
-        view.setTranslationX(((-i) * 2.0f * h3bVar.s0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                o25Var = h3bVar.T1;
-                if (o25Var != null && view2 == o25Var.P1 && (s1bVar3 = o25Var.V1) != null) {
-                    s1bVar3.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        z1b z1bVar;
+        byte b = this.a;
+        boolean z = true;
+        b2b b2bVar = this.b;
+        switch (b) {
+            case 0:
+                if (b2bVar.Q.getAlpha() >= 1.0f) {
+                    b2bVar.h0.run();
+                    break;
                 }
-                if (view2 == h3bVar.P1 && (s1bVar2 = h3bVar.V1) != null) {
-                    s1bVar2.invalidate();
+                break;
+            case 1:
+                if (b2bVar.Q.getAlpha() >= 1.0f) {
+                    b2bVar.h0.run();
+                    break;
                 }
-                o25Var2 = h3bVar.U1;
-                if (o25Var2 == null && view2 == o25Var2.P1 && (s1bVar = o25Var2.V1) != null) {
-                    s1bVar.invalidate();
-                    return;
+                break;
+            case 2:
+                b2bVar.b((r1b) view);
+                break;
+            case 3:
+                b2bVar.b((r1b) view);
+                break;
+            case 4:
+                b2b b2bVar2 = this.b;
+                LinearLayout linearLayout = b2bVar2.H;
+                z1b[] z1bVarArr = b2bVar2.n;
+                if (b2bVar2.getAlpha() >= 1.0f && !b2bVar2.i0) {
+                    if (b2bVar2.k0) {
+                        b2bVar2.a(b2bVar2.a0, b2bVar2.b0, b2bVar2.c0, b2bVar2.d0);
+                        break;
+                    } else {
+                        ArrayList arrayList = new ArrayList();
+                        for (z1b z1bVar2 : z1bVarArr) {
+                            if (z1bVar2 != null) {
+                                TL_stars.StarGift starGift = z1bVar2.h;
+                                if ((starGift != null ? starGift : null) != null) {
+                                    if (starGift == null) {
+                                        starGift = null;
+                                    }
+                                    arrayList.add(starGift);
+                                }
+                            }
+                        }
+                        if (!arrayList.isEmpty() && b2bVar2.f0 != null) {
+                            TextView textView = b2bVar2.L;
+                            b2bVar2.i0 = true;
+                            b2bVar2.k0 = false;
+                            xl5 xl5Var = b2bVar2.U;
+                            if (xl5Var != null) {
+                                xl5Var.f(true);
+                                b2bVar2.U = null;
+                            }
+                            textView.setText("");
+                            b2bVar2.M.setText(jh6.a0(null, null, 2131749717, ec.K0(b2bVar2.getGiftsSuccessChance())));
+                            for (int i = 0; i < z1bVarArr.length; i++) {
+                                z1b z1bVar3 = z1bVarArr[i];
+                                if (z1bVar3 != null) {
+                                    z1bVar3.setClickable(false);
+                                    z1b z1bVar4 = z1bVarArr[i];
+                                    TL_stars.StarGift starGift2 = z1bVar4.h;
+                                    if (starGift2 == null) {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 == null) {
+                                        z1bVar4.animate().alpha(0.0f).start();
+                                    }
+                                }
+                            }
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 < z1bVarArr.length) {
+                                    z1b z1bVar5 = z1bVarArr[i2];
+                                    if (z1bVar5 != null) {
+                                        TL_stars.StarGift starGift3 = z1bVar5.h;
+                                        if ((starGift3 != null ? starGift3 : null) != null) {
+                                            if (starGift3 == null) {
+                                                starGift3 = null;
+                                            }
+                                            textView.setText(starGift3.title + " #" + jh6.E(starGift3.num, ','));
+                                        }
+                                    }
+                                    i2++;
+                                }
+                            }
+                            b2bVar2.R.animate().alpha(0.0f).start();
+                            linearLayout.animate().alpha(0.0f).start();
+                            b2bVar2.S.animate().alpha(1.0f).start();
+                            b2bVar2.Q.animate().alpha(0.25f).start();
+                            b2bVar2.K.d();
+                            ArrayList arrayList2 = new ArrayList();
+                            for (z1b z1bVar6 : z1bVarArr) {
+                                TL_stars.StarGift starGift4 = z1bVar6.h;
+                                if ((starGift4 != null ? starGift4 : null) != null) {
+                                    if (starGift4 == null) {
+                                        starGift4 = null;
+                                    }
+                                    arrayList2.add(starGift4);
+                                }
+                            }
+                            b2bVar2.f0.a(arrayList2, new yf7(b2bVar2, arrayList2, (byte) 12), new jia(b2bVar2, (byte) 18));
+                            break;
+                        } else {
+                            am.E3(linearLayout);
+                            break;
+                        }
+                    }
                 }
-                return;
-            }
+                break;
+            default:
+                z1b z1bVar7 = (z1b) view;
+                TL_stars.StarGift starGift5 = z1bVar7.h;
+                if (starGift5 == null) {
+                    starGift5 = null;
+                }
+                if (starGift5 != null && !z1bVar7.n) {
+                    z1bVar7.a(null, true);
+                    b2bVar.d(true);
+                    break;
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        z1b[] z1bVarArr2 = b2bVar.n;
+                        if (i3 < z1bVarArr2.length && (z1bVar = z1bVarArr2[i3]) != view) {
+                            if (z1bVar != null) {
+                                TL_stars.StarGift starGift6 = z1bVar.h;
+                                if (starGift6 == null) {
+                                    starGift6 = null;
+                                }
+                                if (starGift6 != null) {
+                                    z = false;
+                                }
+                            }
+                            i3++;
+                        }
+                    }
+                    b2bVar.g0.a(new yn9(b2bVar, z1bVar7, (byte) 12), Boolean.valueOf(z));
+                    break;
+                }
+                break;
         }
-        view2 = null;
-        o25Var = h3bVar.T1;
-        if (o25Var != null) {
-            s1bVar3.invalidate();
-        }
-        if (view2 == h3bVar.P1) {
-            s1bVar2.invalidate();
-        }
-        o25Var2 = h3bVar.U1;
-        if (o25Var2 == null) {
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // mrc
-    public final void G() {
-        super.G();
-        int i = this.b;
-        h3b h3bVar = this.W;
-        if (i != h3bVar.w1(false)) {
-            bm.f3(new lb8((byte) 16, (Object) this, this.b > h3bVar.w1(false)));
-        }
-    }
-
-    @Override // mrc
-    public final boolean c(MotionEvent motionEvent) {
-        j2b j2bVar = this.W.T2;
-        return j2bVar == null || j2bVar.c(0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        h3b h3bVar = this.W;
-        canvas.clipRect(h3bVar.s0, -getHeight(), getWidth() - h3bVar.s0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // mrc
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.W.s0 << 1));
     }
 }

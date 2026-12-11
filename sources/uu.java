@@ -1,92 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class uu extends Drawable {
+public final class uu extends h9f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Bitmap b;
-    public final /* synthetic */ Paint c;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ uu(Bitmap bitmap, Paint paint, byte b) {
+    public /* synthetic */ uu(o oVar, byte b) {
         this.a = b;
-        this.b = bitmap;
-        this.c = paint;
+        this.b = oVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
+    @Override // h9f
+    public final void a(boolean z) {
         byte b = this.a;
-        Paint paint = this.c;
-        Bitmap bitmap = this.b;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
+                if (z) {
+                    oVar.i0.h(false);
                     break;
                 }
                 break;
             default:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
+                vy0 vy0Var = oVar.J;
+                if (vy0Var != null) {
+                    vy0Var.C0 = z;
                     break;
                 }
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
+    @Override // h9f
+    public final void b() {
         switch (this.a) {
+            case 0:
+                if (am.F3()) {
+                    new m41(this.b.h0, null).i(jh6.M0(2131743766, null)).j();
+                    break;
+                }
+                break;
         }
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-        }
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
     }
 }

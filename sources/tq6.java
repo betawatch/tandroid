@@ -1,15 +1,16 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class tq6 {
-    public final TL_iv.PageBlock a;
+    public final tn5 a;
     public final int b;
+    public final ArrayList c = new ArrayList();
 
-    public tq6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
+    public tq6(tn5 tn5Var, int i) {
+        this.a = tn5Var;
         this.b = i;
     }
 }

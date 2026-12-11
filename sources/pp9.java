@@ -1,11 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class pp9 {
-    public final /* synthetic */ jq9 a;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public pp9(jq9 jq9Var) {
-        this.a = jq9Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class pp9 implements er9 {
+    public final /* synthetic */ w57 a;
+    public final /* synthetic */ wl0 b;
+    public final /* synthetic */ cq9 c;
+
+    public pp9(cq9 cq9Var, w57 w57Var, wl0 wl0Var) {
+        this.c = cq9Var;
+        this.a = w57Var;
+        this.b = wl0Var;
+    }
+
+    @Override // er9
+    public final void a() {
+        w57 w57Var = this.a;
+        w57Var.a = (byte) 3;
+        cq9 cq9Var = this.c;
+        cq9Var.i4.remove(w57Var);
+        cq9Var.y4(this.b, w57Var);
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void b(int i, int i2) {
+        if (i > 0 && i2 > 0) {
+            w57 w57Var = this.a;
+            w57Var.j = i;
+            w57Var.k = i2;
+        }
+        View J1 = this.c.J1(this.b);
+        if (J1 instanceof zq9) {
+            J1.requestLayout();
+            J1.invalidate();
+        }
+    }
+
+    @Override // er9
+    public final void c(TLRPC.Photo photo) {
+        int i;
+        int i2;
+        w57 w57Var = this.a;
+        w57Var.g = photo;
+        w57Var.a = (byte) 2;
+        TLRPC.PhotoSize x = gf4.x(photo.sizes, am.a1(false), false, null, false);
+        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
+            w57Var.j = i;
+            w57Var.k = i2;
+        }
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = cq9.Q3(wl0Var, w57Var);
+        if (Q3 instanceof TL_iv.pageBlockPhoto) {
+            ((TL_iv.pageBlockPhoto) Q3).photo_id = photo.id;
+        }
+        cq9 cq9Var = this.c;
+        cq9Var.i4.remove(w57Var);
+        cq9Var.v4(wl0Var);
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void d(TLRPC.Document document) {
+        w57 w57Var = this.a;
+        w57Var.h = document;
+        w57Var.a = (byte) 2;
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = cq9.Q3(wl0Var, w57Var);
+        if (Q3 instanceof TL_iv.pageBlockVideo) {
+            ((TL_iv.pageBlockVideo) Q3).video_id = document.id;
+        }
+        cq9 cq9Var = this.c;
+        cq9Var.i4.remove(w57Var);
+        cq9Var.v4(wl0Var);
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        cq9 cq9Var = this.c;
+        View J1 = cq9Var.J1(wl0Var);
+        if (J1 instanceof zq9) {
+            J1.requestLayout();
+            J1.invalidate();
+        }
+        cq9Var.q3.onContentChanged();
+    }
+
+    @Override // er9
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override // er9
+    public final void f(TLRPC.Document document) {
     }
 }

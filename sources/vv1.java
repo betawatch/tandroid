@@ -1,60 +1,68 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class vv1 extends t6f {
-    public pa7 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final /* synthetic */ kw1 h;
+public final class vv1 extends TextView implements bwb {
+    public final pg0 a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ hw1 d;
 
-    public vv1(kw1 kw1Var) {
-        this.h = kw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vv1(hw1 hw1Var, Activity activity) {
+        super(activity);
+        this.d = hw1Var;
+        setSingleLine(true);
+        setLines(1);
+        setMaxLines(1);
+        setEllipsize(TextUtils.TruncateAt.END);
+        hxb.X(this, jwb.Hi, hw1Var.getResourceProvider());
+        int themedColor = hw1Var.getThemedColor(jwb.Di);
+        this.b = themedColor;
+        pg0 e = awb.e(themedColor, 16.0f);
+        this.a = e;
+        setBackground(e);
+        setTextSize(1, 14.0f);
+        setTypeface(am.o());
+        setGravity(17);
+        setPadding(am.M(14.0f), 0, am.M(14.0f), 0);
     }
 
-    @Override // t6f
-    public final void a() {
-        pa7 pa7Var = this.a;
-        kw1 kw1Var = this.h;
-        tu1 tu1Var = kw1Var.D0;
-        if (pa7Var != null) {
-            tu1Var.O();
-            int indexOf = kw1Var.M6.indexOf(this.a) + kw1Var.D0.K;
-            if (indexOf >= 0) {
-                kw1Var.C0.h1(indexOf, (int) ((this.e + this.g) - kw1Var.R9), this.f);
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (am.q.x * 0.45f)), TLObject.FLAG_31), i2);
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        try {
+            int themedColor = this.d.getThemedColor(jwb.Di);
+            if (themedColor == this.b && this.c == jwb.I.o()) {
+                return;
             }
-        } else {
-            tu1Var.O();
-            kw1Var.C0.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        kw1Var.B3 = true;
-        kw1Var.Id(false);
-        bm.f3(new wj1(this, (byte) 13));
-    }
-
-    @Override // t6f
-    public final void c() {
-        kw1 kw1Var = this.h;
-        kw1Var.ha = kw1Var.getNotificationCenter().p(kw1.Sd, kw1Var.ha, true);
-        ht1 ht1Var = kw1Var.Va;
-        if (ht1Var.n) {
-            ht1Var.e();
+            Drawable background = getBackground();
+            pg0 pg0Var = this.a;
+            if (background == pg0Var) {
+                this.c = jwb.I.o();
+                jwb.H1(pg0Var, themedColor, false);
+                jwb.H1(pg0Var, awb.b(themedColor), true);
+                this.b = themedColor;
+                invalidate();
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 
-    @Override // t6f
-    public final void d(View view) {
-        if (view instanceof vd2) {
-            vd2 vd2Var = (vd2) view;
-            vd2Var.setDelegate(null);
-            vd2Var.setResourcesProvider(null);
-        }
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

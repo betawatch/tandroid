@@ -1,166 +1,48 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class jkd extends zcd {
-    public final /* synthetic */ byte b;
+public abstract class jkd {
+    public static final dk6 a = new dk6("CastDynamiteModule", null);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jkd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                break;
-            default:
-                break;
+    public static dld a(Context context, ve1 ve1Var, gqd gqdVar, HashMap hashMap) {
+        dld skdVar;
+        fld b = b(context);
+        hy7 hy7Var = new hy7(context.getApplicationContext());
+        Parcel R = b.R();
+        ztd.d(R, hy7Var);
+        ztd.c(R, ve1Var);
+        ztd.d(R, gqdVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = zkd.b;
+        if (readStrongBinder == null) {
+            skdVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            skdVar = queryLocalInterface instanceof dld ? (dld) queryLocalInterface : new skd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
         }
+        T.recycle();
+        return skdVar;
     }
 
-    public abstract void T(us usVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(yid yidVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        xsd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(kjd kjdVar);
-
-    @Override // zcd
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Bundle bundle = (Bundle) fud.a(parcel, Bundle.CREATOR);
-                    fud.b(parcel);
-                    U(bundle);
-                    break;
-                }
-                break;
-            default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        fud.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        us usVar = (us) fud.a(parcel, us.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        boolean z = parcel.readInt() != 0;
-                        fud.b(parcel);
-                        T(usVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        fud.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = fud.a;
-                        parcel.readInt();
-                        fud.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        fud.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        fud.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        fud.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        fud.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        fud.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        fud.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        fud.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        yid yidVar = (yid) fud.a(parcel, yid.CREATOR);
-                        fud.b(parcel);
-                        Y(yidVar);
-                        break;
-                    case 13:
-                        kjd kjdVar = (kjd) fud.a(parcel, kjd.CREATOR);
-                        fud.b(parcel);
-                        c0(kjdVar);
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        fud.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        fud.b(parcel);
-                        h0(readInt8);
-                        break;
-                }
-                break;
+    public static fld b(Context context) {
+        try {
+            IBinder b = fv3.c(context, fv3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof fld ? (fld) queryLocalInterface : new fld(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (cv3 e) {
+            throw new om7(e);
         }
-        return true;
-    }
-
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        xsd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
-    }
-
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
-    }
-
-    public void h0(int i) {
     }
 }

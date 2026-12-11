@@ -7,10 +7,10 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class b45 extends fxe {
-    public final RenderNode a = hm1.o();
+public final class b45 extends xwe {
+    public final RenderNode a = em1.o();
     public final Paint b = new Paint(1);
     public final /* synthetic */ e45 c;
 
@@ -18,7 +18,7 @@ public final class b45 extends fxe {
         this.c = e45Var;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void a(Rect rect, RectF rectF) {
         e45 e45Var = this.c;
         if (e45Var.x || !this.a.hasDisplayList()) {
@@ -39,22 +39,22 @@ public final class b45 extends fxe {
         }
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void b() {
         this.a.discardDisplayList();
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void c(Canvas canvas) {
         canvas.drawRenderNode(this.a);
     }
 
-    @Override // fxe
+    @Override // xwe
     public final boolean d() {
         return this.a.hasDisplayList();
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void e(float f) {
         this.a.setAlpha(f);
     }

@@ -1,111 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum u6f implements vxd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(dv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(dv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(dv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(dv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(dv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(dv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(dv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
+public final class u6f implements fy7 {
+    public static final u6f a = new u6f();
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    u6f(int i) {
-        this.a = i;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // vxd
-    public final int zza() {
-        return this.a;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

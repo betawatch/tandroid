@@ -1,76 +1,82 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gt8 implements ve9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ Object d;
+public final class gt8 extends ye9 {
+    public final Paint g3;
+    private Path h3;
+    public final /* synthetic */ jt8 i3;
 
-    public /* synthetic */ gt8(Object obj, int i, e eVar, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gt8(jt8 jt8Var, Context context) {
+        super(context, null);
+        this.i3 = jt8Var;
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        paint.setColor(jwb.x0(null, jwb.h5, false));
+        this.h3 = new Path();
     }
 
-    @Override // ve9
-    public final void d(int i, View view) {
-        byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                lt8 lt8Var = (lt8) obj;
-                if (view instanceof zs8) {
-                    zs8 zs8Var = (zs8) view;
-                    PremiumPreviewFragment.v0(i2, zs8Var.f.a);
-                    lt8Var.u(new ys8(eVar, (int) zs8Var.f.a, false));
-                    break;
-                }
-                break;
-            default:
-                m4a m4aVar = (m4a) obj;
-                ArrayList arrayList = m4aVar.r;
-                t3a t3aVar = m4aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!njc.h(i2).p()) {
-                        new ys8(eVar, 24, true).show();
-                        break;
-                    } else {
-                        long j = ((j4a) arrayList.get(i)).a.h;
-                        if (m4aVar.f(m4aVar.h == j ? null : ((j4a) arrayList.get(i)).a)) {
-                            int i3 = 0;
-                            while (i3 < t3aVar.getChildCount()) {
-                                if (t3aVar.getChildAt(i3) == view) {
-                                    if (i3 <= 1) {
-                                        t3aVar.A0(-bm.M(i3 == 0 ? 90.0f : 50.0f), 0, null);
-                                    } else if (i3 >= t3aVar.getChildCount() - 2) {
-                                        t3aVar.A0(bm.M(i3 == t3aVar.getChildCount() - 1 ? 80.0f : 50.0f), 0, null);
-                                    }
-                                }
-                                i3++;
-                            }
-                            t3aVar.N(new m62((byte) 3));
-                            if (m4aVar.h != j) {
-                                m4aVar.h = j;
-                                ((l4a) view).a(true, true);
-                                break;
-                            } else {
-                                m4aVar.h = 0L;
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    @Override // ye9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        this.h3.rewind();
+        RectF rectF = am.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.h3.addRoundRect(rectF, am.M(16.0f), am.M(16.0f), Path.Direction.CW);
+        int x0 = jwb.x0(null, jwb.h5, false);
+        Paint paint = this.g3;
+        paint.setColor(x0);
+        canvas.drawPath(this.h3, paint);
+        canvas.save();
+        canvas.clipPath(this.h3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // ye9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.i3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 >= arrayList.size()) {
+                premiumPreviewFragment.P = i6;
+                return;
+            }
+            premiumPreviewFragment.N.a((lt8) arrayList.get(i5), false);
+            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+            ((lt8) arrayList.get(i5)).h = i6;
+            i6 += premiumPreviewFragment.N.getMeasuredHeight();
+            i5++;
         }
     }
 }

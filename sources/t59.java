@@ -1,81 +1,39 @@
 // default package
 
-import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class t59 implements zu7 {
-    public static final t59 c;
-    public static final List d;
-    public boolean a;
-    public o39 b;
+public final class t59 {
+    public final short a;
+    public final byte[] b;
+    public final Object c;
+    public final Object d;
 
-    static {
-        t59 t59Var = new t59();
-        t59Var.b = new o39(t59Var, (byte) 3);
-        c = t59Var;
-        d = Arrays.asList(5, 10, 15, 30, 60);
+    /* JADX WARN: Multi-variable type inference failed */
+    public t59(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
+        this.c = str;
+        this.a = i2;
+        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
+        this.b = bArr;
     }
 
-    public final void a() {
-        this.a = false;
-        if (bna.V0) {
-            ArrayList arrayList = new ArrayList(bna.u1);
-            Collections.sort(arrayList, new bs7((byte) 14));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ana anaVar = (ana) obj;
-                if (anaVar != bna.w1 && !anaVar.c && anaVar.d) {
-                    SharedPreferences.Editor edit = xi7.e1().edit();
-                    edit.putBoolean("proxy_enabled", true);
-                    anaVar.a.i(edit);
-                    edit.apply();
-                    bna.w1 = anaVar;
-                    dv7.e().k(dv7.F4, new Object[0]);
-                    dv7.e().k(dv7.H4, new Object[0]);
-                    ConnectionsManager.setProxySettings(true, bna.w1.a);
-                    return;
-                }
-            }
+    public final int a() {
+        short s = this.a;
+        if (s != 2) {
+            return s != 3 ? 0 : 512;
         }
+        return 2048;
     }
 
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        o39 o39Var = this.b;
-        if (i == dv7.G4) {
-            boolean z = bna.a;
-            if (xi7.e1().getBoolean("proxy_enabled", false) && bna.w1 != null && bna.V0 && bna.u1.size() > 1 && this.a) {
-                a();
-                return;
-            }
-            return;
-        }
-        if (i == dv7.F4) {
-            bm.r(o39Var);
-            return;
-        }
-        if (i == dv7.V1 && i2 == njc.t0) {
-            boolean z2 = bna.a;
-            if (((!xi7.e1().getBoolean("proxy_enabled", false) || bna.w1 == null) && !bna.V0) || bna.u1.size() <= 1) {
-                return;
-            }
-            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
-                bm.r(o39Var);
-            } else {
-                if (this.a) {
-                    return;
-                }
-                bm.g3(o39Var, ((Integer) d.get(bna.W0)).intValue() * 1000);
-            }
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public t59(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
+        this.c = uuid;
+        this.a = i;
+        this.b = bArr;
+        this.d = uuidArr;
     }
 }

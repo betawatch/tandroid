@@ -1,19 +1,14 @@
 // default package
 
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class v8d {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public interface v8d {
+    Bitmap canvasBitmap(int i);
 
-    public v8d(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
-    }
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

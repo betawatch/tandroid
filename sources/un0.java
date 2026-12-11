@@ -1,104 +1,94 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.util.Pair;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class un0 extends View {
-    public final ho a;
-    public float b;
-    public ValueAnimator c;
-    public int d;
-    public final Paint e;
+public final class un0 extends ReplacementSpan {
+    public final Drawable a;
+    public final Drawable b;
+    public boolean c;
+    public boolean d;
+    public final ho e;
+    public final TextPaint f;
+    public final int h;
 
-    public un0(Context context) {
-        super(context);
-        this.b = 1.0f;
+    public un0(td2 td2Var, TextPaint textPaint, int i) {
+        this.f = textPaint;
         ho hoVar = new ho(false, false, true);
-        this.a = hoVar;
-        hoVar.n(0.3f, 250L, t63.h);
-        hoVar.setCallback(this);
-        hoVar.w(bm.M(11.5f));
-        hoVar.x(bm.o());
-        hoVar.u(-1);
+        this.e = hoVar;
+        hoVar.n(0.3f, 250L, r63.h);
+        hoVar.setCallback(td2Var);
+        hoVar.w(am.M(11.5f));
+        hoVar.x(am.o());
         hoVar.t("", true, true);
         hoVar.b = 17;
-        Paint paint = new Paint(1);
-        this.e = paint;
-        paint.setColor(-6915073);
-        setVisibility(8);
+        Drawable mutate = td2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
+        this.a = mutate;
+        Drawable mutate2 = td2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
+        this.b = mutate2;
+        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+        this.h = i;
+        hoVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    public final void a(int i, boolean z) {
-        if (!wo0.k()) {
-            i = 0;
-        }
-        if (i > 0) {
-            setVisibility(0);
-        }
-        ho hoVar = this.a;
-        if (z) {
-            hoVar.a();
-            if (i != this.d && i > 0) {
-                ValueAnimator valueAnimator = this.c;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.c = null;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.c = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 17));
-                this.c.addListener(new h0(this, (byte) 22));
-                k10.o(2.0f, this.c);
-                this.c.setDuration(200L);
-                this.c.start();
-            }
-        }
-        this.d = i;
-        int length = hoVar.i.length();
-        hoVar.t("x" + i, z, true);
-        int length2 = hoVar.i.length();
-        invalidate();
-        if (length != length2) {
-            requestLayout();
-        }
+    public static Pair a(td2 td2Var, TextPaint textPaint, int i) {
+        SpannableString spannableString = new SpannableString("d");
+        un0 un0Var = new un0(td2Var, textPaint, i);
+        spannableString.setSpan(un0Var, 0, 1, 33);
+        return new Pair(spannableString, un0Var);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
+    public final int b() {
+        return (int) (this.e.e() + am.M((this.d ? 8 : 0) + 16));
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.f;
+        int color = textPaint.getColor();
+        ho hoVar = this.e;
+        TextPaint textPaint2 = hoVar.a;
+        TextPaint textPaint3 = hoVar.a;
+        int color2 = textPaint2.getColor();
+        Drawable drawable = this.b;
+        Drawable drawable2 = this.a;
+        if (color != color2) {
+            hoVar.u(textPaint.getColor());
+            int color3 = textPaint3.getColor();
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+        }
         canvas.save();
-        canvas.translate(bm.M(3.0f), bm.M(3.0f));
-        Rect rect = bm.Q;
-        int M = bm.M(8.0f);
-        ho hoVar = this.a;
-        rect.set(0, 0, M + ((int) hoVar.c()), bm.M(20.0f));
-        RectF rectF = bm.P;
-        rectF.set(rect);
-        if (this.b != 1.0f) {
-            canvas.save();
-            float f = this.b;
-            canvas.scale(f, f, rect.centerX(), rect.centerY());
+        canvas.translate(f + ((!this.d || this.c) ? 0 : am.M(8.0f)), -am.M(0.2f));
+        if (this.h == 1) {
+            canvas.translate(am.M(1.5f), 0.0f);
+            drawable2.draw(canvas);
+        } else {
+            drawable.draw(canvas);
         }
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), bm.M(19.0f));
+        canvas.translate(am.M(16.0f), 0.0f);
+        Rect rect = am.Q;
+        rect.set(0, 0, (int) hoVar.c(), (int) hoVar.e);
         hoVar.setBounds(rect);
         hoVar.draw(canvas);
-        if (this.b != 1.0f) {
-            canvas.restore();
-        }
         canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + bm.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), TLObject.FLAG_30));
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b();
     }
 }

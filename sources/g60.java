@@ -6,21 +6,21 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class g60 extends c4 {
-    public static final Parcelable.Creator<g60> CREATOR = new eud(7);
-    public final nlc a;
-    public final sce b;
+    public static final Parcelable.Creator<g60> CREATOR = new ytd(7);
+    public final elc a;
+    public final lce b;
     public final h60 c;
-    public final gqe d;
+    public final ype d;
     public final String e;
 
-    public g60(nlc nlcVar, sce sceVar, h60 h60Var, gqe gqeVar, String str) {
-        this.a = nlcVar;
-        this.b = sceVar;
+    public g60(elc elcVar, lce lceVar, h60 h60Var, ype ypeVar, String str) {
+        this.a = elcVar;
+        this.b = lceVar;
         this.c = h60Var;
-        this.d = gqeVar;
+        this.d = ypeVar;
         this.e = str;
     }
 
@@ -37,13 +37,13 @@ public final class g60 extends c4 {
                     throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
                 }
             }
-            nlc nlcVar = this.a;
-            if (nlcVar != null) {
-                jSONObject.put("uvm", nlcVar.b());
+            elc elcVar = this.a;
+            if (elcVar != null) {
+                jSONObject.put("uvm", elcVar.b());
             }
-            gqe gqeVar = this.d;
-            if (gqeVar != null) {
-                jSONObject.put("prf", gqeVar.b());
+            ype ypeVar = this.d;
+            if (ypeVar != null) {
+                jSONObject.put("prf", ypeVar.b());
             }
             String str = this.e;
             if (str != null) {
@@ -51,7 +51,7 @@ public final class g60 extends c4 {
             }
             return jSONObject;
         } catch (JSONException e2) {
-            ffc.g("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
+            odc.g("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
             return null;
         }
     }
@@ -61,7 +61,7 @@ public final class g60 extends c4 {
             return false;
         }
         g60 g60Var = (g60) obj;
-        return m4f.a(this.a, g60Var.a) && m4f.a(this.b, g60Var.b) && m4f.a(this.c, g60Var.c) && m4f.a(this.d, g60Var.d) && m4f.a(this.e, g60Var.e);
+        return d4f.a(this.a, g60Var.a) && d4f.a(this.b, g60Var.b) && d4f.a(this.c, g60Var.c) && d4f.a(this.d, g60Var.d) && d4f.a(this.e, g60Var.e);
     }
 
     public final int hashCode() {
@@ -69,17 +69,17 @@ public final class g60 extends c4 {
     }
 
     public final String toString() {
-        return bh4.y("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
+        return ah4.y("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.k(parcel, 2, this.b, i);
-        r7f.k(parcel, 3, this.c, i);
-        r7f.k(parcel, 4, this.d, i);
-        r7f.l(parcel, 5, this.e);
-        r7f.s(parcel, r);
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.k(parcel, 2, this.b, i);
+        i7f.k(parcel, 3, this.c, i);
+        i7f.k(parcel, 4, this.d, i);
+        i7f.l(parcel, 5, this.e);
+        i7f.s(parcel, r);
     }
 }

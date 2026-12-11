@@ -1,78 +1,45 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public enum tu4 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(0, "unknown delay"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17(1, "input"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(2, "animation"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF37(3, "layout"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(4, "draw"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF57(5, "sync"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF67(6, "cmd issue"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF81(7, "swap buffers"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(31, "GPU_DURATION", "gpu"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF115(8, "total");
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tu4 implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final byte a;
+    public final String b;
+    public final byte c;
+    public long d;
+    public double e;
 
-    public /* synthetic */ tu4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    tu4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wu4 wu4Var = (wu4) obj;
-                if (wu4Var.G.get()) {
-                    long j2 = wu4Var.b;
-                    if (j2 == 0) {
-                        wu4Var.b = j;
-                    } else {
-                        long j3 = j - j2;
-                        int i = wu4Var.a;
-                        if (j3 >= 1000000000) {
-                            wu4Var.c = i;
-                            wu4Var.f = wu4Var.e.getAndSet(0);
-                            wu4Var.a = 0;
-                            wu4Var.b = j;
-                        } else {
-                            wu4Var.a = i + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(wu4Var.d);
-                    break;
-                }
-                break;
-            case 1:
-                hq6 hq6Var = (hq6) obj;
-                hq6Var.j = false;
-                hq6Var.e();
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                break;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j4 = zVar.v;
-                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
-                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
-                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    break;
-                }
-                break;
-        }
+    tu4(int i, String str) {
+        this(24, r7, str);
     }
 }

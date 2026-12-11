@@ -1,49 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ol1 extends nl1 {
-    public final /* synthetic */ byte a;
-    public final char b;
-
-    public /* synthetic */ ol1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+public abstract class ol1 implements gr8 {
+    public static ol1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            return length != 1 ? length != 2 ? new jl1(str) : new ml1(str.charAt(0), str.charAt(1)) : new ll1(str.charAt(0), (byte) 0);
+        }
+        return il1.f;
     }
 
-    @Override // rl1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
         }
-        return false;
+        return String.copyValueOf(cArr);
     }
 
-    @Override // nl1, rl1
-    public final rl1 c() {
-        switch (this.a) {
-            case 0:
-                return new ol1(this.b, (byte) 1);
-            default:
-                return new ol1(this.b, (byte) 0);
-        }
+    @Override // gr8
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
     }
 
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + rl1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + rl1.d(c) + "')";
-        }
+    public abstract boolean b(char c);
+
+    public ol1 c() {
+        return new jl1(this);
     }
 }

@@ -1,43 +1,128 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class otc extends t16 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ boolean o1;
-    public final /* synthetic */ Activity p1;
-    public final /* synthetic */ e q1;
-    public final /* synthetic */ k5 r1;
-    public final /* synthetic */ boolean s1;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class otc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public otc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = z3;
-        this.p1 = activity;
-        this.q1 = eVar;
-        this.r1 = k5Var;
-        this.s1 = z4;
+    public /* synthetic */ otc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // t16
-    public final void y0() {
-        ptc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        q9d q9dVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                break;
+            default:
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (q9dVar = zVar.R) != null) {
+                    if (i != 19) {
+                        wcf wcfVar = q9dVar.d;
+                        if (wcfVar == null) {
+                            q9dVar.b(3, null, j);
+                            break;
+                        } else {
+                            wcfVar.getClass();
+                            g9d g = j9d.g(q9dVar);
+                            if (g != null && g.i && (!z || j9d.G(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                j9d.x(g, q9dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                q9dVar.b(3, null, j);
+                                break;
+                            }
+                        }
+                    } else if (q9dVar.d == null) {
+                        q9dVar.b(3, null, j);
+                        break;
+                    } else {
+                        g9d g2 = j9d.g(q9dVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = li7.s1(g2.b).X1(Long.valueOf(j2));
+                                e S = LaunchActivity.S();
+                                if (g2 != null || !j9d.G(g2) || user == null || !user.bot) {
+                                    q9dVar.b(5, null, j);
+                                    break;
+                                } else if (S != null && S.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = S.getContext();
+                                    int i2 = g2.b;
+                                    ewb resourceProvider = S.getResourceProvider();
+                                    f9d f9dVar = new f9d(g2, q9dVar, j, bytes);
+                                    ArrayList arrayList = za5.a;
+                                    wa5 wa5Var = new wa5(new boolean[]{false}, f9dVar);
+                                    c D = c.D(i2);
+                                    boolean[] zArr = {false};
+                                    ou ouVar = new ou((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) wa5Var, (byte) 7);
+                                    if (!D.P()) {
+                                        za5.a.add(ouVar);
+                                        D.D0(ouVar);
+                                        am.g3(new qi4((Object) ouVar, (Object) zArr, (Object) wa5Var, (byte) 17), 10000L);
+                                        break;
+                                    } else {
+                                        ouVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    q9dVar.b(3, null, j);
+                                    break;
+                                }
+                            }
+                        }
+                        user = null;
+                        e S2 = LaunchActivity.S();
+                        if (g2 != null) {
+                        }
+                        q9dVar.b(5, null, j);
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ otc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

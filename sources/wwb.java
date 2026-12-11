@@ -1,42 +1,40 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wwb implements se9, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+public final class wwb extends l01 implements bwb {
+    public int e;
+    public final /* synthetic */ f0 f;
 
-    public /* synthetic */ wwb(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wwb(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                dk.T(themeActivity, 0, null, null);
-                break;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.Kj));
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        k01 k01Var = this.d;
+        if (k01Var != null) {
+            try {
+                int x0 = jwb.x0(null, jwb.Kj, false);
+                if (x0 != this.e) {
+                    this.e = x0;
+                    k01Var.setOuterColor(x0);
+                    k01Var.invalidate();
                 }
-                break;
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
         }
-    }
-
-    @Override // se9
-    public final int run() {
-        return this.b.A0();
     }
 }

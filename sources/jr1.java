@@ -1,46 +1,96 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jr1 implements Runnable {
+public final class jr1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kr1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ nc9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ bd9 n;
+    public final /* synthetic */ hw1 b;
 
-    public /* synthetic */ jr1(kr1 kr1Var, int i, boolean z, nc9 nc9Var, float f, float f2, bd9 bd9Var, byte b) {
+    public /* synthetic */ jr1(hw1 hw1Var, byte b) {
         this.a = b;
-        this.b = kr1Var;
-        this.c = i;
-        this.d = z;
-        this.e = nc9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = bd9Var;
+        this.b = hw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        fs1 fs1Var;
+        byte b = this.a;
+        hw1 hw1Var = this.b;
+        switch (b) {
             case 0:
-                bm.g3(new jr1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                kw1 kw1Var = this.b.s;
-                rg0 L6 = kw1Var.L6(this.c, true);
-                if (this.d) {
-                    i = ((e) kw1Var).currentAccount;
-                    xc9.d(kw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
-                    xc9.f();
+                r rVar = hw1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    hw1Var.q3.m();
+                    hw1Var.q3.setVisibility(4);
                     break;
                 }
+                break;
+            case 1:
+                hw1Var.da = am.M(30.0f);
+                hw1Var.O7();
+                break;
+            case 2:
+                if (hw1Var.fragmentView != null && (fs1Var = hw1Var.A0) != null) {
+                    fs1Var.invalidate();
+                    hw1Var.fragmentView.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                hw1Var.R.setVisibility(4);
+                break;
+            case 4:
+                if (animator.equals(hw1Var.v3)) {
+                    hw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 5:
+                if (animator.equals(hw1Var.v3)) {
+                    hw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                if (animator.equals(hw1Var.w3)) {
+                    hw1Var.x3 = 1.0f;
+                    hw1Var.Wc();
+                    hw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 7:
+                if (animator.equals(hw1Var.w3)) {
+                    hw1Var.x3 = 0.0f;
+                    hw1Var.Wc();
+                    hw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 8:
+                hw1Var.Z9 = false;
+                if (animator.equals(hw1Var.v3)) {
+                    hw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 9:
+                hw1Var.h5 = null;
+                break;
+            case 10:
+                hw1Var.hb = 1.0f;
+                hw1Var.a0.setVisibility(4);
+                hw1Var.d1.setVisibility(4);
+                hw1Var.O7();
+                break;
+            default:
+                hw1Var.hb = 0.0f;
+                hw1Var.O7();
                 break;
         }
     }

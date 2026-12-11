@@ -1,11 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class az4 extends Exception {
-    public static final /* synthetic */ int a = 0;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 
-    public az4(CharSequence charSequence, String str) {
-        super(charSequence != null ? charSequence.toString() : null);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class az4 {
+    public final List a;
+    public final boolean b;
+
+    public az4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            ih6.i("credentialOptions should not be empty");
+            throw null;
+        }
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((p43) it.next()) instanceof cz4) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
+                }
+            }
+            if (i > 0 && i != this.a.size()) {
+                ih6.i("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (p43 p43Var : this.a) {
+            }
+        }
     }
 }

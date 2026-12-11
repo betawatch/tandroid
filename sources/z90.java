@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class z90 extends q13 {
+public final class z90 extends o13 {
     public final int a;
     public final String b;
     public final int c;
@@ -29,8 +29,8 @@ public final class z90 extends q13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof q13) {
-            z90 z90Var = (z90) ((q13) obj);
+        if (obj instanceof o13) {
+            z90 z90Var = (z90) ((o13) obj);
             if (this.a == z90Var.a && this.b.equals(z90Var.b) && this.c == z90Var.c && this.d == z90Var.d && this.e == z90Var.e && this.f == z90Var.f && this.g == z90Var.g && this.h.equals(z90Var.h) && this.i.equals(z90Var.i)) {
                 return true;
             }
@@ -64,6 +64,6 @@ public final class z90 extends q13 {
         sb.append(", manufacturer=");
         sb.append(this.h);
         sb.append(", modelClass=");
-        return k10.k(sb, this.i, "}");
+        return j10.k(sb, this.i, "}");
     }
 }

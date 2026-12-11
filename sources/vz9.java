@@ -1,26 +1,12 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class vz9 extends hz2 {
-    public uga a;
-    public xp7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ uga d;
-    public int e;
+public final /* synthetic */ class vz9 extends dw4 implements tv4 {
+    public static final vz9 a = new vz9(3, vp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vz9(uga ugaVar, hz2 hz2Var) {
-        super(hz2Var);
-        this.d = ugaVar;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.Z(this);
+    @Override // tv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((vp4) obj).c(obj2, (dz2) obj3);
     }
 }

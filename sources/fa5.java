@@ -1,16 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class fa5 extends z2e {
-    public final /* synthetic */ l61 a;
+public final class fa5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ ha5 c;
+    public final /* synthetic */ hq7 d;
 
-    public fa5(l61 l61Var) {
-        this.a = l61Var;
+    public /* synthetic */ fa5(boolean[] zArr, ha5 ha5Var, hq7 hq7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = ha5Var;
+        this.d = hq7Var;
     }
 
-    @Override // z2e, qy0
-    public final boolean b() {
-        return !this.a.R;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hq7 hq7Var = this.d;
+        ha5 ha5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (!ha5Var.m) {
+                        hq7Var.dismiss();
+                        break;
+                    } else {
+                        am.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    if (!ha5Var.m) {
+                        hq7Var.dismiss();
+                        break;
+                    } else {
+                        am.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

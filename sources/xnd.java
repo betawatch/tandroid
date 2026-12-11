@@ -1,51 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xnd extends znd {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ znd r;
+public abstract class xnd {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xnd(znd zndVar, int i, int i2) {
-        super((byte) 0);
-        this.r = zndVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        ygf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // wmd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // wmd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // wmd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // znd, java.util.List
-    /* renamed from: l */
-    public final znd subList(int i, int i2) {
-        ygf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
+            }
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
+        }
+        return new String(cArr);
     }
 }

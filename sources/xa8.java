@@ -1,23 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class xa8 extends c4 {
-    public static final Parcelable.Creator<xa8> CREATOR = new rid((byte) 15);
-    public int a;
-    public Bundle b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class xa8 extends fgc {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        int i2 = this.a;
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        r7f.b(parcel, 3, this.b);
-        r7f.s(parcel, r);
+    static {
+        fgc.h(new xa8());
+    }
+
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ya8 ya8Var = (ya8) view;
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) ggcVar.H;
+        v25 v25Var = ya8Var.h;
+        r25 r25Var = ya8Var.e;
+        ya8Var.a = savedStarGift.gift.id;
+        ya8Var.setPadding(0, 0, 0, 0);
+        ya8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
+        ya8Var.b = (TL_stars.starGiftAttributeBackdrop) o5b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        ya8Var.c = (TL_stars.starGiftAttributePattern) o5b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
+        r25Var.e(ya8Var.b);
+        r25Var.f(ya8Var.c);
+        if (v25Var != null) {
+            v25Var.setBackdrop(ya8Var.b);
+            String concat = "#".concat(jh6.E(savedStarGift.gift.num, ','));
+            v25Var.b = concat;
+            v25Var.a.h(9, concat, false);
+        }
+        ya8Var.b(ggcVar.e, false);
+    }
+
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new ya8(ewbVar, context, true);
     }
 }

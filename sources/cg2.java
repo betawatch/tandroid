@@ -1,34 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cg2 implements czb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f32 b;
-    public final /* synthetic */ li1 c;
+public final class cg2 extends zyb {
+    public final /* synthetic */ byte m2;
 
-    public /* synthetic */ cg2(f32 f32Var, li1 li1Var, byte b) {
-        this.a = b;
-        this.b = f32Var;
-        this.c = li1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cg2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
     }
 
-    @Override // czb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        li1 li1Var = this.c;
-        f32 f32Var = this.b;
-        switch (b) {
-            case 0:
-                f32Var.d();
-                li1Var.a(wallPaper);
-                break;
-            default:
-                f32Var.d();
-                li1Var.a(wallPaper);
-                break;
-        }
+    @Override // zyb
+    public final boolean X0() {
+        byte b = this.m2;
+        return true;
     }
 }

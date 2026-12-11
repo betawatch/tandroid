@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Build;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class e45 extends n35 {
     public f45 E;
@@ -22,9 +22,9 @@ public final class e45 extends n35 {
     public final RectF M;
     public final q45 f;
     public final z35 h;
-    public final fxe n;
-    public final fxe r;
-    public fxe s;
+    public final xwe n;
+    public final xwe r;
+    public xwe s;
     public boolean w = true;
     public boolean x = true;
     public int y = 1;
@@ -42,7 +42,7 @@ public final class e45 extends n35 {
         char c = q45Var instanceof u45 ? (char) 2 : (char) 1;
         int i = Build.VERSION.SDK_INT;
         if (c == 2) {
-            fxe b45Var = i >= 29 ? new b45(this) : new a45(this, false);
+            xwe b45Var = i >= 29 ? new b45(this) : new a45(this, false);
             this.n = b45Var;
             this.r = b45Var;
         } else if (i >= 33) {
@@ -92,8 +92,8 @@ public final class e45 extends n35 {
         canvas.clipRect(bounds);
         canvas.translate(bounds.left, bounds.top);
         if (!canvas.isHardwareAccelerated()) {
-            fxe fxeVar = this.s;
-            fxeVar.getClass();
+            xwe xweVar = this.s;
+            xweVar.getClass();
         }
         this.s.c(canvas);
         canvas.restore();
@@ -113,16 +113,16 @@ public final class e45 extends n35 {
     @Override // n35
     public final void g(p45 p45Var) {
         boolean z = p45Var.a;
-        fxe fxeVar = this.r;
-        fxe fxeVar2 = z ? this.n : fxeVar;
-        fxe fxeVar3 = this.s;
-        if (fxeVar3 != fxeVar2) {
-            if (fxeVar3 != null) {
-                fxeVar3.b();
+        xwe xweVar = this.r;
+        xwe xweVar2 = z ? this.n : xweVar;
+        xwe xweVar3 = this.s;
+        if (xweVar3 != xweVar2) {
+            if (xweVar3 != null) {
+                xweVar3.b();
             }
-            this.s = fxeVar2;
-            fxeVar2.e(this.c / 255.0f);
-            if (this.s == fxeVar) {
+            this.s = xweVar2;
+            xweVar2.e(this.c / 255.0f);
+            if (this.s == xweVar) {
                 this.x = true;
             } else {
                 this.w = true;
@@ -177,8 +177,8 @@ public final class e45 extends n35 {
     public final void updateColors() {
         s45 s45Var = this.H;
         if (s45Var != null) {
-            this.I = nwb.r1(this.J / 255.0f, s45Var.b);
-            this.K = nwb.r1(this.L / 255.0f, this.H.b);
+            this.I = jwb.r1(this.J / 255.0f, s45Var.b);
+            this.K = jwb.r1(this.L / 255.0f, this.H.b);
         }
         this.w = true;
         this.x = true;

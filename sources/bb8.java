@@ -1,53 +1,62 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bb8 implements zkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ zu7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class bb8 extends ye9 {
+    public final /* synthetic */ boolean g3;
+    public final /* synthetic */ lb8 h3;
 
-    public /* synthetic */ bb8(zu7 zu7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = zu7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public bb8(lb8 lb8Var, Context context, ewb ewbVar, int i) {
+        super(context, ewbVar);
+        this.h3 = lb8Var;
+        this.g3 = i;
     }
 
-    @Override // zkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        zu7 zu7Var = this.d;
-        switch (b) {
-            case 0:
-                ((bc8) zu7Var).H0((boolean[]) obj4, this.b, this.c, (ya8) obj3, (k2b) obj, (u11) obj2);
-                break;
-            default:
-                h3b h3bVar = (h3b) zu7Var;
-                j15 j15Var = (j15) obj3;
-                ((u11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    t1b t1bVar = h3bVar.I2;
-                    if (t1bVar != null) {
-                        t1bVar.a(this.b, this.c, j15Var != null);
-                    }
-                    if (j15Var != null) {
-                        bm.f3(new c15(j15Var, (byte) 3));
-                        h3bVar.M0 = true;
-                    }
-                    h3bVar.dismiss();
-                    break;
-                }
-                break;
+    @Override // ye9
+    public final Integer b1(int i) {
+        lb8 lb8Var = this.h3;
+        if ((i < lb8Var.c0 || i >= lb8Var.d0) && (i < lb8Var.e0 || i >= lb8Var.f0)) {
+            return super.b1(i);
         }
+        return 0;
+    }
+
+    @Override // ye9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        lb8 lb8Var = this.h3;
+        rb8 rb8Var = lb8Var.F;
+        if (!lb8Var.H || rb8Var == null || lb8Var.G == null) {
+            return;
+        }
+        int save = canvas.save();
+        canvas.translate(rb8Var.getLeft() + lb8Var.G.getLeft(), lb8Var.G.getTop());
+        rb8Var.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        lb8 lb8Var = this.h3;
+        lb8Var.h();
+        if (lb8Var.L != null) {
+            if (lb8Var.K == null || !lb8Var.b()) {
+                return;
+            }
+            lb8Var.K.p(false);
+            return;
+        }
+        sb8 sb8Var = lb8Var.q0;
+        f5b f5bVar = this.g3 ? sb8Var.c : sb8Var.b;
+        if (f5bVar == null || !lb8Var.b()) {
+            return;
+        }
+        f5bVar.a();
     }
 }

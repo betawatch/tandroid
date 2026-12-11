@@ -1,96 +1,44 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.content.pm.PackageManager;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ev2 {
-    public static final Object b = new Object();
-    public static volatile ev2 c;
-    public final ConcurrentHashMap a;
+public final /* synthetic */ class ev2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConnectionsManager b;
+    public final /* synthetic */ int c;
 
-    public ev2(byte b2) {
-        switch (b2) {
+    public /* synthetic */ ev2(ConnectionsManager connectionsManager, int i, byte b) {
+        this.a = b;
+        this.b = connectionsManager;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ConnectionsManager connectionsManager = this.b;
+        switch (b) {
+            case 0:
+                connectionsManager.lambda$failNotRunningRequest$1(i);
+                break;
             case 1:
-                this.a = new ConcurrentHashMap(16);
+                connectionsManager.lambda$cancelRequestsForGuid$11(i);
+                break;
+            case 2:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 3:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 4:
+                connectionsManager.cancelRequest(i, true);
                 break;
             default:
-                this.a = new ConcurrentHashMap();
+                connectionsManager.cancelRequest(i, true);
                 break;
-        }
-    }
-
-    public static ev2 a() {
-        if (c == null) {
-            synchronized (b) {
-                if (c == null) {
-                    c = new ev2((byte) 0);
-                }
-            }
-        }
-        ev2 ev2Var = c;
-        o5f.h(ev2Var);
-        return ev2Var;
-    }
-
-    public final void b(Context context, ServiceConnection serviceConnection) {
-        if (!(serviceConnection instanceof djf)) {
-            ConcurrentHashMap concurrentHashMap = this.a;
-            if (concurrentHashMap.containsKey(serviceConnection)) {
-                try {
-                    try {
-                        context.unbindService((ServiceConnection) concurrentHashMap.get(serviceConnection));
-                    } catch (IllegalArgumentException | IllegalStateException | NoSuchElementException unused) {
-                    }
-                    return;
-                } finally {
-                    concurrentHashMap.remove(serviceConnection);
-                }
-            }
-        }
-        try {
-            context.unbindService(serviceConnection);
-        } catch (IllegalArgumentException | IllegalStateException | NoSuchElementException unused2) {
-        }
-    }
-
-    public final boolean c(Context context, String str, Intent intent, ServiceConnection serviceConnection, int i) {
-        ComponentName component = intent.getComponent();
-        if (component != null) {
-            String packageName = component.getPackageName();
-            "com.google.android.gms".equals(packageName);
-            try {
-                if ((ncd.a(context).a.getPackageManager().getApplicationInfo(packageName, 0).flags & TLObject.FLAG_21) != 0) {
-                    Log.w("ConnectionTracker", "Attempted to bind to a service in a STOPPED package.");
-                    return false;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-        }
-        if (serviceConnection instanceof djf) {
-            return context.bindService(intent, serviceConnection, i);
-        }
-        ConcurrentHashMap concurrentHashMap = this.a;
-        ServiceConnection serviceConnection2 = (ServiceConnection) concurrentHashMap.putIfAbsent(serviceConnection, serviceConnection);
-        if (serviceConnection2 != null && serviceConnection != serviceConnection2) {
-            Log.w("ConnectionTracker", String.format("Duplicate binding with the same ServiceConnection: %s, %s, %s.", serviceConnection, str, intent.getAction()));
-        }
-        try {
-            boolean bindService = context.bindService(intent, serviceConnection, i);
-            if (bindService) {
-                return bindService;
-            }
-            return false;
-        } finally {
-            concurrentHashMap.remove(serviceConnection, serviceConnection);
         }
     }
 }

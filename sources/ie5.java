@@ -3,13 +3,13 @@
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ie5 implements lt5 {
+public final class ie5 implements kt5 {
     public float a;
     public TLRPC.FileLocation b;
     public TLRPC.FileLocation c;
-    public ws5 d;
+    public vs5 d;
     public final long e;
     public final /* synthetic */ xe5 f;
 
@@ -18,15 +18,15 @@ public final class ie5 implements lt5 {
         this.e = j;
     }
 
-    @Override // lt5
+    @Override // kt5
     public final void J(float f) {
         this.f.h1.O(this.d, f);
         a(f);
     }
 
-    @Override // lt5
+    @Override // kt5
     public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        bm.f3(new jj1((lt5) this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
+        am.f3(new kj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
     }
 
     public final void a(float f) {
@@ -41,9 +41,9 @@ public final class ie5 implements lt5 {
                         ih5 ih5Var = mh5Var.y;
                         ih5Var.setProgress(f);
                         if (f < 1.0f) {
-                            bm.W3(ih5Var, true, 1.0f, true, true);
+                            am.W3(ih5Var, true, 1.0f, true, true);
                         } else {
-                            bm.W3(ih5Var, false, 1.0f, true, true);
+                            am.W3(ih5Var, false, 1.0f, true, true);
                         }
                     }
                 }
@@ -51,31 +51,31 @@ public final class ie5 implements lt5 {
         }
     }
 
-    @Override // lt5
+    @Override // kt5
     public final boolean e() {
         return true;
     }
 
-    @Override // lt5
-    public final el8 getCloseIntoObject() {
+    @Override // kt5
+    public final vk8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // lt5
+    @Override // kt5
     public final String getInitialSearchString() {
         return null;
     }
 
-    @Override // lt5
+    @Override // kt5
     public final boolean y() {
         return false;
     }
 
-    @Override // lt5
+    @Override // kt5
     public final void U() {
     }
 
-    @Override // lt5
+    @Override // kt5
     public final void P(boolean z, boolean z2) {
     }
 }

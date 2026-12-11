@@ -1,23 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class dv5 extends c4 {
-    public static final Parcelable.Creator<dv5> CREATOR = new mce((byte) 7);
+public final class dv5 extends pj2 {
+    public final x41 s;
+    public jj2 w;
+    public long x;
+    public volatile boolean y;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof dv5);
+    public dv5(o93 o93Var, u93 u93Var, sr4 sr4Var, int i, Object obj, x41 x41Var) {
+        super(o93Var, u93Var, 2, sr4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = x41Var;
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // ig6
+    public final void a() {
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+        }
+        try {
+            u93 b = this.b.b(this.x);
+            hab habVar = this.r;
+            kd3 kd3Var = new kd3(habVar, b.e, habVar.open(b));
+            while (!this.y) {
+                try {
+                    int b2 = this.s.a.b(kd3Var, x41.s);
+                    boolean z = false;
+                    g5f.p(b2 != 1);
+                    if (b2 == 0) {
+                        z = true;
+                    }
+                    if (!z) {
+                        break;
+                    }
+                } finally {
+                    this.x = kd3Var.d - this.b.e;
+                    this.s.a();
+                }
+            }
+        } finally {
+            hqe.a(this.r);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        r7f.s(parcel, r7f.r(parcel, 20293));
+    @Override // ig6
+    public final void c() {
+        this.y = true;
     }
 }

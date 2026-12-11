@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fxd {
-    public static final fxd c;
-    public static final fxd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class fxd implements fy7 {
+    public static final fxd a = new fxd();
 
     static {
-        if (xxd.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new fxd(false, null);
-            c = new fxd(true, null);
-        }
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
     }
 
-    public fxd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

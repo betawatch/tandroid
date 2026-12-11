@@ -1,26 +1,26 @@
 // default package
 
-import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class py2 extends o8 {
-    public final /* synthetic */ uy2 p;
+    public final /* synthetic */ ry2 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py2(uy2 uy2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = uy2Var;
+    public py2(ry2 ry2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ry2Var;
     }
 
     @Override // o8, android.widget.PopupWindow
     public final void dismiss() {
         d(true);
-        yy2 yy2Var = this.p.a;
-        yy2Var.k = null;
-        yy2Var.K = false;
-        if (yy2Var.R) {
-            yy2Var.b();
+        vy2 vy2Var = this.p.a;
+        vy2Var.k = null;
+        vy2Var.K = false;
+        if (vy2Var.R) {
+            vy2Var.b();
         }
     }
 }

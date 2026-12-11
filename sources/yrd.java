@@ -1,14 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class yrd {
-    public static final ib4 a;
-    public static final ib4[] b;
+    public static final hb4 a;
+    public static final hb4[] b;
 
     static {
-        ib4 ib4Var = new ib4("moduleinstall", 7L);
-        a = ib4Var;
-        b = new ib4[]{ib4Var};
+        hb4 hb4Var = new hb4("sms_code_autofill", 2L);
+        hb4 hb4Var2 = new hb4("sms_code_browser", 2L);
+        hb4 hb4Var3 = new hb4("sms_retrieve", 1L);
+        a = hb4Var3;
+        b = new hb4[]{hb4Var, hb4Var2, hb4Var3, new hb4("user_consent", 3L)};
     }
 }

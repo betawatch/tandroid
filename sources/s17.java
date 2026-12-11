@@ -1,45 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class s17 extends t17 {
-    public final Object a = new Object();
-    public Executor b;
-    public cv4 c;
-    public x07 d;
-    public ArrayList e;
+public final class s17 {
+    public byte a = 1;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public Bundle e;
 
-    public String j() {
-        return null;
+    public s17() {
+        this.b = Build.VERSION.SDK_INT >= 30;
     }
-
-    public String k() {
-        return null;
-    }
-
-    public final void l(x07 x07Var, ArrayList arrayList) {
-        if (x07Var == null) {
-            c9d.i("groupRoute must not be null");
-            return;
-        }
-        synchronized (this.a) {
-            Executor executor = this.b;
-            if (executor != null) {
-                executor.execute(new q17(this, this.c, x07Var, arrayList, (byte) 1));
-            } else {
-                this.d = x07Var;
-                this.e = new ArrayList(arrayList);
-            }
-        }
-    }
-
-    public abstract void m(String str);
-
-    public abstract void n(String str);
-
-    public abstract void o(List list);
 }

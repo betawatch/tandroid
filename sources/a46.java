@@ -1,49 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class a46 implements a58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gub b;
-    public final /* synthetic */ float c;
+public final class a46 extends hw1 {
+    public final /* synthetic */ l46 Zd;
 
-    public /* synthetic */ a46(gub gubVar, float f, byte b) {
-        this.a = b;
-        this.b = gubVar;
-        this.c = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a46(l46 l46Var) {
+        super(null);
+        this.Zd = l46Var;
     }
 
-    @Override // a58
-    public final void Q(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        gub gubVar = this.b;
-        switch (b) {
-            case 0:
-                gubVar.B0 = true;
-                gubVar.setBaseFontSize((int) (f2 * f));
-                break;
-            default:
-                gubVar.B0 = true;
-                gubVar.setBaseFontSize((int) (f2 * f));
-                break;
-        }
+    @Override // hw1
+    public final boolean Y7() {
+        return false;
     }
 
-    @Override // a58
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+    @Override // hw1, r02
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, jw5
+    public final Activity getParentActivity() {
+        return am.X(this.Zd.getContext());
+    }
+
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final ewb getResourceProvider() {
+        return this.Zd.q1;
+    }
+
+    @Override // hw1, r02
+    public final TLRPC.User i() {
+        return djc.h(this.currentAccount).f();
+    }
+
+    @Override // hw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

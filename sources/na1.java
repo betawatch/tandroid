@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class na1 extends ei5 {
     public final /* synthetic */ int w0;
@@ -22,23 +22,23 @@ public final class na1 extends ei5 {
     }
 
     @Override // ei5
-    public final void r0(HashSet hashSet) {
+    public final void s0(HashSet hashSet) {
         int size = hashSet.size();
         int i = this.w0;
         if (size == 1) {
-            TLRPC.User X1 = xi7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = xi7.s1(i).Y1(X1.id);
+            TLRPC.User X1 = li7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = li7.s1(i).Y1(X1.id);
             if (Y1 == null) {
                 TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = xi7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new jh7((Object) this, i, (Object) X1, (byte) 2));
+                tL_users_getFullUser.id = li7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new wg7((Object) this, i, (Object) X1, (byte) 2));
                 return;
             }
-            ptc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+            gtc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
         } else {
             TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
             createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new jh7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new wg7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
         }
         finishFragment();
     }

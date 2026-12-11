@@ -1,60 +1,130 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nga implements Executor {
-    public static final Logger f = Logger.getLogger(nga.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final iw4 e = new iw4(this);
+public abstract class nga {
+    public static final dk6 b = new dk6("Session", null);
+    public final ynd a;
 
-    public nga(Executor executor) {
-        o5f.h(executor);
-        this.a = executor;
+    public nga(Context context, String str, String str2) {
+        ynd yndVar;
+        try {
+            yndVar = jkd.b(context).b0(str, str2, new hjd(this));
+        } catch (RemoteException | om7 e) {
+            jkd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", fld.class.getSimpleName());
+            yndVar = null;
+        }
+        this.a = yndVar;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        o5f.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i == 4 || i == 3) {
-                this.b.add(runnable);
-                return;
-            }
-            long j = this.d;
-            m0a m0aVar = new m0a(runnable, (byte) 1);
-            this.b.add(m0aVar);
-            this.c = 2;
+    public final String a() {
+        f5f.e("Must be called from the main thread.");
+        ynd yndVar = this.a;
+        if (yndVar != null) {
             try {
-                this.a.execute(this.e);
-                if (this.c == 2) {
-                    synchronized (this.b) {
-                        if (this.d == j && this.c == 2) {
-                            this.c = 3;
-                        }
-                    }
-                }
-            } catch (Error | RuntimeException e) {
-                synchronized (this.b) {
-                    int i2 = this.c;
-                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(m0aVar);
-                    if (!(e instanceof RejectedExecutionException) || z) {
-                        throw e;
-                    }
-                }
+                lnd lndVar = (lnd) yndVar;
+                Parcel T = lndVar.T(lndVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", ynd.class.getSimpleName());
             }
+        }
+        return null;
+    }
+
+    public final boolean b() {
+        f5f.e("Must be called from the main thread.");
+        ynd yndVar = this.a;
+        if (yndVar != null) {
+            try {
+                lnd lndVar = (lnd) yndVar;
+                Parcel T = lndVar.T(lndVar.R(), 5);
+                int i = ztd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", ynd.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        f5f.e("Must be called from the main thread.");
+        ynd yndVar = this.a;
+        if (yndVar != null) {
+            try {
+                lnd lndVar = (lnd) yndVar;
+                Parcel T = lndVar.T(lndVar.R(), 6);
+                int i = ztd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", ynd.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i) {
+        ynd yndVar = this.a;
+        if (yndVar == null) {
+            return;
+        }
+        try {
+            lnd lndVar = (lnd) yndVar;
+            Parcel R = lndVar.R();
+            R.writeInt(i);
+            lndVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", ynd.class.getSimpleName());
         }
     }
 
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    public final int e() {
+        f5f.e("Must be called from the main thread.");
+        ynd yndVar = this.a;
+        if (yndVar != null) {
+            try {
+                lnd lndVar = (lnd) yndVar;
+                Parcel T = lndVar.T(lndVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    lnd lndVar2 = (lnd) yndVar;
+                    Parcel T2 = lndVar2.T(lndVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", ynd.class.getSimpleName());
+            }
+        }
+        return 0;
+    }
+
+    public final mq5 f() {
+        ynd yndVar = this.a;
+        if (yndVar != null) {
+            try {
+                lnd lndVar = (lnd) yndVar;
+                Parcel T = lndVar.T(lndVar.R(), 1);
+                mq5 T2 = hy7.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", ynd.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

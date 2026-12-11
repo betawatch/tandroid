@@ -1,102 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class up7 extends Drawable {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final gn d;
-    public boolean e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class up7 implements Runnable {
+    public final InputStream a;
+    public final Socket b;
+    public final /* synthetic */ cq7 c;
 
-    public up7(Context context) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new gn(new o97(this, (byte) 11), 200L, t63.g, 0);
-        this.a = k10.e(context, R.drawable.filled_sound_on);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.O(1.566f));
-        paint.setColor(-1);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Join join = Paint.Join.ROUND;
-        paint.setStrokeJoin(join);
-        paint2.setStyle(style);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStrokeWidth(bm.O(4.5f));
-        paint2.setColor(-65536);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeJoin(join);
+    public up7(cq7 cq7Var, InputStream inputStream, Socket socket) {
+        this.c = cq7Var;
+        this.a = inputStream;
+        this.b = socket;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, dv7.d4, 31);
-        Drawable drawable = this.a;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.d.d(this.e);
-        if (d > 0.0f) {
-            float O = bm.O(0.783f);
-            float centerX = (bounds.centerX() - bm.M(9.0f)) + O;
-            float centerY = (bounds.centerY() - bm.M(9.0f)) + O;
-            float M = (bm.M(9.0f) + bounds.centerX()) - O;
-            float M2 = (bm.M(9.0f) + bounds.centerY()) - O;
-            if (this.e) {
-                centerX = bm.U1(M, centerX, d);
-                centerY = bm.U1(M2, centerY, d);
-            } else {
-                M = bm.U1(centerX, M, d);
-                M2 = bm.U1(centerY, M2, d);
+    @Override // java.lang.Runnable
+    public final void run() {
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        cq7 cq7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
             }
-            float f = M2;
-            float f2 = centerX;
-            float f3 = centerY;
-            float f4 = M;
-            canvas.drawLine(f2, f3, f4, f, this.c);
-            int min = (int) (Math.min(1.0f, d * 10.0f) * 255.0f);
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawLine(f2, f3, f4, f, paint);
+        } catch (Exception e) {
+            e = e;
         }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        try {
+            yp7 yp7Var = new yp7(cq7Var, new xp7((byte) 0), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                yp7Var.c();
+            }
+            cq7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                cq7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+            }
+            cq7.c(outputStream2);
+            cq7.c(inputStream);
+            cq7.c(socket);
+            ((List) cq7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            cq7.c(outputStream2);
+            cq7.c(inputStream);
+            cq7.c(socket);
+            ((List) cq7Var.c.c).remove(this);
+            throw th;
+        }
+        cq7.c(inputStream);
+        cq7.c(socket);
+        ((List) cq7Var.c.c).remove(this);
     }
 }

@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class c8f implements sy7 {
-    public static final c8f a = new c8f();
-
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
+public abstract class c8f {
+    public final kl7 a(ml7 ml7Var) {
+        ByteBuffer byteBuffer = ml7Var.c;
+        byteBuffer.getClass();
+        g5f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(ml7Var, byteBuffer);
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    public abstract kl7 b(ml7 ml7Var, ByteBuffer byteBuffer);
 }

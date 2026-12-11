@@ -1,42 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z8c b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ o8c(z8c z8cVar, byte b) {
-        this.a = b;
-        this.b = z8cVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class o8c {
+    public TLRPC.TL_forumTopic a;
+    public a1a b;
+    public final /* synthetic */ s8c c;
+
+    public o8c(s8c s8cVar) {
+        this.c = s8cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ra6 ra6Var;
-        byte b = this.a;
-        z8c z8cVar = this.b;
-        switch (b) {
-            case 0:
-                z8cVar.P = null;
-                z8cVar.j();
-                break;
-            default:
-                long j = z8cVar.b;
-                if (!z8cVar.d && z8cVar.y > 0.0f && (ra6Var = (ra6) z8cVar.r.getLayoutManager()) != null && ra6Var.M0() >= z8cVar.s.c.size() - 3) {
-                    if (!z8cVar.i()) {
-                        f7c f7cVar = xi7.s1(z8cVar.a).j4;
-                        long j2 = -j;
-                        if (!f7cVar.e(j2)) {
-                            f7cVar.o(j2);
-                            break;
-                        }
-                    } else {
-                        z8cVar.j();
-                        break;
-                    }
-                }
-                break;
+    public final long a() {
+        a1a a1aVar = this.b;
+        if (a1aVar != null) {
+            return a1aVar.a;
         }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = s8c.r0;
+        return this.c.c ? fi3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

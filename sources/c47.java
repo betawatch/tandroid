@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i47 b;
-    public final /* synthetic */ po8 c;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-    public /* synthetic */ c47(i47 i47Var, po8 po8Var, byte b) {
-        this.a = b;
-        this.b = i47Var;
-        this.c = po8Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public class c47 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public c47(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        po8 po8Var = this.c;
-        i47 i47Var = this.b;
-        switch (b) {
-            case 0:
-                i47Var.p.S(i47Var.f0(po8Var));
-                i47Var.l.w(po8Var.q().a(17) ? po8Var.y0() : o0c.a);
-                break;
-            default:
-                i47Var.p.S(i47Var.f0(po8Var));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c47)) {
+            return false;
+        }
+        c47 c47Var = (c47) obj;
+        int i = c47Var.c;
+        String str = c47Var.a;
+        int i2 = c47Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

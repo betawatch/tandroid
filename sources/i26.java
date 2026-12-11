@@ -1,25 +1,23 @@
 // default package
 
-import java.util.Map;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i26 implements sy7 {
-    public final /* synthetic */ byte a;
+public final class i26 implements glc {
+    public static final SimpleDateFormat a;
 
-    @Override // x54
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    }
+
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                throw new a64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                ty7 ty7Var = (ty7) obj2;
-                ty7Var.a(b59.f, entry.getKey());
-                ty7Var.a(b59.g, entry.getValue());
-                return;
-            default:
-                throw new a64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-        }
+        ((hlc) obj2).b(a.format((Date) obj));
     }
 }

@@ -1,45 +1,41 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e42 implements xe9, j42 {
-    public final /* synthetic */ s42 a;
+public final class e42 {
+    public final int a;
+    public final long b;
 
-    public /* synthetic */ e42(s42 s42Var) {
-        this.a = s42Var;
+    public e42(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // j42
-    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
-        s42 s42Var = this.a;
-        s42Var.d.W(true);
-        s42Var.V.b(tL_userContact_old2, z, i, j);
-    }
-
-    @Override // xe9
-    public final boolean d(int i, View view) {
-        Object O;
-        s42 s42Var = this.a;
-        mf9 adapter = s42Var.L.getAdapter();
-        o42 o42Var = s42Var.R;
-        if (adapter == o42Var) {
-            O = o42Var.E(i);
-        } else {
-            m42 m42Var = s42Var.Q;
-            O = m42Var.O(m42Var.S(i), m42Var.Q(i));
+    public static e42 a(Object obj) {
+        if (obj instanceof mx2) {
+            return new e42(2, ((mx2) obj).a);
         }
-        if (O == null) {
+        if (obj instanceof TLRPC.User) {
+            return new e42(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || e42.class != obj.getClass()) {
             return false;
         }
-        s42Var.d0((r42) view, O);
-        return true;
+        e42 e42Var = (e42) obj;
+        return this.b == e42Var.b && this.a == e42Var.a;
     }
 
-    @Override // j42
-    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+    public final int hashCode() {
+        return Objects.hash(zr8.b(this.a), Long.valueOf(this.b));
     }
 }

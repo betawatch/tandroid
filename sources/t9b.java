@@ -1,40 +1,29 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class t9b {
-    public boolean a;
-    public String b;
-    public long c;
-    public am1 d;
-    public am1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+public final class t9b extends of2 {
+    public final /* synthetic */ boolean[] d1;
+    public final /* synthetic */ cab e1;
+    public final /* synthetic */ v9b f1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t9b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t9b(v9b v9bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, cab cabVar) {
+        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.f1 = v9bVar;
+        this.d1 = zArr;
+        this.e1 = cabVar;
     }
 
-    public final void a(int i, int i2, int i3, ykc ykcVar) {
-        if (this.k) {
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            cab cabVar = this.e1;
+            if (m41.a(cabVar)) {
+                m41.C(this.f1.a.first_name, cabVar).j();
+            }
         }
-        this.k = true;
-        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-        tL_loadAsyncGraph.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new u0b(this, ykcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

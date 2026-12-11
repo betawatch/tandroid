@@ -5,9 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class t3 extends AbstractList implements bx5 {
+public abstract class t3 extends AbstractList implements zw5 {
     public boolean a;
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -50,7 +50,7 @@ public abstract class t3 extends AbstractList implements bx5 {
         if (this.a) {
             return;
         }
-        c9d.b();
+        t8d.b();
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List

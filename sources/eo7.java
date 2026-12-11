@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class eo7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+    public final HashMap a = new HashMap();
+
+    public eo7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            do7 do7Var = (do7) it.next();
+            do7Var.getClass();
+            if (this.a.containsKey(xr5.class)) {
+                Integer num = (Integer) hashMap.get(xr5.class);
+                f5f.h(num);
+                if (num.intValue() <= 0) {
+                }
+            }
+            this.a.put(xr5.class, do7Var.a);
+            hashMap.put(xr5.class, 0);
+        }
+    }
 }

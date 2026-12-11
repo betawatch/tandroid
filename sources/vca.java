@@ -1,29 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class vca extends View {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ float b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vca implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ifa b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ TLRPC.Message d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vca(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    public /* synthetic */ vca(ifa ifaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = ifaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        ifa ifaVar = this.b;
+        switch (b) {
+            case 0:
+                ifaVar.getMessagesController().Z3(updates, false);
+                am.f3(new jda(ifaVar, message, z, (byte) 1));
+                break;
+            default:
+                ifaVar.getMessagesController().Z3(updates, false);
+                am.f3(new jda(ifaVar, message, z, (byte) 0));
+                break;
         }
     }
 }

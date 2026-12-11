@@ -1,48 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p2c extends c4 {
-    public static final Parcelable.Creator<p2c> CREATOR = new ind((byte) 9);
-    public final n2c a;
-    public final String b;
-
-    static {
-        new p2c("supported", null);
-        new p2c("not-supported", null);
+public enum p2c extends a5c {
+    public p2c() {
+        super("RawtextLessthanSign", 13);
     }
 
-    public p2c(String str, String str2) {
-        o5f.h(str);
-        try {
-            this.a = n2c.a(str);
-            this.b = str2;
-        } catch (o2c e) {
-            throw new IllegalArgumentException(e);
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.m('/')) {
+            k2cVar.e();
+            k2cVar.a(a5c.E);
+        } else {
+            k2cVar.f('<');
+            k2cVar.c = a5c.e;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof p2c)) {
-            return false;
-        }
-        p2c p2cVar = (p2c) obj;
-        return mef.a(this.a, p2cVar.a) && mef.a(this.b, p2cVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.s(parcel, r);
     }
 }

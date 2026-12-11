@@ -1,22 +1,10 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class si extends wgc {
-    public final /* synthetic */ AlertDialog$Builder e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public si(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (fvb) null);
-        this.e = alertDialog$Builder;
-    }
-
-    @Override // wgc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.e.a.J0.run();
-        super.onClick(view);
+public final class si extends ox7 {
+    @Override // ox7
+    public final CharSequence d(int i) {
+        return jh6.G(i, "Hours", new Object[0]);
     }
 }

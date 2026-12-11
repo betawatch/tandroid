@@ -1,12 +1,14 @@
 // default package
 
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yt9 implements View.OnLongClickListener {
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        return true;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class yt9 {
+    public int a;
+    public long b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f;
 }

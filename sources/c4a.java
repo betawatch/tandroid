@@ -1,51 +1,136 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c4a extends FrameLayout implements fwb {
-    private final Path a;
-    public qm0 b;
+public final class c4a extends View {
+    public b4a a;
+    public final fn b;
+    public final rm0 c;
+    public sc9 d;
+    public boolean e;
+    private final Path f;
+    public final RectF h;
+    public final RectF n;
+    public boolean r;
+    public final /* synthetic */ d4a s;
 
-    public c4a(Activity activity) {
-        super(activity);
-        this.a = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(qm0 qm0Var) {
-        this.b = qm0Var;
-        setBackground(qm0Var);
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        qm0 qm0Var = this.b;
-        if (qm0Var != null) {
-            qm0Var.updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c4a(d4a d4aVar, Context context) {
+        super(context);
+        this.s = d4aVar;
+        this.b = new fn(this, 0L, 260L, r63.h);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF();
+        n7f.a(this);
+        tm0 tm0Var = d4aVar.w;
+        if (tm0Var != null) {
+            rm0 c = tm0Var.c(this, null, false);
+            c.q(d4aVar.x);
+            c.v(am.M(5.0f));
+            c.s = false;
+            pm0 pm0Var = c.j0;
+            if (pm0Var != null) {
+                pm0Var.g(false);
+            }
+            zr8.r(c, am.M(6.0f), 4.0f);
+            this.c = c;
         }
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        b4a b4aVar = this.a;
+        if (b4aVar != null) {
+            b4aVar.o = z;
+            fn fnVar = this.b;
+            if (z2) {
+                b4aVar.h = b4aVar.M;
+                b4aVar.f = b4aVar.N;
+                b4aVar.g = b4aVar.O;
+                fnVar.e(true, 0.0f);
+            } else {
+                fnVar.e(true, 1.0f);
+            }
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r) {
+            return;
+        }
+        b4a b4aVar = this.a;
+        if (b4aVar != null) {
+            b4aVar.a();
+        }
+        this.r = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r) {
+            b4a b4aVar = this.a;
+            if (b4aVar != null) {
+                b4aVar.b();
+            }
+            this.r = false;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        d4a d4aVar = this.s;
+        Paint paint = d4aVar.y;
+        int width = (getWidth() - this.a.z) / 2;
+        int height = getHeight();
+        b4a b4aVar = this.a;
+        int i = b4aVar.A;
+        int i2 = (height - i) / 2;
+        rm0 rm0Var = this.c;
+        if (rm0Var != null) {
+            Rect rect = am.Q;
+            rect.set(width, i2, b4aVar.z + width, i + i2);
+            RectF rectF = this.n;
+            rectF.set(rect);
+            RectF rectF2 = this.h;
+            if (!rectF.equals(rectF2)) {
+                rectF2.set(rectF);
+                tc9.h(rectF2, rectF, this.f);
+            }
+            rect.inset(-am.M(4.0f), -am.M(4.0f));
+            rect.right = am.M(1.0f) + rect.right;
+            rm0Var.setBounds(rect);
+            canvas.save();
+            canvas.clipPath(this.f);
+            rm0Var.draw(canvas);
+            ewb ewbVar = d4aVar.c;
+            paint.setColor((ewbVar == null ? !jwb.I.o() : !ewbVar.b()) ? -1 : 687865855);
+            canvas.drawPath(this.f, paint);
+            canvas.restore();
+        }
+        this.a.d(canvas, width, i2, this.b.e(false, 1.0f), 1.0f, false, false, 0.0f);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = am.M(8.67f);
+        b4a b4aVar = this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M + (b4aVar != null ? b4aVar.z : am.M(44.33f)), TLObject.FLAG_30), i2);
     }
 }

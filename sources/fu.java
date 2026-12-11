@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fu implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,33 +36,33 @@ public final /* synthetic */ class fu implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                ew8 ew8Var = (ew8) obj;
-                ysc yscVar = ew8Var.c;
-                int i = yscVar.x;
+                vv8 vv8Var = (vv8) obj;
+                psc pscVar = vv8Var.c;
+                int i = pscVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        yscVar.c(i + 1, true);
+                        pscVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    yscVar.c(i - 1, true);
+                    pscVar.c(i - 1, true);
                 }
-                ew8Var.b = false;
+                vv8Var.b = false;
                 break;
             case 4:
-                dz9 dz9Var = ((sy9) obj).a;
-                if (dz9Var.t0 != f) {
-                    dz9Var.t0 = f;
-                    dz9Var.r();
-                    dz9Var.f.requestLayout();
+                uy9 uy9Var = ((jy9) obj).a;
+                if (uy9Var.t0 != f) {
+                    uy9Var.t0 = f;
+                    uy9Var.r();
+                    uy9Var.f.requestLayout();
                     break;
                 }
                 break;
             default:
-                pz9 pz9Var = (pz9) obj;
-                pz9Var.i = f;
-                b94 b94Var = pz9Var.f;
-                if (b94Var != null) {
-                    b94Var.R(f);
+                gz9 gz9Var = (gz9) obj;
+                gz9Var.i = f;
+                a94 a94Var = gz9Var.f;
+                if (a94Var != null) {
+                    a94Var.R(f);
                     break;
                 }
                 break;

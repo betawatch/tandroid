@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fc1 implements vv4 {
+public final /* synthetic */ class fc1 implements tv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ fc1(xp7 xp7Var, wp7 wp7Var) {
+    public /* synthetic */ fc1(kp7 kp7Var, jp7 jp7Var) {
         this.a = (byte) 1;
-        this.b = xp7Var;
+        this.b = kp7Var;
     }
 
-    @Override // vv4
+    @Override // tv4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        whc whcVar = whc.a;
+        mhc mhcVar = mhc.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
                 ((a2) obj4).invoke((Throwable) obj);
                 break;
             case 1:
-                xp7 xp7Var = (xp7) obj4;
-                xp7.h.set(xp7Var, null);
-                xp7Var.f(null);
+                kp7 kp7Var = (kp7) obj4;
+                kp7.h.set(kp7Var, null);
+                kp7Var.f(null);
                 break;
             default:
-                ((ica) obj4).b();
+                ((bca) obj4).b();
                 break;
         }
-        return whcVar;
+        return mhcVar;
     }
 
     public /* synthetic */ fc1(Object obj, byte b) {

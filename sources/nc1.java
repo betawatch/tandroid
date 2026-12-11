@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class nc1 extends Drawable {
     public static final lc1 H = new lc1((byte) 0);
@@ -33,27 +33,27 @@ public final class nc1 extends Drawable {
     public float v;
     public float w;
     public float x;
-    public final float a = bm.M(18.0f);
-    public final float b = bm.M(22.0f);
+    public final float a = am.M(18.0f);
+    public final float b = am.M(22.0f);
     public final float c = 2.4f;
-    public final float d = bm.M(12.0f);
-    public final float e = bm.M(1.5f);
+    public final float d = am.M(12.0f);
+    public final float e = am.M(1.5f);
     public final float f = 3600.0f;
     public final float g = 0.25f;
     private final Path y = new Path();
     public final float[] z = new float[4];
     public int A = -1;
     public float E = 1.0f;
-    public final ct0 F = new ct0(this, 21);
-    public int G = dv7.d4;
+    public final ct0 F = new ct0(this, 20);
+    public int G = ru7.d4;
 
     public nc1() {
         mc1 mc1Var = new mc1();
         this.q = mc1Var;
         mc1Var.a = 1.0f;
         mc1Var.b = 0.0f;
-        mc1Var.c = bm.M(0.5f);
-        mc1Var.d = bm.M(8.5f);
+        mc1Var.c = am.M(0.5f);
+        mc1Var.d = am.M(8.5f);
         mc1Var.e = 1.0f;
         mc1Var.f = 1.0f;
         mc1Var.g = (short) 61;
@@ -61,8 +61,8 @@ public final class nc1 extends Drawable {
         this.r = mc1Var2;
         mc1Var2.a = 0.82f;
         mc1Var2.b = 0.6f;
-        mc1Var2.c = bm.M(0.0f);
-        mc1Var2.d = bm.M(4.25f);
+        mc1Var2.c = am.M(0.0f);
+        mc1Var2.d = am.M(4.25f);
         mc1Var2.e = 0.55f;
         mc1Var2.f = 0.55f;
         mc1Var2.g = (short) 128;
@@ -70,7 +70,7 @@ public final class nc1 extends Drawable {
     }
 
     public static int e(int i) {
-        return i != 0 ? i != 1 ? i != 3 ? nwb.x0(null, nwb.Qh, false) : vo2.f(0.5f, vo2.f(0.5f, nwb.x0(null, nwb.Xh, false), nwb.x0(null, nwb.Yh, false)), nwb.x0(null, nwb.Zh, false)) : vo2.f(0.5f, nwb.x0(null, nwb.Oh, false), nwb.x0(null, nwb.Ph, false)) : vo2.f(0.5f, nwb.x0(null, nwb.Mh, false), nwb.x0(null, nwb.Nh, false));
+        return i != 0 ? i != 1 ? i != 3 ? jwb.x0(null, jwb.Qh, false) : vo2.f(0.5f, vo2.f(0.5f, jwb.x0(null, jwb.Xh, false), jwb.x0(null, jwb.Yh, false)), jwb.x0(null, jwb.Zh, false)) : vo2.f(0.5f, jwb.x0(null, jwb.Oh, false), jwb.x0(null, jwb.Ph, false)) : vo2.f(0.5f, jwb.x0(null, jwb.Mh, false), jwb.x0(null, jwb.Nh, false));
     }
 
     public final void a(int i) {
@@ -107,7 +107,7 @@ public final class nc1 extends Drawable {
         float f7 = (f5 * f6) + f4;
         float f8 = 1.0f;
         float f9 = 0.0f;
-        float z = kwb.z(f6, 1.0f, 0.0f, this.d * mc1Var.e);
+        float z = gwb.z(f6, 1.0f, 0.0f, this.d * mc1Var.e);
         float[] fArr = mc1Var.u;
         float[] fArr2 = mc1Var.v;
         float[] fArr3 = mc1Var.w;
@@ -130,7 +130,7 @@ public final class nc1 extends Drawable {
                     float f13 = (fArr[i6 == 0 ? i2 - 1 : i6 - 1] + fArr[i7 == i2 ? 0 : i7]) * 0.5f;
                     float f14 = f9;
                     float f15 = fArr[i6];
-                    fArr2[i6] = bh4.A(f13, f15, f11, f15);
+                    fArr2[i6] = ah4.A(f13, f15, f11, f15);
                     i6 = i7;
                     f8 = f12;
                     f9 = f14;
@@ -270,7 +270,7 @@ public final class nc1 extends Drawable {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long min = (this.u || this.E < 1.0f) ? Math.min(40L, Math.max(0L, elapsedRealtime - this.t)) : 0L;
         this.t = elapsedRealtime;
-        boolean e = be6.e(512);
+        boolean e = ae6.e(512);
         mc1 mc1Var = this.r;
         mc1 mc1Var2 = this.q;
         if (e && min > 0) {
@@ -294,7 +294,7 @@ public final class nc1 extends Drawable {
             } else {
                 f = f2;
             }
-            this.s = k10.B(min, this.f, 6.2831855f, this.s);
+            this.s = j10.B(min, this.f, 6.2831855f, this.s);
             mc1Var2.d(f);
             mc1Var.d(this.v);
         }
@@ -313,8 +313,8 @@ public final class nc1 extends Drawable {
         float f7 = 1.0f - (this.v * 0.7f);
         float f8 = mc1Var2.f;
         float f9 = this.e;
-        float z = kwb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-        float z2 = kwb.z((float) Math.sin(this.s + mc1Var.b), 0.5f, 0.5f, f9 * mc1Var.f * f7);
+        float z = gwb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+        float z2 = gwb.z((float) Math.sin(this.s + mc1Var.b), 0.5f, 0.5f, f9 * mc1Var.f * f7);
         c(canvas, this.q, exactCenterX, exactCenterY, z);
         c(canvas, this.r, exactCenterX, exactCenterY, z2);
         if (this.E < 1.0f) {
@@ -324,7 +324,7 @@ public final class nc1 extends Drawable {
 
     public final void f(float f) {
         this.w = f;
-        if (be6.e(512)) {
+        if (ae6.e(512)) {
             float f2 = this.w - this.v;
             this.x = f2 / (((f2 > 0.0f ? 400.0f : 500.0f) * 0.55f) + 100.0f);
         }
@@ -334,7 +334,7 @@ public final class nc1 extends Drawable {
         if (i != this.A || this.E < 1.0f) {
             this.A = i;
             int e = e(i);
-            if (z && this.B != 0 && be6.e(512)) {
+            if (z && this.B != 0 && ae6.e(512)) {
                 this.C = this.B;
                 this.D = e;
                 this.E = 0.0f;
@@ -366,13 +366,13 @@ public final class nc1 extends Drawable {
             g(2, z);
             return;
         }
-        ue2 ue2Var = sharedInstance.groupCall;
-        if (ue2Var == null) {
+        te2 te2Var = sharedInstance.groupCall;
+        if (te2Var == null) {
             g(sharedInstance.isMicMute() ? 1 : 0, z);
             return;
         }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) ue2Var.d.f(sharedInstance.getSelfId());
-        if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || we2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) te2Var.d.f(sharedInstance.getSelfId());
+        if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ve2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
             g(sharedInstance.isMicMute() ? 1 : 0, z);
         } else {
             sharedInstance.setMicMute(true, false, false);
@@ -386,8 +386,8 @@ public final class nc1 extends Drawable {
         if (getBounds().isEmpty()) {
             return;
         }
-        float d = d() + bm.M(1.0f);
-        float min = (Math.min(r6.width(), r6.height()) / 2.0f) - bm.M(2.0f);
+        float d = d() + am.M(1.0f);
+        float min = (Math.min(r6.width(), r6.height()) / 2.0f) - am.M(2.0f);
         if (d > min) {
             d = Math.max(0.0f, min);
         }

@@ -1,25 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class wze {
-    public static final void a(tz2 tz2Var) {
-        v06 v06Var = (v06) tz2Var.get(dl5.c);
-        if (v06Var != null && !v06Var.isActive()) {
-            throw v06Var.getCancellationException();
+    public static vpc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (vpc) newInstance;
+        } catch (IllegalAccessException e) {
+            xw9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            xw9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            xw9.f("Cannot create an instance of ", cls, e3);
+            return null;
         }
-    }
-
-    public static final v06 b(tz2 tz2Var) {
-        v06 v06Var = (v06) tz2Var.get(dl5.c);
-        if (v06Var != null) {
-            return v06Var;
-        }
-        pb5.j(tz2Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final or3 c(v06 v06Var, boolean z, z06 z06Var) {
-        return v06Var instanceof j16 ? ((j16) v06Var).z(z, z06Var) : v06Var.invokeOnCompletion(z06Var.k(), z, new y06(1, z06Var, z06.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

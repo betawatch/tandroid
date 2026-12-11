@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class x55 implements fp5 {
-    public final dl0 a;
+public final class x55 implements ep5 {
+    public final el0 a;
 
-    public x55(dl0 dl0Var) {
-        this.a = dl0Var;
+    public x55(el0 el0Var) {
+        this.a = el0Var;
     }
 }

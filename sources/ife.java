@@ -1,56 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ife extends j1f {
-    private static final ife zzj;
-    private static volatile z9f zzk;
+public final class ife extends a1f {
+    private static final ife zzf;
+    private static volatile q9f zzg;
     private int zzc;
-    private float zzd;
-    private float zze;
-    private float zzf;
-    private float zzg;
-    private float zzh;
-    private float zzi;
+    private long zzd;
+    private long zze;
 
     static {
         ife ifeVar = new ife();
-        zzj = ifeVar;
-        j1f.g(ife.class, ifeVar);
+        zzf = ifeVar;
+        a1f.g(ife.class, ifeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, z9f] */
-    @Override // j1f
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, q9f] */
+    @Override // a1f
     public final Object d(int i) {
-        z9f z9fVar;
-        switch (hge.a[i - 1]) {
+        q9f q9fVar;
+        switch (age.a[i - 1]) {
             case 1:
                 return new ife();
             case 2:
-                return new vee(zzj);
+                return new oee(zzf);
             case 3:
-                return new oaf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+                return new faf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzj;
+                return zzf;
             case 5:
-                z9f z9fVar2 = zzk;
-                if (z9fVar2 != null) {
-                    return z9fVar2;
+                q9f q9fVar2 = zzg;
+                if (q9fVar2 != null) {
+                    return q9fVar2;
                 }
                 synchronized (ife.class) {
-                    z9f z9fVar3 = zzk;
-                    z9fVar = z9fVar3;
-                    if (z9fVar3 == null) {
-                        ?? e1fVar = new e1f();
-                        zzk = e1fVar;
-                        z9fVar = e1fVar;
+                    q9f q9fVar3 = zzg;
+                    q9fVar = q9fVar3;
+                    if (q9fVar3 == null) {
+                        ?? v0fVar = new v0f();
+                        zzg = v0fVar;
+                        q9fVar = v0fVar;
                     }
                 }
-                return z9fVar;
+                return q9fVar;
             case 6:
                 return (byte) 1;
             default:
-                c9d.b();
+                t8d.b();
             case 7:
                 return null;
         }

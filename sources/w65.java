@@ -3,9 +3,9 @@
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w65 implements vd {
+public final /* synthetic */ class w65 implements ud {
     public final /* synthetic */ byte a;
     public final /* synthetic */ TwoStepVerificationActivity b;
 
@@ -14,28 +14,28 @@ public final /* synthetic */ class w65 implements vd {
         this.b = twoStepVerificationActivity;
     }
 
-    @Override // vd
-    public final void m(de deVar, int i) {
+    @Override // ud
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
         TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                twoStepVerificationActivity.presentFragment(new fgc(6, null));
+                twoStepVerificationActivity.presentFragment(new tfc(6, null));
                 break;
             case 1:
                 twoStepVerificationActivity.finishFragment();
                 break;
             case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new jfc(twoStepVerificationActivity, (byte) 2));
+                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new ffc(twoStepVerificationActivity, (byte) 0));
                 break;
             case 3:
-                twoStepVerificationActivity.d0();
+                twoStepVerificationActivity.e0();
                 break;
             case 4:
-                twoStepVerificationActivity.z0();
+                twoStepVerificationActivity.A0();
                 break;
             default:
-                twoStepVerificationActivity.z0();
+                twoStepVerificationActivity.A0();
                 break;
         }
     }

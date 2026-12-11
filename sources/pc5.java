@@ -5,9 +5,9 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class pc5 extends hf9 {
+public final class pc5 extends ye9 {
     public final /* synthetic */ xe5 g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -16,7 +16,7 @@ public final class pc5 extends hf9 {
         this.g3 = xe5Var;
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         cf5 cf5Var = (cf5) view;
         xe5 xe5Var = this.g3;

@@ -6,21 +6,21 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xb5 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ zu7 d;
+    public final /* synthetic */ nu7 d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ TLObject g;
 
-    public /* synthetic */ xb5(xe5 xe5Var, long j, de[] deVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
+    public /* synthetic */ xb5(xe5 xe5Var, long j, ce[] ceVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
         this.d = xe5Var;
         this.b = j;
-        this.e = deVarArr;
+        this.e = ceVarArr;
         this.f = user;
         this.c = z;
         this.g = invitetogroupcall;
@@ -32,35 +32,35 @@ public final /* synthetic */ class xb5 implements RequestDelegate {
         TLObject tLObject2 = this.g;
         Object obj = this.f;
         Object obj2 = this.e;
-        zu7 zu7Var = this.d;
+        nu7 nu7Var = this.d;
         switch (b) {
             case 0:
-                xe5 xe5Var = (xe5) zu7Var;
-                de[] deVarArr = (de[]) obj2;
+                xe5 xe5Var = (xe5) nu7Var;
+                ce[] ceVarArr = (ce[]) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) tLObject2;
                 long j = this.b;
                 if (tLObject == null) {
-                    bm.f3(new du0(xe5Var, deVarArr, this.c, tL_error, j, invitetogroupcall));
+                    am.f3(new du0(xe5Var, ceVarArr, this.c, tL_error, j, invitetogroupcall));
                     break;
                 } else {
-                    xi7.s1(xe5Var.j1.a).Z3((TLRPC.Updates) tLObject, false);
-                    bm.f3(new eg7((Object) xe5Var, j, (Object) deVarArr, (Object) user, (byte) 11));
+                    li7.s1(xe5Var.j1.a).Z3((TLRPC.Updates) tLObject, false);
+                    am.f3(new rf7((Object) xe5Var, j, (Object) ceVarArr, (Object) user, (byte) 11));
                     break;
                 }
             default:
-                xi7 xi7Var = (xi7) zu7Var;
+                li7 li7Var = (li7) nu7Var;
                 i41 i41Var = (i41) obj2;
                 e eVar = (e) obj;
                 TLRPC.TL_channels_editBanned tL_channels_editBanned = (TLRPC.TL_channels_editBanned) tLObject2;
                 if (tL_error != null) {
-                    bm.f3(new vg7((Object) xi7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
+                    am.f3(new ig7((Object) li7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
                     break;
                 } else {
-                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
-                    bm.g3(new ud7(xi7Var, this.b, (byte) 16), 1000L);
+                    li7Var.Z3((TLRPC.Updates) tLObject, false);
+                    am.g3(new id7(li7Var, this.b, (byte) 16), 1000L);
                     if (i41Var != null) {
-                        bm.f3(i41Var);
+                        am.f3(i41Var);
                         break;
                     }
                 }
@@ -68,8 +68,8 @@ public final /* synthetic */ class xb5 implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ xb5(xi7 xi7Var, long j, i41 i41Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
-        this.d = xi7Var;
+    public /* synthetic */ xb5(li7 li7Var, long j, i41 i41Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
+        this.d = li7Var;
         this.b = j;
         this.e = i41Var;
         this.f = eVar;

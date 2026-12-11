@@ -1,64 +1,59 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hk8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ik8 b;
+public final class hk8 extends cbb {
+    private final Path t0;
+    public boolean u0;
+    public final fn v0;
+    public final /* synthetic */ PhotoViewer w0;
 
-    public /* synthetic */ hk8(ik8 ik8Var, byte b) {
-        this.a = b;
-        this.b = ik8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hk8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new fn(this, 0L, 420L, r63.h);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ik8 ik8Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) ik8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                fk8 fk8Var = photoViewer.U1;
-                fk8Var.l0 = false;
-                if (fk8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) fk8Var.o0.getLayoutParams()).topMargin = fk8Var.m0;
-                    fk8Var.m0 = -1;
-                    fk8Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                ((PhotoViewer) ik8Var.b).R1.setTranslationY(0.0f);
-                break;
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
         }
+        invalidate();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                fk8 fk8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = fk8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(fk8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // cbb, l61, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        this.t0.addRoundRect(this.n0, am.M(this.r0), am.M(this.r0), Path.Direction.CW);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(jwb.r1(d, -1));
+        }
+        setTextColor(vo2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

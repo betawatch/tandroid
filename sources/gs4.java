@@ -1,31 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class gs4 implements w6a {
-    public final w6a a;
+public abstract class gs4 implements dac {
+    public final dac a;
 
-    public gs4(w6a w6aVar) {
-        this.a = w6aVar;
+    public gs4(dac dacVar) {
+        this.a = dacVar;
     }
 
-    @Override // w6a
-    public final boolean c() {
-        return this.a.c();
+    @Override // dac
+    public void a(long j, int i, int i2, int i3, cac cacVar) {
+        this.a.a(j, i, i2, i3, cacVar);
     }
 
-    @Override // w6a
-    public final boolean d() {
-        return this.a.d();
+    @Override // dac
+    public void b(o58 o58Var, int i, int i2) {
+        this.a.b(o58Var, i, i2);
     }
 
-    @Override // w6a
-    public v6a f(long j) {
-        return this.a.f(j);
+    @Override // dac
+    public int c(g93 g93Var, int i, boolean z) {
+        return this.a.c(g93Var, i, z);
     }
 
-    @Override // w6a
-    public long h() {
-        return this.a.h();
+    @Override // dac
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override // dac
+    public void e(int i, o58 o58Var) {
+        this.a.e(i, o58Var);
+    }
+
+    @Override // dac
+    public int f(g93 g93Var, int i, boolean z) {
+        return this.a.f(g93Var, i, z);
+    }
+
+    @Override // dac
+    public void g(sr4 sr4Var) {
+        this.a.g(sr4Var);
     }
 }

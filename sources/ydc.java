@@ -1,75 +1,42 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ydc extends yf9 {
-    public final /* synthetic */ byte a = 0;
-    public int b;
-    public final /* synthetic */ Object c;
+public final class ydc {
+    public final /* synthetic */ hec a;
+    public final /* synthetic */ kec b;
 
-    public ydc(jo0 jo0Var, int i) {
-        this.c = jo0Var;
-        this.b = i;
+    public ydc(kec kecVar, hec hecVar) {
+        this.b = kecVar;
+        this.a = hecVar;
     }
 
-    @Override // yf9
-    public final void a(RecyclerView recyclerView, int i) {
-        i2d i2dVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (i2dVar = ((ozc) ((jo0) this.c).c).o0) != null) {
-                    i2dVar.a();
-                    break;
-                }
-                break;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        kec kecVar = this.b;
+        aec aecVar = kecVar.n;
+        if (z) {
+            df9 adapter = aecVar.getAdapter();
+            hdb hdbVar = kecVar.w;
+            if (adapter == hdbVar) {
+                return;
+            } else {
+                aecVar.setAdapter(hdbVar);
+            }
+        } else {
+            df9 adapter2 = aecVar.getAdapter();
+            jec jecVar = kecVar.s;
+            if (adapter2 == jecVar) {
+                return;
+            } else {
+                aecVar.setAdapter(jecVar);
+            }
         }
-    }
-
-    @Override // yf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                bec becVar = (bec) obj;
-                pec pecVar = becVar.j1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > bm.M(96.0f)) {
-                    View findFocus = pecVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = pecVar;
-                    }
-                    bm.w1(findFocus);
-                }
-                if (i2 != 0 && pecVar.c()) {
-                    becVar.k1 = pecVar.getContentTopOffset();
-                    becVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                ozc ozcVar = (ozc) ((jo0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new wxc(ozcVar, (byte) 9));
-                    break;
-                } else {
-                    ozcVar.I0();
-                    break;
-                }
+        if (aecVar.getAdapter().b() > 0) {
+            kecVar.r.h1(0, am.M(58.0f) + (-aecVar.getPaddingTop()) + kecVar.F, false);
         }
-    }
-
-    public ydc(bec becVar) {
-        this.c = becVar;
     }
 }

@@ -1,107 +1,47 @@
 // default package
 
-import java.io.File;
-import java.util.HashMap;
-import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class vsb implements cx9, zu7 {
-    public final int a;
-    public final boolean b;
-    public final HashMap c = new HashMap();
-    public boolean d;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vsb implements ud {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xsb b;
 
-    public vsb(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        dv7.f(i).a(this, dv7.W1);
+    public /* synthetic */ vsb(xsb xsbVar, byte b) {
+        this.a = b;
+        this.b = xsbVar;
     }
 
-    public final synchronized void a(long j, File file, long j2, long j3) {
-        tsb tsbVar = (tsb) this.c.get(Long.valueOf(j));
-        if (this.d || tsbVar == null || tsbVar.e) {
-            return;
-        }
-        e(tsbVar);
-        tsbVar.b = Math.max(tsbVar.b, j2 + j3);
-        hf4.H(this.a).o(file.getAbsolutePath(), this.b, tsbVar.b, 0L, null);
-    }
-
-    public final synchronized void b(long j, long j2, File file) {
-        tsb tsbVar = (tsb) this.c.get(Long.valueOf(j));
-        if (this.d || tsbVar == null || tsbVar.e) {
-            return;
-        }
-        e(tsbVar);
-        tsbVar.b = Math.max(tsbVar.b, j2);
-        tsbVar.c = j2;
-        hf4.H(this.a).o(file.getAbsolutePath(), this.b, tsbVar.b, j2, null);
-    }
-
-    public final synchronized void c(long j) {
-        tsb tsbVar = (tsb) this.c.remove(Long.valueOf(j));
-        if (tsbVar == null) {
-            return;
-        }
-        tsbVar.e = true;
-        if (tsbVar.d) {
-            hf4.H(this.a).b(tsbVar.a.getAbsolutePath(), this.b);
-        }
-    }
-
-    public final synchronized void d(boolean z) {
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        dv7.f(this.a).n(this, dv7.W1);
-        if (z) {
-            Iterator it = this.c.values().iterator();
-            while (it.hasNext()) {
-                tsb tsbVar = (tsb) it.next();
-                if (tsbVar.d && !tsbVar.e) {
-                    hf4.H(this.a).b(tsbVar.a.getAbsolutePath(), this.b);
-                }
-                it.remove();
-            }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
-    
-        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
-        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
-        r0.h = (byte[]) r6[3];
-        r0.i = (byte[]) r6[4];
-        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
-     */
-    @Override // zu7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.d || i != dv7.W1 || objArr.length < 6) {
-            return;
-        }
-        String str = (String) objArr[0];
-        Iterator it = this.c.values().iterator();
-        while (true) {
-            if (!it.hasNext()) {
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        xsb xsbVar = this.b;
+        switch (b) {
+            case 0:
+                xsbVar.a();
                 break;
-            }
-            tsb tsbVar = (tsb) it.next();
-            if (!tsbVar.e && tsbVar.a.getAbsolutePath().equals(str)) {
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xsbVar.getContext());
+                String M0 = jh6.M0(2131743550, null);
+                ce ceVar2 = alertDialog$Builder.a;
+                ceVar2.U = M0;
+                ceVar2.S = jh6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(jh6.M0(2131751611, null), new vsb(xsbVar, (byte) 2));
+                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
+                alertDialog$Builder.o();
                 break;
-            }
+            default:
+                ce ceVar3 = new ce(3, null, xsbVar.getContext());
+                ceVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(xsbVar.d).sendRequest(deleteaccount, new g1b(xsbVar, ceVar3, (byte) 11));
+                ceVar3.show();
+                break;
         }
-    }
-
-    public final void e(tsb tsbVar) {
-        if (tsbVar.d) {
-            return;
-        }
-        tsbVar.d = true;
-        hf4.H(this.a).i0(tsbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

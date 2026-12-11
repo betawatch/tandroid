@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.res.Configuration;
+import android.os.Build;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class z7e {
-    public static final Object a(Object obj) {
-        return obj instanceof yr2 ? f7f.a(((yr2) obj).a) : obj;
+    public static lh6 a(Configuration configuration) {
+        return Build.VERSION.SDK_INT >= 24 ? new lh6(new oh6(ui0.j(configuration))) : lh6.a(configuration.locale);
     }
 }

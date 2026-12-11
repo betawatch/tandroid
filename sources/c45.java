@@ -10,9 +10,9 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class c45 extends fxe {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class c45 extends xwe {
     public final RenderNode a = new RenderNode("glass-fade-content");
     public final RenderNode b = new RenderNode("glass-fade-overlay");
     public final Paint c;
@@ -37,7 +37,7 @@ public final class c45 extends fxe {
         paint.setBlendMode(blendMode);
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void a(Rect rect, RectF rectF) {
         float f;
         float f2;
@@ -129,7 +129,7 @@ public final class c45 extends fxe {
         } else {
             beginRecording.save();
             beginRecording.translate(-rectF.left, -rectF.top);
-            e45Var.f.J(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            e45Var.f.P(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
             beginRecording.restore();
         }
         beginRecording.drawRect(0.0f, 0.0f, f10, f11, paint);
@@ -138,25 +138,25 @@ public final class c45 extends fxe {
         e45Var.w = false;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void b() {
         this.a.discardDisplayList();
         this.b.discardDisplayList();
         this.g = -1;
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void c(Canvas canvas) {
         canvas.drawRenderNode(this.a);
         canvas.drawRenderNode(this.b);
     }
 
-    @Override // fxe
+    @Override // xwe
     public final boolean d() {
         return this.a.hasDisplayList() && this.b.hasDisplayList();
     }
 
-    @Override // fxe
+    @Override // xwe
     public final void e(float f) {
         this.a.setAlpha(f);
         this.b.setAlpha(f);

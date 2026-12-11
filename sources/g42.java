@@ -1,28 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g42 extends sa6 {
-    public final /* synthetic */ h42 r;
+public final /* synthetic */ class g42 implements m42 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mx2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g42(h42 h42Var, Context context) {
-        super(context);
-        this.r = h42Var;
+    public /* synthetic */ g42(mx2 mx2Var, byte b) {
+        this.a = b;
+        this.b = mx2Var;
     }
 
-    @Override // sa6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        s42 s42Var = (s42) this.r.V;
-        return op9.f(8.0f, s42Var.L.getPaddingTop() - s42Var.d.T.c, k);
-    }
-
-    @Override // sa6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // m42
+    public final String run() {
+        byte b = this.a;
+        mx2 mx2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = mx2Var.e;
+                return !arrayList.isEmpty() ? qe8.g().f((String) arrayList.get(0)) : "";
+            default:
+                ArrayList arrayList2 = mx2Var.e;
+                return !arrayList2.isEmpty() ? qe8.g().f((String) arrayList2.get(0)) : "";
+        }
     }
 }

@@ -1,35 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class rwc extends AnimatorListenerAdapter {
-    public final /* synthetic */ vd2 a;
-    public final /* synthetic */ q97 b;
-    public final /* synthetic */ swc c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class rwc extends VolumeProvider {
+    public final /* synthetic */ z04 a;
 
-    public rwc(swc swcVar, vd2 vd2Var, q97 q97Var) {
-        this.c = swcVar;
-        this.a = vd2Var;
-        this.b = q97Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rwc(z04 z04Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = z04Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        q97 q97Var = this.b;
-        ArrayList arrayList = q97Var.a;
-        swc swcVar = this.c;
-        arrayList.remove(swcVar);
-        q97Var.a();
-        q97Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = swcVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
-        }
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        z04 z04Var = this.a;
+        ((e55) ((wo3) z04Var.f).d).a.post(new c55(z04Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        z04 z04Var = this.a;
+        ((e55) ((wo3) z04Var.f).d).a.post(new c55(z04Var, i, (byte) 0));
     }
 }

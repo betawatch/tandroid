@@ -1,9 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface zt3 {
-    public static final mc3 t = new mc3((byte) 26);
+import android.view.View;
 
-    void release();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class zt3 {
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
+    }
 }

@@ -1,86 +1,154 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class db7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ FrameLayout c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class db7 extends View implements bwb {
+    public final ho a;
+    public final ewb b;
+    public final za7 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    public /* synthetic */ db7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = z;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public db7(Context context, int i, String str, int i2, String str2, ewb ewbVar) {
+        super(context);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = ewbVar;
+        int i3 = jwb.i6;
+        pg0 f0 = jwb.f0(jwb.w0(i3, ewbVar), 2, -1);
+        dxb M = hxb.M(i3);
+        setBackground(f0);
+        hxb.j(this, f0, null, M, ewbVar);
+        ho hoVar = new ho(true, true, true);
+        this.a = hoVar;
+        hoVar.n(0.35f, 300L, r63.h);
+        hoVar.w(am.M(16.0f));
+        hoVar.u(jwb.w0(jwb.E8, ewbVar));
+        hoVar.setCallback(this);
+        hoVar.q(!jh6.a0);
+        if (jh6.a0) {
+            hoVar.b = 5;
+        }
+        float M2 = am.M(77.0f);
+        TextPaint textPaint = hoVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        hoVar.N = max;
+        za7 za7Var = new za7((byte) 0);
+        z99 z99Var = new z99(i, am.M(24.0f), am.M(24.0f));
+        za7Var.c = z99Var;
+        z99Var.N(this);
+        z99Var.F(true);
+        z99Var.h = true;
+        z99Var.G(0);
+        z99 z99Var2 = new z99(i2, am.M(24.0f), am.M(24.0f));
+        za7Var.d = z99Var2;
+        z99Var2.N(this);
+        z99Var2.F(true);
+        z99Var2.h = true;
+        z99Var2.G(0);
+        za7Var.e = z99Var;
+        this.c = za7Var;
+        hxb.x(this, za7Var, jwb.F8, ewbVar, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.c;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                lb7 lb7Var = (lb7) frameLayout;
-                Context context = (Context) obj3;
-                qb7 qb7Var = (qb7) obj2;
-                qb7 qb7Var2 = (qb7) obj;
-                rb7 rb7Var = lb7Var.d0;
-                ta7 ta7Var = rb7Var.d;
-                if (!z) {
-                    new m41(rb7Var, rb7Var.G).Q(R.raw.star_premium_2, 36, bm.Q2(kh6.M0(2131750536, null), -1, 0, new bb7(lb7Var, context, b2), null)).j();
-                    break;
-                } else {
-                    boolean z2 = ta7Var.k;
-                    ta7Var.k = !z2;
-                    rb7Var.y = false;
-                    if (z2) {
-                        ta7Var.l = false;
-                        if (qb7Var != null) {
-                            qb7Var.a(false, true);
-                        }
-                    }
-                    qb7Var2.a(ta7Var.k, true);
-                    lb7Var.i();
-                    lb7Var.l(true);
-                    break;
-                }
-            default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
-                wz5 wz5Var = (wz5) obj;
-                goa goaVar = ((k29) frameLayout).a;
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !jh6.a0;
+            ho hoVar = this.a;
+            hoVar.t(str, z3, true);
+            za7 za7Var = this.c;
+            z99 z99Var = (z99) za7Var.d;
+            z99 z99Var2 = (z99) za7Var.c;
+            za7Var.b = z;
+            if (z2) {
+                za7Var.e = z ? z99Var2 : z99Var;
+                z99Var2.I(0);
+                z99Var.I(0);
+                ((z99) za7Var.e).start();
+            } else {
                 if (z) {
-                    goaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
-                    m41.b0(goaVar.a).R(savedStarGift.gift.getDocument(), bm.V2(kh6.a0(null, null, 2131749988, h3b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                } else {
-                    i5b i5bVar = goaVar.e;
-                    int i = tL_starGiftCollection.collection_id;
-                    i5bVar.getClass();
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(savedStarGift);
-                    i5bVar.a(i, arrayList);
-                    m41.b0(goaVar.a).R(savedStarGift.gift.getDocument(), bm.V2(kh6.a0(null, null, 2131750347, h3b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                    z99Var = z99Var2;
                 }
-                wz5Var.v();
-                goaVar.r();
-                break;
+                za7Var.e = z99Var;
+                z99Var.I(z99Var.e[0] - 1);
+            }
+            this.d = false;
+            setContentDescription(hoVar.i);
         }
+    }
+
+    @Override // bwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.E8));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = jh6.a0;
+        ho hoVar = this.a;
+        za7 za7Var = this.c;
+        if (z) {
+            za7Var.setBounds(getMeasuredWidth() - am.M(41.0f), zr8.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - am.M(17.0f), (am.M(24.0f) + getMeasuredHeight()) / 2);
+            hoVar.setBounds(0, 0, getMeasuredWidth() - am.M(59.0f), getMeasuredHeight());
+        } else {
+            za7Var.setBounds(am.M(17.0f), zr8.E(24.0f, getMeasuredHeight(), 2), am.M(41.0f), (am.M(24.0f) + getMeasuredHeight()) / 2);
+            hoVar.setBounds(am.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+        hoVar.draw(canvas);
+        za7Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // bwb
+    public final void updateColors() {
+        try {
+            ho hoVar = this.a;
+            if (hoVar != null) {
+                hoVar.u(jwb.w0(jwb.E8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

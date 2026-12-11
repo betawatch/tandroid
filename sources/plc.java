@@ -1,6 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface plc extends x54 {
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class plc extends ImageReceiver {
+    public final /* synthetic */ qlc K1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public plc(qlc qlcVar) {
+        super(null);
+        this.K1 = qlcVar;
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver, xm
+    public final void invalidate() {
+        this.K1.invalidate();
+    }
 }

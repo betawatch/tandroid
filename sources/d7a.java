@@ -1,13 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class d7a {
-    public static final dq4 d = new dq4(new n19(new ol1(':', (byte) 0), (byte) 15));
-    public static final dq4 e = new dq4(new n19(new ol1('*', (byte) 0), (byte) 15));
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+public final class d7a extends e7a {
+    public final long d;
+    public final long e;
+
+    public d7a(la9 la9Var, long j, long j2, long j3, long j4) {
+        super(la9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+    }
+
+    @Override // e7a
+    public final e7a a() {
+        return new d7a(this.a, this.b, 0L, this.d, this.e);
+    }
 }

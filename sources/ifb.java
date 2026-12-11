@@ -1,39 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class ifb extends ie8 {
-    public final /* synthetic */ jfb F3;
+public final /* synthetic */ class ifb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pfb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ifb(jfb jfbVar, Context context, zkb zkbVar, ge8 ge8Var, g83 g83Var) {
-        super(context, zkbVar, ge8Var, g83Var);
-        this.F3 = jfbVar;
+    public /* synthetic */ ifb(pfb pfbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = pfbVar;
+        this.c = f;
+        this.d = f2;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (fo5.c) {
-            fo5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // ie8
-    public final boolean w0() {
-        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.F3.f.getCurrentItem();
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (fo5.c) {
-            fo5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        pfb pfbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pfbVar.setScrollY((int) am.U1(f2, 0.0f, floatValue));
+                ofb ofbVar = pfbVar.b0;
+                ofbVar.x = am.U1(f, 0.0f, floatValue);
+                ofbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pfbVar.setScrollY((int) am.U1(f2, Math.min((pfbVar.getMeasuredHeight() - pfbVar.u0) - am.M(64.0f), pfbVar.r0.getBottom() - pfbVar.getMeasuredHeight()), floatValue2));
+                ofb ofbVar2 = pfbVar.b0;
+                ofbVar2.x = am.U1(f, 1.0f, floatValue2);
+                ofbVar2.invalidate();
+                break;
         }
     }
 }

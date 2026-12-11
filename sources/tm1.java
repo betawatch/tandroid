@@ -1,129 +1,89 @@
 // default package
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm1 implements glc {
+public final /* synthetic */ class tm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ hw1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ tm1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ tm1(hw1 hw1Var, int i) {
+        this.a = (byte) 4;
+        this.b = hw1Var;
+        this.c = i;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        td2 td2Var;
+        ca7 messageObject;
         byte b = this.a;
-        kw1 kw1Var = this.b;
+        boolean z = this.c;
+        hw1 hw1Var = this.b;
         switch (b) {
             case 0:
-                kw1Var.Xb(true, false);
-                if (((Boolean) obj).booleanValue()) {
-                    kw1Var.finishFragment();
-                    break;
+                hw1Var.e = hw1Var.getMessagesController().M0(Long.valueOf(hw1Var.e.id));
+                if (hw1Var.Z7()) {
+                    TLRPC.Chat chat = hw1Var.e;
+                    if (chat.in_news || !ve2.r0(chat)) {
+                        hw1Var.yb = false;
+                        if (z && !hw1Var.e.in_news) {
+                            hw1Var.Q4(true, false, true);
+                            break;
+                        } else {
+                            hw1Var.ac(hw1Var.e.in_news ? 2131752490 : 2131752492);
+                            if (z && hw1Var.e.in_news) {
+                                pn1 pn1Var = hw1Var.Db;
+                                if (hw1Var.Z7() && !hw1Var.isFinishing()) {
+                                    hw1Var.zb = true;
+                                    am.r(pn1Var);
+                                    am.g3(pn1Var, 3000L);
+                                }
+                            }
+                        }
+                    }
                 }
+                hw1Var.Rc(hw1Var.zb);
                 break;
             case 1:
-                kw1Var.sa((String) obj, false);
+                hw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
                 break;
             case 2:
-            case 9:
-                kw1Var.gc((bd7) obj);
+                hw1Var.getNotificationsController().G(hw1Var.l6, 0L, !z);
+                hw1Var.Rc(false);
+                hw1Var.ac(z ? 2131752304 : 2131752382);
                 break;
             case 3:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    kw1Var.S1 = tL_premium_boostsStatus;
-                    kw1Var.getMessagesController().G0().b(kw1Var.l6, tL_premium_boostsStatus, new tm1(kw1Var, (byte) 4));
-                    break;
-                }
+                hw1Var.getMessagesController().b(!z ? 1 : 0, 0, hw1Var.l6);
+                hw1Var.ac(z ? 2131752234 : 2131752427);
                 break;
             case 4:
-                kw1Var.T1 = (hi1) obj;
-                break;
-            case 5:
-                View view = (View) obj;
-                if (!(view instanceof vd2)) {
-                    if (!(view instanceof pm1)) {
-                        if (!(view instanceof ah2)) {
-                            if (!(view instanceof wp0)) {
-                                if (view instanceof mr0) {
-                                    view.invalidate();
-                                    break;
-                                }
-                            } else {
-                                view.invalidate();
-                                break;
-                            }
-                        } else {
-                            ((ah2) view).getTextView().setTranslationX(kw1Var.n7() / 2.0f);
-                            break;
+                fs1 fs1Var = hw1Var.A0;
+                if (fs1Var != null) {
+                    int childCount = fs1Var.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = hw1Var.A0.getChildAt(i);
+                        if ((childAt instanceof td2) && (messageObject = (td2Var = (td2) childAt).getMessageObject()) != null && messageObject.T(hw1Var.V3)) {
+                            td2Var.L3(z ? 1 : 0, true, true);
                         }
-                    } else {
-                        pm1 pm1Var = (pm1) view;
-                        pm1Var.e0 = kw1Var.R7();
-                        pm1Var.i0 = kw1Var.e8();
-                        kw1Var.d8();
-                        kw1Var.m7();
-                        int n7 = kw1Var.n7();
-                        if (pm1Var.j0 != n7) {
-                            pm1Var.j0 = n7;
-                            pm1Var.invalidate();
-                            break;
-                        }
-                    }
-                } else {
-                    vd2 vd2Var = (vd2) view;
-                    vd2Var.Y6 = kw1Var.R7();
-                    vd2Var.Z6 = kw1Var.e8();
-                    boolean d8 = kw1Var.d8();
-                    if (vd2Var.a7 != d8) {
-                        vd2Var.a7 = d8;
-                        kw1Var.A0.getClass();
-                        int S = RecyclerView.S(view);
-                        vd2Var.H6 = true;
-                        vd2Var.forceLayout();
-                        if (S >= 0) {
-                            kw1Var.D0.g(S);
-                        }
-                    }
-                    vd2Var.b7 = kw1Var.m7();
-                    int n72 = kw1Var.n7();
-                    if (vd2Var.c7 != n72) {
-                        vd2Var.c7 = n72;
-                        vd2Var.b4();
-                        vd2Var.invalidate();
-                        break;
                     }
                 }
-                break;
-            case 6:
-                Long l = (Long) obj;
-                x9c x9cVar = kw1Var.g2;
-                if (x9cVar != null) {
-                    x9cVar.k(l.longValue(), true);
-                    break;
-                }
-                break;
-            case 7:
-                kw1Var.f0.c.add(((t7) obj).getIconView());
-                break;
-            case 8:
-                bd7 bd7Var = (bd7) obj;
-                kw1 kw1Var2 = this.b;
-                kw1Var2.y5 = bd7Var;
-                kw1Var2.H5.k.suggested_post = bd7Var.c();
-                kw1Var2.bc(true, null, kw1Var2.H5, null, null, null, false, true);
+                hw1Var.V3 = null;
                 break;
             default:
-                int intValue = ((Integer) obj).intValue();
-                int i = kw1.Md;
-                kw1Var.Ta(intValue);
+                hw1Var.jd(0, z);
                 break;
         }
+    }
+
+    public /* synthetic */ tm1(hw1 hw1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = hw1Var;
+        this.c = z;
     }
 }

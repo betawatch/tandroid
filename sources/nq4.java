@@ -1,19 +1,10 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class nq4 extends hz2 {
-    public sg9 a;
-    public mq4 b;
-    public /* synthetic */ Object c;
-    public int d;
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= TLObject.FLAG_31;
-        return ewe.a(null, this);
+public abstract class nq4 extends u2 implements p2 {
+    @Override // u2, java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
     }
 }

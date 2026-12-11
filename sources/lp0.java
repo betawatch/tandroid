@@ -1,22 +1,29 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class lp0 extends gp6 {
-    public final /* synthetic */ byte n;
+public final /* synthetic */ class lp0 implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ up0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lp0(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
-        this.n = b;
+    public /* synthetic */ lp0(up0 up0Var, byte b) {
+        this.a = b;
+        this.b = up0Var;
     }
 
-    @Override // gp6
-    public final int getFullHeight() {
-        switch (this.n) {
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        up0 up0Var = this.b;
+        switch (b) {
+            case 0:
+                up0Var.V = (fi1) obj;
+                break;
+            default:
+                am.f3(new d40(up0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 15));
+                break;
         }
-        return bm.M(50.0f);
     }
 }

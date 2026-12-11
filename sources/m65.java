@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class m65 extends bt8 {
+public final class m65 extends rs8 {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m65(int i, int i2, int i3, int i4, iwb iwbVar, byte b) {
-        super(i, i2, i3, i4, iwbVar);
+    public /* synthetic */ m65(int i, int i2, int i3, int i4, ewb ewbVar, byte b) {
+        super(i, i2, i3, i4, ewbVar);
         this.r = b;
     }
 
-    @Override // bt8
+    @Override // rs8
     public final int c(int i) {
         switch (this.r) {
         }
-        return nwb.E0(i);
+        return jwb.E0(i);
     }
 }

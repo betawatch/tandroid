@@ -1,35 +1,26 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ouc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ ml7 c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ouc extends lvb {
+    public final /* synthetic */ puc M;
 
-    public /* synthetic */ ouc(VoIPService voIPService, ml7 ml7Var, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = ml7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ouc(puc pucVar, Context context) {
+        super(context);
+        this.M = pucVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ml7 ml7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$11(ml7Var, tLObject, tL_error);
-                break;
-            default:
-                voIPService.lambda$acceptIncomingCall$100(ml7Var, tLObject, tL_error);
-                break;
-        }
+    @Override // lvb, org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

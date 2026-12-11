@@ -1,15 +1,18 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface vmb {
-    int g(long j);
+public final class vmb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-    long i(int i);
+    public vmb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
 
-    List m(long j);
-
-    int q();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((vmb) obj).a);
+    }
 }

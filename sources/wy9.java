@@ -1,141 +1,90 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class wy9 extends d6 {
-    public final /* synthetic */ dz9 a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class wy9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public wy9(dz9 dz9Var) {
-        this.a = dz9Var;
+    public wy9() {
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
+        zc0 zc0Var = new zc0((ewb) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            zc0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.q0(60);
+        imageReceiver.h1 = new hj9(this, (byte) 14);
+        imageReceiver.I();
+        imageReceiver.d0(chat != null ? vs5.a(1, chat) : null, "100_100", zc0Var, null, chat, 0);
+        a();
     }
 
-    @Override // d6
-    public final void b(int i) {
-        final dz9 dz9Var = this.a;
-        ue2 ue2Var = dz9Var.c;
-        dz9Var.j();
-        if (i == -1) {
-            dz9Var.onBackPressed();
-            return;
-        }
-        final byte b = 1;
-        if (i == 1) {
-            hz9.e(dz9Var.a);
-            return;
-        }
-        if (i == 9) {
-            dz9Var.f();
-            return;
-        }
-        final byte b2 = 0;
-        if (i == 10) {
-            AlertDialog$Builder c = dz9Var.c();
-            de deVar = c.a;
-            deVar.S = kh6.M0(we2.W(dz9Var.d) ? 2131743038 : 2131742905, null);
-            TLRPC.Chat chat = dz9Var.d;
-            final EditTextBoldCursor d = dz9Var.d(c, chat != null ? chat.title : "");
-            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
-            if (!TextUtils.isEmpty(ue2Var.b.title)) {
-                d.setText(ue2Var.b.title);
-                d.setSelection(d.length());
-            }
-            c.j(kh6.M0(2131745610, null), new vd() { // from class: py9
-                @Override // vd
-                public final void m(de deVar2, int i2) {
-                    byte b3 = b;
-                    EditTextBoldCursor editTextBoldCursor = d;
-                    dz9 dz9Var2 = dz9Var;
-                    switch (b3) {
-                        case 0:
-                            bm.w1(editTextBoldCursor);
-                            dz9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                            dz9Var2.J.j(100, 0L, null);
-                            if (VoIPService.getSharedInstance() != null) {
-                                VoIPService.getSharedInstance().playStartRecordSound();
-                                break;
-                            }
-                            break;
-                        default:
-                            bm.w1(editTextBoldCursor);
-                            dz9Var2.c.z(editTextBoldCursor.getText().toString());
-                            break;
-                    }
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.h(canvas, null);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & ru7.d4;
+                int i5 = (i3 >> 8) & ru7.d4;
+                int i6 = i3 & ru7.d4;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * ru7.M1) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * ru7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * ru7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
                 }
-            });
-            c.g(kh6.M0(2131752563, null), new oh4(d, (byte) 4));
-            deVar.setOnShowListener(new qh4(d, (byte) 2));
-            d.setOnEditorActionListener(new ry9(deVar, b2));
-            dz9.o(deVar);
-            return;
-        }
-        if (i != 11) {
-            if (i == 12) {
-                AlertDialog$Builder c2 = dz9Var.c();
-                de deVar2 = c2.a;
-                boolean W = we2.W(dz9Var.d);
-                deVar2.S = kh6.M0(W ? 2131743067 : 2131742966, null);
-                deVar2.U = kh6.M0(W ? 2131743068 : 2131742967, null);
-                c2.j(kh6.M0(2131742968, null), new qy9(dz9Var));
-                c2.g(kh6.M0(2131752563, null), null);
-                dz9.o(deVar2);
-                View d2 = deVar2.d(-1);
-                if (d2 instanceof TextView) {
-                    ((TextView) d2).setTextColor(nwb.x0(null, nwb.kh, false));
-                    return;
-                }
-                return;
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
             }
-            return;
         }
-        AlertDialog$Builder c3 = dz9Var.c();
-        de deVar3 = c3.a;
-        if (ue2Var.w) {
-            boolean z = ue2Var.b.record_video_active;
-            deVar3.S = kh6.M0(2131742906, null);
-            deVar3.U = kh6.M0(we2.W(dz9Var.d) ? 2131743039 : 2131742907, null);
-            c3.j(kh6.M0(2131744431, null), new c61((byte) 13, dz9Var, z));
-            c3.g(kh6.M0(2131752563, null), null);
-            dz9.o(deVar3);
-            return;
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
         }
-        deVar3.S = kh6.M0(2131742911, null);
-        deVar3.U = kh6.M0(2131742913, null);
-        final EditTextBoldCursor d3 = dz9Var.d(c3, kh6.M0(2131742928, null));
-        c3.j(kh6.M0(2131744505, null), new vd() { // from class: py9
-            @Override // vd
-            public final void m(de deVar22, int i2) {
-                byte b3 = b2;
-                EditTextBoldCursor editTextBoldCursor = d3;
-                dz9 dz9Var2 = dz9Var;
-                switch (b3) {
-                    case 0:
-                        bm.w1(editTextBoldCursor);
-                        dz9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                        dz9Var2.J.j(100, 0L, null);
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().playStartRecordSound();
-                            break;
-                        }
-                        break;
-                    default:
-                        bm.w1(editTextBoldCursor);
-                        dz9Var2.c.z(editTextBoldCursor.getText().toString());
-                        break;
-                }
-            }
-        });
-        c3.g(kh6.M0(2131752563, null), new oh4(d3, (byte) 3));
-        deVar3.setOnShowListener(new qh4(d3, (byte) 2));
-        d3.setOnEditorActionListener(new ry9(deVar3, b2));
-        dz9.o(deVar3);
+        this.b = videoFrame;
     }
 }

@@ -1,7 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ag3 {
-    void e(g59 g59Var);
+public interface ag3 extends t06 {
+    Object await(dz2 dz2Var);
+
+    Object getCompleted();
+
+    Throwable getCompletionExceptionOrNull();
 }

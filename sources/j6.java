@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,34 +21,34 @@ public final /* synthetic */ class j6 implements Runnable {
         ActionBarLayout actionBarLayout = this.b;
         switch (b) {
             case 0:
-                Drawable drawable = ActionBarLayout.w1;
-                actionBarLayout.I0.setVisibility(8);
-                break;
-            case 1:
                 actionBarLayout.invalidate();
                 break;
-            case 2:
+            case 1:
                 actionBarLayout.requestLayout();
                 actionBarLayout.s.requestLayout();
                 actionBarLayout.w.requestLayout();
                 actionBarLayout.x.requestLayout();
                 break;
-            case 3:
-                Drawable drawable2 = ActionBarLayout.w1;
+            case 2:
+                Drawable drawable = ActionBarLayout.w1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
                     boolean z = o21.a;
-                    mf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
-                    actionBarLayout.W(true, true);
+                    lf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
+                    actionBarLayout.V(true, true);
                     break;
                 }
                 break;
+            case 3:
+                Drawable drawable2 = ActionBarLayout.w1;
+                actionBarLayout.D(false);
+                break;
             case 4:
                 Drawable drawable3 = ActionBarLayout.w1;
-                actionBarLayout.E(false);
+                actionBarLayout.D(false);
                 break;
             default:
                 Drawable drawable4 = ActionBarLayout.w1;
-                actionBarLayout.E(false);
+                actionBarLayout.I0.setVisibility(8);
                 break;
         }
     }

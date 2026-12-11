@@ -4,27 +4,27 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class x15 extends rgc {
+public final class x15 extends fgc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        rgc.h(new x15());
+        fgc.h(new x15());
     }
 
-    @Override // rgc
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        cba cbaVar = (cba) view;
-        TLRPC.Chat chat = (TLRPC.Chat) sgcVar.H;
-        cbaVar.h(chat.participants_count, chat);
-        cbaVar.setDivider(z);
+    @Override // fgc
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        vaa vaaVar = (vaa) view;
+        TLRPC.Chat chat = (TLRPC.Chat) ggcVar.H;
+        vaaVar.h(chat.participants_count, chat);
+        vaaVar.setDivider(z);
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        cba cbaVar = new cba(context, false, false, iwbVar, false);
-        cbaVar.setCellBackgroundVisible(false);
-        return cbaVar;
+    @Override // fgc
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        vaa vaaVar = new vaa(context, false, false, ewbVar, false);
+        vaaVar.setCellBackgroundVisible(false);
+        return vaaVar;
     }
 }

@@ -1,12 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ul0 extends y1 {
-    public final sl0 a = new sl0();
-
-    @Override // y1
-    public final ql0 e() {
-        return this.a;
-    }
+public final class ul0 {
+    public final /* synthetic */ byte a;
 }

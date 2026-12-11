@@ -1,83 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ny1 extends l02 {
-    public final /* synthetic */ ChatActivityEnterView A0;
-    public final /* synthetic */ byte z0 = 0;
+public final class ny1 implements rd9, ak {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ny1(ChatActivityEnterView chatActivityEnterView, Context context, iwb iwbVar) {
-        super(R.drawable.input_done, iwbVar, context, true);
-        this.A0 = chatActivityEnterView;
+    public /* synthetic */ ny1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // l02
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.c();
-            default:
-                return super.b();
+    public final void a(boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        uc ucVar = chatActivityEnterView.W1;
+        l lVar = chatActivityEnterView.D2;
+        if (lVar != null) {
+            lVar.invalidate();
         }
-    }
-
-    @Override // l02
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
-        switch (b) {
-            case 0:
-                return !chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE;
-            default:
-                return !chatActivityEnterView.f4;
+        if (z) {
+            return;
         }
-    }
-
-    @Override // l02
-    public final boolean f() {
-        switch (this.z0) {
-            case 0:
-                pc7 pc7Var = this.A0.M0;
-                if ((pc7Var == null || pc7Var.u0) && this.w <= 0) {
-                }
-                break;
+        mwc mwcVar = chatActivityEnterView.S1;
+        if (mwcVar != null) {
+            sd9 sd9Var = chatActivityEnterView.i1;
+            mwcVar.c(Math.round(Math.max(1.0f, (sd9Var.w - sd9Var.s) * sd9Var.r)));
         }
-        return true;
+        am.r(ucVar);
+        am.g3(ucVar, 300L);
     }
 
-    @Override // l02
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.i6;
-            default:
-                return super.j();
+    @Override // ak
+    public final void s(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.E1(z, i, i2, 0L, true);
+        dc7 dc7Var = chatActivityEnterView.M0;
+        if (dc7Var != null) {
+            dc7Var.g();
+            chatActivityEnterView.M0 = null;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.W7;
-                this.A0.p2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ny1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, iwb iwbVar) {
-        super(i, iwbVar, activity, true);
-        this.A0 = chatActivityEnterView;
     }
 }

@@ -1,42 +1,29 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class g06 implements Iterator {
-    public static final g06 a;
-    public static final /* synthetic */ g06[] b;
+public abstract class g06 {
+    public static final Integer a;
 
     static {
-        g06 g06Var = new g06("INSTANCE", 0);
-        a = g06Var;
-        b = new g06[]{g06Var};
-    }
-
-    public static g06 valueOf(String str) {
-        return (g06) Enum.valueOf(g06.class, str);
-    }
-
-    public static g06[] values() {
-        return (g06[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        p5f.o("no calls to next() since the last call to remove()", false);
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

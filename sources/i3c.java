@@ -1,25 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public enum i3c extends g5c {
+public enum i3c extends a5c {
     public i3c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
-    @Override // g5c
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (!ul1Var.o()) {
-            q2cVar.h("</");
-            q2cVar.c = g5c.L;
+    @Override // a5c
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        f3c f3cVar = a5c.S;
+        if (d == 0) {
+            k2cVar.m(this);
+            k2cVar.f((char) 65533);
+            k2cVar.c = f3cVar;
             return;
         }
-        q2cVar.d(false);
-        l2c l2cVar = q2cVar.i;
-        char i = ul1Var.i();
-        l2cVar.getClass();
-        l2cVar.y(String.valueOf(i));
-        q2cVar.h.append(ul1Var.i());
-        q2cVar.a(g5c.Q);
+        if (d == '-') {
+            k2cVar.f(d);
+            return;
+        }
+        if (d == '<') {
+            k2cVar.f(d);
+            k2cVar.c = a5c.V;
+        } else if (d == '>') {
+            k2cVar.f(d);
+            k2cVar.c = a5c.f;
+        } else if (d != 65535) {
+            k2cVar.f(d);
+            k2cVar.c = f3cVar;
+        } else {
+            k2cVar.l(this);
+            k2cVar.c = a5c.a;
+        }
     }
 }

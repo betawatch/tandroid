@@ -2,77 +2,77 @@
 
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class j75 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zkc b;
+    public final /* synthetic */ qkc b;
 
-    public /* synthetic */ j75(c cVar, zkc zkcVar) {
+    public /* synthetic */ j75(c cVar, qkc qkcVar) {
         this.a = (byte) 0;
-        this.b = zkcVar;
+        this.b = qkcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zkc zkcVar = this.b;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
                 c.m("getSecretPhrase: password request closed without a result");
-                zkcVar.a(null, "WALLET_SEND_CANCELLED");
+                qkcVar.a(null, "WALLET_SEND_CANCELLED");
                 break;
             case 1:
-                zkcVar.a(null, "CANCELLED");
+                qkcVar.a(null, "CANCELLED");
                 break;
             case 2:
-                zkcVar.a(null, "EMPTY");
+                qkcVar.a(null, "EMPTY");
                 break;
             case 3:
-                zkcVar.a(Boolean.FALSE, null);
+                qkcVar.a(Boolean.FALSE, null);
                 break;
             case 4:
-                zkcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                qkcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
                 break;
             case 5:
-                zkcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                qkcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
                 break;
             case 6:
-                mf4.b("StarsController.buy onCanceled");
-                bm.f3(new j75(zkcVar, (byte) 3));
+                lf4.b("StarsController.buy onCanceled");
+                am.f3(new j75(qkcVar, (byte) 3));
                 break;
             case 7:
-                zkcVar.a(null, Boolean.FALSE);
+                qkcVar.a(null, Boolean.FALSE);
                 break;
             case 8:
-                zkcVar.a(null, "Wallet engine is closed");
+                qkcVar.a(null, "Wallet engine is closed");
                 break;
             case 9:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 break;
             case 10:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 break;
             case 11:
-                zkcVar.a(null, "Recovery phrase is required");
+                qkcVar.a(null, "Recovery phrase is required");
                 break;
             case 12:
-                zkcVar.a(null, "Transaction hash is required");
+                qkcVar.a(null, "Transaction hash is required");
                 break;
             case 13:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 break;
             case 14:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 break;
             default:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 break;
         }
     }
 
-    public /* synthetic */ j75(zkc zkcVar, byte b) {
+    public /* synthetic */ j75(qkc qkcVar, byte b) {
         this.a = b;
-        this.b = zkcVar;
+        this.b = qkcVar;
     }
 }

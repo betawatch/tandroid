@@ -19,7 +19,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ve5 extends FrameLayout {
     public final RectF E;
@@ -30,10 +30,10 @@ public final class ve5 extends FrameLayout {
     public final float[] J;
     public boolean K;
     public final /* synthetic */ xe5 L;
-    public final la9 a;
+    public final ca9 a;
     public final TextView b;
     public final TLRPC.GroupCallParticipant c;
-    public final ia9 d;
+    public final z99 d;
     public boolean e;
     public float f;
     public float h;
@@ -57,44 +57,44 @@ public final class ve5 extends FrameLayout {
         this.J = new float[3];
         setWillNotDraw(false);
         this.c = groupCallParticipant;
-        this.r = we2.H(groupCallParticipant) / 20000.0f;
+        this.r = ve2.H(groupCallParticipant) / 20000.0f;
         this.H = 1.0f;
-        setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        ia9 ia9Var = new ia9(R.raw.speaker, bm.M(24.0f), bm.M(24.0f), true, null);
-        this.d = ia9Var;
-        la9 la9Var = new la9(context);
-        this.a = la9Var;
-        la9Var.setScaleType(ImageView.ScaleType.CENTER);
-        la9Var.setAnimation(ia9Var);
-        la9Var.setTag(this.r == 0.0d ? 1 : null);
-        addView(la9Var, k1f.d(-2, 40.0f, (kh6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
-        ia9Var.L(this.r == 0.0d ? 17 : 34);
-        ia9Var.J(ia9Var.f - 1, false, true);
+        setPadding(am.M(12.0f), 0, am.M(12.0f), 0);
+        z99 z99Var = new z99(R.raw.speaker, am.M(24.0f), am.M(24.0f), true, null);
+        this.d = z99Var;
+        ca9 ca9Var = new ca9(context);
+        this.a = ca9Var;
+        ca9Var.setScaleType(ImageView.ScaleType.CENTER);
+        ca9Var.setAnimation(z99Var);
+        ca9Var.setTag(this.r == 0.0d ? 1 : null);
+        addView(ca9Var, b1f.d(-2, 40.0f, (jh6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        z99Var.L(this.r == 0.0d ? 17 : 34);
+        z99Var.J(z99Var.f - 1, false, true);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(3);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        lxb.X(textView, nwb.Wg, null);
+        hxb.X(textView, jwb.Wg, null);
         textView.setTextSize(1, 16.0f);
-        double H = we2.H(groupCallParticipant) / 100.0d;
+        double H = ve2.H(groupCallParticipant) / 100.0d;
         Locale locale = Locale.US;
         textView.setText(((int) (H > 0.0d ? Math.max(H, 1.0d) : 0.0d)) + "%");
-        textView.setPadding(kh6.a0 ? 0 : bm.M(43.0f), 0, kh6.a0 ? bm.M(43.0f) : 0, 0);
-        addView(textView, k1f.e(-2, -2, (kh6.a0 ? 5 : 3) | 16));
+        textView.setPadding(jh6.a0 ? 0 : am.M(43.0f), 0, jh6.a0 ? am.M(43.0f) : 0, 0);
+        addView(textView, b1f.e(-2, -2, (jh6.a0 ? 5 : 3) | 16));
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.5f));
+        paint.setStrokeWidth(am.M(1.5f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setColor(-1);
-        int H2 = (int) (we2.H(groupCallParticipant) / 100.0d);
+        int H2 = (int) (ve2.H(groupCallParticipant) / 100.0d);
         int i = 0;
         while (true) {
             float[] fArr = this.J;
             if (i >= fArr.length) {
                 return;
             }
-            if (H2 > (i == 0 ? 0 : i == 1 ? 50 : dv7.f2)) {
+            if (H2 > (i == 0 ? 0 : i == 1 ? 50 : ru7.f2)) {
                 fArr[i] = 1.0f;
             } else {
                 fArr[i] = 0.0f;
@@ -110,15 +110,15 @@ public final class ve5 extends FrameLayout {
             groupCallParticipant.volume = (int) (d * 20000.0d);
             groupCallParticipant.volume_by_admin = false;
             groupCallParticipant.flags |= 128;
-            double H = we2.H(groupCallParticipant) / 100.0d;
+            double H = ve2.H(groupCallParticipant) / 100.0d;
             Locale locale = Locale.US;
             this.b.setText(((int) (H > 0.0d ? Math.max(H, 1.0d) : 0.0d)) + "%");
             VoIPService.getSharedInstance().setParticipantVolume(groupCallParticipant, groupCallParticipant.volume);
             if (z) {
-                long C1 = pa7.C1(groupCallParticipant.peer);
+                long C1 = ca7.C1(groupCallParticipant.peer);
                 xe5 xe5Var = this.L;
                 k5 k5Var = xe5Var.j1;
-                TLObject X1 = C1 > 0 ? xi7.s1(k5Var.a).X1(Long.valueOf(C1)) : xi7.s1(k5Var.a).M0(Long.valueOf(-C1));
+                TLObject X1 = C1 > 0 ? li7.s1(k5Var.a).X1(Long.valueOf(C1)) : li7.s1(k5Var.a).M0(Long.valueOf(-C1));
                 if (groupCallParticipant.volume == 0) {
                     be5 be5Var = xe5Var.Q4;
                     if (be5Var != null) {
@@ -132,16 +132,16 @@ public final class ve5 extends FrameLayout {
                 }
             }
             Integer num = this.r == 0.0d ? 1 : null;
-            la9 la9Var = this.a;
-            if ((la9Var.getTag() != null || num == null) && (la9Var.getTag() == null || num != null)) {
+            ca9 ca9Var = this.a;
+            if ((ca9Var.getTag() != null || num == null) && (ca9Var.getTag() == null || num != null)) {
                 return;
             }
             int i = this.r == 0.0d ? 17 : 34;
-            ia9 ia9Var = this.d;
-            ia9Var.L(i);
-            ia9Var.I(this.r != 0.0d ? 17 : 0);
-            ia9Var.start();
-            la9Var.setTag(num);
+            z99 z99Var = this.d;
+            z99Var.L(i);
+            z99Var.I(this.r != 0.0d ? 17 : 0);
+            z99Var.start();
+            ca9Var.setTag(num);
         }
     }
 
@@ -235,7 +235,7 @@ public final class ve5 extends FrameLayout {
         if (i4 == 0) {
             ve5Var.H = 1.0f;
         } else {
-            i = bm.T0(ve5Var.H, 1.0f, ve5Var.G, i4);
+            i = am.T0(ve5Var.H, 1.0f, ve5Var.G, i4);
             if (i4 != ve5Var.F) {
                 ve5Var.H = 0.0f;
                 ve5Var.G = i;
@@ -261,7 +261,7 @@ public final class ve5 extends FrameLayout {
         }
         ve5Var.x.reset();
         float f5 = 6.0f;
-        float M2 = bm.M(6.0f);
+        float M2 = am.M(6.0f);
         float[] fArr = ve5Var.y;
         fArr[7] = M2;
         fArr[6] = M2;
@@ -269,7 +269,7 @@ public final class ve5 extends FrameLayout {
         fArr[1] = M2;
         int i6 = 0;
         fArr[0] = M2;
-        float M3 = bm.M(6.0f) * (ve5Var.n < bm.M(12.0f) ? Math.max(0.0f, (ve5Var.n - bm.M(6.0f)) / bm.M(6.0f)) : 1.0f);
+        float M3 = am.M(6.0f) * (ve5Var.n < am.M(12.0f) ? Math.max(0.0f, (ve5Var.n - am.M(6.0f)) / am.M(6.0f)) : 1.0f);
         fArr[5] = M3;
         fArr[4] = M3;
         fArr[3] = M3;
@@ -282,10 +282,10 @@ public final class ve5 extends FrameLayout {
         ve5Var.x.close();
         Canvas canvas2 = canvas;
         canvas2.drawPath(ve5Var.x, paint);
-        int H = (int) (we2.H(ve5Var.c) / 100.0d);
-        la9 la9Var = ve5Var.a;
-        int M4 = bm.M(5.0f) + (la9Var.getMeasuredWidth() / 2) + la9Var.getLeft();
-        int measuredHeight2 = (la9Var.getMeasuredHeight() / 2) + la9Var.getTop();
+        int H = (int) (ve2.H(ve5Var.c) / 100.0d);
+        ca9 ca9Var = ve5Var.a;
+        int M4 = am.M(5.0f) + (ca9Var.getMeasuredWidth() / 2) + ca9Var.getLeft();
+        int measuredHeight2 = (ca9Var.getMeasuredHeight() / 2) + ca9Var.getTop();
         int i7 = 0;
         while (true) {
             float[] fArr2 = ve5Var.J;
@@ -293,20 +293,20 @@ public final class ve5 extends FrameLayout {
                 return;
             }
             if (i7 == 0) {
-                M = bm.M(f5);
+                M = am.M(f5);
                 i3 = i6;
             } else {
                 if (i7 == i5) {
-                    M = bm.M(10.0f);
+                    M = am.M(10.0f);
                     i2 = 50;
                 } else {
-                    M = bm.M(14.0f);
-                    i2 = dv7.f2;
+                    M = am.M(14.0f);
+                    i2 = ru7.f2;
                 }
                 i3 = i2;
             }
             float f7 = f;
-            float M5 = bm.M(2.0f);
+            float M5 = am.M(2.0f);
             float f8 = fArr2[i7];
             float f9 = (f2 - f8) * M5;
             float f10 = f2;
@@ -355,7 +355,7 @@ public final class ve5 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
         this.n = (int) (View.MeasureSpec.getSize(i) * this.r);
     }
 

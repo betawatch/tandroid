@@ -1,61 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class o32 extends FrameLayout implements fwb {
-    public final iwb a;
-    public final TextView b;
-    public final TextView c;
+public final /* synthetic */ class o32 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public o32(Context context, iwb iwbVar) {
-        super(context);
-        this.a = iwbVar;
-        setPadding(0, bm.M(42.0f), 0, bm.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, k1f.r(-1, -2, 17));
-        lf0 lf0Var = new lf0(context);
-        lf0Var.setImageDrawable(new ia9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
-        linearLayout.addView(lf0Var, k1f.t(dv7.E1, dv7.E1, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(bm.o());
-        textView.setGravity(17);
-        TextView m = js8.m(linearLayout, textView, k1f.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        linearLayout.addView(m, k1f.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
+    public /* synthetic */ o32(int i, yq2 yq2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = yq2Var;
     }
 
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.G6));
-        hashSet.add(Integer.valueOf(nwb.y6));
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00b1  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ca7 ca7Var;
+        byte b = this.a;
+        byte b2 = 9;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                am.f3(new pk7(obj, (Object) tLObject, i, (byte) 14));
+                break;
+            case 1:
+                am.f3(new ou6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
+                break;
+            case 2:
+                am.f3(new ou6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
+                break;
+            case 3:
+                am.f3(new yb5((yq1) obj, tLObject, i, b2));
+                break;
+            case 4:
+                am.f3(new hz8(obj, (Object) tLObject, i, (byte) 13));
+                break;
+            case 5:
+                d3b d3bVar = (d3b) obj;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                        TLRPC.Message message = messages_messages.messages.get(i2);
+                        if (message != null && message.id == i) {
+                            TLRPC.MessageAction messageAction = message.action;
+                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                                ca7Var = new ca7(d3bVar.a, message, false, false);
+                                ca7Var.N5();
+                                if (ca7Var == null) {
+                                    am.f3(new j0b((Object) d3bVar, (Object) tLObject, (Object) ca7Var, (byte) 2));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                ca7Var = null;
+                if (ca7Var == null) {
+                }
+                break;
+            case 6:
+                am.f3(new hz8(obj, i, (Object) tLObject, (byte) 17));
+                break;
+            case 7:
+                am.f3(new hz8((Object) tLObject, i, obj, (byte) 22));
+                break;
+            case 8:
+                feb febVar = (feb) obj;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    ArrayList arrayList = new ArrayList();
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
+                        arrayList.add(febVar.y(tL_stories_stories.stories.get(i3)));
+                    }
+                    am.f3(new cka((Object) febVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 9));
+                    break;
+                } else {
+                    am.f3(new ceb(febVar, (byte) 0));
+                    break;
+                }
+            case 9:
+                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
+                break;
+            default:
+                am.f3(new o1c((z4d) obj, i, tLObject, b2));
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        int i = nwb.G6;
-        iwb iwbVar = this.a;
-        this.b.setTextColor(nwb.w0(i, iwbVar));
-        this.c.setTextColor(nwb.w0(nwb.y6, iwbVar));
+    public /* synthetic */ o32(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

@@ -1,33 +1,48 @@
 // default package
 
-import java.util.Locale;
-import java.util.UUID;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zha {
-    public final g0c a;
-    public final mlc b;
+public final class zha extends c4 {
+    public static final Parcelable.Creator<zha> CREATOR = new g3e((byte) 4);
+    public final ry6 a;
+    public String b;
+    public final JSONObject c;
 
-    public zha(g0c g0cVar, mlc mlcVar) {
-        g0cVar.getClass();
-        mlcVar.getClass();
-        this.a = g0cVar;
-        this.b = mlcVar;
+    public zha(ry6 ry6Var, JSONObject jSONObject) {
+        this.a = ry6Var;
+        this.c = jSONObject;
     }
 
-    public final sha a(sha shaVar) {
-        String str;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = zlb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        String str2 = (shaVar == null || (str = shaVar.b) == null) ? lowerCase : str;
-        int i = shaVar != null ? shaVar.c + 1 : 0;
-        this.a.getClass();
-        return new sha(lowerCase, str2, i, g0c.a().b);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof zha)) {
+            return false;
+        }
+        zha zhaVar = (zha) obj;
+        if (o26.a(this.c, zhaVar.c)) {
+            return d4f.a(this.a, zhaVar.a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.c;
+        this.b = jSONObject == null ? null : jSONObject.toString();
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 2, this.a, i);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

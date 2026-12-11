@@ -1,45 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xr2 implements gz2 {
-    public static final xr2 b = new xr2(0);
-    public static final xr2 c = new xr2(1);
-    public final /* synthetic */ byte a;
+public class xr2 {
+    public static final /* synthetic */ long b = ay.a.objectFieldOffset(xr2.class.getDeclaredField("_handled$volatile"));
+    private volatile /* synthetic */ int _handled$volatile;
+    public final Throwable a;
 
-    public /* synthetic */ xr2(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // gz2
-    public final tz2 getContext() {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return g54.a;
-        }
-    }
-
-    @Override // gz2
-    public final void resumeWith(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return;
-        }
+    public xr2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "This continuation is already complete";
-            default:
-                return super.toString();
-        }
-    }
-
-    private final void a(Object obj) {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

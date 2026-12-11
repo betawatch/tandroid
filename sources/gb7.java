@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gb7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hb7 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-    public /* synthetic */ gb7(hb7 hb7Var, byte b) {
-        this.a = b;
-        this.b = hb7Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class gb7 extends kua {
+    public final Paint O0;
+    public final /* synthetic */ ewb P0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gb7(Context context, ewb ewbVar) {
+        super(context);
+        this.P0 = ewbVar;
+        this.O0 = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hb7 hb7Var = this.b;
-        switch (b) {
-            case 0:
-                if (hb7Var.W != -1) {
-                    dv7.f(hb7Var.Y.d0.x).j(hb7Var.W);
-                    hb7Var.W = -1;
-                    break;
-                }
-                break;
-            case 1:
-                hb7Var.Y.i();
-                break;
-            default:
-                if (hb7Var.W != -1) {
-                    dv7.f(hb7Var.Y.d0.x).j(hb7Var.W);
-                    hb7Var.W = -1;
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int w0 = jwb.w0(jwb.K5, this.P0);
+        Paint paint = this.O0;
+        paint.setColor(w0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - am.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + am.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

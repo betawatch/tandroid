@@ -1,23 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface o27 {
-    void a(int i, hha hhaVar);
+public class o27 extends k27 {
+    @Override // k27
+    public final y37 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        y37 y37Var = new y37();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            t8d.i("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            ih6.i("packageName should be nonempty");
+            return null;
+        }
+        y37Var.a = new b47(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return y37Var;
+    }
 
-    void b(int i);
-
-    void c(int i, int i2, int i3);
-
-    void d(int i, n86 n86Var);
-
-    void e();
-
-    void f(int i, ao8 ao8Var);
-
-    void g(int i, gia giaVar);
-
-    void h(int i, lo8 lo8Var, ao8 ao8Var, boolean z, boolean z2);
-
-    void i(int i, dia diaVar, boolean z, boolean z2, int i2);
+    @Override // k27
+    public final void e(y37 y37Var) {
+    }
 }

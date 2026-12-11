@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z17 b;
+import java.util.Arrays;
 
-    public /* synthetic */ y17(z17 z17Var, byte b) {
-        this.a = b;
-        this.b = z17Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class y17 {
+    public final long a;
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof y17) && this.a == ((y17) obj).a && d4f.a(null, null);
+        }
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.m();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
     }
 }

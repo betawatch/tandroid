@@ -1,45 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class dlf {
-    public Object a;
-    public dsf b;
-    public auf c;
-    public boolean d;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public final void a(Object obj) {
-        this.d = true;
-        dsf dsfVar = this.b;
-        if (dsfVar != null) {
-            pqf pqfVar = dsfVar.b;
-            pqfVar.getClass();
-            if (obj == null) {
-                obj = uif.h;
-            }
-            if (uif.f.d(pqfVar, null, obj)) {
-                uif.d(pqfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class dlf extends h55 {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        return queryLocalInterface instanceof dqf ? (dqf) queryLocalInterface : new dqf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
     }
 
-    public final void finalize() {
-        auf aufVar;
-        dsf dsfVar = this.b;
-        if (dsfVar != null) {
-            pqf pqfVar = dsfVar.b;
-            if (!pqfVar.isDone()) {
-                if (uif.f.d(pqfVar, null, new vje(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    uif.d(pqfVar);
-                }
-            }
-        }
-        if (this.d || (aufVar = this.c) == null) {
-            return;
-        }
-        aufVar.i(null);
+    @Override // rh0
+    public final hb4[] f() {
+        return new hb4[]{wrd.b, wrd.a};
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 13000000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.fido.fido2.regular.START";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

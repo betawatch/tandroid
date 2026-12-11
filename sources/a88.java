@@ -1,82 +1,85 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class a88 extends xk8 {
-    public final /* synthetic */ w88 a;
+public final /* synthetic */ class a88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c88 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public a88(w88 w88Var) {
-        this.a = w88Var;
+    public /* synthetic */ a88(c88 c88Var, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 0;
+        this.b = c88Var;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    @Override // xk8, dl8
-    public final void A(int i) {
-        w88 w88Var = this.a;
-        byte b = w88Var.T0;
-        l6a l6aVar = b == 1 ? w88Var.k1 : b == 4 ? (l6a) w88Var.l1.get(i) : b == 2 ? w88Var.m1 : b == 3 ? w88Var.n1 : (l6a) w88Var.j1.get(i);
-        u88 u88Var = (u88) w88Var.o1.remove(l6aVar);
-        if (u88Var == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c88 c88Var = this.b;
+                TLObject tLObject = this.d;
+                TLRPC.TL_error tL_error = this.c;
+                m88 m88Var = c88Var.e;
+                if (tLObject instanceof Vector) {
+                    m88Var.E = new TL_account.authorizationForm();
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    for (int i = 0; i < size; i++) {
+                        m88Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
+                    }
+                    c88Var.a();
+                    break;
+                } else {
+                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                        ck.u0(m88Var.getParentActivity(), jh6.M0(2131743394, null), true);
+                    } else {
+                        m88Var.Q1(jh6.M0(R.string.AppName, null), tL_error.text);
+                    }
+                    m88Var.R1(true, false);
+                    break;
+                }
+            case 1:
+                c88 c88Var2 = this.b;
+                TLRPC.TL_error tL_error2 = this.c;
+                TLObject tLObject2 = this.d;
+                if (tL_error2 == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject2;
+                    c88Var2.e.K = password;
+                    TwoStepVerificationActivity.g0(password);
+                    c88Var2.b();
+                    break;
+                }
+                break;
+            default:
+                c88 c88Var3 = this.b;
+                TLRPC.TL_error tL_error3 = this.c;
+                TLObject tLObject3 = this.d;
+                if (tL_error3 == null) {
+                    TL_account.Password password2 = (TL_account.Password) tLObject3;
+                    c88Var3.e.K = password2;
+                    TwoStepVerificationActivity.g0(password2);
+                    Utilities.e.b(new fi7(c88Var3, c88Var3.b, c88Var3.d, (byte) 26));
+                    break;
+                }
+                break;
         }
-        String g1 = w88.g1(l6aVar);
-        byte b2 = w88Var.T0;
-        String str = null;
-        if (b2 == 1) {
-            w88Var.k1 = null;
-            str = k10.i("selfie", g1);
-        } else if (b2 == 4) {
-            str = k10.i("translation", g1);
-        } else if (b2 == 2) {
-            w88Var.m1 = null;
-            str = k10.i("front", g1);
-        } else if (b2 == 3) {
-            w88Var.n1 = null;
-            str = k10.i("reverse", g1);
-        } else if (b2 == 0) {
-            str = k10.i("files", g1);
-        }
-        if (str != null) {
-            HashMap hashMap = w88Var.y1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = w88Var.z1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        w88Var.W1(w88Var.T0);
-        w88Var.j0.removeView(u88Var);
     }
 
-    @Override // xk8, dl8
-    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
-        }
-        w88 w88Var = this.a;
-        if (i >= w88Var.j0.getChildCount()) {
-            return null;
-        }
-        u88 u88Var = (u88) w88Var.j0.getChildAt(i);
-        int[] iArr = new int[2];
-        u88Var.c.getLocationInWindow(iArr);
-        el8 el8Var = new el8();
-        el8Var.b = iArr[0];
-        el8Var.c = iArr[1];
-        el8Var.d = w88Var.j0;
-        ImageReceiver imageReceiver = u88Var.c.getImageReceiver();
-        el8Var.a = imageReceiver;
-        el8Var.e = imageReceiver.p();
-        return el8Var;
-    }
-
-    @Override // xk8, dl8
-    public final String c0() {
-        return this.a.T0 == 1 ? kh6.a0("PassportDeleteSelfieAlert", null, 2131747247, new Object[0]) : kh6.a0("PassportDeleteScanAlert", null, 2131747249, new Object[0]);
+    public /* synthetic */ a88(c88 c88Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = c88Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

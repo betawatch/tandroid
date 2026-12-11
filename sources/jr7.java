@@ -1,19 +1,31 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class jr7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final fy2 a;
+public final /* synthetic */ class jr7 implements be9, ty7 {
+    public final /* synthetic */ ms7 a;
 
-    public jr7(fy2 fy2Var) {
-        this.a = fy2Var;
+    public /* synthetic */ jr7(ms7 ms7Var) {
+        this.a = ms7Var;
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    @Override // ty7
+    public final kbd F0(View view, kbd kbdVar) {
+        xv5 I0 = am.I0(kbdVar, false);
+        int i = I0.d;
+        ms7 ms7Var = this.a;
+        ms7Var.H = i;
+        ms7Var.Q = kbdVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        ms7Var.b2(false);
+        view.post(new mr7(ms7Var, (byte) 2));
+        return kbd.b;
+    }
+
+    @Override // be9
+    public final void e() {
+        this.a.g2();
     }
 }

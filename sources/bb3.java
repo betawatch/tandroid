@@ -1,54 +1,69 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bb3 extends na {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+public final class bb3 extends i71 {
+    public final /* synthetic */ cb3 f0;
 
-    public bb3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb3(cb3 cb3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.f0 = cb3Var;
     }
 
-    public static bb3 b(CharSequence charSequence, String str) {
-        return new bb3(-1, 0, 0, 0, charSequence, str);
+    @Override // i71
+    public final int b() {
+        return ru7.s3;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bb3)) {
-            return false;
+    @Override // i71
+    public final void c(int i, boolean z) {
+        int i2;
+        eb3 eb3Var = (eb3) this.f0.e;
+        if (!z) {
+            eb3Var.t1();
+            return;
         }
-        bb3 bb3Var = (bb3) obj;
-        CharSequence charSequence = bb3Var.f;
-        int i = bb3Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
+        if (i < 0 || i >= eb3Var.p3.length) {
+            return;
         }
-        CharSequence charSequence2 = this.f;
-        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
-            return TextUtils.equals(charSequence2, charSequence);
+        int i3 = 0;
+        while (true) {
+            db3[] db3VarArr = eb3Var.p3;
+            i2 = -1;
+            if (i3 >= db3VarArr.length) {
+                i3 = -1;
+                break;
+            } else if (db3VarArr[i3].d == i) {
+                break;
+            } else {
+                i3++;
+            }
         }
-        if (i2 == 2) {
-            return bb3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && bb3Var.d == this.d && bb3Var.e == this.e && bb3Var.c == this.c;
+        int i4 = 0;
+        while (true) {
+            if (i4 < eb3Var.l3.size()) {
+                za3 za3Var = (za3) eb3Var.l3.get(i4);
+                if (za3Var != null && za3Var.a == 2 && za3Var.h == i3) {
+                    i2 = i4;
+                    break;
+                }
+                i4++;
+            } else {
+                break;
+            }
         }
-        return true;
+        if (i2 >= 0) {
+            eb3Var.k1(new se(i2, (byte) 2), 0, true);
+        } else {
+            eb3Var.t1();
+        }
     }
 
-    public bb3(int i, String str) {
-        super(i, false);
-        this.f = str;
+    @Override // i71
+    public final int d() {
+        return 10;
     }
 }

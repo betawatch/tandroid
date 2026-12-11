@@ -1,28 +1,33 @@
 // default package
 
-import android.os.Parcel;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class zr2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zr2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+public final class zr2 {
+    public static final zr2 a;
+    public static final /* synthetic */ zr2[] b;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    zr2 EF0;
+
+    static {
+        zr2 zr2Var = new zr2("NOT_SET", 0);
+        zr2 zr2Var2 = new zr2("EVENT_OVERRIDE", 1);
+        a = zr2Var2;
+        b = new zr2[]{zr2Var, zr2Var2};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, zr2Var);
+        sparseArray.put(5, zr2Var2);
     }
 
-    public zr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    public static zr2 valueOf(String str) {
+        return (zr2) Enum.valueOf(zr2.class, str);
+    }
+
+    public static zr2[] values() {
+        return (zr2[]) b.clone();
     }
 }

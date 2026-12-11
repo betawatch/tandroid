@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface r87 {
-    boolean I0(y77 y77Var);
+public final class r87 {
+    public final rv4 a;
+    public final ur2 b;
+    public final o8b c;
+    public final qz2 d;
 
-    void e(y77 y77Var, boolean z);
+    public r87(rv4 rv4Var, ur2 ur2Var, o8b o8bVar, qz2 qz2Var) {
+        qz2Var.getClass();
+        this.a = rv4Var;
+        this.b = ur2Var;
+        this.c = o8bVar;
+        this.d = qz2Var;
+    }
 }

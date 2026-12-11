@@ -1,41 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class wyc extends TextView {
-    public final inc a;
-    public final /* synthetic */ t85 b;
+public final class wyc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final md d;
+    public final /* synthetic */ hzc e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wyc(Context context, t85 t85Var) {
+    public wyc(hzc hzcVar, Context context) {
         super(context);
-        this.b = t85Var;
-        this.a = new inc(this, (byte) 24);
+        this.e = hzcVar;
+        this.d = new md(this, (byte) 11);
     }
 
-    public final void a() {
-        inc incVar = this.a;
-        removeCallbacks(incVar);
-        int k = this.b.k();
-        setText(k > 0 ? kh6.a0(null, null, 2131742524, t85.a(k)) : kh6.M0(2131742523, null));
-        if (k <= 0 || !isAttachedToWindow()) {
-            return;
-        }
-        postDelayed(incVar, 1000L);
-    }
-
-    @Override // android.widget.TextView, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        a();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
         super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.c1();
     }
 }

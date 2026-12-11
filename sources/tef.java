@@ -1,32 +1,44 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tef {
-    public static boolean a(fja fjaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof krd) {
-            collection = ((krd) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= fjaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= fjaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = fjaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+public final class tef {
+    public static xsf j;
+    public static final ovf k;
+    public final String a;
+    public final String b;
+    public final kef c;
+    public final jra d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new ovf(objArr);
+    }
+
+    public tef(Context context, jra jraVar, kef kefVar) {
+        this.a = context.getPackageName();
+        this.b = hp2.a(context);
+        this.d = jraVar;
+        this.c = kefVar;
+        wff.M3();
+        this.g = "vision-common";
+        no6.P0();
+        this.e = no6.U0(new im7(this, (byte) 6));
+        no6.P0();
+        jraVar.getClass();
+        this.f = no6.U0(new waf(jraVar, (byte) 1));
+        ovf ovfVar = k;
+        this.h = ovfVar.containsKey("vision-common") ? fv3.d(context, (String) ovfVar.get("vision-common"), false) : -1;
     }
 }

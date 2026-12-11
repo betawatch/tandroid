@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import android.widget.RemoteViewsService;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class ChatsWidgetService extends RemoteViewsService {
     @Override // android.widget.RemoteViewsService
@@ -14,10 +14,10 @@ public class ChatsWidgetService extends RemoteViewsService {
         Context applicationContext = getApplicationContext();
         li2 li2Var = new li2();
         li2Var.a = new ArrayList();
-        li2Var.g = new wn6();
-        li2Var.h = new wn6();
+        li2Var.g = new vn6();
+        li2Var.h = new vn6();
         li2Var.b = applicationContext;
-        nwb.S(applicationContext);
+        jwb.S(applicationContext);
         int intExtra = intent.getIntExtra("appWidgetId", 0);
         li2Var.c = intExtra;
         SharedPreferences sharedPreferences = applicationContext.getSharedPreferences("shortcut_widget", 0);

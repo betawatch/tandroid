@@ -1,27 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tb6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb6 b;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ tb6(xb6 xb6Var, byte b) {
-        this.a = b;
-        this.b = xb6Var;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class tb6 extends ei5 {
+    public tb6(wb6 wb6Var, Bundle bundle) {
+        super(bundle);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xb6 xb6Var = this.b;
-        switch (b) {
-            case 0:
-                xb6Var.b();
-                break;
-            default:
-                xb6Var.c();
-                break;
+    public final void A0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            if (!(tLObject instanceof TL_phone.groupCall)) {
+                if (tL_error != null) {
+                    wb6.d().g0(tL_error, false);
+                    return;
+                }
+                return;
+            }
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            li7.s1(this.currentAccount).k4(groupcall.users, false);
+            li7.s1(this.currentAccount).d4(groupcall.chats, false);
+            if (LaunchActivity.I1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall = groupcall.call;
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                gtc.g(LaunchActivity.I1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+                return;
+            }
+            return;
         }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        li7.s1(this.currentAccount).k4(updates.users, false);
+        li7.s1(this.currentAccount).d4(updates.chats, false);
+        ArrayList z0 = li7.z0(updates, TL_update.TL_updateGroupCall.class);
+        int size = z0.size();
+        TLRPC.GroupCall groupCall2 = null;
+        while (i < size) {
+            Object obj = z0.get(i);
+            i++;
+            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
+        }
+        if (LaunchActivity.I1 == null || groupCall2 == null) {
+            return;
+        }
+        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+        tL_inputGroupCall2.id = groupCall2.id;
+        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+        gtc.g(LaunchActivity.I1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+    }
+
+    @Override // ei5
+    public final void s0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new xy3(this, X1, (byte) 17));
+                return;
+            }
+            gtc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new xy3(this, hashSet, (byte) 18));
+        }
+        finishFragment();
     }
 }

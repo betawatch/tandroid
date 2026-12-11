@@ -1,84 +1,279 @@
 // default package
 
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.VelocityTracker;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ek1 implements RequestDelegate {
+public final /* synthetic */ class ek1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ ek1(ty3 ty3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = ty3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public /* synthetic */ ek1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        rvb rvbVar;
+        TLRPC.Message message;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.WebPage webPage;
+        TLRPC.Chat M0;
+        zx1 zx1Var;
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
+        byte b2 = 2;
+        ca7 ca7Var = null;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                bm.f3(new xea((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
+                ((sk1) obj2).E((TLRPC.TL_payments_starsRevenueStats) obj);
                 break;
             case 1:
-                bm.f3(new vg7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                vk1 vk1Var = (vk1) obj2;
+                uk1 uk1Var = (uk1) obj;
+                td2 td2Var = vk1Var.a;
+                uk1 uk1Var2 = vk1Var.E;
+                if (uk1Var == uk1Var2) {
+                    uk1Var2.n.c(false);
+                    uk1 uk1Var3 = vk1Var.E;
+                    if (!uk1Var3.g) {
+                        TLObject tLObject = uk1Var3.o;
+                        td2 td2Var2 = vk1Var.a;
+                        if (td2Var2.getDelegate() != null) {
+                            td2Var2.getDelegate().G1(td2Var2, tLObject, true);
+                        }
+                    } else if (td2Var.getDelegate() != null) {
+                        td2Var.getDelegate().k2();
+                    }
+                }
+                vk1Var.E = null;
+                vk1Var.F = null;
+                vk1Var.A = false;
+                vk1Var.z = false;
+                vk1Var.x.c(false);
+                VelocityTracker velocityTracker = vk1Var.C;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    vk1Var.C = null;
+                    break;
+                }
                 break;
             case 2:
-                bm.f3(new xea((qb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                mm1 mm1Var = (mm1) obj2;
+                mm1Var.f1.j(mm1Var, ((TLRPC.TL_messageActionGiftCode) obj).slug);
                 break;
             case 3:
-                bm.f3(new xea((r33) obj3, tLObject, (l61) obj, this.b, (HashSet) obj2, tL_error));
+                mm1 mm1Var2 = (mm1) obj2;
+                TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
+                tL_resolveStarGiftOffer.offer_msg_id = mm1Var2.getMessageObject().f1();
+                tL_resolveStarGiftOffer.decline = true;
+                ConnectionsManager.getInstance(mm1Var2.H).sendRequestTyped(tL_resolveStarGiftOffer, new og2((Object) mm1Var2, obj, (byte) 4));
                 break;
             case 4:
-                bm.f3(new vg7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                m41.b0((e) obj2).g0((TLRPC.TL_error) obj, false);
                 break;
             case 5:
-                bm.f3(new vg7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                hw1 hw1Var = (hw1) obj2;
+                rvb[] rvbVarArr = (rvb[]) obj;
+                if (!hw1Var.mc && (rvbVar = rvbVarArr[0]) != null) {
+                    rvbVarArr[0] = null;
+                    if (hw1Var.y0 == rvbVar) {
+                        hw1Var.y0 = null;
+                    }
+                    am.E2(rvbVar);
+                    break;
+                }
                 break;
             case 6:
-                bm.f3(new vg7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                hw1 hw1Var2 = (hw1) obj2;
+                td2 td2Var3 = (td2) obj;
+                td2Var3.getLocationInWindow(new int[2]);
+                hw1Var2.O1.setTranslationY(td2Var3.getTimeY() + ((r0[1] - r1.getTop()) - am.M(120.0f)));
+                hw1Var2.O1.p(0.0f, ((((-am.M(16.0f)) + r0[0]) + td2Var3.R9) + td2Var3.P9) - (td2Var3.S9 / 2.0f));
+                hw1Var2.O1.w();
+                break;
+            case 7:
+                ((qv0) obj2).a((TLRPC.User) obj);
+                break;
+            case 8:
+                ((hw1) obj2).r9((TLRPC.TL_inlineBotWebView) obj);
+                break;
+            case 9:
+                hw1 hw1Var3 = (hw1) obj2;
+                hw1Var3.getClass();
+                hw1Var3.presentFragment(ProfileActivity.b3(((TLRPC.User[]) obj)[0].id));
+                break;
+            case 10:
+                ((hw1) obj2).Ea((uz5) obj);
+                break;
+            case 11:
+                hw1 hw1Var4 = (hw1) obj2;
+                v11.r(hw1Var4.getParentActivity(), Uri.parse(((TLRPC.TL_bankCardOpenUrl) obj).url), hw1Var4.y8 == 0, false);
+                break;
+            case 12:
+                ((hw1) obj2).w9((TLRPC.TL_messages_sendScheduledMessages) obj);
+                break;
+            case 13:
+                hw1 hw1Var5 = (hw1) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                hw1Var5.getClass();
+                if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
+                    ck.t0(jh6.M0(2131744952, null), hw1Var5);
+                    break;
+                } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
+                    ck.t0(jh6.M0(2131753940, null), hw1Var5);
+                    break;
+                } else {
+                    ck.t0(tL_error.text, hw1Var5);
+                    break;
+                }
+            case 14:
+                ((hw1) obj2).A6((sp1) obj);
+                break;
+            case 15:
+                hw1 hw1Var6 = (hw1) obj2;
+                int[] iArr = (int[]) obj;
+                if (iArr[0] != 0) {
+                    hw1Var6.getConnectionsManager().cancelRequest(iArr[0], true);
+                    iArr[0] = 0;
+                    break;
+                }
+                break;
+            case 16:
+                ((hw1) obj2).Ba((TLRPC.Chat) obj);
+                break;
+            case 17:
+                vn6 vn6Var = (vn6) obj2;
+                p pVar = (p) obj;
+                if (vn6Var.m() == 1 && vn6Var.n(0) != null && ((ArrayList) vn6Var.n(0)).size() == 1) {
+                    ca7Var = (ca7) ((ArrayList) vn6Var.n(0)).get(0);
+                }
+                if (ca7Var != null && (message = ca7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
+                    for (int i = 0; i < ca7Var.k.media.webpage.attributes.size(); i++) {
+                        TLRPC.WebPageAttribute webPageAttribute = ca7Var.k.media.webpage.attributes.get(i);
+                        if ((webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) && ((TLRPC.TL_webPageAttributeStory) webPageAttribute).storyItem != null) {
+                            am.f3(new ek1(pVar, ca7Var.k.media.webpage, (byte) 18));
+                            break;
+                        }
+                    }
+                }
+                am.f3(new jp1(pVar, (byte) 3));
+                break;
+            case 18:
+                ((p) obj2).a(Boolean.TRUE, (TLRPC.WebPage) obj);
+                break;
+            case 19:
+                hw1 hw1Var7 = (hw1) obj2;
+                View view = (View) obj;
+                if (hw1Var7.getParentActivity() != null) {
+                    hw1Var7.Z0.setPadding(am.M(7.33f), 0, am.M(7.33f), 0);
+                    hw1Var7.Z0.l(hw1Var7.L);
+                    hw1Var7.Z0.r(16.0f);
+                    hw1Var7.Z0.q(true);
+                    hw1Var7.Z0.u(jh6.M0(2131753089, null));
+                    hw1Var7.Z0.o(0.0f, 96.0f);
+                    hw1Var7.Z0.setTranslationY(am.M(10.0f) + ((view.getTop() - hw1Var7.db) - hw1Var7.m1.getHeight()));
+                    hw1Var7.m1.addView(hw1Var7.Z0, b1f.e(-1, 100, 87));
+                    xl5 xl5Var = hw1Var7.Z0;
+                    xl5Var.r0 = new wz(hw1Var7, b2);
+                    xl5Var.w();
+                    zl5.x.b();
+                    break;
+                }
+                break;
+            case 20:
+                ((hw1) obj2).m1.removeView((nt1) obj);
+                break;
+            case 21:
+                ca7 ca7Var2 = (ca7) obj;
+                hw1 hw1Var8 = ((ir1) obj2).s;
+                SparseArray[] sparseArrayArr = hw1Var8.G6;
+                ca7 ca7Var3 = (ca7) sparseArrayArr[0].get(ca7Var2.f1());
+                if (ca7Var3 != null && ca7Var3 != ca7Var2) {
+                    ca7 ca7Var4 = (ca7) sparseArrayArr[0].get(ca7Var2.f1());
+                    ca7Var4.k.reactions = ca7Var2.k.reactions;
+                    ca7Var2 = ca7Var4;
+                }
+                hw1Var8.bd(ca7Var2, true);
+                oc9.f();
+                break;
+            case 22:
+                mm1 mm1Var3 = (mm1) obj;
+                hw1 hw1Var9 = ((lu1) ((iu1) obj2).f).a.R;
+                int i2 = hw1.Qd;
+                hw1Var9.ib();
+                mm1Var3.getMessageObject().r = false;
+                mm1Var3.invalidate();
+                break;
+            case 23:
+                xl5 xl5Var2 = (xl5) obj;
+                hw1 hw1Var10 = ((rv1) obj2).a;
+                hw1Var10.m1.removeView(xl5Var2);
+                if (xl5Var2 == hw1Var10.P1) {
+                    hw1Var10.P1 = null;
+                    break;
+                }
+                break;
+            case 24:
+                Long l = (Long) obj;
+                hw1 hw1Var11 = ((lv1) obj2).R2.a;
+                String str = (l.longValue() >= 0 || (M0 = hw1Var11.getMessagesController().M0(Long.valueOf(-l.longValue()))) == null) ? "" : M0.title;
+                j10.v(TextUtils.isEmpty(str) ? jh6.M0(2131745838, null) : jh6.a0(null, null, 2131745839, str), m41.b0(hw1Var11), R.raw.contact_check, 36);
+                break;
+            case 25:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                int i3 = ChatActivityEnterView.W7;
+                ((uw1) obj).run();
+                a8f.c(chatActivityEnterView.R, chatActivityEnterView.F3);
+                break;
+            case 26:
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) obj2;
+                TLRPC.TL_document tL_document = (TLRPC.TL_document) obj;
+                int i4 = ChatActivityEnterView.W7;
+                if (chatActivityEnterView2.Q3 == tL_document && (zx1Var = chatActivityEnterView2.f1) != null && zx1Var.getVisibility() == 0) {
+                    chatActivityEnterView2.z5 = true;
+                    chatActivityEnterView2.A1();
+                    chatActivityEnterView2.z5 = false;
+                    break;
+                }
+                break;
+            case 27:
+                ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) obj2;
+                int i5 = ChatActivityEnterView.W7;
+                ck.I(chatActivityEnterView3.D3, chatActivityEnterView3.E3.a(), new xhd((ix1) obj), chatActivityEnterView3.K4);
+                break;
+            case 28:
+                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) obj2;
+                uz5 uz5Var = (uz5) obj;
+                int i6 = ChatActivityEnterView.W7;
+                if (chatActivityEnterView4.w7 == uz5Var) {
+                    chatActivityEnterView4.w7 = null;
+                    break;
+                }
                 break;
             default:
-                bm.f3(new xea((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
+                ChatActivityEnterView chatActivityEnterView5 = (ChatActivityEnterView) obj2;
+                int i7 = ChatActivityEnterView.W7;
+                chatActivityEnterView5.setFieldText((CharSequence) obj);
+                chatActivityEnterView5.a0 = null;
                 break;
         }
-    }
-
-    public /* synthetic */ ek1(h3b h3bVar, ea5 ea5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = h3bVar;
-        this.e = ea5Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-    }
-
-    public /* synthetic */ ek1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public /* synthetic */ ek1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
     }
 }

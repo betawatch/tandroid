@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c55 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b14 b;
+    public final /* synthetic */ z04 b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ c55(b14 b14Var, int i, byte b) {
+    public /* synthetic */ c55(z04 z04Var, int i, byte b) {
         this.a = b;
-        this.b = b14Var;
+        this.b = z04Var;
         this.c = i;
     }
 
@@ -17,19 +17,19 @@ public final /* synthetic */ class c55 implements Runnable {
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        b14 b14Var = this.b;
+        z04 z04Var = this.b;
         switch (b) {
             case 0:
-                b27 b27Var = ((e55) ((xo3) b14Var.f).d).d;
-                if (b27Var != null) {
-                    b27Var.j(i);
+                p17 p17Var = ((e55) ((wo3) z04Var.f).d).d;
+                if (p17Var != null) {
+                    p17Var.j(i);
                     break;
                 }
                 break;
             default:
-                b27 b27Var2 = ((e55) ((xo3) b14Var.f).d).d;
-                if (b27Var2 != null) {
-                    b27Var2.k(i);
+                p17 p17Var2 = ((e55) ((wo3) z04Var.f).d).d;
+                if (p17Var2 != null) {
+                    p17Var2.k(i);
                     break;
                 }
                 break;

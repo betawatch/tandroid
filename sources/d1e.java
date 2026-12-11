@@ -1,128 +1,76 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
 import android.os.Bundle;
+import android.os.IBinder;
 import android.os.Parcel;
 import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class d1e extends Fragment {
-    public static final /* synthetic */ int d = 0;
-    public int a;
-    public avd b;
-    public boolean c;
+public final class d1e extends scd {
+    public rh0 b;
+    public final int c;
 
-    public final void a(Task task) {
-        if (this.c) {
-            return;
-        }
-        int i = 1;
-        this.c = true;
-        Activity activity = getActivity();
-        activity.getFragmentManager().beginTransaction().remove(this).commit();
-        int i2 = this.a;
-        if (task == null) {
-            v80.b(activity, i2, 0, new Intent());
-            return;
-        }
-        int i3 = v80.b;
-        if (activity.isFinishing()) {
-            if (Log.isLoggable("AutoResolveHelper", 3)) {
-                Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                return;
-            }
-            return;
-        }
-        Exception exception = task.getException();
-        if (exception instanceof nl9) {
-            try {
-                ((nl9) exception).getStatus().c(activity, i2);
-                return;
-            } catch (IntentSender.SendIntentException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                    return;
-                }
-                return;
-            }
-        }
-        Intent intent = new Intent();
-        if (task.isSuccessful()) {
-            p98 p98Var = (p98) task.getResult();
-            p98Var.getClass();
-            Parcel obtain = Parcel.obtain();
-            p98Var.writeToParcel(obtain, 0);
-            byte[] marshall = obtain.marshall();
-            obtain.recycle();
-            intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-            i = -1;
-        } else if (exception instanceof ap) {
-            ap apVar = (ap) exception;
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(apVar.getStatusCode(), apVar.getMessage(), null, null));
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-            }
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-        }
-        v80.b(activity, i2, i, intent);
+    public d1e(rh0 rh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = rh0Var;
+        this.c = i;
     }
 
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (v80.a != getArguments().getLong("initializationElapsedRealtime")) {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
+    
+        if (r5.a >= r9.a) goto L24;
+     */
+    @Override // scd
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            int readInt = parcel.readInt();
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            Bundle bundle = (Bundle) cud.a(parcel, Bundle.CREATOR);
+            cud.c(parcel);
+            f5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt, readStrongBinder, bundle, this.c);
             this.b = null;
+        } else if (i == 2) {
+            parcel.readInt();
+            cud.c(parcel);
+            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
         } else {
-            this.b = (avd) avd.e.get(getArguments().getInt("resolveCallId"));
-        }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        avd avdVar = this.b;
-        if (avdVar == null || avdVar.b != this) {
-            return;
-        }
-        avdVar.b = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        avd avdVar = this.b;
-        if (avdVar != null) {
-            avdVar.b = this;
-            avdVar.a();
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
+            if (i != 3) {
+                return false;
             }
-            a(null);
+            int readInt2 = parcel.readInt();
+            IBinder readStrongBinder2 = parcel.readStrongBinder();
+            k0f k0fVar = (k0f) cud.a(parcel, k0f.CREATOR);
+            cud.c(parcel);
+            rh0 rh0Var = this.b;
+            f5f.i(rh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            f5f.h(k0fVar);
+            rh0Var.B = k0fVar;
+            if (rh0Var.x()) {
+                cv2 cv2Var = k0fVar.d;
+                ou9 B = ou9.B();
+                pu9 pu9Var = cv2Var == null ? null : cv2Var.a;
+                synchronized (B) {
+                    if (pu9Var == null) {
+                        pu9Var = ou9.d;
+                    } else {
+                        pu9 pu9Var2 = (pu9) B.b;
+                        if (pu9Var2 != null) {
+                        }
+                    }
+                    B.b = pu9Var;
+                }
+            }
+            Bundle bundle2 = k0fVar.a;
+            f5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
+            this.b = null;
         }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        avd avdVar = this.b;
-        if (avdVar == null || avdVar.b != this) {
-            return;
-        }
-        avdVar.b = null;
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -1,141 +1,352 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.Transition;
-import android.transition.TransitionValues;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
+import android.widget.FrameLayout;
+import android.widget.OverScroller;
+import android.widget.TextView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ik8 extends Transition {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class ik8 extends NestedScrollView {
+    public final Paint W;
+    public final zxa a0;
+    public boolean b0;
+    public float c0;
+    public float d0;
+    public float e0;
+    public final Method f0;
+    public final OverScroller g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public float k0;
+    public boolean l0;
+    public int m0;
+    public final lk8 n0;
+    public final FrameLayout o0;
 
-    public /* synthetic */ ik8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.transition.Transition
-    public final void captureEndValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.R1) {
-                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.U1.getPendingMarginTopDiff()));
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Y) {
-                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.Z.getPendingMarginTopDiff()));
-                    break;
-                }
-                break;
-            default:
-                transitionValues.values.put("start", Boolean.FALSE);
-                fdb fdbVar = (fdb) obj;
-                transitionValues.values.put("offset", Integer.valueOf(fdbVar.b.getTop() + fdbVar.U1));
-                break;
+    public ik8(Context context, lk8 lk8Var, FrameLayout frameLayout) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.W = paint;
+        this.k0 = 1.0f;
+        this.m0 = -1;
+        this.n0 = lk8Var;
+        this.o0 = frameLayout;
+        setClipChildren(false);
+        setOverScrollMode(2);
+        paint.setColor(-16777216);
+        setFadingEdgeLength(am.M(12.0f));
+        setVerticalFadingEdgeEnabled(true);
+        setWillNotDraw(false);
+        zxa zxaVar = new zxa((Object) lk8Var, (co4) zxa.p, 0.0f);
+        this.a0 = zxaVar;
+        zxaVar.m.b(100.0f);
+        zxaVar.f(1.0f);
+        zxaVar.b(new p20(this, (byte) 11));
+        zxaVar.a(new qx0(this, (byte) 8));
+        zxaVar.m.a(1.0f);
+        try {
+            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
+            this.f0 = declaredMethod;
+            declaredMethod.setAccessible(true);
+        } catch (Exception e) {
+            this.f0 = null;
+            lf4.g(e, true);
+        }
+        try {
+            Field declaredField = NestedScrollView.class.getDeclaredField("d");
+            declaredField.setAccessible(true);
+            this.g0 = (OverScroller) declaredField.get(this);
+        } catch (Exception e2) {
+            this.g0 = null;
+            lf4.g(e2, true);
         }
     }
 
-    @Override // android.transition.Transition
-    public final void captureStartValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                View view = transitionValues.view;
-                fk8 fk8Var = ((PhotoViewer) obj).U1;
-                if (view == fk8Var) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(fk8Var.getScrollY()));
-                    break;
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean A(int i, int i2) {
+        if (i2 == 0) {
+            this.a0.d();
+            this.b0 = true;
+            this.c0 = this.n0.getTranslationY();
+            F();
+        }
+        return true;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void C(int i) {
+        OverScroller overScroller;
+        if (this.b0 && i == 0) {
+            this.b0 = false;
+            if (this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+                float f = this.e0;
+                zxa zxaVar = this.a0;
+                if (!zxaVar.f) {
+                    zxaVar.a = f;
+                    zxaVar.h();
                 }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = transitionValues.view;
-                fk8 fk8Var2 = ((SecretMediaViewer) obj).Z;
-                if (view2 == fk8Var2) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(fk8Var2.getScrollY()));
-                    break;
-                }
-                break;
-            default:
-                transitionValues.values.put("start", Boolean.TRUE);
-                fdb fdbVar = (fdb) obj;
-                transitionValues.values.put("offset", Integer.valueOf(fdbVar.b.getTop() + fdbVar.U1));
-                break;
+            }
+            E();
         }
     }
 
-    @Override // android.transition.Transition
-    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        int intValue;
-        int intValue2;
-        byte b = this.a;
-        Object obj = this.b;
-        byte b2 = 1;
-        byte b3 = 0;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.U1) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt.addListener(new hk8(this, b3));
-                    ofInt.addUpdateListener(new oe6(this, (byte) 17));
-                    return ofInt;
+    public boolean D() {
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
+    
+        if (r4 > 2) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
+    
+        r10 = r10 - r2.getMeasuredHeight();
+        r9 = r1.getPaddingBottom();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x005c, code lost:
+    
+        r1 = java.lang.Math.min(r5, r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
+    
+        if (r1 <= 1) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0062, code lost:
+    
+        r4 = r1 - 1;
+        r5 = r9.getLineStart(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006c, code lost:
+    
+        if (r5 >= r9.getLineEnd(r4)) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0076, code lost:
+    
+        if (java.lang.Character.isWhitespace(r3.charAt(r5)) == false) goto L43;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0078, code lost:
+    
+        r5 = r5 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x007e, code lost:
+    
+        r10 = r10 - (r2.getPaint().getFontMetricsInt(null) * r1);
+        r9 = am.M(8.0f);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x007b, code lost:
+    
+        r1 = r1 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x004f, code lost:
+    
+        if (r4 <= 5) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void H(int i, int i2) {
+        int i3;
+        int fontMetricsInt;
+        int M;
+        if (i != 0 && i2 != 0) {
+            lk8 lk8Var = this.n0;
+            TextView currentView = lk8Var.getCurrentView();
+            CharSequence text = currentView.getText();
+            int hashCode = text.hashCode();
+            Point point = am.q;
+            boolean z = point.x > point.y;
+            if (this.i0 != hashCode || this.h0 != z || this.j0 != i2) {
+                this.i0 = hashCode;
+                this.h0 = z;
+                this.j0 = i2;
+                currentView.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+                Layout layout = currentView.getLayout();
+                int lineCount = layout.getLineCount();
+                int i4 = z ? 2 : 5;
+                i3 = fontMetricsInt - M;
+                if (i3 < 0) {
+                    if (this.l0) {
+                        this.m0 = i3;
+                        return;
+                    } else {
+                        ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin = i3;
+                        this.m0 = -1;
+                        return;
+                    }
                 }
-                if (transitionValues2.view != photoViewer.R1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                }
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.R1, (Property<vk8, Float>) View.TRANSLATION_Y, 0.0f, intValue);
-                ofFloat.addListener(new hk8(this, b2));
-                return ofFloat;
-            case 1:
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new f09(this, (byte) 22));
-                return ofFloat2;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Z) {
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt2.addListener(new y5a(this, b3));
-                    ofInt2.addUpdateListener(new f09(this, (byte) 27));
-                    return ofInt2;
-                }
-                if (transitionValues2.view != secretMediaViewer.Y || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                }
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.Y, (Property<vk8, Float>) View.TRANSLATION_Y, 0.0f, intValue2);
-                ofFloat3.addListener(new y5a(this, b2));
-                return ofFloat3;
-            default:
-                int i = ((fdb) obj).U1;
-                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat4.setDuration(250L);
-                ofFloat4.addUpdateListener(new bo(this, intValue3, i, (byte) 5));
-                return ofFloat4;
+                return;
+            }
+        }
+        i3 = -1;
+        if (i3 < 0) {
         }
     }
 
-    private final void a(TransitionValues transitionValues) {
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void computeScroll() {
+        OverScroller overScroller;
+        super.computeScroll();
+        if (!this.b0 && this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+            zxa zxaVar = this.a0;
+            if (!zxaVar.f) {
+                zxaVar.a = 0.0f;
+                zxaVar.h();
+            }
+        }
+        G();
     }
 
-    private final void b(TransitionValues transitionValues) {
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void draw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        int scrollY = getScrollY();
+        int save = canvas.save();
+        int i = height + scrollY;
+        canvas.clipRect(0, scrollY, width, i);
+        int i2 = (int) (this.k0 * 127.0f);
+        Paint paint = this.W;
+        paint.setAlpha(i2);
+        canvas.drawRect(0.0f, this.n0.getTranslationY() + this.o0.getTop(), width, i, paint);
+        super.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr[1] = 0;
+        if (this.b0) {
+            float f = this.c0;
+            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
+                float f2 = i2;
+                float f3 = f - f2;
+                if (f > 0.0f) {
+                    if (f3 < 0.0f) {
+                        this.c0 = 0.0f;
+                        iArr[1] = (int) (f2 + f3 + 0.0f);
+                    } else {
+                        this.c0 = f3;
+                        iArr[1] = i2;
+                    }
+                } else if (f3 > 0.0f) {
+                    this.c0 = 0.0f;
+                    iArr[1] = (int) (f2 + f3 + 0.0f);
+                } else {
+                    this.c0 = f3;
+                    iArr[1] = i2;
+                }
+                G();
+                this.n0.setTranslationY(this.c0);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        float f;
+        if (i4 != 0) {
+            int round = Math.round((1.0f - Math.abs((-this.c0) / (this.o0.getTop() - (a.getCurrentActionBarHeight() + (D() ? am.m : 0))))) * i4);
+            if (round != 0) {
+                boolean z = this.b0;
+                lk8 lk8Var = this.n0;
+                if (z) {
+                    float f2 = this.c0 - round;
+                    this.c0 = f2;
+                    lk8Var.setTranslationY(f2);
+                } else {
+                    zxa zxaVar = this.a0;
+                    if (!zxaVar.f) {
+                        OverScroller overScroller = this.g0;
+                        float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
+                        if (Float.isNaN(currVelocity)) {
+                            f = 0.0f;
+                        } else {
+                            Point point = am.q;
+                            float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
+                            round = (int) ((round * min) / currVelocity);
+                            f = min * (-this.d0);
+                        }
+                        if (round != 0) {
+                            float f3 = this.c0 - round;
+                            this.c0 = f3;
+                            lk8Var.setTranslationY(f3);
+                        }
+                        if (!zxaVar.f) {
+                            zxaVar.a = f;
+                            zxaVar.h();
+                        }
+                    }
+                }
+            }
+            G();
+        }
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getBottomFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    public int getPendingMarginTopDiff() {
+        int i = this.m0;
+        if (i >= 0) {
+            return i - ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin;
+        }
+        return 0;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getTopFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void i(int i) {
+        super.i(i);
+        this.d0 = Math.signum(i);
+        this.e0 = 0.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(i, i2);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            if (motionEvent.getY() < this.n0.getTranslationY() + (this.o0.getTop() - getScrollY())) {
+                return false;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void E() {
+    }
+
+    public void F() {
+    }
+
+    public void G() {
     }
 }

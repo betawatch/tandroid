@@ -1,99 +1,252 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.messenger.camera.CameraView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Arrays;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class l72 extends CameraView {
-    public final zz a;
-    public boolean b;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout c;
+public final class l72 extends jf9 {
+    public int d;
+    public int n;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout r;
+    public final Paint a = new Paint();
+    public final Paint b = new Paint();
+    public float[] c = new float[64];
+    public float[] e = new float[32];
+    public int[] f = new int[16];
+    public float[] h = new float[32];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new zz((byte) 5);
+    public l72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.r = chatAttachAlertPhotoLayout;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        f32 f32Var = chatAttachAlertPhotoLayout.d;
-        if (bm.n0) {
+    @Override // jf9
+    public final void e(Canvas canvas, RecyclerView recyclerView) {
+        float[] fArr;
+        int h;
+        b32 b32Var = this.r.d;
+        float f = b32Var.q4 ? b32Var.r4 : Float.NaN;
+        float width = recyclerView.getWidth();
+        float height = recyclerView.getHeight();
+        if (Float.isNaN(f) || f >= height) {
+            int childCount = recyclerView.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = recyclerView.getChildAt(i);
+                if (childAt instanceof of8) {
+                    ((of8) childAt).setSquareFilledByGrid(false);
+                }
+            }
             return;
         }
-        if (this.b || (!chatAttachAlertPhotoLayout.p0 && chatAttachAlertPhotoLayout.n0)) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float translationY = (f32Var.d.getTranslationY() + f32Var.P1[1]) - getTranslationY();
-        wc1 wc1Var = f32Var.G4;
-        int min = (int) Math.min(translationY - (wc1Var != null ? wc1Var.d() + bm.M(8.0f) : 0.0f), getMeasuredHeight());
-        boolean z = chatAttachAlertPhotoLayout.p0;
-        if (z) {
-            rectF = bm.P;
-            rectF.set(bh4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(this)), chatAttachAlertPhotoLayout.F1, Math.min(bm.U1(Math.min(min, chatAttachAlertPhotoLayout.E1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.q0(this)));
-        } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-            bm.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            return;
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        e41.a(chatAttachAlertPhotoLayout.e0, this.a);
-        chatAttachAlertPhotoLayout.Q.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onDescendantInvalidated(View view, View view2) {
-        super.onDescendantInvalidated(view, view2);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        if (chatAttachAlertPhotoLayout.n0 || chatAttachAlertPhotoLayout.p0) {
-            return;
-        }
-        chatAttachAlertPhotoLayout.Q.invalidate();
-        m72 m72Var = chatAttachAlertPhotoLayout.f0;
-        if (m72Var != null) {
-            int i = m72Var.e;
-            f32 f32Var = m72Var.f.d;
-            if (i == f32Var.M4 && m72Var.i()) {
-                f32Var.e.g();
+        int i2 = b32Var.f4;
+        Paint paint = this.a;
+        paint.setColor(i2);
+        this.d = 0;
+        int childCount2 = recyclerView.getChildCount();
+        for (int i3 = 0; i3 < childCount2; i3++) {
+            View childAt2 = recyclerView.getChildAt(i3);
+            if (childAt2 instanceof of8) {
+                of8 of8Var = (of8) childAt2;
+                float x = childAt2.getX();
+                float y = childAt2.getY();
+                float width2 = x + childAt2.getWidth();
+                float width3 = childAt2.getWidth() + y;
+                kf8 kf8Var = of8Var.a;
+                u76 u76Var = of8Var.b;
+                boolean z = of8Var.E && of8Var.getVisibility() == 0 && of8Var.getAlpha() == 1.0f && of8Var.getScaleX() == 1.0f && of8Var.getScaleY() == 1.0f && u76Var.getVisibility() == 0 && u76Var.getAlpha() == 1.0f && u76Var.getScaleX() == 1.0f && u76Var.getScaleY() == 1.0f && u76Var.getTranslationX() == 0.0f && u76Var.getTranslationY() == 0.0f && kf8Var.getVisibility() == 0 && kf8Var.getAlpha() == 1.0f && kf8Var.getLeft() == 0 && kf8Var.getTop() == 0 && kf8Var.getWidth() >= of8Var.getWidth() && kf8Var.getHeight() >= of8Var.getWidth();
+                int gridSquareColor = z ? 0 : of8Var.getGridSquareColor();
+                of8Var.setSquareFilledByGrid(gridSquareColor != 0);
+                if (z || gridSquareColor != 0) {
+                    if (childAt2.getClipToOutline()) {
+                        y += am.M(16.0f);
+                    }
+                    float max = Math.max(y, f);
+                    float min = Math.min(width3, height);
+                    if (min > max && width2 > x) {
+                        if (gridSquareColor != 0) {
+                            Paint paint2 = this.b;
+                            paint2.setColor(gridSquareColor);
+                            canvas.drawRect(x, y, width2, Math.min(width3, height), paint2);
+                        }
+                        float[] fArr2 = this.c;
+                        int i4 = (this.d + 1) << 2;
+                        if (fArr2.length < i4) {
+                            fArr2 = Arrays.copyOf(fArr2, Math.max(i4, fArr2.length << 1));
+                        }
+                        this.c = fArr2;
+                        int i5 = this.d;
+                        int i6 = i5 << 2;
+                        fArr2[i6] = x;
+                        fArr2[i6 + 1] = max;
+                        fArr2[i6 + 2] = width2;
+                        fArr2[i6 + 3] = min;
+                        this.d = i5 + 1;
+                    }
+                }
             }
         }
+        int i7 = this.d;
+        if (i7 == 0) {
+            canvas.drawRect(0.0f, f, width, height, paint);
+            return;
+        }
+        float[] fArr3 = this.e;
+        int i8 = i7 << 1;
+        if (fArr3.length < i8) {
+            fArr3 = Arrays.copyOf(fArr3, Math.max(i8, fArr3.length << 1));
+        }
+        this.e = fArr3;
+        float f2 = Float.MAX_VALUE;
+        float f3 = -3.4028235E38f;
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            int i11 = this.d;
+            fArr = this.e;
+            if (i9 >= i11) {
+                break;
+            }
+            int i12 = i10 + 1;
+            float[] fArr4 = this.c;
+            int i13 = i9 << 2;
+            int i14 = i13 + 1;
+            fArr[i10] = fArr4[i14];
+            i10 += 2;
+            int i15 = i13 + 3;
+            fArr[i12] = fArr4[i15];
+            f2 = Math.min(f2, fArr4[i14]);
+            f3 = Math.max(f3, this.c[i15]);
+            i9++;
+        }
+        Arrays.sort(fArr, 0, i10);
+        if (f2 > f) {
+            canvas.drawRect(0.0f, f, width, f2 + 1.0f, paint);
+        }
+        if (f3 < height) {
+            canvas.drawRect(0.0f, f3 - 1.0f, width, height, paint);
+            width = width;
+        }
+        this.n = 0;
+        int i16 = 0;
+        while (true) {
+            int i17 = i16 + 1;
+            if (i17 >= i10) {
+                break;
+            }
+            float[] fArr5 = this.e;
+            float f4 = fArr5[i16];
+            float f5 = fArr5[i17];
+            if (f5 > f4 && (h = h(f4, f5)) != 0) {
+                float f6 = 0.0f;
+                int i18 = 0;
+                while (i18 <= h) {
+                    float f7 = i18 < h ? this.c[this.f[i18] << 2] : width;
+                    if (f7 > f6) {
+                        float f8 = f6 == 0.0f ? 0.0f : f6 - 1.0f;
+                        float f9 = f7 < width ? f7 + 1.0f : width;
+                        int i19 = 0;
+                        while (true) {
+                            int i20 = this.n;
+                            float[] fArr6 = this.h;
+                            if (i19 < i20) {
+                                int i21 = i19 << 2;
+                                if (fArr6[i21] == f8 && fArr6[i21 + 1] == f9 && fArr6[i21 + 2] <= f4) {
+                                    fArr6[i21 + 3] = f5;
+                                    break;
+                                }
+                                i19++;
+                            } else {
+                                int i22 = (i20 + 1) << 2;
+                                if (fArr6.length < i22) {
+                                    fArr6 = Arrays.copyOf(fArr6, Math.max(i22, fArr6.length << 1));
+                                }
+                                this.h = fArr6;
+                                int i23 = this.n;
+                                int i24 = i23 << 2;
+                                fArr6[i24] = f8;
+                                fArr6[i24 + 1] = f9;
+                                fArr6[i24 + 2] = f4;
+                                fArr6[i24 + 3] = f5;
+                                this.n = i23 + 1;
+                            }
+                        }
+                    }
+                    if (i18 < h) {
+                        f6 = Math.max(f6, this.c[(this.f[i18] << 2) + 2]);
+                    }
+                    i18++;
+                }
+                int i25 = 0;
+                for (int i26 = 0; i26 < this.n; i26++) {
+                    float[] fArr7 = this.h;
+                    int i27 = i26 << 2;
+                    float f10 = fArr7[i27 + 3];
+                    if (f10 < f5) {
+                        canvas.drawRect(fArr7[i27], fArr7[i27 + 2], fArr7[i27 + 1], f10, paint);
+                    } else {
+                        if (i25 != i26) {
+                            System.arraycopy(fArr7, i27, fArr7, i25 << 2, 4);
+                        }
+                        i25++;
+                    }
+                }
+                this.n = i25;
+            }
+            i16 = i17;
+        }
+        for (int i28 = 0; i28 < this.n; i28++) {
+            float[] fArr8 = this.h;
+            int i29 = i28 << 2;
+            canvas.drawRect(fArr8[i29], fArr8[i29 + 2], fArr8[i29 + 1], fArr8[i29 + 3], paint);
+        }
+        int i30 = 0;
+        while (true) {
+            int i31 = i30 + 1;
+            if (i31 >= i10) {
+                return;
+            }
+            float[] fArr9 = this.e;
+            float f11 = fArr9[i30];
+            float f12 = fArr9[i31];
+            if (f12 > f11 && h(f11, f12) == 0) {
+                float f13 = width;
+                canvas.drawRect(0.0f, f11 - 1.0f, f13, f12 + 1.0f, paint);
+                width = f13;
+            }
+            i30 = i31;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        e41.h(this.c.e0);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.Q.invalidate();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.Q.invalidate();
+    public final int h(float f, float f2) {
+        int i = 0;
+        for (int i2 = 0; i2 < this.d; i2++) {
+            float[] fArr = this.c;
+            int i3 = i2 << 2;
+            if (fArr[i3 + 1] <= f && fArr[i3 + 3] >= f2) {
+                int[] iArr = this.f;
+                int i4 = i + 1;
+                if (iArr.length < i4) {
+                    iArr = Arrays.copyOf(iArr, Math.max(i4, iArr.length << 1));
+                }
+                this.f = iArr;
+                while (i > 0) {
+                    float[] fArr2 = this.c;
+                    int[] iArr2 = this.f;
+                    int i5 = iArr2[i - 1];
+                    if (fArr2[i5 << 2] <= fArr2[i3]) {
+                        break;
+                    }
+                    iArr2[i] = i5;
+                    i--;
+                }
+                this.f[i] = i2;
+                i = i4;
+            }
+        }
+        return i;
     }
 }

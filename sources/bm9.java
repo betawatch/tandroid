@@ -1,37 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class bm9 extends yg0 implements dw4 {
-    public final byte a;
+public final class bm9 extends x06 {
+    public final y06 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bm9(int i, gz2 gz2Var) {
-        super(gz2Var);
-        if (gz2Var == null || gz2Var.getContext() == g54.a) {
-            this.a = i;
+    public bm9(y06 y06Var) {
+        this.e = y06Var;
+    }
+
+    @Override // x06
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // x06
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof xr2;
+        y06 y06Var = this.e;
+        if (z) {
+            y06Var.resumeWith(w6f.a(((xr2) v).a));
         } else {
-            jh6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
+            y06Var.resumeWith(cod.a(v));
         }
-    }
-
-    @Override // dw4
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override // gz2
-    public final tz2 getContext() {
-        return g54.a;
-    }
-
-    @Override // yg0
-    public final String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        vg9.a.getClass();
-        return wg9.a(this);
     }
 }

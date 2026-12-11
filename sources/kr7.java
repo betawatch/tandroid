@@ -1,18 +1,29 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class kr7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final /* synthetic */ fy2 c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kr7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms7 b;
 
-    public kr7(fy2 fy2Var, tc3 tc3Var, Executor executor) {
-        this.c = fy2Var;
-        this.a = new WeakReference(tc3Var);
-        this.b = executor;
+    public /* synthetic */ kr7(ms7 ms7Var, byte b) {
+        this.a = b;
+        this.b = ms7Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ms7 ms7Var = this.b;
+        switch (b) {
+            case 0:
+                ms7Var.h1();
+                break;
+            default:
+                ms7Var.finishPreviewFragment();
+                break;
+        }
     }
 }

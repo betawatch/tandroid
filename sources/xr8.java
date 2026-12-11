@@ -1,93 +1,95 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class xr8 extends lob implements tv4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ tv4 d;
+public final class xr8 extends jy4 {
+    private static final xr8 DEFAULT_INSTANCE;
+    private static volatile q58 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private zw5 strings_ = p49.d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xr8(tv4 tv4Var, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
-        this.a = b;
-        this.d = tv4Var;
+    static {
+        xr8 xr8Var = new xr8();
+        DEFAULT_INSTANCE = xr8Var;
+        jy4.j(xr8.class, xr8Var);
     }
 
-    @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        byte b = this.a;
-        tv4 tv4Var = this.d;
-        switch (b) {
+    public static xr8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static wr8 o() {
+        return (wr8) ((hy4) DEFAULT_INSTANCE.c(5));
+    }
+
+    @Override // jy4
+    public final Object c(int i) {
+        q58 q58Var;
+        switch (zr8.F(i)) {
             case 0:
-                xr8 xr8Var = new xr8(tv4Var, gz2Var, (byte) 0);
-                xr8Var.c = obj;
-                return xr8Var;
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new ta9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new xr8();
+            case 4:
+                return new wr8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                q58 q58Var2 = PARSER;
+                if (q58Var2 != null) {
+                    return q58Var2;
+                }
+                synchronized (xr8.class) {
+                    q58Var = PARSER;
+                    if (q58Var == null) {
+                        q58Var = new iy4();
+                        PARSER = q58Var;
+                    }
+                }
+                return q58Var;
             default:
-                xr8 xr8Var2 = new xr8(tv4Var, gz2Var, (byte) 1);
-                xr8Var2.c = obj;
-                return xr8Var2;
+                t8d.b();
+                return null;
         }
     }
 
-    @Override // tv4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        whc whcVar = whc.a;
-        rp7 rp7Var = (rp7) obj;
-        gz2 gz2Var = (gz2) obj2;
-        switch (b) {
+    public final void l(Set set) {
+        zw5 zw5Var = this.strings_;
+        boolean z = ((t3) zw5Var).a;
+        zw5 zw5Var2 = zw5Var;
+        if (!z) {
+            int size = zw5Var.size();
+            p49 j = ((p49) zw5Var).j(size == 0 ? 10 : size << 1);
+            this.strings_ = j;
+            zw5Var2 = j;
         }
-        return ((xr8) create(rp7Var, gz2Var)).invokeSuspend(whcVar);
+        Charset charset = ax5.a;
+        if (zw5Var2 instanceof ArrayList) {
+            ((ArrayList) zw5Var2).ensureCapacity(set.size() + zw5Var2.size());
+        }
+        int size2 = zw5Var2.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (zw5Var2.size() - size2) + " is null.";
+                for (int size3 = zw5Var2.size() - 1; size3 >= size2; size3--) {
+                    zw5Var2.remove(size3);
+                }
+                t8d.i(str);
+                return;
+            }
+            zw5Var2.add(obj);
+        }
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        tv4 tv4Var = this.d;
-        c03 c03Var = c03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    f7f.b(obj);
-                    rp7 rp7Var = (rp7) this.c;
-                    this.b = true;
-                    obj = tv4Var.invoke(rp7Var, this);
-                    if (obj == c03Var) {
-                        return c03Var;
-                    }
-                } else {
-                    if (!z) {
-                        bqb.d("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    f7f.b(obj);
-                }
-                rp7 rp7Var2 = (rp7) obj;
-                rp7Var2.getClass();
-                ((AtomicBoolean) rp7Var2.b.a).set(true);
-                return rp7Var2;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    f7f.b(obj);
-                    rp7 rp7Var3 = new rp7(new LinkedHashMap(((rp7) this.c).a()), false);
-                    this.c = rp7Var3;
-                    this.b = true;
-                    return tv4Var.invoke(rp7Var3, this) == c03Var ? c03Var : rp7Var3;
-                }
-                if (!z2) {
-                    bqb.d("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                rp7 rp7Var4 = (rp7) this.c;
-                f7f.b(obj);
-                return rp7Var4;
-        }
+    public final zw5 n() {
+        return this.strings_;
     }
 }

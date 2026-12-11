@@ -1,53 +1,75 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.os.CountDownTimer;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ad9 extends zc9 {
-    public final /* synthetic */ cd9 g0;
+public final class ad9 extends CountDownTimer {
+    public final /* synthetic */ fd9 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ad9(cd9 cd9Var, zc9 zc9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(zc9Var, cd9Var.l, cd9Var.w, reactionCount, z, cd9Var.y);
-        this.g0 = cd9Var;
+    public ad9(fd9 fd9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = fd9Var;
     }
 
-    @Override // zc9
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override // zc9
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override // zc9
-    public final boolean l() {
-        return this.g0.x.P3();
-    }
-
-    @Override // zc9
-    public final boolean m() {
-        cd9 cd9Var = this.g0;
-        int f1 = cd9Var.x.f1();
-        long d1 = cd9Var.x.d1();
-        xc9 xc9Var = xc9.B;
-        if (xc9Var == null) {
-            return false;
+    @Override // android.os.CountDownTimer
+    public final void onTick(long j) {
+        fd9 fd9Var = this.a;
+        ye9 ye9Var = fd9Var.j1;
+        ArrayList arrayList = fd9Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
         }
-        int i = xc9Var.a;
-        if (i != 2 && i != 0) {
-            return false;
+        if (arrayList2.isEmpty()) {
+            return;
         }
-        long j = xc9Var.o;
-        return ((j != 0 && d1 == j) || f1 == xc9Var.n) && xc9Var.p.equals(this.r);
+        for (int i2 = 0; i2 < ye9Var.getChildCount(); i2++) {
+            View childAt = ye9Var.getChildAt(i2);
+            if (childAt instanceof vaa) {
+                vaa vaaVar = (vaa) childAt;
+                if (arrayList2.contains(vaaVar.getBoost())) {
+                    kua kuaVar = vaaVar.e;
+                    ng0 ng0Var = vaaVar.d;
+                    int i3 = vaaVar.K.cooldown_until_date;
+                    if (i3 > 0) {
+                        vaaVar.setSubtitle(jh6.a0(null, null, 2131753581, vaa.f((i3 * 1000) - System.currentTimeMillis())));
+                        ng0Var.setAlpha(0.65f);
+                        kuaVar.setAlpha(0.65f);
+                        vaaVar.i(false, 0.3f);
+                    } else {
+                        vaaVar.setSubtitle(jh6.a0(null, null, 2131753648, jh6.D0().n0().format(new Date(vaaVar.K.expires * 1000))));
+                        if (ng0Var.getAlpha() < 1.0f) {
+                            ng0Var.animate().alpha(1.0f).start();
+                            kuaVar.animate().alpha(1.0f).start();
+                            vaaVar.i(true, 1.0f);
+                        } else {
+                            ng0Var.setAlpha(1.0f);
+                            kuaVar.setAlpha(1.0f);
+                            vaaVar.i(false, 1.0f);
+                        }
+                    }
+                }
+            }
+        }
     }
 
-    @Override // zc9
-    public final void n() {
-        this.g0.E.remove(this.r);
+    @Override // android.os.CountDownTimer
+    public final void onFinish() {
     }
 }

@@ -1,20 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class gw1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ kn7 a;
+public final class gw1 extends kua {
+    public boolean O0;
+    public final /* synthetic */ hw1 P0;
 
-    public gw1(kn7 kn7Var) {
-        this.a = kn7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gw1(hw1 hw1Var, Activity activity) {
+        super(activity);
+        this.P0 = hw1Var;
+        this.O0 = true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.t(1.0f);
+    @Override // kua
+    public final void d(int i) {
+        super.d(i);
+        if (this.O0 && getVisibility() == 0) {
+            int M = am.M(4.0f) + getTextWidth();
+            hw1 hw1Var = this.P0;
+            hw1Var.V2 = M;
+            NumberTextView numberTextView = hw1Var.U2;
+            if (numberTextView != null) {
+                numberTextView.setTranslationX(M);
+            }
+        }
     }
 }

@@ -7,22 +7,22 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class v65 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ zu7 d;
+    public final /* synthetic */ nu7 d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ v65(xi7 xi7Var, HashMap hashMap, String str, wn6 wn6Var, long j, int i) {
-        this.d = xi7Var;
+    public /* synthetic */ v65(li7 li7Var, HashMap hashMap, String str, vn6 vn6Var, long j, int i) {
+        this.d = li7Var;
         this.e = hashMap;
         this.f = str;
-        this.g = wn6Var;
+        this.g = vn6Var;
         this.b = j;
         this.c = i;
     }
@@ -33,23 +33,23 @@ public final /* synthetic */ class v65 implements RequestDelegate {
         Object obj = this.g;
         Object obj2 = this.f;
         Object obj3 = this.e;
-        zu7 zu7Var = this.d;
+        nu7 nu7Var = this.d;
         switch (b) {
             case 0:
-                bm.f3(new jt0(tL_error, tLObject, (TwoStepVerificationActivity) zu7Var, (e) obj3, this.b, (zt0) obj2, (g00) obj, this.c));
+                am.f3(new jt0(tL_error, tLObject, (TwoStepVerificationActivity) nu7Var, (e) obj3, this.b, (zt0) obj2, (f00) obj, this.c));
                 break;
             default:
-                bm.f3(new lf((xi7) zu7Var, (HashMap) obj3, (String) obj2, tLObject, (wn6) obj, this.b, this.c));
+                am.f3(new kf((li7) nu7Var, (HashMap) obj3, (String) obj2, tLObject, (vn6) obj, this.b, this.c));
                 break;
         }
     }
 
-    public /* synthetic */ v65(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, g00 g00Var, int i) {
+    public /* synthetic */ v65(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, f00 f00Var, int i) {
         this.d = twoStepVerificationActivity;
         this.e = eVar;
         this.b = j;
         this.f = zt0Var;
-        this.g = g00Var;
+        this.g = f00Var;
         this.c = i;
     }
 }

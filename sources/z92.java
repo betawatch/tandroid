@@ -1,46 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class z92 implements h80 {
-    public final /* synthetic */ o8[] a;
-    public final /* synthetic */ ca2 b;
+public final class z92 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aa2 b;
 
-    public z92(ca2 ca2Var, o8[] o8VarArr) {
-        this.b = ca2Var;
-        this.a = o8VarArr;
+    public /* synthetic */ z92(aa2 aa2Var, byte b) {
+        this.a = b;
+        this.b = aa2Var;
     }
 
-    @Override // h80
-    public final void dismiss() {
-        o8 o8Var = this.a[0];
-        if (o8Var != null) {
-            o8Var.dismiss();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.R = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // h80
-    public final void l(int i, int i2) {
-        kw1 kw1Var = this.b.H;
-        if (kw1Var != null) {
-            kw1Var.getMessagesController().W4(i, kw1Var.a());
-            TLRPC.ChatFull chatFull = kw1Var.s8;
-            TLRPC.UserFull userFull = kw1Var.t8;
-            if (userFull == null && chatFull == null) {
-                return;
-            }
-            kw1Var.i6();
-            UndoView undoView = kw1Var.N3;
-            if (undoView != null) {
-                undoView.k(kw1Var.a(), i2, kw1Var.i(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        aa2 aa2Var = this.b;
+        switch (b) {
+            case 0:
+                if (aa2Var.R == animator) {
+                    aa2Var.getSubtitleTextView().setVisibility(4);
+                    aa2Var.R = null;
+                    break;
+                }
+                break;
+            default:
+                aa2Var.R = null;
+                break;
         }
-    }
-
-    @Override // h80
-    public final void B() {
     }
 }

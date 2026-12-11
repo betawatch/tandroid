@@ -1,9 +1,9 @@
 // default package
 
-import android.view.GestureDetector;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public abstract class vy4 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class vy4 extends yy4 {
+    public vy4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+    }
 }

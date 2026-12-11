@@ -1,69 +1,45 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wg2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class wg2 implements ResultCallback {
+    public final /* synthetic */ mxb a;
+    public final /* synthetic */ pm1 b;
 
-    public /* synthetic */ wg2(byte b) {
-        this.a = b;
+    public wg2(mxb mxbVar, pm1 pm1Var) {
+        this.a = mxbVar;
+        this.b = pm1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 2:
-                bm.f3(new fk1(tL_error, b));
-                break;
-            case 3:
-                bm.f3(new ke7(tLObject, b));
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.s7;
-                break;
-            case 5:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 6:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 7:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 8:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 9:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 10:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 11:
-                bm.f3(new vc((byte) 10));
-                break;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        pm1 pm1Var;
+        p14 p14Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            pm1Var = this.b;
+            if (!hasNext) {
+                pm1Var.onComplete(null);
+                return;
+            }
+            p14Var = (p14) it.next();
+        } while (!this.a.equals(p14Var.c));
+        p14Var.k();
+        pm1Var.onComplete(p14Var);
     }
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

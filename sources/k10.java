@@ -1,188 +1,95 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.drawable.Drawable;
-import android.opengl.GLUtils;
-import android.view.WindowManager;
-import android.view.animation.OvershootInterpolator;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import javax.microedition.khronos.egl.EGL10;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.webrtc.TextureBufferImpl;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class k10 {
-    public static int A(float f, int i, int i2) {
-        return (i - bm.M(f)) + i2;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class k10 {
+    public final vnb a;
+    public final Handler b;
+    public k94 c;
+    public x00 d;
+    public byte f;
+    public n10 h;
+    public float g = 1.0f;
+    public byte e = 0;
+
+    public k10(Context context, Looper looper, k94 k94Var) {
+        this.a = s8f.a(new i10(context, (byte) 0));
+        this.c = k94Var;
+        this.b = new Handler(looper);
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return ((f / f2) * f3) + f4;
+    public final void a() {
+        byte b = this.e;
+        if (b == 1 || b == 0 || this.h == null) {
+            return;
+        }
+        q10.a((AudioManager) this.a.get(), this.h);
     }
 
-    public static /* synthetic */ String C(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i) {
+        if (this.e != i) {
+            this.e = i;
+            float f = i == 4 ? 0.2f : 1.0f;
+            if (this.g != f) {
+                this.g = f;
+                k94 k94Var = this.c;
+                if (k94Var != null) {
+                    k94Var.h.h(34);
+                }
+            }
         }
     }
 
-    public static TextureBufferImpl a(TextureBufferImpl textureBufferImpl, boolean z, int i) {
-        Matrix matrix = new Matrix();
-        matrix.preTranslate(0.5f, 0.5f);
+    public final int c(int i, boolean z) {
+        byte b;
+        l10 l10Var;
+        byte b2 = 0;
+        if (i == 1 || (b = this.f) != 1) {
+            a();
+            b(0);
+            return 1;
+        }
+        byte b3 = this.e;
         if (z) {
-            matrix.preScale(-1.0f, 1.0f);
+            if (b3 != 2) {
+                n10 n10Var = this.h;
+                if (n10Var == null) {
+                    if (n10Var == null) {
+                        l10Var = new l10();
+                        x00 x00Var = x00.i;
+                        l10Var.a = b;
+                    } else {
+                        l10 l10Var2 = new l10();
+                        l10Var2.a = n10Var.a;
+                        l10Var = l10Var2;
+                    }
+                    x00 x00Var2 = this.d;
+                    boolean z2 = x00Var2 != null && x00Var2.a == 1;
+                    x00Var2.getClass();
+                    this.h = new n10(l10Var.a, new h10(this, b2), this.b, x00Var2, z2, true);
+                }
+                int i2 = q10.i((AudioManager) this.a.get(), this.h);
+                if (i2 == 1 || i2 == 2) {
+                    b(2);
+                    return 1;
+                }
+                b(1);
+                return -1;
+            }
+        } else {
+            if (b3 == 1) {
+                return -1;
+            }
+            if (b3 == 3) {
+                return 0;
+            }
         }
-        matrix.preRotate(i);
-        matrix.preTranslate(-0.5f, -0.5f);
-        return textureBufferImpl.applyTransformMatrix(matrix, textureBufferImpl.getWidth(), textureBufferImpl.getHeight());
-    }
-
-    public static int b(Context context) {
-        int rotation = ((WindowManager) context.getSystemService("window")).getDefaultDisplay().getRotation();
-        if (rotation == 1) {
-            return 90;
-        }
-        if (rotation == 2) {
-            return dv7.J2;
-        }
-        if (rotation != 3) {
-            return 0;
-        }
-        return dv7.s4;
-    }
-
-    public static float c(float f, float f2, float f3, float f4) {
-        return (f3 - (f * f2)) / f4;
-    }
-
-    public static int d(float f, int i, int i2) {
-        return Math.max(i2, i - bm.M(f));
-    }
-
-    public static Drawable e(Context context, int i) {
-        return context.getResources().getDrawable(i).mutate();
-    }
-
-    public static CharSequence f(qua quaVar, String str, boolean z, int[] iArr, int i) {
-        return dy3.m(str, quaVar.getPaint().getFontMetricsInt(), z, iArr, i);
-    }
-
-    public static Object g(int i, ArrayList arrayList) {
-        return arrayList.get(arrayList.size() - i);
-    }
-
-    public static String h(int i, int i2, String str, String str2) {
-        return str + i + str2 + i2;
-    }
-
-    public static String i(String str, String str2) {
-        return str + str2;
-    }
-
-    public static String j(String str, String str2, String str3, String str4, String str5) {
-        return str + str2 + str3 + str4 + str5;
-    }
-
-    public static String k(StringBuilder sb, String str, String str2) {
-        sb.append(str);
-        sb.append(str2);
-        return sb.toString();
-    }
-
-    public static StringBuilder l(String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static HashMap m(Class cls, ty tyVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, tyVar);
-        return hashMap;
-    }
-
-    public static Map n(HashMap hashMap) {
-        return DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-    }
-
-    public static void o(float f, ValueAnimator valueAnimator) {
-        valueAnimator.setInterpolator(new OvershootInterpolator(f));
-    }
-
-    public static void p(int i, String str, String str2) {
-        ood.f(str2, str + i);
-    }
-
-    public static void q(int i, StringBuilder sb) {
-        sb.append(i);
-        mf4.b(sb.toString());
-    }
-
-    public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(Integer.valueOf(i), str);
-        hashMap.put(Integer.valueOf(i2), str2);
-    }
-
-    public static void s(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
-        arrayList.add(kh6.M0(i, str));
-        arrayList2.add(Integer.valueOf(i2));
-    }
-
-    public static void t(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(kh6.M0(i, str));
-        arrayList2.add(num);
-    }
-
-    public static void u(String str, int i, AlertDialog$Builder alertDialog$Builder, vd vdVar) {
-        alertDialog$Builder.j(kh6.M0(i, str), vdVar);
-        alertDialog$Builder.o();
-    }
-
-    public static void v(String str, m41 m41Var, int i, int i2) {
-        m41Var.Q(i, i2, bm.V2(str)).j();
-    }
-
-    public static void w(EGL10 egl10, StringBuilder sb) {
-        sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
-        mf4.d(sb.toString());
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return (f * f2 * f3) + f4;
-    }
-
-    public static int y(float f, int i, int i2) {
-        return Math.min(i2, i - bm.M(f));
-    }
-
-    public static float z(float f, float f2, float f3, float f4) {
-        return ((f * f2) + f3) / f4;
+        return 1;
     }
 }

@@ -1,40 +1,95 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class hbb extends ImageReceiver {
-    public final /* synthetic */ iwb K1;
-    public final /* synthetic */ ibb L1;
+public final class hbb extends lf0 implements nu7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hbb(ibb ibbVar, iwb iwbVar) {
-        super(null);
-        this.L1 = ibbVar;
-        this.K1 = iwbVar;
+    public hbb(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        ibb ibbVar = this.L1;
-        ImageView imageView = ibbVar.K;
-        if ((drawable instanceof BitmapDrawable) && ibbVar.L == 0) {
-            int J0 = bm.J0(((BitmapDrawable) drawable).getBitmap());
-            ibbVar.L = J0;
-            if (J0 == -1 || J0 == 0) {
-                int i3 = nwb.q5;
-                iwb iwbVar = this.K1;
-                ibbVar.L = nwb.w0(i3, iwbVar);
-                lxb.B(imageView, nwb.b0(bm.M(12.0f), ibbVar.L), lxb.M(i3), iwbVar);
-            } else {
-                imageView.setBackground(nwb.b0(bm.M(12.0f), ibbVar.L));
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.A0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
             }
-            invalidate();
         }
-        return super.h0(drawable, str, i, z, i2);
+    }
+
+    @Override // lf0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        ru7.f(this.H).b(this, ru7.A0);
+    }
+
+    @Override // lf0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ru7.f(this.H).n(this, ru7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        pob d;
+        int i = this.H;
+        TLRPC.TL_messages_stickerSet q0 = rx6.d0(i).q0(this.J);
+        if (q0 == null) {
+            q0 = rx6.d0(i).o0(this.J);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.I;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? ur3.d(document.thumbs, jwb.c7, 0.2f, false) : null;
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
+                }
+                if (document == null) {
+                    o(vs5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    rx6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
+                    return;
+                }
+            }
+        }
+        document = null;
+        d = document != null ? ur3.d(document.thumbs, jwb.c7, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
+        }
     }
 }

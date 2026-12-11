@@ -1,90 +1,60 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
 import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ebd extends ibd {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public yv5 d;
+public class ebd extends dbd {
+    public xv5 o;
+    public xv5 p;
+    public xv5 q;
 
-    public ebd() {
-        this.c = j();
+    public ebd(kbd kbdVar, WindowInsets windowInsets) {
+        super(kbdVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    private static WindowInsets j() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
+    @Override // hbd
+    public xv5 h() {
+        xv5 xv5Var = this.p;
+        if (xv5Var != null) {
+            return xv5Var;
         }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
+        xv5 c = xv5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    @Override // ibd
-    public sbd b() {
-        a();
-        sbd h2 = sbd.h(null, this.c);
-        yv5[] yv5VarArr = this.b;
-        pbd pbdVar = h2.a;
-        pbdVar.q(yv5VarArr);
-        pbdVar.s(this.d);
-        return h2;
-    }
-
-    @Override // ibd
-    public void e(yv5 yv5Var) {
-        this.d = yv5Var;
-    }
-
-    @Override // ibd
-    public void g(yv5 yv5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(yv5Var.a, yv5Var.b, yv5Var.c, yv5Var.d);
+    @Override // hbd
+    public xv5 j() {
+        xv5 xv5Var = this.o;
+        if (xv5Var != null) {
+            return xv5Var;
         }
+        xv5 c = xv5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
     }
 
-    public ebd(sbd sbdVar) {
-        super(sbdVar);
-        this.c = sbdVar.g();
+    @Override // hbd
+    public xv5 l() {
+        xv5 xv5Var = this.q;
+        if (xv5Var != null) {
+            return xv5Var;
+        }
+        xv5 c = xv5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // bbd, hbd
+    public kbd m(int i, int i2, int i3, int i4) {
+        return kbd.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // cbd, hbd
+    public void s(xv5 xv5Var) {
     }
 }

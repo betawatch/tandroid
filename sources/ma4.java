@@ -1,21 +1,25 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface ma4 {
-    ma4 a();
+public interface ma4 extends g93 {
+    void b(int i, int i2, byte[] bArr);
 
-    int b(na4 na4Var, e31 e31Var);
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    boolean c(na4 na4Var);
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    void d(long j, long j2);
+    long f();
 
-    List e();
+    void g(int i);
 
-    void f(oa4 oa4Var);
+    long getLength();
 
-    void release();
+    long getPosition();
+
+    void i();
+
+    void p(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

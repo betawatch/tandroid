@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cn6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,10 +29,10 @@ public final /* synthetic */ class cn6 implements Runnable {
                         if (!mn6Var.U) {
                             kn6Var2.setSelection(kn6Var2.length());
                         }
-                        nn6Var.N1(kn6Var2);
+                        nn6Var.O1(kn6Var2);
                     } else {
                         kn6Var.requestFocus();
-                        nn6Var.N1(kn6Var);
+                        nn6Var.O1(kn6Var);
                     }
                 }
                 if (nn6Var.G == 0) {
@@ -50,7 +50,7 @@ public final /* synthetic */ class cn6 implements Runnable {
                 mn6Var.t(true);
                 break;
             default:
-                mn6Var.h0.N1(mn6Var.b);
+                mn6Var.h0.O1(mn6Var.b);
                 break;
         }
     }

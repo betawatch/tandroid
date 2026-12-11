@@ -1,22 +1,22 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Shader;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class ic extends hc {
-    public final qka n;
+public final class ic extends gc {
+    public int n;
+    public boolean r;
 
-    public ic() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
-        this.n = new qka(Shader.TileMode.CLAMP);
-    }
-
-    @Override // x4d
-    public final void G(Canvas canvas, l4d l4dVar) {
-        d(l4dVar);
-        c("shaderGradient", this.n, l4dVar.a(), l4dVar.c, b(l4dVar));
-        a(canvas, l4dVar);
+    @Override // n4d
+    public final void E(Canvas canvas, b4d b4dVar) {
+        d(b4dVar);
+        int b = b4dVar.b();
+        if (!this.r || this.n != b) {
+            this.r = true;
+            this.n = b;
+            this.b.setColorUniform("color", b);
+        }
+        a(canvas, b4dVar);
     }
 }

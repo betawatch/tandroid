@@ -1,36 +1,39 @@
 // default package
 
 import android.content.ClipData;
-import android.net.Uri;
-import android.os.Bundle;
 import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class dy2 implements ey2 {
-    public final ContentInfo.Builder a;
+    public final ContentInfo a;
 
-    public dy2(ClipData clipData, int i) {
-        this.a = cy2.a(clipData, i);
+    public dy2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
     @Override // ey2
-    public final iy2 build() {
-        return new iy2(new gy2(this.a.build()));
+    public final int a() {
+        return this.a.getFlags();
     }
 
     @Override // ey2
-    public final void c(Uri uri) {
-        this.a.setLinkUri(uri);
+    public final ClipData b() {
+        return this.a.getClip();
     }
 
     @Override // ey2
-    public final void d(int i) {
-        this.a.setFlags(i);
+    public final ContentInfo e() {
+        return this.a;
     }
 
     @Override // ey2
-    public final void setExtras(Bundle bundle) {
-        this.a.setExtras(bundle);
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

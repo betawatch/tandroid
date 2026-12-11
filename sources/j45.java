@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final class j45 {
     public static final j45 c = new j45(false, Float.POSITIVE_INFINITY);
@@ -9,7 +9,7 @@ public final class j45 {
 
     public j45(boolean z, float f) {
         if (Float.isNaN(f) || f < 0.0f) {
-            jh6.j("distance must be >= 0");
+            ih6.i("distance must be >= 0");
             throw null;
         }
         this.a = f;

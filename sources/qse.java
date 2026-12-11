@@ -1,81 +1,112 @@
 // default package
 
-import java.math.RoundingMode;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class qse {
-    public static boolean a(double d) {
-        if (rse.b(d)) {
-            return d == 0.0d || 52 - Long.numberOfTrailingZeros(rse.a(d)) <= Math.getExponent(d);
-        }
-        return false;
-    }
+public final class qse extends fte {
+    public final int a;
+    public final dxd b;
 
-    public static boolean b(double d) {
-        if (d > 0.0d && rse.b(d)) {
-            long a = rse.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
+    public qse(dxd dxdVar) {
+        dxdVar.getClass();
+        this.b = dxdVar;
+        bic u = dxdVar.entrySet().u();
+        int i = 0;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((fte) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((fte) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
             }
         }
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 > 8) {
+            throw new wm2("Exceeded cutoff limit for max depth of cbor value");
+        }
+    }
+
+    @Override // fte
+    public final int a() {
+        return this.a;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        int compareTo;
+        fte fteVar = (fte) obj;
+        int zza = fteVar.zza();
+        int c = fte.c((byte) -96);
+        if (c != zza) {
+            return c - fteVar.zza();
+        }
+        dxd dxdVar = ((qse) fteVar).b;
+        dxd dxdVar2 = this.b;
+        if (dxdVar2.d.size() != dxdVar.d.size()) {
+            return dxdVar2.d.size() - dxdVar.d.size();
+        }
+        bic u = dxdVar2.entrySet().u();
+        bic u2 = dxdVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((fte) entry.getKey()).compareTo((fte) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((fte) entry.getValue()).compareTo((fte) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && qse.class == obj.getClass()) {
+            return this.b.equals(((qse) obj).b);
+        }
         return false;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(double d) {
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        p5f.e("x must be positive and finite", d > 0.0d && rse.b(d));
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
-            return c(d * 4.503599627370496E15d) - 52;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(fte.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        dxd dxdVar = this.b;
+        if (dxdVar.isEmpty()) {
+            return "{}";
         }
-        switch (fs3.a[roundingMode.ordinal()]) {
-            case 1:
-                m2f.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
-            case 2:
-                if (!r2) {
-                }
-                break;
-            case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
-                break;
-            case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
-                break;
-            default:
-                pb5.i();
-                return 0;
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        bic u = dxdVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((fte) entry.getKey()).toString().replace("\n", "\n  "), ((fte) entry.getValue()).toString().replace("\n", "\n  "));
         }
+        zpd zpdVar = new zpd();
+        StringBuilder sb = new StringBuilder("{\n  ");
+        try {
+            aef.a(sb, linkedHashMap.entrySet().iterator(), zpdVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            k47.b(e);
+            return null;
+        }
+    }
+
+    @Override // fte
+    public final int zza() {
+        return fte.c((byte) -96);
     }
 }

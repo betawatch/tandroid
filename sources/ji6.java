@@ -1,36 +1,21 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ji6 extends kra {
-    public final /* synthetic */ qi6 C2;
+public final class ji6 extends o8 {
+    public final /* synthetic */ pi6 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ji6(qi6 qi6Var, Context context, cra craVar, qi6 qi6Var2, ii6 ii6Var, iwb iwbVar) {
-        super(context, 0L, craVar, 0, null, null, null, 8, 0, qi6Var2, ii6Var, 0, iwbVar, null);
-        this.C2 = qi6Var;
+    public ji6(pi6 pi6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = pi6Var;
     }
 
-    @Override // kra
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // kra
-    public final int M0() {
-        return 32;
-    }
-
-    @Override // kra
-    public final int d1() {
-        return 3;
-    }
-
-    @Override // kra
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.C2.T0;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.P0 = null;
     }
 }

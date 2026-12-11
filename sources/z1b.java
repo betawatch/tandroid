@@ -1,151 +1,228 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class z1b {
-    public final a2b a;
-    public x0b d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+public final class z1b extends FrameLayout {
+    public final r25 a;
+    public final FrameLayout b;
+    public final lf0 c;
+    public final TextView d;
+    public final FrameLayout e;
+    public final ImageView f;
+    public TL_stars.StarGift h;
+    public boolean n;
 
-    public z1b(a2b a2bVar) {
-        this.a = a2bVar;
+    public z1b(Context context) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, b1f.d(-1, -1.0f, ru7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
+        frameLayout.setBackground(jwb.b0(am.M(18.0f), jwb.r1(0.12f, -4530177)));
+        frameLayout.setForeground(new p2b(am.M(18.0f), 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.filled_add_album);
+        imageView.setScaleX(1.25f);
+        imageView.setScaleY(1.25f);
+        frameLayout.addView(imageView, b1f.e(24, 24, 17));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.b = frameLayout2;
+        r25 r25Var = new r25(frameLayout2, null, false);
+        this.a = r25Var;
+        frameLayout2.setBackground(r25Var);
+        r25Var.t = am.M(18.0f);
+        r25Var.w = false;
+        frameLayout.addView(frameLayout2, b1f.e(-1, -1, ru7.D1));
+        frameLayout2.setAlpha(0.0f);
+        frameLayout2.setScaleX(0.6f);
+        frameLayout2.setScaleY(0.6f);
+        lf0 lf0Var = new lf0(context);
+        this.c = lf0Var;
+        frameLayout2.addView(lf0Var, b1f.e(52, 52, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setPadding(am.M(5.0f), 0, am.M(5.0f), 0);
+        textView.setGravity(17);
+        textView.setTypeface(am.o());
+        textView.setTextSize(1, 10.0f);
+        textView.setTextColor(-1);
+        textView.setAlpha(0.0f);
+        addView(textView, b1f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.e = frameLayout3;
+        frameLayout3.setAlpha(0.0f);
+        addView(frameLayout3, b1f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(R.drawable.msg_close);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        frameLayout3.addView(imageView2, b1f.e(12, 12, 17));
+        b(false, false);
     }
 
-    public final void a(int i) {
-        this.b.add(new y1b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        x0b x0bVar;
-        boolean z = this.e;
-        a2b a2bVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                y1b y1bVar = (y1b) arrayList.get(this.c);
-                this.c++;
-                int i2 = y1bVar.a;
-                int i3 = y1bVar.e;
-                float f = y1bVar.b;
-                byte b = y1bVar.d;
-                int F = js8.F(i2);
-                if (F == 0) {
-                    qz8 qz8Var = y1bVar.h;
-                    if (qz8Var != null) {
-                        qz8Var.run();
-                    }
-                    b();
-                    return;
-                }
-                if (F == 1) {
-                    a2bVar.d = (y1bVar.c * 0.01f) + a2bVar.d;
-                    a2bVar.e = (f * 0.01f) + a2bVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                if (F == 2) {
-                    this.f = b;
-                    this.g = b;
-                    return;
-                }
-                byte b2 = 16;
-                if (F == 3) {
-                    System.arraycopy(a2bVar.c, 0, this.h, 0, 16);
-                    float f2 = y1bVar.f;
-                    float[] fArr = new float[16];
-                    Matrix.setIdentityM(fArr, 0);
-                    if (f2 != 0.0f) {
-                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                    }
-                    if (i3 == 0) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 1) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 2) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 3) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 4) {
-                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                    }
-                    this.i = fArr;
-                    this.g = b;
-                    this.f = b;
-                    this.j = a2bVar.d;
-                    this.k = a2bVar.e;
-                    return;
-                }
-                if (F != 4) {
-                    if (F == 5) {
-                        a2bVar.f = f > 0.0f;
-                        b();
-                        return;
-                    }
-                    return;
-                }
-                this.l = true;
-                e2b e2bVar = y1bVar.g;
-                int i4 = a2b.K;
-                ValueAnimator valueAnimator = a2bVar.H;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    a2bVar.H = null;
-                }
-                RectF rectF = new RectF();
-                rectF.left = e2bVar.getX() - a2bVar.getX();
-                rectF.top = e2bVar.getY() - a2bVar.getY();
-                rectF.right = rectF.left + e2bVar.getWidth();
-                rectF.bottom = rectF.top + e2bVar.getHeight();
-                bm.E2(e2bVar);
-                int childCount = a2bVar.getChildCount();
-                a2bVar.addView(e2bVar, k1f.e(64, 64, 17));
-                a2bVar.w.add(Integer.valueOf(i3));
-                a2bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                a2bVar.y.put(Integer.valueOf(childCount), rectF);
-                a2bVar.G = childCount;
-                a2bVar.F = 0.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                a2bVar.H = ofFloat;
-                ofFloat.addUpdateListener(new y8a(a2bVar, b2));
-                a2bVar.H.addListener(new h39(a2bVar, (byte) 26));
-                a2bVar.H.setDuration(b << 4);
-                a2bVar.H.setInterpolator(t63.h);
-                a2bVar.H.start();
-                return;
-            }
+    public final void a(TL_stars.StarGift starGift, boolean z) {
+        boolean z2;
+        this.h = starGift;
+        if (starGift != null) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) o5b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) o5b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
+            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) o5b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
+            r25 r25Var = this.a;
+            r25Var.e(stargiftattributebackdrop);
+            r25Var.f(stargiftattributepattern);
+            t7b.f1(this.c.getImageReceiver(), stargiftattributemodel.document, 52);
+            int a = jwb.a(-0.05f, -0.15f, jwb.r1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
+            String K0 = ec.K0(starGift.craft_chance_permille);
+            TextView textView = this.d;
+            textView.setText(K0);
+            textView.setBackground(new p2b(am.M(10.0f), a));
+            this.e.setBackground(new p2b(am.M(10.0f), a));
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        a2bVar.I = null;
-        if (this.e || (x0bVar = this.d) == null) {
+        b(z2, z);
+    }
+
+    public final void b(final boolean z, boolean z2) {
+        FrameLayout frameLayout = this.b;
+        frameLayout.animate().cancel();
+        TextView textView = this.d;
+        textView.animate().cancel();
+        FrameLayout frameLayout2 = this.e;
+        frameLayout2.animate().cancel();
+        if (!z2) {
+            frameLayout.setVisibility(z ? 0 : 8);
+            frameLayout.setScaleX(z ? 1.0f : 0.6f);
+            frameLayout.setScaleY(z ? 1.0f : 0.6f);
+            frameLayout.setAlpha(z ? 1.0f : 0.0f);
+            textView.setVisibility(z ? 0 : 8);
+            textView.setAlpha(z ? 1.0f : 0.0f);
+            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
+            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
             return;
         }
-        x0bVar.run();
+        frameLayout.setVisibility(0);
+        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
+        r63 r63Var = r63.h;
+        alpha.setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                }
+            }
+        }).start();
+        textView.setVisibility(0);
+        final byte b = 1;
+        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b2) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                }
+            }
+        }).start();
+        frameLayout2.setVisibility(0);
+        final byte b2 = 2;
+        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b22) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                }
+            }
+        }).start();
     }
 
-    public final void c(float f, float f2) {
-        this.b.add(new y1b(2, f, f2, 0, -1, 0.0f, null, null));
-    }
-
-    public final void d(boolean z) {
-        this.b.add(new y1b(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
-    }
-
-    public final void e(e2b e2bVar, int i, float f) {
-        this.b.add(new y1b(5, 0.0f, 0.0f, 32, i, f, e2bVar, null));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(76.0f), TLObject.FLAG_30));
     }
 }

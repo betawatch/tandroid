@@ -1,15 +1,16 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class yyc {
-    public final /* synthetic */ TL_wallet.nftItem a;
-    public final /* synthetic */ ozc b;
+public final class yyc extends CharacterStyle implements UpdateAppearance {
+    public int a;
 
-    public yyc(ozc ozcVar, TL_wallet.nftItem nftitem) {
-        this.b = ozcVar;
-        this.a = nftitem;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

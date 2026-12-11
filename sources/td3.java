@@ -3,65 +3,131 @@
 import android.net.Uri;
 import android.os.SystemClock;
 import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class td3 implements bn5 {
-    public final /* synthetic */ wd3 a;
+public final class td3 {
+    public final cn5 a;
+    public final HashMap b;
+    public final boolean c;
+    public final /* synthetic */ ud3 d;
 
-    public td3(wd3 wd3Var) {
-        this.a = wd3Var;
+    public td3(ud3 ud3Var, cn5 cn5Var, boolean z) {
+        this.d = ud3Var;
+        this.a = cn5Var;
+        HashMap hashMap = new HashMap();
+        bic it = cn5Var.a().iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Uri uri = (Uri) cn5Var.b.get(str);
+            uri.getClass();
+            hashMap.put(uri, new sd3(this.d, uri, str));
+        }
+        this.b = hashMap;
+        this.c = z;
     }
 
-    @Override // bn5
-    public final void a() {
-        this.a.e.remove(this);
-    }
-
-    @Override // bn5
-    public final boolean b(Uri uri, qd qdVar, boolean z) {
-        wd3 wd3Var = this.a;
-        HashMap hashMap = wd3Var.d;
-        if (wd3Var.J == null) {
-            hm5 hm5Var = wd3Var.y;
-            boolean z2 = hm5Var != null && hm5Var.k;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            vd3 vd3Var = (vd3) hashMap.get(uri);
-            vd3Var.getClass();
-            dn5 dn5Var = vd3Var.a;
-            int size = dn5Var.b.size();
-            lic it = ou5.q(dn5Var.b.values()).iterator();
-            int i = 0;
-            while (it.hasNext()) {
-                if (wd3Var.e(elapsedRealtime, (Uri) it.next())) {
-                    i++;
-                }
-            }
-            int size2 = wd3Var.E.size();
-            au5 listIterator = wd3Var.E.listIterator(0);
-            int i2 = 0;
-            while (listIterator.hasNext()) {
-                dn5 dn5Var2 = (dn5) listIterator.next();
-                if (z2 ? wd3Var.e(elapsedRealtime, dn5Var2.b()) : wd3Var.f(dn5Var2, elapsedRealtime)) {
-                    i2++;
-                }
-            }
-            bg6 bg6Var = new bg6(z2, size, i, size2, i2);
-            wd3Var.c.getClass();
-            cg6 t3 = egf.t3(bg6Var, qdVar);
-            if (t3 != null) {
-                long j = t3.b;
-                if (z2 && t3.a == 1) {
-                    hm5 hm5Var2 = wd3Var.y;
-                    hm5Var2.getClass();
-                    return hm5Var2.a(j);
-                }
-                vd3 vd3Var2 = (vd3) hashMap.get(uri);
-                if (vd3Var2 != null) {
-                    return vd3Var2.a(j, uri, null);
-                }
+    public final boolean a(long j, Uri uri, String str) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        g5f.p(hashMap.containsKey(uri));
+        sd3 sd3Var = (sd3) hashMap.get(uri);
+        sd3Var.getClass();
+        sd3Var.r = SystemClock.elapsedRealtime() + j;
+        ud3 ud3Var = this.d;
+        gm5 gm5Var = ud3Var.y;
+        if ((!(gm5Var != null && gm5Var.k && str == null) && f(str, false)) || !((uri2 = ud3Var.I) == null || uri.equals(uri2))) {
+            return true;
+        }
+        bu5 bu5Var = ud3Var.E;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        for (int i = 0; i < bu5Var.size(); i++) {
+            Uri b = ((cn5) bu5Var.get(i)).b();
+            td3 td3Var = (td3) ud3Var.d.get(b);
+            td3Var.getClass();
+            if (!td3Var.c(elapsedRealtime, b)) {
+                ud3Var.I = b;
+                td3Var.d(b, ud3Var.d(b));
+                return true;
             }
         }
         return false;
+    }
+
+    public final rm5 b(Uri uri) {
+        HashMap hashMap = this.b;
+        g5f.p(hashMap.containsKey(uri));
+        sd3 sd3Var = (sd3) hashMap.get(uri);
+        sd3Var.getClass();
+        return sd3Var.e;
+    }
+
+    public final boolean c(long j, Uri uri) {
+        HashMap hashMap = this.b;
+        g5f.p(hashMap.containsKey(uri));
+        sd3 sd3Var = (sd3) hashMap.get(uri);
+        sd3Var.getClass();
+        return j <= sd3Var.r;
+    }
+
+    public final void d(Uri uri, Uri uri2) {
+        HashMap hashMap = this.b;
+        g5f.p(hashMap.containsKey(uri));
+        sd3 sd3Var = (sd3) hashMap.get(uri);
+        sd3Var.getClass();
+        sd3Var.c(uri2);
+    }
+
+    public final void e(Uri uri, boolean z) {
+        HashMap hashMap = this.b;
+        g5f.p(hashMap.containsKey(uri));
+        sd3 sd3Var = (sd3) hashMap.get(uri);
+        sd3Var.getClass();
+        sd3Var.c(z ? sd3Var.a() : sd3Var.a);
+    }
+
+    public final boolean f(String str, boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        cn5 cn5Var = this.a;
+        HashMap hashMap = this.b;
+        if (str == null) {
+            Iterator it = hashMap.values().iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    str = null;
+                    break;
+                }
+                sd3 sd3Var = (sd3) it.next();
+                if (!sd3Var.b.contains(cn5Var.d) && elapsedRealtime > sd3Var.r) {
+                    str = (String) sd3Var.b.iterator().next();
+                    break;
+                }
+            }
+        } else {
+            for (sd3 sd3Var2 : hashMap.values()) {
+                if (sd3Var2.b.contains(str)) {
+                    sd3Var2.r = 0L;
+                }
+            }
+        }
+        if (str == null) {
+            return false;
+        }
+        Uri b = cn5Var.b();
+        g5f.p(cn5Var.b.containsKey(str));
+        cn5Var.d = str;
+        Uri b2 = cn5Var.b();
+        ud3 ud3Var = this.d;
+        if (b.equals(ud3Var.I)) {
+            ud3Var.i(b2, z);
+        }
+        sd3 sd3Var3 = (sd3) hashMap.get(b);
+        sd3Var3.getClass();
+        sd3 sd3Var4 = (sd3) hashMap.get(b2);
+        sd3Var4.getClass();
+        sd3Var4.x = sd3Var3.x;
+        sd3Var3.x = false;
+        return true;
     }
 }

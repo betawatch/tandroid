@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rb5 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -22,8 +22,8 @@ public final /* synthetic */ class rb5 implements DialogInterface.OnDismissListe
         switch (b) {
             case 0:
                 e S = LaunchActivity.S();
-                if (xe5Var.n2 && (S instanceof kw1)) {
-                    ((kw1) S).ia(true, true);
+                if (xe5Var.n2 && (S instanceof hw1)) {
+                    ((hw1) S).ja(true, true);
                     break;
                 }
                 break;

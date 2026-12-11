@@ -1,43 +1,23 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nsc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ etc b;
-    public final /* synthetic */ VoIPService c;
+public final class nsc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ vsc a;
 
-    public /* synthetic */ nsc(etc etcVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = etcVar;
-        this.c = voIPService;
+    public nsc(vsc vscVar) {
+        this.a = vscVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        etc etcVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new psc(etcVar, (byte) 8));
-                int i = etcVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
-                }
-                break;
-            default:
-                bm.f3(new psc(etcVar, (byte) 10));
-                int i2 = etcVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
-                }
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        am.f3(new jnc(this, (byte) 9));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        am.f3(new fta((byte) 15));
     }
 }

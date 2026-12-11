@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class br extends ld6 implements dr {
+public final class br extends kd6 implements dr {
     public CharSequence T;
     public yq U;
     public final Rect V;
@@ -29,7 +29,7 @@ public final class br extends ld6 implements dr {
     }
 
     @Override // dr
-    public final CharSequence f() {
+    public final CharSequence e() {
         return this.T;
     }
 
@@ -50,21 +50,21 @@ public final class br extends ld6 implements dr {
         boolean isShowing = mqVar.isShowing();
         s();
         mqVar.setInputMethodMode(2);
-        g();
-        gu3 gu3Var = this.c;
+        f();
+        eu3 eu3Var = this.c;
         byte b = 1;
-        gu3Var.setChoiceMode(1);
-        vq.d(gu3Var, i);
-        vq.c(gu3Var, i2);
+        eu3Var.setChoiceMode(1);
+        vq.d(eu3Var, i);
+        vq.c(eu3Var, i2);
         er erVar = this.X;
         int selectedItemPosition = erVar.getSelectedItemPosition();
-        gu3 gu3Var2 = this.c;
+        eu3 eu3Var2 = this.c;
         byte b2 = 0;
-        if (mqVar.isShowing() && gu3Var2 != null) {
-            gu3Var2.setListSelectionHidden(false);
-            gu3Var2.setSelection(selectedItemPosition);
-            if (gu3Var2.getChoiceMode() != 0) {
-                gu3Var2.setItemChecked(selectedItemPosition, true);
+        if (mqVar.isShowing() && eu3Var2 != null) {
+            eu3Var2.setListSelectionHidden(false);
+            eu3Var2.setSelection(selectedItemPosition);
+            if (eu3Var2.getChoiceMode() != 0) {
+                eu3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = erVar.getViewTreeObserver()) == null) {
@@ -75,7 +75,7 @@ public final class br extends ld6 implements dr {
         mqVar.setOnDismissListener(new ar(this, tqVar, b2));
     }
 
-    @Override // ld6, dr
+    @Override // kd6, dr
     public final void o(ListAdapter listAdapter) {
         super.o(listAdapter);
         this.U = (yq) listAdapter;
@@ -89,7 +89,7 @@ public final class br extends ld6 implements dr {
         Rect rect = erVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = wrc.a(erVar) ? rect.right : -rect.left;
+            i = mrc.a(erVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class br extends ld6 implements dr {
         } else {
             r(i2);
         }
-        this.f = wrc.a(erVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = mrc.a(erVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

@@ -1,23 +1,10 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class a1e {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        a1e.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+public final class a1e extends em7 implements lmb {
+    @Override // f18
+    public final hb4[] a() {
+        return new hb4[]{g18.c};
     }
 }

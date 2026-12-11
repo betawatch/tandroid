@@ -2,15 +2,15 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iu implements Runnable {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ yw b;
+    public final /* synthetic */ xw b;
     public final /* synthetic */ View c;
 
-    public /* synthetic */ iu(yw ywVar, View view) {
-        this.b = ywVar;
+    public /* synthetic */ iu(xw xwVar, View view) {
+        this.b = xwVar;
         this.c = view;
     }
 
@@ -18,21 +18,21 @@ public final /* synthetic */ class iu implements Runnable {
     public final void run() {
         byte b = this.a;
         View view = this.c;
-        yw ywVar = this.b;
+        xw xwVar = this.b;
         switch (b) {
             case 0:
-                view.post(new iu(ywVar, view));
+                view.post(new iu(xwVar, view));
                 break;
             default:
-                ywVar.J.clear();
-                ywVar.L.set(null);
+                xwVar.J.clear();
+                xwVar.L.set(null);
                 view.invalidate();
                 break;
         }
     }
 
-    public /* synthetic */ iu(View view, yw ywVar) {
+    public /* synthetic */ iu(View view, xw xwVar) {
         this.c = view;
-        this.b = ywVar;
+        this.b = xwVar;
     }
 }

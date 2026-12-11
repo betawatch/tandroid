@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import java.util.Random;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class wj2 {
     public float g;
@@ -57,7 +57,7 @@ public final class wj2 {
             float f12 = f2 - f11;
             fArr2[1] = f12;
             float f13 = f5;
-            fArr2[2] = k10.x(f10, fArr[i], f6, f + f7);
+            fArr2[2] = j10.x(f10, fArr[i], f6, f + f7);
             fArr2[3] = f12;
             matrix.mapPoints(fArr2);
             int i2 = i + 1;
@@ -70,7 +70,7 @@ public final class wj2 {
             float f17 = f2 - f16;
             fArr3[1] = f17;
             float f18 = f4;
-            fArr3[2] = k10.x(f15, fArr[i3], f6, f - f7);
+            fArr3[2] = j10.x(f15, fArr[i3], f6, f - f7);
             fArr3[3] = f17;
             matrix.reset();
             matrix.setRotate(f8 * i3, f, f2);

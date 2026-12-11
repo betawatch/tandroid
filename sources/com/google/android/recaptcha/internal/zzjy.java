@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class zzjy implements zzjt {
     public static final zzjy zza = new zzjy();
@@ -14,7 +14,7 @@ public final class zzjy implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length < 2) {
-            c9d.e(4, 3, null);
+            t8d.e(4, 3, null);
             return;
         }
         Class<?> zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzjy implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            c9d.e(4, 5, null);
+            t8d.e(4, 5, null);
             return;
         }
         Class<?> cls = zza2 instanceof Class ? zza2 : zza2.getClass();
@@ -32,19 +32,19 @@ public final class zzjy implements zzjt {
         }
         String str = (String) zza3;
         if (str == null) {
-            c9d.e(4, 5, null);
+            t8d.e(4, 5, null);
             return;
         }
         String zza4 = zzizVar.zzh().zza(str);
-        if (hx5.a(zza4, "forName")) {
-            c9d.e(6, 48, null);
+        if (fx5.a(zza4, "forName")) {
+            t8d.e(6, 48, null);
             return;
         }
         Class[] zzf = zzizVar.zzc().zzf(rt.h(zzztVarArr).subList(2, length));
         try {
             zzizVar.zzc().zze(i, cls.getMethod(zza4, (Class[]) Arrays.copyOf(zzf, zzf.length)));
         } catch (Exception e) {
-            c9d.e(6, 13, e);
+            t8d.e(6, 13, e);
         }
     }
 }

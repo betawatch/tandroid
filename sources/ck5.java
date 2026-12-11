@@ -1,9 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public interface ck5 {
-    iqc c();
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    op7 d();
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ck5 implements spa {
+    @Override // spa
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // spa
+    public final ye9 d() {
+        return null;
+    }
+
+    @Override // spa
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // spa
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // spa
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // spa
+    public final void K() {
+    }
+
+    @Override // spa
+    public final void W() {
+    }
 }

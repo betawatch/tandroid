@@ -1,44 +1,112 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wx1 implements DialogInterface.OnDismissListener {
+public final class wx1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ zu7 c;
+    public boolean b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    public /* synthetic */ wx1(zu7 zu7Var, boolean z, byte b) {
+    public /* synthetic */ wx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
         this.a = b;
-        this.c = zu7Var;
+        this.c = chatActivityEnterView;
         this.b = z;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = this.b;
-        zu7 zu7Var = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) zu7Var;
-                int i = ChatActivityEnterView.W7;
-                boolean z2 = qc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
-                if (z2 || z) {
-                    bm.g3(new gx1(chatActivityEnterView, z2, (byte) 0), 180L);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b = true;
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = this.c;
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
                     break;
                 }
+                break;
             default:
-                gkb gkbVar = (gkb) zu7Var;
-                gkbVar.B2 = false;
-                gkbVar.Y0.x(7, true);
-                if (z) {
-                    gkbVar.p(true);
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ky1 ky1Var;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
+                tz1 tz1Var = chatActivityEnterView.V0;
+                if (tz1Var != null) {
+                    tz1Var.Z();
+                    break;
+                }
+                break;
+            case 1:
+                if (chatActivityEnterView.S7) {
+                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
+                    break;
+                }
+                break;
+            case 2:
+                if (!this.b) {
+                    int i = ChatActivityEnterView.W7;
+                    chatActivityEnterView.t(1.0f);
+                }
+                chatActivityEnterView.R0.setRotation(0.0f);
+                chatActivityEnterView.X5 = false;
+                l02 l02Var = chatActivityEnterView.Z0;
+                if (l02Var != null) {
+                    l02Var.setScaleX(1.0f);
+                    chatActivityEnterView.Z0.setScaleY(1.0f);
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.P = false;
+                    recordCircle.invalidate();
+                }
+                s3b s3bVar = chatActivityEnterView.L5;
+                if (s3bVar != null) {
+                    s3bVar.a();
+                }
+                Bitmap bitmap = chatActivityEnterView.O5;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    chatActivityEnterView.O5 = null;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    if (this.b && (ky1Var = chatActivityEnterView.y2) != null) {
+                        ky1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.h3 = null;
+                    break;
+                }
+                break;
+            default:
+                chatActivityEnterView.B2 = null;
+                if (!this.b) {
+                    chatActivityEnterView.y2.setVisibility(8);
                     break;
                 }
                 break;
         }
+    }
+
+    public wx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 2;
+        this.c = chatActivityEnterView;
     }
 }

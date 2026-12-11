@@ -1,89 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class oj1 extends la9 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+public final class oj1 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oj1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public /* synthetic */ oj1(pj1 pj1Var, byte b) {
+        this.a = b;
+        this.b = pj1Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        nj1 nj1Var;
+        switch (this.a) {
             case 0:
-                super.invalidate();
-                ((rj1) obj).h.invalidate();
-                break;
-            case 1:
-            default:
-                super.invalidate();
-                break;
-            case 2:
-                super.invalidate();
-                ((cf5) obj).invalidate();
-                break;
-            case 3:
-                super.invalidate();
-                ((ki5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((am6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((ng2) this.s).C1) {
-                    accessibilityNodeInfo.setText(kh6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(kh6.M0(2131754746, null));
+                pj1 pj1Var = this.b;
+                tta ttaVar = pj1Var.a;
+                if (ttaVar != null && pj1Var.i0 == 0 && (nj1Var = pj1Var.c) != null) {
+                    ttaVar.a(nj1Var.a.length() > 0, true);
                     break;
                 }
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
             case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((rj1) obj).h.invalidate();
                 break;
-            case 1:
-            case 2:
             default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((ki5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((am6) obj).h.invalidate();
+                pj1 pj1Var = this.b;
+                pj1Var.d0(pj1Var.x.getText().toString());
                 break;
         }
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

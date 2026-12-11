@@ -1,67 +1,78 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rd7 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ xi7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public final /* synthetic */ class rd7 implements qkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ li7 b;
 
-    public /* synthetic */ rd7(xi7 xi7Var, long j, long j2, ArrayList arrayList) {
-        this.b = xi7Var;
-        this.d = j;
-        this.e = j2;
-        this.c = arrayList;
+    public /* synthetic */ rd7(li7 li7Var, byte b) {
+        this.a = b;
+        this.b = li7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        xi7 xi7Var = this.b;
+        int i = 0;
+        li7 li7Var = this.b;
         switch (b) {
             case 0:
-                ml7 messagesStorage = xi7Var.getMessagesStorage();
-                int i = (int) this.e;
-                long j = this.d;
-                ArrayList arrayList = this.c;
-                xi7Var.getMessagesStorage().U1(j, -j, arrayList, messagesStorage.Q0(j, arrayList, false, true, 5, i));
+                am.f3(new ce7(li7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
                 break;
             case 1:
-                xi7 xi7Var2 = this.b;
-                ArrayList arrayList2 = this.c;
-                long j2 = this.d;
-                bm.f3(new qd7(xi7Var2, arrayList2, j2, (byte) 1));
-                ml7 messagesStorage2 = xi7Var2.getMessagesStorage();
-                long j3 = this.e;
-                messagesStorage2.F(arrayList2, j3);
-                xi7Var2.getMessagesStorage().U1(j3, j2, arrayList2, xi7Var2.getMessagesStorage().Q0(j3, arrayList2, false, true, 0, 0));
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    li7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                if (updates != null) {
+                    li7Var.Z3(updates, false);
+                }
+                am.f3(new xd7(li7Var, (byte) 29));
+                break;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                if (updates2 != null) {
+                    li7Var.Z3(updates2, false);
+                }
+                am.f3(new xf7(li7Var, (byte) 2));
+                break;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    li7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    break;
+                }
+                break;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                if (emojiGameInfo != null) {
+                    li7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = li7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((xkc) obj3).a(Boolean.valueOf(li7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                li7Var.p5 = null;
                 break;
             default:
-                f7c f7cVar = xi7Var.getMessagesController().j4;
-                long j4 = this.d;
-                long j5 = this.e;
-                f7cVar.B(0, j4, j5, false);
-                xi7Var.getMessagesStorage().k2(0, j4, j5, false);
-                xi7Var.getNotificationCenter().k(dv7.e5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                if (updates3 != null) {
+                    li7Var.Z3(updates3, false);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ rd7(xi7 xi7Var, long j, ArrayList arrayList, long j2) {
-        this.b = xi7Var;
-        this.d = j;
-        this.c = arrayList;
-        this.e = j2;
-    }
-
-    public /* synthetic */ rd7(xi7 xi7Var, ArrayList arrayList, long j, long j2) {
-        this.b = xi7Var;
-        this.c = arrayList;
-        this.d = j;
-        this.e = j2;
     }
 }

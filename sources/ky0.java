@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ky0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gua b;
+    public final /* synthetic */ zta b;
 
-    public /* synthetic */ ky0(gua guaVar, byte b) {
+    public /* synthetic */ ky0(zta ztaVar, byte b) {
         this.a = b;
-        this.b = guaVar;
+        this.b = ztaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        gua guaVar = this.b;
+        zta ztaVar = this.b;
         switch (b) {
             case 0:
-                guaVar.a(true);
+                ztaVar.a(true);
                 break;
             case 1:
-                guaVar.a(true);
+                ztaVar.a(true);
                 break;
             case 2:
-                guaVar.a(true);
+                ztaVar.a(true);
                 break;
             case 3:
-                if (!guaVar.I && guaVar.W) {
-                    guaVar.c();
+                if (!ztaVar.I && ztaVar.W) {
+                    ztaVar.c();
                     break;
                 }
                 break;
             default:
-                guaVar.a(true);
+                ztaVar.a(true);
                 break;
         }
     }

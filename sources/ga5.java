@@ -1,49 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class ga5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ ia5 c;
-    public final /* synthetic */ uq7 d;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public /* synthetic */ ga5(boolean[] zArr, ia5 ia5Var, uq7 uq7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = ia5Var;
-        this.d = uq7Var;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class ga5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uq7 uq7Var = this.d;
-        ia5 ia5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (!ia5Var.m) {
-                        uq7Var.dismiss();
-                        break;
-                    } else {
-                        bm.g3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    if (!ia5Var.m) {
-                        uq7Var.dismiss();
-                        break;
-                    } else {
-                        bm.g3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
-        }
+    public ga5(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

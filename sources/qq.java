@@ -7,17 +7,17 @@ import android.util.AttributeSet;
 import android.widget.SeekBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class qq extends SeekBar {
     public final rq a;
 
     public qq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.seekBarStyle);
-        qzb.a(getContext(), this);
+        lzb.a(getContext(), this);
         rq rqVar = new rq(this);
         this.a = rqVar;
-        rqVar.v(attributeSet, R.attr.seekBarStyle);
+        rqVar.B(attributeSet, R.attr.seekBarStyle);
     }
 
     @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
@@ -43,6 +43,6 @@ public class qq extends SeekBar {
     @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
     public final synchronized void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        this.a.T(canvas);
+        this.a.U(canvas);
     }
 }

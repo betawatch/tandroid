@@ -1,44 +1,39 @@
 // default package
 
-import org.json.JSONException;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class z43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d53 b;
-    public final /* synthetic */ JSONException c;
+    public final /* synthetic */ b53 b;
 
-    public /* synthetic */ z43(d53 d53Var, JSONException jSONException, byte b) {
+    public /* synthetic */ z43(b53 b53Var, byte b) {
         this.a = b;
-        this.b = d53Var;
-        this.c = jSONException;
+        this.b = b53Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        JSONException jSONException = this.c;
-        d53 d53Var = this.b;
+        b53 b53Var = this.b;
         switch (b) {
             case 0:
-                p43 p43Var = d53Var.f;
-                if (p43Var != null) {
-                    p43Var.F(new a43(new i1((byte) 4), jSONException.getMessage()));
+                n43 n43Var = b53Var.f;
+                if (n43Var != null) {
+                    n43Var.D(new a33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                     return;
                 } else {
-                    hx5.e("callback");
+                    fx5.e("callback");
                     throw null;
                 }
             default:
-                p43 p43Var2 = d53Var.f;
-                if (p43Var2 == null) {
-                    hx5.e("callback");
+                n43 n43Var2 = b53Var.f;
+                if (n43Var2 != null) {
+                    n43Var2.D(new y33(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
+                    return;
+                } else {
+                    fx5.e("callback");
                     throw null;
                 }
-                String message = jSONException.getMessage();
-                p43Var2.F((message == null || message.length() <= 0) ? new a43(new i1((byte) 4), "Unknown error") : new a43(new i1((byte) 4), message));
-                return;
         }
     }
 }

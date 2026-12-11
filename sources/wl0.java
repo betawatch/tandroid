@@ -1,24 +1,61 @@
 // default package
 
-import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
 public final class wl0 {
-    public boolean a;
-    public int b;
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
     public int c;
-    public final Object d;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public w57 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public wl0(View view, ArrayList arrayList, bya byaVar) {
-        this.d = new wr3(view.getContext(), new aya(this, view, arrayList, byaVar));
+    public wl0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    public wl0(y1... y1VarArr) {
-        this.b = -1;
-        this.c = -1;
-        this.a = false;
-        this.d = y1VarArr;
+    public final boolean a() {
+        return this.c > 0 && this.e;
+    }
+
+    public final boolean b() {
+        return this.c > 0;
+    }
+
+    public final boolean c() {
+        return this.d > 0;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wl0(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, r4);
+        long j = u;
+        u = 1 + j;
     }
 }

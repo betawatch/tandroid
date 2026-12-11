@@ -1,63 +1,55 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kqf extends yff implements ScheduledFuture, qd6, Future {
-    public final qpf b;
-    public final ScheduledFuture c;
+public final class kqf extends c4 {
+    public static final Parcelable.Creator<kqf> CREATOR = new qdf((byte) 24);
+    public final boolean a;
+    public final ArrayList b;
 
-    public kqf(qpf qpfVar, ScheduledFuture scheduledFuture) {
-        this.b = qpfVar;
-        this.c = scheduledFuture;
+    public kqf(ArrayList arrayList, boolean z) {
+        this.a = z;
+        this.b = arrayList;
     }
 
-    @Override // qd6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return cancel;
+        if (obj == null || kqf.class != obj.getClass()) {
+            return false;
+        }
+        kqf kqfVar = (kqf) obj;
+        if (this.a != kqfVar.a) {
+            return false;
+        }
+        Object obj2 = kqfVar.b;
+        ArrayList arrayList = this.b;
+        if (arrayList != obj2) {
+            return arrayList != null && arrayList.equals(obj2);
+        }
+        return true;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
+    public final String toString() {
+        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof ipf;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.n(parcel, 2, this.b);
+        i7f.s(parcel, r);
     }
 }

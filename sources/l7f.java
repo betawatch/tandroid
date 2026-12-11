@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class l7f {
-    public final zef a;
-    public final a7f b;
-    public final p6f c;
-    public final xaf d;
-    public final maf e;
-    public final k3e f;
+public final class l7f implements fy7 {
+    public static final l7f a = new l7f();
 
-    public /* synthetic */ l7f(dq dqVar) {
-        this.a = (zef) dqVar.a;
-        this.b = (a7f) dqVar.b;
-        this.c = (p6f) dqVar.c;
-        this.d = (xaf) dqVar.d;
-        this.e = (maf) dqVar.e;
-        this.f = (k3e) dqVar.f;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

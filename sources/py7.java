@@ -1,159 +1,82 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class py7 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+    public final qy7 a = new qy7();
+    public final o58 b = new o58(0, new byte[65025]);
+    public int c = -1;
+    public int d;
+    public boolean e;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
-    }
-
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
-            return 0;
-        }
-        return this.b[c];
-    }
-
-    public final int c(Object obj) {
-        int b = nxe.b(obj);
-        int i = this.d[(r1.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && i4f.a(obj, this.a[i])) {
-                return i;
+    public final int a(int i) {
+        int i2;
+        int i3 = 0;
+        this.d = 0;
+        do {
+            int i4 = this.d;
+            int i5 = i + i4;
+            qy7 qy7Var = this.a;
+            if (i5 >= qy7Var.c) {
+                break;
             }
-            i = (int) j;
-        }
-        return -1;
+            int[] iArr = qy7Var.f;
+            this.d = i4 + 1;
+            i2 = iArr[i5];
+            i3 += i2;
+        } while (i2 == 255);
+        return i3;
     }
 
-    public final void d(int i) {
-        p5f.e("Initial capacity must be non-negative", i >= 0);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = TLObject.FLAG_30;
+    public final boolean b(kd3 kd3Var) {
+        int i;
+        g5f.p(kd3Var != null);
+        boolean z = this.e;
+        o58 o58Var = this.b;
+        if (z) {
+            this.e = false;
+            o58Var.K(0);
         }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
-        this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
-    }
-
-    public final void e(int i, Object obj) {
-        long j;
-        if (i <= 0) {
-            jh6.j(op9.k(i, "count must be positive but was: "));
-            return;
-        }
-        long[] jArr = this.e;
-        Object[] objArr = this.a;
-        int[] iArr = this.b;
-        int b = nxe.b(obj);
-        int[] iArr2 = this.d;
-        int length = (iArr2.length - 1) & b;
-        int i2 = this.c;
-        int i3 = iArr2[length];
-        if (i3 == -1) {
-            iArr2[length] = i2;
-            j = 4294967295L;
-        } else {
-            while (true) {
-                long j2 = jArr[i3];
-                j = 4294967295L;
-                if (((int) (j2 >>> 32)) == b && i4f.a(obj, objArr[i3])) {
-                    int i4 = iArr[i3];
-                    iArr[i3] = i;
-                    return;
-                } else {
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
+        while (!this.e) {
+            int i2 = this.c;
+            qy7 qy7Var = this.a;
+            if (i2 < 0) {
+                if (qy7Var.b(kd3Var, -1L) && qy7Var.a(kd3Var, true)) {
+                    int i3 = qy7Var.d;
+                    if ((qy7Var.a & 1) == 1 && o58Var.c == 0) {
+                        i3 += a(0);
+                        i = this.d;
+                    } else {
+                        i = 0;
                     }
-                    i3 = i5;
+                    try {
+                        kd3Var.l(i3, false);
+                        this.c = i;
+                        i2 = i;
+                    } catch (EOFException unused) {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            int a = a(i2);
+            int i4 = this.c + this.d;
+            if (a > 0) {
+                o58Var.c(o58Var.c + a);
+                try {
+                    kd3Var.c(o58Var.a, o58Var.c, a, false);
+                    o58Var.M(o58Var.c + a);
+                    this.e = qy7Var.f[i4 + (-1)] != 255;
+                } catch (EOFException unused2) {
                 }
             }
-        }
-        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i2 == Integer.MAX_VALUE) {
-            bqb.d("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
-        }
-        int i7 = i2 + 1;
-        int length2 = this.e.length;
-        if (i7 > length2) {
-            int max = Math.max(1, length2 >>> 1) + length2;
-            if (max >= 0) {
-                i6 = max;
+            if (i4 == qy7Var.c) {
+                i4 = -1;
             }
-            if (i6 != length2) {
-                f(i6);
-            }
+            this.c = i4;
         }
-        this.e[i2] = (b << 32) | j;
-        this.a[i2] = obj;
-        this.b[i2] = i;
-        this.c = i7;
-        if (i2 >= this.g) {
-            g(this.d.length << 1);
-        }
-    }
-
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
-        }
-        this.e = copyOf;
-    }
-
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            return;
-        }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
-        }
-        this.g = i2;
-        this.d = iArr;
+        return true;
     }
 }

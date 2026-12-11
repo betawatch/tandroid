@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public abstract class u3d {
-    public static er3 a;
-    public static final int[] b = new int[dv7.M1];
+import android.graphics.Bitmap;
+import java.util.List;
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i >= 129) {
-                return;
-            }
-            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-            i++;
-        }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class u3d {
+    public final Bitmap a;
+    public final List b;
+
+    public u3d(Bitmap bitmap, int i, List list) {
+        this.b = list;
+        this.a = bitmap;
     }
 }

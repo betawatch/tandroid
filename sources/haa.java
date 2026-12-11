@@ -1,26 +1,45 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class haa extends q31 {
-    public int c;
+public final /* synthetic */ class haa implements xkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jaa b;
+    public final /* synthetic */ boolean c;
 
-    @Override // i31, fwb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(nwb.wj);
-            lf0 lf0Var = this.a;
-            if (lf0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                lf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public /* synthetic */ haa(jaa jaaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = z;
+    }
+
+    @Override // xkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = jaaVar.X1;
+                if (z) {
+                    jaaVar.Y1.addAll(list);
+                }
+                if (jaaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    jaaVar.d1(true, true);
+                    jaaVar.Z0(true);
+                    break;
+                }
+                break;
+            default:
+                jaaVar.U0(z, (Pair) obj);
+                break;
         }
     }
 }

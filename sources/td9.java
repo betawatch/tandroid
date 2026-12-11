@@ -1,22 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class td9 extends rgc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class td9 implements i1a {
+    public final LinkedHashSet a = new LinkedHashSet();
 
-    static {
-        rgc.h(new td9());
+    public td9(np npVar) {
+        npVar.f("androidx.savedstate.Restarter", this);
     }
 
-    @Override // rgc
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        bo4 bo4Var = new bo4(context, null);
-        bo4Var.setViewType(16);
-        bo4Var.setMinimumHeight(bm.M(48.0f));
-        return bo4Var;
+    @Override // i1a
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
     }
 }

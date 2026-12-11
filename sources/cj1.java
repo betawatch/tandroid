@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class cj1 extends ozb {
-    @Override // ozb
-    public final String c() {
-        return kh6.M0(2131752305, null);
+public final class cj1 implements ResultCallback {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ dj1 b;
+
+    public cj1(dj1 dj1Var, int i) {
+        this.b = dj1Var;
+        this.a = i;
     }
 
-    @Override // ozb
-    public final int d() {
-        return 13;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ru7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

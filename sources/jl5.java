@@ -1,160 +1,189 @@
 // default package
 
+import android.util.Pair;
 import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jl5 implements ma4 {
-    public oa4 b;
-    public md3 c;
-    public xi2 d;
-    public yn7 e;
-    public int g;
-    public long h;
-    public int i;
-    public final z58 a = new z58(16);
-    public long j = -1;
-    public byte f = 0;
+public final class jl5 implements la4 {
+    public final /* synthetic */ byte a;
+    public final rua b;
+    public na4 c;
+    public la4 d;
+    public Pair e;
+    public final la4 f;
 
-    @Override // ma4
-    public final int b(na4 na4Var, e31 e31Var) {
-        while (true) {
-            byte b = this.f;
-            if (b == 0) {
-                int i = this.i;
-                z58 z58Var = this.a;
-                if (i == 0) {
-                    if (!((md3) na4Var).c(z58Var.a, 0, 8, true)) {
-                        oa4 oa4Var = this.b;
-                        oa4Var.getClass();
-                        oa4Var.A();
-                        this.b.x0(new yd0(-9223372036854775807L));
-                        this.f = (byte) 4;
-                        return -1;
-                    }
-                    this.i = 8;
-                    z58Var.N(0);
-                    this.h = z58Var.C();
-                    this.g = z58Var.m();
-                }
-                long j = this.h;
-                if (j == 1) {
-                    ((md3) na4Var).c(z58Var.a, 8, 8, false);
-                    this.i += 8;
-                    j = z58Var.G();
-                    this.h = j;
-                }
-                if (this.g == 1836086884) {
-                    long j2 = ((md3) na4Var).d;
-                    this.j = j2;
-                    long j3 = this.i;
-                    nn7 nn7Var = new nn7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
-                    oa4 oa4Var2 = this.b;
-                    oa4Var2.getClass();
-                    jac m0 = oa4Var2.m0(1024, 4);
-                    tr4 tr4Var = new tr4();
-                    tr4Var.r = gm7.n("image/heic");
-                    tr4Var.l = new xl7(nn7Var);
-                    kwb.v(tr4Var, m0);
-                    this.f = (byte) 2;
-                } else {
-                    this.f = (byte) 1;
-                }
-            } else if (b == 1) {
-                ((md3) na4Var).l((int) (this.h - this.i), false);
-                this.i = 0;
-                this.f = (byte) 0;
-            } else {
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b == 4) {
-                            return -1;
-                        }
-                        bqb.b();
-                        return 0;
-                    }
-                    if (this.d == null || na4Var != this.c) {
-                        md3 md3Var = (md3) na4Var;
-                        this.c = md3Var;
-                        this.d = new xi2(md3Var, this.j);
-                    }
-                    yn7 yn7Var = this.e;
-                    yn7Var.getClass();
-                    int b2 = yn7Var.b(this.d, e31Var);
-                    if (b2 == 1) {
-                        e31Var.a += this.j;
-                    }
-                    return b2;
-                }
-                if (this.e == null) {
-                    this.e = new yn7(dnb.B, 8);
-                }
-                xi2 xi2Var = new xi2((md3) na4Var, this.j);
-                this.d = xi2Var;
-                if (this.e.c(xi2Var)) {
-                    yn7 yn7Var2 = this.e;
-                    long j4 = this.j;
-                    oa4 oa4Var3 = this.b;
-                    oa4Var3.getClass();
-                    yn7Var2.f(new xi2(j4, oa4Var3, (byte) 8));
-                    this.f = (byte) 3;
-                } else {
-                    oa4 oa4Var4 = this.b;
-                    oa4Var4.getClass();
-                    oa4Var4.A();
-                    this.b.x0(new yd0(-9223372036854775807L));
-                    this.f = (byte) 4;
-                }
-            }
+    public jl5(int i, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new rua(65496, 2, "image/jpeg");
+                this.f = (i & 1) == 0 ? new d26() : null;
+                break;
+            default:
+                this.b = new rua(-1, -1, "image/heif");
+                this.f = (i & 1) != 0 ? null : new il5();
+                break;
         }
     }
 
-    @Override // ma4
-    public final boolean c(na4 na4Var) {
-        return rxe.a((md3) na4Var, true);
-    }
-
-    @Override // ma4
-    public final void d(long j, long j2) {
-        if (j != 0) {
-            if (this.f == 3) {
-                yn7 yn7Var = this.e;
-                yn7Var.getClass();
-                yn7Var.d(j, j2);
-                return;
-            }
-            return;
-        }
-        this.f = (byte) 0;
-        this.i = 0;
-        this.j = -1L;
-        if (this.e != null) {
-            this.e = null;
-        }
-    }
-
-    @Override // ma4
-    public final List e() {
-        au5 au5Var = cu5.b;
-        return mh9.e;
-    }
-
-    @Override // ma4
-    public final void f(oa4 oa4Var) {
-        this.b = oa4Var;
-    }
-
-    @Override // ma4
-    public final void release() {
-        yn7 yn7Var = this.e;
-        if (yn7Var != null) {
-            yn7Var.getClass();
-            this.e = null;
-        }
-    }
-
-    @Override // ma4
-    public final ma4 a() {
+    @Override // la4
+    public final la4 a() {
+        byte b = this.a;
         return this;
+    }
+
+    @Override // la4
+    public final int b(ma4 ma4Var, e31 e31Var) {
+        byte b = this.a;
+        la4 la4Var = this.b;
+        la4 la4Var2 = this.f;
+        switch (b) {
+            case 0:
+                la4 la4Var3 = this.d;
+                if (la4Var3 == null) {
+                    la4 la4Var4 = (il5) la4Var2;
+                    g5f.p(la4Var3 == null);
+                    la4Var4.getClass();
+                    if (la4Var4.c(ma4Var)) {
+                        la4Var = la4Var4;
+                    }
+                    this.d = la4Var;
+                    ((kd3) ma4Var).f = 0;
+                    Pair pair = this.e;
+                    if (pair != null) {
+                        la4Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    la4 la4Var5 = this.d;
+                    na4 na4Var = this.c;
+                    na4Var.getClass();
+                    la4Var5.f(na4Var);
+                }
+                break;
+            default:
+                la4 la4Var6 = this.d;
+                if (la4Var6 == null) {
+                    la4 la4Var7 = (d26) la4Var2;
+                    g5f.p(la4Var6 == null);
+                    la4Var7.getClass();
+                    if (la4Var7.c(ma4Var)) {
+                        la4Var = la4Var7;
+                    }
+                    this.d = la4Var;
+                    ((kd3) ma4Var).f = 0;
+                    Pair pair2 = this.e;
+                    if (pair2 != null) {
+                        la4Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    la4 la4Var8 = this.d;
+                    na4 na4Var2 = this.c;
+                    na4Var2.getClass();
+                    la4Var8.f(na4Var2);
+                }
+                break;
+        }
+        return this.d.b(ma4Var, e31Var);
+    }
+
+    @Override // la4
+    public final boolean c(ma4 ma4Var) {
+        byte b = this.a;
+        la4 la4Var = this.f;
+        switch (b) {
+            case 0:
+                if (((il5) la4Var) != null && jxe.a((kd3) ma4Var, true)) {
+                    return true;
+                }
+                kd3 kd3Var = (kd3) ma4Var;
+                kd3Var.f = 0;
+                return jxe.a(kd3Var, false);
+            default:
+                d26 d26Var = (d26) la4Var;
+                if (d26Var != null && d26Var.c(ma4Var)) {
+                    return true;
+                }
+                ((kd3) ma4Var).f = 0;
+                return this.b.c(ma4Var);
+        }
+    }
+
+    @Override // la4
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                la4 la4Var = this.d;
+                if (la4Var == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    la4Var.d(j, j2);
+                    break;
+                }
+            default:
+                la4 la4Var2 = this.d;
+                if (la4Var2 == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    la4Var2.d(j, j2);
+                    break;
+                }
+        }
+    }
+
+    @Override // la4
+    public final List e() {
+        byte b = this.a;
+        zt5 zt5Var = bu5.b;
+        return dh9.e;
+    }
+
+    @Override // la4
+    public final void f(na4 na4Var) {
+        byte b = this.a;
+        rua ruaVar = this.b;
+        la4 la4Var = this.f;
+        switch (b) {
+            case 0:
+                this.c = na4Var;
+                if (((il5) la4Var) == null) {
+                    this.d = ruaVar;
+                    ruaVar.f(na4Var);
+                    break;
+                }
+                break;
+            default:
+                this.c = na4Var;
+                if (((d26) la4Var) == null) {
+                    this.d = ruaVar;
+                    ruaVar.f(na4Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // la4
+    public final void release() {
+        byte b = this.a;
+        la4 la4Var = this.f;
+        switch (b) {
+            case 0:
+                il5 il5Var = (il5) la4Var;
+                if (il5Var != null) {
+                    il5Var.release();
+                    break;
+                }
+                break;
+            default:
+                d26 d26Var = (d26) la4Var;
+                if (d26Var != null) {
+                    d26Var.release();
+                    break;
+                }
+                break;
+        }
     }
 }

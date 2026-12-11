@@ -1,33 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class f98 {
-    static {
-        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
-    }
+public final class f98 extends c4 {
+    public static final Parcelable.Creator<f98> CREATOR = new jid(4);
+    public String a;
+    public le1 b;
+    public UserAddress c;
+    public na8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public static String a(zz0 zz0Var, String str) {
-        xx2 parent = zz0Var.getParent();
-        ArrayList arrayList = ((hi0) parent).b;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            zz0 zz0Var2 = (zz0) obj;
-            if (zz0Var2.getType().equals(zz0Var.getType())) {
-                if (zz0Var2 == zz0Var) {
-                    break;
-                }
-                i++;
-            }
-        }
-        String concat = String.format("/%s[%d]", zz0Var.getType(), Integer.valueOf(i)).concat(str);
-        return parent instanceof zz0 ? a((zz0) parent, concat) : concat;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.k(parcel, 2, this.b, i);
+        i7f.k(parcel, 3, this.c, i);
+        i7f.k(parcel, 4, this.d, i);
+        i7f.l(parcel, 5, this.e);
+        i7f.b(parcel, 6, this.f);
+        i7f.l(parcel, 7, this.h);
+        i7f.b(parcel, 8, this.n);
+        i7f.s(parcel, r);
     }
 }

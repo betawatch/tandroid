@@ -1,427 +1,229 @@
 // default package
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class qq4 implements ma4 {
-    public final z58 a = new z58(4);
-    public final z58 b = new z58(9);
-    public final z58 c = new z58(11);
-    public final z58 d = new z58();
-    public final k2a e;
-    public oa4 f;
-    public byte g;
-    public boolean h;
-    public long i;
-    public int j;
-    public short k;
-    public int l;
-    public long m;
-    public boolean n;
-    public h50 o;
-    public apc p;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class qq4 extends xe9 {
+    public final /* synthetic */ xq4 c;
 
-    public qq4() {
-        k2a k2aVar = new k2a(new zq3());
-        k2aVar.b = -9223372036854775807L;
-        k2aVar.c = new long[0];
-        k2aVar.d = new long[0];
-        this.e = k2aVar;
-        this.g = (byte) 1;
+    public qq4(xq4 xq4Var) {
+        this.c = xq4Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0296  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x039b  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x039f  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x03ab A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0007 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r2v45, types: [int, short] */
-    @Override // ma4
+    @Override // xe9
+    public final boolean D(zf9 zf9Var) {
+        if (zf9Var.f != 2) {
+            return false;
+        }
+        int b = zf9Var.b();
+        xq4 xq4Var = this.c;
+        return b >= xq4Var.i2 && zf9Var.b() <= xq4Var.j2;
+    }
+
+    @Override // df9
+    public final int b() {
+        return this.c.f2;
+    }
+
+    @Override // df9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        xq4 xq4Var = this.c;
+        if (i == xq4Var.g2 || i == xq4Var.k2 || i == xq4Var.o2) {
+            return 1;
+        }
+        return (i == xq4Var.h2 || i == xq4Var.l2) ? 3 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x009f  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f4  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ff  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00f7  */
+    @Override // df9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(na4 na4Var, e31 e31Var) {
+    public final void t(zf9 zf9Var, int i) {
+        ArrayList arrayList;
+        TLRPC.Peer peer;
         long j;
-        long j2;
-        short s;
-        long j3;
-        boolean z;
-        boolean z2;
-        boolean z3;
+        TLRPC.Chat chat;
         String str;
-        byte b;
-        this.f.getClass();
-        while (true) {
-            byte b2 = this.g;
-            if (b2 == 1) {
-                z58 z58Var = this.b;
-                if (!((md3) na4Var).c(z58Var.a, 0, 9, true)) {
-                    return -1;
-                }
-                z58Var.N(0);
-                z58Var.O(4);
-                int A = z58Var.A();
-                boolean z4 = (A & 4) != 0;
-                boolean z5 = (A & 1) != 0;
-                if (z4 && this.o == null) {
-                    this.o = new h50(this.f.m0(8, 1));
-                }
-                if (z5 && this.p == null) {
-                    b = 2;
-                    this.p = new apc(this.f.m0(9, 2));
+        String str2;
+        TLRPC.Chat chat2;
+        CheckBoxBase checkBoxBase;
+        float f;
+        String M0;
+        TLRPC.Chat chat3;
+        xq4 xq4Var = this.c;
+        ArrayList arrayList2 = xq4Var.X1;
+        e eVar = xq4Var.n1;
+        int i2 = zf9Var.f;
+        View view = zf9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                uq4 uq4Var = (uq4) view;
+                if (i == xq4Var.l2) {
+                    uq4Var.b(jh6.M0(2131750616, null), false);
+                    uq4Var.a("", null);
+                    return;
                 } else {
-                    b = 2;
+                    xq4Var.p2 = uq4Var;
+                    xq4Var.Y0();
+                    return;
                 }
-                this.f.A();
-                this.j = z58Var.m() - 5;
-                this.g = b;
-            } else if (b2 == 2) {
-                ((md3) na4Var).l(this.j, false);
-                this.j = 0;
-                this.g = (byte) 3;
-            } else if (b2 == 3) {
-                z58 z58Var2 = this.c;
-                if (!((md3) na4Var).c(z58Var2.a, 0, 11, true)) {
-                    return -1;
+            }
+            if (i2 != 1) {
+                if (i2 == 0) {
+                    xq4Var.e2 = (wq4) view;
+                    xq4Var.X0(false);
+                    return;
                 }
-                z58Var2.N(0);
-                this.k = z58Var2.A();
-                this.l = z58Var2.D();
-                this.m = z58Var2.D();
-                this.m = ((z58Var2.A() << 24) | this.m) * 1000;
-                z58Var2.O(3);
-                this.g = (byte) 4;
+                return;
+            }
+            rtb rtbVar = (rtb) view;
+            rtbVar.setForeground(jwb.X0(xq4Var.getContext(), R.drawable.greydivider, jwb.b7));
+            if (i == xq4Var.o2 || i == xq4Var.g2 || arrayList2 == null || arrayList2.isEmpty()) {
+                rtbVar.setFixedSize(12);
+                rtbVar.setText("");
+                return;
+            }
+            rtbVar.setFixedSize(0);
+            if (xq4Var.S1) {
+                rtbVar.setText(jh6.M0(2131750608, null));
+                return;
             } else {
-                if (b2 != 4) {
-                    bqb.b();
-                    return 0;
+                rtbVar.setText(jh6.M0(2131750609, null));
+                return;
+            }
+        }
+        mi5 mi5Var = (mi5) view;
+        int i3 = xq4Var.i2;
+        if (i < i3 || i > xq4Var.j2) {
+            int i4 = xq4Var.m2;
+            if (i >= i4 && i <= xq4Var.n2 && (arrayList = xq4Var.a2) != null) {
+                peer = (TLRPC.Peer) arrayList.get(i - i4);
+            }
+            peer = null;
+        } else {
+            if (arrayList2 != null) {
+                peer = (TLRPC.Peer) arrayList2.get(i - i3);
+            }
+            peer = null;
+        }
+        if (peer != null) {
+            if (!(peer instanceof TLRPC.TL_peerUser)) {
+                if (peer instanceof TLRPC.TL_peerChat) {
+                    j = -peer.chat_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.chat_id));
+                } else if (peer instanceof TLRPC.TL_peerChannel) {
+                    j = -peer.channel_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.channel_id));
                 }
-                boolean z6 = this.h;
-                k2a k2aVar = this.e;
-                if (z6) {
-                    j = this.i + this.m;
-                } else if (k2aVar.b == -9223372036854775807L) {
-                    j2 = 0;
-                    s = this.k;
-                    if (s == 8 || this.o == null) {
-                        int i = 4;
-                        if (s == 9 || this.p == null) {
-                            j3 = -9223372036854775807L;
-                            if (s == 18 || this.n) {
-                                ((md3) na4Var).l(this.l, false);
-                                z = false;
-                                z2 = false;
-                            } else {
-                                z58 g = g((md3) na4Var);
-                                if (g.A() == 2 && "onMetaData".equals(k2a.j(g)) && g.a() != 0 && g.A() == 8) {
-                                    HashMap i2 = k2a.i(g);
-                                    Object obj = i2.get("duration");
-                                    if (obj instanceof Double) {
-                                        double doubleValue = ((Double) obj).doubleValue();
-                                        if (doubleValue > 0.0d) {
-                                            k2aVar.b = (long) (doubleValue * 1000000.0d);
-                                        }
-                                    }
-                                    Object obj2 = i2.get("keyframes");
-                                    if (obj2 instanceof Map) {
-                                        Map map = (Map) obj2;
-                                        Object obj3 = map.get("filepositions");
-                                        Object obj4 = map.get("times");
-                                        if ((obj3 instanceof List) && (obj4 instanceof List)) {
-                                            List list = (List) obj3;
-                                            List list2 = (List) obj4;
-                                            int size = list2.size();
-                                            k2aVar.c = new long[size];
-                                            k2aVar.d = new long[size];
-                                            for (int i3 = 0; i3 < size; i3++) {
-                                                Object obj5 = list.get(i3);
-                                                Object obj6 = list2.get(i3);
-                                                if (!(obj6 instanceof Double) || !(obj5 instanceof Double)) {
-                                                    k2aVar.c = new long[0];
-                                                    k2aVar.d = new long[0];
-                                                    break;
-                                                }
-                                                k2aVar.c[i3] = (long) (((Double) obj6).doubleValue() * 1000000.0d);
-                                                k2aVar.d[i3] = ((Double) obj5).longValue();
-                                            }
-                                        }
-                                    }
-                                }
-                                long j4 = k2aVar.b;
-                                if (j4 != -9223372036854775807L) {
-                                    this.f.x0(new yu5(j4, k2aVar.d, k2aVar.c));
-                                    this.n = true;
-                                }
-                                z2 = true;
-                                z = false;
-                            }
-                        } else {
-                            if (!this.n) {
-                                this.f.x0(new yd0(-9223372036854775807L));
-                                this.n = true;
-                            }
-                            apc apcVar = this.p;
-                            z58 g2 = g((md3) na4Var);
-                            apcVar.getClass();
-                            int A2 = g2.A();
-                            int i4 = (A2 >> 4) & 15;
-                            int i5 = A2 & 15;
-                            if (i5 != 7) {
-                                throw new fsb(op9.k(i5, "Video format not supported: "));
-                            }
-                            apcVar.g = i4;
-                            if (i4 != 5) {
-                                z58 z58Var3 = apcVar.b;
-                                jac jacVar = (jac) apcVar.a;
-                                z58 z58Var4 = apcVar.c;
-                                int A3 = g2.A();
-                                g2.f(3);
-                                byte[] bArr = g2.a;
-                                j3 = -9223372036854775807L;
-                                int i6 = g2.b;
-                                int i7 = i6 + 1;
-                                g2.b = i7;
-                                int i8 = ((bArr[i6] & 255) << 24) >> 8;
-                                g2.b = i6 + 2;
-                                int i9 = i8 | ((bArr[i7] & 255) << 8);
-                                g2.b = i6 + 3;
-                                long j5 = ((i9 | (bArr[r5] & 255)) * 1000) + j2;
-                                if (A3 == 0 && !apcVar.e) {
-                                    byte[] bArr2 = new byte[g2.a()];
-                                    z58 z58Var5 = new z58(bArr2);
-                                    g2.k(0, g2.a(), bArr2);
-                                    ud0 a = ud0.a(z58Var5);
-                                    apcVar.d = a.b;
-                                    tr4 tr4Var = new tr4();
-                                    tr4Var.r = gm7.n("video/x-flv");
-                                    tr4Var.s = gm7.n("video/avc");
-                                    tr4Var.k = a.l;
-                                    tr4Var.z = a.c;
-                                    tr4Var.A = a.d;
-                                    tr4Var.H = a.k;
-                                    tr4Var.v = a.a;
-                                    kwb.v(tr4Var, jacVar);
-                                    apcVar.e = true;
-                                } else if (A3 == 1 && apcVar.e) {
-                                    int i10 = apcVar.g == 1 ? 1 : 0;
-                                    if (apcVar.f || i10 != 0) {
-                                        byte[] bArr3 = z58Var4.a;
-                                        bArr3[0] = 0;
-                                        bArr3[1] = 0;
-                                        bArr3[2] = 0;
-                                        int i11 = 4 - apcVar.d;
-                                        int i12 = 0;
-                                        while (g2.a() > 0) {
-                                            g2.k(i11, apcVar.d, z58Var4.a);
-                                            z58Var4.N(0);
-                                            int E = z58Var4.E();
-                                            z58Var3.N(0);
-                                            jacVar.e(i, z58Var3);
-                                            jacVar.e(E, g2);
-                                            i12 = i12 + 4 + E;
-                                            i = 4;
-                                        }
-                                        ((jac) apcVar.a).a(j5, i10, i12, 0, null);
-                                        apcVar.f = true;
-                                        z3 = true;
-                                        if (z3) {
-                                            z = true;
-                                            z2 = true;
-                                        }
-                                    }
-                                }
-                                z3 = false;
-                                if (z3) {
-                                }
-                            } else {
-                                j3 = -9223372036854775807L;
-                            }
-                            z = false;
-                            z2 = true;
-                        }
-                    } else {
-                        if (!this.n) {
-                            this.f.x0(new yd0(-9223372036854775807L));
-                            this.n = true;
-                        }
-                        h50 h50Var = this.o;
-                        z58 g3 = g((md3) na4Var);
-                        jac jacVar2 = (jac) h50Var.a;
-                        if (h50Var.b) {
-                            g3.O(1);
-                        } else {
-                            int A4 = g3.A();
-                            int i13 = (A4 >> 4) & 15;
-                            h50Var.d = i13;
-                            if (i13 == 2) {
-                                int i14 = h50.e[(A4 >> 2) & 3];
-                                tr4 tr4Var2 = new tr4();
-                                tr4Var2.r = gm7.n("video/x-flv");
-                                tr4Var2.s = gm7.n("audio/mpeg");
-                                tr4Var2.M = 1;
-                                tr4Var2.O = i14;
-                                kwb.v(tr4Var2, jacVar2);
-                                h50Var.c = true;
-                            } else {
-                                if (i13 == 7) {
-                                    str = "audio/g711-alaw";
-                                } else if (i13 == 8) {
-                                    str = "audio/g711-mlaw";
-                                } else if (i13 != 10) {
-                                    throw new fsb("Audio format not supported: " + h50Var.d);
-                                }
-                                tr4 tr4Var3 = new tr4();
-                                tr4Var3.r = gm7.n("video/x-flv");
-                                tr4Var3.s = gm7.n(str);
-                                tr4Var3.M = 1;
-                                tr4Var3.O = 8000;
-                                kwb.v(tr4Var3, jacVar2);
-                                h50Var.c = true;
-                            }
-                            h50Var.b = true;
-                        }
-                        jac jacVar3 = (jac) h50Var.a;
-                        if (h50Var.d == 2) {
-                            int a2 = g3.a();
-                            jacVar3.e(a2, g3);
-                            ((jac) h50Var.a).a(j2, 1, a2, 0, null);
-                        } else {
-                            int A5 = g3.A();
-                            if (A5 == 0 && !h50Var.c) {
-                                int a3 = g3.a();
-                                byte[] bArr4 = new byte[a3];
-                                g3.k(0, a3, bArr4);
-                                h1 j6 = ip2.j(new kf1(a3, bArr4), false);
-                                tr4 tr4Var4 = new tr4();
-                                tr4Var4.r = gm7.n("video/x-flv");
-                                tr4Var4.s = gm7.n("audio/mp4a-latm");
-                                tr4Var4.k = j6.c;
-                                tr4Var4.M = j6.b;
-                                tr4Var4.O = j6.a;
-                                tr4Var4.v = Collections.singletonList(bArr4);
-                                kwb.v(tr4Var4, jacVar3);
-                                h50Var.c = true;
-                            } else if (h50Var.d != 10 || A5 == 1) {
-                                int a4 = g3.a();
-                                jacVar3.e(a4, g3);
-                                ((jac) h50Var.a).a(j2, 1, a4, 0, null);
-                            }
-                            z = false;
-                            z2 = true;
-                            j3 = -9223372036854775807L;
-                        }
-                        z = true;
-                        z2 = true;
-                        j3 = -9223372036854775807L;
-                    }
-                    if (!this.h && z) {
-                        this.h = true;
-                        this.i = k2aVar.b != j3 ? -this.m : 0L;
-                    }
-                    this.j = 4;
-                    this.g = (byte) 2;
-                    if (!z2) {
-                        return 0;
-                    }
+                str = null;
+                chat = chat3;
+                str2 = str;
+                chat2 = chat;
+                if (chat2 instanceof TLRPC.Chat) {
+                }
+                mi5Var.setTag(Long.valueOf(j));
+                checkBoxBase = mi5Var.getCheckBox().getCheckBoxBase();
+                if (xq4Var.Y1.contains(Long.valueOf(j))) {
+                }
+                if (checkBoxBase.h != f) {
+                }
+                mi5Var.c(xq4Var.Z1.contains(Long.valueOf(j)), false);
+                mi5Var.d(chat2, str, str2);
+            }
+            j = peer.user_id;
+            TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(peer.user_id));
+            str = rjc.r(X1);
+            if (X1 == null || !X1.bot) {
+                str2 = jh6.M0(2131750698, null);
+                chat2 = X1;
+            } else {
+                str2 = jh6.M0(2131750730, null);
+                chat2 = X1;
+            }
+            if (chat2 instanceof TLRPC.Chat) {
+                TLRPC.Chat chat4 = chat2;
+                String str3 = chat4.title;
+                if (chat4.participants_count != 0) {
+                    boolean V = ve2.V(chat4);
+                    int i5 = chat4.participants_count;
+                    M0 = V ? jh6.H(',', "Subscribers", i5) : jh6.H(',', "Members", i5);
                 } else {
-                    j = this.m;
+                    M0 = ve2.V(chat4) ? jh6.M0(2131752282, null) : jh6.M0(2131748365, null);
                 }
-                j2 = j;
-                s = this.k;
-                if (s == 8) {
-                }
-                int i15 = 4;
-                if (s == 9) {
-                }
-                j3 = -9223372036854775807L;
-                if (s == 18) {
-                }
-                ((md3) na4Var).l(this.l, false);
-                z = false;
-                z2 = false;
-                if (!this.h) {
-                    this.h = true;
-                    this.i = k2aVar.b != j3 ? -this.m : 0L;
-                }
-                this.j = 4;
-                this.g = (byte) 2;
-                if (!z2) {
-                }
+                str2 = M0;
+                str = str3;
             }
-        }
-    }
-
-    @Override // ma4
-    public final boolean c(na4 na4Var) {
-        z58 z58Var = this.a;
-        md3 md3Var = (md3) na4Var;
-        md3Var.d(z58Var.a, 0, 3, false);
-        z58Var.N(0);
-        if (z58Var.D() == 4607062) {
-            md3Var.d(z58Var.a, 0, 2, false);
-            z58Var.N(0);
-            if ((z58Var.H() & dv7.Y3) == 0) {
-                md3Var.d(z58Var.a, 0, 4, false);
-                z58Var.N(0);
-                int m = z58Var.m();
-                md3Var.f = 0;
-                md3Var.a(m, false);
-                md3Var.d(z58Var.a, 0, 4, false);
-                z58Var.N(0);
-                if (z58Var.m() == 0) {
-                    return true;
-                }
+            mi5Var.setTag(Long.valueOf(j));
+            checkBoxBase = mi5Var.getCheckBox().getCheckBoxBase();
+            f = xq4Var.Y1.contains(Long.valueOf(j)) ? 0.5f : 1.0f;
+            if (checkBoxBase.h != f) {
+                checkBoxBase.h = f;
+                checkBoxBase.b();
             }
+            mi5Var.c(xq4Var.Z1.contains(Long.valueOf(j)), false);
+            mi5Var.d(chat2, str, str2);
         }
-        return false;
+        j = 0;
+        chat = null;
+        str = null;
+        str2 = str;
+        chat2 = chat;
+        if (chat2 instanceof TLRPC.Chat) {
+        }
+        mi5Var.setTag(Long.valueOf(j));
+        checkBoxBase = mi5Var.getCheckBox().getCheckBoxBase();
+        if (xq4Var.Y1.contains(Long.valueOf(j))) {
+        }
+        if (checkBoxBase.h != f) {
+        }
+        mi5Var.c(xq4Var.Z1.contains(Long.valueOf(j)), false);
+        mi5Var.d(chat2, str, str2);
     }
 
-    @Override // ma4
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.g = (byte) 1;
-            this.h = false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v3, types: [android.view.View, uq4] */
+    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, mi5] */
+    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View, rtb] */
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        wq4 wq4Var;
+        wq4 wq4Var2;
+        xq4 xq4Var = this.c;
+        if (i == 0) {
+            wq4Var = new wq4(xq4Var, xq4Var.getContext(), (xq4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) || xq4Var.R1 != null, xq4Var.W1, xq4Var.U1, xq4Var.V1);
+            xq4Var.e2 = wq4Var;
         } else {
-            this.g = (byte) 3;
+            wq4Var = null;
+            if (i == 1) {
+                ?? rtbVar = new rtb(xq4Var.getContext());
+                hxb.h(jwb.a7, null, rtbVar);
+                wq4Var2 = rtbVar;
+            } else if (i == 2) {
+                ?? mi5Var = new mi5(xq4Var.getContext(), 1, 0, false);
+                hxb.h(jwb.d6, null, mi5Var);
+                wq4Var2 = mi5Var;
+            } else if (i == 3) {
+                ?? uq4Var = new uq4(xq4Var.getContext());
+                hxb.h(jwb.d6, null, uq4Var);
+                wq4Var2 = uq4Var;
+            }
+            wq4Var = wq4Var2;
         }
-        this.j = 0;
-    }
-
-    @Override // ma4
-    public final List e() {
-        au5 au5Var = cu5.b;
-        return mh9.e;
-    }
-
-    @Override // ma4
-    public final void f(oa4 oa4Var) {
-        this.f = oa4Var;
-    }
-
-    public final z58 g(md3 md3Var) {
-        int i = this.l;
-        z58 z58Var = this.d;
-        byte[] bArr = z58Var.a;
-        if (i > bArr.length) {
-            z58Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
-        } else {
-            z58Var.N(0);
-        }
-        z58Var.M(this.l);
-        md3Var.c(z58Var.a, 0, this.l, false);
-        return z58Var;
-    }
-
-    @Override // ma4
-    public final ma4 a() {
-        return this;
-    }
-
-    @Override // ma4
-    public final void release() {
+        return new ie9(wq4Var);
     }
 }

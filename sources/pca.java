@@ -1,43 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yca b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ pca(yca ycaVar, byte b) {
-        this.a = b;
-        this.b = ycaVar;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class pca extends FrameLayout {
+    public final /* synthetic */ float a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pca(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yca ycaVar = this.b;
-        switch (b) {
-            case 0:
-                ycaVar.V0(false);
-                break;
-            case 1:
-                ycaVar.V0(true);
-                break;
-            case 2:
-                h3b h3bVar = new h3b(ycaVar.getContext(), ycaVar.P1, ycaVar.Q1, ycaVar.H0, null);
-                long j = ycaVar.T1.id;
-                String str = ycaVar.W1;
-                h3bVar.i3 = true;
-                s5b.v(h3bVar.a, false).H(j, new jp9(h3bVar, str, (byte) 10));
-                break;
-            case 3:
-                p00.W0(ycaVar.H0, ycaVar.getContext(), ycaVar.T1);
-                break;
-            case 4:
-                new o7b(ycaVar.getContext(), ycaVar.H0).show();
-                break;
-            default:
-                ycaVar.dismiss();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

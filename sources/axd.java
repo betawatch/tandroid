@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface axd {
-    public static final /* synthetic */ int D = 0;
+public final class axd extends Throwable {
+    public final /* synthetic */ byte a;
 
-    static {
-        nwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", yxe.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", yxe.d, "com.android.vending.billing.ALTERNATIVE_BILLING", yxe.e}, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ axd(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

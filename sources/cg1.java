@@ -1,245 +1,139 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class cg1 extends FrameLayout implements fwb {
-    public final gn E;
-    public float F;
-    public ValueAnimator G;
-    public boolean H;
-    public boolean I;
-    public final gn J;
-    public boolean a;
-    public final iwb b;
-    public final qua c;
-    public final ImageView d;
-    public final bk2 e;
-    public final io f;
-    public final Drawable[] h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public TLRPC.TL_username w;
-    public boolean x;
-    public long y;
+public final class cg1 extends hc6 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
-    public cg1(Context context, iwb iwbVar) {
-        super(context);
-        this.a = false;
-        this.E = new gn(300L, this, t63.f);
-        this.J = new gn(400L, this, t63.h);
-        this.b = iwbVar;
-        lxb.h(nwb.d6, iwbVar, this);
-        qua quaVar = new qua(getContext());
-        this.c = quaVar;
-        quaVar.setTextSize(16);
-        lxb.W(quaVar, nwb.G6, iwbVar);
-        quaVar.setEllipsizeByGradient(true);
-        addView(quaVar, k1f.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
-        ImageView imageView = new ImageView(getContext());
-        this.d = imageView;
-        bk2 bk2Var = new bk2(bm.M(7.0f), bm.M(1.35f), nwb.w0(nwb.n6, iwbVar));
-        this.e = bk2Var;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageDrawable(bk2Var);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(0);
-        bk2Var.setBounds(0, 0, bm.M(14.0f), bm.M(14.0f));
-        addView(imageView, k1f.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
-        io ioVar = new io(getContext(), false, true, true);
-        this.f = ioVar;
-        ioVar.setTextColor(nwb.w0(nwb.z6, iwbVar));
-        ioVar.b(0.4f, 120L, t63.g);
-        ioVar.setTextSize(bm.M(13.0f));
-        addView(ioVar, k1f.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
-        Drawable[] drawableArr = {context.getDrawable(R.drawable.msg_link_1).mutate(), context.getDrawable(R.drawable.msg_link_2).mutate()};
-        this.h = drawableArr;
-        Drawable drawable = drawableArr[0];
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
-        gg1.I.setColor(nwb.w0(nwb.Di, iwbVar));
-        gg1.J.setColor(nwb.w0(nwb.V8, iwbVar));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cg1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    public final void a(TLRPC.TL_username tL_username, boolean z, boolean z2, long j) {
-        this.w = tL_username;
-        this.x = z;
-        this.y = j;
-        invalidate();
-        if (this.w == null) {
-            this.H = false;
-            this.I = false;
-            return;
-        }
-        this.H = tL_username.active;
-        byte b = 1;
-        this.I = j == 0 && tL_username.editable;
-        b(tL_username.username);
-        boolean z3 = this.a;
-        boolean z4 = this.I;
-        io ioVar = this.f;
-        if (z3) {
-            ioVar.c(kh6.M0(z4 ? 2131743234 : this.H ? 2131743235 : 2131743233, null), z2, !this.H);
-        } else {
-            ioVar.c(kh6.M0(z4 ? 2131743238 : this.H ? 2131743239 : 2131743237, null), z2, !this.H);
-        }
-        boolean z5 = this.H || this.I;
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (z2) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z5 ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new bg1(this, b));
-            this.G.setDuration(120L);
-            this.G.setInterpolator(t63.g);
-            this.G.start();
-            return;
-        }
-        this.F = z5 ? 1.0f : 0.0f;
-        int i = nwb.z6;
-        iwb iwbVar = this.b;
-        int f = vo2.f(this.F, nwb.w0(i, iwbVar), nwb.w0(nwb.n6, iwbVar));
-        this.e.b(f);
-        ioVar.setTextColor(f);
-    }
-
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.Di));
-        hashSet.add(Integer.valueOf(nwb.V8));
-        hashSet.add(Integer.valueOf(nwb.z6));
-        hashSet.add(Integer.valueOf(nwb.n6));
-    }
-
-    public final void b(String str) {
-        if (this.I) {
-            str = getUsernameEditable();
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        qua quaVar = this.c;
-        if (!isEmpty) {
-            quaVar.l("@" + str, false);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(kh6.M0(2131743236, null));
-            spannableString.setSpan(new rr4(nwb.H6, this.b), 0, spannableString.length(), 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            quaVar.l(spannableStringBuilder, false);
+    @Override // hc6
+    public final int a() {
+        switch (this.M) {
+            case 4:
+                return ((UndoView) this.N).a;
+            default:
+                return super.a();
         }
     }
 
-    public String getUsernameEditable() {
-        return null;
+    @Override // hc6
+    public final int c() {
+        switch (this.M) {
+            case 3:
+                Integer num = ((rtb) this.N).d;
+                if (num == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.c();
     }
 
-    @Override // android.view.View
+    @Override // hc6, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        super.onDraw(canvas);
-        float e = this.J.e(false, this.H ? 1.0f : 0.0f);
-        Drawable[] drawableArr = this.h;
-        if (e < 1.0f) {
-            f2 = 0.0f;
-            canvas.drawCircle(bm.M(35.0f), bm.M(29.0f), bm.M(16.0f), gg1.J);
-            drawableArr[1].setAlpha((int) ((1.0f - e) * 255.0f));
-            f = 255.0f;
-            drawableArr[1].setBounds(nq1.A(2, bm.M(35.0f), drawableArr[1]), nq1.z(2, bm.M(29.0f), drawableArr[1]), nq1.x(2, bm.M(35.0f), drawableArr[1]), nq1.k(2, bm.M(29.0f), drawableArr[1]));
-            drawableArr[1].draw(canvas);
-        } else {
-            f = 255.0f;
-            f2 = 0.0f;
-        }
-        if (e > f2) {
-            Paint paint = gg1.I;
-            int i = (int) (e * f);
-            paint.setAlpha(i);
-            canvas.drawCircle(bm.M(35.0f), bm.M(29.0f), bm.M(16.0f) * e, paint);
-            drawableArr[0].setAlpha(i);
-            drawableArr[0].setBounds(nq1.A(2, bm.M(35.0f), drawableArr[0]), nq1.z(2, bm.M(29.0f), drawableArr[0]), nq1.x(2, bm.M(35.0f), drawableArr[0]), nq1.k(2, bm.M(29.0f), drawableArr[0]));
-            drawableArr[0].draw(canvas);
-        }
-        float e2 = this.E.e(false, this.x ? 1.0f : f2);
-        if (e2 > f2) {
-            int alpha = nwb.j0.getAlpha();
-            nwb.j0.setAlpha((int) (alpha * e2));
-            canvas.drawRect(bm.M(70.0f), getHeight() - 1, getWidth(), getHeight(), nwb.j0);
-            nwb.j0.setAlpha(alpha);
-        }
-        Paint paint2 = gg1.K;
-        paint2.setColor(nwb.x0(null, nwb.Ji, false));
-        paint2.setAlpha((int) (paint2.getAlpha() * e));
-        RectF rectF = bm.P;
-        rectF.set(getWidth() - bm.M(37.0f), bm.M(25.0f), getWidth() - bm.M(21.0f), bm.M(27.0f));
-        canvas.drawRoundRect(rectF, bm.M(0.3f), bm.M(0.3f), paint2);
-        rectF.set(getWidth() - bm.M(37.0f), bm.M(31.0f), getWidth() - bm.M(21.0f), bm.M(33.0f));
-        canvas.drawRoundRect(rectF, bm.M(0.3f), bm.M(0.3f), paint2);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setLoading(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            byte b = 0;
-            this.d.setVisibility(0);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new bg1(this, b));
-            this.s.addListener(new a8((byte) 12, this, z));
-            this.s.setInterpolator(t63.g);
-            this.s.setDuration(200L);
-            this.s.start();
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((ri2) obj).f();
+                break;
+            case 3:
+                rtb rtbVar = (rtb) obj;
+                rtbVar.b();
+                super.onDraw(canvas);
+                rtbVar.a();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    @Override // fwb
-    public final void updateColors() {
-        bk2 bk2Var;
-        io ioVar;
-        iwb iwbVar = this.b;
-        try {
-            gg1.I.setColor(nwb.w0(nwb.Di, iwbVar));
-            gg1.J.setColor(nwb.w0(nwb.V8, iwbVar));
-            ValueAnimator valueAnimator = this.G;
-            if ((valueAnimator == null || !valueAnimator.isRunning()) && (bk2Var = this.e) != null && (ioVar = this.f) != null) {
-                int f = vo2.f(this.F, nwb.w0(nwb.z6, iwbVar), nwb.w0(nwb.n6, iwbVar));
-                bk2Var.b(f);
-                ioVar.setTextColor(f);
-            }
-            invalidate();
-        } catch (Exception e) {
-            mf4.g(e, true);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, cg1, hc6, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // hc6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.M;
+        Object obj = this.N;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = am.V2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new pr4(jwb.p7, ((dg1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    dgc[] dgcVarArr = (dgc[]) charSequence.getSpans(0, charSequence.length(), dgc.class);
+                    while (i < dgcVarArr.length) {
+                        charSequence.setSpan(new j41(this, (byte) 1), charSequence.getSpanStart(dgcVarArr[i]), charSequence.getSpanEnd(dgcVarArr[i]), 33);
+                        charSequence.removeSpan(dgcVarArr[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 1:
+                pj1 pj1Var = (pj1) obj;
+                if (charSequence != 0) {
+                    charSequence = am.V2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new pr4(jwb.p7, pj1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    dgc[] dgcVarArr2 = (dgc[]) charSequence.getSpans(0, charSequence.length(), dgc.class);
+                    EditTextBoldCursor editTextBoldCursor = pj1Var.x;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : pj1Var.x.getText().toString();
+                    while (i < dgcVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(dgcVarArr2[i]), charSequence.getSpanEnd(dgcVarArr2[i]), 33);
+                        charSequence.removeSpan(dgcVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 2:
+                super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cg1(rtb rtbVar, Context context, ec6 ec6Var, ewb ewbVar) {
+        super(context, ec6Var, ewbVar);
+        this.M = (byte) 3;
+        this.N = rtbVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cg1(UndoView undoView, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.M = (byte) 4;
+        this.N = undoView;
     }
 }

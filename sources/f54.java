@@ -1,33 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class f54 extends FrameLayout {
-    public int a;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class f54 extends cu5 {
+    public static final f54 h = new f54(ih9.h, 0);
 
-    public f54(Context context) {
-        this(context, 8);
+    @Override // cu5, r3
+    public final Map a() {
+        return this.e;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    public f54(Context context, int i) {
-        super(context);
-        this.a = i;
+    @Override // cu5
+    /* renamed from: m */
+    public final fu5 a() {
+        return this.e;
     }
 }

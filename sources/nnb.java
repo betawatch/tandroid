@@ -1,402 +1,314 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public class nnb extends FrameLayout implements zu7, fwb {
-    public boolean E;
-    public boolean F;
-    public PorterDuffColorFilter G;
-    public int H;
-    public n7b I;
-    public byte J;
-    public String K;
-    public int L;
-    public String[] M;
-    public Runnable N;
-    public long O;
-    private Path P;
-    private Path Q;
-    public Paint R;
-    public gn S;
-    public gn T;
-    public gn U;
-    public gn V;
-    public ay3 W;
-    public final int a;
-    public float a0;
-    public final iwb b;
-    public Integer b0;
-    public lnb c;
-    public Integer c0;
-    public rcb d;
-    public float d0;
-    public knb e;
-    public gn e0;
-    public a40 f;
-    public gn f0;
-    public gn g0;
+public final class nnb {
+    public final ewb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
     public int h;
-    public int n;
-    public jnb r;
-    public boolean s;
-    public boolean w;
-    public ArrayList x;
-    public boolean y;
 
-    public nnb(Context context, int i, ys1 ys1Var, iwb iwbVar) {
-        super(context);
-        this.h = 0;
-        this.n = bm.M(10.0f);
-        this.O = 0L;
-        this.a = i;
-        this.c = ys1Var;
-        this.b = iwbVar;
-        postDelayed(new ox0(i, (byte) 15), 260L);
+    public nnb(ewb ewbVar) {
+        this.a = ewbVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public wy2 getPreviewDelegate() {
-        jnb jnbVar = this.r;
-        if (jnbVar != null) {
-            return jnbVar;
-        }
-        jnb jnbVar2 = new jnb(this);
-        this.r = jnbVar2;
-        return jnbVar2;
-    }
-
-    public final void b() {
-        if (this.e == null) {
-            this.P = new Path();
-            this.Q = new Path();
-            rcb rcbVar = new rcb((byte) 3, getContext(), this);
-            this.d = rcbVar;
-            t63 t63Var = t63.h;
-            this.S = new gn(rcbVar, 120L, 350L, t63Var);
-            this.T = new gn(this.d, 150L, 600L, t63Var);
-            new OvershootInterpolator(0.4f);
-            this.U = new gn(300L, this.d, t63Var);
-            this.V = new gn(300L, this.d, t63Var);
-            this.e0 = new gn(200L, this.d, t63Var);
-            this.f0 = new gn(350L, this.d, t63Var);
-            this.g0 = new gn(350L, this.d, t63Var);
-            knb knbVar = new knb(this, getContext());
-            this.e = knbVar;
-            a40 a40Var = new a40(this, this, (byte) 16);
-            this.f = a40Var;
-            knbVar.setAdapter(a40Var);
-            getContext();
-            ra6 ra6Var = new ra6();
-            ra6Var.i1(0);
-            this.e.setLayoutManager(ra6Var);
-            je3 je3Var = new je3();
-            je3Var.n(45L);
-            je3Var.o = t63Var;
-            this.e.setItemAnimator(je3Var);
-            lxb.J(this.e, nwb.i6, this.b);
-            knb knbVar2 = this.e;
-            lb9 lb9Var = new lb9(this, (byte) 19);
-            knbVar2.setOnItemClickListener(lb9Var);
-            this.e.setOnTouchListener(new h8(this, lb9Var, (byte) 8));
-            this.d.addView(this.e, k1f.c(52.0f, -1));
-            addView(this.d, k1f.a(-1.0f, 66.66f, 80));
-            lnb lnbVar = this.c;
-            if (lnbVar != null) {
-                lnbVar.d(new sl6(this, (byte) 18));
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(jh6.M0(2131743917, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
             }
         }
+        sb.append(jh6.M0(i, null));
     }
 
-    public final void c(Canvas canvas) {
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x01a6, code lost:
+    
+        r3 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01ad, code lost:
+    
+        if (r8.document != null) goto L96;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x01af, code lost:
+    
+        r8 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x01b4, code lost:
+    
+        if (r3 == r8) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x01b2, code lost:
+    
+        r8 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x01a9, code lost:
+    
+        r3 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x0193, code lost:
+    
+        r2 = r2 | 8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:145:0x0191, code lost:
+    
+        if (r11 != (r8.photo == null ? r18 : r17)) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x01c3, code lost:
+    
+        if (r3 == (r8 != null ? r18 : r17)) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0125, code lost:
+    
+        if (r14.b == r3.b) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0180, code lost:
+    
+        if (r11.id != r12.id) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
+    
+        r3 = r3.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0197, code lost:
+    
+        if (r3 == null) goto L92;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0199, code lost:
+    
+        r11 = r8.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x019b, code lost:
+    
+        if (r11 == null) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01a3, code lost:
+    
+        if (r3.id == r11.id) goto L107;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0166  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(ca7 ca7Var) {
         float f;
-        ArrayList arrayList;
-        lnb lnbVar = this.c;
-        if (lnbVar != null && lnbVar.getEditField() != null) {
-            ay3 ay3Var = this.W;
-            if (ay3Var != null && ay3Var.h) {
-                float x = this.c.getEditField().getX() + this.c.getEditField().getPaddingLeft();
-                ay3 ay3Var2 = this.W;
-                this.d0 = x + ay3Var2.n;
-                this.a0 = ay3Var2.r;
-            } else if (this.b0 != null && this.c0 != null) {
-                this.d0 = this.c.getEditField().getX() + this.c.getEditField().getPaddingLeft() + bm.M(12.0f);
-            }
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.SuggestedPost suggestedPost;
+        TLRPC.SuggestedPost suggestedPost2;
+        int i5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.MessageMedia messageMedia2;
+        int i6;
+        int i7;
+        TLRPC.Message message;
+        TLRPC.SuggestedPost suggestedPost3 = (ca7Var == null || (message = ca7Var.k) == null) ? null : message.suggested_post;
+        if (suggestedPost3 == null) {
+            return;
         }
-        boolean z = (!this.s || this.w || (arrayList = this.x) == null || arrayList.isEmpty() || this.y) ? false : true;
-        float e = this.S.e(false, z ? 1.0f : 0.0f);
-        float e2 = this.T.e(false, z ? 1.0f : 0.0f);
-        float e3 = this.e0.e(false, this.d0);
-        if (e <= 0.0f && e2 <= 0.0f && !z) {
-            this.d.setVisibility(8);
+        hk hkVar = pc7.b(suggestedPost3).a;
+        ewb ewbVar = this.a;
+        Paint e = ewbVar != null ? ewbVar.e("paintChatActionText3") : null;
+        if (e == null) {
+            e = jwb.U0("paintChatActionText3");
         }
-        this.P.rewind();
-        float left = this.e.getLeft();
-        int left2 = this.e.getLeft();
-        ArrayList arrayList2 = this.x;
-        float y = op9.y(44.0f, arrayList2 == null ? 0 : arrayList2.size(), left2);
-        gn gnVar = this.g0;
-        float f2 = gnVar.c;
-        boolean z2 = f2 <= 0.0f;
-        float f3 = y - left;
-        if (f3 > 0.0f) {
-            f2 = gnVar.e(z2, f3);
+        TextPaint textPaint = (TextPaint) e;
+        this.g = am.M(14.0f) << 1;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        if (hkVar != null && !hkVar.l()) {
+            arrayList.add(new mnb(new ysb(jh6.M0(2131743920, null), textPaint), new ysb(jh6.g(hkVar.g()), textPaint)));
         }
-        float e4 = this.f0.e(z2, (left + y) / 2.0f);
-        lnb lnbVar2 = this.c;
-        if (lnbVar2 != null && lnbVar2.getEditField() != null) {
-            int i = this.h;
-            if (i == 0) {
-                this.d.setTranslationY(((((-this.c.getEditField().getHeight()) - this.c.getEditField().getScrollY()) + this.a0) + bm.M(5.0f)) - this.c.getEditFieldBottomOffset());
-            } else if (i == 1) {
-                this.d.setTranslationY((((((-getMeasuredHeight()) - this.c.getEditField().getScrollY()) + this.a0) + bm.M(20.0f)) + this.d.getHeight()) - this.c.getEditFieldBottomOffset());
-            }
+        if (suggestedPost3.schedule_date > 0) {
+            arrayList.add(new mnb(new ysb(jh6.M0(2131743919, null), textPaint), new ysb(jh6.g(jh6.x(suggestedPost3.schedule_date, true)), textPaint)));
         }
-        float f4 = f2 / 4.0f;
-        float f5 = f2 / 2.0f;
-        int max = (int) Math.max((this.d0 - Math.max(f4, Math.min(f5, bm.M(66.0f)))) - this.e.getLeft(), 0.0f);
-        if (this.e.getPaddingLeft() != max) {
-            int paddingLeft = this.e.getPaddingLeft() - max;
-            this.e.setPadding(max, 0, 0, 0);
-            this.e.scrollBy(paddingLeft, 0);
+        int size = arrayList.size();
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        int i8 = 0;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            mnb mnbVar = (mnb) obj;
+            f2 = Math.max(f2, mnbVar.a.j());
+            f3 = Math.max(f3, mnbVar.b.j());
+            int h = ((int) mnbVar.a.h()) + this.g;
+            this.g = h;
+            this.g = am.M(7.0f) + h;
         }
-        this.e.setTranslationX(((int) Math.max((e3 - Math.max(f4, Math.min(f5, bm.M(66.0f)))) - this.e.getLeft(), 0.0f)) - max);
-        float translationX = this.e.getTranslationX() + (e4 - f5) + this.e.getPaddingLeft();
-        float translationY = this.e.getTranslationY() + this.e.getTop() + this.e.getPaddingTop() + (this.h == 0 ? 0 : bm.M(6.66f));
-        float min = Math.min(this.e.getTranslationX() + e4 + f5 + this.e.getPaddingLeft(), getWidth() - this.d.getPaddingRight());
-        float translationY2 = (this.e.getTranslationY() + this.e.getBottom()) - (this.h == 0 ? bm.M(6.66f) : 0);
-        float min2 = Math.min(bm.M(9.0f), f5) * 2.0f;
-        int i2 = this.h;
-        if (i2 == 0) {
-            RectF rectF = bm.P;
-            f = 6.66f;
-            float f6 = translationY2 - min2;
-            float f7 = translationX + min2;
-            rectF.set(translationX, f6, f7, translationY2);
-            this.P.arcTo(rectF, 90.0f, 90.0f);
-            float f8 = translationY + min2;
-            rectF.set(translationX, translationY, f7, f8);
-            this.P.arcTo(rectF, -180.0f, 90.0f);
-            float f9 = min - min2;
-            rectF.set(f9, translationY, min, f8);
-            this.P.arcTo(rectF, -90.0f, 90.0f);
-            rectF.set(f9, f6, min, translationY2);
-            this.P.arcTo(rectF, 0.0f, 90.0f);
-            this.P.lineTo(bm.M(8.66f) + e3, translationY2);
-            this.P.lineTo(e3, bm.M(6.66f) + translationY2);
-            this.P.lineTo(e3 - bm.M(8.66f), translationY2);
+        int M = (int) (f3 + f2 + am.M(11.0f));
+        int max = Math.max(M, am.M(160.0f));
+        String k = fi3.k(djc.t0, ca7Var.a1());
+        ca7 ca7Var2 = ca7Var.C;
+        TLRPC.Message message2 = ca7Var2 != null ? ca7Var2.k : null;
+        TLRPC.Message message3 = ca7Var.k;
+        if (message2 == null || (suggestedPost = message2.suggested_post) == null || message3 == null || (suggestedPost2 = message3.suggested_post) == null) {
+            f = 11.0f;
+            i = 1;
+            i2 = 0;
+            i3 = 0;
         } else {
-            f = 6.66f;
-            if (i2 == 1) {
-                RectF rectF2 = bm.P;
-                float f10 = min - min2;
-                float f11 = translationY + min2;
-                rectF2.set(f10, translationY, min, f11);
-                this.P.arcTo(rectF2, -90.0f, 90.0f);
-                float f12 = translationY2 - min2;
-                rectF2.set(f10, f12, min, translationY2);
-                this.P.arcTo(rectF2, 0.0f, 90.0f);
-                float f13 = min2 + translationX;
-                rectF2.set(translationX, f12, f13, translationY2);
-                this.P.arcTo(rectF2, 90.0f, 90.0f);
-                rectF2.set(translationX, translationY, f13, f11);
-                this.P.arcTo(rectF2, -180.0f, 90.0f);
-                this.P.lineTo(e3 - bm.M(8.66f), translationY);
-                this.P.lineTo(e3, translationY - bm.M(6.66f));
-                this.P.lineTo(bm.M(8.66f) + e3, translationY);
+            TL_stars.StarsAmount starsAmount = suggestedPost.price;
+            f = 11.0f;
+            TL_stars.StarsAmount starsAmount2 = suggestedPost2.price;
+            hk m = hk.m(starsAmount);
+            hk m2 = hk.m(starsAmount2);
+            if (m == m2) {
+                i = 1;
+                i2 = 0;
+            } else {
+                if (m == null || m2 == null) {
+                    i = 1;
+                    i2 = 0;
+                } else {
+                    i2 = 0;
+                    i = 1;
+                    if (m.a == m2.a) {
+                    }
+                }
+                i5 = i2;
+                i3 = i5 ^ 1;
+                if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+                    i3 |= 2;
+                }
+                if (!TextUtils.equals(ca7Var.v, ca7Var.C.v)) {
+                    i3 |= 4;
+                }
+                if (!TextUtils.equals(ca7Var.z, ca7Var.C.z)) {
+                    i3 |= 4;
+                }
+                messageMedia = message2.media;
+                messageMedia2 = message3.media;
+                if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia = null;
+                }
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia2 = null;
+                }
+                if (messageMedia != null) {
+                    i6 = i;
+                } else if (messageMedia2 != null) {
+                    if (messageMedia.getClass() == messageMedia2.getClass()) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null) {
+                            TLRPC.Photo photo2 = messageMedia2.photo;
+                            if (photo2 == null) {
+                                i7 = i2;
+                            }
+                        } else {
+                            i7 = i;
+                        }
+                    }
+                    i3 |= 8;
+                } else {
+                    i6 = i2;
+                }
+            }
+            i5 = i;
+            i3 = i5 ^ 1;
+            if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+            }
+            if (!TextUtils.equals(ca7Var.v, ca7Var.C.v)) {
+            }
+            if (!TextUtils.equals(ca7Var.z, ca7Var.C.z)) {
+            }
+            messageMedia = message2.media;
+            messageMedia2 = message3.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia != null) {
             }
         }
-        this.P.close();
-        if (this.R == null) {
-            Paint paint = new Paint(1);
-            this.R = paint;
-            paint.setPathEffect(new CornerPathEffect(bm.M(2.0f)));
-            this.R.setShadowLayer(bm.M(4.33f), 0.0f, bm.M(0.33333334f), 855638016);
-            this.R.setColor(nwb.w0(nwb.tf, this.b));
-        }
-        if (e < 1.0f) {
-            this.Q.rewind();
-            float M = this.h == 0 ? bm.M(f) + translationY2 : translationY - bm.M(f);
-            double d = e3 - translationX;
-            double d2 = M - translationY;
-            double d3 = e3 - min;
-            double max2 = Math.max(Math.pow(d2, 2.0d) + Math.pow(d, 2.0d), Math.pow(d2, 2.0d) + Math.pow(d3, 2.0d));
-            double d4 = M - translationY2;
-            this.Q.addCircle(e3, M, ((float) Math.sqrt(Math.max(max2, Math.max(Math.pow(d4, 2.0d) + Math.pow(d, 2.0d), Math.pow(d4, 2.0d) + Math.pow(d3, 2.0d))))) * e, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.Q);
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (255.0f * e), 31);
-        }
-        canvas.drawPath(this.P, this.R);
-        canvas.save();
-        canvas.clipPath(this.P);
-    }
-
-    public int d() {
-        return 2;
-    }
-
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.M2) {
-            ArrayList arrayList = this.x;
-            if (arrayList == null || arrayList.isEmpty()) {
-                return;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (i3 != 0) {
+            ca7 ca7Var3 = ca7Var.C;
+            if (ca7Var3 != null) {
+                fi3.k(djc.t0, ca7Var3.a1());
             }
-            e();
-            return;
-        }
-        if (i != dv7.n4 || this.e == null) {
-            return;
-        }
-        for (int i3 = 0; i3 < this.e.getChildCount(); i3++) {
-            this.e.getChildAt(i3).invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.e == null) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        float f = this.g0.c;
-        float f2 = this.f0.c;
-        RectF rectF = bm.P;
-        float f3 = f / 2.0f;
-        rectF.set(this.e.getTranslationX() + (f2 - f3) + r0.getPaddingLeft(), this.e.getPaddingTop() + this.e.getTop(), Math.min(this.e.getTranslationX() + f2 + f3 + this.e.getPaddingLeft(), getWidth() - this.d.getPaddingRight()), this.e.getBottom());
-        rectF.offset(this.d.getX(), this.d.getY());
-        if (this.s && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        if (motionEvent.getAction() == 0) {
-            return false;
-        }
-        if (motionEvent.getAction() == 0) {
-            motionEvent.setAction(3);
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        n7b n7bVar = this.I;
-        if (n7bVar != null) {
-            bm.r(n7bVar);
-        }
-        n7b n7bVar2 = new n7b((Object) this, (byte) 25);
-        this.I = n7bVar2;
-        bm.g3(n7bVar2, 16L);
-    }
-
-    public final void f() {
-        n7b n7bVar = this.I;
-        if (n7bVar != null) {
-            bm.r(n7bVar);
-            this.I = null;
-        }
-        this.s = false;
-        this.w = true;
-        rcb rcbVar = this.d;
-        if (rcbVar != null) {
-            rcbVar.invalidate();
-        }
-    }
-
-    public final /* synthetic */ boolean g(lb9 lb9Var, MotionEvent motionEvent) {
-        return yy2.e().i(motionEvent, this.e, lb9Var, getPreviewDelegate(), this.b);
-    }
-
-    public lnb getDelegate() {
-        return this.c;
-    }
-
-    public int getDirection() {
-        return this.h;
-    }
-
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.s;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dv7.e().b(this, dv7.n4);
-        dv7.f(this.a).b(this, dv7.M2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.n4);
-        dv7.f(this.a).n(this, dv7.M2);
-    }
-
-    public void setDelegate(lnb lnbVar) {
-        this.c = lnbVar;
-    }
-
-    public void setDirection(int i) {
-        if (this.h != i) {
-            this.h = i;
-            requestLayout();
-        }
-    }
-
-    public void setHorizontalPadding(int i) {
-        this.n = i;
-    }
-
-    @Override // fwb
-    public final void updateColors() {
-        Paint paint = this.R;
-        iwb iwbVar = this.b;
-        if (paint != null) {
-            paint.setColor(nwb.w0(nwb.tf, iwbVar));
-        }
-        int w0 = nwb.w0(nwb.tf, iwbVar);
-        if (this.G == null || this.H != w0) {
-            this.H = w0;
-            this.G = new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY);
-        }
-        Drawable drawable = nwb.E4;
-        if (drawable != null) {
-            ColorFilter colorFilter = drawable.getColorFilter();
-            PorterDuffColorFilter porterDuffColorFilter = this.G;
-            if (colorFilter != porterDuffColorFilter) {
-                nwb.E4.setColorFilter(porterDuffColorFilter);
+            StringBuilder sb = new StringBuilder();
+            int i9 = i3 & 4;
+            int i10 = i3 & 2;
+            int i11 = i3 & 8;
+            int i12 = i3 & 1;
+            int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
+            if (i12 != 0) {
+                b(sb, 2131743913, i13 == 1 ? 1 : i2);
+                i4 = 1;
+            } else {
+                i4 = i2;
             }
-        }
-        Drawable drawable2 = nwb.F4;
-        if (drawable2 != null) {
-            ColorFilter colorFilter2 = drawable2.getColorFilter();
-            PorterDuffColorFilter porterDuffColorFilter2 = this.G;
-            if (colorFilter2 != porterDuffColorFilter2) {
-                nwb.F4.setColorFilter(porterDuffColorFilter2);
+            if (i10 != 0) {
+                i4++;
+                b(sb, 2131743911, i13 == i4 ? 1 : i2);
             }
+            if (i9 != 0) {
+                i4++;
+                b(sb, 2131743912, i13 == i4 ? 1 : i2);
+            }
+            if (i11 != 0) {
+                b(sb, 2131743914, i13 == i4 + 1 ? 1 : i2);
+            }
+            if (ca7Var.P3()) {
+                Object[] objArr = new Object[1];
+                objArr[i2] = sb;
+                spannableStringBuilder.append((CharSequence) jh6.a0(null, null, 2131743915, objArr));
+            } else {
+                Object[] objArr2 = new Object[2];
+                objArr2[i2] = k;
+                objArr2[1] = sb;
+                spannableStringBuilder.append((CharSequence) jh6.a0(null, null, 2131743916, objArr2));
+            }
+        } else if (ca7Var.P3()) {
+            spannableStringBuilder.append((CharSequence) jh6.M0(2131743910, null));
+        } else {
+            Object[] objArr3 = new Object[i];
+            objArr3[i2] = k;
+            spannableStringBuilder.append((CharSequence) jh6.a0(null, null, 2131743918, objArr3));
         }
-        rcb rcbVar = this.d;
-        if (rcbVar != null) {
-            rcbVar.invalidate();
+        this.b = new StaticLayout(am.T2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        int i14 = i2;
+        int i15 = i14;
+        while (i14 < this.b.getLineCount()) {
+            i15 = (int) Math.max(i15, this.b.getLineWidth(i14));
+            i14++;
         }
-    }
-
-    @Override // fwb
-    public final void addColorKeys(HashSet hashSet) {
+        int height = this.b.getHeight() + this.g;
+        this.g = height;
+        this.g = am.M(5.0f) + height;
+        int max2 = Math.max(M, i15) + (am.M(24.0f) << 1);
+        this.h = max2;
+        this.d = (max2 - max) / 2;
+        this.e = (max2 - M) / 2;
+        this.f = (int) (am.M(f) + r1 + f2);
     }
 }

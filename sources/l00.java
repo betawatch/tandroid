@@ -1,12 +1,10 @@
 // default package
 
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class l00 extends u25 {
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+public final class l00 extends rca {
+    @Override // rca
+    public final m41 U0() {
+        return new m41(this.c, this.H0);
     }
 }

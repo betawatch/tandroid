@@ -1,16 +1,20 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class tld {
-    public static final xo a = new xo();
+public final class tld {
+    public static final tld a;
+    public static final /* synthetic */ tld[] b;
 
     static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = bf1.a;
+        tld tldVar = new tld("DEFAULT", 0);
+        a = tldVar;
+        b = new tld[]{tldVar, new tld("SIGNED", 1), new tld("FIXED", 2)};
+    }
+
+    public static tld[] values() {
+        return (tld[]) b.clone();
     }
 }

@@ -1,36 +1,105 @@
 // default package
 
-import android.os.Looper;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class no8 {
-    public final mo8 a;
-    public final l94 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class no8 extends cp8 implements za4 {
+    public final on0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public no8(l94 l94Var, mo8 mo8Var, o0c o0cVar, int i, Looper looper) {
-        this.b = l94Var;
-        this.a = mo8Var;
-        this.e = looper;
+    public no8(Context context, ewb ewbVar) {
+        super(ewbVar);
+        this.d = new on0(0, this, r63.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = j10.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(jwb.P2);
+        int w0 = jwb.w0(jwb.i6, ewbVar);
+        if (this.b != w0) {
+            jwb.H1(this.a, w0, false);
+            this.b = w0;
+        }
+        b();
+        c();
     }
 
-    public final synchronized void a(boolean z) {
-        notifyAll();
+    @Override // cp8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
     }
 
     public final void b() {
-        p5f.p(!this.f);
-        this.f = true;
-        l94 l94Var = this.b;
-        if (!l94Var.a0 && l94Var.r.getThread().isAlive()) {
-            l94Var.h.c(14, this).b();
-        } else {
-            ood.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-            a(false);
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        kt3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(am.M(44.0f) + bounds.left, am.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override // cp8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = am.M(22.33f) + rect.left;
+        am.M(27.0f);
+        kt3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - am.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(jh6.M0(2131746842, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // za4
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // za4
+    public final void I(float f, int i) {
     }
 }

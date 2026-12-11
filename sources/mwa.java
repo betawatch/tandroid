@@ -1,209 +1,69 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
-import java.util.Arrays;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mwa implements nwa {
-    public final float[] a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public double e;
-    public double f;
-    public double g;
-    public final /* synthetic */ pwa h;
+public final class mwa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    public mwa(pwa pwaVar) {
-        this.h = pwaVar;
-        int i = pwaVar.h;
-        this.a = new float[i];
-        int i2 = i * pwaVar.b;
-        this.b = new float[i2];
-        this.c = new float[i2];
-        this.d = new float[i2];
+    public mwa(Object obj) {
+        this.a = obj;
     }
 
-    @Override // nwa
-    public final void a(int i, ByteBuffer byteBuffer) {
-        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
-        float[] fArr = this.b;
-        pwa pwaVar = this.h;
-        asFloatBuffer.get(fArr, pwaVar.j * pwaVar.b, i / 4);
-        byteBuffer.position(byteBuffer.position() + i);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
     }
 
-    @Override // nwa
-    public final void b(int i, ByteBuffer byteBuffer) {
-        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
-        float[] fArr = this.c;
-        int i2 = this.h.b;
-        asFloatBuffer.put(fArr, 0, i * i2);
-        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
     }
 
-    @Override // nwa
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
-            this.b[i + i3] = 0.0f;
+    @Override // android.text.SpanWatcher
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof cgc)) {
+            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
         }
     }
 
-    @Override // nwa
-    public final void d(int i, int i2) {
-        pwa pwaVar = this.h;
-        int i3 = pwaVar.h / i2;
-        int i4 = pwaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            double d = 0.0d;
-            for (int i8 = 0; i8 < i5; i8++) {
-                d += this.b[(i7 * i5) + i6 + i8];
+    @Override // android.text.SpanWatcher
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() <= 0 || !(obj instanceof cgc)) {
+            if (Build.VERSION.SDK_INT < 28) {
+                if (i > i2) {
+                    i = 0;
+                }
+                if (i3 > i4) {
+                    i5 = i;
+                    i6 = 0;
+                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                }
             }
-            this.a[i7] = (float) (d / i5);
+            i5 = i;
+            i6 = i3;
+            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
         }
     }
 
-    @Override // nwa
-    public final int e(int i, int i2, int i3) {
-        return s(i, i2, i3, this.b);
-    }
-
-    @Override // nwa
-    public final void f() {
-        this.g = this.e;
-    }
-
-    @Override // nwa
-    public final void flush() {
-        this.g = 0.0d;
-        this.e = 0.0d;
-        this.f = 0.0d;
-    }
-
-    @Override // nwa
-    public final Object g() {
-        return this.b;
-    }
-
-    @Override // nwa
-    public final Object h() {
-        return this.c;
-    }
-
-    @Override // nwa
-    public final void i(int i) {
-        this.c = r(this.h.k, i, this.c);
-    }
-
-    @Override // nwa
-    public final boolean j() {
-        double d = this.e;
-        return d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d;
-    }
-
-    @Override // nwa
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            pwa pwaVar = this.h;
-            int i3 = pwaVar.b;
-            if (i2 >= i3) {
-                return;
-            }
-            float[] fArr = this.c;
-            int i4 = (pwaVar.k * i3) + i2;
-            float[] fArr2 = this.d;
-            int i5 = (i * i3) + i2;
-            float f = fArr2[i5];
-            float f2 = fArr2[i5 + i3];
-            long j3 = pwaVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            fArr[i4] = (((r10 - j5) * f2) + (j5 * f)) / (j4 - (pwaVar.m * j2));
-            i2++;
+    @Override // android.text.SpanWatcher
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof cgc)) {
+            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
         }
     }
 
-    @Override // nwa
-    public final Object l() {
-        return this.d;
-    }
-
-    @Override // nwa
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        float[] fArr = this.c;
-        float[] fArr2 = this.b;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
-            }
-        }
-    }
-
-    @Override // nwa
-    public final void n(int i) {
-        this.d = r(this.h.l, i, this.d);
-    }
-
-    @Override // nwa
-    public final int o() {
-        return 4;
-    }
-
-    @Override // nwa
-    public final void p(int i) {
-        this.b = r(this.h.j, i, this.b);
-    }
-
-    @Override // nwa
-    public final int q(int i, int i2) {
-        return s(0, i, i2, this.a);
-    }
-
-    public final float[] r(int i, int i2, float[] fArr) {
-        int length = fArr.length;
-        int i3 = this.h.b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? fArr : Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(int i, int i2, int i3, float[] fArr) {
-        int i4 = this.h.b * i;
-        double d = 1.0d;
-        int i5 = 0;
-        double d2 = 0.0d;
-        int i6 = 255;
-        int i7 = i2;
-        while (i7 <= i3) {
-            double d3 = 0.0d;
-            for (int i8 = 0; i8 < i7; i8++) {
-                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
-            }
-            int i9 = i4;
-            double d4 = i7;
-            if (i5 * d3 < d * d4) {
-                i5 = i7;
-                d = d3;
-            }
-            if (i6 * d3 > d4 * d2) {
-                i6 = i7;
-                d2 = d3;
-            }
-            i7++;
-            i4 = i9;
-        }
-        this.e = d / i5;
-        this.f = d2 / i6;
-        return i5;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

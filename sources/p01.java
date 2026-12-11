@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class p01 implements Runnable {
     public final /* synthetic */ byte a;
@@ -41,14 +41,14 @@ public final /* synthetic */ class p01 implements Runnable {
                 break;
             case 4:
                 g11 g11Var2 = this.b;
-                u74[] u74VarArr = g11Var2.z;
+                t74[] t74VarArr = g11Var2.z;
                 g11Var2.n = null;
                 byte b2 = g11Var2.c;
                 if (b2 != 4) {
                     TreeMap treeMap = g11Var2.d;
                     if (b2 == 2 && g11Var2.t) {
-                        u74 u74Var = u74VarArr[g11Var2.y ? 1 : 0];
-                        if (g11Var2.o(u74Var)) {
+                        t74 t74Var = t74VarArr[g11Var2.y ? 1 : 0];
+                        if (g11Var2.o(t74Var)) {
                             long h = g11Var2.a.h();
                             if (g11Var2.F) {
                                 ArrayList arrayList = new ArrayList(treeMap.values());
@@ -71,12 +71,12 @@ public final /* synthetic */ class p01 implements Runnable {
                                         int i4 = i3 + 1;
                                         e11 e11Var2 = (e11) arrayList2.get(i3);
                                         d11 l2 = g11Var2.l(e11Var2.a);
-                                        u74 u74Var2 = u74VarArr[g11Var2.y ? 1 : 0];
+                                        t74 t74Var2 = t74VarArr[g11Var2.y ? 1 : 0];
                                         long j = e11Var2.g;
                                         int i5 = size2;
                                         int i6 = e11Var2.c;
                                         l2.getClass();
-                                        int a = g11Var2.a(u74Var2, h, j, i6, 0, w01Var.a);
+                                        int a = g11Var2.a(t74Var2, h, j, i6, 0, w01Var.a);
                                         if (a >= 0) {
                                             g11Var2.g(e11Var2);
                                             e11Var2.c = a;
@@ -99,7 +99,7 @@ public final /* synthetic */ class p01 implements Runnable {
                                     Object obj2 = arrayList3.get(i);
                                     i++;
                                     w01 w01Var3 = (w01) obj2;
-                                    int a2 = g11Var2.a(u74Var, h, w01Var3.f, w01Var3.b, 1, w01Var3.a);
+                                    int a2 = g11Var2.a(t74Var, h, w01Var3.f, w01Var3.b, 1, w01Var3.a);
                                     if (a2 >= 0) {
                                         w01Var3.c.cancel();
                                         w01Var3.c = null;

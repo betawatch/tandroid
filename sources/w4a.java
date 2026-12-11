@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class w4a extends je3 {
-    public final /* synthetic */ il3 F;
+public final class w4a extends he3 {
+    public final /* synthetic */ hl3 F;
 
-    public w4a(il3 il3Var) {
-        this.F = il3Var;
+    public w4a(hl3 hl3Var) {
+        this.F = hl3Var;
     }
 
-    @Override // je3
-    public final void P(ig9 ig9Var) {
+    @Override // he3
+    public final void P(zf9 zf9Var) {
         this.F.invalidate();
     }
 }

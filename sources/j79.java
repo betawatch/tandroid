@@ -1,19 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class j79 {
-    public final byte a;
-    public final String b;
-    public final ArrayList c;
-    public int d;
+public final /* synthetic */ class j79 implements ud {
+    public final /* synthetic */ r79 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j79(int i, String str, ArrayList arrayList) {
-        this.a = i;
-        this.b = str;
-        this.c = arrayList;
+    public /* synthetic */ j79(r79 r79Var) {
+        this.a = r79Var;
+    }
+
+    @Override // ud
+    public final void p(ce ceVar, int i) {
+        r79 r79Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            r79Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
     }
 }

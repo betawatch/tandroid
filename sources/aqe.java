@@ -1,13 +1,23 @@
 // default package
 
-import java.util.logging.Logger;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class aqe {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        Logger.getLogger(aqe.class.getName());
+    public static u93 a(rj9 rj9Var, String str, la9 la9Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = lbf.d(str, la9Var.c);
+        long j = la9Var.a;
+        long j2 = la9Var.b;
+        String a = rj9Var.a();
+        if (a == null) {
+            a = lbf.d(((gi0) rj9Var.b.get(0)).a, la9Var.c).toString();
+        }
+        String str2 = a;
+        g5f.l(d, "The uri must be set.");
+        return new u93(d, 1, null, ih9.h, j, j2, str2, i);
     }
 }

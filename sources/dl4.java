@@ -18,10 +18,10 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class dl4 extends hf9 implements fwb {
-    public static final bl4[] l3 = {new bl4(R.drawable.search_media_filled, 2131745071, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new bl4(R.drawable.search_links_filled, 2131745074, new TLRPC.TL_inputMessagesFilterUrl(), 2), new bl4(R.drawable.search_files_filled, 2131745078, new TLRPC.TL_inputMessagesFilterDocument(), 1), new bl4(R.drawable.search_music_filled, 2131745069, new TLRPC.TL_inputMessagesFilterMusic(), 3), new bl4(R.drawable.search_voice_filled, 2131745066, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
+public final class dl4 extends ye9 implements bwb {
+    public static final bl4[] l3 = {new bl4(R.drawable.search_media_filled, 2131745057, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new bl4(R.drawable.search_links_filled, 2131745060, new TLRPC.TL_inputMessagesFilterUrl(), 2), new bl4(R.drawable.search_files_filled, 2131745064, new TLRPC.TL_inputMessagesFilterDocument(), 1), new bl4(R.drawable.search_music_filled, 2131745055, new TLRPC.TL_inputMessagesFilterMusic(), 3), new bl4(R.drawable.search_voice_filled, 2131745052, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern m3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern n3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
     public static final Pattern o3 = Pattern.compile("([0-9]{0,4}) (\\w{2,})");
@@ -30,27 +30,27 @@ public final class dl4 extends hf9 implements fwb {
     public static final int[] r3 = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     public final ArrayList g3;
     public final ArrayList h3;
-    public final nh2 i3;
+    public final mh2 i3;
     public boolean j3;
     public final yk4 k3;
 
-    public dl4(Context context, iwb iwbVar) {
-        super(context, iwbVar);
+    public dl4(Context context, ewb ewbVar) {
+        super(context, ewbVar);
         this.g3 = new ArrayList();
         this.h3 = new ArrayList();
         this.j3 = true;
         this.k3 = new yk4(this);
-        nh2 nh2Var = new nh2((byte) 2, this, false);
-        this.i3 = nh2Var;
-        nh2Var.i1(0);
-        setLayoutManager(nh2Var);
+        mh2 mh2Var = new mh2((byte) 2, this, false);
+        this.i3 = mh2Var;
+        mh2Var.i1(0);
+        setLayoutManager(mh2Var);
         setAdapter(new wy0(this, (byte) 3));
-        i(new ms1((byte) 4));
+        i(new ks1((byte) 4));
         setItemAnimator(new xk4());
         setWillNotDraw(false);
         setHideIfEmpty(false);
-        setSelectorRadius(bm.M(28.0f));
-        lxb.l(this, 20, nwb.i6, iwbVar);
+        setSelectorRadius(am.M(28.0f));
+        hxb.l(this, 20, jwb.i6, ewbVar);
     }
 
     public static void G1(int i, int i2, ArrayList arrayList) {
@@ -71,9 +71,9 @@ public final class dl4 extends hf9 implements fwb {
                     calendar.set(i5, i2, i + 2, 0, 0, 0);
                     long timeInMillis3 = calendar.getTimeInMillis() - 1;
                     if (i5 == i4) {
-                        arrayList.add(new zk4(timeInMillis2, timeInMillis3, kh6.D0().p0().format(timeInMillis2)));
+                        arrayList.add(new zk4(timeInMillis2, timeInMillis3, jh6.D0().p0().format(timeInMillis2)));
                     } else {
-                        arrayList.add(new zk4(timeInMillis2, timeInMillis3, kh6.D0().C0().format(timeInMillis2)));
+                        arrayList.add(new zk4(timeInMillis2, timeInMillis3, jh6.D0().C0().format(timeInMillis2)));
                     }
                 }
             }
@@ -93,7 +93,7 @@ public final class dl4 extends hf9 implements fwb {
         long timeInMillis2 = calendar.getTimeInMillis();
         if (timeInMillis2 <= timeInMillis) {
             calendar.add(2, 1);
-            arrayList.add(new zk4(timeInMillis2, calendar.getTimeInMillis() - 1, kh6.D0().u0().format(timeInMillis2)));
+            arrayList.add(new zk4(timeInMillis2, calendar.getTimeInMillis() - 1, jh6.D0().u0().format(timeInMillis2)));
         }
     }
 
@@ -102,7 +102,7 @@ public final class dl4 extends hf9 implements fwb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (kh6.M0(2131745372, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
+                if (jh6.M0(2131745364, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
                     Calendar calendar = Calendar.getInstance();
                     int i = calendar.get(1);
                     int i2 = calendar.get(2);
@@ -110,10 +110,10 @@ public final class dl4 extends hf9 implements fwb {
                     calendar.set(i, i2, i3, 0, 0, 0);
                     long timeInMillis = calendar.getTimeInMillis();
                     calendar.set(i, i2, i3 + 1, 0, 0, 0);
-                    arrayList.add(new zk4(timeInMillis, calendar.getTimeInMillis() - 1, kh6.M0(2131745372, null)));
+                    arrayList.add(new zk4(timeInMillis, calendar.getTimeInMillis() - 1, jh6.M0(2131745364, null)));
                     return;
                 }
-                if (kh6.M0(2131745371, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
+                if (jh6.M0(2131745363, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
                     Calendar calendar2 = Calendar.getInstance();
                     int i4 = calendar2.get(1);
                     int i5 = calendar2.get(2);
@@ -121,7 +121,7 @@ public final class dl4 extends hf9 implements fwb {
                     calendar2.set(i4, i5, i6, 0, 0, 0);
                     long timeInMillis2 = calendar2.getTimeInMillis() - 86400000;
                     calendar2.set(i4, i5, i6 + 1, 0, 0, 0);
-                    arrayList.add(new zk4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, kh6.M0(2131745371, null)));
+                    arrayList.add(new zk4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, jh6.M0(2131745363, null)));
                     return;
                 }
                 Calendar calendar3 = Calendar.getInstance();
@@ -130,7 +130,7 @@ public final class dl4 extends hf9 implements fwb {
                     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEEE", Locale.ENGLISH);
                     for (int i8 = 0; i8 < 7; i8++) {
                         calendar3.set(7, i8);
-                        if (kh6.D0().A0().format(calendar3.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar3.getTime()).toLowerCase().startsWith(trim)) {
+                        if (jh6.D0().A0().format(calendar3.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar3.getTime()).toLowerCase().startsWith(trim)) {
                             i7 = i8;
                             break;
                         }
@@ -149,7 +149,7 @@ public final class dl4 extends hf9 implements fwb {
                     calendar4.set(i9, i10, i11, 0, 0, 0);
                     long timeInMillis4 = calendar4.getTimeInMillis();
                     calendar4.set(i9, i10, i11 + 1, 0, 0, 0);
-                    arrayList.add(new zk4(timeInMillis4, calendar4.getTimeInMillis() - 1, kh6.D0().A0().format(timeInMillis4)));
+                    arrayList.add(new zk4(timeInMillis4, calendar4.getTimeInMillis() - 1, jh6.D0().A0().format(timeInMillis4)));
                     return;
                 }
                 Matcher matcher = p3.matcher(trim);
@@ -198,7 +198,7 @@ public final class dl4 extends hf9 implements fwb {
                         calendar5.set(i12, parseInt4, parseInt3, 0, 0, 0);
                         long timeInMillis5 = calendar5.getTimeInMillis();
                         calendar5.set(i12, parseInt4, parseInt3 + 1, 0, 0, 0);
-                        arrayList.add(new zk4(timeInMillis5, calendar5.getTimeInMillis() - 1, kh6.D0().C0().format(timeInMillis5)));
+                        arrayList.add(new zk4(timeInMillis5, calendar5.getTimeInMillis() - 1, jh6.D0().C0().format(timeInMillis5)));
                         return;
                     }
                     return;
@@ -269,7 +269,7 @@ public final class dl4 extends hf9 implements fwb {
                         long timeInMillis9 = calendar8.getTimeInMillis();
                         if (timeInMillis9 <= timeInMillis8) {
                             calendar8.add(2, 1);
-                            arrayList.add(new zk4(timeInMillis9, calendar8.getTimeInMillis() - 1, kh6.D0().u0().format(timeInMillis9)));
+                            arrayList.add(new zk4(timeInMillis9, calendar8.getTimeInMillis() - 1, jh6.D0().u0().format(timeInMillis9)));
                         }
                     }
                 }
@@ -278,7 +278,7 @@ public final class dl4 extends hf9 implements fwb {
     }
 
     public static int J1(String str) {
-        String[] strArr = {kh6.M0(2131748824, null).toLowerCase(), kh6.M0(2131750787, null).toLowerCase(), kh6.M0(2131748418, null).toLowerCase(), kh6.M0(2131754158, null).toLowerCase(), kh6.M0(2131748397, null).toLowerCase(), kh6.M0(2131748802, null).toLowerCase(), kh6.M0(2131748804, null).toLowerCase(), kh6.M0(2131753880, null).toLowerCase(), kh6.M0(2131745229, null).toLowerCase(), kh6.M0(2131747496, null).toLowerCase(), kh6.M0(2131747501, null).toLowerCase(), kh6.M0(2131751563, null).toLowerCase()};
+        String[] strArr = {jh6.M0(2131748816, null).toLowerCase(), jh6.M0(2131750788, null).toLowerCase(), jh6.M0(2131748410, null).toLowerCase(), jh6.M0(2131754158, null).toLowerCase(), jh6.M0(2131748389, null).toLowerCase(), jh6.M0(2131748794, null).toLowerCase(), jh6.M0(2131748796, null).toLowerCase(), jh6.M0(2131753881, null).toLowerCase(), jh6.M0(2131745215, null).toLowerCase(), jh6.M0(2131747488, null).toLowerCase(), jh6.M0(2131747493, null).toLowerCase(), jh6.M0(2131751564, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -305,7 +305,7 @@ public final class dl4 extends hf9 implements fwb {
                 Object obj = arrayList.get(i);
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    bl4 bl4Var = new bl4(R.drawable.search_users_filled, 4, njc.h(njc.t0).f().id == user.id ? kh6.M0(2131745565, null) : sx2.m(10, user.first_name, user.last_name));
+                    bl4 bl4Var = new bl4(R.drawable.search_users_filled, 4, djc.h(djc.t0).f().id == user.id ? jh6.M0(2131745557, null) : px2.m(10, user.first_name, user.last_name));
                     bl4Var.f = user;
                     arrayList4.add(bl4Var);
                 } else if (obj instanceof TLRPC.Chat) {
@@ -333,7 +333,7 @@ public final class dl4 extends hf9 implements fwb {
         }
         if (getAdapter() != null) {
             w41 w41Var = new w41((byte) 4, (Object) getAdapter(), false);
-            x58.a(this.k3, true).b(w41Var);
+            m58.a(this.k3, true).b(w41Var);
             if (arrayList4.isEmpty() || !w41Var.b) {
                 return;
             }
@@ -341,10 +341,10 @@ public final class dl4 extends hf9 implements fwb {
         }
     }
 
-    public ArrayList<nxb> getThemeDescriptions() {
-        ArrayList<nxb> arrayList = new ArrayList<>();
-        arrayList.add(new nxb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.e7));
-        arrayList.add(new nxb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.f7));
+    public ArrayList<jxb> getThemeDescriptions() {
+        ArrayList<jxb> arrayList = new ArrayList<>();
+        arrayList.add(new jxb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.e7));
+        arrayList.add(new jxb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.f7));
         return arrayList;
     }
 
@@ -352,11 +352,11 @@ public final class dl4 extends hf9 implements fwb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.j3) {
-            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), nwb.j0);
+            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), jwb.j0);
         }
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             return super.onInterceptTouchEvent(motionEvent);
@@ -364,7 +364,7 @@ public final class dl4 extends hf9 implements fwb {
         return false;
     }
 
-    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             return super.onTouchEvent(motionEvent);
@@ -372,7 +372,7 @@ public final class dl4 extends hf9 implements fwb {
         return false;
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void updateColors() {
         for (int i = 0; i < getCachedChildCount(); i++) {
             View Q = Q(i);
@@ -388,7 +388,7 @@ public final class dl4 extends hf9 implements fwb {
         }
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

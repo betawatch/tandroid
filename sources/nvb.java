@@ -1,22 +1,33 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nvb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pvb b;
+    public final /* synthetic */ ovb c;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class nvb extends OrientationHelper {
-    public final /* synthetic */ pvb a;
-
-    public nvb(pvb pvbVar) {
-        this.a = pvbVar;
+    public /* synthetic */ nvb(pvb pvbVar, ovb ovbVar, byte b) {
+        this.a = b;
+        this.b = pvbVar;
+        this.c = ovbVar;
     }
 
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        pvb pvbVar = this.a;
-        if (pvbVar.x) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ovb ovbVar = this.c;
+        pvb pvbVar = this.b;
+        switch (b) {
+            case 0:
+                pvbVar.a(ovbVar);
+                break;
+            case 1:
+                pvbVar.a(ovbVar);
+                break;
+            default:
+                pvbVar.a(ovbVar);
+                break;
         }
-        pvbVar.f();
     }
 }

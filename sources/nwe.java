@@ -1,165 +1,104 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public class nwe implements Serializable, Iterable {
-    public static final nwe c = new nwe(c2f.b);
-    public static final jve d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        d = ese.a() ? new dkd((byte) 3) : new ckd();
-    }
-
-    public nwe(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static nwe j(int i, int i2, byte[] bArr) {
-        l(i, i + i2, bArr.length);
-        return new nwe(d.a(i, i2, bArr));
-    }
-
-    public static int l(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
+public abstract class nwe {
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(32);
-            sb.append("Beginning index: ");
-            sb.append(i);
-            sb.append(" < 0");
-            throw new IndexOutOfBoundsException(sb.toString());
-        }
-        if (i2 < i) {
-            StringBuilder sb2 = new StringBuilder(66);
-            sb2.append("Beginning index larger than ending index: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new IndexOutOfBoundsException(sb2.toString());
-        }
-        StringBuilder sb3 = new StringBuilder(37);
-        sb3.append("End index: ");
-        sb3.append(i2);
-        sb3.append(" >= ");
-        sb3.append(i3);
-        throw new IndexOutOfBoundsException(sb3.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof nwe) || i() != ((nwe) obj).i()) {
-            return false;
-        }
-        if (i() == 0) {
-            return true;
-        }
-        if (!(obj instanceof nwe)) {
-            return obj.equals(this);
-        }
-        nwe nweVar = (nwe) obj;
-        int i = this.a;
-        int i2 = nweVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int i3 = i();
-        if (i3 > nweVar.i()) {
-            int i4 = i();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(i3);
-            sb.append(i4);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (i3 > nweVar.i()) {
-            int i5 = nweVar.i();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(i3);
-            sb2.append(", ");
-            sb2.append(i5);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = nweVar.b;
-        int m = m() + i3;
-        int m2 = m();
-        int m3 = nweVar.m();
-        while (m2 < m) {
-            if (this.b[m2] != bArr[m3]) {
-                return false;
-            }
-            m2++;
-            m3++;
-        }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int i2 = i();
-        int m = m();
-        int i3 = i2;
-        for (int i4 = m; i4 < m + i2; i4++) {
-            i3 = (i3 * 31) + this.b[i4];
-        }
-        if (i3 == 0) {
-            i3 = 1;
-        }
-        this.a = i3;
-        return i3;
-    }
-
-    public int i() {
-        return this.b.length;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new t61(this);
-    }
-
-    public byte k(int i) {
-        return this.b[i];
-    }
-
-    public int m() {
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        xpb.d(glGetShaderInfoLog);
         return 0;
     }
 
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int i = i();
-        if (i() <= 50) {
-            concat = zhf.a(this);
-        } else {
-            int l = l(0, 47, i());
-            concat = zhf.a(l == 0 ? c : new uue(this.b, m(), l)).concat("...");
+    public static boolean b(int i, AtomicFile atomicFile) {
+        DataInputStream dataInputStream;
+        if (!atomicFile.getBaseFile().isFile()) {
+            return false;
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(i);
-        sb.append(" contents=\"");
-        return k10.k(sb, concat, "\">");
+        try {
+            dataInputStream = new DataInputStream(atomicFile.openRead());
+            try {
+            } finally {
+            }
+        } catch (Exception unused) {
+        }
+        if (dataInputStream.readInt() != 1145524273) {
+            throw new IllegalStateException("Invalid program cache");
+        }
+        int readInt = dataInputStream.readInt();
+        int readInt2 = dataInputStream.readInt();
+        if (readInt2 <= 0 || readInt2 > 16777216) {
+            throw new IllegalStateException("Invalid binary length");
+        }
+        int[] iArr = new int[1];
+        byte[] bArr = new byte[readInt2];
+        dataInputStream.readFully(bArr);
+        if (dataInputStream.read() != -1) {
+            throw new IllegalStateException("Invalid binary size");
+        }
+        ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
+        order.put(bArr).position(0);
+        while (GLES20.glGetError() != 0) {
+        }
+        GLES30.glProgramBinary(i, readInt, order, readInt2);
+        int glGetError = GLES20.glGetError();
+        GLES20.glGetProgramiv(i, 35714, iArr, 0);
+        if (glGetError == 0 && iArr[0] != 0) {
+            dataInputStream.close();
+            return true;
+        }
+        dataInputStream.close();
+        atomicFile.delete();
+        return false;
+    }
+
+    public static void c(int i, AtomicFile atomicFile) {
+        FileOutputStream fileOutputStream = null;
+        try {
+            int[] iArr = new int[1];
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(i, 34625, iArr, 0);
+            int i2 = iArr[0];
+            if (i2 <= 0 || i2 > 16777216) {
+                return;
+            }
+            ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
+            GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
+            int i3 = iArr[0];
+            if (i3 > 0) {
+                byte[] bArr = new byte[i3];
+                order.position(0);
+                order.get(bArr);
+                fileOutputStream = atomicFile.startWrite();
+                DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
+                dataOutputStream.writeInt(1145524273);
+                dataOutputStream.writeInt(iArr2[0]);
+                dataOutputStream.writeInt(i3);
+                dataOutputStream.write(bArr);
+                dataOutputStream.flush();
+                atomicFile.finishWrite(fileOutputStream);
+            }
+        } catch (Exception unused) {
+            if (fileOutputStream != null) {
+                atomicFile.failWrite(fileOutputStream);
+            }
+        }
     }
 }

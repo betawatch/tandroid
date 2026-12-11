@@ -1,24 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class wa5 extends ScrollView {
-    public final /* synthetic */ short a;
+public final class wa5 implements xa5 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ f9d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public wa5(Context context, int i) {
-        super(context);
-        this.a = i;
+    public wa5(boolean[] zArr, f9d f9dVar) {
+        this.a = zArr;
+        this.b = f9dVar;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), TLObject.FLAG_31));
+    @Override // xa5
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override // xa5
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        f9d f9dVar = this.b;
+        f9dVar.b.b(4, null, f9dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        f9d f9dVar = this.b;
+        j9d.x(f9dVar.a, f9dVar.b, f9dVar.c, widgetQueryType, f9dVar.d);
     }
 }

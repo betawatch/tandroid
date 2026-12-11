@@ -1,9 +1,69 @@
 // default package
 
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public interface ckb {
-    boolean h(MotionEvent motionEvent);
+public final /* synthetic */ class ckb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ukb b;
+
+    public /* synthetic */ ckb(ukb ukbVar, byte b) {
+        this.a = b;
+        this.b = ukbVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ukb ukbVar = this.b;
+        switch (b) {
+            case 0:
+                ukbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukbVar.l();
+                ikb ikbVar = ukbVar.s;
+                if (ikbVar != null) {
+                    ikbVar.invalidate();
+                }
+                rf6 rf6Var = ukbVar.B0;
+                if (rf6Var != null) {
+                    rf6Var.F((1.0f - ukbVar.W) * ukbVar.V);
+                    break;
+                }
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukbVar.V = floatValue;
+                jkb jkbVar = ukbVar.w;
+                if (jkbVar != null && floatValue > 0.6f && eo5.c && jkbVar.a) {
+                    jkbVar.a(false);
+                }
+                rf6 rf6Var2 = ukbVar.B0;
+                if (rf6Var2 != null) {
+                    rf6Var2.F((1.0f - ukbVar.W) * ukbVar.V);
+                }
+                ukbVar.l();
+                ikb ikbVar2 = ukbVar.s;
+                if (ikbVar2 != null) {
+                    ikbVar2.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                ukbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukbVar.e0 = Utilities.i(ukbVar.a0 / am.M(200.0f), 1.0f, 0.0f);
+                kkb kkbVar = ukbVar.o0;
+                zd8 currentPeerView = kkbVar == null ? null : kkbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ukbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukbVar.w.invalidate();
+                break;
+        }
+    }
 }

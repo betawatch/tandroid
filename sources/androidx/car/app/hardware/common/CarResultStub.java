@@ -9,13 +9,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class CarResultStub<T> extends ICarHardwareResult.Stub {
     private final q41 mBundle;
     private final de1 mHostDispatcher;
     private final boolean mIsSingleShot;
-    private final Map<pz7, Executor> mListeners = new HashMap();
+    private final Map<cz7, Executor> mListeners = new HashMap();
     private final int mResultType;
     private final T mUnsupportedValue;
 
@@ -47,7 +47,7 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
 
     private void notifyResults(boolean z, q41 q41Var) {
         T convertAndRecast = z ? convertAndRecast(q41Var) : this.mUnsupportedValue;
-        for (Map.Entry<pz7, Executor> entry : this.mListeners.entrySet()) {
+        for (Map.Entry<cz7, Executor> entry : this.mListeners.entrySet()) {
             entry.getValue().execute(new i41(entry, convertAndRecast, (byte) 17));
         }
         if (this.mIsSingleShot) {
@@ -55,21 +55,21 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
         }
     }
 
-    public void addListener(Executor executor, pz7 pz7Var) {
+    public void addListener(Executor executor, cz7 cz7Var) {
         this.mListeners.isEmpty();
-        Objects.requireNonNull(pz7Var);
+        Objects.requireNonNull(cz7Var);
         throw new ClassCastException();
     }
 
     @Override // androidx.car.app.hardware.ICarHardwareResult
     public void onCarHardwareResult(int i, boolean z, q41 q41Var, IBinder iBinder) {
-        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new vh((Object) this, z, (Object) q41Var, (byte) 3));
+        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new uh((Object) this, z, (Object) q41Var, (byte) 3));
     }
 
-    public boolean removeListener(pz7 pz7Var) {
-        Map<pz7, Executor> map = this.mListeners;
-        Objects.requireNonNull(pz7Var);
-        map.remove(pz7Var);
+    public boolean removeListener(cz7 cz7Var) {
+        Map<cz7, Executor> map = this.mListeners;
+        Objects.requireNonNull(cz7Var);
+        map.remove(cz7Var);
         if (!this.mListeners.isEmpty()) {
             return false;
         }
@@ -80,7 +80,7 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
         int i = this.mResultType;
         q41 q41Var = this.mBundle;
         de1Var.getClass();
-        e.d("unsubscribeCarHardwareResult", new zn0(de1Var, i, q41Var));
+        e.d("unsubscribeCarHardwareResult", new ao0(de1Var, i, q41Var));
         return true;
     }
 }

@@ -1,32 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pg2 b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ m4b(pg2 pg2Var, byte b) {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m4b implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qkc b;
+    public final /* synthetic */ boolean[] c;
+
+    public /* synthetic */ m4b(byte b, qkc qkcVar, boolean[] zArr) {
         this.a = b;
-        this.b = pg2Var;
+        this.b = qkcVar;
+        this.c = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        pg2 pg2Var = this.b;
+        boolean[] zArr = this.c;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
-                pg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                if (!zArr[0]) {
+                    qkcVar.a(0L, Boolean.FALSE);
+                    break;
+                }
                 break;
             case 1:
-                pg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                pg2Var.a(Boolean.FALSE, null);
+                if (!zArr[0]) {
+                    qkcVar.a(Boolean.FALSE, null);
+                    break;
+                }
                 break;
             default:
-                bm.f3(new m4b(pg2Var, (byte) 2));
+                if (!zArr[0]) {
+                    qkcVar.a(Boolean.FALSE, null);
+                    break;
+                }
                 break;
         }
     }

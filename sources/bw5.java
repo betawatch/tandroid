@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class bw5 implements e59, caa {
-    public final Object a;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
 
-    public /* synthetic */ bw5(Object obj) {
-        this.a = obj;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bw5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
+
+    public /* synthetic */ bw5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public static bw5 a(Object obj) {
-        if (obj != null) {
-            return new bw5(obj);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                ww9 ww9Var = rVar.Q;
+                if (ww9Var != null) {
+                    ww9Var.y(floatValue2);
+                    break;
+                }
+                break;
         }
-        c9d.i("instance cannot be null");
-        return null;
-    }
-
-    public final Object b() {
-        if (hsd.b == null) {
-            hsd.b = new d50();
-        }
-        synchronized (hsd.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
-    }
-
-    @Override // f59
-    public final Object get() {
-        return this.a;
     }
 }

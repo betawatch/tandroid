@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class rd5 extends a {
     public final /* synthetic */ fj2 I1;
@@ -22,7 +22,7 @@ public final class rd5 extends a {
         super.dispatchDraw(canvas);
         if (getAdditionalSubtitleTextView().getVisibility() == 0) {
             canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - bm.M(1.0f));
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - am.M(1.0f));
             int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
             fj2 fj2Var = this.I1;
             fj2Var.f = alpha;

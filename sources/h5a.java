@@ -1,16 +1,61 @@
 // default package
 
-import org.telegram.ui.Components.NumberTextView;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class h5a extends NumberTextView {
-    public static final /* synthetic */ int x = 0;
-    public int w;
+public final /* synthetic */ class h5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l5a b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ ce d;
 
-    @Override // org.telegram.ui.Components.NumberTextView
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public /* synthetic */ h5a(l5a l5aVar, Activity activity, ce ceVar, byte b) {
+        this.a = b;
+        this.b = l5aVar;
+        this.c = activity;
+        this.d = ceVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ce ceVar = this.d;
+        Activity activity = this.c;
+        l5a l5aVar = this.b;
+        switch (b) {
+            case 0:
+                l5aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        ceVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (!activity.isFinishing()) {
+                    l5aVar.n = false;
+                    try {
+                        ceVar.dismiss();
+                    } catch (Exception e2) {
+                        lf4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = jh6.M0(R.string.AppName, null);
+                    ce ceVar2 = alertDialog$Builder.a;
+                    ceVar2.S = M0;
+                    ceVar2.U = jh6.M0(2131751709, null);
+                    alertDialog$Builder.j(jh6.M0(2131747489, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
+                }
+                break;
+        }
     }
 }

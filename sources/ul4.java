@@ -12,9 +12,9 @@ import com.google.firebase.sessions.FirebaseSessionsRegistrar;
 import java.io.IOException;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py4, Continuation, r85, p85, q85 {
+public final /* synthetic */ class ul4 implements OnFailureListener, ss2, fua, gua, nx4, xx4, ny4, Continuation, q85, o85, p85 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ ul4(dq dqVar) {
@@ -26,18 +26,18 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
     }
 
     public static /* synthetic */ void f(Object obj, Object obj2) {
-        throw new vnb("Fragment " + obj + obj2);
+        throw new rnb("Fragment " + obj + obj2);
     }
 
     public static /* synthetic */ void g(Object obj, Object obj2, String str) {
         throw new IllegalStateException(str + obj + obj2);
     }
 
-    public static /* synthetic */ void i(Object obj, String str) {
+    public static /* synthetic */ void h(Object obj, String str) {
         throw new IllegalStateException(str + obj);
     }
 
-    public static /* synthetic */ void j(String str) {
+    public static /* synthetic */ void i(String str) {
         throw new RuntimeException(str);
     }
 
@@ -45,7 +45,7 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
     }
 
-    @Override // q85
+    @Override // p85
     public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
         switch (this.a) {
             case 27:
@@ -55,38 +55,38 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         }
     }
 
-    @Override // mua
+    @Override // gua
     public final void b(Object obj, float f) {
-        gp4 gp4Var = (gp4) obj;
+        ep4 ep4Var = (ep4) obj;
         switch (this.a) {
             case 9:
-                WindowManager.LayoutParams layoutParams = gp4Var.f;
-                gp4Var.E = f;
+                WindowManager.LayoutParams layoutParams = ep4Var.f;
+                ep4Var.E = f;
                 layoutParams.x = (int) f;
-                gp4Var.v();
+                ep4Var.v();
                 break;
             default:
-                WindowManager.LayoutParams layoutParams2 = gp4Var.f;
-                gp4Var.F = f;
+                WindowManager.LayoutParams layoutParams2 = ep4Var.f;
+                ep4Var.F = f;
                 layoutParams2.y = (int) f;
-                gp4Var.v();
+                ep4Var.v();
                 break;
         }
     }
 
-    @Override // zx4
-    public final void c(Object obj, xx4 xx4Var, int[] iArr) {
-        mx4.d((mx4) obj, xx4Var);
+    @Override // xx4
+    public final void c(Object obj, vx4 vx4Var, int[] iArr) {
+        kx4.d((kx4) obj, vx4Var);
     }
 
-    @Override // px4
-    public final boolean d(hu6 hu6Var) {
+    @Override // nx4
+    public final boolean d(vt6 vt6Var) {
         byte b = this.a;
         return false;
     }
 
-    @Override // ts2
-    public final Object e0(ao2 ao2Var) {
+    @Override // ss2
+    public final Object d0(ao2 ao2Var) {
         bm4 lambda$getComponents$0;
         im4 components$lambda$0;
         pm4 components$lambda$02;
@@ -109,20 +109,20 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         }
     }
 
-    @Override // lua
+    @Override // fua
     public final float get(Object obj) {
-        gp4 gp4Var = (gp4) obj;
+        ep4 ep4Var = (ep4) obj;
         switch (this.a) {
             case 8:
-                return gp4Var.E;
+                return ep4Var.E;
             default:
-                return gp4Var.F;
+                return ep4Var.F;
         }
     }
 
-    @Override // py4
-    public final Object h(Object obj) {
-        xt6 xt6Var = mx4.m0;
+    @Override // ny4
+    public final Object j(Object obj) {
+        lt6 lt6Var = kx4.m0;
         return 0;
     }
 
@@ -131,7 +131,7 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
     }
 
-    @Override // p85
+    @Override // o85
     public final TL_wallet.WalletStakingAction run() {
         switch (this.a) {
             case 26:
@@ -145,7 +145,7 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
     public final Object then(Task task) {
         Bundle bundle = (Bundle) task.getResult(IOException.class);
         if (bundle == null) {
-            hu3.d("SERVICE_NOT_AVAILABLE");
+            fu3.d("SERVICE_NOT_AVAILABLE");
             return null;
         }
         String string = bundle.getString("registration_id");
@@ -158,15 +158,15 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         }
         String string3 = bundle.getString("error");
         if ("RST".equals(string3)) {
-            hu3.d("INSTANCE_ID_RESET");
+            fu3.d("INSTANCE_ID_RESET");
             return null;
         }
         if (string3 != null) {
-            hu3.d(string3);
+            fu3.d(string3);
             return null;
         }
         Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-        hu3.d("SERVICE_NOT_AVAILABLE");
+        fu3.d("SERVICE_NOT_AVAILABLE");
         return null;
     }
 
@@ -174,7 +174,7 @@ public final /* synthetic */ class ul4 implements OnFailureListener, ts2, lua, m
         this.a = b;
     }
 
-    @Override // r85
+    @Override // q85
     public final String a(TL_wallet.walletStakingPrepared walletstakingprepared) {
         long j = walletstakingprepared.value;
         if (j <= 0 || j > 1500000000) {

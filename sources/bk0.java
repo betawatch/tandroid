@@ -1,32 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class bk0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kk0 b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ CharSequence c;
+    public final /* synthetic */ lk0 d;
 
-    public /* synthetic */ bk0(kk0 kk0Var, byte b) {
+    public /* synthetic */ bk0(lk0 lk0Var, int i, CharSequence charSequence, byte b) {
         this.a = b;
-        this.b = kk0Var;
+        this.d = lk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kk0 kk0Var = this.b;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        lk0 lk0Var = this.d;
         switch (b) {
             case 0:
-                vk0 vk0Var = kk0Var.m0;
-                j2e j2eVar = vk0Var.c;
-                if (j2eVar == null) {
-                    j2eVar = new sk0();
-                    vk0Var.c = j2eVar;
+                wk0 wk0Var = lk0Var.m0;
+                c2e c2eVar = wk0Var.c;
+                if (c2eVar == null) {
+                    c2eVar = new tk0();
+                    wk0Var.c = c2eVar;
                 }
-                j2eVar.b();
+                c2eVar.a(i, charSequence);
                 break;
             default:
-                kk0Var.m0.u = false;
+                lk0Var.U(i, charSequence);
                 break;
         }
     }

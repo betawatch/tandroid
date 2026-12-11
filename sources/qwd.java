@@ -1,52 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class qwd implements Cloneable {
-    public final swd a;
-    public swd b;
-    public boolean c = false;
+public final class qwd implements fy7 {
+    public static final qwd a = new qwd();
 
-    public qwd(swd swdVar) {
-        this.a = swdVar;
-        this.b = (swd) swdVar.a(4);
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final void a(swd swdVar) {
-        b();
-        swd swdVar2 = this.b;
-        p7e p7eVar = p7e.c;
-        p7eVar.getClass();
-        p7eVar.a(swdVar2.getClass()).d(swdVar2, swdVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            swd swdVar = (swd) this.b.a(4);
-            swd swdVar2 = this.b;
-            p7e p7eVar = p7e.c;
-            p7eVar.getClass();
-            p7eVar.a(swdVar.getClass()).d(swdVar, swdVar2);
-            this.b = swdVar;
-            this.c = false;
+    @Override // v54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final swd c() {
-        boolean z = this.c;
-        swd swdVar = this.b;
-        if (z) {
-            return swdVar;
-        }
-        p7e p7eVar = p7e.c;
-        p7eVar.getClass();
-        p7eVar.a(swdVar.getClass()).b(swdVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        qwd qwdVar = (qwd) this.a.a(5);
-        qwdVar.a(c());
-        return qwdVar;
+        throw null;
     }
 }

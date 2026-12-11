@@ -1,80 +1,164 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ut1 extends rb7 {
-    public final /* synthetic */ kw1 I;
+public final class ut1 extends kua {
+    public final /* synthetic */ byte O0;
+    public final Object P0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ut1(kw1 kw1Var, Context context, kw1 kw1Var2, sm0 sm0Var, ta7 ta7Var, TLRPC.User user, TLRPC.Chat chat, int i, nb7 nb7Var, int i2, boolean z) {
-        super(context, kw1Var2, sm0Var, ta7Var, user, chat, i, nb7Var, i2, z);
-        this.I = kw1Var;
+    public ut1(Context context, AtomicReference atomicReference) {
+        super(context);
+        this.O0 = (byte) 1;
+        this.P0 = atomicReference;
     }
 
-    @Override // rb7
-    public final void b() {
-        pa7 pa7Var;
-        zv1 zv1Var;
-        kw1 kw1Var = this.I;
-        zv1 zv1Var2 = kw1Var.D5;
-        if (zv1Var2 == null || (pa7Var = zv1Var2.a) == null || !((zv1Var = kw1Var.x5.d) == null || zv1Var.a == null || pa7Var.f1() == kw1Var.x5.d.a.f1())) {
-            kw1Var.D5 = kw1Var.x5.d;
-        }
-    }
-
-    @Override // rb7
-    public final void c(boolean z) {
-        int i;
-        boolean z2;
-        ra7 ra7Var;
-        a(false);
-        kw1 kw1Var = this.I;
-        ta7 ta7Var = kw1Var.x5;
-        if (ta7Var != null) {
-            if (!z) {
-                kw1Var.E5 = true;
-            }
-            ra7 ra7Var2 = ta7Var.b;
-            if (ra7Var2 != null) {
-                int size = ra7Var2.e.size();
-                i = 0;
-                z2 = false;
-                for (int i2 = 0; i2 < size; i2++) {
-                    pa7 pa7Var = (pa7) kw1Var.x5.b.e.get(i2);
-                    if (pa7Var.D4()) {
-                        i = 3;
-                    } else if (pa7Var.T3()) {
-                        if (i != 2) {
-                            i = pa7Var.Z3() ? 2 : 1;
-                        }
-                    } else if (pa7Var.A3()) {
-                        z2 = true;
-                    }
-                    kw1Var.o6[0].put(pa7Var.f1(), pa7Var);
+    @Override // kua
+    public final boolean k(CharSequence charSequence) {
+        kua kuaVar;
+        switch (this.O0) {
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) this.P0;
+                if (atomicReference != null && (kuaVar = (kua) atomicReference.get()) != null) {
+                    kuaVar.k(charSequence);
                 }
-            } else {
-                i = 0;
-                z2 = false;
-            }
-            Bundle j = bh4.j(3, "onlySelect", "dialogsType", true);
-            j.putBoolean("quote", !z);
-            boolean z3 = (z || (ra7Var = kw1Var.x5.a) == null || ra7Var.e.isEmpty() || kw1Var.x5.d != null) ? false : true;
-            j.putBoolean("reply_to", z3);
-            if (z3) {
-                kw1Var.Wa(j, (pa7) kw1Var.x5.a.e.get(0));
-            }
-            j.putInt("hasPoll", i);
-            j.putBoolean("hasInvoice", z2);
-            ra7 ra7Var3 = kw1Var.x5.b;
-            j.putInt("messagesCount", ra7Var3 != null ? ra7Var3.e.size() : 0);
-            j.putBoolean("canSelectTopics", true);
-            bm3 bm3Var = new bm3(j);
-            bm3Var.E2 = kw1Var;
-            kw1Var.presentFragment(bm3Var);
+                return l(charSequence, false);
+            default:
+                return super.k(charSequence);
         }
+    }
+
+    @Override // kua, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.O0) {
+            case 2:
+                super.onAttachedToWindow();
+                ((qb8) this.P0).s.a();
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // kua, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.O0) {
+            case 2:
+                super.onDetachedFromWindow();
+                ((qb8) this.P0).s.b();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // kua, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.O0) {
+            case 3:
+                int rightDrawableX = getRightDrawableX();
+                super.onDraw(canvas);
+                if (rightDrawableX != getRightDrawableX()) {
+                    ((ProfileActivity) this.P0).V3();
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // kua, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.O0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.P0;
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (isFocusable()) {
+                    if (profileActivity.h != null || profileActivity.n != null) {
+                        StringBuilder sb = new StringBuilder(getText());
+                        if (profileActivity.n != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.n);
+                        }
+                        if (profileActivity.h != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.h);
+                        }
+                        accessibilityNodeInfo.setText(sb);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // kua
+    public final void setTextColor(int i) {
+        switch (this.O0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.P0;
+                profileActivity.X5 = i;
+                super.setTextColor(vo2.f(profileActivity.U5, i, profileActivity.j2(jwb.G6)));
+                break;
+            default:
+                super.setTextColor(i);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        kua kuaVar;
+        byte b = this.O0;
+        Object obj = this.P0;
+        switch (b) {
+            case 0:
+                super.setTranslationY(f);
+                hw1 hw1Var = (hw1) obj;
+                if (this == hw1Var.S2[0] && hw1Var.W2[1] != null) {
+                    if (hw1Var.c5 && f < 0.0f) {
+                        hw1Var.O2.setTranslationY(f / 2.0f);
+                        break;
+                    } else {
+                        hw1Var.O2.setTranslationY(0.0f);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) obj;
+                if (atomicReference != null && (kuaVar = (kua) atomicReference.get()) != null) {
+                    kuaVar.setTranslationY(f);
+                }
+                super.setTranslationY(f);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ut1(byte b, Context context, Object obj) {
+        super(context);
+        this.O0 = b;
+        this.P0 = obj;
     }
 }

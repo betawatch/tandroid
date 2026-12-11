@@ -11,7 +11,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ox0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,13 +25,13 @@ public final /* synthetic */ class ox0 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         File Q0;
-        y9d y9dVar;
+        q9d q9dVar;
         byte b = this.a;
         byte b2 = 1;
         int i = this.b;
         switch (b) {
             case 0:
-                dy6.d0(i).H0(false, true, null);
+                rx6.d0(i).H0(false, true, null);
                 break;
             case 1:
                 ConnectionsManager.lambda$onUpdate$13(i);
@@ -44,27 +44,27 @@ public final /* synthetic */ class ox0 implements Runnable {
                 break;
             case 4:
                 try {
-                    ml7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    zk7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     break;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             case 5:
-                String str = LaunchActivity.C1;
+                String str = LaunchActivity.D1;
                 a.F = true;
                 a.H = 0L;
                 if (VoIPService.getSharedInstance() == null) {
-                    xi7.s1(i).c4 = false;
+                    li7.s1(i).c4 = false;
                     break;
                 }
                 break;
             case 6:
-                dv7.f(i).k(29, new Object[0]);
+                ru7.f(i).k(29, new Object[0]);
                 break;
             case 7:
                 int i2 = NotificationRepeat.a;
-                cx7.l0.b(new pw7(cx7.n(i), b2));
+                pw7.l0.b(new dw7(pw7.n(i), b2));
                 break;
             case 8:
                 OpusDred.lambda$prefetch$5(i);
@@ -87,36 +87,36 @@ public final /* synthetic */ class ox0 implements Runnable {
             case 14:
                 long j = i - 864000;
                 try {
-                    Q0 = bm.Q0();
+                    Q0 = am.Q0();
                 } catch (Throwable th) {
-                    mf4.g(th, true);
+                    lf4.g(th, true);
                 }
                 if (Q0 != null) {
                     Utilities.clearDir(Q0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = xi7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", bna.H);
+                    SharedPreferences.Editor edit = li7.e1().edit();
+                    edit.putInt("lastLogsCheckTime", uma.H);
                     edit.apply();
                     break;
                 }
                 break;
             case 15:
-                dy6.d0(i).D(5);
+                rx6.d0(i).D(5);
                 break;
             case 16:
-                String p = nq1.p(i, "/");
-                s9d.y(p, s9d.b.keySet());
-                s9d.y(p, s9d.c.keySet());
-                s9d.y(p, s9d.d.keySet());
+                String p = kq1.p(i, "/");
+                j9d.y(p, j9d.b.keySet());
+                j9d.y(p, j9d.c.keySet());
+                j9d.y(p, j9d.d.keySet());
                 break;
             default:
-                s9d.y(i + "/", s9d.b.keySet());
-                for (p9d p9dVar : s9d.a.values()) {
-                    if (p9dVar.b == i && p9dVar.x.isEmpty() && (y9dVar = p9dVar.v) != null) {
-                        y9dVar.n();
-                        y9dVar.f = null;
-                        y9dVar.h = 0;
-                        y9dVar.j = 0;
-                        y9dVar.k = false;
+                j9d.y(i + "/", j9d.b.keySet());
+                for (g9d g9dVar : j9d.a.values()) {
+                    if (g9dVar.b == i && g9dVar.x.isEmpty() && (q9dVar = g9dVar.v) != null) {
+                        q9dVar.n();
+                        q9dVar.f = null;
+                        q9dVar.h = 0;
+                        q9dVar.j = 0;
+                        q9dVar.k = false;
                     }
                 }
                 break;

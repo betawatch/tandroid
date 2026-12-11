@@ -1,63 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.o;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class yx extends FrameLayout {
-    public final r6a a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final TextPaint e;
-    public final /* synthetic */ o f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yx(o oVar, Context context) {
-        super(context);
-        this.f = oVar;
-        this.b = (byte) 12;
-        this.c = (byte) 30;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setTextSize(bm.M(16.0f));
-        r6a r6aVar = new r6a(null, context, false);
-        this.a = r6aVar;
-        r6aVar.setReportChanges(true);
-        r6aVar.setSeparatorsCount(19);
-        r6aVar.setDelegate(new a55(this, (byte) 6));
-        addView(r6aVar, k1f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int x0 = nwb.x0(null, nwb.I6, false);
-        TextPaint textPaint = this.e;
-        textPaint.setColor(x0);
-        canvas.drawText(String.valueOf(bna.U0), getMeasuredWidth() - bm.M(39.0f), bm.M(28.0f), textPaint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.d != size) {
-            int i3 = bna.U0;
-            byte b = this.b;
-            this.a.setProgress((i3 - b) / (this.c - b));
-            this.d = size;
+public abstract class yx {
+    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Document document = webPage.document;
+            if (document != null && document.id == j) {
+                return document;
+            }
+            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
+                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
+                if (document2.id == j) {
+                    return document2;
+                }
+            }
         }
+        return null;
+    }
+
+    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.documents.size(); i++) {
+            TLRPC.Document document = richMessage.documents.get(i);
+            if (document.id == j) {
+                return document;
+            }
+        }
+        return null;
+    }
+
+    public static File c(TLObject tLObject) {
+        gf4.H(djc.t0);
+        File L = gf4.L(tLObject, null, false, true);
+        if (L != null && L.exists()) {
+            return L;
+        }
+        File L2 = gf4.L(tLObject, null, true, true);
+        return (L2 == null || !L2.exists()) ? L != null ? L : L2 : L2;
+    }
+
+    public static TLRPC.Photo d(long j, TLObject tLObject) {
+        if (tLObject instanceof TL_iv.RichMessage) {
+            return f((TL_iv.RichMessage) tLObject, j);
+        }
+        if (!(tLObject instanceof TL_iv.Page)) {
+            if (tLObject instanceof TLRPC.WebPage) {
+                return e((TLRPC.WebPage) tLObject, j);
+            }
+            return null;
+        }
+        TL_iv.Page page = (TL_iv.Page) tLObject;
+        for (int i = 0; i < page.photos.size(); i++) {
+            TLRPC.Photo photo = page.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Photo photo = webPage.photo;
+            if (photo != null && photo.id == j) {
+                return photo;
+            }
+            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
+                if (photo2.id == j) {
+                    return photo2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.photos.size(); i++) {
+            TLRPC.Photo photo = richMessage.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
+        TLRPC.Document a;
+        if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
+            return false;
+        }
+        return ca7.K4(a);
     }
 }

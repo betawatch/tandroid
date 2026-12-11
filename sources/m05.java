@@ -5,9 +5,9 @@ import android.view.MotionEvent;
 import android.widget.LinearLayout;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class m05 extends LinearLayout implements fwb {
+public final class m05 extends LinearLayout implements bwb {
     public final /* synthetic */ int a;
     public final /* synthetic */ q05 b;
 
@@ -20,18 +20,18 @@ public final class m05 extends LinearLayout implements fwb {
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() != 0 || xwe.a(this, motionEvent, this.a)) {
+        if (motionEvent.getActionMasked() != 0 || pwe.a(this, motionEvent, this.a)) {
             return super.dispatchTouchEvent(motionEvent);
         }
         return false;
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void updateColors() {
         this.b.a();
     }
 
-    @Override // fwb
+    @Override // bwb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

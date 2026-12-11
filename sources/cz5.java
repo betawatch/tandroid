@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class cz5 extends z06 {
-    public static final /* synthetic */ long f = cy.a.objectFieldOffset(cz5.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final fv4 e;
+public final class cz5 extends c4 {
+    public static final Parcelable.Creator<cz5> CREATOR = new qdf((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public cz5(fv4 fv4Var) {
-        this.e = fv4Var;
-    }
-
-    @Override // z06
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // z06
-    public final void l(Throwable th) {
-        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.h(parcel, 2, this.a);
+        i7f.l(parcel, 4, this.b);
+        i7f.l(parcel, 5, this.c);
+        i7f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        i7f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        i7f.l(parcel, 8, this.f);
+        i7f.s(parcel, r);
     }
 }

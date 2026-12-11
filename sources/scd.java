@@ -1,364 +1,528 @@
 // default package
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.os.BadParcelableException;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class scd extends e8d {
-    public final LinkedList b;
-    public final ne8 c;
-    public boolean d;
-    public c8d e;
-    public boolean f;
+public abstract class scd extends Binder implements IInterface {
+    public final /* synthetic */ byte a;
 
-    public scd(y7d y7dVar) {
-        super("WritingThread", y7dVar, 2);
-        this.b = new LinkedList();
-        this.c = y7dVar.u;
-    }
-
-    @Override // e8d
-    public final void a() {
-        try {
-            c();
-        } catch (Throwable th) {
-            z7d z7dVar = new z7d(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(z7dVar);
-            ArrayList arrayList = (ArrayList) hl4Var.s();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                f95 f95Var = (f95) obj;
-                try {
-                    try {
-                        f95Var.getClass();
-                    } catch (Throwable unused) {
-                    }
-                } catch (Throwable unused2) {
-                    f95Var.getClass();
-                }
-            }
-        }
-        synchronized (this) {
-            this.f = true;
-            notifyAll();
-        }
-        d();
-    }
-
-    public final void b() {
-        try {
-            this.a.i.flush();
-            synchronized (this) {
-            }
-        } catch (IOException e) {
-            z7d z7dVar = new z7d(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(z7dVar);
-            ArrayList arrayList = (ArrayList) hl4Var.s();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                f95 f95Var = (f95) obj;
-                try {
-                    try {
-                        f95Var.getClass();
-                    } catch (Throwable unused) {
-                        f95Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-            throw z7dVar;
+    public scd(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                attachInterface(this, str);
+                break;
+            case 3:
+            case 5:
+            case 7:
+            case 10:
+            case 11:
+            default:
+                attachInterface(this, str);
+                break;
+            case 4:
+                attachInterface(this, str);
+                break;
+            case 6:
+                attachInterface(this, str);
+                break;
+            case 8:
+                attachInterface(this, str);
+                break;
+            case 9:
+                attachInterface(this, str);
+                break;
+            case 12:
+                attachInterface(this, str);
+                break;
         }
     }
 
-    public final void c() {
-        boolean z;
-        y7d y7dVar = this.a;
-        synchronized (y7dVar.g) {
-            y7dVar.p = true;
-            z = y7dVar.o;
-        }
-        y7dVar.a();
-        if (z) {
-            y7dVar.f();
-        }
-        while (true) {
-            int i = i();
-            if (i != 1) {
-                if (i == 3) {
-                    try {
-                        this.a.i.flush();
-                    } catch (IOException unused) {
-                    }
-                } else if (i != 2) {
-                    try {
-                        h(false);
-                    } catch (z7d unused2) {
-                    }
-                } else {
-                    continue;
-                }
-            }
-            try {
-                h(true);
-                return;
-            } catch (z7d unused3) {
-                return;
-            }
-        }
-    }
-
-    public final void d() {
-        y7d y7dVar = this.a;
-        c8d c8dVar = this.e;
-        synchronized (y7dVar.g) {
-            y7dVar.r = true;
-            y7dVar.t = c8dVar;
-            if (y7dVar.q) {
-                y7dVar.d();
-            }
-        }
-    }
-
-    public final void e(c8d c8dVar) {
-        synchronized (this) {
-            if (this.f) {
-                return;
-            }
-            if (!this.d && this.e == null) {
-                int i = c8dVar.e;
-                if (!(8 <= i && i <= 15)) {
-                    this.a.getClass();
-                }
-            }
-            int i2 = c8dVar.e;
-            if (i2 == 9 || i2 == 10) {
-                LinkedList linkedList = this.b;
-                Iterator it = linkedList.iterator();
-                int i3 = 0;
-                while (it.hasNext()) {
-                    int i4 = ((c8d) it.next()).e;
-                    if (!(i4 == 9 || i4 == 10)) {
-                        break;
-                    } else {
-                        i3++;
-                    }
-                }
-                linkedList.add(i3, c8dVar);
-            } else {
-                this.b.addLast(c8dVar);
-            }
-            notifyAll();
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-            this.d = true;
-            notifyAll();
-        }
-    }
-
-    public final void g(c8d c8dVar) {
-        int i;
-        byte[] bArr;
-        byte[] bArr2;
-        ne8 ne8Var = this.c;
-        boolean z = true;
-        if (ne8Var != null && (((i = c8dVar.e) == 1 || i == 2) && c8dVar.a && !c8dVar.b && (bArr = c8dVar.g) != null && bArr.length != 0)) {
-            try {
-                bArr2 = ne8Var.b(bArr);
-            } catch (z7d unused) {
-                bArr2 = bArr;
-            }
-            if (bArr.length > bArr2.length) {
-                c8dVar.c(bArr2);
-                c8dVar.b = true;
-            }
-        }
-        ArrayList arrayList = (ArrayList) this.a.d.s();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            f95 f95Var = (f95) obj;
-            try {
-                try {
-                    f95Var.getClass();
-                } catch (Throwable unused2) {
-                    f95Var.getClass();
-                }
-            } catch (Throwable unused3) {
-            }
-        }
-        if (this.e != null) {
-            ArrayList arrayList2 = (ArrayList) this.a.d.s();
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                f95 f95Var2 = (f95) obj2;
-                try {
-                    try {
-                        f95Var2.getClass();
-                    } catch (Throwable unused4) {
-                        f95Var2.getClass();
-                    }
-                } catch (Throwable unused5) {
-                }
-            }
+    public static void a(Parcel parcel) {
+        int i = gud.a;
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
             return;
         }
-        int i4 = c8dVar.e;
-        if (i4 == 8) {
-            this.e = c8dVar;
-        }
-        if (i4 == 8) {
-            t89 t89Var = this.a.b;
-            synchronized (t89Var) {
-                int i5 = t89Var.b;
-                if (i5 == 4 || i5 == 5) {
-                    z = false;
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
+    }
+
+    public abstract void P(Status status, cv5 cv5Var);
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    public abstract boolean b(int i, Parcel parcel, Parcel parcel2);
+
+    public abstract boolean c(int i, Parcel parcel, Parcel parcel2);
+
+    public boolean d(int i, Parcel parcel, Parcel parcel2) {
+        return false;
+    }
+
+    public abstract boolean e(Parcel parcel, int i);
+
+    public abstract void f(Status status, v74 v74Var);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        boolean z;
+        hp createFromParcel;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        switch (this.a) {
+            case 0:
+                if (i > 16777215) {
+                    z = super.onTransact(i, parcel, parcel2, i2);
                 } else {
-                    t89Var.b = 4;
-                    if (t89Var.c == 1) {
-                        t89Var.c = 3;
-                    }
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z = false;
                 }
-            }
-            if (z) {
-                this.a.d.f();
-            }
-        }
-        try {
-            this.a.i.a(c8dVar);
-            ArrayList arrayList3 = (ArrayList) this.a.d.s();
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                f95 f95Var3 = (f95) obj3;
-                try {
-                    try {
-                        f95Var3.getClass();
-                    } catch (Throwable unused6) {
-                        f95Var3.getClass();
-                    }
-                } catch (Throwable unused7) {
+                if (z) {
+                    return true;
                 }
-            }
-        } catch (IOException e) {
-            z7d z7dVar = new z7d(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(z7dVar);
-            ArrayList arrayList4 = (ArrayList) hl4Var.s();
-            int size4 = arrayList4.size();
-            while (i2 < size4) {
-                Object obj4 = arrayList4.get(i2);
-                i2++;
-                f95 f95Var4 = (f95) obj4;
-                try {
-                    try {
-                        f95Var4.getClass();
-                    } catch (Throwable unused8) {
-                        f95Var4.getClass();
+                med medVar = (med) this;
+                if (i == 3) {
+                    Parcelable.Creator<Status> creator = Status.CREATOR;
+                    int i3 = hdd.a;
+                    Status createFromParcel2 = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
+                    udd createFromParcel3 = parcel.readInt() == 0 ? null : udd.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? hp.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail = parcel.dataAvail();
+                    if (dataAvail > 0) {
+                        throw new BadParcelableException(gp9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
                     }
-                } catch (Throwable unused9) {
+                    createFromParcel2.getClass();
+                    if (!createFromParcel2.b() || createFromParcel3 == null) {
+                        vi0 vi0Var = rcd.l;
+                        Log.w(vi0Var.b, vi0Var.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
+                    } else {
+                        vi0 vi0Var2 = rcd.l;
+                        Log.i(vi0Var2.b, vi0Var2.b("Verification support info received.", new Object[0]));
+                        vi0Var2.a("result: " + createFromParcel3, new Object[0]);
+                    }
+                    z8f.a(createFromParcel2, createFromParcel3, medVar.b);
+                    return true;
                 }
-            }
-            throw z7dVar;
+                if (i == 4) {
+                    Parcelable.Creator<Status> creator2 = Status.CREATOR;
+                    int i4 = hdd.a;
+                    Status createFromParcel4 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
+                    mdd createFromParcel5 = parcel.readInt() == 0 ? null : mdd.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? hp.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail2 = parcel.dataAvail();
+                    if (dataAvail2 > 0) {
+                        throw new BadParcelableException(gp9.k(dataAvail2, "Parcel data not fully consumed, unread size: "));
+                    }
+                    createFromParcel4.getClass();
+                    t8d.b();
+                } else if (i == 5) {
+                    Parcelable.Creator<Status> creator3 = Status.CREATOR;
+                    int i5 = hdd.a;
+                    Status createFromParcel6 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
+                    ydd createFromParcel7 = parcel.readInt() == 0 ? null : ydd.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? hp.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail3 = parcel.dataAvail();
+                    if (dataAvail3 > 0) {
+                        throw new BadParcelableException(gp9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                    }
+                    createFromParcel6.getClass();
+                    t8d.b();
+                }
+                return false;
+            case 1:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return b(i, parcel, parcel2);
+            case 2:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return c(i, parcel, parcel2);
+            case 3:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                lvd lvdVar = (lvd) this;
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                int i6 = tmd.a;
+                int dataAvail4 = parcel.dataAvail();
+                if (dataAvail4 > 0) {
+                    throw new BadParcelableException(gp9.k(dataAvail4, "Parcel data not fully consumed, unread size: "));
+                }
+                lvdVar.b.a(Integer.valueOf(readInt));
+                return true;
+            case 4:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 5:
+                if (i > 16777215) {
+                    z2 = super.onTransact(i, parcel, parcel2, i2);
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z2 = false;
+                }
+                if (z2) {
+                    return true;
+                }
+                hve hveVar = (hve) this;
+                switch (i) {
+                    case 1:
+                        hveVar.b.a((Status) aud.a(parcel, Status.CREATOR));
+                        return true;
+                    case 2:
+                        t8d.b();
+                        break;
+                    case 3:
+                        parcel.readLong();
+                        t8d.b();
+                        break;
+                    case 4:
+                        t8d.b();
+                        break;
+                    case 5:
+                        parcel.readLong();
+                        t8d.b();
+                        break;
+                    case 6:
+                        t8d.b();
+                        break;
+                    case 7:
+                        t8d.b();
+                        break;
+                    case 8:
+                        t8d.b();
+                        break;
+                    case 9:
+                        t8d.b();
+                        break;
+                }
+                return false;
+            case 6:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 7:
+                if (i > 16777215) {
+                    z3 = super.onTransact(i, parcel, parcel2, i2);
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z3 = false;
+                }
+                if (z3) {
+                    return true;
+                }
+                dx5 dx5Var = (dx5) this;
+                TaskCompletionSource taskCompletionSource = dx5Var.c;
+                byte b = dx5Var.b;
+                switch (i) {
+                    case 1:
+                        Status status = (Status) gud.a(parcel, Status.CREATOR);
+                        ae8 ae8Var = (ae8) gud.a(parcel, ae8.CREATOR);
+                        a(parcel);
+                        status.getClass();
+                        switch (b) {
+                            case 1:
+                                z8f.a(status, ae8Var, taskCompletionSource);
+                                return true;
+                            default:
+                                throw new UnsupportedOperationException();
+                        }
+                    case 2:
+                        Status status2 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status2.getClass();
+                        t8d.b();
+                        break;
+                    case 3:
+                        Status status3 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status3.getClass();
+                        t8d.b();
+                        break;
+                    case 4:
+                        Status status4 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status4.getClass();
+                        t8d.b();
+                        break;
+                    case 5:
+                        Status status5 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status5.getClass();
+                        t8d.b();
+                        break;
+                    case 6:
+                        Status status6 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status6.getClass();
+                        t8d.b();
+                        break;
+                    case 7:
+                        Status status7 = (Status) gud.a(parcel, Status.CREATOR);
+                        c33 c33Var = (c33) gud.a(parcel, c33.CREATOR);
+                        a(parcel);
+                        status7.getClass();
+                        switch (b) {
+                            case 0:
+                                z8f.a(status7, c33Var, taskCompletionSource);
+                                return true;
+                            default:
+                                throw new UnsupportedOperationException();
+                        }
+                    case 8:
+                        Status status8 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status8.getClass();
+                        t8d.b();
+                        break;
+                    case 9:
+                        Status status9 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status9.getClass();
+                        throw new UnsupportedOperationException();
+                    case 10:
+                        Status status10 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status10.getClass();
+                        throw new UnsupportedOperationException();
+                    case 11:
+                        Status status11 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status11.getClass();
+                        t8d.b();
+                        break;
+                    case 12:
+                        Status status12 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status12.getClass();
+                        t8d.b();
+                        break;
+                    case 13:
+                        Status status13 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status13.getClass();
+                        t8d.b();
+                        break;
+                    case 14:
+                        Status status14 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status14.getClass();
+                        t8d.b();
+                        break;
+                    case 15:
+                        Status status15 = (Status) gud.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status15.getClass();
+                        t8d.b();
+                        break;
+                }
+                return false;
+            case 8:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return e(parcel, i);
+            case 9:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 10:
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+            case 11:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                smf smfVar = (smf) this;
+                if (i == 1) {
+                    smfVar.b.a(new wkf((Status) pud.a(parcel, Status.CREATOR), (iid) pud.a(parcel, iid.CREATOR)));
+                    return true;
+                }
+                if (i == 2) {
+                    parcel.readString();
+                    t8d.b();
+                } else if (i == 3) {
+                    t8d.b();
+                } else if (i == 4) {
+                    parcel.readInt();
+                    t8d.b();
+                } else if (i == 6) {
+                    t8d.b();
+                } else if (i == 8) {
+                    t8d.b();
+                } else if (i == 10) {
+                    parcel.readInt();
+                    t8d.b();
+                } else if (i == 11) {
+                    t8d.b();
+                } else if (i == 15) {
+                    t8d.b();
+                } else if (i == 16) {
+                    parcel.readString();
+                    parcel.readInt();
+                    t8d.b();
+                }
+                return false;
+            case 12:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 13:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                if (i == 1) {
+                    Status status16 = (Status) oud.a(parcel, Status.CREATOR);
+                    cv5 cv5Var = (cv5) oud.a(parcel, cv5.CREATOR);
+                    int dataAvail5 = parcel.dataAvail();
+                    if (dataAvail5 > 0) {
+                        throw new BadParcelableException(gp9.k(dataAvail5, "Parcel data not fully consumed, unread size: "));
+                    }
+                    P(status16, cv5Var);
+                    return true;
+                }
+                if (i != 2) {
+                    return false;
+                }
+                Status status17 = (Status) oud.a(parcel, Status.CREATOR);
+                v74 v74Var = (v74) oud.a(parcel, v74.CREATOR);
+                int dataAvail6 = parcel.dataAvail();
+                if (dataAvail6 > 0) {
+                    throw new BadParcelableException(gp9.k(dataAvail6, "Parcel data not fully consumed, unread size: "));
+                }
+                f(status17, v74Var);
+                return true;
+            case 14:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                switch (i) {
+                    case 1:
+                        parcel.readInt();
+                        return true;
+                    case 2:
+                        parcel.readInt();
+                        return true;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        int i7 = qud.a;
+                        z4 = parcel.readInt() != 0;
+                        S(readInt2, z4);
+                        return true;
+                    case 4:
+                        parcel.readInt();
+                        return true;
+                    case 5:
+                    default:
+                        return false;
+                    case 6:
+                        parcel.readInt();
+                        int i8 = qud.a;
+                        parcel.readInt();
+                        return true;
+                    case 7:
+                        return true;
+                    case 8:
+                        return true;
+                    case 9:
+                        Status status18 = (Status) qud.a(parcel, Status.CREATOR);
+                        z4 = parcel.readInt() != 0;
+                        Q(status18, z4);
+                        return true;
+                    case 10:
+                        return true;
+                    case 11:
+                        return true;
+                    case 12:
+                        return true;
+                    case 13:
+                        return true;
+                    case 14:
+                        Status status19 = (Status) qud.a(parcel, Status.CREATOR);
+                        f98 f98Var = (f98) qud.a(parcel, f98.CREATOR);
+                        R(status19, f98Var);
+                        return true;
+                    case 15:
+                        return true;
+                    case 16:
+                        return true;
+                    case 17:
+                        return true;
+                    case 18:
+                        parcel.readInt();
+                        return true;
+                    case 19:
+                        return true;
+                }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002a, code lost:
-    
-        if (r2 != 10) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002c, code lost:
-    
-        b();
-        r0 = java.lang.System.currentTimeMillis();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
-    
-        if (r9 != false) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0036, code lost:
-    
-        r8.a.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x003b, code lost:
-    
-        r2 = java.lang.System.currentTimeMillis();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0045, code lost:
-    
-        if (1000 >= (r2 - r0)) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0047, code lost:
-    
-        b();
-        r0 = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x001f, code lost:
-    
-        g(r2);
-        r2 = r2.e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r2 == 9) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(boolean z) {
-        long currentTimeMillis = System.currentTimeMillis();
-        while (true) {
-            synchronized (this) {
-                c8d c8dVar = (c8d) this.b.poll();
-                notifyAll();
-                if (c8dVar == null) {
-                    break;
-                }
-            }
-        }
-        if (!z) {
-            this.a.getClass();
-        }
-        b();
+    public void Q(Status status, boolean z) {
     }
 
-    public final int i() {
-        synchronized (this) {
-            if (this.d) {
-                return 1;
-            }
-            if (this.e != null) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                }
-            }
-            if (this.d) {
-                return 1;
-            }
-            return this.b.size() == 0 ? 2 : 0;
+    public void R(Status status, f98 f98Var) {
+    }
+
+    public void S(int i, boolean z) {
+    }
+
+    public scd(byte b) {
+        this.a = b;
+        switch (b) {
+            case 14:
+                attachInterface(this, "com.google.android.gms.wallet.internal.IWalletServiceCallbacks");
+                break;
+            default:
+                attachInterface(this, "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseCallbacks");
+                break;
         }
     }
 }

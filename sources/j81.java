@@ -3,9 +3,9 @@
 import android.util.Pair;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j81 implements dlc {
+public final /* synthetic */ class j81 implements ukc {
     public final /* synthetic */ k81 a;
     public final /* synthetic */ Pair b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class j81 implements dlc {
         this.e = obj2;
     }
 
-    @Override // dlc
+    @Override // ukc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         Boolean bool = (Boolean) obj;
         Long l = (Long) obj3;
@@ -34,7 +34,7 @@ public final /* synthetic */ class j81 implements dlc {
             }
             long currentTimeMillis = System.currentTimeMillis();
             k81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (k81Var instanceof wh7) {
+            if (k81Var instanceof ih7) {
                 k81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }
@@ -42,14 +42,14 @@ public final /* synthetic */ class j81 implements dlc {
         if (bool.booleanValue()) {
             Object obj5 = this.c;
             k81Var.a(pair, obj5);
-            bm.f3(new fh((Object) k81Var, (Object) pair, obj5, z, (byte) 2));
+            am.f3(new eh((Object) k81Var, (Object) pair, obj5, z, (byte) 2));
         } else {
             if (obj2 != null) {
                 l.getClass();
                 k81Var.g(this.d, this.e, obj2);
                 k81Var.a(pair, obj2);
             }
-            bm.f3(new fh((Object) k81Var, (Object) pair, obj2, z, (byte) 2));
+            am.f3(new eh((Object) k81Var, (Object) pair, obj2, z, (byte) 2));
         }
     }
 }

@@ -3,10 +3,10 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class wf0 extends c4 {
-    public static final Parcelable.Creator<wf0> CREATOR = new eud(20);
+    public static final Parcelable.Creator<wf0> CREATOR = new ytd(20);
     public int a;
     public int b;
     public int c;
@@ -18,29 +18,29 @@ public final class wf0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
+        int r = i7f.r(parcel, 20293);
         int i2 = this.a;
-        r7f.q(parcel, 2, 4);
+        i7f.q(parcel, 2, 4);
         parcel.writeInt(i2);
         int i3 = this.b;
-        r7f.q(parcel, 3, 4);
+        i7f.q(parcel, 3, 4);
         parcel.writeInt(i3);
         int i4 = this.c;
-        r7f.q(parcel, 4, 4);
+        i7f.q(parcel, 4, 4);
         parcel.writeInt(i4);
         int i5 = this.d;
-        r7f.q(parcel, 5, 4);
+        i7f.q(parcel, 5, 4);
         parcel.writeInt(i5);
         int i6 = this.e;
-        r7f.q(parcel, 6, 4);
+        i7f.q(parcel, 6, 4);
         parcel.writeInt(i6);
         int i7 = this.f;
-        r7f.q(parcel, 7, 4);
+        i7f.q(parcel, 7, 4);
         parcel.writeInt(i7);
         boolean z = this.h;
-        r7f.q(parcel, 8, 4);
+        i7f.q(parcel, 8, 4);
         parcel.writeInt(z ? 1 : 0);
-        r7f.l(parcel, 9, this.n);
-        r7f.s(parcel, r);
+        i7f.l(parcel, 9, this.n);
+        i7f.s(parcel, r);
     }
 }

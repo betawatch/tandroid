@@ -1,32 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class uj0 {
-    public final long a;
+public final class uj0 implements q6a {
+    public final wj0 a;
     public final long b;
     public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public uj0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+    public uj0(wj0 wj0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = wj0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
-        }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return wkc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    @Override // q6a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // q6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // q6a
+    public final p6a f(long j) {
+        s6a s6aVar = new s6a(j, vj0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new p6a(s6aVar, s6aVar);
+    }
+
+    @Override // q6a
+    public final long h() {
+        return this.b;
     }
 }

@@ -1,23 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class x0f extends c4 {
-    public static final Parcelable.Creator<x0f> CREATOR = new mve((byte) 19);
-    public final boolean a;
-
-    public x0f(boolean z) {
-        this.a = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        r7f.s(parcel, r);
+public abstract class x0f {
+    public static x46 a() {
+        w46 w46Var = (w46) zl7.c().a(w46.class);
+        sje sjeVar = w46Var.b;
+        sjeVar.getClass();
+        hbf hbfVar = w46Var.a;
+        x46 x46Var = new x46(sjeVar, hbfVar, (Executor) w46Var.c.a.get());
+        k7d k7dVar = new k7d();
+        k7dVar.c = x46Var.f;
+        r0e r0eVar = new r0e((byte) 8);
+        r0eVar.c = x46.e();
+        k7dVar.d = new u1f(r0eVar);
+        ny nyVar = new ny(k7dVar, 1);
+        Task task = hbfVar.e;
+        gwb.c(1, new ne1(hbfVar, nyVar, wue.c, task.isSuccessful() ? (String) task.getResult() : m86.c.a(hbfVar.g), (byte) 3));
+        ((AtomicInteger) ((sje) x46Var.d.get()).b).incrementAndGet();
+        return x46Var;
     }
 }

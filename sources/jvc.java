@@ -2,45 +2,37 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jvc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kvc b;
+    public final /* synthetic */ mvc b;
 
-    public /* synthetic */ jvc(kvc kvcVar, byte b) {
+    public /* synthetic */ jvc(mvc mvcVar, byte b) {
         this.a = b;
-        this.b = kvcVar;
+        this.b = mvcVar;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        kvc kvcVar = this.b;
+        mvc mvcVar = this.b;
         switch (b) {
             case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                kvcVar.d = intValue;
-                kvcVar.e = intValue;
-                kvcVar.f = intValue;
-                kvcVar.h = intValue;
-                kvcVar.n = intValue;
-                kvcVar.invalidate();
+                mvcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mvcVar.invalidate();
+                break;
+            case 1:
+                mvcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mvcVar.invalidate();
+                break;
+            case 2:
+                mvcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mvcVar.invalidate();
                 break;
             default:
-                kvcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kvcVar.d = bm.X1(floatValue, kvcVar.G, bm.M(56.0f));
-                kvcVar.e = bm.X1(floatValue, kvcVar.G, bm.M(36.0f));
-                kvcVar.f = bm.X1(floatValue, kvcVar.G, bm.M(60.0f));
-                kvcVar.h = bm.X1(floatValue, kvcVar.G, bm.M(36.0f));
-                kvcVar.n = bm.X1(floatValue, kvcVar.G, bm.M(64.0f));
-                kvcVar.r = bm.X1(floatValue, 0, bm.M(50.0f));
-                kvcVar.s = bm.X1(floatValue, 0, bm.M(20.0f));
-                kvcVar.w = bm.X1(floatValue, 0, 0);
-                kvcVar.x = bm.X1(floatValue, 0, bm.M(-20.0f));
-                kvcVar.y = bm.X1(floatValue, 0, bm.M(-40.0f));
-                kvcVar.invalidate();
+                mvcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mvcVar.invalidate();
                 break;
         }
     }

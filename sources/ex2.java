@@ -1,65 +1,186 @@
 // default package
 
+import android.accounts.Account;
+import android.content.ContentResolver;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.ContactsContract;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ex2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sx2 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+    public final /* synthetic */ px2 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ ex2(sx2 sx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = sx2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    public /* synthetic */ ex2(px2 px2Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = px2Var;
+        this.c = arrayList;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x01a3, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x01a5, code lost:
+    
+        r12.close();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
+    
+        lf4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x018e, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        sx2 sx2Var = this.b;
-        switch (b) {
+        Cursor cursor;
+        long j;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                sx2Var.E(hashMap2, arrayList, hashMap, true);
-                sx2Var.N();
-                sx2Var.getNotificationCenter().k(25, new Object[0]);
-                sx2Var.getNotificationCenter().k(26, new Object[0]);
+                px2 px2Var = this.b;
+                ArrayList arrayList = this.c;
+                long currentTimeMillis = System.currentTimeMillis();
+                try {
+                    try {
+                        Account account = px2Var.a;
+                        if (!px2.w() || account == null) {
+                            return;
+                        }
+                        if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
+                            return;
+                        }
+                        SharedPreferences sharedPreferences = li7.s1(px2Var.currentAccount).a4;
+                        boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
+                        boolean z2 = !z;
+                        if (!z) {
+                            sharedPreferences.edit().putBoolean("contacts_updated_v7", true).commit();
+                        }
+                        ContentResolver contentResolver = a.b.getContentResolver();
+                        Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
+                        try {
+                            try {
+                                vn6 vn6Var = new vn6();
+                                if (query == null) {
+                                    j = currentTimeMillis;
+                                    cursor = query;
+                                    break;
+                                } else {
+                                    vn6 vn6Var2 = new vn6();
+                                    ArrayList arrayList2 = new ArrayList();
+                                    while (query.moveToNext()) {
+                                        long j2 = query.getLong(i);
+                                        j = currentTimeMillis;
+                                        try {
+                                            long j3 = query.getLong(1);
+                                            if (j3 != 0) {
+                                                if (account.name.equals(query.getString(2))) {
+                                                    if (!z || vn6Var2.h(j3) >= 0) {
+                                                        arrayList2.add(Long.valueOf(j2));
+                                                    } else {
+                                                        vn6Var2.k(j3, Long.valueOf(j2));
+                                                    }
+                                                }
+                                                vn6Var.k(j3, Long.valueOf(j2));
+                                            }
+                                            currentTimeMillis = j;
+                                            i = 0;
+                                        } catch (Exception e) {
+                                            e = e;
+                                            cursor = query;
+                                            try {
+                                                lf4.g(e, true);
+                                                break;
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                if (cursor != null) {
+                                                    cursor.close();
+                                                }
+                                                throw th;
+                                            }
+                                        }
+                                    }
+                                    j = currentTimeMillis;
+                                    query.close();
+                                    try {
+                                        lf4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + vn6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + px2Var.currentAccount);
+                                        if (!arrayList2.isEmpty()) {
+                                            px2Var.k(contentResolver, account, arrayList2, vn6Var2, vn6Var);
+                                        }
+                                        ArrayList arrayList3 = null;
+                                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
+                                            if (!z || vn6Var.h(tL_contact.user_id) < 0) {
+                                                if (arrayList3 == null) {
+                                                    arrayList3 = new ArrayList();
+                                                }
+                                                px2Var.b(arrayList3, px2Var.getMessagesController().X1(Long.valueOf(tL_contact.user_id)));
+                                                if (arrayList3.size() > 450) {
+                                                    contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                                    arrayList3.clear();
+                                                }
+                                            }
+                                        }
+                                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                                            contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                            arrayList3.clear();
+                                        }
+                                        cursor = null;
+                                        break;
+                                    } catch (Exception e2) {
+                                        e = e2;
+                                        cursor = null;
+                                        lf4.g(e, true);
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                cursor = query;
+                                if (cursor != null) {
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            j = currentTimeMillis;
+                        }
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = currentTimeMillis;
+                    }
+                } catch (Throwable th3) {
+                    th = th3;
+                    cursor = null;
+                }
                 break;
             case 1:
-                sx2Var.E(hashMap2, arrayList, hashMap, true);
-                sx2Var.N();
-                sx2Var.getNotificationCenter().k(25, new Object[0]);
-                sx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 2:
-                sx2Var.E(hashMap2, arrayList, hashMap, true);
-                break;
-            case 3:
-                sx2Var.E(hashMap2, arrayList, hashMap, true);
-                sx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
+                px2 px2Var2 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size = arrayList4.size();
+                while (i < size) {
+                    Object obj = arrayList4.get(i);
+                    i++;
+                    px2Var2.j(((TLRPC.User) obj).id);
+                }
+                return;
             default:
-                sx2Var.d0 = arrayList;
-                sx2Var.e0 = hashMap2;
-                sx2Var.c0 = hashMap;
-                break;
+                this.b.i(this.c, false);
+                return;
         }
-    }
-
-    public /* synthetic */ ex2(sx2 sx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = sx2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
     }
 }

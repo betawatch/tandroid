@@ -3,12 +3,12 @@
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class y55 implements hp5 {
+public final class y55 implements gp5 {
     public LatLngBounds a;
 
-    public final np5 a() {
+    public final mp5 a() {
         LatLngBounds latLngBounds = this.a;
         LatLng latLng = latLngBounds.a;
         double d = latLng.a;
@@ -20,6 +20,6 @@ public final class y55 implements hp5 {
             d3 += 360.0d;
         }
         LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new np5(latLng3.a, latLng3.b);
+        return new mp5(latLng3.a, latLng3.b);
     }
 }

@@ -1,26 +1,15 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public interface t26 extends s26 {
-    Object call(Object... objArr);
+public interface t26 extends r26, sv4 {
+    boolean isExternal();
 
-    Object callBy(Map map);
+    boolean isInfix();
 
-    List getParameters();
+    boolean isInline();
 
-    y26 getReturnType();
+    boolean isOperator();
 
-    List getTypeParameters();
-
-    z26 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    boolean isSuspend();
 }

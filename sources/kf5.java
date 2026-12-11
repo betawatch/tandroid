@@ -6,15 +6,15 @@ import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public abstract class kf5 extends mf9 implements GroupCallMessagesController.CallMessageListener {
+public abstract class kf5 extends df9 implements GroupCallMessagesController.CallMessageListener {
     public List c;
     public boolean d;
     public int e;
     public TLRPC.InputGroupCall f;
 
-    @Override // mf9
+    @Override // df9
     public final int b() {
         List list = this.c;
         if (list != null) {
@@ -40,12 +40,12 @@ public abstract class kf5 extends mf9 implements GroupCallMessagesController.Cal
         }
         int size = this.c.size() - 1;
         this.c.remove(size);
-        s(size);
+        r(size);
     }
 
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        if5 if5Var = (if5) ig9Var;
+    @Override // df9
+    public final void t(zf9 zf9Var, int i) {
+        if5 if5Var = (if5) zf9Var;
         List list = this.c;
         if (list == null || list.size() <= i) {
             return;

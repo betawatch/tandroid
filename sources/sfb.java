@@ -1,432 +1,536 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class sfb {
-    public jc6 a;
-    public bn b;
-    public final fc6 c;
-    public xm d;
-    public StaticLayout e;
-    public xm f;
-    public StaticLayout g;
-    public qfb[] h;
-    public final ArrayList i;
-    public final Stack j;
-    public final wl0 k;
-    public int l;
-    public int m;
-    public CharSequence n;
-    public pfb o;
-    public pfb p;
-    public boolean q;
-    public final gn r;
-    public final qg6 s;
-    private Path t;
-    public final AtomicReference u;
-    public final /* synthetic */ tfb v;
+public final /* synthetic */ class sfb implements to3 {
+    public final /* synthetic */ zfb a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ tfb c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ long f;
 
-    public sfb(tfb tfbVar) {
-        this.v = tfbVar;
-        this.c = new fc6(tfbVar);
-        ArrayList arrayList = new ArrayList();
-        this.i = arrayList;
-        this.j = new Stack();
-        this.n = "";
-        this.r = new gn(tfbVar.L, 0L, 400L, t63.h);
-        this.t = new Path();
-        this.u = new AtomicReference();
-        this.k = new wl0(tfbVar, arrayList, new hoa(this, (byte) 20));
-        qg6 qg6Var = new qg6();
-        this.s = qg6Var;
-        qg6Var.l(this.t);
-        qg6Var.j(4.0f);
-        qg6Var.g(nwb.r1(0.3f, -1), nwb.r1(0.1f, -1), nwb.r1(0.2f, -1), nwb.r1(0.7f, -1));
-        qg6Var.setCallback(tfbVar);
+    public /* synthetic */ sfb(zfb zfbVar, int i, tfb tfbVar, long j, long j2, long j3) {
+        this.a = zfbVar;
+        this.b = i;
+        this.c = tfbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
     }
 
-    public final int a(int i) {
-        int i2;
-        pfb pfbVar = this.o;
-        int i3 = 0;
-        if (pfbVar != null) {
-            i2 = bm.M(8.0f) + pfbVar.b();
-        } else {
-            i2 = 0;
-        }
-        pfb pfbVar2 = this.p;
-        if (pfbVar2 != null) {
-            i3 = bm.M(8.0f) + pfbVar2.b();
-        }
-        int i4 = i2 + i3;
-        StaticLayout staticLayout = this.e;
-        tfb tfbVar = this.v;
-        if (staticLayout == null) {
-            return i - ((tfbVar.H << 1) + this.l);
-        }
-        int lineCount = staticLayout.getLineCount();
-        if (!tfbVar.b) {
-            return i - ((tfbVar.H << 1) + this.l);
-        }
-        return (i - ((Math.min(3, lineCount) + 1) * tfbVar.c.getFontMetricsInt(null))) - i4;
-    }
-
-    public final void b(Canvas canvas, float f) {
-        Canvas canvas2;
-        tfb tfbVar = this.v;
-        ufb ufbVar = tfbVar.L;
-        float d = this.r.d(this.q);
-        if (f > 0.0f) {
-            float U1 = bm.U1(f, 0.7f * f, d);
-            if (U1 >= 1.0f) {
-                c(canvas, d);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, ufbVar.getWidth(), ufbVar.getHeight(), (int) (U1 * 255.0f), 31);
-                c(canvas2, d);
-                canvas2.restore();
-            }
-            if (d > 0.0f || this.q) {
-                qg6 qg6Var = this.s;
-                qg6Var.setAlpha((int) (d * 255.0f * U1));
-                qg6Var.draw(canvas2);
-                tfbVar.invalidate();
-            }
-        }
-    }
-
-    public final void c(Canvas canvas, float f) {
+    /* JADX WARN: Code restructure failed: missing block: B:186:0x02e1, code lost:
+    
+        if (zfb.d(r5, r9[r19]) > zfb.d(r5, r8[r19])) goto L162;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:184:0x02cf  */
+    /* JADX WARN: Removed duplicated region for block: B:189:0x02fd  */
+    /* JADX WARN: Removed duplicated region for block: B:192:0x02f8  */
+    @Override // to3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(String str, int[] iArr, boolean z) {
         int i;
+        long j;
         ArrayList arrayList;
-        ArrayList arrayList2;
-        int i2;
-        tfb tfbVar = this.v;
-        PorterDuffColorFilter porterDuffColorFilter = tfbVar.a;
-        ufb ufbVar = tfbVar.L;
-        if (this.o != null) {
-            canvas.save();
-            canvas.translate(tfbVar.G, tfbVar.H);
-            pfb pfbVar = this.o;
-            int width = tfbVar.getWidth();
-            int i3 = tfbVar.G;
-            pfbVar.a(canvas, (width - i3) - i3);
-            int M = bm.M(8.0f) + this.o.b();
-            canvas.restore();
-            i = M;
-        } else {
-            i = 0;
-        }
-        canvas.save();
-        canvas.translate(tfbVar.G, tfbVar.H + i);
-        if (this.c.g(canvas)) {
-            tfbVar.invalidate();
-        }
-        canvas.restore();
-        float f2 = 0.0f;
-        boolean z = f > 0.0f;
-        this.t.rewind();
-        ArrayList arrayList3 = this.i;
-        if (arrayList3.isEmpty() && this.g != null) {
-            if (ufbVar.W.w()) {
-                canvas.save();
-                canvas.translate(tfbVar.G, tfbVar.H + i);
-                ufbVar.W.V(canvas);
-                canvas.restore();
-            }
-            if (this.g != null) {
-                canvas.save();
-                canvas.translate(tfbVar.G, tfbVar.H + i);
-                d(this.g, canvas, arrayList3);
-                xm update = bn.update(0, tfbVar, this.f, this.g);
-                this.f = update;
-                bn.drawAnimatedEmojis(canvas, this.g, update, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                arrayList = arrayList3;
-                canvas.restore();
-                if (z) {
-                    f(this.g, tfbVar.G, tfbVar.H + i);
-                }
-            } else {
-                arrayList = arrayList3;
-            }
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    qfb[] qfbVarArr = this.h;
-                    if (i4 >= qfbVarArr.length) {
-                        break;
-                    }
-                    qfb qfbVar = qfbVarArr[i4];
-                    if (qfbVar != null) {
-                        canvas.save();
-                        float f3 = qfbVar.c;
-                        float f4 = qfbVar.e;
-                        float f5 = tfbVar.x;
-                        if (f3 != f4) {
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            float U1 = bm.U1(f3, f4, f5);
-                            float U12 = bm.U1(qfbVar.d, qfbVar.f, t63.g.getInterpolation(tfbVar.x));
-                            canvas.translate(tfbVar.G + U1, tfbVar.H + i + U12);
-                            if (z) {
-                                f(qfbVar.b, tfbVar.G + U1, tfbVar.H + i + U12);
-                            }
-                            qfbVar.b.draw(canvas);
-                            xm update2 = bn.update(0, tfbVar, qfbVar.a, qfbVar.b);
-                            qfbVar.a = update2;
-                            bn.drawAnimatedEmojis(canvas, qfbVar.b, update2, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                        } else if (f5 != f2) {
-                            canvas.translate(tfbVar.G + f4, tfbVar.H + i + qfbVar.f);
-                            canvas.saveLayerAlpha(0.0f, 0.0f, qfbVar.b.getWidth(), qfbVar.b.getHeight(), (int) (tfbVar.x * 255.0f), 31);
-                            d(qfbVar.b, canvas, arrayList);
-                            if (z) {
-                                f(qfbVar.b, tfbVar.G + qfbVar.e, tfbVar.H + i + qfbVar.f);
-                            }
-                            qfbVar.b.draw(canvas);
-                            xm update3 = bn.update(0, tfbVar, qfbVar.a, qfbVar.b);
-                            qfbVar.a = update3;
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            bn.drawAnimatedEmojis(canvas, qfbVar.b, update3, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, tfbVar.x, porterDuffColorFilter);
-                            canvas.restore();
-                        }
-                        canvas.restore();
-                        i4 = i2 + 1;
-                        arrayList = arrayList2;
-                        f2 = 0.0f;
-                    }
-                    arrayList2 = arrayList;
-                    i2 = i4;
-                    i4 = i2 + 1;
-                    arrayList = arrayList2;
-                    f2 = 0.0f;
-                }
-            }
-        } else if (this.e != null) {
-            canvas.save();
-            canvas.translate(tfbVar.G, tfbVar.H + i);
-            if (ufbVar.W.w()) {
-                ufbVar.W.V(canvas);
-            }
-            d(this.e, canvas, arrayList3);
-            xm update4 = bn.update(0, tfbVar, this.d, this.e);
-            this.d = update4;
-            bn.drawAnimatedEmojis(canvas, this.e, update4, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-            canvas.restore();
-            if (z) {
-                f(this.e, tfbVar.G, tfbVar.H + i);
-            }
-        }
-        if (this.p != null) {
-            canvas.save();
-            canvas.translate(tfbVar.G, (bm.X1(tfbVar.x, this.m, this.l) + tfbVar.H) - this.p.b());
-            pfb pfbVar2 = this.p;
-            int width2 = tfbVar.getWidth();
-            int i5 = tfbVar.G;
-            pfbVar2.a(canvas, (width2 - i5) - i5);
-            canvas.restore();
-        }
-    }
-
-    public final void d(StaticLayout staticLayout, Canvas canvas, ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            staticLayout.draw(canvas);
-        } else {
-            wxa.g(this.v, false, -1, 0, this.u, 0, staticLayout, arrayList, canvas, false);
-        }
-    }
-
-    public final void e(int i) {
+        wfb wfbVar;
         int i2;
         int i3;
-        tfb tfbVar = this.v;
-        ufb ufbVar = tfbVar.L;
-        TextPaint textPaint = tfbVar.d;
-        sfb[] sfbVarArr = tfbVar.r;
-        TextPaint textPaint2 = tfbVar.c;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        Stack stack = this.j;
-        ArrayList arrayList = this.i;
-        if (isEmpty) {
-            this.e = null;
-            this.l = 0;
-            pfb pfbVar = this.o;
-            if (pfbVar != null) {
-                i3 = bm.M(4.0f) + pfbVar.b();
-                this.l = i3;
-            } else {
-                i3 = 0;
-            }
-            pfb pfbVar2 = this.p;
-            if (pfbVar2 != null) {
-                i3 = op9.w(4.0f, pfbVar2.b(), i3);
-                this.l = i3;
-            }
-            this.m = i3;
-            if (this == sfbVarArr[0]) {
-                tfbVar.w = null;
-            }
-            this.g = null;
-            stack.addAll(arrayList);
-            arrayList.clear();
+        int i4;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        int i5;
+        int i6;
+        float f;
+        float f2;
+        int i7;
+        int i8;
+        float f3;
+        char charAt;
+        long j2;
+        char c;
+        boolean z2;
+        char c2;
+        float f4;
+        int[] iArr2;
+        StringBuilder sb;
+        int i9;
+        int i10;
+        zfb zfbVar = this.a;
+        if (zfbVar.h || this.b != zfbVar.g) {
             return;
         }
-        StaticLayout a = tfb.a(i, textPaint2, this.n);
-        this.e = a;
-        this.l = a.getHeight();
-        pfb pfbVar3 = this.o;
-        int M = pfbVar3 != null ? bm.M(8.0f) + pfbVar3.b() : 0;
-        pfb pfbVar4 = this.p;
-        if (pfbVar4 != null) {
-            this.l = op9.w(8.0f, pfbVar4.b(), this.l);
+        zfbVar.j();
+        tfb tfbVar = this.c;
+        if (str == null) {
+            zfbVar.w = null;
+            zfbVar.p = false;
+            if (zfbVar.q) {
+                tfbVar.c = true;
+                zfbVar.f();
+                return;
+            }
+            zfbVar.o = false;
+            ufb ufbVar = zfbVar.t;
+            if (ufbVar != null) {
+                ufbVar.c();
+                return;
+            }
+            return;
         }
-        this.l += M;
-        float measureText = textPaint2.measureText(" ");
-        boolean z = this.e.getLineCount() > 3;
-        tfbVar.b = z;
-        if (z) {
-            i2 = 3;
-            if (this.e.getLineCount() == 4) {
-                if (TextUtils.getTrimmedLength(this.n.subSequence(this.e.getLineStart(2), this.e.getLineEnd(2))) == 0) {
-                    tfbVar.b = false;
-                }
+        zfbVar.q = true;
+        StringBuilder sb2 = new StringBuilder();
+        int[] iArr3 = new int[iArr == null ? 0 : iArr.length];
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = -1;
+        while (true) {
+            if (iArr == null) {
+                i = 2;
+                break;
             }
-        } else {
-            i2 = 3;
-        }
-        if (tfbVar.b) {
-            float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
-            if (this == sfbVarArr[0]) {
-                String M0 = kh6.M0(2131745003, null);
-                tfbVar.w = tfb.a(i, textPaint, M0);
-                tfbVar.h = ((tfbVar.H + M) + topPadding) - bm.O(0.3f);
-                tfbVar.n = (tfbVar.G + i) - textPaint.measureText(M0);
+            int i14 = i11 + 3;
+            i = 2;
+            if (i14 >= iArr.length) {
+                break;
             }
-            int topPadding2 = this.e.getTopPadding() + this.e.getLineBottom(2);
-            pfb pfbVar5 = this.o;
-            int M2 = topPadding2 + (pfbVar5 != null ? bm.M(8.0f) + pfbVar5.b() : 0);
-            pfb pfbVar6 = this.p;
-            this.m = M2 + (pfbVar6 != null ? bm.M(8.0f) + pfbVar6.b() : 0);
-            this.g = tfb.a(i, textPaint2, this.n.subSequence(0, this.e.getLineEnd(2)));
-            stack.addAll(arrayList);
-            arrayList.clear();
-            wxa.c(ufbVar, this.e, stack, arrayList);
-            float lineRight = this.e.getLineRight(2) + measureText;
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    qfb[] qfbVarArr = this.h;
-                    if (i4 >= qfbVarArr.length) {
-                        break;
-                    }
-                    qfb qfbVar = qfbVarArr[i4];
-                    if (qfbVar != null) {
-                        bn.release(ufbVar, qfbVar.a);
-                    }
-                    i4++;
-                }
-            }
-            this.h = new qfb[this.e.getLineCount() - 3];
-            if (arrayList.isEmpty()) {
-                for (int i5 = i2; i5 < this.e.getLineCount(); i5++) {
-                    int lineStart = this.e.getLineStart(i5);
-                    int lineEnd = this.e.getLineEnd(i5);
-                    CharSequence subSequence = this.n.subSequence(Math.min(lineStart, lineEnd), Math.max(lineStart, lineEnd));
-                    if (TextUtils.isEmpty(subSequence)) {
-                        this.h[i5 - 3] = null;
+            long j3 = (iArr[i11 + 2] + iArr[i14]) / 2;
+            StringBuilder sb3 = sb2;
+            long j4 = this.d;
+            long j5 = j3 + j4;
+            int i15 = i11;
+            if (j5 >= this.e && j5 < this.f && iArr[i15] >= 0) {
+                int i16 = i15 + 1;
+                if (iArr[i16] <= str.length() && iArr[i15] < iArr[i16]) {
+                    if (sb3.length() > 0) {
+                        String substring = (i13 != i15 + (-4) || (i9 = iArr[i15 + (-3)]) > (i10 = iArr[i15])) ? " " : str.substring(i9, i10);
+                        sb = sb3;
+                        sb.append(substring);
                     } else {
-                        StaticLayout a2 = tfb.a(i, textPaint2, subSequence);
-                        qfb qfbVar2 = new qfb();
-                        this.h[i5 - 3] = qfbVar2;
-                        qfbVar2.b = a2;
-                        qfbVar2.e = this.e.getLineLeft(i5);
-                        qfbVar2.f = this.e.getTopPadding() + this.e.getLineTop(i5);
-                        if (lineRight < tfbVar.n - bm.M(16.0f)) {
-                            qfbVar2.d = topPadding;
-                            qfbVar2.c = lineRight;
-                            lineRight = Math.abs(a2.getLineRight(0) - a2.getLineLeft(0)) + measureText + lineRight;
+                        sb = sb3;
+                    }
+                    iArr3[i12] = sb.length();
+                    sb.append((CharSequence) str, iArr[i15], iArr[i16]);
+                    iArr3[i12 + 1] = sb.length();
+                    int i17 = i12 + 3;
+                    iArr3[i12 + 2] = (int) (iArr[r14] + j4);
+                    i12 += 4;
+                    iArr3[i17] = (int) (j4 + iArr[i14]);
+                    i13 = i15;
+                    i11 = i15 + 4;
+                    sb2 = sb;
+                }
+            }
+            sb = sb3;
+            i11 = i15 + 4;
+            sb2 = sb;
+        }
+        tfbVar.a = sb2.toString();
+        tfbVar.b = Arrays.copyOf(iArr3, i12);
+        if (z) {
+            tfbVar.c = true;
+            zfbVar.w = null;
+            zfbVar.p = false;
+        }
+        ArrayList arrayList4 = zfbVar.s;
+        StringBuilder sb4 = new StringBuilder();
+        TreeMap treeMap = zfbVar.i;
+        Iterator it = treeMap.values().iterator();
+        int i18 = 0;
+        while (it.hasNext()) {
+            int[] iArr4 = ((tfb) it.next()).b;
+            if (iArr4 != null) {
+                i18 += iArr4.length;
+            }
+        }
+        int[] iArr5 = new int[i18];
+        int i19 = 0;
+        for (tfb tfbVar2 : treeMap.values()) {
+            if (tfbVar2.a != null && (iArr2 = tfbVar2.b) != null && iArr2.length != 0) {
+                if (sb4.length() > 0) {
+                    sb4.append(' ');
+                }
+                int length = sb4.length();
+                sb4.append(tfbVar2.a);
+                int i20 = 0;
+                while (true) {
+                    int i21 = i20 + 3;
+                    int[] iArr6 = tfbVar2.b;
+                    if (i21 < iArr6.length) {
+                        iArr5[i19] = iArr6[i20] + length;
+                        iArr5[i19 + 1] = length + iArr6[i20 + 1];
+                        int i22 = i19 + 3;
+                        iArr5[i19 + 2] = iArr6[i20 + 2];
+                        i19 += 4;
+                        iArr5[i22] = iArr6[i21];
+                        i20 += 4;
+                    }
+                }
+            }
+        }
+        String sb5 = sb4.toString();
+        if (i19 != i18) {
+            iArr5 = Arrays.copyOf(iArr5, i19);
+        }
+        od1 od1Var = zfbVar.u;
+        float f5 = zfbVar.v;
+        ArrayList arrayList5 = new ArrayList(arrayList4);
+        arrayList4.clear();
+        int length2 = iArr5.length / 4;
+        if (length2 != 0) {
+            float f6 = 0.0f;
+            if (od1Var == null || f5 <= 0.0f) {
+                f5 = 36.0f;
+            }
+            float[] fArr = new float[length2 + 1];
+            float[] fArr2 = new float[length2];
+            int i23 = 0;
+            while (i23 < length2) {
+                int i24 = i23 << 2;
+                int i25 = iArr5[i24];
+                int i26 = iArr5[i24 + 1];
+                if (i23 > 0) {
+                    int i27 = iArr5[i24 - 3];
+                    fArr2[i23] = i27 >= i25 ? 0.0f : od1Var != null ? od1Var.a(sb5.subSequence(i27, i25)) : i25 - i27;
+                }
+                int i28 = i23 + 1;
+                fArr[i28] = fArr[i23] + fArr2[i23] + (od1Var != null ? od1Var.a(sb5.subSequence(i25, i26)) : i26 - i25);
+                i23 = i28;
+            }
+            ArrayList arrayList6 = new ArrayList();
+            int i29 = 0;
+            int i30 = 0;
+            while (true) {
+                j = 700;
+                if (i29 >= length2) {
+                    break;
+                }
+                float f7 = f6;
+                if (i29 != length2 - 1 && zfb.d(iArr5, i29) <= 700) {
+                    int i31 = i29 << 2;
+                    CharSequence subSequence = sb5.subSequence(iArr5[i31], iArr5[i31 + 1]);
+                    if (subSequence.length() != 0) {
+                        char charAt2 = subSequence.charAt(subSequence.length() - 1);
+                        if (charAt2 != '.' && charAt2 != '!' && charAt2 != '?' && charAt2 != 8230 && charAt2 != 12290 && charAt2 != 65281 && charAt2 != 65311 && charAt2 != 1748) {
+                        }
+                    }
+                    i29++;
+                    f6 = f7;
+                }
+                arrayList6.add(new int[]{i30, i29});
+                i30 = i29 + 1;
+                i29++;
+                f6 = f7;
+            }
+            float f8 = f6;
+            int i32 = 0;
+            while (i32 < arrayList6.size()) {
+                int[] iArr7 = (int[]) arrayList6.get(i32);
+                if (iArr7[1] - iArr7[0] > 1) {
+                    f4 = f5;
+                    j2 = j;
+                } else {
+                    int[] iArr8 = i32 > 0 ? (int[]) arrayList6.get(i32 - 1) : null;
+                    int i33 = i32 + 1;
+                    int[] iArr9 = i33 < arrayList6.size() ? (int[]) arrayList6.get(i33) : null;
+                    if (iArr8 != null) {
+                        c = 1;
+                        if (zfb.d(iArr5, iArr8[1]) <= j) {
+                            j2 = j;
+                            if (zfb.k(fArr, fArr2, iArr8[0], iArr7[1]) <= f5) {
+                                z2 = true;
+                                c2 = (iArr9 != null || zfb.d(iArr5, iArr7[c]) > j2 || zfb.k(fArr, fArr2, iArr7[0], iArr9[c]) > f5) ? (char) 0 : c;
+                                if (z2) {
+                                    f4 = f5;
+                                } else {
+                                    if (c2 != 0) {
+                                        f4 = f5;
+                                    } else {
+                                        f4 = f5;
+                                    }
+                                    iArr8[c] = iArr7[c];
+                                    arrayList6.remove(i32);
+                                    i32 = Math.max(-1, i32 - 2);
+                                }
+                                if (c2 != 0) {
+                                    iArr9[0] = iArr7[0];
+                                    arrayList6.remove(i32);
+                                    i32 = Math.max(-1, i32 - 1);
+                                }
+                            }
                         } else {
-                            qfbVar2.d = qfbVar2.f;
-                            qfbVar2.c = qfbVar2.e;
+                            j2 = j;
+                        }
+                    } else {
+                        j2 = j;
+                        c = 1;
+                    }
+                    z2 = false;
+                    if (iArr9 != null) {
+                    }
+                    if (z2) {
+                    }
+                    if (c2 != 0) {
+                    }
+                }
+                i32++;
+                j = j2;
+                f5 = f4;
+            }
+            float f9 = f5;
+            long j6 = j;
+            ArrayList arrayList7 = new ArrayList();
+            int size = arrayList6.size();
+            int i34 = 0;
+            while (i34 < size) {
+                Object obj = arrayList6.get(i34);
+                int i35 = i34 + 1;
+                int[] iArr10 = (int[]) obj;
+                int i36 = iArr10[0];
+                int i37 = iArr10[1];
+                if (i36 == i37 || zfb.k(fArr, fArr2, i36, i37) <= f9) {
+                    arrayList2 = arrayList6;
+                    arrayList3 = arrayList4;
+                    i5 = size;
+                    i6 = i35;
+                    arrayList7.add(iArr10);
+                } else {
+                    int i38 = iArr10[0];
+                    int i39 = iArr10[1];
+                    int i40 = i39 - i38;
+                    int i41 = i40 + 1;
+                    float k = zfb.k(fArr, fArr2, i38, i39);
+                    int i42 = i40 + 2;
+                    float[] fArr3 = new float[i42];
+                    arrayList2 = arrayList6;
+                    int i43 = 1;
+                    while (i43 < i41) {
+                        int i44 = i43;
+                        int i45 = ((i38 + i43) - 1) << 2;
+                        int i46 = size;
+                        int i47 = i35;
+                        CharSequence subSequence2 = sb5.subSequence(iArr5[i45], iArr5[i45 + 1]);
+                        if (subSequence2.length() != 0 && ((charAt = subSequence2.charAt(subSequence2.length() - 1)) == ',' || charAt == ';' || charAt == ':' || charAt == 8212 || charAt == 8211 || charAt == 1548 || charAt == 12289 || charAt == 65292)) {
+                            fArr3[i44] = fArr3[i44] - 0.3f;
+                        }
+                        fArr3[i44] = fArr3[i44] - ((Math.min(500L, Math.max(0L, zfb.d(iArr5, r0))) * 0.3f) / 500.0f);
+                        i43 = i44 + 1;
+                        i38 = i38;
+                        size = i46;
+                        i35 = i47;
+                        i42 = i42;
+                        arrayList4 = arrayList4;
+                    }
+                    arrayList3 = arrayList4;
+                    i5 = size;
+                    i6 = i35;
+                    int i48 = i38;
+                    int i49 = i42;
+                    int i50 = i;
+                    int max = Math.max(i50, (int) Math.ceil(k / f9));
+                    while (true) {
+                        if (max <= i41) {
+                            float f10 = k / max;
+                            int i51 = max + 1;
+                            int[] iArr11 = new int[i50];
+                            iArr11[1] = i49;
+                            iArr11[0] = i51;
+                            float[][] fArr4 = (float[][]) Array.newInstance((Class<?>) Float.TYPE, iArr11);
+                            int[][] iArr12 = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, i51, i49);
+                            int length3 = fArr4.length;
+                            int i52 = 0;
+                            while (true) {
+                                f = Float.MAX_VALUE;
+                                if (i52 >= length3) {
+                                    break;
+                                }
+                                int i53 = i52;
+                                Arrays.fill(fArr4[i53], Float.MAX_VALUE);
+                                i52 = i53 + 1;
+                            }
+                            fArr4[0][0] = f8;
+                            int i54 = 1;
+                            while (i54 <= max) {
+                                int i55 = i54;
+                                while (true) {
+                                    f2 = f;
+                                    if (i55 <= i41 - (max - i54)) {
+                                        int i56 = i54 - 1;
+                                        int i57 = i54;
+                                        int i58 = i56;
+                                        while (i58 < i55) {
+                                            if (fArr4[i56][i58] == f2) {
+                                                i7 = i58;
+                                                i8 = i56;
+                                            } else {
+                                                i7 = i58;
+                                                i8 = i56;
+                                                float k2 = zfb.k(fArr, fArr2, i48 + i7, (i48 + i55) - 1);
+                                                if (k2 > f9) {
+                                                    f3 = k2;
+                                                    if (i55 - i7 > 1) {
+                                                    }
+                                                } else {
+                                                    f3 = k2;
+                                                }
+                                                float f11 = (f3 - f10) / f9;
+                                                float f12 = (f11 * f11) + fArr4[i8][i7] + fArr3[i55];
+                                                float f13 = (i55 - i7 != 1 || i41 <= max) ? f12 : f12 + 1.0f;
+                                                float[] fArr5 = fArr4[i57];
+                                                if (f13 < fArr5[i55]) {
+                                                    fArr5[i55] = f13;
+                                                    iArr12[i57][i55] = i7;
+                                                }
+                                            }
+                                            i58 = i7 + 1;
+                                            i56 = i8;
+                                        }
+                                        i55++;
+                                        i54 = i57;
+                                        f = f2;
+                                    }
+                                }
+                                i54++;
+                                f = f2;
+                            }
+                            if (fArr4[max][i41] == f) {
+                                max = i51;
+                                i50 = 2;
+                            } else {
+                                int size2 = arrayList7.size();
+                                while (max >= 1) {
+                                    int i59 = iArr12[max][i41];
+                                    arrayList7.add(size2, new int[]{i48 + i59, (i48 + i41) - 1});
+                                    max--;
+                                    i41 = i59;
+                                }
+                            }
+                        } else {
+                            for (int i60 = i48; i60 <= i39; i60++) {
+                                arrayList7.add(new int[]{i60, i60});
+                            }
                         }
                     }
                 }
+                arrayList6 = arrayList2;
+                size = i5;
+                i34 = i6;
+                arrayList4 = arrayList3;
+                i = 2;
+            }
+            ArrayList arrayList8 = arrayList4;
+            int i61 = 0;
+            while (i61 < arrayList7.size()) {
+                int[] iArr13 = (int[]) arrayList7.get(i61);
+                if (iArr13[0] == iArr13[1]) {
+                    int[] iArr14 = i61 > 0 ? (int[]) arrayList7.get(i61 - 1) : null;
+                    int i62 = i61 + 1;
+                    int[] iArr15 = i62 < arrayList7.size() ? (int[]) arrayList7.get(i62) : null;
+                    boolean z3 = iArr14 != null && zfb.d(iArr5, iArr14[1]) <= j6 && zfb.k(fArr, fArr2, iArr14[0], iArr13[1]) <= f9;
+                    boolean z4 = iArr15 != null && zfb.d(iArr5, iArr13[1]) <= j6 && zfb.k(fArr, fArr2, iArr13[0], iArr15[1]) <= f9;
+                    if (z3 && (!z4 || zfb.d(iArr5, iArr14[1]) <= zfb.d(iArr5, iArr13[1]))) {
+                        iArr14[1] = iArr13[1];
+                        i4 = i61 - 1;
+                        arrayList7.remove(i61);
+                    } else if (z4) {
+                        iArr15[0] = iArr13[0];
+                        i4 = i61 - 1;
+                        arrayList7.remove(i61);
+                    }
+                    i61 = i4;
+                }
+                i61++;
+            }
+            char c3 = 1;
+            int size3 = arrayList7.size();
+            int i63 = 0;
+            while (i63 < size3) {
+                Object obj2 = arrayList7.get(i63);
+                int i64 = i63 + 1;
+                int[] iArr16 = (int[]) obj2;
+                int i65 = iArr16[0];
+                int i66 = iArr16[c3];
+                int i67 = i65 << 2;
+                long j7 = iArr5[i67 + 2];
+                int i68 = 0;
+                while (true) {
+                    if (i68 >= arrayList5.size()) {
+                        wfbVar = null;
+                        break;
+                    } else {
+                        if (((wfb) arrayList5.get(i68)).a == j7) {
+                            wfbVar = (wfb) arrayList5.get(i68);
+                            break;
+                        }
+                        i68++;
+                    }
+                }
+                if (wfbVar == null) {
+                    wfbVar = new wfb();
+                    wfbVar.a = j7;
+                }
+                int i69 = i66 << 2;
+                wfbVar.b = iArr5[i69 + 3] + 300;
+                if (wfbVar.e) {
+                    i2 = size3;
+                    i3 = i64;
+                    c3 = 1;
+                } else {
+                    String substring2 = sb5.substring(iArr5[i67], iArr5[i69 + 1]);
+                    CharSequence charSequence = wfbVar.c;
+                    if (charSequence == null || !substring2.contentEquals(charSequence)) {
+                        wfbVar.c = substring2;
+                    }
+                    c3 = 1;
+                    int[] iArr17 = new int[((i66 - i65) + 1) << 2];
+                    int i70 = i65;
+                    while (i70 <= i66) {
+                        int i71 = (i70 - i65) << 2;
+                        int i72 = i70 << 2;
+                        iArr17[i71] = iArr5[i72] - iArr5[i67];
+                        iArr17[i71 + 1] = iArr5[i72 + 1] - iArr5[i67];
+                        iArr17[i71 + 2] = iArr5[i72 + 2];
+                        iArr17[i71 + 3] = iArr5[i72 + 3];
+                        i70++;
+                        size3 = size3;
+                        i64 = i64;
+                    }
+                    i2 = size3;
+                    i3 = i64;
+                    wfbVar.d = iArr17;
+                }
+                ArrayList arrayList9 = arrayList8;
+                arrayList9.add(wfbVar);
+                i63 = i3;
+                arrayList8 = arrayList9;
+                size3 = i2;
+            }
+            arrayList = arrayList8;
+            int i73 = 0;
+            while (true) {
+                int i74 = i73 + 1;
+                if (i74 >= arrayList.size()) {
+                    break;
+                }
+                ((wfb) arrayList.get(i73)).b = Math.max(((wfb) arrayList.get(i73)).a, Math.min(((wfb) arrayList.get(i73)).b, ((wfb) arrayList.get(i74)).a));
+                i73 = i74;
             }
         } else {
-            if (this == sfbVarArr[0]) {
-                tfbVar.w = null;
-            }
-            this.g = null;
-            this.m = this.l;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            wxa.c(tfbVar, this.e, stack, arrayList);
+            arrayList = arrayList4;
         }
-        int i6 = tfbVar.G;
-        int i7 = tfbVar.H;
-        wl0 wl0Var = this.k;
-        wl0Var.b = i6;
-        wl0Var.c = i7;
-    }
-
-    public final void f(Layout layout, float f, float f2) {
-        float f3 = 0.0f;
-        int i = 0;
-        while (i < layout.getLineCount()) {
-            float lineLeft = layout.getLineLeft(i);
-            tfb tfbVar = this.v;
-            float f4 = lineLeft - (tfbVar.G / 3.0f);
-            float lineRight = (tfbVar.G / 3.0f) + layout.getLineRight(i);
-            if (i == 0) {
-                f3 = layout.getLineTop(i) - (tfbVar.H / 3.0f);
-            }
-            float lineBottom = layout.getLineBottom(i);
-            float f5 = i >= layout.getLineCount() + (-1) ? (tfbVar.H / 3.0f) + lineBottom : lineBottom;
-            this.t.addRect(f + f4, f2 + f3, f + lineRight, f2 + f5, Path.Direction.CW);
-            i++;
-            f3 = f5;
+        ufb ufbVar2 = zfbVar.t;
+        if (ufbVar2 != null) {
+            ufbVar2.a(arrayList);
         }
-    }
-
-    public final void g(CharSequence charSequence, pfb pfbVar, pfb pfbVar2) {
-        this.n = charSequence;
-        this.o = pfbVar;
-        this.p = pfbVar2;
-        byte b = 0;
-        tfb tfbVar = this.v;
-        if (pfbVar != null) {
-            rfb rfbVar = new rfb(this, b);
-            pfbVar.r = tfbVar;
-            pfbVar.s = rfbVar;
-            new dj9(tfbVar);
-            pfbVar.j.setCallback(tfbVar);
-            pfbVar.h.a = tfbVar;
-            pfbVar.i.a = tfbVar;
-            pfbVar.c();
+        if (z) {
+            zfbVar.f();
         }
-        pfb pfbVar3 = this.p;
-        if (pfbVar3 != null) {
-            rfb rfbVar2 = new rfb(this, (byte) 1);
-            pfbVar3.r = tfbVar;
-            pfbVar3.s = rfbVar2;
-            new dj9(tfbVar);
-            pfbVar3.j.setCallback(tfbVar);
-            pfbVar3.h.a = tfbVar;
-            pfbVar3.i.a = tfbVar;
-            pfbVar3.c();
-        }
-        tfbVar.s = 0;
-        tfbVar.requestLayout();
     }
 }

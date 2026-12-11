@@ -1,53 +1,37 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class vyc implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ pl5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ uyc c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ zkc e;
-    public final /* synthetic */ lr7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+public final class vyc extends tzc {
+    public final /* synthetic */ hzc m0;
 
-    public vyc(pl5 pl5Var, TL_wallet.walletTransaction[] wallettransactionArr, uyc uycVar, int i, zkc zkcVar, lr7[] lr7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = pl5Var;
-        this.b = wallettransactionArr;
-        this.c = uycVar;
-        this.d = i;
-        this.e = zkcVar;
-        this.f = lr7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vyc(hzc hzcVar, Context context) {
+        super(context);
+        this.m0 = hzcVar;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        uyc uycVar = this.c;
-        if (uycVar != null) {
-            int i = this.d;
-            dv7.f(i).b(uycVar, dv7.e4);
-            dv7.f(i).b(uycVar, dv7.f4);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        hzc hzcVar = this.m0;
+        if (hzcVar.r <= 0 || getMeasuredHeight() <= hzcVar.r) {
+            return;
         }
-        zkc zkcVar = this.e;
-        if (zkcVar != null) {
-            this.f[0].n(new izb((Object) zkcVar, (Object) this.h, (Object) this.n, (byte) 29));
-        }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, hzcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        uyc uycVar = this.c;
-        if (uycVar != null) {
-            int i = this.d;
-            dv7.f(i).n(uycVar, dv7.e4);
-            dv7.f(i).n(uycVar, dv7.f4);
-        }
+    @Override // tzc
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        hzc hzcVar = this.m0;
+        hzcVar.d1(hzcVar.F0);
+        hzcVar.e1(fArr);
     }
 }

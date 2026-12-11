@@ -1,122 +1,129 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.app.Activity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.IUpdateLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class qic extends sic {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class qic extends IUpdateLayout {
+    public FrameLayout a;
+    public RadialProgress2 b;
+    public pi2 c;
+    public final Activity d;
+    public final ViewGroup e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qic(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public qic(Activity activity, ViewGroup viewGroup) {
+        super(activity, viewGroup);
+        this.d = activity;
+        this.e = viewGroup;
     }
 
-    @Override // sic
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (tic.g) {
-                    break;
-                } else if (((byte) ((tic.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & dv7.d4)) != 0) {
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void createUpdateUI(int i) {
+        ViewGroup viewGroup = this.e;
+        if (viewGroup == null || this.a != null) {
+            return;
+        }
+        Activity activity = this.d;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        frameLayout.setVisibility(4);
+        this.a.setTranslationY(am.M(44.0f));
+        this.a.setBackground(jwb.f0(1090519039, 2, -1));
+        viewGroup.addView(this.a, b1f.e(-1, 44, 83));
+        this.a.setOnClickListener(new s3d(this, i, (byte) 1));
+        pi2 pi2Var = new pi2(this, activity);
+        this.c = pi2Var;
+        pi2Var.setTextSize(am.M(15.0f));
+        this.c.setTypeface(am.o());
+        this.c.setTextColor(-1);
+        this.c.setGravity(17);
+        this.a.addView(this.c, b1f.g());
+        this.c.c(jh6.M0(2131754214, null), false, true);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
+        this.b = radialProgress2;
+        int i2 = jwb.Di;
+        radialProgress2.setColors(-1, -1, jwb.x0(null, i2, false), jwb.x0(null, i2, false));
+        this.b.p(0, 0, am.M(22.0f), am.M(22.0f));
+        this.b.setCircleRadius(am.M(11.0f));
+        this.b.setAsMini();
+    }
+
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void updateAppUpdateViews(int i, boolean z) {
+        int i2;
+        if (this.e != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            yi0 e = yi0.e();
+            String str = e.a;
+            if (((str == null || (i2 = e.b) == 0) ? null : new vi0(str, i2, e.c)) == null) {
+                FrameLayout frameLayout = this.a;
+                if (frameLayout == null || frameLayout.getTag() == null) {
+                    return;
                 }
-                break;
-            default:
-                if (tic.g) {
-                    break;
-                } else if (((byte) ((tic.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & dv7.d4)) != 0) {
-                }
-                break;
-        }
-        return tic.e(j, obj);
-    }
-
-    @Override // sic
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // sic
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // sic
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!tic.g) {
-                    tic.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+                this.a.setTag(null);
+                FrameLayout frameLayout2 = this.a;
+                if (z) {
+                    frameLayout2.animate().translationY(am.M(44.0f)).setInterpolator(r63.g).setListener(new ocb(this, (byte) 19)).setDuration(180L).start();
+                    return;
                 } else {
-                    tic.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+                    frameLayout2.setTranslationY(am.M(44.0f));
+                    this.a.setVisibility(4);
+                    return;
                 }
-            default:
-                if (!tic.g) {
-                    tic.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+            }
+            createUpdateUI(i);
+            File g = a.a.g();
+            if (g == null || !g.exists()) {
+                ((ApplicationLoaderImpl) a.a).getClass();
+                boolean z2 = yi0.e().j;
+                RadialProgress2 radialProgress2 = this.b;
+                if (z2) {
+                    radialProgress2.setIcon(3, true, z);
+                    RadialProgress2 radialProgress22 = this.b;
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    radialProgress22.o(true, yi0.e().k);
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    this.c.c(jh6.a0(null, null, 2131754211, Integer.valueOf((int) (yi0.e().k * 100.0f))), z, true);
                 } else {
-                    tic.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+                    radialProgress2.setIcon(2, true, z);
+                    this.c.c(jh6.M0(2131754214, null), z, true);
                 }
-        }
-    }
-
-    @Override // sic
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!tic.g) {
-                    tic.l(j, obj, b);
-                    break;
+            } else {
+                this.b.setIcon(15, true, z);
+                this.c.c(jh6.M0(2131754210, null), z, true);
+            }
+            if (this.a.getTag() == null) {
+                this.a.setVisibility(0);
+                this.a.setTag(1);
+                FrameLayout frameLayout3 = this.a;
+                if (z) {
+                    frameLayout3.animate().translationY(0.0f).setInterpolator(r63.g).setListener(null).setDuration(180L).start();
                 } else {
-                    tic.k(j, obj, b);
-                    break;
+                    frameLayout3.setTranslationY(0.0f);
                 }
-            default:
-                if (!tic.g) {
-                    tic.l(j, obj, b);
-                    break;
-                } else {
-                    tic.k(j, obj, b);
-                    break;
-                }
+            }
         }
     }
 
-    @Override // sic
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void updateFileProgress(Object[] objArr) {
+        if (this.a == null || this.c == null) {
+            return;
         }
-    }
-
-    @Override // sic
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
+        ((ApplicationLoaderImpl) a.a).getClass();
+        if (yi0.e().j) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            float f = yi0.e().k;
+            this.b.o(true, f);
+            this.c.setText(jh6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
+            this.a.invalidate();
         }
-    }
-
-    @Override // sic
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class ux0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class ux0 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         int i;
-        mf9 adapter;
+        df9 adapter;
         byte b = this.a;
         Object obj = this.d;
         int i2 = this.c;
@@ -55,34 +55,34 @@ public final class ux0 extends AnimatorListenerAdapter {
                 }
                 break;
             case 3:
-                kra kraVar = (kra) obj;
-                eqa[] eqaVarArr = kraVar.n0;
-                kraVar.M1.e();
-                kraVar.r1 = false;
-                int[] iArr = kraVar.p1;
+                era eraVar = (era) obj;
+                ypa[] ypaVarArr = eraVar.n0;
+                eraVar.M1.e();
+                eraVar.r1 = false;
+                int[] iArr = eraVar.p1;
                 iArr[i3] = i2;
-                for (int i4 = 0; i4 < eqaVarArr.length; i4++) {
-                    eqa eqaVar = eqaVarArr[i4];
-                    if (eqaVar != null && eqaVar.h != null && (((i = eqaVar.F) == 0 || kra.m0(i)) && (adapter = eqaVarArr[i4].h.getAdapter()) != null)) {
+                for (int i4 = 0; i4 < ypaVarArr.length; i4++) {
+                    ypa ypaVar = ypaVarArr[i4];
+                    if (ypaVar != null && ypaVar.h != null && (((i = ypaVar.F) == 0 || era.m0(i)) && (adapter = ypaVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            kraVar.w1[0].g(false);
+                            eraVar.w1[0].g(false);
                         }
-                        eqaVarArr[i4].x.x1(iArr[i3]);
-                        eqaVarArr[i4].h.c0();
+                        ypaVarArr[i4].x.x1(iArr[i3]);
+                        ypaVarArr[i4].h.c0();
                         if (adapter.b() == b2) {
-                            bm.Y3(eqaVarArr[i4].h);
+                            am.Y3(ypaVarArr[i4].h);
                         } else {
                             adapter.f();
                         }
-                        eqaVarArr[i4].n.setVisibility(8);
+                        ypaVarArr[i4].n.setVisibility(8);
                     }
                 }
-                kraVar.i1();
+                eraVar.i1();
                 break;
             default:
                 if (i3 != i2) {
-                    ((gkb) obj).Q(i3, i2);
+                    ((bkb) obj).Q(i3, i2);
                     break;
                 }
                 break;

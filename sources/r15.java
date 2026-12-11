@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class r15 {
     public final TLRPC.TL_premiumGiftOption a;
@@ -12,13 +12,13 @@ public final class r15 {
     public int e;
     public long f;
     public long g;
-    public xw8 h;
+    public ow8 h;
 
     public r15(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
         this.a = null;
         this.b = tL_premiumGiftCodeOption;
         this.c = null;
-        this.d = js8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+        this.d = zr8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
     public final String a() {
@@ -31,8 +31,8 @@ public final class r15 {
         } else if (o21.b() || tL_premiumGiftOption.store_product == null) {
             return tL_premiumGiftOption.currency;
         }
-        xw8 xw8Var = this.h;
-        return xw8Var == null ? "" : xw8Var.a().c;
+        ow8 ow8Var = this.h;
+        return ow8Var == null ? "" : ow8Var.a().c;
     }
 
     public final int b() {
@@ -55,13 +55,13 @@ public final class r15 {
         TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
         TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
         if (o21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
-            return lj0.h().e(e(), a());
+            return mj0.h().e(e(), a());
         }
         if (this.h == null) {
             return "";
         }
-        lj0.h();
-        return lj0.f(a(), 6, e(), false);
+        mj0.h();
+        return mj0.f(a(), 6, e(), false);
     }
 
     public final int d() {
@@ -86,11 +86,11 @@ public final class r15 {
         } else if (o21.b() || tL_premiumGiftOption.store_product == null) {
             return tL_premiumGiftOption.amount;
         }
-        xw8 xw8Var = this.h;
-        if (xw8Var == null) {
+        ow8 ow8Var = this.h;
+        if (ow8Var == null) {
             return 0L;
         }
-        return xw8Var.a().b;
+        return ow8Var.a().b;
     }
 
     public final long f() {

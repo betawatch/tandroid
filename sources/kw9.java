@@ -1,44 +1,115 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kw9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ mw9 a;
+public final /* synthetic */ class kw9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ww9 b;
+    public final /* synthetic */ sw9 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ kw9(mw9 mw9Var) {
-        this.a = mw9Var;
+    public /* synthetic */ kw9(ww9 ww9Var, sw9 sw9Var, long j, File file, boolean z) {
+        this.b = ww9Var;
+        this.c = sw9Var;
+        this.d = j;
+        this.e = file;
+        this.f = z;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        mw9 mw9Var = this.a;
-        lw9 lw9Var = mw9Var.a;
-        if (mw9Var.c > 0) {
-            return;
+    private final void a() {
+        ww9 ww9Var = this.b;
+        sw9 sw9Var = this.c;
+        File file = this.e;
+        long j = this.d;
+        boolean z = this.f;
+        synchronized (ww9Var.g) {
+            if (ww9Var.I || sw9Var.d || sw9Var.e) {
+                return;
+            }
+            sw9Var.e = true;
+            ((qsb) ww9Var.e).b(sw9Var.a, file.length(), file);
+            ww9Var.i.post(new kw9(ww9Var, sw9Var, j, file, z));
         }
-        CameraController.getInstance().recordVideo(lw9Var.getCameraSessionObject(), mw9Var.b, false, new kw9(mw9Var), new jw9(mw9Var, (byte) 1), lw9Var, true);
     }
 
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        mw9 mw9Var = this.a;
-        mw9Var.d = currentTimeMillis;
-        bm.r(mw9Var.h);
-        if (mw9Var.y) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        psb psbVar;
+        psb psbVar2;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                ww9 ww9Var = this.b;
+                sw9 sw9Var = this.c;
+                long j = this.d;
+                File file = this.e;
+                boolean z = this.f;
+                int i = ww9Var.b0;
+                if (i == 10 || i == 9) {
+                    return;
+                }
+                ww9Var.x(8);
+                ww9Var.m.b("output completed: generation=" + sw9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
+                ww9Var.m("completed");
+                dd3 dd3Var = ww9Var.d;
+                long j2 = sw9Var.a;
+                r rVar = (r) dd3Var.b;
+                hw5 hw5Var = rVar.W;
+                if (hw5Var != null) {
+                    rVar.W = null;
+                    rVar.m0 = true;
+                    qsb qsbVar = rVar.U;
+                    if (qsbVar == null) {
+                        psbVar2 = null;
+                    } else {
+                        synchronized (qsbVar) {
+                            osb osbVar = (osb) qsbVar.c.get(Long.valueOf(j2));
+                            if (osbVar == null || osbVar.e) {
+                                psbVar = new psb(file.length(), null, null, null, null);
+                            } else {
+                                psbVar = new psb(Math.max(osbVar.c, file.length()), osbVar.f, osbVar.g, osbVar.h, osbVar.i);
+                            }
+                        }
+                        psbVar2 = psbVar;
+                    }
+                    wmc i2 = rVar.i(file, j, psbVar2);
+                    i2.t = !z;
+                    vt6 vt6Var = new vt6(0, file.getAbsolutePath(), 0, true, 0, 0);
+                    vt6Var.x = hw5Var.c;
+                    vt6Var.y = hw5Var.d;
+                    rVar.f.H(vt6Var, i2, hw5Var.a, hw5Var.b, false, hw5Var.e);
+                    qsb qsbVar2 = rVar.U;
+                    if (qsbVar2 != null) {
+                        qsbVar2.d(false);
+                    }
+                    rVar.U = null;
+                    MediaController.y().X(false);
+                    if (rVar.b0) {
+                        rVar.b0 = false;
+                        rVar.Q = null;
+                    }
+                }
+                if (ww9Var.H) {
+                    ww9Var.s();
+                    return;
+                }
+                return;
         }
-        if (j <= 1000) {
-            mw9Var.a(false);
-            return;
-        }
-        mw9Var.a.destroy(true, null);
-        yp0 yp0Var = mw9Var.n;
-        if (yp0Var != null) {
-            yp0Var.a(mw9Var.b, str, Long.valueOf(j));
-        }
+    }
+
+    public /* synthetic */ kw9(ww9 ww9Var, sw9 sw9Var, File file, long j, boolean z) {
+        this.b = ww9Var;
+        this.c = sw9Var;
+        this.e = file;
+        this.d = j;
+        this.f = z;
     }
 }

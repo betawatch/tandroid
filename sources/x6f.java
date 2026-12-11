@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class x6f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ovf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public abstract class x6f {
+    public static void a(ui9 ui9Var, ewb ewbVar) {
+        ui9Var.p(jwb.w0(jwb.Di, ewbVar), ewbVar != null ? ewbVar.b() : jwb.I.o());
+    }
 
-    public /* synthetic */ x6f(l6f l6fVar) {
-        this.a = l6fVar.a;
-        this.b = l6fVar.b;
-        this.c = l6fVar.c;
-        this.d = l6fVar.d;
-        this.e = (ovf) l6fVar.k;
-        this.f = l6fVar.e;
-        this.g = l6fVar.f;
-        this.h = l6fVar.g;
-        this.i = l6fVar.h;
-        this.j = l6fVar.i;
-        this.k = l6fVar.j;
+    public static int b(wl0 wl0Var) {
+        if (wl0Var == null) {
+            return 0;
+        }
+        return c(wl0Var) + (Math.max(0, wl0Var.c) > 0 ? am.M(kq1.j(r4, 1, 24, 28)) : 0);
+    }
+
+    public static int c(wl0 wl0Var) {
+        if ((wl0Var == null ? 0 : wl0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return am.M(((r1 - 1) << 4) + 12);
+    }
+
+    public static int d(wl0 wl0Var) {
+        if ((wl0Var == null ? 0 : wl0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return am.M(((r1 - 1) << 4) + 8);
     }
 }

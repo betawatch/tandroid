@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ko8 {
-    public static final String a;
-    public static final String b;
+public final /* synthetic */ class ko8 implements bv4 {
+    public final /* synthetic */ byte a = 1;
 
-    static {
-        String str = wkc.a;
-        a = "0";
-        b = "1";
+    public /* synthetic */ ko8() {
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // bv4
+    public final Object invoke() {
+        gga[] ggaVarArr;
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                return (arrayList == null || (ggaVarArr = (gga[]) arrayList.toArray(new gga[0])) == null) ? tpd.a : ggaVarArr;
+            default:
+                jlb jlbVar = jlb.a;
+                return new mc6(zv8.a);
         }
-        if (obj instanceof ko8) {
-            throw null;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        throw null;
+    public /* synthetic */ ko8(lo8 lo8Var) {
     }
 }

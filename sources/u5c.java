@@ -1,21 +1,11 @@
 // default package
 
-import android.view.ViewGroup;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class u5c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public u5c(u5c u5cVar) {
-        super((ViewGroup.MarginLayoutParams) u5cVar);
-        this.a = 0;
-        this.a = u5cVar.a;
-    }
-
-    public u5c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+public abstract class u5c {
+    public static void a(View view, CharSequence charSequence) {
+        view.setTooltipText(charSequence);
     }
 }

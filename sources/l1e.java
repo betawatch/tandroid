@@ -1,18 +1,46 @@
 // default package
 
-import dalvik.system.PathClassLoader;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class l1e extends PathClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
+public final class l1e extends i0e {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // i0e
+    public final void b(lwd lwdVar, lwd lwdVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) jde.l(j, lwdVar2);
+        int size = list.size();
+        List list2 = (List) jde.l(j, lwdVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof d0e ? new szd(size) : new ArrayList(size);
+            jde.d(j, lwdVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof tce) {
+                tce tceVar = (tce) list2;
+                szd szdVar = new szd(tceVar.a.size() + size);
+                szdVar.addAll(tceVar);
+                arrayList = szdVar;
             }
+            jde.d(j, lwdVar, arrayList);
+            list2 = arrayList;
         }
-        return super.loadClass(str, z);
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        jde.d(j, lwdVar, list);
     }
 }

@@ -1,131 +1,87 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class bn0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public tjb j;
-    public Object k;
-    public Object l;
-    public gn0 m;
-    public final oj0 n;
-    public Bitmap o;
-    public int p;
+public abstract class bn0 extends ye9 {
+    public int g3;
+    public int h3;
+    public boolean i3;
+    public int j3;
+    public boolean k3;
 
-    public bn0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new oj0(0, new bz(this, (byte) 16));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
-                }
-            }
-        }
-        view.addOnAttachStateChangeListener(new id(this, (byte) 3));
+    public int G1() {
+        return am.M(203.0f);
     }
 
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
-        }
-    }
-
-    public final Bitmap b() {
-        Bitmap bitmap;
-        gn0 gn0Var = this.m;
-        if (gn0Var == null) {
-            return this.o;
-        }
-        synchronized (gn0Var.n) {
-            bitmap = !gn0Var.q ? null : gn0Var.p;
-        }
-        return bitmap == null ? this.o : bitmap;
-    }
-
-    public final boolean c() {
-        return this.l != null;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((fn0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void e() {
-        gn0 gn0Var = this.m;
-        if (gn0Var != null) {
-            synchronized (gn0Var.n) {
-                gn0Var.q = false;
-            }
-        }
-    }
-
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
-    }
-
-    public final void g(tjb tjbVar, Object obj) {
-        this.j = tjbVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj == null || Build.VERSION.SDK_INT < 31) {
-            this.l = null;
+    public final void H1() {
+        if (getLayoutParams() == null) {
             return;
         }
-        RenderNode renderNode = (RenderNode) obj;
-        RenderNode renderNode2 = new RenderNode("blurRenderNode");
-        renderNode2.setRenderEffect(RenderEffect.createBlurEffect(bm.M(35.0f), bm.M(35.0f), Shader.TileMode.CLAMP));
-        renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-        RecordingCanvas beginRecording = renderNode2.beginRecording();
-        beginRecording.drawColor(-14737633);
-        beginRecording.drawRenderNode(renderNode);
-        renderNode2.endRecording();
-        this.l = renderNode2;
+        if (!uma.f()) {
+            this.g3 = 0;
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
+        } else {
+            this.g3 = G1();
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.g3;
+        }
+    }
+
+    @Override // ye9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        if (this.g3 == 0 || e1()) {
+            super.dispatchDraw(canvas);
+        } else {
+            canvas.clipRect(0, this.g3, getMeasuredWidth(), getMeasuredHeight() + this.j3);
+            super.dispatchDraw(canvas);
+        }
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (view.getY() + view.getMeasuredHeight() >= this.g3 || this.k3 || e1()) {
+            return super.drawChild(canvas, view, j);
+        }
+        return true;
+    }
+
+    @Override // ye9, ko5
+    public final void f(Canvas canvas, RectF rectF) {
+        this.k3 = true;
+        super.f(canvas, rectF);
+        this.k3 = false;
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        H1();
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.i3 = true;
+        H1();
+        super.setPadding(getPaddingLeft(), this.h3 + this.g3, getPaddingRight(), getPaddingBottom());
+        this.i3 = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public void requestLayout() {
+        if (this.i3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.h3 = i2;
+        super.setPadding(i, i2 + this.g3, i3, i4);
     }
 }

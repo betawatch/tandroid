@@ -1,35 +1,38 @@
 // default package
 
-import android.view.Surface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class iy9 implements oz9 {
-    public final jy9 a;
-    public final oz9 b;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iy9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ce b;
 
-    public iy9(jy9 jy9Var, oz9 oz9Var) {
-        this.a = jy9Var;
-        this.b = oz9Var;
+    public /* synthetic */ iy9(ce ceVar, byte b) {
+        this.a = b;
+        this.b = ceVar;
     }
 
-    @Override // oz9
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.f3(new ku9(this, (byte) 6));
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ce ceVar = this.b;
+        switch (b) {
+            case 0:
+                am.w1(textView);
+                View d = ceVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                ceVar.d(-1).callOnClick();
+                return true;
         }
-        this.b.a(i, i2);
-    }
-
-    @Override // oz9
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // oz9
-    public final Surface getSurface() {
-        return this.b.getSurface();
     }
 }

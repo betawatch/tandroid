@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public interface d38 {
-    void D();
+public final class d38 extends xe9 {
+    @Override // xe9
+    public final boolean D(zf9 zf9Var) {
+        return true;
+    }
 
-    void a();
+    @Override // df9
+    public final int b() {
+        return c38.a().size();
+    }
 
-    void b();
+    @Override // df9
+    public final void t(zf9 zf9Var, int i) {
+        s28 s28Var = (s28) zf9Var.a;
+        c38 c38Var = (c38) c38.a().get(i);
+        s28Var.getClass();
+        s28Var.setTypeface(c38Var.b());
+        String str = c38Var.c;
+        if (str == null) {
+            str = jh6.N0(c38Var.b);
+        }
+        s28Var.setText(str);
+    }
 
-    void c(int i);
-
-    void t();
+    @Override // df9
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        s28 s28Var = new s28(viewGroup.getContext());
+        s28Var.setLayoutParams(new lf9(-1, -2));
+        return new ie9(s28Var);
+    }
 }

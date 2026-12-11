@@ -1,42 +1,25 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class nze {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : str;
+    public static final void a(qz2 qz2Var) {
+        t06 t06Var = (t06) qz2Var.get(cl5.c);
+        if (t06Var != null && !t06Var.isActive()) {
+            throw t06Var.getCancellationException();
+        }
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
+    public static final t06 b(qz2 qz2Var) {
+        t06 t06Var = (t06) qz2Var.get(cl5.c);
+        if (t06Var != null) {
+            return t06Var;
         }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return nq1.o(1, list);
-        }
-        pb5.o();
+        pb5.i(qz2Var, "Current context doesn't contain Job in it: ");
         return null;
     }
 
-    public static void c(List list, qr8 qr8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (qr8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+    public static final nr3 c(t06 t06Var, boolean z, x06 x06Var) {
+        return t06Var instanceof h16 ? ((h16) t06Var).z(z, x06Var) : t06Var.invokeOnCompletion(x06Var.k(), z, new w06(1, x06Var, x06.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

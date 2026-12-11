@@ -1,157 +1,221 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class d30 extends ro {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class d30 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public int c;
+    public int d;
+    public final /* synthetic */ p30 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(j4d j4dVar) {
-        super("progress", (byte) 0);
-        this.b = (byte) 5;
-        this.c = j4dVar;
+    public d30(p30 p30Var, Activity activity) {
+        super(activity);
+        this.e = p30Var;
+        this.a = new RectF();
+        this.b = false;
     }
 
-    @Override // ro
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                q30 q30Var = (q30) obj2;
-                q30Var.G2 = f;
-                qua titleTextView = aVar.getTitleTextView();
-                ImageView backButton = aVar.getBackButton();
-                float f2 = 1.0f - f;
-                titleTextView.setTranslationX(bm.M(-52.0f) * f2);
-                backButton.setTranslationX(bm.M(-52.0f) * f2);
-                t7 t7Var = q30Var.a2;
-                if (t7Var != null && t7Var.getSearchContainer() != null) {
-                    t7Var.getSearchContainer().setClipChildren(false);
-                    t7Var.getSearchContainer().setClipToPadding(false);
-                    t7Var.getSearchContainer().setPadding(0, 0, bm.M(bm.R1() ? 74.0f : 66.0f), 0);
-                    t7Var.getSearchContainer().setTranslationX((bm.M(-52.0f) * f2) + bm.M(bm.R1() ? 74.0f : 66.0f));
-                    if (t7Var.getSearchClearButton() != null) {
-                        t7Var.getSearchClearButton().setTranslationX(bm.M(52.0f) * f2);
-                    }
-                }
-                backButton.setScaleX(bm.U1(0.6f, 1.0f, f));
-                backButton.setScaleY(bm.U1(0.6f, 1.0f, f));
-                backButton.setAlpha(bm.U1(0.0f, 1.0f, f));
-                q30Var.b.invalidate();
-                break;
-            case 1:
-                kw1.Nd = f;
-                kw1 kw1Var = (kw1) obj2;
-                ColorMatrix colorMatrix = kw1Var.j7;
-                colorMatrix.setSaturation(f);
-                kw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                break;
-            case 2:
-                cz2 cz2Var = (cz2) obj2;
-                cz2Var.i0 = f;
-                cz2Var.invalidate();
-                break;
-            case 3:
-                rj4 rj4Var = (rj4) obj2;
-                rj4Var.y0 = f;
-                int i = rj4Var.W;
-                iwb iwbVar = rj4Var.a;
-                rj4Var.V.setColor(vo2.f(f, nwb.w0(i, iwbVar), nwb.w0(rj4Var.e0, iwbVar)));
-                cv cvVar = rj4Var.G;
-                cvVar.m1();
-                cvVar.invalidate();
-                ((rj4) obj).invalidate();
-                break;
-            case 4:
-                ((View) obj).setAlpha(f);
-                eg8 eg8Var = ((PhotoViewer) obj2).D1;
-                if (eg8Var != null) {
-                    eg8Var.setVideoThumbFlashAlpha(f);
-                    break;
-                }
-                break;
-            case 5:
-                j4d j4dVar = (j4d) obj2;
-                j4dVar.y = f;
-                j4dVar.invalidate();
-                break;
-            default:
-                wcd wcdVar = (wcd) obj2;
-                wcdVar.F = f;
-                vcd vcdVar = wcdVar.M;
-                if (vcdVar != null) {
-                    vcdVar.b(f);
-                }
-                wcdVar.invalidate();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new cz(this, (byte) 1));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        p30 p30Var = this.e;
+        x20 x20Var = p30Var.n1;
+        e30 e30Var = p30Var.i1;
+        boolean z = p30Var.j2;
+        if (p30Var.m2.size() <= 1) {
+            p30Var.q0.setBounds(0, (getMeasuredHeight() - p30Var.t1.getMeasuredHeight()) - p30Var.r0, getMeasuredWidth(), getMeasuredHeight());
+            p30Var.q0.draw(canvas);
+            if (z) {
+                e30Var.setVisibility(8);
+                return;
+            }
+            return;
+        }
+        if (x20Var.getVisibility() == 0) {
+            int M = am.M(13.0f);
+            int translationY = (int) (x20Var.getTranslationY() + ((p30Var.p2 - p30Var.r0) - M));
+            if (z) {
+                translationY = (translationY - a.getCurrentActionBarHeight()) + am.M(10.0f);
+            }
+            int M2 = am.M(20.0f) + translationY;
+            int M3 = am.M(15.0f) + getMeasuredHeight();
+            int i = p30Var.r0;
+            int i2 = M3 + i;
+            if (z || i + translationY >= a.getCurrentActionBarHeight()) {
+                f = 0.0f;
+                f2 = 1.0f;
+            } else {
+                float M4 = am.M(4.0f) + M;
+                f = Math.min(1.0f, ((a.getCurrentActionBarHeight() - translationY) - p30Var.r0) / M4);
+                int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * f);
+                translationY -= currentActionBarHeight;
+                M2 -= currentActionBarHeight;
+                i2 += currentActionBarHeight;
+                f2 = 1.0f - f;
+            }
+            int i3 = (int) ((1.0f - f) * am.m);
+            int i4 = translationY + i3;
+            int i5 = M2 + i3;
+            p30Var.q0.setBounds(0, i4, getMeasuredWidth(), i2);
+            p30Var.q0.draw(canvas);
+            RectF rectF = this.a;
+            if (z || f2 == 1.0f) {
+                f3 = 20.0f;
+                f4 = 4.0f;
+            } else {
+                f3 = 20.0f;
+                jwb.s0.setColor(jwb.w0(jwb.h5, p30Var.H0));
+                f4 = 4.0f;
+                rectF.set(p30Var.s0, p30Var.r0 + i4, getMeasuredWidth() - p30Var.s0, am.M(24.0f) + p30Var.r0 + i4);
+                canvas.drawRoundRect(rectF, am.M(12.0f) * f2, am.M(12.0f) * f2, jwb.s0);
+            }
+            if (!z && f2 != 0.0f) {
+                int M5 = am.M(36.0f);
+                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, am.M(f4) + i5);
+                int w0 = jwb.w0(jwb.xj, p30Var.H0);
+                int alpha = Color.alpha(w0);
+                jwb.s0.setColor(w0);
+                jwb.s0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
+            }
+            if (z) {
+                e30Var.setVisibility(0);
+                float max = Math.max(0.0f, ah4.A(1.0f, p30Var.G2, am.M(6.0f), am.M(f3) + ((i4 - am.m) - p30Var.r0)) - e30Var.getTop());
+                e30Var.setTranslationY(max);
+                p30Var.j1.setTranslationY(max);
+            }
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(((q30) obj2).G2);
-            case 1:
-                return Float.valueOf(kw1.Nd);
-            case 2:
-                return Float.valueOf(((cz2) obj2).i0);
-            case 3:
-                return Float.valueOf(((rj4) obj2).y0);
-            case 4:
-                return Float.valueOf(((View) obj).getAlpha());
-            case 5:
-                return Float.valueOf(((j4d) obj2).y);
-            default:
-                return Float.valueOf(((wcd) obj2).F);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x002f, code lost:
+    
+        if (r5.getY() < (am.M(12.0f) + r0.p2)) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0055, code lost:
+    
+        r0.dismiss();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0059, code lost:
+    
+        return true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
+    
+        if (r5.getY() < (getMeasuredHeight() - am.M(((r0.D0() || r0.o2) ? 0 : 52) + ru7.U2))) goto L21;
+     */
+    @Override // android.view.ViewGroup
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            p30 p30Var = this.e;
+            if (p30Var.p2 != 0 && p30Var.i1.getAlpha() == 0.0f) {
+                if (p30Var.p1.b() > 0) {
+                }
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d30(FrameLayout frameLayout, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        this.c = frameLayout;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        p30 p30Var = this.e;
+        p30Var.P0();
+        p30Var.O0();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(wcd wcdVar) {
-        super("clipProgress", (byte) 0);
-        this.b = (byte) 6;
-        this.c = wcdVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        p30 p30Var = this.e;
+        s20 s20Var = p30Var.t1;
+        s20 s20Var2 = p30Var.X1;
+        x20 x20Var = p30Var.n1;
+        int size = View.MeasureSpec.getSize(i2);
+        int size2 = View.MeasureSpec.getSize(i);
+        if (size != this.c || size2 != this.d) {
+            if (s20Var2.getTag() != null) {
+                p30Var.L0(false, false);
+            }
+            this.d = size2;
+            this.c = size;
+        }
+        this.b = true;
+        s20Var.setVisibility((p30Var.l1 || p30Var.d) ? 4 : 0);
+        p30Var.k1.setVisibility(s20Var.getVisibility());
+        int paddingTop = size - getPaddingTop();
+        ((FrameLayout.LayoutParams) x20Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + am.m;
+        ((FrameLayout.LayoutParams) p30Var.j1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + am.m;
+        ((FrameLayout.LayoutParams) s20Var2.getLayoutParams()).topMargin = -getPaddingTop();
+        int M2 = am.M(ru7.I2 + ((p30Var.D0() || p30Var.o2) ? 0 : 52));
+        if (p30Var.m2.size() > 1) {
+            M2 += (am.M(56.0f) * p30Var.m2.size()) + p30Var.r0;
+        }
+        if (p30Var.m1 || p30Var.d) {
+            M = am.M(8.0f);
+        } else {
+            if (M2 >= paddingTop) {
+                M2 = (int) ((paddingTop / 5) * 3.5f);
+            }
+            M = am.M(8.0f) + (paddingTop - M2);
+            if (M > paddingTop - am.M(((p30Var.D0() || p30Var.o2) ? 0 : 52) + ru7.z5)) {
+                M = paddingTop - am.M(((p30Var.D0() || p30Var.o2) ? 0 : 52) + ru7.z5);
+            }
+            if (M < 0) {
+                M = 0;
+            }
+        }
+        if (p30Var.k2) {
+            M = 0;
+        }
+        if (x20Var.getPaddingTop() != M) {
+            x20Var.setPadding(0, M, 0, (p30Var.m1 && p30Var.d) ? 0 : x20Var.getPaddingBottom());
+        }
+        this.b = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+        getMeasuredHeight();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(PhotoViewer photoViewer) {
-        super("flashViewAlpha", (byte) 0);
-        this.b = (byte) 4;
-        this.c = photoViewer;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.e.I && super.onTouchEvent(motionEvent);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(kw1 kw1Var) {
-        super("", (byte) 0);
-        this.b = (byte) 1;
-        this.c = kw1Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(q30 q30Var) {
-        super("actionBarSlide", (byte) 0);
-        this.b = (byte) 0;
-        this.c = q30Var;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b) {
+            return;
+        }
+        super.requestLayout();
     }
 }

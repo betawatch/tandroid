@@ -1,54 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pf6 implements RequestDelegate {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pf6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sf6 b;
+    public final /* synthetic */ rf6 b;
 
-    public /* synthetic */ pf6(sf6 sf6Var, byte b) {
+    public /* synthetic */ pf6(rf6 rf6Var, byte b) {
         this.a = b;
-        this.b = sf6Var;
+        this.b = rf6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sf6 sf6Var = this.b;
+        rf6 rf6Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    xi7.s1(sf6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                rf6Var.u();
+                ru7.f(rf6Var.e).k(ru7.H2, Long.valueOf(rf6Var.s.id));
+                rf6Var.E(true);
                 break;
             case 1:
-                bm.f3(new ry5(this.b, tLObject, tL_error, false, (byte) 14));
+                rf6Var.A();
                 break;
             case 2:
-                int i = sf6Var.e;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                        bm.f3(new qf6(sf6Var, (byte) 7));
-                        break;
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    xi7.s1(i).k4(updates.users, false);
-                    xi7.s1(i).d4(updates.chats, false);
-                    xi7.s1(i).Z3(updates, false);
+                rf6Var.B();
+                break;
+            case 3:
+                ru7.f(rf6Var.e).k(ru7.H2, Long.valueOf(rf6Var.j()));
+                break;
+            case 4:
+            case 7:
+                rf6Var.G();
+                break;
+            case 5:
+                rf6Var.B();
+                break;
+            case 6:
+                if (!rf6Var.w) {
+                    rf6Var.x();
                     break;
                 }
                 break;
+            case 8:
+                rf6Var.A();
+                break;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    xi7.s1(sf6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                rf6Var.f();
                 break;
         }
     }

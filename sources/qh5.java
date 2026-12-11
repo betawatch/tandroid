@@ -12,10 +12,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class qh5 extends hj1 {
-    public aj1 A0;
+public final class qh5 extends fj1 {
+    public yi1 A0;
     public float B0;
     public boolean C0;
 
@@ -24,112 +24,130 @@ public final class qh5 extends hj1 {
         this.d = true;
     }
 
-    @Override // hj1
-    public final void B0() {
-        cv cvVar = new cv(this, getParentActivity(), this.resourceProvider, (byte) 24);
-        this.N = cvVar;
-        cvVar.setOnScrollListener(new qq2(this, (byte) 18));
+    @Override // fj1
+    public final void A0() {
+        z0();
+        ye9 ye9Var = this.N;
+        if (ye9Var != null) {
+            ye9Var.setBackgroundColor(getThemedColor(jwb.a7));
+        }
+        FrameLayout frameLayout = this.P;
+        if (frameLayout == null || !(frameLayout.getBackground() instanceof zo2)) {
+            return;
+        }
+        Drawable drawable = ((zo2) this.P.getBackground()).a;
+        if (drawable instanceof ColorDrawable) {
+            ((ColorDrawable) drawable).setColor(jwb.w0(jwb.d6, this.resourceProvider));
+            this.P.invalidate();
+        }
+    }
+
+    @Override // fj1
+    public final void C0() {
+        bv bvVar = new bv(this, getParentActivity(), this.resourceProvider, (byte) 24);
+        this.N = bvVar;
+        bvVar.setOnScrollListener(new pq2(this, (byte) 18));
         this.N.setSections(true);
     }
 
-    @Override // hj1
-    public final int D0() {
-        return getMessagesController().n4.j2.f();
-    }
-
-    @Override // hj1
+    @Override // fj1
     public final int E0() {
-        return 2131749179;
+        return getMessagesController().n4.i2.f();
     }
 
-    @Override // hj1
+    @Override // fj1
     public final int F0() {
-        return 2131749181;
+        return 2131749171;
     }
 
-    @Override // hj1
-    public final int I0() {
-        return 2131749177;
+    @Override // fj1
+    public final int G0() {
+        return 2131749173;
     }
 
-    @Override // hj1
+    @Override // fj1
     public final int J0() {
-        return getMessagesController().n4.n2.f();
+        return 2131749169;
     }
 
-    @Override // hj1
+    @Override // fj1
     public final int K0() {
-        return 2131749178;
-    }
-
-    @Override // hj1
-    public final int L0() {
-        return getMessagesController().n4.o2.f();
-    }
-
-    @Override // hj1
-    public final int M0() {
-        return 4;
-    }
-
-    @Override // hj1
-    public final int N0() {
-        return getMessagesController().n4.p2.f();
-    }
-
-    @Override // hj1
-    public final int O0() {
-        return 2131749142;
-    }
-
-    @Override // hj1
-    public final int P0() {
-        return 2131749136;
-    }
-
-    @Override // hj1
-    public final int Q0() {
-        return 2131749137;
-    }
-
-    @Override // hj1
-    public final int R0() {
-        return 2131749122;
-    }
-
-    @Override // hj1
-    public final int S0() {
         return getMessagesController().n4.m2.f();
     }
 
-    @Override // hj1
+    @Override // fj1
+    public final int L0() {
+        return 2131749170;
+    }
+
+    @Override // fj1
+    public final int M0() {
+        return getMessagesController().n4.n2.f();
+    }
+
+    @Override // fj1
+    public final int N0() {
+        return 4;
+    }
+
+    @Override // fj1
+    public final int O0() {
+        return getMessagesController().n4.o2.f();
+    }
+
+    @Override // fj1
+    public final int P0() {
+        return 2131749134;
+    }
+
+    @Override // fj1
+    public final int Q0() {
+        return 2131749128;
+    }
+
+    @Override // fj1
+    public final int R0() {
+        return 2131749129;
+    }
+
+    @Override // fj1
+    public final int S0() {
+        return 2131749114;
+    }
+
+    @Override // fj1
     public final int T0() {
-        return 2131749123;
+        return getMessagesController().n4.l2.f();
     }
 
-    @Override // hj1
-    public final boolean V0() {
-        return we2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
+    @Override // fj1
+    public final int U0() {
+        return 2131749115;
     }
 
-    @Override // hj1
-    public final void a1(final int i) {
+    @Override // fj1
+    public final boolean W0() {
+        return ve2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
+    }
+
+    @Override // fj1
+    public final void b1(final int i) {
         if (this.c == null || this.C0) {
             return;
         }
         this.C0 = true;
-        xi7.s1(this.currentAccount).G0().b(this.a, this.c, new glc() { // from class: nh5
-            @Override // glc
+        li7.s1(this.currentAccount).G0().b(this.a, this.c, new xkc() { // from class: nh5
+            @Override // xkc
             public final void a(Object obj) {
-                qh5.this.o1(i, (hi1) obj);
+                qh5.this.p1(i, (fi1) obj);
             }
         });
     }
 
-    @Override // hj1, org.telegram.ui.ActionBar.e
+    @Override // fj1, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         View createView = super.createView(context);
-        g1(false);
+        h1(false);
         this.actionBar.setAddToContainer(false);
         this.actionBar.setTitle("");
         ((ViewGroup) createView).addView(this.actionBar);
@@ -137,46 +155,46 @@ public final class qh5 extends hj1 {
         return createView;
     }
 
-    @Override // hj1, zu7
+    @Override // fj1, nu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         super.didReceivedNotification(i, i2, objArr);
-        if (i == dv7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
-            i1();
+        if (i == ru7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            j1();
         }
     }
 
-    @Override // hj1
-    public final void e1(boolean z) {
-        super.e1(z);
-        aj1 aj1Var = this.A0;
-        if (aj1Var != null) {
-            TextView textView = aj1Var.d;
+    @Override // fj1
+    public final void f1(boolean z) {
+        super.f1(z);
+        yi1 yi1Var = this.A0;
+        if (yi1Var != null) {
+            TextView textView = yi1Var.d;
             TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.c;
-            textView.setText(bm.V2(kh6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
+            textView.setText(am.V2(jh6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
         }
     }
 
-    @Override // hj1
-    public final void g1(boolean z) {
-        super.g1(z);
+    @Override // fj1
+    public final void h1(boolean z) {
+        super.h1(z);
         this.actionBar.setBackgroundColor(0);
-        zo2 zo2Var = new zo2(new ColorDrawable(nwb.w0(nwb.d6, this.resourceProvider)), nwb.X0(getParentActivity(), R.drawable.greydivider_bottom, nwb.b7), 0, 0);
+        zo2 zo2Var = new zo2(new ColorDrawable(jwb.w0(jwb.d6, this.resourceProvider)), jwb.X0(getParentActivity(), R.drawable.greydivider_bottom, jwb.b7), 0, 0);
         zo2Var.x = true;
         this.P.setBackground(zo2Var);
-        this.N.setBackgroundColor(getThemedColor(nwb.a7));
-        aj1 aj1Var = this.A0;
-        if (aj1Var == null || z) {
+        this.N.setBackgroundColor(getThemedColor(jwb.a7));
+        yi1 yi1Var = this.A0;
+        if (yi1Var == null || z) {
             return;
         }
-        aj1Var.a.b(this.currentAccount, this.s, false);
+        yi1Var.a.b(this.currentAccount, this.s, false);
         this.A0.b.b(this.s, false);
         this.A0.updateColors();
     }
 
-    @Override // hj1
-    public final void j1() {
-        ui1 ui1Var;
-        ui1 ui1Var2;
+    @Override // fj1
+    public final void k1() {
+        si1 si1Var;
+        si1 si1Var2;
         this.a0 = 0;
         this.b0 = true;
         this.c0 = 2;
@@ -186,16 +204,16 @@ public final class qh5 extends hj1 {
             boolean z = this.f0 >= 0;
             this.S = 5;
             this.f0 = 4;
-            if (!z && (ui1Var = this.O) != null) {
-                ui1Var.i(4);
+            if (!z && (si1Var = this.O) != null) {
+                si1Var.i(4);
                 this.O.g(this.d0);
                 this.N.z0(0);
             }
         } else {
             int i = this.f0;
             this.f0 = -1;
-            if (i >= 0 && (ui1Var2 = this.O) != null) {
-                ui1Var2.s(i);
+            if (i >= 0 && (si1Var2 = this.O) != null) {
+                si1Var2.r(i);
                 this.O.g(this.d0);
             }
         }
@@ -224,54 +242,36 @@ public final class qh5 extends hj1 {
         this.Z = i4 + 3;
     }
 
-    public final void o1(int i, hi1 hi1Var) {
-        if (hi1Var == null || getParentActivity() == null) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        yi1 yi1Var = this.A0;
+        if (yi1Var != null) {
+            yi1Var.a();
+        }
+    }
+
+    @Override // fj1, org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        ru7.f(this.currentAccount).b(this, ru7.V);
+        return super.onFragmentCreate();
+    }
+
+    @Override // fj1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ru7.f(this.currentAccount).n(this, ru7.V);
+    }
+
+    public final void p1(int i, fi1 fi1Var) {
+        if (fi1Var == null || getParentActivity() == null) {
             this.C0 = false;
             return;
         }
         ph5 ph5Var = new ph5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
-        ph5Var.m1(hi1Var);
+        ph5Var.m1(fi1Var);
         ph5Var.l1(this.c, true);
         ph5Var.n1(this.a);
         ph5Var.show();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        aj1 aj1Var = this.A0;
-        if (aj1Var != null) {
-            aj1Var.a();
-        }
-    }
-
-    @Override // hj1, org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        dv7.f(this.currentAccount).b(this, dv7.V);
-        return super.onFragmentCreate();
-    }
-
-    @Override // hj1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        dv7.f(this.currentAccount).n(this, dv7.V);
-    }
-
-    @Override // hj1
-    public final void z0() {
-        y0();
-        hf9 hf9Var = this.N;
-        if (hf9Var != null) {
-            hf9Var.setBackgroundColor(getThemedColor(nwb.a7));
-        }
-        FrameLayout frameLayout = this.P;
-        if (frameLayout == null || !(frameLayout.getBackground() instanceof zo2)) {
-            return;
-        }
-        Drawable drawable = ((zo2) this.P.getBackground()).a;
-        if (drawable instanceof ColorDrawable) {
-            ((ColorDrawable) drawable).setColor(nwb.w0(nwb.d6, this.resourceProvider));
-            this.P.invalidate();
-        }
     }
 }

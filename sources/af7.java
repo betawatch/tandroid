@@ -1,95 +1,79 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class af7 implements glc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ xi7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Runnable g;
+public final /* synthetic */ class af7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ li7 b;
+    public final /* synthetic */ SparseArray c;
 
-    public /* synthetic */ af7(xi7 xi7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, wd8 wd8Var) {
-        this.b = xi7Var;
-        this.d = tL_messages_invitedUsers;
-        this.e = iArr;
-        this.c = i;
-        this.f = chat;
-        this.g = wd8Var;
+    public /* synthetic */ af7(li7 li7Var, SparseArray sparseArray, byte b) {
+        this.a = b;
+        this.b = li7Var;
+        this.c = sparseArray;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.g;
-        TLObject tLObject = this.f;
-        int i = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        xi7 xi7Var = this.b;
-        byte b2 = 0;
+        SparseArray sparseArray = this.c;
+        li7 li7Var = this.b;
+        char c = 2;
         switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) obj3;
-                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) obj2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                ze7 ze7Var = (ze7) runnable;
-                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
-                if (!zArr[0]) {
-                    botInfoArr[0] = botInfo;
-                    if (botInfo != null) {
-                        ze7Var.run();
-                        break;
-                    } else {
-                        TLRPC.UserFull Y1 = xi7Var.Y1(user.id);
-                        if (Y1 != null) {
-                            botInfoArr[0] = Y1.bot_info;
-                            ze7Var.run();
-                            break;
-                        } else if (!zArr[0]) {
-                            xi7Var.f3(user, i, true, new cg7(zArr, botInfoArr, ze7Var, b2));
-                            break;
-                        }
-                    }
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    int keyAt = sparseArray.keyAt(i);
+                    long[] jArr = (long[]) sparseArray.valueAt(i);
+                    li7Var.getSendMessagesHelper().c0((int) jArr[1]);
+                    ru7 notificationCenter = li7Var.getNotificationCenter();
+                    Integer valueOf = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf2 = Integer.valueOf(keyAt);
+                    Long valueOf3 = Long.valueOf(jArr[0]);
+                    Boolean bool = Boolean.FALSE;
+                    char c2 = c;
+                    Object[] objArr = new Object[7];
+                    objArr[0] = valueOf;
+                    objArr[1] = valueOf2;
+                    objArr[c2] = null;
+                    objArr[3] = valueOf3;
+                    objArr[4] = 0L;
+                    objArr[5] = -1;
+                    objArr[6] = bool;
+                    notificationCenter.k(21, objArr);
+                    ru7 notificationCenter2 = li7Var.getNotificationCenter();
+                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf5 = Integer.valueOf(keyAt);
+                    Long valueOf6 = Long.valueOf(jArr[0]);
+                    Object[] objArr2 = new Object[7];
+                    objArr2[0] = valueOf4;
+                    objArr2[1] = valueOf5;
+                    objArr2[c2] = null;
+                    objArr2[3] = valueOf6;
+                    objArr2[4] = 0L;
+                    objArr2[5] = -1;
+                    objArr2[6] = bool;
+                    notificationCenter2.k(22, objArr2);
+                    i++;
+                    c = c2;
                 }
                 break;
             default:
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                wd8 wd8Var = (wd8) runnable;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                xi7Var.getClass();
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
-                }
-                int i2 = iArr[0] + 1;
-                iArr[0] = i2;
-                if (i2 >= i) {
-                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        bm.f3(new wx6((Object) xi7Var, (Object) chat, (Object) tL_messages_invitedUsers, (byte) 2));
-                    }
-                    if (wd8Var != null) {
-                        wd8Var.run();
-                        break;
-                    }
+                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+                    int keyAt2 = sparseArray.keyAt(i2);
+                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
+                    li7Var.getSendMessagesHelper().c0((int) jArr2[1]);
+                    ru7 notificationCenter3 = li7Var.getNotificationCenter();
+                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
+                    Integer valueOf8 = Integer.valueOf(keyAt2);
+                    Long valueOf9 = Long.valueOf(jArr2[0]);
+                    Boolean bool2 = Boolean.FALSE;
+                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
+                    li7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ af7(xi7 xi7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, ze7 ze7Var) {
-        this.b = xi7Var;
-        this.d = zArr;
-        this.e = botInfoArr;
-        this.f = user;
-        this.c = i;
-        this.g = ze7Var;
     }
 }

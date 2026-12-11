@@ -1,23 +1,57 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class g24 extends o44 {
-    public final /* synthetic */ a54 I;
+public final /* synthetic */ class g24 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s44 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g24(a54 a54Var, Context context) {
-        super(a54Var, context, 2);
-        this.I = a54Var;
+    public /* synthetic */ g24(s44 s44Var, byte b) {
+        this.a = b;
+        this.b = s44Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.I.h0.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s44 s44Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                k24 k24Var = s44Var.x.R.H0;
+                if (!k24Var.G) {
+                    k24Var.d(true);
+                    Utilities.B(new g24(s44Var, (byte) 1), new r44(s44Var, b2));
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = s44Var.r;
+                ArrayList arrayList2 = s44Var.h;
+                t44 t44Var = s44Var.x;
+                y44 y44Var = t44Var.R;
+                if (t44Var.N == s44Var.b) {
+                    arrayList2.remove(arrayList);
+                    t44Var.F = s44Var.c;
+                    t44Var.G = s44Var.d;
+                    t44Var.H = s44Var.e;
+                    t44Var.I = s44Var.f;
+                    t44Var.J = arrayList2;
+                    t44Var.K = s44Var.n;
+                    t44Var.L = new ArrayList(arrayList);
+                    y44Var.H0.d(false);
+                    df9 adapter = y44Var.E0.getAdapter();
+                    t44 t44Var2 = y44Var.A0;
+                    if (adapter != t44Var2) {
+                        y44Var.E0.setAdapter(t44Var2);
+                    }
+                    t44Var.f();
+                    break;
+                }
+                break;
         }
     }
 }

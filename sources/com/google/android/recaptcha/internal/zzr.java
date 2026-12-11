@@ -3,39 +3,39 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzr extends lob implements tv4 {
+final class zzr extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzu zzb;
     final /* synthetic */ String zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzr(zzu zzuVar, String str, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzr(zzu zzuVar, String str, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzuVar;
         this.zzc = str;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        return new zzr(this.zzb, this.zzc, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new zzr(this.zzb, this.zzc, dz2Var);
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzr) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzr) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x007e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0080, code lost:
     
         if (r10 != r3) goto L22;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x00ca, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x00cc, code lost:
     
         return r3;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0024, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0025, code lost:
     
         if (r10 != r3) goto L15;
      */
@@ -44,26 +44,26 @@ final class zzr extends lob implements tv4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        bg3 bg3Var;
+        ag3 ag3Var;
         String str;
         int i = this.zza;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         try {
             try {
                 if (i == 0) {
-                    f7f.b(obj);
-                    bg3Var = this.zzb.zzc;
-                    if (bg3Var == null) {
-                        bg3Var = null;
+                    w6f.b(obj);
+                    ag3Var = this.zzb.zzc;
+                    if (ag3Var == null) {
+                        ag3Var = null;
                     }
                     this.zza = 1;
-                    obj = bg3Var.await(this);
+                    obj = ag3Var.await(this);
                 } else {
                     if (i != 1) {
-                        f7f.b(obj);
-                        String str2 = ((w74) obj).a;
+                        w6f.b(obj);
+                        String str2 = ((v74) obj).a;
                         if (str2 == null) {
-                            bqb.d("Required value was null.");
+                            xpb.d("Required value was null.");
                             return null;
                         }
                         String str3 = this.zzc;
@@ -72,35 +72,35 @@ final class zzr extends lob implements tv4 {
                         zzxi zzf2 = zzxj.zzf();
                         zzf2.zze(str2);
                         zzf.zzf((zzxj) zzf2.zzk());
-                        return new dm9((zzxx) zzf.zzk());
+                        return new vl9((zzxx) zzf.zzk());
                     }
-                    f7f.b(obj);
+                    w6f.b(obj);
                 }
-                v74 v74Var = new v74();
+                u74 u74Var = new u74();
                 zzu zzuVar = this.zzb;
                 str = zzuVar.zzb;
                 if (str == null) {
                     str = null;
                 }
-                v74Var.a = str;
-                v74Var.b = this.zzc;
+                u74Var.a = str;
+                u74Var.b = this.zzc;
                 Application zzl = zzu.zzl(zzuVar);
                 zzl.getClass();
-                ae4 ae4Var = new ae4(zzl, ae4.s, wo.g, j55.c);
-                isb b = jsb.b();
-                b.c = new ib4[]{tsd.a};
-                b.a = new ehd(v74Var, (byte) 6);
+                zd4 zd4Var = new zd4(zzl, zd4.s, wo.g, j55.c);
+                esb b = fsb.b();
+                b.c = new hb4[]{nsd.a};
+                b.a = new r6d(u74Var, (byte) 9);
                 b.d = (char) 34002;
-                Task e = ae4Var.e(0, b.a());
+                Task e = zd4Var.e(0, b.a());
                 e.getClass();
-                bg3 zza = zzdf.zza(e);
+                ag3 zza = zzdf.zza(e);
                 this.zza = 2;
                 obj = zza.await(this);
             } catch (Exception unused) {
-                return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
+                return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
             }
         } catch (Exception unused2) {
-            return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
+            return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
         }
     }
 }

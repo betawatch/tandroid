@@ -1,13 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public interface cdb {
-    boolean b();
-
-    boolean c();
-
-    void e(TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z, boolean z2, int i, int i2);
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class cdb extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

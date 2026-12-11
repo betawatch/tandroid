@@ -18,20 +18,20 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class FirebaseMessagingService extends Service {
     public static final ArrayDeque h = new ArrayDeque(10);
     public final ExecutorService a;
-    public icd b;
+    public acd b;
     public final Object c;
     public int d;
     public int e;
-    public sx9 f;
+    public jx9 f;
 
     public FirebaseMessagingService() {
-        ey7 ey7Var = new ey7("Firebase-Messaging-Intent-Handle");
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), ey7Var);
+        rx7 rx7Var = new rx7("Firebase-Messaging-Intent-Handle");
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), rx7Var);
         threadPoolExecutor.allowCoreThreadTimeOut(true);
         this.a = Executors.unconfigurableExecutorService(threadPoolExecutor);
         this.c = new Object();
@@ -40,7 +40,7 @@ public class FirebaseMessagingService extends Service {
 
     public final void a(Intent intent) {
         if (intent != null) {
-            mrd.b(intent);
+            frd.b(intent);
         }
         synchronized (this.c) {
             int i = this.e - 1;
@@ -59,7 +59,7 @@ public class FirebaseMessagingService extends Service {
     */
     public final void b(Intent intent) {
         String stringExtra;
-        sx9 sx9Var;
+        jx9 jx9Var;
         int i;
         String action = intent.getAction();
         if (!"com.google.android.c2dm.intent.RECEIVE".equals(action) && !"com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(action)) {
@@ -86,12 +86,12 @@ public class FirebaseMessagingService extends Service {
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Received duplicate message: " + stringExtra2);
                 }
-                sx9Var = this.f;
-                if (sx9Var == null) {
-                    sx9Var = new sx9(getApplicationContext());
-                    this.f = sx9Var;
+                jx9Var = this.f;
+                if (jx9Var == null) {
+                    jx9Var = new jx9(getApplicationContext());
+                    this.f = jx9Var;
                 }
-                if (sx9Var.c.b() >= 233700000) {
+                if (jx9Var.c.b() >= 233700000) {
                     Tasks.forException(new IOException("SERVICE_NOT_AVAILABLE"));
                     return;
                 }
@@ -105,12 +105,12 @@ public class FirebaseMessagingService extends Service {
                 if (valueOf != null) {
                     bundle.putInt("google.product_id", valueOf.intValue());
                 }
-                duf t = duf.t(sx9Var.b);
+                vtf t = vtf.t(jx9Var.b);
                 synchronized (t) {
                     i = t.a;
                     t.a = i + 1;
                 }
-                t.u(new zof(i, 3, bundle, (byte) 0));
+                t.u(new rof(i, 3, bundle, (byte) 0));
                 return;
             }
             if (arrayDeque.size() >= 10) {
@@ -126,26 +126,26 @@ public class FirebaseMessagingService extends Service {
             case "deleted_messages":
                 break;
             case "gcm":
-                c3f.b(intent);
+                t2f.b(intent);
                 Bundle extras = intent.getExtras();
                 if (extras == null) {
                     extras = new Bundle();
                 }
                 extras.remove("androidx.content.wakelockid");
-                if (hz6.f(extras)) {
-                    hz6 hz6Var = new hz6(extras);
-                    ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor(new ey7("Firebase-Messaging-Network-Io"));
+                if (vy6.f(extras)) {
+                    vy6 vy6Var = new vy6(extras);
+                    ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor(new rx7("Firebase-Messaging-Network-Io"));
                     try {
-                        if (!new xo3(this, hz6Var, newSingleThreadExecutor).y()) {
-                            if (c3f.d(intent)) {
-                                c3f.c("_nf", intent.getExtras());
+                        if (!new wo3(this, vy6Var, newSingleThreadExecutor).y()) {
+                            if (t2f.d(intent)) {
+                                t2f.c("_nf", intent.getExtras());
                             }
                         }
                     } finally {
                         newSingleThreadExecutor.shutdown();
                     }
                 }
-                c(new zh9(extras));
+                c(new qh9(extras));
                 break;
             case "send_error":
                 if (intent.getStringExtra("google.message_id") == null) {
@@ -165,25 +165,25 @@ public class FirebaseMessagingService extends Service {
                 Log.w("FirebaseMessaging", "Received message with unknown type: ".concat(stringExtra));
                 break;
         }
-        sx9Var = this.f;
-        if (sx9Var == null) {
+        jx9Var = this.f;
+        if (jx9Var == null) {
         }
-        if (sx9Var.c.b() >= 233700000) {
+        if (jx9Var.c.b() >= 233700000) {
         }
     }
 
     @Override // android.app.Service
     public final synchronized IBinder onBind(Intent intent) {
-        icd icdVar;
+        acd acdVar;
         if (Log.isLoggable("EnhancedIntentService", 3)) {
             Log.d("EnhancedIntentService", "Service received bind request");
         }
-        icdVar = this.b;
-        if (icdVar == null) {
-            icdVar = new icd(new a55(this, (byte) 26));
-            this.b = icdVar;
+        acdVar = this.b;
+        if (acdVar == null) {
+            acdVar = new acd(new no6(this));
+            this.b = acdVar;
         }
-        return icdVar;
+        return acdVar;
     }
 
     @Override // android.app.Service
@@ -198,23 +198,23 @@ public class FirebaseMessagingService extends Service {
             this.d = i2;
             this.e++;
         }
-        Intent intent2 = (Intent) ((ArrayDeque) uga.E().e).poll();
+        Intent intent2 = (Intent) ((ArrayDeque) mga.E().e).poll();
         if (intent2 == null) {
             a(intent);
             return 2;
         }
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.a.execute(new nx2(this, intent2, taskCompletionSource, (byte) 21));
+        this.a.execute(new d13(this, intent2, taskCompletionSource, (byte) 20));
         Task task = taskCompletionSource.getTask();
         if (task.isComplete()) {
             a(intent);
             return 2;
         }
-        task.addOnCompleteListener(new tc((byte) 1), new g64(this, intent, (byte) 0));
+        task.addOnCompleteListener(new sc((byte) 1), new e64(this, intent, (byte) 0));
         return 3;
     }
 
-    public void c(zh9 zh9Var) {
+    public void c(qh9 qh9Var) {
     }
 
     public void d(String str) {

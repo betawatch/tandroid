@@ -14,10 +14,10 @@ import android.graphics.drawable.Drawable;
 import android.view.ContextThemeWrapper;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class cj2 extends Drawable {
-    public final iwb a;
+    public final ewb a;
     public final Paint b = new Paint(1);
     public final Paint c;
     public final Drawable d;
@@ -29,9 +29,9 @@ public final class cj2 extends Drawable {
     public final Drawable j;
     public int k;
     public boolean l;
-    public final gn m;
+    public final fn m;
 
-    public cj2(ContextThemeWrapper contextThemeWrapper, int i, iwb iwbVar) {
+    public cj2(ContextThemeWrapper contextThemeWrapper, int i, ewb ewbVar) {
         Paint paint = new Paint(1);
         this.c = paint;
         this.e = new RectF();
@@ -43,29 +43,29 @@ public final class cj2 extends Drawable {
         this.h = paint2;
         Path path = new Path();
         this.i = path;
-        this.m = new gn(new ab2(this, (byte) 8), 320L, t63.h, 0);
+        this.m = new fn(new je2(this, (byte) 6), 320L, r63.h, 0);
         jo joVar = new jo(this, (byte) 2);
-        this.a = iwbVar;
+        this.a = ewbVar;
         this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
         this.j = contextThemeWrapper.getResources().getDrawable(R.drawable.mini_casting_fill).mutate();
         paint.setColor(-1);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        hoVar.x(bm.q1("fonts/num.otf"));
+        hoVar.x(am.q1("fonts/num.otf"));
         hoVar.u(-16777216);
-        hoVar.w(bm.M(7.0f));
+        hoVar.w(am.M(7.0f));
         hoVar.setCallback(joVar);
         hoVar.b = 17;
-        Point point = bm.q;
+        Point point = am.q;
         hoVar.N = point.x;
-        hoVar2.x(bm.q1("fonts/num.otf"));
+        hoVar2.x(am.q1("fonts/num.otf"));
         hoVar2.u(-16777216);
-        hoVar2.w(bm.M(7.0f));
+        hoVar2.w(am.M(7.0f));
         hoVar2.setCallback(joVar);
         hoVar2.b = 17;
         hoVar2.N = point.x;
-        RectF rectF = bm.P;
-        rectF.set(bm.M(0.66f), bm.M(4.0f), bm.M(13.0f), bm.M(13.33f));
-        path.addRoundRect(rectF, bm.M(2.66f), bm.M(2.66f), Path.Direction.CW);
+        RectF rectF = am.P;
+        rectF.set(am.M(0.66f), am.M(4.0f), am.M(13.0f), am.M(13.33f));
+        path.addRoundRect(rectF, am.M(2.66f), am.M(2.66f), Path.Direction.CW);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
@@ -86,22 +86,22 @@ public final class cj2 extends Drawable {
         int i;
         float f4;
         float d = this.m.d(this.l);
-        float M = bm.M(5.0f);
+        float M = am.M(5.0f);
         ho hoVar = this.f;
         float c = hoVar.c() + (hoVar.i() * M);
-        float M2 = bm.M(5.0f);
+        float M2 = am.M(5.0f);
         ho hoVar2 = this.g;
         float c2 = hoVar2.c() + (hoVar2.i() * M2);
         int saveCount = canvas.getSaveCount();
         Rect bounds = getBounds();
         if (c > 0.0f || c2 > 0.0f || d > 0.0f) {
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, dv7.d4, 31);
+            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ru7.d4, 31);
         } else {
             canvas2 = canvas;
         }
-        Rect rect = bm.Q;
-        rect.set(bm.M(6.0f), bm.M(6.0f), (bounds.width() + bm.M(6.0f)) - bm.M(12.0f), (bounds.height() + bm.M(6.0f)) - bm.M(12.0f));
+        Rect rect = am.Q;
+        rect.set(am.M(6.0f), am.M(6.0f), (bounds.width() + am.M(6.0f)) - am.M(12.0f), (bounds.height() + am.M(6.0f)) - am.M(12.0f));
         rect.offset(bounds.left, bounds.top);
         Drawable drawable = this.d;
         drawable.setBounds(rect);
@@ -114,7 +114,7 @@ public final class cj2 extends Drawable {
         float width = (bounds.width() * 0.98f) + bounds.left;
         float height = (bounds.height() * 0.18f) + bounds.top;
         float height2 = (bounds.height() * 0.78f) + bounds.top;
-        float M3 = bm.M(10.0f);
+        float M3 = am.M(10.0f);
         Paint paint2 = this.c;
         RectF rectF = this.e;
         if (c > 0.0f) {
@@ -123,7 +123,7 @@ public final class cj2 extends Drawable {
             f2 = height;
             f3 = height2;
             rectF.set(width - c, f2 - f5, width, f2 + f5);
-            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), paint2);
+            canvas2.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), paint2);
         } else {
             f = M3;
             f2 = height;
@@ -134,7 +134,7 @@ public final class cj2 extends Drawable {
             float f6 = f / 2.0f;
             i = i2;
             rectF.set(width - c2, f3 - f6, width, f3 + f6);
-            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), paint2);
+            canvas2.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), paint2);
         } else {
             i = i2;
         }
@@ -144,15 +144,15 @@ public final class cj2 extends Drawable {
             hoVar.C = (int) (hoVar.i() * 255.0f * f7);
             float f8 = f / 2.0f;
             rectF.set(width - c, f2 - f8, width, f2 + f8);
-            rectF.inset(bm.M(1.0f), bm.M(1.0f));
-            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), paint);
-            rectF.inset(-bm.M(1.0f), -bm.M(1.0f));
+            rectF.inset(am.M(1.0f), am.M(1.0f));
+            canvas2.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), paint);
+            rectF.inset(-am.M(1.0f), -am.M(1.0f));
             hoVar.p(rectF);
             hoVar.draw(canvas2);
         }
         if (d > 0.0f) {
             canvas2.save();
-            int w0 = nwb.w0(nwb.Di, this.a);
+            int w0 = jwb.w0(jwb.Di, this.a);
             int i3 = this.k;
             Drawable drawable2 = this.j;
             if (i3 != w0) {
@@ -160,9 +160,9 @@ public final class cj2 extends Drawable {
                 drawable2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
             }
             f4 = 255.0f;
-            drawable2.setBounds((bounds.right - drawable2.getIntrinsicWidth()) - bm.M(3.0f), bm.M(0.66f) + bounds.top, bounds.right - bm.M(3.0f), drawable2.getIntrinsicHeight() + bm.M(0.66f) + bounds.top);
+            drawable2.setBounds((bounds.right - drawable2.getIntrinsicWidth()) - am.M(3.0f), am.M(0.66f) + bounds.top, bounds.right - am.M(3.0f), drawable2.getIntrinsicHeight() + am.M(0.66f) + bounds.top);
             drawable2.setAlpha((int) (d * 255.0f));
-            float U1 = bm.U1(0.8f, 1.0f, d);
+            float U1 = am.U1(0.8f, 1.0f, d);
             canvas2.scale(U1, U1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
             if (d > 0.5f) {
                 canvas2.save();
@@ -180,9 +180,9 @@ public final class cj2 extends Drawable {
             hoVar2.C = (int) (hoVar2.i() * f4);
             float f9 = f / 2.0f;
             rectF.set(width - c2, f3 - f9, width, f3 + f9);
-            rectF.inset(bm.M(1.0f), bm.M(1.0f));
-            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), paint);
-            rectF.inset(-bm.M(1.0f), -bm.M(1.0f));
+            rectF.inset(am.M(1.0f), am.M(1.0f));
+            canvas2.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), paint);
+            rectF.inset(-am.M(1.0f), -am.M(1.0f));
             hoVar2.p(rectF);
             hoVar2.draw(canvas2);
         }
@@ -191,12 +191,12 @@ public final class cj2 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return bm.M(12.0f) + this.d.getIntrinsicHeight();
+        return am.M(12.0f) + this.d.getIntrinsicHeight();
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return bm.M(12.0f) + this.d.getIntrinsicWidth();
+        return am.M(12.0f) + this.d.getIntrinsicWidth();
     }
 
     @Override // android.graphics.drawable.Drawable

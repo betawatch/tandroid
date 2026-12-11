@@ -1,32 +1,38 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class y2e {
-    public final u6f a;
-    public final Boolean b;
-    public final gbf c;
+public final class y2e extends rfe {
+    private static final y2e zzb;
+    private int zzd;
+    private c4e zze;
+    private c4e zzf;
+    private int zzg;
 
-    public /* synthetic */ y2e(z0e z0eVar) {
-        this.a = (u6f) z0eVar.b;
-        this.b = (Boolean) z0eVar.c;
-        this.c = (gbf) z0eVar.d;
+    static {
+        y2e y2eVar = new y2e();
+        zzb = y2eVar;
+        rfe.k(y2e.class, y2eVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // rfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof y2e)) {
-            return false;
+        if (i2 == 2) {
+            return new ioe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", n4e.b});
         }
-        y2e y2eVar = (y2e) obj;
-        return m4f.a(this.a, y2eVar.a) && m4f.a(this.b, y2eVar.b) && m4f.a(null, null) && m4f.a(this.c, y2eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        if (i2 == 3) {
+            return new y2e();
+        }
+        if (i2 == 4) {
+            return new t2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

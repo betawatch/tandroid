@@ -1,20 +1,28 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final class h0d extends o0d {
-    public final /* synthetic */ j0d E;
+public final /* synthetic */ class h0d implements av3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m0d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h0d(j0d j0dVar, Context context, f0d f0dVar) {
-        super(context, f0dVar, 2);
-        this.E = j0dVar;
+    public /* synthetic */ h0d(m0d m0dVar, byte b) {
+        this.a = b;
+        this.b = m0dVar;
     }
 
-    @Override // o0d
-    public final void a() {
-        this.E.s = true;
+    @Override // av3
+    public final void a(zxa zxaVar, float f, float f2) {
+        byte b = this.a;
+        m0d m0dVar = this.b;
+        switch (b) {
+            case 0:
+                m0dVar.c.setScaleX(f);
+                m0dVar.c.setScaleY(f);
+                break;
+            default:
+                m0dVar.Q = f2;
+                break;
+        }
     }
 }

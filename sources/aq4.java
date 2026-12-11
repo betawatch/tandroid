@@ -3,16 +3,17 @@
 import org.telegram.tgnet.TLObject;
 
 /* loaded from: classes.dex */
-public final class aq4 extends hz2 {
+public final class aq4 extends ez2 {
     public /* synthetic */ Object a;
     public int b;
     public final /* synthetic */ bq4 c;
-    public Object d;
-    public xp4 e;
+    public bq4 d;
+    public vp4 e;
+    public uz9 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aq4(bq4 bq4Var, gz2 gz2Var) {
-        super(gz2Var);
+    public aq4(bq4 bq4Var, dz2 dz2Var) {
+        super(dz2Var);
         this.c = bq4Var;
     }
 

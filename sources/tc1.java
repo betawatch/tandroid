@@ -2,19 +2,19 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class tc1 extends jm0 {
+public final class tc1 extends km0 {
     public final /* synthetic */ byte s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tc1(int i, iwb iwbVar) {
-        super(i, iwbVar);
+    public /* synthetic */ tc1(int i, ewb ewbVar) {
+        super(i, ewbVar);
         this.s = (byte) 2;
     }
 
-    @Override // jm0, im0
-    public final int C0() {
+    @Override // km0, jm0
+    public final int F0() {
         switch (this.s) {
             case 2:
                 if (c()) {
@@ -22,12 +22,12 @@ public final class tc1 extends jm0 {
                 }
                 return TLObject.FLAG_29;
             default:
-                return super.C0();
+                return super.F0();
         }
     }
 
-    @Override // jm0, im0
-    public final int E1() {
+    @Override // km0, jm0
+    public final int F1() {
         switch (this.s) {
             case 2:
                 if (c()) {
@@ -35,11 +35,11 @@ public final class tc1 extends jm0 {
                 }
                 return TLObject.FLAG_29;
             default:
-                return super.E1();
+                return super.F1();
         }
     }
 
-    @Override // jm0, im0
+    @Override // km0, jm0
     public final int U() {
         switch (this.s) {
             case 2:
@@ -49,7 +49,7 @@ public final class tc1 extends jm0 {
         }
     }
 
-    @Override // jm0
+    @Override // km0
     public final boolean c() {
         switch (this.s) {
             case 0:
@@ -61,8 +61,8 @@ public final class tc1 extends jm0 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tc1(iwb iwbVar, int i, float f, byte b) {
-        super(iwbVar, i, f);
+    public /* synthetic */ tc1(ewb ewbVar, int i, float f, byte b) {
+        super(ewbVar, i, f);
         this.s = b;
     }
 }

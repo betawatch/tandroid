@@ -6,40 +6,40 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class u71 extends g91 {
     public final /* synthetic */ byte I = 0;
     public final /* synthetic */ Object J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u71(nh3 nh3Var, Context context, e eVar) {
+    public u71(mh3 mh3Var, Context context, e eVar) {
         super(context, eVar, null, null);
-        this.J = nh3Var;
+        this.J = mh3Var;
     }
 
     public final void f(boolean z) {
-        xta xtaVar;
-        xta xtaVar2;
+        qta qtaVar;
+        qta qtaVar2;
         i81 i81Var = (i81) this.J;
         if (!z) {
-            xtaVar = ((e) i81Var).simpleActionBar;
-            xtaVar.L();
+            qtaVar = ((e) i81Var).simpleActionBar;
+            qtaVar.L();
             return;
         }
-        nn0 nn0Var = i81Var.T;
-        if (nn0Var != null) {
-            nn0Var.a(true, true);
+        on0 on0Var = i81Var.T;
+        if (on0Var != null) {
+            on0Var.a(true, true);
         }
-        xtaVar2 = ((e) i81Var).simpleActionBar;
-        xtaVar2.g0();
+        qtaVar2 = ((e) i81Var).simpleActionBar;
+        qtaVar2.g0();
     }
 
     @Override // g91, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.I) {
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((nh3) this.J).m1 - a.getCurrentActionBarHeight()) - bm.m, TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((mh3) this.J).m1 - a.getCurrentActionBarHeight()) - am.m, TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -48,8 +48,8 @@ public final class u71 extends g91 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u71(i81 i81Var, Context context, i81 i81Var2, y35 y35Var, cta ctaVar) {
-        super(context, i81Var2, y35Var, ctaVar);
+    public u71(i81 i81Var, Context context, i81 i81Var2, y35 y35Var, vsa vsaVar) {
+        super(context, i81Var2, y35Var, vsaVar);
         this.J = i81Var;
     }
 }

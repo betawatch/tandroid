@@ -3,9 +3,8 @@ package com.google.android.gms.vision.clearcut;
 import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
-import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
     private final zk2 zza;
@@ -15,25 +14,22 @@ public class VisionClearcutLogger {
         this.zza = new zk2(context);
     }
 
-    public final void zza(int i, tfe tfeVar) {
-        nye nyeVar;
-        tfeVar.getClass();
+    public final void zza(int i, mfe mfeVar) {
+        eye eyeVar;
+        mfeVar.getClass();
         try {
-            int h = tfeVar.h();
+            int h = mfeVar.h();
             byte[] bArr = new byte[h];
-            gxe gxeVar = new gxe(h, bArr);
-            baf bafVar = baf.c;
-            bafVar.getClass();
-            taf a = bafVar.a(tfeVar.getClass());
-            zxe zxeVar = gxeVar.a;
-            if (zxeVar == null) {
-                zxeVar = new zxe();
-                Charset charset = c2f.a;
-                zxeVar.a = gxeVar;
-                gxeVar.a = zxeVar;
+            ywe yweVar = new ywe(h, bArr);
+            s9f s9fVar = s9f.c;
+            s9fVar.getClass();
+            kaf a = s9fVar.a(mfeVar.getClass());
+            uj9 uj9Var = yweVar.a;
+            if (uj9Var == null) {
+                uj9Var = new uj9(yweVar);
             }
-            a.c(tfeVar, zxeVar);
-            if (gxeVar.e() != 0) {
+            a.d(mfeVar, uj9Var);
+            if (yweVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -49,37 +45,37 @@ public class VisionClearcutLogger {
                     zk2 zk2Var = this.zza;
                     zk2Var.getClass();
                     of0 of0Var = new of0(zk2Var, bArr);
-                    ((oqe) of0Var.e).c = i;
+                    ((gqe) of0Var.e).c = i;
                     of0Var.a();
                     return;
                 }
-                sfe k = tfe.k();
+                lfe k = mfe.k();
                 try {
-                    nye nyeVar2 = nye.b;
-                    if (nyeVar2 == null) {
-                        synchronized (nye.class) {
-                            nyeVar = nye.b;
-                            if (nyeVar == null) {
-                                nyeVar = i0f.a();
-                                nye.b = nyeVar;
+                    eye eyeVar2 = eye.b;
+                    if (eyeVar2 == null) {
+                        synchronized (eye.class) {
+                            eyeVar = eye.b;
+                            if (eyeVar == null) {
+                                eyeVar = zze.a();
+                                eye.b = eyeVar;
                             }
                         }
-                        nyeVar2 = nyeVar;
+                        eyeVar2 = eyeVar;
                     }
-                    k.c(bArr, h, nyeVar2);
+                    k.c(bArr, h, eyeVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    y0f.a(e, "Parsing error", new Object[0]);
+                    p0f.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                bee.a.a(e2);
-                y0f.a(e2, "Failed to log", new Object[0]);
+                ude.a.a(e2);
+                p0f.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = tfe.class.getName();
+            String name = mfe.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

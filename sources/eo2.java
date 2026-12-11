@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class eo2 extends EditTextBoldCursor {
     public final /* synthetic */ byte N1;
@@ -27,7 +27,7 @@ public final class eo2 extends EditTextBoldCursor {
         switch (this.N1) {
             case 1:
                 boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = bm.M(40.0f) + rect.bottom;
+                rect.bottom = am.M(40.0f) + rect.bottom;
                 return globalVisibleRect;
             default:
                 return super.getGlobalVisibleRect(rect, point);
@@ -55,7 +55,7 @@ public final class eo2 extends EditTextBoldCursor {
                 if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
                     int i = this.O1 + 1;
                     if (editTextBoldCursorArr[i].isFocused()) {
-                        bm.H3(editTextBoldCursorArr[i]);
+                        am.H3(editTextBoldCursorArr[i]);
                     } else {
                         editTextBoldCursorArr[i].requestFocus();
                     }
@@ -66,7 +66,7 @@ public final class eo2 extends EditTextBoldCursor {
                     return false;
                 }
                 if (isFocused()) {
-                    bm.H3(this);
+                    am.H3(this);
                     return super.onTouchEvent(motionEvent);
                 }
                 requestFocus();

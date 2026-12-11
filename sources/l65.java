@@ -4,22 +4,22 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class l65 extends l61 {
     public final RectF m0;
     public boolean n0;
     public float o0;
-    public final qf1 p0;
+    public final pf1 p0;
 
-    public l65(Context context, iwb iwbVar) {
-        super(iwbVar, context, true);
+    public l65(Context context, ewb ewbVar) {
+        super(ewbVar, context, true);
         this.m0 = new RectF();
-        qf1 qf1Var = new qf1();
-        this.p0 = qf1Var;
-        qf1Var.n = 1.2f;
-        qf1Var.k = false;
-        qf1Var.m = 4.0f;
+        pf1 pf1Var = new pf1();
+        this.p0 = pf1Var;
+        pf1Var.n = 1.2f;
+        pf1Var.k = false;
+        pf1Var.m = 4.0f;
     }
 
     @Override // l61, android.view.View
@@ -43,12 +43,12 @@ public final class l65 extends l61 {
         float measuredHeight = getMeasuredHeight();
         RectF rectF = this.m0;
         rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        ct8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), ct8.d().e());
+        ss8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), ss8.d().e());
         int measuredWidth2 = getMeasuredWidth();
-        qf1 qf1Var = this.p0;
-        qf1Var.f = measuredWidth2;
-        qf1Var.a(bm.M(8.0f), canvas, rectF, null);
+        pf1 pf1Var = this.p0;
+        pf1Var.f = measuredWidth2;
+        pf1Var.a(am.M(8.0f), canvas, rectF, null);
         super.onDraw(canvas);
         invalidate();
     }

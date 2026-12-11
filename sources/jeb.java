@@ -1,24 +1,27 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jeb implements hlc {
-    public final /* synthetic */ keb a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ List d;
+public final /* synthetic */ class jeb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ leb b;
 
-    public /* synthetic */ jeb(keb kebVar, boolean z, int i, List list) {
-        this.a = kebVar;
-        this.b = z;
-        this.c = i;
-        this.d = list;
+    public /* synthetic */ jeb(leb lebVar, byte b) {
+        this.a = b;
+        this.b = lebVar;
     }
 
-    @Override // hlc
-    public final Object a(Object obj) {
-        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        leb lebVar = this.b;
+        switch (b) {
+            case 0:
+                lebVar.e();
+                break;
+            default:
+                lebVar.b();
+                break;
+        }
     }
 }

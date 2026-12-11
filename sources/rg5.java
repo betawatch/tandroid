@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class rg5 implements uqc {
+public final class rg5 implements kqc {
     public final /* synthetic */ ud5 a;
 
     public rg5(ud5 ud5Var) {
         this.a = ud5Var;
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void b(float f, int i, int i2) {
         ud5 ud5Var = this.a;
         ud5Var.m1 = i;
@@ -17,11 +17,11 @@ public final class rg5 implements uqc {
         ud5Var.y0();
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void a(int i) {
     }
 
-    @Override // uqc
+    @Override // kqc
     public final void c(int i) {
     }
 }

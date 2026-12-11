@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p90 extends j13 {
+public final class p90 extends h13 {
     public final String a;
     public final String b;
 
@@ -15,10 +15,10 @@ public final class p90 extends j13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof j13)) {
+        if (!(obj instanceof h13)) {
             return false;
         }
-        p90 p90Var = (p90) ((j13) obj);
+        p90 p90Var = (p90) ((h13) obj);
         return this.a.equals(p90Var.a) && this.b.equals(p90Var.b);
     }
 
@@ -30,6 +30,6 @@ public final class p90 extends j13 {
         StringBuilder sb = new StringBuilder("CustomAttribute{key=");
         sb.append(this.a);
         sb.append(", value=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

@@ -1,53 +1,27 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class ez3 extends ebb {
-    public final /* synthetic */ boolean I3;
-    public final /* synthetic */ fz3 J3;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public abstract class ez3 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final e61 g;
+    public final fn h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez3(fz3 fz3Var, Context context, int i, iwb iwbVar, boolean z) {
-        super(i, iwbVar, context);
-        this.J3 = fz3Var;
-        this.I3 = z;
+    public ez3(iz3 iz3Var) {
+        this.g = new e61(iz3Var);
+        this.h = new fn(350L, iz3Var, r63.h);
     }
 
-    @Override // ebb
-    public final bbb[] L1(bbb[] bbbVarArr) {
-        if (bbbVarArr != null && this.I3) {
-            int i = 0;
-            while (true) {
-                if (i >= bbbVarArr.length) {
-                    i = -1;
-                    break;
-                }
-                bbb bbbVar = bbbVarArr[i];
-                if (bbbVar != null && bbbVar.b) {
-                    break;
-                }
-                i++;
-            }
-            if (i >= 0) {
-                int length = bbbVarArr.length;
-                bbb[] bbbVarArr2 = new bbb[length];
-                bbbVarArr2[0] = bbbVarArr[i];
-                int i2 = 1;
-                while (i2 < length) {
-                    bbbVarArr2[i2] = bbbVarArr[i2 <= i ? i2 - 1 : i2];
-                    i2++;
-                }
-                return bbbVarArr2;
-            }
-        }
-        return bbbVarArr;
-    }
+    public abstract void a(Canvas canvas, float f, float f2);
 
-    @Override // ebb
-    public final void O1(int i) {
-        super.O1(i);
-        this.J3.d(false);
+    public void b(boolean z) {
     }
 }

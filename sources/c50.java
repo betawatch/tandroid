@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public interface c50 {
+    void B();
+
     void C0();
 
-    void E();
-
-    void H();
+    void F();
 
     void J0(long j, int i, long j2);
 
-    void R(dl5 dl5Var);
+    void P(cl5 cl5Var);
+
+    void c0();
 
     void d(int i);
 
-    void f0();
-
     void h(boolean z);
 
-    void m(long j);
+    void j(long j);
 
-    void n0(Exception exc);
+    void m0(Exception exc);
 
-    void r0();
+    void q0();
 
-    void y(dl5 dl5Var);
+    void x(cl5 cl5Var);
 }

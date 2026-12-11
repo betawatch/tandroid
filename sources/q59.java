@@ -1,97 +1,82 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q59 implements RequestTimeDelegate {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class q59 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ana b;
+    public final d1c b;
+    public final o58 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    public /* synthetic */ q59(ana anaVar, byte b) {
+    public q59(byte b) {
         this.a = b;
-        this.b = anaVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final ana anaVar = this.b;
         switch (b) {
-            case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: r59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        ana anaVar2 = anaVar;
-                        switch (b3) {
-                            case 0:
-                                anaVar2.e = SystemClock.elapsedRealtime();
-                                anaVar2.c = false;
-                                if (j2 == -1) {
-                                    anaVar2.d = false;
-                                    anaVar2.b = 0L;
-                                } else {
-                                    anaVar2.b = j2;
-                                    anaVar2.d = true;
-                                }
-                                dv7.e().k(dv7.G4, anaVar2);
-                                break;
-                            default:
-                                anaVar2.e = SystemClock.elapsedRealtime();
-                                anaVar2.c = false;
-                                if (j2 == -1) {
-                                    anaVar2.d = false;
-                                    anaVar2.b = 0L;
-                                } else {
-                                    anaVar2.b = j2;
-                                    anaVar2.d = true;
-                                }
-                                dv7.e().k(dv7.G4, anaVar2);
-                                break;
-                        }
-                    }
-                });
+            case 1:
+                this.b = new d1c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new o58();
                 break;
             default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: r59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        ana anaVar2 = anaVar;
-                        switch (b32) {
-                            case 0:
-                                anaVar2.e = SystemClock.elapsedRealtime();
-                                anaVar2.c = false;
-                                if (j2 == -1) {
-                                    anaVar2.d = false;
-                                    anaVar2.b = 0L;
-                                } else {
-                                    anaVar2.b = j2;
-                                    anaVar2.d = true;
-                                }
-                                dv7.e().k(dv7.G4, anaVar2);
-                                break;
-                            default:
-                                anaVar2.e = SystemClock.elapsedRealtime();
-                                anaVar2.c = false;
-                                if (j2 == -1) {
-                                    anaVar2.d = false;
-                                    anaVar2.b = 0L;
-                                } else {
-                                    anaVar2.b = j2;
-                                    anaVar2.d = true;
-                                }
-                                dv7.e().k(dv7.G4, anaVar2);
-                                break;
-                        }
-                    }
-                });
+                this.b = new d1c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new o58();
+                break;
+        }
+    }
+
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static long c(o58 o58Var) {
+        int i = o58Var.b;
+        if (o58Var.a() < 9) {
+            return -9223372036854775807L;
+        }
+        byte[] bArr = new byte[9];
+        o58Var.k(0, 9, bArr);
+        o58Var.N(i);
+        byte b = bArr[0];
+        if ((b & 196) != 68) {
+            return -9223372036854775807L;
+        }
+        byte b2 = bArr[2];
+        if ((b2 & 4) != 4) {
+            return -9223372036854775807L;
+        }
+        byte b3 = bArr[4];
+        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
+            return -9223372036854775807L;
+        }
+        long j = b;
+        long j2 = b2;
+        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+    }
+
+    public final void a(kd3 kd3Var) {
+        byte b = this.a;
+        o58 o58Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = nkc.b;
+                o58Var.L(bArr.length, bArr);
+                this.d = true;
+                kd3Var.f = 0;
+                break;
+            default:
+                byte[] bArr2 = nkc.b;
+                o58Var.L(bArr2.length, bArr2);
+                this.d = true;
+                kd3Var.f = 0;
                 break;
         }
     }

@@ -3,44 +3,68 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m62 implements vv2 {
+public final /* synthetic */ class m62 implements ak, oe9, ncd {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public /* synthetic */ m62(byte b) {
+    public /* synthetic */ m62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
         this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // vv2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    @Override // ncd
+    public final void b(float f) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        i72 i72Var = chatAttachAlertPhotoLayout.e0;
+        if (i72Var != null) {
+            chatAttachAlertPhotoLayout.N0 = f;
+            i72Var.setZoom(f);
+        }
+        chatAttachAlertPhotoLayout.M0(true);
+    }
+
+    @Override // oe9
+    public final boolean d(int i, View view) {
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        b32 b32Var = chatAttachAlertPhotoLayout.d;
+        if (!b32Var.c2) {
+            if (i == 0 && chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1) {
+                v22 v22Var = b32Var.d3;
+                if (v22Var != null) {
+                    v22Var.D0(0, false, true, 0, 0, 0L, b32Var.w0(), false, 0L);
+                }
+                return true;
+            }
+            if (view instanceof of8) {
+                dg9 dg9Var = chatAttachAlertPhotoLayout.U;
+                boolean z2 = !((of8) view).b();
+                chatAttachAlertPhotoLayout.W = z2;
+                dg9Var.d(i, view, z2);
+            }
+        }
+        return false;
+    }
+
+    @Override // ak
+    public final void s(int i, int i2, boolean z) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                boolean z = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof xf8) {
-                    xf8 xf8Var = (xf8) view;
-                    xf8Var.d(xf8Var.getPhotoEntry() != null && xf8Var.getPhotoEntry().M, Float.valueOf(250.0f));
-                    xf8Var.setHighQuality(xf8Var.getPhotoEntry() != null && xf8Var.getPhotoEntry().c());
-                    xf8Var.g(xf8Var.getPhotoEntry() != null ? xf8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.L1.size() > 1);
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof l4a) {
-                    ((l4a) view2).a(false, true);
-                    break;
-                }
+                boolean z2 = ChatAttachAlertPhotoLayout.J1;
+                b32 b32Var = chatAttachAlertPhotoLayout.d;
+                b32Var.C();
+                b32Var.d3.D0(7, false, z, i, 0, 0L, b32Var.w0(), false, 0L);
                 break;
             default:
-                View view3 = (View) obj;
-                if (view3 instanceof l4a) {
-                    ((l4a) view3).a(false, true);
-                    break;
-                }
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                b32 b32Var2 = chatAttachAlertPhotoLayout.d;
+                b32Var2.C();
+                b32Var2.d3.D0(4, true, z, i, 0, 0L, b32Var2.w0(), false, 0L);
                 break;
         }
     }

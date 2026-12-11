@@ -1,27 +1,20 @@
 // default package
 
 import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
+import java.util.AbstractSequentialList;
 import java.util.List;
 import java.util.ListIterator;
-import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class zd6 extends AbstractList implements RandomAccess, Serializable {
+public final class zd6 extends AbstractSequentialList implements Serializable {
     public final List a;
-    public final pv4 b;
+    public final nv4 b;
 
-    public zd6(List list, pv4 pv4Var) {
+    public zd6(List list, nv4 nv4Var) {
         list.getClass();
         this.a = list;
-        this.b = pv4Var;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+        this.b = nv4Var;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -29,19 +22,9 @@ public final class zd6 extends AbstractList implements RandomAccess, Serializabl
         return this.a.isEmpty();
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override // java.util.AbstractList, java.util.List
+    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
     public final ListIterator listIterator(int i) {
-        return new yd6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
+        return new xd6(this, this.a.listIterator(i), (byte) 1);
     }
 
     @Override // java.util.AbstractList

@@ -3,14 +3,14 @@
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class vj2 {
-    public final eaf a;
+    public final v9f a;
 
-    public vj2(eaf eafVar) {
-        o5f.h(eafVar);
-        this.a = eafVar;
+    public vj2(v9f v9fVar) {
+        f5f.h(v9fVar);
+        this.a = v9fVar;
     }
 
     public final boolean equals(Object obj) {
@@ -18,30 +18,30 @@ public final class vj2 {
             return false;
         }
         try {
-            eaf eafVar = this.a;
-            eaf eafVar2 = ((vj2) obj).a;
-            k0f k0fVar = (k0f) eafVar;
-            Parcel R = k0fVar.R();
-            oud.c(R, eafVar2);
-            Parcel Q = k0fVar.Q(R, 17);
+            v9f v9fVar = this.a;
+            v9f v9fVar2 = ((vj2) obj).a;
+            b0f b0fVar = (b0f) v9fVar;
+            Parcel R = b0fVar.R();
+            iud.c(R, v9fVar2);
+            Parcel Q = b0fVar.Q(R, 17);
             boolean z = Q.readInt() != 0;
             Q.recycle();
             return z;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return false;
         }
     }
 
     public final int hashCode() {
         try {
-            k0f k0fVar = (k0f) this.a;
-            Parcel Q = k0fVar.Q(k0fVar.R(), 18);
+            b0f b0fVar = (b0f) this.a;
+            Parcel Q = b0fVar.Q(b0fVar.R(), 18);
             int readInt = Q.readInt();
             Q.recycle();
             return readInt;
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return 0;
         }
     }

@@ -1,43 +1,33 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class gp8 implements View.OnAttachStateChangeListener {
+public final class gp8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ImageReceiver b;
+    public final /* synthetic */ np8 b;
 
-    public /* synthetic */ gp8(ImageReceiver imageReceiver, byte b) {
+    public /* synthetic */ gp8(np8 np8Var, byte b) {
         this.a = b;
-        this.b = imageReceiver;
+        this.b = np8Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
+        np8 np8Var = this.b;
         switch (b) {
             case 0:
-                imageReceiver.I();
+                np8Var.S.setTranslationY(0.0f);
+                break;
+            case 1:
+                np8Var.S.setTranslationY(0.0f);
                 break;
             default:
-                imageReceiver.I();
-                break;
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.K();
-                break;
-            default:
-                imageReceiver.K();
+                np8Var.S.setTranslationY(0.0f);
+                np8Var.o0();
                 break;
         }
     }

@@ -8,7 +8,7 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class ml4 {
     public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, ll4 ll4Var) {
@@ -38,30 +38,30 @@ public abstract class ml4 {
         return ((FingerprintManager) obj).isHardwareDetected();
     }
 
-    public static xo3 f(Object obj) {
+    public static wo3 f(Object obj) {
         FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
         if (cryptoObject == null) {
             return null;
         }
         if (cryptoObject.getCipher() != null) {
-            return new xo3(cryptoObject.getCipher());
+            return new wo3(cryptoObject.getCipher());
         }
         if (cryptoObject.getSignature() != null) {
-            return new xo3(cryptoObject.getSignature());
+            return new wo3(cryptoObject.getSignature());
         }
         if (cryptoObject.getMac() != null) {
-            return new xo3(cryptoObject.getMac());
+            return new wo3(cryptoObject.getMac());
         }
         return null;
     }
 
-    public static FingerprintManager.CryptoObject g(xo3 xo3Var) {
-        if (xo3Var == null) {
+    public static FingerprintManager.CryptoObject g(wo3 wo3Var) {
+        if (wo3Var == null) {
             return null;
         }
-        Mac mac = (Mac) xo3Var.d;
-        Signature signature = (Signature) xo3Var.b;
-        Cipher cipher = (Cipher) xo3Var.c;
+        Mac mac = (Mac) wo3Var.d;
+        Signature signature = (Signature) wo3Var.b;
+        Cipher cipher = (Cipher) wo3Var.c;
         if (cipher != null) {
             return new FingerprintManager.CryptoObject(cipher);
         }

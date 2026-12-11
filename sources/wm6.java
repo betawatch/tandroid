@@ -29,12 +29,12 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wm6 extends nva {
+public final class wm6 extends hva {
     public final ImageView a;
     public final l61 b;
-    public final t94[] c;
+    public final s94[] c;
     public Bundle d;
     public String e;
     public boolean f;
@@ -47,74 +47,74 @@ public final class wm6 extends nva {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public wm6(nn6 nn6Var, Context context) {
         super(context);
-        iwb iwbVar;
-        iwb iwbVar2;
-        iwb iwbVar3;
-        iwb iwbVar4;
+        ewb ewbVar;
+        ewb ewbVar2;
+        ewb ewbVar3;
+        ewb ewbVar4;
         this.w = nn6Var;
-        t94[] t94VarArr = {r4, r4, r4};
-        this.c = t94VarArr;
+        s94[] s94VarArr = {r4, r4, r4};
+        this.c = s94VarArr;
         this.s = -1;
         setOrientation(1);
         setClipChildren(false);
         setClipToPadding(false);
-        setPadding(0, 0, 0, bm.M(16.0f));
+        setPadding(0, 0, 0, am.M(16.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        addView(frameLayout, k1f.o(-1, dv7.d3));
-        yb ybVar = new yb(context, (byte) 4);
-        frameLayout.addView(ybVar, k1f.e(-1, dv7.d3, dv7.D1));
+        addView(frameLayout, b1f.o(-1, ru7.d3));
+        xb xbVar = new xb(context, (byte) 4);
+        frameLayout.addView(xbVar, b1f.e(-1, ru7.d3, ru7.D1));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(R.drawable.ic_ab_other);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = nwb.G6;
-        iwbVar = ((e) nn6Var).resourceProvider;
-        lxb.s(imageView, i, iwbVar, PorterDuff.Mode.SRC_IN);
-        int i2 = nwb.i6;
-        pg0 f0 = nwb.f0(nwb.x0(null, i2, false), 1, -1);
-        hxb M = lxb.M(i2);
+        int i = jwb.G6;
+        ewbVar = ((e) nn6Var).resourceProvider;
+        hxb.s(imageView, i, ewbVar, PorterDuff.Mode.SRC_IN);
+        int i2 = jwb.i6;
+        pg0 f0 = jwb.f0(jwb.x0(null, i2, false), 1, -1);
+        dxb M = hxb.M(i2);
         imageView.setBackground(f0);
-        lxb.j(imageView, f0, null, M, null);
-        frameLayout.addView(imageView, k1f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
-        qb4 qb4Var = new qb4(context, 1, 1, (byte) 2);
-        qb4Var.setStarParticlesView(ybVar);
+        hxb.j(imageView, f0, null, M, null);
+        frameLayout.addView(imageView, b1f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
+        pb4 pb4Var = new pb4(context, 1, 1, (byte) 2);
+        pb4Var.setStarParticlesView(xbVar);
         Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(createBitmap);
-        int i3 = nwb.Bk;
-        canvas.drawColor(vo2.f(0.5f, nwb.x0(null, i3, false), nwb.x0(null, nwb.h5, false)));
-        qb4Var.setBackgroundBitmap(createBitmap);
-        jw4 jw4Var = qb4Var.b;
-        jw4Var.z = i3;
-        jw4Var.A = nwb.Ak;
-        jw4Var.b();
-        frameLayout.addView(qb4Var, k1f.e(dv7.p2, dv7.p2, 1));
+        int i3 = jwb.Bk;
+        canvas.drawColor(vo2.f(0.5f, jwb.x0(null, i3, false), jwb.x0(null, jwb.h5, false)));
+        pb4Var.setBackgroundBitmap(createBitmap);
+        hw4 hw4Var = pb4Var.b;
+        hw4Var.z = i3;
+        hw4Var.A = jwb.Ak;
+        hw4Var.b();
+        frameLayout.addView(pb4Var, b1f.e(ru7.p2, ru7.p2, 1));
         TextView textView = new TextView(context);
-        textView.setText(kh6.M0(2131745630, null));
-        bh4.w(textView, i, null, 1, 20.0f);
+        textView.setText(jh6.M0(2131745622, null));
+        ah4.w(textView, i, null, 1, 20.0f);
         textView.setGravity(17);
-        frameLayout.addView(textView, k1f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
-        iwbVar2 = ((e) nn6Var).resourceProvider;
-        t94 t94Var = new t94(1, iwbVar2, context);
-        t94Var.a(R.drawable.menu_high_price, kh6.M0(2131745644, null), kh6.M0(2131745646, null));
-        addView(t94VarArr[0], k1f.t(-1, -2, 55, 0, 0, 0, 6));
-        iwbVar3 = ((e) nn6Var).resourceProvider;
-        t94 t94Var2 = new t94(1, iwbVar3, context);
-        t94Var2.a(R.drawable.menu_feature_code, kh6.M0(2131745642, null), kh6.M0(2131745643, null));
-        addView(t94VarArr[1], k1f.t(-1, -2, 55, 0, 0, 0, 6));
-        iwbVar4 = ((e) nn6Var).resourceProvider;
-        t94 t94Var3 = new t94(1, iwbVar4, context);
-        t94Var3.a(R.drawable.menu_feature_hands, bm.H2(bm.Q2(kh6.M0(2131745637, null), -1, 0, new sm6(this, (byte) 1), null), true, bm.M(2.6666667f), bm.M(1.0f)), kh6.M0(2131745641, null));
-        addView(t94VarArr[2], k1f.t(-1, -2, 55, 0, 0, 0, 6));
-        addView(new Space(context), k1f.p(0, 0, 1.0f, dv7.D1));
-        l61 i4 = kwb.i(24, null, context, true);
+        frameLayout.addView(textView, b1f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
+        ewbVar2 = ((e) nn6Var).resourceProvider;
+        s94 s94Var = new s94(1, ewbVar2, context);
+        s94Var.a(R.drawable.menu_high_price, jh6.M0(2131745636, null), jh6.M0(2131745638, null));
+        addView(s94VarArr[0], b1f.t(-1, -2, 55, 0, 0, 0, 6));
+        ewbVar3 = ((e) nn6Var).resourceProvider;
+        s94 s94Var2 = new s94(1, ewbVar3, context);
+        s94Var2.a(R.drawable.menu_feature_code, jh6.M0(2131745634, null), jh6.M0(2131745635, null));
+        addView(s94VarArr[1], b1f.t(-1, -2, 55, 0, 0, 0, 6));
+        ewbVar4 = ((e) nn6Var).resourceProvider;
+        s94 s94Var3 = new s94(1, ewbVar4, context);
+        s94Var3.a(R.drawable.menu_feature_hands, am.H2(am.Q2(jh6.M0(2131745629, null), -1, 0, new rm6(this, (byte) 1), null), true, am.M(2.6666667f), am.M(1.0f)), jh6.M0(2131745633, null));
+        addView(s94VarArr[2], b1f.t(-1, -2, 55, 0, 0, 0, 6));
+        addView(new Space(context), b1f.p(0, 0, 1.0f, ru7.D1));
+        l61 i4 = gwb.i(24, null, context, true);
         this.b = i4;
         i4.setLoading(true);
-        addView(i4, k1f.t(-1, 48, 7, 0, 16, 0, 16));
+        addView(i4, b1f.t(-1, 48, 7, 0, 16, 0, 16));
     }
 
-    @Override // nva
+    @Override // hva
     public final void g() {
         int i;
         if (this.s >= 0) {
@@ -126,7 +126,7 @@ public final class wm6 extends nva {
         this.b.setLoading(false);
     }
 
-    @Override // nva
+    @Override // hva
     public final void m(Bundle bundle, boolean z) {
         String string;
         int i;
@@ -139,7 +139,7 @@ public final class wm6 extends nva {
         String str6;
         int i2;
         this.d = bundle;
-        String i0 = kh6.i0(2131750474, bundle == null ? null : bundle.getString("country"));
+        String i0 = jh6.i0(2131750475, bundle == null ? null : bundle.getString("country"));
         if (bundle == null) {
             str = i0;
             str2 = null;
@@ -168,16 +168,16 @@ public final class wm6 extends nva {
             str6 = string3;
         }
         boolean isEmpty = TextUtils.isEmpty(str);
-        t94[] t94VarArr = this.c;
+        s94[] s94VarArr = this.c;
         if (isEmpty) {
-            t94VarArr[0].c.setText(kh6.M0(2131745646, null));
+            s94VarArr[0].c.setText(jh6.M0(2131745638, null));
             i2 = 0;
         } else {
             i2 = 0;
-            t94VarArr[0].c.setText(kh6.a0(null, null, 2131745645, str));
+            s94VarArr[0].c.setText(jh6.a0(null, null, 2131745637, str));
         }
-        t94VarArr[2].setSubtitle(i == 7 ? kh6.M0(2131745641, null) : kh6.H(',', "SMSFee3TextDays", i));
-        this.a.setOnClickListener(new wg((Object) this, (Object) str2, (Object) str4, (Object) string, (byte) 12));
+        s94VarArr[2].setSubtitle(i == 7 ? jh6.M0(2131745633, null) : jh6.H(',', "SMSFee3TextDays", i));
+        this.a.setOnClickListener(new vg((Object) this, (Object) str2, (Object) str4, (Object) string, (byte) 12));
         l61 l61Var = this.b;
         l61Var.setEnabled(true);
         l61Var.setOnClickListener(null);
@@ -191,12 +191,12 @@ public final class wm6 extends nva {
             }
             l61Var.setVisibility(i3);
             l61Var.setLoading(true);
-            md7 md7Var = new md7((Object) this, (Object) str3, (Object) str7, (Object) string, i4, (byte) 21);
-            if (lj0.h().j()) {
-                md7Var.run();
+            ad7 ad7Var = new ad7((Object) this, (Object) str3, (Object) str7, (Object) string, i4, (byte) 21);
+            if (mj0.h().j()) {
+                ad7Var.run();
                 return;
             } else {
-                lj0.h().i.add(md7Var);
+                mj0.h().i.add(ad7Var);
                 return;
             }
         }
@@ -205,16 +205,16 @@ public final class wm6 extends nva {
             l61Var.setVisibility(z2 ? 1 : 0);
             l61Var.setLoading(z2);
             l61Var.setEnabled(z2);
-            l61Var.i(kh6.M0(2131743501, null), z2, true);
+            l61Var.i(jh6.M0(2131743487, null), z2, true);
             return;
         }
         boolean z3 = i2;
         l61Var.setVisibility(z3 ? 1 : 0);
         l61Var.setLoading(z3);
         Object[] objArr = new Object[1];
-        objArr[z3 ? 1 : 0] = lj0.h().e(j, str5);
-        l61Var.i(kh6.a0(null, null, 2131745631, objArr), z3, true);
-        l61Var.g(i == 7 ? kh6.M0(2131745635, null) : kh6.H(',', "SMSFeePurchaseTextDays", i), z3);
+        objArr[z3 ? 1 : 0] = mj0.h().e(j, str5);
+        l61Var.i(jh6.a0(null, null, 2131745623, objArr), z3, true);
+        l61Var.g(i == 7 ? jh6.M0(2131745627, null) : jh6.H(',', "SMSFeePurchaseTextDays", i), z3);
         l61Var.setOnClickListener(new ht0(this, str5, j, str6, string, i));
     }
 
@@ -299,7 +299,7 @@ public final class wm6 extends nva {
                     }
                 }
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
             if (Build.VERSION.SDK_INT >= 29) {
                 try {
@@ -313,14 +313,14 @@ public final class wm6 extends nva {
                         sb.append("Signal: unknown\n");
                     }
                 } catch (Exception e2) {
-                    mf4.g(e2, true);
+                    lf4.g(e2, true);
                 }
             } else {
                 sb.append("Signal: unknown\n");
             }
             sb.append("Wi-Fi: ");
             Context context = getContext();
-            Typeface typeface = bm.a;
+            Typeface typeface = am.a;
             try {
                 wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
             } catch (Exception unused) {
@@ -404,7 +404,7 @@ public final class wm6 extends nva {
             intent.putExtra("android.intent.extra.TEXT", sb.toString());
             getContext().startActivity(Intent.createChooser(intent, "Send email..."));
         } catch (Exception unused2) {
-            this.w.z1(kh6.M0(R.string.AppName, null), kh6.M0(2131747869, "NoMailInstalled"));
+            this.w.A1(jh6.M0(R.string.AppName, null), jh6.M0(2131747861, "NoMailInstalled"));
         }
     }
 

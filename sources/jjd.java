@@ -1,53 +1,33 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class jjd extends zcd {
-    public final /* synthetic */ byte b;
-    public final TaskCompletionSource c;
+public final class jjd extends ir2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ kr2 h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jjd(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public /* synthetic */ jjd(kr2 kr2Var, byte b) {
+        super(kr2Var, (byte) 0);
+        this.f = b;
+        this.h = kr2Var;
     }
 
-    @Override // zcd
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                i9f.a(status, Boolean.valueOf(z), this.c);
-                break;
-        }
-    }
-
-    @Override // zcd
-    public final void R(Status status, p98 p98Var) {
-        switch (this.b) {
+    @Override // ir2
+    public final Object b(int i) {
+        byte b = this.f;
+        kr2 kr2Var = this.h;
+        switch (b) {
             case 0:
-                int i = v80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (!b) {
-                    taskCompletionSource.setException(d0e.a(status));
-                    break;
-                } else {
-                    taskCompletionSource.setResult(p98Var);
-                    break;
-                }
-        }
-    }
-
-    @Override // zcd
-    public final void S(int i, boolean z) {
-        switch (this.b) {
+                Object[] objArr = kr2Var.d;
+                objArr.getClass();
+                return objArr[i];
             case 1:
-                i9f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                break;
+                return new bld(kr2Var, i);
+            default:
+                Object[] objArr2 = kr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
     }
 }

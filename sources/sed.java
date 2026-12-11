@@ -1,33 +1,80 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class sed extends oed {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ oed n;
-    public final /* synthetic */ ddd r;
+public final class sed implements efd {
+    public final gfd a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sed(ddd dddVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, oed oedVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = oedVar;
-        this.r = dddVar;
+    public sed(gfd gfdVar) {
+        this.a = gfdVar;
     }
 
-    @Override // oed
-    public final void b() {
-        synchronized (this.r.f) {
-            ddd dddVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            dddVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new yxa(dddVar, taskCompletionSource, (byte) 9));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
+    @Override // efd
+    public final void F0(int i) {
+        gfd gfdVar = this.a;
+        gfdVar.h();
+        gfdVar.p.z0(i);
+    }
+
+    @Override // efd
+    public final th0 c(th0 th0Var) {
+        gfd gfdVar = this.a;
+        try {
+            bfd bfdVar = gfdVar.o;
+            w27 w27Var = bfdVar.N;
+            ((Set) w27Var.b).add(th0Var);
+            th0Var.g.set((zfd) w27Var.c);
+            xo xoVar = th0Var.o;
+            h55 h55Var = (h55) bfdVar.F.get(xoVar);
+            f5f.i(h55Var, "Appropriate Api was not requested.");
+            if (!h55Var.q() && gfdVar.i.containsKey(xoVar)) {
+                th0Var.o(new Status(17, null, null, null));
+                return th0Var;
             }
-            ddd.b(this.r, this.n);
+            try {
+                th0Var.n(h55Var);
+            } catch (DeadObjectException e) {
+                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return th0Var;
+        } catch (DeadObjectException unused) {
+            red redVar = new red(this, this);
+            zed zedVar = gfdVar.e;
+            zedVar.sendMessage(zedVar.obtainMessage(1, redVar));
+            return th0Var;
         }
+    }
+
+    @Override // efd
+    public final boolean g1() {
+        gfd gfdVar = this.a;
+        gfdVar.o.getClass();
+        gfdVar.h();
+        return true;
+    }
+
+    @Override // efd
+    public final void F1() {
+    }
+
+    @Override // efd
+    public final void a() {
+    }
+
+    @Override // efd
+    public final void I(Bundle bundle) {
+    }
+
+    @Override // efd
+    public final void r1(av2 av2Var, zo zoVar, boolean z) {
     }
 }

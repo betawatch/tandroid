@@ -1,53 +1,102 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class di1 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+public final /* synthetic */ class di1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xkc b;
 
-    public di1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public /* synthetic */ di1(xkc xkcVar, byte b) {
+        this.a = b;
+        this.b = xkcVar;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final xkc xkcVar = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new ei1(tLObject, xkcVar, tL_error));
+                break;
+            case 1:
+                xkcVar.a(tLObject instanceof TLRPC.TL_channels_channelParticipant ? ((TLRPC.TL_channels_channelParticipant) tLObject).participant : null);
+                break;
+            case 2:
+                final byte b2 = 0;
+                am.f3(new Runnable() { // from class: x4b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b3 = b2;
+                        xkc xkcVar2 = xkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    xkcVar2.a(0L);
+                                    break;
+                                } else {
+                                    xkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    rx6.d0(djc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!rx6.d0(djc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        rx6.d0(djc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                xkcVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                am.f3(new Runnable() { // from class: x4b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b32 = b3;
+                        xkc xkcVar2 = xkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    xkcVar2.a(0L);
+                                    break;
+                                } else {
+                                    xkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    rx6.d0(djc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!rx6.d0(djc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        rx6.d0(djc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                xkcVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (obj == null || di1.class != obj.getClass()) {
-            return false;
-        }
-        di1 di1Var = (di1) obj;
-        TL_stories.Boost boost = di1Var.d;
-        boolean z2 = di1Var.f;
-        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-        if (prepaidGiveaway2 != null && (prepaidGiveaway = di1Var.e) != null) {
-            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
-        }
-        TL_stories.Boost boost2 = this.d;
-        if (boost2 == null || boost == null) {
-            return true;
-        }
-        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == di1Var.g;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public di1(int i, String str) {
-        super(i, false);
-        this.c = str;
     }
 }

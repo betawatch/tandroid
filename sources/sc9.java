@@ -1,183 +1,135 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class sc9 extends e implements zu7 {
-    public hf9 a;
-    public oc9 b;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public t7d h;
-    public qc9 n;
+public final class sc9 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public sc9() {
-        super(null);
-        this.d = -1;
+    public static sc9 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        sc9 sc9Var = new sc9();
+        if (!str.startsWith("animated_")) {
+            sc9Var.f = str;
+            sc9Var.h = str.hashCode();
+            return sc9Var;
+        }
+        try {
+            long parseLong = Long.parseLong(str.substring(9));
+            sc9Var.g = parseLong;
+            sc9Var.h = parseLong;
+            return sc9Var;
+        } catch (Exception unused) {
+            sc9Var.f = str;
+            sc9Var.h = str.hashCode();
+            return sc9Var;
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(kh6.M0(2131746053, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new vv8(this, (byte) 7));
-        FrameLayout frameLayout = new FrameLayout(context);
-        hf9 hf9Var = new hf9(context, null);
-        this.a = hf9Var;
-        hf9Var.y1();
-        this.a.setSectionsDrawBackground(true);
-        ((je3) this.a.getItemAnimator()).m = false;
-        this.a.setLayoutManager(new ra6());
-        hf9 hf9Var2 = this.a;
-        oc9 oc9Var = new oc9(this, context);
-        this.b = oc9Var;
-        hf9Var2.setAdapter(oc9Var);
-        this.a.setOnItemClickListener(new lb9(this, (byte) 2));
-        frameLayout.addView(this.a, k1f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        this.b.f();
-        h0();
-        return frameLayout;
+    public static sc9 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        sc9 sc9Var = new sc9();
+        sc9Var.f = tL_availableReaction.reaction;
+        sc9Var.h = r3.hashCode();
+        return sc9Var;
     }
 
-    @Override // zu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == dv7.a5) {
-                this.b.f();
-            } else if (i == dv7.k5) {
-                h0();
-                this.b.f();
+    public static sc9 d(TLRPC.Reaction reaction) {
+        sc9 sc9Var = new sc9();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            sc9Var.a = true;
+            return sc9Var;
+        }
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            sc9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            sc9Var.h = r3.hashCode();
+            return sc9Var;
+        }
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+            sc9Var.g = j;
+            sc9Var.h = j;
+        }
+        return sc9Var;
+    }
+
+    public static sc9 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        sc9 sc9Var = new sc9();
+        sc9Var.b = true;
+        long j = tL_availableEffect.id;
+        sc9Var.c = j;
+        sc9Var.e = tL_availableEffect.effect_animation_id == 0;
+        sc9Var.g = tL_availableEffect.effect_sticker_id;
+        sc9Var.h = j;
+        sc9Var.d = tL_availableEffect.premium_required;
+        sc9Var.f = tL_availableEffect.emoticon;
+        return sc9Var;
+    }
+
+    public final sc9 a() {
+        String V;
+        long j = this.g;
+        return (j == 0 || (V = ca7.V(pm.e(djc.t0, j), null, null)) == null) ? this : b(V);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && sc9.class == obj.getClass()) {
+            sc9 sc9Var = (sc9) obj;
+            if (this.g == sc9Var.g && Objects.equals(this.f, sc9Var.f)) {
+                return true;
             }
         }
+        return false;
     }
 
-    public final void g0(View view) {
-        int i;
-        int i2;
-        if (view instanceof fc0) {
-            fc0 fc0Var = (fc0) view;
-            if (fc0Var.n && !getUserConfig().p()) {
-                showDialog(new ys8((e) this, 4, true));
-                return;
-            } else {
-                dy6.d0(this.currentAccount).d2(fc0Var.f.reaction);
-                this.a.getAdapter().m(0, this.a.getAdapter().b());
-                return;
-            }
+    public final boolean f(TLRPC.Reaction reaction) {
+        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
         }
-        if (view instanceof rc9) {
-            rc9 rc9Var = (rc9) view;
-            if (this.n == null) {
-                c9a[] c9aVarArr = new c9a[1];
-                om omVar = rc9Var.a;
-                if (omVar != null) {
-                    omVar.f();
-                    rc9Var.b();
-                    Rect rect = bm.Q;
-                    rect.set(omVar.getBounds());
-                    i2 = (-(rc9Var.getHeight() - rect.centerY())) - bm.M(16.0f);
-                    float M = bm.M(324.0f);
-                    i = rect.centerX() - ((bm.q.x - bm.M(12.0f)) - ((int) Math.min(M, r4.x * 0.95f)));
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                pc9 pc9Var = new pc9(this, this, getParentActivity(), Integer.valueOf(i), rc9Var, c9aVarArr);
-                String S = getMediaDataController().S();
-                if (S != null && S.startsWith("animated_")) {
-                    try {
-                        pc9Var.setSelected(Long.valueOf(Long.parseLong(S.substring(9))));
-                    } catch (Exception unused) {
-                    }
-                }
-                ArrayList arrayList = getMediaDataController().h;
-                ArrayList arrayList2 = new ArrayList(20);
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    bd9 bd9Var = new bd9();
-                    bd9Var.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
-                    arrayList2.add(bd9Var);
-                }
-                pc9Var.setRecentReactions(arrayList2);
-                pc9Var.setSaveState(3);
-                pc9Var.y(omVar, rc9Var);
-                qc9 qc9Var = new qc9(this, pc9Var);
-                this.n = qc9Var;
-                c9aVarArr[0] = qc9Var;
-                qc9Var.showAsDropDown(rc9Var, 0, i2, 53);
-                c9aVarArr[0].a();
-            }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
         }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final hf9 getListViewForSimpleGlass() {
-        return this.a;
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return o8f.a(new c20(this, (byte) 16), nwb.d6, nwb.G6, nwb.z6, nwb.i6, nwb.a7, nwb.B6, nwb.p7, nwb.f6, nwb.g6, nwb.O6, nwb.P6, nwb.Q6, nwb.R6);
-    }
-
-    public final void h0() {
-        this.f = 2;
-        this.c = true;
-        if (!njc.h(this.currentAccount).p()) {
-            this.e = -1;
-            this.d = this.f;
-        } else {
-            this.d = -1;
-            int i = this.f;
-            this.f = i + 1;
-            this.e = i;
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        t7d t7dVar = this.h;
-        if (t7dVar != null) {
-            t7dVar.a();
-            this.h = null;
+        long j = this.g;
+        if (j != 0 && (e = pm.e(djc.t0, j)) != null) {
+            return ca7.V(e, null, null);
         }
-        dv7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        t7d t7dVar2 = new t7d(notificationCenter, this);
-        t7dVar2.b(dv7.a5);
-        t7dVar2.b(dv7.k5);
-        this.h = t7dVar2;
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        t7d t7dVar = this.h;
-        if (t7dVar != null) {
-            t7dVar.a();
-            this.h = null;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return j10.k(sb, this.f, "}");
     }
 }

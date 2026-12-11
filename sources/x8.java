@@ -13,9 +13,9 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class x8 implements hob {
+public final class x8 implements dob {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -33,13 +33,13 @@ public final class x8 implements hob {
     public boolean o;
     public int p;
 
-    @Override // hob
-    public final hob a(d87 d87Var) {
+    @Override // dob
+    public final dob a(r77 r77Var) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // hob
-    public final d87 b() {
+    @Override // dob
+    public final r77 b() {
         return null;
     }
 
@@ -80,7 +80,7 @@ public final class x8 implements hob {
         return null;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final int getAlphabeticModifiers() {
         return this.g;
     }
@@ -90,7 +90,7 @@ public final class x8 implements hob {
         return this.f;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final CharSequence getContentDescription() {
         return this.j;
     }
@@ -105,12 +105,12 @@ public final class x8 implements hob {
         return this.h;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final ColorStateList getIconTintList() {
         return this.l;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final PorterDuff.Mode getIconTintMode() {
         return this.m;
     }
@@ -130,7 +130,7 @@ public final class x8 implements hob {
         return null;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final int getNumericModifiers() {
         return this.e;
     }
@@ -161,7 +161,7 @@ public final class x8 implements hob {
         return charSequence != null ? charSequence : this.a;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final CharSequence getTooltipText() {
         return this.k;
     }
@@ -206,7 +206,7 @@ public final class x8 implements hob {
         throw new UnsupportedOperationException();
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final MenuItem setAlphabeticShortcut(char c, int i) {
         this.f = Character.toLowerCase(c);
         this.g = KeyEvent.normalizeMetaState(i);
@@ -225,8 +225,8 @@ public final class x8 implements hob {
         return this;
     }
 
-    @Override // hob, android.view.MenuItem
-    public final hob setContentDescription(CharSequence charSequence) {
+    @Override // dob, android.view.MenuItem
+    public final dob setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -244,7 +244,7 @@ public final class x8 implements hob {
         return this;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final MenuItem setIconTintList(ColorStateList colorStateList) {
         this.l = colorStateList;
         this.n = true;
@@ -252,7 +252,7 @@ public final class x8 implements hob {
         return this;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
         this.m = mode;
         this.o = true;
@@ -266,7 +266,7 @@ public final class x8 implements hob {
         return this;
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final MenuItem setNumericShortcut(char c, int i) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -278,7 +278,7 @@ public final class x8 implements hob {
         throw new UnsupportedOperationException();
     }
 
-    @Override // hob, android.view.MenuItem
+    @Override // dob, android.view.MenuItem
     public final MenuItem setShortcut(char c, char c2, int i, int i2) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -299,8 +299,8 @@ public final class x8 implements hob {
         return this;
     }
 
-    @Override // hob, android.view.MenuItem
-    public final hob setTooltipText(CharSequence charSequence) {
+    @Override // dob, android.view.MenuItem
+    public final dob setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

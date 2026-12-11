@@ -1,152 +1,132 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class wv8 extends gf9 {
-    public final Context c;
-    public final /* synthetic */ xv8 d;
+public final class wv8 extends TextView {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final /* synthetic */ FrameLayout d;
 
-    public wv8(xv8 xv8Var, Context context) {
-        this.d = xv8Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv8(psc pscVar, Context context) {
+        super(context);
+        this.d = pscVar;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint[pscVar.e.length];
+        xm7 xm7Var = pscVar.S;
+        xm7Var.setBounds(0, 0, 80, 80);
+        xm7 xm7Var2 = pscVar.T;
+        xm7Var2.setBounds(0, 0, 80, 80);
+        dq dqVar = pscVar.Q;
+        dqVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        dq dqVar2 = pscVar.R;
+        dqVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        xm7Var.x = ru7.d4;
+        xm7Var2.x = ru7.d4;
+        Canvas canvas = (Canvas) dqVar.b;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        canvas.drawColor(0, mode);
+        ((Canvas) dqVar2.b).drawColor(0, mode);
+        xm7Var.draw((Canvas) dqVar.b);
+        xm7Var2.draw((Canvas) dqVar2.b);
+        paint.setColor(-1);
     }
 
-    @Override // gf9
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        return i == 0 || i == 2 || i == 4;
-    }
-
-    @Override // mf9
-    public final int b() {
-        return this.d.e;
-    }
-
-    @Override // mf9
-    public final int d(int i) {
-        xv8 xv8Var = this.d;
-        if (i == xv8Var.x) {
-            return 4;
-        }
-        if (i == xv8Var.n) {
-            return 3;
-        }
-        if (i == xv8Var.f) {
-            return 2;
-        }
-        return (i == xv8Var.h || i == xv8Var.w) ? 1 : 0;
-    }
-
-    @Override // mf9
-    public final void t(ig9 ig9Var, int i) {
-        String M0;
-        xv8 xv8Var = this.d;
-        boolean z = xv8Var.E;
-        int i2 = ig9Var.f;
-        View view = ig9Var.a;
-        if (i2 == 0) {
-            jp6 jp6Var = (jp6) view;
-            if (!z) {
-                throw null;
-            }
-            long keyAt = xv8Var.getMessagesController().z0.keyAt(i - xv8Var.r);
-            jp6Var.setTag(Long.valueOf(keyAt));
-            if (keyAt <= 0) {
-                TLRPC.Chat M02 = xv8Var.getMessagesController().M0(Long.valueOf(-keyAt));
-                if (M02 != null) {
-                    int i3 = M02.participants_count;
-                    jp6Var.c(M02, null, i3 != 0 ? kh6.G(i3, "Members", new Object[0]) : M02.has_geo ? kh6.M0(2131748377, null) : !we2.t0(M02) ? kh6.M0(2131748376, null) : kh6.M0(2131748373, null), i != xv8Var.s - 1);
-                    return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        FrameLayout frameLayout = this.d;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = (Paint) obj2;
+                psc pscVar = (psc) frameLayout;
+                wv8 wv8Var = pscVar.c;
+                pscVar.Q.j(-getX(), -getY(), pscVar.getWidth() - getX(), pscVar.getHeight() - getY());
+                pscVar.R.j(-getX(), -getY(), pscVar.getWidth() - getX(), pscVar.getHeight() - getY());
+                RectF rectF = am.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                Paint[] paintArr = (Paint[]) obj;
+                paintArr[pscVar.w].setAlpha(ru7.d4);
+                float M = am.M(8.0f) + ((int) ((1.0f - pscVar.E) * (am.M(26.0f) - am.M(8.0f))));
+                canvas.drawRoundRect(rectF, M, M, paintArr[pscVar.w]);
+                float f = pscVar.s;
+                if (f > 0.0f && (i = pscVar.w + 1) < paintArr.length) {
+                    paintArr[i].setAlpha((int) (f * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paintArr[pscVar.w + 1]);
                 }
-                return;
-            }
-            TLRPC.User X1 = xv8Var.getMessagesController().X1(Long.valueOf(keyAt));
-            if (X1 != null) {
-                if (X1.bot) {
-                    M0 = kh6.M0(2131753142, null).substring(0, 1).toUpperCase() + kh6.M0(2131753142, null).substring(1);
-                } else {
-                    String str = X1.phone;
-                    M0 = (str == null || str.length() == 0) ? kh6.M0(2131747498, null) : kwb.k(new StringBuilder("+"), X1.phone, ze8.g());
+                float f2 = pscVar.E;
+                if (f2 < 1.0f) {
+                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paint);
                 }
-                jp6Var.c(X1, null, M0, i != xv8Var.s - 1);
-                return;
-            }
-            return;
-        }
-        if (i2 == 1) {
-            wtb wtbVar = (wtb) view;
-            if (i != xv8Var.h) {
-                if (i == xv8Var.w) {
-                    wtbVar.setFixedSize(12);
-                    wtbVar.setText("");
-                    return;
+                super.onDraw(canvas);
+                if (pscVar.P) {
+                    canvas.drawText(jh6.M0(2131742811, null), getWidth() / 2, (int) ((getHeight() / 2) - ((wv8Var.getPaint().ascent() + wv8Var.getPaint().descent()) / 2.0f)), wv8Var.getPaint());
+                    break;
                 }
-                return;
-            }
-            if (z) {
-                wtbVar.setFixedSize(0);
-                wtbVar.setText(kh6.M0(2131753662, null));
-                return;
-            } else {
-                wtbVar.setFixedSize(8);
-                wtbVar.setText(null);
-                return;
-            }
-        }
-        if (i2 == 2) {
-            gp6 gp6Var = (gp6) view;
-            gp6Var.a(nwb.v6, nwb.u6);
-            if (z) {
-                gp6Var.b(R.drawable.msg_contact_add, 5, kh6.M0(2131753677, null), false);
-                return;
-            } else {
-                kh6.M0(2131746536, null);
-                throw null;
-            }
-        }
-        if (i2 == 3) {
-            zk5 zk5Var = (zk5) view;
-            if (i == xv8Var.n) {
-                if (z) {
-                    zk5Var.setText(kh6.G(xv8Var.getMessagesController().A0, "BlockedUsersCount", new Object[0]));
-                } else {
-                    zk5Var.setText(kh6.M0(2131746508, null));
-                }
-            }
+                break;
+            default:
+                RectF rectF2 = (RectF) obj2;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                muc mucVar = (muc) frameLayout;
+                rrc rrcVar = (rrc) obj;
+                rrcVar.d(((View) mucVar.getParent()).getX() + mucVar.getX() + ((View) getParent()).getX() + getX(), ((View) mucVar.getParent()).getY() + mucVar.getY() + ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, am.M(16.0f), am.M(16.0f), rrcVar.b());
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    @Override // mf9
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        if (i != 0) {
-            Context context = this.c;
-            if (i == 1) {
-                frameLayout = new wtb(context);
-            } else if (i == 2) {
-                frameLayout = new gp6(context, null);
-            } else if (i != 4) {
-                zk5 zk5Var = new zk5(this.c, nwb.L6, 21, 11, false, null);
-                zk5Var.setHeight(43);
-                frameLayout = zk5Var;
-            } else {
-                gtb gtbVar = new gtb(viewGroup.getContext());
-                gtbVar.k(kh6.M0(2131747581, null), false);
-                gtbVar.g(-1, nwb.p7);
-                frameLayout = gtbVar;
-            }
-        } else {
-            jp6 jp6Var = new jp6(this.c, 7, 6, true, null);
-            jp6Var.setDelegate(new p68(this, (byte) 17));
-            frameLayout = jp6Var;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                psc pscVar = (psc) this.d;
+                dq dqVar = pscVar.Q;
+                super.onSizeChanged(i, i2, i3, i4);
+                int i5 = 0;
+                while (true) {
+                    Paint[] paintArr = (Paint[]) this.c;
+                    if (i5 >= paintArr.length) {
+                        break;
+                    } else {
+                        if (i5 == 0) {
+                            paintArr[i5] = (Paint) dqVar.a;
+                        } else if (i5 == 1) {
+                            paintArr[i5] = (Paint) pscVar.R.a;
+                        } else {
+                            paintArr[i5] = (Paint) dqVar.a;
+                        }
+                        i5++;
+                    }
+                }
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
         }
-        return new re9(frameLayout);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv8(muc mucVar, Activity activity, rrc rrcVar) {
+        super(activity);
+        this.d = mucVar;
+        this.c = rrcVar;
+        this.b = new RectF();
+        rrcVar.a(this);
     }
 }

@@ -1,130 +1,51 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class kkd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr2 b;
+public final class kkd extends qkd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ qkd w;
 
-    public /* synthetic */ kkd(lr2 lr2Var, byte b) {
-        this.a = b;
-        this.b = lr2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kkd(qkd qkdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = qkdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        lr2 lr2Var = this.b;
-        switch (b) {
-            case 0:
-                lr2Var.clear();
-                break;
-            default:
-                lr2Var.clear();
-                break;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        cif.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        lr2 lr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = lr2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = lr2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = lr2Var.e;
-                        objArr.getClass();
-                        if (qff.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return lr2Var.containsKey(obj);
-        }
+    @Override // zcd
+    public final Object[] r() {
+        return this.w.r();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        lr2 lr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = lr2Var.m();
-                return m != null ? m.entrySet().iterator() : new rjd(lr2Var, (byte) 1);
-            default:
-                Map m2 = lr2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new rjd(lr2Var, (byte) 0);
-        }
+    @Override // zcd
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        lr2 lr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = lr2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!lr2Var.p()) {
-                            int q = lr2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = lr2Var.b;
-                            obj2.getClass();
-                            int[] iArr = lr2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = lr2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = lr2Var.e;
-                            objArr2.getClass();
-                            int a = pdf.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                lr2Var.o(a, q);
-                                lr2Var.h--;
-                                lr2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = lr2Var.m();
-                if (m2 == null) {
-                    if (lr2Var.v(obj) == lr2.x) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        byte b = this.a;
-        lr2 lr2Var = this.b;
-        switch (b) {
-        }
-        return lr2Var.size();
+        return this.s;
+    }
+
+    @Override // zcd
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // qkd, java.util.List
+    /* renamed from: z */
+    public final qkd subList(int i, int i2) {
+        cif.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

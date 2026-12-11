@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class te0 implements Parcelable {
     public static final Parcelable.Creator<te0> CREATOR = new p41((byte) 4);
@@ -28,7 +28,7 @@ public final class te0 implements Parcelable {
         int size = se0Var.a.size();
         this.a = new int[size * 6];
         if (!se0Var.g) {
-            bqb.d("Not on back stack");
+            xpb.d("Not on back stack");
             throw null;
         }
         this.b = new ArrayList(size);
@@ -36,22 +36,22 @@ public final class te0 implements Parcelable {
         this.d = new int[size];
         int i = 0;
         for (int i2 = 0; i2 < size; i2++) {
-            ku4 ku4Var = (ku4) se0Var.a.get(i2);
+            iu4 iu4Var = (iu4) se0Var.a.get(i2);
             int i3 = i + 1;
-            this.a[i] = ku4Var.a;
+            this.a[i] = iu4Var.a;
             ArrayList arrayList = this.b;
-            qs4 qs4Var = ku4Var.b;
-            arrayList.add(qs4Var != null ? qs4Var.e : null);
+            os4 os4Var = iu4Var.b;
+            arrayList.add(os4Var != null ? os4Var.e : null);
             int[] iArr = this.a;
-            iArr[i3] = ku4Var.c ? 1 : 0;
-            iArr[i + 2] = ku4Var.d;
-            iArr[i + 3] = ku4Var.e;
+            iArr[i3] = iu4Var.c ? 1 : 0;
+            iArr[i + 2] = iu4Var.d;
+            iArr[i + 3] = iu4Var.e;
             int i4 = i + 5;
-            iArr[i + 4] = ku4Var.f;
+            iArr[i + 4] = iu4Var.f;
             i += 6;
-            iArr[i4] = ku4Var.g;
-            this.c[i2] = ku4Var.h.ordinal();
-            this.d[i2] = ku4Var.i.ordinal();
+            iArr[i4] = iu4Var.g;
+            this.c[i2] = iu4Var.h.ordinal();
+            this.d[i2] = iu4Var.i.ordinal();
         }
         this.e = se0Var.f;
         this.f = se0Var.h;

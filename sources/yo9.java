@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class yo9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jq9 b;
+    public final /* synthetic */ cq9 b;
     public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ yo9(jq9 jq9Var, int i, byte b) {
+    public /* synthetic */ yo9(cq9 cq9Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = jq9Var;
+        this.b = cq9Var;
         this.c = i;
+        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        jq9 jq9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                jq9Var.l4(i);
-                break;
-            case 1:
-                jq9Var.k4(i);
-                break;
-            case 2:
-                jq9Var.m4(i);
+                this.b.b2(this.c, this.d);
                 break;
             default:
-                jq9Var.scrollBy(0, i);
+                this.b.n4(this.c, this.d);
                 break;
         }
     }

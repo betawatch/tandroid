@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class hb1 {
     public ArrayList a;
@@ -50,7 +50,7 @@ public final class hb1 {
         while (i2 < size2) {
             Object obj2 = arrayList2.get(i2);
             i2++;
-            String a = ((uz9) obj2).a(str3, str4, str5, true);
+            String a = ((lz9) obj2).a(str3, str4, str5, true);
             if (a != null) {
                 return a;
             }
@@ -61,11 +61,11 @@ public final class hb1 {
         while (i3 < size3) {
             Object obj3 = arrayList3.get(i3);
             i3++;
-            String a2 = ((uz9) obj3).a(str3, str4, str5, false);
+            String a2 = ((lz9) obj3).a(str3, str4, str5, false);
             if (a2 != null) {
                 return a2;
             }
         }
-        return (str4 == null || str3.length() == 0) ? str : bh4.y(str4, " ", str3);
+        return (str4 == null || str3.length() == 0) ? str : ah4.y(str4, " ", str3);
     }
 }

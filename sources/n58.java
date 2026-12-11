@@ -1,34 +1,20 @@
 // default package
 
-import j$.util.Objects;
+import android.app.ActivityManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class n58 {
-    public final Object a;
-    public final Object b;
+public abstract class n58 {
+    public static final boolean a;
 
-    public n58(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof n58)) {
-            return false;
+    static {
+        ClassLoader classLoader;
+        char[] cArr = o58.d;
+        boolean z = true;
+        if (!m0e.a("robolectric", Build.FINGERPRINT) && (((classLoader = o58.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
+            z = false;
         }
-        n58 n58Var = (n58) obj;
-        return Objects.equals(n58Var.a, this.a) && Objects.equals(n58Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+        a = z;
     }
 }

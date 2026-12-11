@@ -1,35 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final class stc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class stc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vtc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ stc(vtc vtcVar, byte b) {
+    public /* synthetic */ stc(VoIPService voIPService, int i, byte b) {
         this.a = b;
-        this.b = vtcVar;
+        this.b = voIPService;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        vtc vtcVar = this.b;
+        int i = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = vtcVar.d;
-                layoutParams.x = (int) floatValue;
-                bm.Q3(vtcVar.c, vtcVar.a, layoutParams);
+                voIPService.lambda$startGroupCall$28(i);
+                break;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                break;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                break;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                break;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = vtcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                bm.Q3(vtcVar.c, vtcVar.a, layoutParams2);
+                voIPService.lambda$updateConnectionState$78(i);
                 break;
         }
     }

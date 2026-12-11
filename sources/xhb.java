@@ -1,68 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xhb implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fib b;
+public final class xhb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final fn f;
+    public final /* synthetic */ zhb h;
 
-    public /* synthetic */ xhb(fib fibVar, byte b) {
-        this.a = b;
-        this.b = fibVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xhb(zhb zhbVar, Context context) {
+        super(context);
+        this.h = zhbVar;
+        this.e = new Paint(1);
+        this.f = new fn(this);
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        fib fibVar = this.b;
-        switch (b) {
-            case 0:
-                kib kibVar = fibVar.a0;
-                kibVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = kibVar.q1;
-                hashSet.clear();
-                if (kibVar.A1 && kibVar.w1) {
-                    kibVar.w1 = false;
-                }
-                glc glcVar = kibVar.M1;
-                if (glcVar != null) {
-                    glcVar.a(kibVar.i1);
-                }
-                rib ribVar = kibVar.N1;
-                if (ribVar != null) {
-                    ribVar.a(new HashSet(hashSet));
-                }
-                fibVar.h(true);
-                break;
-            case 1:
-                kib kibVar2 = fibVar.a0;
-                int i = kib.T1;
-                kibVar2.B0(new iib(5, kibVar2.a, (ArrayList) obj), new vd8(kibVar2, b2), false);
-                break;
-            case 2:
-                kib kibVar3 = fibVar.a0;
-                HashSet hashSet2 = kibVar3.q1;
-                hashSet2.add(Integer.valueOf(((leb) obj).a));
-                fibVar.h(true);
-                rib ribVar2 = kibVar3.N1;
-                if (ribVar2 != null) {
-                    ribVar2.a(new HashSet(hashSet2));
-                    break;
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                fibVar.J = str;
-                fibVar.h(false);
-                break;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        if (!z2) {
+            setVisibility(z ? 8 : 0);
+            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
+            this.b = measuredHeight;
+            super.setTranslationY(measuredHeight + this.a);
+            return;
+        }
+        setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
+        this.c = ofFloat;
+        ofFloat.addUpdateListener(new whb(this, (byte) 0));
+        this.c.addListener(new z8a((byte) 4, this, z));
+        this.c.setDuration(320L);
+        this.c.setInterpolator(r63.h);
+        this.c.start();
+    }
+
+    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = jwb.a7;
+        zhb zhbVar = this.h;
+        eib eibVar = zhbVar.a0;
+        int i2 = eib.T1;
+        int w0 = jwb.w0(i, eibVar.H0);
+        Paint paint = this.e;
+        paint.setColor(w0);
+        paint.setAlpha((int) (this.f.e(false, zhbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

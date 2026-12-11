@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zl4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final /* synthetic */ class zl4 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        qb0 A;
+        qb0 D;
         qb0 j;
         int i;
         byte b = this.a;
@@ -37,23 +37,23 @@ public final /* synthetic */ class zl4 implements Runnable {
                 synchronized (am4.l) {
                     sl4 sl4Var = am4Var.a;
                     sl4Var.a();
-                    i37 c = i37.c(sl4Var.a);
+                    w27 d = w27.d(sl4Var.a);
                     try {
-                        A = am4Var.c.A();
+                        D = am4Var.c.D();
                     } finally {
-                        if (c != null) {
-                            c.O();
+                        if (d != null) {
+                            d.N();
                         }
                     }
                 }
                 try {
-                    int i2 = A.b;
+                    int i2 = D.b;
                     if (!(i2 == 5)) {
                         if (!(i2 == 3)) {
-                            if (am4Var.d.a(A)) {
-                                j = am4Var.d(A);
+                            if (am4Var.d.a(D)) {
+                                j = am4Var.d(D);
                                 am4Var.g(j);
-                                am4Var.b(A, j);
+                                am4Var.b(D, j);
                                 if (j.b == 4) {
                                     am4Var.m(j.a);
                                 }
@@ -72,9 +72,9 @@ public final /* synthetic */ class zl4 implements Runnable {
                             return;
                         }
                     }
-                    j = am4Var.j(A);
+                    j = am4Var.j(D);
                     am4Var.g(j);
-                    am4Var.b(A, j);
+                    am4Var.b(D, j);
                     if (j.b == 4) {
                     }
                     i = j.b;

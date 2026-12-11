@@ -2,21 +2,21 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class ce5 extends fse {
+public final class ce5 extends xre {
     public final /* synthetic */ xe5 a;
 
     public ce5(xe5 xe5Var) {
         this.a = xe5Var;
     }
 
-    @Override // fse
+    @Override // xre
     public final boolean a(int i, int i2) {
         return true;
     }
 
-    @Override // fse
+    @Override // xre
     public final boolean b(int i, int i2) {
         int i3;
         int i4;
@@ -108,7 +108,7 @@ public final class ce5 extends fse {
                     return false;
                 }
                 if (i2 >= se5Var.H && i2 < se5Var.I && i >= (i7 = xe5Var.b5) && i < xe5Var.c5) {
-                    return ((ve2) xe5Var.u2.get(i - i7)).equals((ve2) xe5Var.f2.get(i2 - se5Var.H));
+                    return ((ue2) xe5Var.u2.get(i - i7)).equals((ue2) xe5Var.f2.get(i2 - se5Var.H));
                 }
                 if (i2 < se5Var.d || i2 >= se5Var.e || i < (i6 = xe5Var.T4) || i >= xe5Var.U4) {
                     if (i2 >= se5Var.f && i2 < se5Var.h && i >= (i5 = xe5Var.V4) && i < xe5Var.W4) {
@@ -123,7 +123,7 @@ public final class ce5 extends fse {
                     return ((Long) xe5Var.x2.get(i - i3)).equals((Long) xe5Var.P2.l.get(i2 - se5Var.s));
                 }
                 TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) xe5Var.t2.get(i - i6);
-                if (pa7.C1(groupCallParticipant.peer) != pa7.C1(((TLRPC.GroupCallParticipant) xe5Var.P2.g.get(i2 - se5Var.d)).peer)) {
+                if (ca7.C1(groupCallParticipant.peer) != ca7.C1(((TLRPC.GroupCallParticipant) xe5Var.P2.g.get(i2 - se5Var.d)).peer)) {
                     return false;
                 }
                 if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
@@ -134,12 +134,12 @@ public final class ce5 extends fse {
         return true;
     }
 
-    @Override // fse
+    @Override // xre
     public final int c() {
         return this.a.E1.G;
     }
 
-    @Override // fse
+    @Override // xre
     public final int d() {
         return this.a.y2;
     }

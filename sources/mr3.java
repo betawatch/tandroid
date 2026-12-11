@@ -1,31 +1,22 @@
 // default package
 
-import android.view.DisplayCutout;
+import java.util.concurrent.ScheduledFuture;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class mr3 {
-    public final DisplayCutout a;
+public final class mr3 implements nr3 {
+    public final ScheduledFuture a;
 
-    public mr3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    public mr3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || mr3.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((mr3) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // nr3
+    public final void dispose() {
+        this.a.cancel(false);
     }
 
     public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

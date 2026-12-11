@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -46,7 +46,7 @@ public final /* synthetic */ class u6 implements View.OnClickListener {
                     }
                 }
                 t7Var.e.requestFocus();
-                bm.H3(t7Var.e);
+                am.H3(t7Var.e);
                 break;
             case 1:
                 if (t7Var.y()) {
@@ -57,12 +57,12 @@ public final /* synthetic */ class u6 implements View.OnClickListener {
                 }
                 s6 s6Var = t7Var.c;
                 if (s6Var != null) {
-                    s6Var.o(((Integer) view.getTag()).intValue());
+                    s6Var.n(((Integer) view.getTag()).intValue());
                     break;
                 } else {
                     o7 o7Var = t7Var.Q;
                     if (o7Var != null) {
-                        o7Var.k(((Integer) view.getTag()).intValue());
+                        o7Var.j(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }
@@ -79,12 +79,12 @@ public final /* synthetic */ class u6 implements View.OnClickListener {
                 }
                 s6 s6Var2 = t7Var.c;
                 if (s6Var2 != null) {
-                    s6Var2.o(((Integer) view.getTag()).intValue());
+                    s6Var2.n(((Integer) view.getTag()).intValue());
                     break;
                 } else {
                     o7 o7Var2 = t7Var.Q;
                     if (o7Var2 != null) {
-                        o7Var2.k(((Integer) view.getTag()).intValue());
+                        o7Var2.j(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }
@@ -92,12 +92,12 @@ public final /* synthetic */ class u6 implements View.OnClickListener {
             default:
                 s6 s6Var3 = t7Var.c;
                 if (s6Var3 != null) {
-                    s6Var3.o(((Integer) view.getTag()).intValue());
+                    s6Var3.n(((Integer) view.getTag()).intValue());
                     break;
                 } else {
                     o7 o7Var3 = t7Var.Q;
                     if (o7Var3 != null) {
-                        o7Var3.k(((Integer) view.getTag()).intValue());
+                        o7Var3.j(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }

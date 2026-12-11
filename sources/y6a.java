@@ -1,38 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class y6a {
-    public static final y6a c = new y6a(0, 0);
-    public final long a;
-    public final long b;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-    public y6a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public abstract class y6a extends rt2 implements au7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(y6a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = ay.a.objectFieldOffset(y6a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
+
+    public y6a(long j, y6a y6aVar, int i) {
+        super(y6aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // rt2
+    public final boolean d() {
+        return ay.a.getIntVolatile(this, f) == g() && c() != null;
+    }
+
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, qz2 qz2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
         }
-        if (obj != null && y6a.class == obj.getClass()) {
-            y6a y6aVar = (y6a) obj;
-            if (this.a == y6aVar.a && this.b == y6aVar.b) {
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = ay.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            y6a y6aVar = this;
+            if (unsafe.compareAndSwapInt(y6aVar, j, intVolatile, intVolatile + 65536)) {
                 return true;
             }
+            this = y6aVar;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return j07.p(sb, this.b, "]");
     }
 }

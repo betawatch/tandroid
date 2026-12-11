@@ -1,100 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o69 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q69 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class o69 {
+    public static final o69 a;
+    public static final /* synthetic */ o69[] b;
 
-    public /* synthetic */ o69(q69 q69Var, byte b) {
-        this.a = b;
-        this.b = q69Var;
+    static {
+        o69 o69Var = new o69("DEFAULT", 0);
+        a = o69Var;
+        o69 o69Var2 = new o69("UNMETERED_ONLY", 1);
+        o69 o69Var3 = new o69("UNMETERED_OR_DAILY", 2);
+        o69 o69Var4 = new o69("FAST_IF_RADIO_AWAKE", 3);
+        o69 o69Var5 = new o69("NEVER", 4);
+        o69 o69Var6 = new o69("UNRECOGNIZED", 5);
+        b = new o69[]{o69Var, o69Var2, o69Var3, o69Var4, o69Var5, o69Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, o69Var);
+        sparseArray.put(1, o69Var2);
+        sparseArray.put(2, o69Var3);
+        sparseArray.put(3, o69Var4);
+        sparseArray.put(4, o69Var5);
+        sparseArray.put(-1, o69Var6);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q69 q69Var = this.b;
-        switch (b) {
-            case 0:
-                q69Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh3 yh3Var = q69Var.H;
-                if (yh3Var != null) {
-                    yh3Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                q69Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh3 yh3Var2 = q69Var.H;
-                if (yh3Var2 != null) {
-                    yh3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                q69Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh3 yh3Var3 = q69Var.H;
-                if (yh3Var3 != null) {
-                    yh3Var3.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                q69Var.getClass();
-                q69Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                yh3 yh3Var4 = q69Var.H;
-                if (yh3Var4 != null) {
-                    yh3Var4.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                q69Var.getClass();
-                q69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q69Var.F = true;
-                yh3 yh3Var5 = q69Var.H;
-                if (yh3Var5 != null) {
-                    yh3Var5.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                q69Var.getClass();
-                q69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q69Var.F = false;
-                yh3 yh3Var6 = q69Var.H;
-                if (yh3Var6 != null) {
-                    yh3Var6.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                q69Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh3 yh3Var7 = q69Var.H;
-                if (yh3Var7 != null) {
-                    yh3Var7.invalidate();
-                }
-                an0 an0Var = q69Var.I;
-                if (an0Var != null) {
-                    an0Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                q69Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh3 yh3Var8 = q69Var.H;
-                if (yh3Var8 != null) {
-                    yh3Var8.invalidate();
-                }
-                an0 an0Var2 = q69Var.I;
-                if (an0Var2 != null) {
-                    an0Var2.invalidate();
-                    break;
-                }
-                break;
-        }
+    public static o69 valueOf(String str) {
+        return (o69) Enum.valueOf(o69.class, str);
+    }
+
+    public static o69[] values() {
+        return (o69[]) b.clone();
     }
 }

@@ -1,17 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class g85 {
-    public final String a;
-    public int b;
-    public long c = -1;
-    public boolean d = true;
-    public boolean e = false;
-    public final x85 f;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    public g85(x85 x85Var) {
-        this.f = x85Var;
-        this.a = x85Var.c;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes3.dex */
+public final class g85 implements AutoCloseable {
+    public final byte[] a;
+    public boolean b;
+
+    public g85(byte[] bArr) {
+        if (bArr != null) {
+            this.a = (byte[]) bArr.clone();
+        } else {
+            ih6.i("Missing recovery phrase");
+            throw null;
+        }
+    }
+
+    public static boolean e(byte b) {
+        return b == 32 || b == 9 || b == 10 || b == 13 || b == 12 || b == 11;
+    }
+
+    public final void a() {
+        if (this.b) {
+            xpb.d("Recovery phrase is closed");
+        }
+    }
+
+    public final synchronized g85 b() {
+        a();
+        return new g85(this.a);
+    }
+
+    public final synchronized byte[] c() {
+        a();
+        return (byte[]) this.a.clone();
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final synchronized void close() {
+        Arrays.fill(this.a, (byte) 0);
+        this.b = true;
+    }
+
+    public final synchronized boolean d() {
+        return g() == 0;
+    }
+
+    public final synchronized ArrayList f() {
+        ArrayList arrayList;
+        a();
+        arrayList = new ArrayList();
+        int i = 0;
+        while (i < this.a.length) {
+            while (true) {
+                byte[] bArr = this.a;
+                if (i >= bArr.length || !e(bArr[i])) {
+                    break;
+                }
+                i++;
+            }
+            int i2 = i;
+            while (true) {
+                byte[] bArr2 = this.a;
+                if (i2 >= bArr2.length || e(bArr2[i2])) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 > i) {
+                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
+            }
+            i = i2;
+        }
+        return arrayList;
+    }
+
+    public final synchronized int g() {
+        int i;
+        a();
+        i = 0;
+        boolean z = false;
+        for (byte b : this.a) {
+            if (e(b)) {
+                z = false;
+            } else if (!z) {
+                i++;
+                z = true;
+            }
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return "SecretPhrase[redacted]";
     }
 }

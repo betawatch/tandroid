@@ -3,122 +3,67 @@
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class fm0 {
-    public er3 a;
-    public final boolean b;
-    public final View c;
-    public final k91 d;
-    public Bitmap[] e;
-    public Bitmap[] f;
-    public Bitmap[] g;
-    public Canvas[] h;
-    public Canvas[] i;
-    public Canvas[] j;
-    public boolean k;
-    public float m;
-    public boolean n;
-    public boolean o;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public float u;
-    public final Paint x;
-    public final iwb y;
-    public boolean l = true;
-    public boolean p = true;
-    public em0 v = new em0(this);
-    public final Paint w = new Paint(2);
+public final class fm0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final /* synthetic */ gm0 d;
 
-    public fm0(View view, k91 k91Var, iwb iwbVar) {
-        Paint paint = new Paint();
-        this.x = paint;
-        this.b = true;
-        this.c = view;
-        this.d = k91Var;
-        this.y = iwbVar;
-        paint.setColor(-16777216);
+    public fm0(gm0 gm0Var) {
+        this.d = gm0Var;
     }
 
-    public final void a() {
-        Bitmap[] bitmapArr = this.g;
-        if (bitmapArr == null) {
-            bitmapArr = new Bitmap[2];
-            this.g = bitmapArr;
-            this.h = new Canvas[2];
+    @Override // java.lang.Runnable
+    public final void run() {
+        Bitmap bitmap;
+        gm0 gm0Var = this.d;
+        Paint paint = gm0Var.w;
+        if (gm0Var.f == null) {
+            gm0Var.f = new Bitmap[2];
+            gm0Var.i = new Canvas[2];
         }
-        if (this.e == null) {
-            this.e = new Bitmap[2];
-            this.j = new Canvas[2];
-        }
-        this.v.a = true;
-        this.v = new em0(this);
-        for (int i = 0; i < 2; i++) {
-            k91 k91Var = this.d;
-            int measuredHeight = k91Var.getMeasuredHeight();
-            int measuredWidth = k91Var.getMeasuredWidth();
-            int M = bm.M(200.0f) + bm.m;
-            this.s = M;
-            if (i != 0) {
-                M = measuredHeight;
+        int i = (int) (this.b / 15.0f);
+        int i2 = 0;
+        while (i2 < 2) {
+            int i3 = (int) ((i2 == 0 ? gm0Var.s : this.c) / 15.0f);
+            Bitmap bitmap2 = gm0Var.f[i2];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || gm0Var.f[i2].getWidth() != i) && (bitmap = gm0Var.f[i2]) != null)) {
+                bitmap.recycle();
+                gm0Var.f[i2] = null;
             }
-            Bitmap bitmap = bitmapArr[i];
-            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != k91Var.getMeasuredWidth()) {
-                er3 er3Var = this.a;
-                if (er3Var != null) {
-                    er3Var.cleanupQueue();
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = gm0Var.f;
+            if (bitmapArr[i2] == null) {
+                try {
+                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
+                    gm0Var.i[i2] = new Canvas(gm0Var.f[i2]);
+                    gm0Var.i[i2].scale(i / gm0Var.e[i2].getWidth(), i3 / gm0Var.e[i2].getHeight());
+                } catch (Throwable th) {
+                    lf4.g(th, true);
                 }
-                Bitmap[] bitmapArr2 = this.e;
-                int i2 = (int) (measuredWidth / 15.0f);
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                iwb iwbVar = this.y;
-                if (i == 1) {
-                    this.e[i].eraseColor(nwb.w0(nwb.d6, iwbVar));
-                }
-                this.j[i] = new Canvas(this.e[i]);
-                if (i == 0) {
-                    measuredHeight = this.s;
-                }
-                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
-                this.h[i] = new Canvas(this.g[i]);
-                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
-                this.j[i].save();
-                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
-                View view = this.c;
-                Drawable background = view.getBackground();
-                if (background == null) {
-                    background = iwbVar instanceof iw1 ? ((iw1) iwbVar).m() : nwb.s0();
-                }
-                view.setTag(67108867, Integer.valueOf(i));
-                if (i == 0) {
-                    this.j[i].translate(0.0f, -this.u);
-                    view.draw(this.j[i]);
-                }
-                if (i == 1) {
-                    Rect bounds = background.getBounds();
-                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    background.draw(this.j[i]);
-                    background.setBounds(bounds);
-                    view.draw(this.j[i]);
-                }
-                view.setTag(67108867, null);
-                this.j[i].restore();
-                Utilities.stackBlurBitmap(this.e[i], 15);
-                Paint paint = this.w;
-                paint.setAlpha(dv7.d4);
-                if (i == 1) {
-                    this.g[i].eraseColor(nwb.w0(nwb.d6, iwbVar));
-                }
-                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+            }
+            Bitmap[] bitmapArr2 = gm0Var.f;
+            if (i2 == 1) {
+                bitmapArr2[i2].eraseColor(jwb.w0(jwb.d6, gm0Var.y));
+            } else {
+                bitmapArr2[i2].eraseColor(0);
+            }
+            paint.setAlpha(ru7.d4);
+            Utilities.stackBlurBitmap(gm0Var.e[i2], 15);
+            Canvas canvas = gm0Var.i[i2];
+            if (canvas != null) {
+                canvas.drawBitmap(gm0Var.e[i2], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            } else {
+                i2++;
             }
         }
+        am.f3(new tz(this, (byte) 13));
     }
 }

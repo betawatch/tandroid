@@ -1,12 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class i4f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
-        }
-        return true;
+public final class i4f extends tde {
+    public final void c(boolean z) {
+        b();
+        q4f.n((q4f) this.b, z);
+    }
+
+    public final void d(int i) {
+        b();
+        q4f.o((q4f) this.b, i);
     }
 }

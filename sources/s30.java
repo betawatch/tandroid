@@ -1,77 +1,39 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class s30 {
-    public final mh9 a;
-    public final ArrayList b = new ArrayList();
-    public ByteBuffer[] c = new ByteBuffer[0];
-    public boolean d;
+    public static final s30 e = new s30(-1, -1, -1);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public s30(mh9 mh9Var) {
-        this.a = mh9Var;
-        t30 t30Var = t30.e;
-        this.d = false;
-    }
-
-    public final int a() {
-        return this.c.length - 1;
-    }
-
-    public final boolean b() {
-        return this.d && ((x30) this.b.get(a())).a() && !this.c[a()].hasRemaining();
-    }
-
-    public final boolean c() {
-        return !this.b.isEmpty();
-    }
-
-    public final void d(ByteBuffer byteBuffer) {
-        boolean z;
-        for (boolean z2 = true; z2; z2 = z) {
-            z = false;
-            int i = 0;
-            while (i <= a()) {
-                if (!this.c[i].hasRemaining()) {
-                    ArrayList arrayList = this.b;
-                    x30 x30Var = (x30) arrayList.get(i);
-                    if (!x30Var.a()) {
-                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : x30.a;
-                        long remaining = byteBuffer2.remaining();
-                        x30Var.d(byteBuffer2);
-                        this.c[i] = x30Var.b();
-                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
-                    } else if (!this.c[i].hasRemaining() && i < a()) {
-                        ((x30) arrayList.get(i + 1)).f();
-                    }
-                }
-                i++;
-            }
-        }
+    public s30(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = nkc.N(i3) ? nkc.u(i3) * i2 : -1;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj instanceof s30) {
-            mh9 mh9Var = ((s30) obj).a;
-            mh9 mh9Var2 = this.a;
-            if (mh9Var2.d == mh9Var.d) {
-                for (int i = 0; i < mh9Var2.d; i++) {
-                    if (mh9Var2.get(i) == mh9Var.get(i)) {
-                    }
-                }
-                return true;
-            }
+        if (!(obj instanceof s30)) {
+            return false;
         }
-        return false;
+        s30 s30Var = (s30) obj;
+        return this.a == s30Var.a && this.b == s30Var.b && this.c == s30Var.c;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
     }
 }

@@ -1,20 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class fq6 {
-    public static eq6 a(Object obj, Object obj2) {
-        eq6 eq6Var = (eq6) obj;
-        eq6 eq6Var2 = (eq6) obj2;
-        if (!eq6Var2.isEmpty()) {
-            if (!eq6Var.a) {
-                eq6Var = eq6Var.c();
-            }
-            eq6Var.b();
-            if (!eq6Var2.isEmpty()) {
-                eq6Var.putAll(eq6Var2);
-            }
+public abstract class fq6 {
+    public static final eq6 a;
+    public static final eq6 b;
+
+    static {
+        o49 o49Var = o49.c;
+        eq6 eq6Var = null;
+        try {
+            eq6Var = (eq6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        return eq6Var;
+        a = eq6Var;
+        b = new eq6();
     }
 }

@@ -1,43 +1,39 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r4b implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class r4b implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zkc b;
-    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ o5b b;
 
-    public /* synthetic */ r4b(byte b, zkc zkcVar, boolean[] zArr) {
+    public /* synthetic */ r4b(o5b o5bVar, byte b) {
         this.a = b;
-        this.b = zkcVar;
-        this.c = zArr;
+        this.b = o5bVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        zkc zkcVar = this.b;
+        o5b o5bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zkcVar.a(0L, Boolean.FALSE);
-                    break;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 1));
                 break;
             case 1:
-                if (!zArr[0]) {
-                    zkcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 2));
+                break;
+            case 2:
+                am.f3(new u3b(o5bVar, tLObject, (byte) 3));
+                break;
+            case 3:
+                am.f3(new u3b(o5bVar, tLObject, (byte) 4));
                 break;
             default:
-                if (!zArr[0]) {
-                    zkcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 0));
                 break;
         }
     }

@@ -1,56 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public abstract class m9f {
-    public static String a(w61 w61Var) {
-        StringBuilder sb = new StringBuilder(w61Var.size());
-        for (int i = 0; i < w61Var.size(); i++) {
-            byte h = w61Var.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+    public static final Object a(long j, rv4 rv4Var, dz2 dz2Var) {
+        Object xr2Var;
+        Object C;
+        if (j <= 0) {
+            throw new v0c("Timed out immediately", null);
         }
-        return sb.toString();
+        w0c w0cVar = new w0c(j, dz2Var);
+        nze.c(w0cVar, true, new or3(ere.b(w0cVar.e.getContext()).a(w0cVar.f, w0cVar, w0cVar.d)));
+        try {
+            vfc.a(2, rv4Var);
+            xr2Var = rv4Var.invoke(w0cVar, w0cVar);
+        } catch (Throwable th) {
+            xr2Var = new xr2(th, false);
+        }
+        Object obj = zz2.a;
+        if (xr2Var == obj || (C = w0cVar.C(xr2Var)) == cod.b) {
+            return obj;
+        }
+        if (C instanceof xr2) {
+            Throwable th2 = ((xr2) C).a;
+            if (!(th2 instanceof v0c)) {
+                throw th2;
+            }
+            if (((v0c) th2).a != w0cVar) {
+                throw th2;
+            }
+            if (xr2Var instanceof xr2) {
+                throw ((xr2) xr2Var).a;
+            }
+        } else {
+            xr2Var = cod.a(C);
+        }
+        return xr2Var;
     }
 }

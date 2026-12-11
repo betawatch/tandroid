@@ -1,48 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.security.identity.IdentityCredential;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public final class rk0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+    public final Signature a;
+    public final Cipher b;
+    public final Mac c;
+    public final IdentityCredential d;
 
-    public final rk0 a() {
-        if (TextUtils.isEmpty(this.a)) {
-            jh6.j("Title must be set and non-empty.");
-            return null;
-        }
-        if (!q1e.c(this.d)) {
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b = this.d;
-            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
-            throw new IllegalArgumentException(sb.toString());
-        }
-        byte b2 = this.d;
-        boolean b3 = b2 != 0 ? q1e.b(b2) : false;
-        if (TextUtils.isEmpty(this.c) && !b3) {
-            jh6.j("Negative text must be set and non-empty.");
-            return null;
-        }
-        if (!TextUtils.isEmpty(this.c) && b3) {
-            jh6.j("Negative text must not be set if device credential authentication is allowed.");
-            return null;
-        }
-        String str = this.a;
-        String str2 = this.b;
-        String str3 = this.c;
-        byte b4 = this.d;
-        rk0 rk0Var = new rk0();
-        rk0Var.a = str;
-        rk0Var.b = str2;
-        rk0Var.c = str3;
-        rk0Var.d = b4;
-        return rk0Var;
+    public rk0(Signature signature) {
+        this.a = signature;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public rk0(Cipher cipher) {
+        this.a = null;
+        this.b = cipher;
+        this.c = null;
+        this.d = null;
+    }
+
+    public rk0(Mac mac) {
+        this.a = null;
+        this.b = null;
+        this.c = mac;
+        this.d = null;
+    }
+
+    public rk0(IdentityCredential identityCredential) {
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = identityCredential;
     }
 }

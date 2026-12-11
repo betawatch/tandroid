@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
 public final class om2 {
     public final HashMap a;
@@ -23,7 +23,7 @@ public final class om2 {
     public final void a(Runnable runnable) {
         Runnable runnable2 = (Runnable) this.a.remove(runnable);
         if (runnable2 != null) {
-            bm.r(runnable2);
+            am.r(runnable2);
         }
     }
 
@@ -31,7 +31,7 @@ public final class om2 {
         HashMap hashMap = this.a;
         Iterator it = hashMap.entrySet().iterator();
         while (it.hasNext()) {
-            bm.r((Runnable) ((Map.Entry) it.next()).getValue());
+            am.r((Runnable) ((Map.Entry) it.next()).getValue());
         }
         hashMap.clear();
     }

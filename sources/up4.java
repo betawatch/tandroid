@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
 public interface up4 {
-    void a(int i, int i2, int i3);
-
-    void b(int i, int i2, int i3);
-
-    int c(int i, int i2);
+    Object i(vp4 vp4Var, dz2 dz2Var);
 }

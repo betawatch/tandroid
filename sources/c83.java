@@ -1,22 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class c83 implements sm4 {
-    public bw5 a;
-    public bw5 b;
-    public e59 c;
-    public e59 d;
-    public bw5 e;
-    public e59 f;
-    public bw5 g;
-    public e59 h;
-    public bw5 i;
-    public e59 j;
-    public e59 k;
-    public e59 l;
-    public e59 m;
-    public e59 n;
-    public e59 o;
-    public e59 p;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class c83 extends ce {
+    @Override // ce
+    public final int f(int i) {
+        if (i == jwb.h5) {
+            return -14277082;
+        }
+        if (i == jwb.j5 || i == jwb.H5 || i == jwb.A5) {
+            return -1;
+        }
+        return jwb.w0(i, this.P0);
+    }
 }

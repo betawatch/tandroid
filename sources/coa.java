@@ -1,32 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class coa implements glc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kra b;
+public final class coa {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ ewb c;
+    public final /* synthetic */ era d;
 
-    public /* synthetic */ coa(kra kraVar, byte b) {
-        this.a = b;
-        this.b = kraVar;
-    }
-
-    @Override // glc
-    public final void a(Object obj) {
-        wx9 wx9Var;
-        byte b = this.a;
-        kra kraVar = this.b;
-        leb lebVar = (leb) obj;
-        switch (b) {
-            case 0:
-                kraVar.getClass();
-                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
-                break;
-            default:
-                int[] iArr = kra.y2;
-                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
-                break;
-        }
-        bm.g3(wx9Var, 100L);
+    public coa(era eraVar, Context context, e eVar, ewb ewbVar) {
+        this.d = eraVar;
+        this.a = context;
+        this.b = eVar;
+        this.c = ewbVar;
     }
 }

@@ -1,23 +1,26 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
+import android.app.Activity;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.util.Property;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zh8 implements glc {
+public final /* synthetic */ class zh8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ PhotoViewer b;
 
@@ -26,208 +29,461 @@ public final /* synthetic */ class zh8 implements glc {
         this.b = photoViewer;
     }
 
-    @Override // glc
-    public final void a(Object obj) {
-        boolean z;
-        boolean z2;
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x0212, code lost:
+    
+        if (r5.startsWith("https://" + li7.s1(r0.U).P2) == false) goto L75;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x047d  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x043d  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        uk8 uk8Var;
+        float f;
         int i;
+        TLRPC.Message message;
+        qnc qncVar;
         byte b = this.a;
-        byte b2 = 6;
-        boolean z3 = true;
-        PhotoViewer photoViewer = this.b;
+        byte b2 = 24;
+        float f2 = 0.0f;
+        byte b3 = 2;
+        final byte b4 = 0;
+        final PhotoViewer photoViewer = this.b;
+        int i2 = 1;
         switch (b) {
             case 0:
-                tbb tbbVar = (tbb) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
-                try {
-                    boolean isEmpty = TextUtils.isEmpty(((au6) photoViewer.g7.get(photoViewer.O4)).i);
-                    wbb wbbVar = photoViewer.o5;
-                    wbbVar.M = true;
-                    wbbVar.F = tbbVar;
-                    Bitmap n = photoViewer.B4.n();
-                    int i2 = photoViewer.B4.V;
-                    tbb tbbVar2 = wbbVar.F;
-                    photoViewer.B4.f0(tbbVar2 == null ? wbbVar.J : (isEmpty || n == null) ? tbbVar2.e() : wbbVar.f(n));
-                    photoViewer.s5.setUndoCutState(true);
-                    photoViewer.k2(true, true);
-                    photoViewer.s5.post(new th8(photoViewer, b2));
-                    break;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
+                float f3 = -photoViewer.D1.b.getStateOrientation();
+                if (Math.abs(f3) > 180.0f) {
+                    f3 = f3 < 0.0f ? f3 + 360.0f : -(360.0f - f3);
                 }
+                photoViewer.L(f3, photoViewer.D1.b.getStateMirror(), new kh8(photoViewer, (byte) 27));
+                break;
             case 1:
                 Drawable[] drawableArr2 = PhotoViewer.f9;
-                m41.F(photoViewer.f0, true).j();
+                if (!photoViewer.f2 && !photoViewer.K0()) {
+                    photoViewer.V1();
+                    break;
+                }
                 break;
             case 2:
                 Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.M1.L1 = photoViewer.L1.c();
-                photoViewer.f0.invalidate();
-                int max = Math.max(((Integer) obj).intValue(), photoViewer.M1.N1);
-                float M = (!(photoViewer.M1.s0 instanceof gub) || max <= 0) ? 0.0f : ((bm.q.y - max) - bm.M(80.0f)) - photoViewer.M1.getSelectedEntityBottom();
-                ValueAnimator valueAnimator = photoViewer.z7;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    photoViewer.z7 = null;
+                if (!photoViewer.K0() && (uk8Var = photoViewer.d) != null && uk8Var.d() != null && !photoViewer.d.d().isEmpty()) {
+                    photoViewer.A2(!photoViewer.L, true);
+                    break;
                 }
-                if (photoViewer.t4 != 3) {
-                    M = 0.0f;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(photoViewer.Y5, M);
-                photoViewer.z7 = ofFloat;
-                ofFloat.addUpdateListener(new rh8(photoViewer, (byte) 9));
-                photoViewer.z7.setDuration(320L);
-                ValueAnimator valueAnimator2 = photoViewer.z7;
-                t63 t63Var = t63.h;
-                valueAnimator2.setInterpolator(t63Var);
-                photoViewer.z7.start();
-                AnimatorSet animatorSet = photoViewer.K1;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new rh8(photoViewer, b2));
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                photoViewer.K1 = animatorSet2;
-                b58 b58Var = photoViewer.M1.L0;
-                Property property = View.TRANSLATION_Y;
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(b58Var, (Property<b58, Float>) property, (-max) / 2.5f);
-                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(photoViewer.M1.C0, (Property<k46, Float>) property, Math.min(0, bm.M(40.0f) + r15));
-                h7 h7Var = photoViewer.M1.F0;
-                Property property2 = View.ALPHA;
-                animatorSet2.playTogether(ofFloat3, ofFloat4, ObjectAnimator.ofFloat(h7Var, (Property<h7, Float>) property2, max > bm.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.a0, (Property<v28, Float>) property2, max > bm.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.b0, (Property<a38, Float>) property2, max > bm.M(20.0f) ? 0.0f : 1.0f), ofFloat2);
-                animatorSet2.setDuration(320L);
-                animatorSet2.setInterpolator(t63Var);
-                animatorSet2.start();
-                ek8 ek8Var = photoViewer.M1;
-                f38 f38Var = ek8Var.U0;
-                if (f38Var != null) {
-                    if (ek8Var.L1) {
-                        f38Var.a(R.drawable.input_smile);
-                    } else if (ek8Var.K1) {
-                        f38Var.a(R.drawable.input_keyboard);
-                    } else {
-                        f38Var.a(R.drawable.msg_add);
-                    }
-                }
-                TextView textView = ek8Var.Y0;
-                if (ek8Var.L1 || ek8Var.K1) {
-                    z = false;
-                    z2 = false;
-                } else {
-                    z = true;
-                    z2 = false;
-                }
-                bm.R3(1.0f, textView, z, z2);
-                bm.R3(1.0f, ek8Var.W0, (ek8Var.L1 || ek8Var.K1) ? z2 : true, z2);
-                bm.R3(1.0f, ek8Var.a1, (ek8Var.L1 || ek8Var.K1) ? true : z2, z2);
-                TextView textView2 = ek8Var.Z0;
-                if (!ek8Var.L1 && !ek8Var.K1) {
-                    z3 = z2;
-                }
-                bm.R3(1.0f, textView2, z3, z2);
                 break;
             case 3:
-                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
                 Drawable[] drawableArr4 = PhotoViewer.f9;
-                doc docVar = photoViewer.G2;
-                if (docVar != null && photoViewer.C2 != null) {
-                    if (photoViewer.L3) {
-                        photoViewer.G3 = (byte) 2;
-                    }
-                    docVar.z0(null);
-                    photoViewer.G2.z0(photoViewer.C2);
-                    photoViewer.C2.setVisibility(0);
-                    photoViewer.F3 = false;
-                    photoViewer.f0.invalidate();
-                    if (photoViewer.G2.c0()) {
-                        bm.g3(new th8(photoViewer, (byte) 17), 500L);
-                    } else {
-                        photoViewer.Z8 = true;
-                        photoViewer.r(false);
-                    }
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
+                photoViewer.Y0(true);
+                photoViewer.v(0, true);
                 break;
             case 4:
-                hu6 hu6Var = (hu6) obj;
                 Drawable[] drawableArr5 = PhotoViewer.f9;
-                if (!photoViewer.p5.b.R && (i = photoViewer.O4) >= 0 && i < photoViewer.g7.size() && (photoViewer.g7.get(photoViewer.O4) instanceof hu6)) {
-                    kl8 kl8Var = photoViewer.p5;
-                    ux4 ux4Var = kl8Var.h;
-                    if (ux4Var != null) {
-                        ux4Var.dismiss();
-                        kl8Var.h = null;
+                ca7 ca7Var = photoViewer.S4;
+                if (ca7Var == null || !ca7Var.r4()) {
+                    if (photoViewer.G.v0.a()) {
+                        photoViewer.p0.U(null, null);
+                        break;
                     }
-                    photoViewer.p5.b.setLoading(true);
-                    Utilities.e.b(new g47(photoViewer, hu6Var, (hu6) photoViewer.g7.get(photoViewer.O4), PhotoViewer.x0(), (byte) 21));
-                    break;
+                } else {
+                    ca7 ca7Var2 = photoViewer.S4;
+                    if (ca7Var2 != null && ca7Var2.r4() && photoViewer.p0.getAlpha() > 0.5f) {
+                        final int i3 = photoViewer.S4.K1;
+                        final e83 e83Var = new e83();
+                        uz5 J = uz5.J(photoViewer.f0, e83Var, photoViewer.p0, true);
+                        J.d0(0.0f, -am.M(46.0f));
+                        J.Y(5);
+                        ca7 ca7Var3 = photoViewer.S4;
+                        if (ca7Var3.W0 == null && ca7Var3.X0 == null) {
+                            String str = ca7Var3.T0;
+                            if (str != null) {
+                                break;
+                            }
+                            if (!djc.h(i3).p() && !li7.s1(photoViewer.U).N3() && !photoViewer.S4.b1) {
+                                J.b(R.drawable.msg_block2, jh6.M0(2131749053, null), new Runnable() { // from class: ph8
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b5 = b4;
+                                        e83 e83Var2 = e83Var;
+                                        int i4 = i3;
+                                        PhotoViewer photoViewer2 = photoViewer;
+                                        switch (b5) {
+                                            case 0:
+                                                Drawable[] drawableArr6 = PhotoViewer.f9;
+                                                if (!djc.h(i4).p()) {
+                                                    new os8(photoViewer2.l4, 3, true).show();
+                                                    break;
+                                                } else {
+                                                    new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                    li7.s1(i4).n0(true);
+                                                    e eVar = photoViewer2.l4;
+                                                    if (eVar instanceof hw1) {
+                                                        hw1 hw1Var = (hw1) eVar;
+                                                        hw1Var.bb(photoViewer2.S4);
+                                                        hw1Var.db(photoViewer2.S4);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                Drawable[] drawableArr7 = PhotoViewer.f9;
+                                                if (!djc.h(i4).p()) {
+                                                    new os8(photoViewer2.l4, 3, true).show();
+                                                    break;
+                                                } else {
+                                                    new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                    li7.s1(i4).n0(true);
+                                                    e eVar2 = photoViewer2.l4;
+                                                    if (eVar2 instanceof hw1) {
+                                                        hw1 hw1Var2 = (hw1) eVar2;
+                                                        hw1Var2.bb(photoViewer2.S4);
+                                                        hw1Var2.db(photoViewer2.S4);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                            }
+                            if (photoViewer.S4.b1) {
+                                J.b(R.drawable.msg_info, jh6.M0(2131754939, null), new m38(photoViewer, e83Var, (byte) 21), false);
+                                if ((photoViewer.l4 instanceof hw1) && !li7.s1(i3).N3()) {
+                                    J.k();
+                                    final byte b5 = 1;
+                                    J.b(R.drawable.msg_cancel, jh6.M0(2131745978, null), new Runnable() { // from class: ph8
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b52 = b5;
+                                            e83 e83Var2 = e83Var;
+                                            int i4 = i3;
+                                            PhotoViewer photoViewer2 = photoViewer;
+                                            switch (b52) {
+                                                case 0:
+                                                    Drawable[] drawableArr6 = PhotoViewer.f9;
+                                                    if (!djc.h(i4).p()) {
+                                                        new os8(photoViewer2.l4, 3, true).show();
+                                                        break;
+                                                    } else {
+                                                        new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                        li7.s1(i4).n0(true);
+                                                        e eVar = photoViewer2.l4;
+                                                        if (eVar instanceof hw1) {
+                                                            hw1 hw1Var = (hw1) eVar;
+                                                            hw1Var.bb(photoViewer2.S4);
+                                                            hw1Var.db(photoViewer2.S4);
+                                                            break;
+                                                        }
+                                                    }
+                                                    break;
+                                                default:
+                                                    Drawable[] drawableArr7 = PhotoViewer.f9;
+                                                    if (!djc.h(i4).p()) {
+                                                        new os8(photoViewer2.l4, 3, true).show();
+                                                        break;
+                                                    } else {
+                                                        new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                        li7.s1(i4).n0(true);
+                                                        e eVar2 = photoViewer2.l4;
+                                                        if (eVar2 instanceof hw1) {
+                                                            hw1 hw1Var2 = (hw1) eVar2;
+                                                            hw1Var2.bb(photoViewer2.S4);
+                                                            hw1Var2.db(photoViewer2.S4);
+                                                            break;
+                                                        }
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    }, false);
+                                }
+                            }
+                            if (J.A() <= 0) {
+                                J.c0();
+                                break;
+                            }
+                        }
+                        uz5 M = J.M();
+                        c8 c8Var = new c8(0, e83Var, photoViewer.F, true, false);
+                        c8Var.setItemHeight(44);
+                        c8Var.k(jh6.M0(2131753742, null), R.drawable.msg_arrow_back, null);
+                        c8Var.getTextView().setPadding(jh6.a0 ? 0 : am.M(40.0f), 0, jh6.a0 ? am.M(40.0f) : 0, 0);
+                        c8Var.setOnClickListener(new ro1(J, b3));
+                        M.r(c8Var, b1f.o(-1, -2));
+                        M.r(new l8(photoViewer.F, e83Var), b1f.o(-1, 8));
+                        ArrayList arrayList = new ArrayList();
+                        String str2 = photoViewer.S4.T0;
+                        if (str2 != null) {
+                            f = 300.0f;
+                            if (!TextUtils.equals(am.K0(str2, false), li7.s1(photoViewer.U).P2)) {
+                                TextView textView = new TextView(photoViewer.F);
+                                hxb.X(textView, jwb.Xc, e83Var);
+                                textView.setTextSize(1, 14.0f);
+                                textView.setPadding(am.M(18.0f), am.M(10.0f), am.M(18.0f), am.M(10.0f));
+                                textView.setMaxWidth(am.M(300.0f));
+                                Uri parse = Uri.parse(photoViewer.S4.T0);
+                                textView.setText(v11.x(parse, null, null, v11.a(parse.getHost()), null));
+                                int i4 = jwb.I5;
+                                pg0 Y = jwb.Y(photoViewer.y0(i4), 0, photoViewer.S4.X0 == null ? 6 : 0);
+                                dxb M2 = hxb.M(i4);
+                                textView.setBackground(Y);
+                                hxb.j(textView, Y, null, M2, e83Var);
+                                textView.setOnClickListener(new gx5(photoViewer, J, b2));
+                                textView.setOnLongClickListener(new v0(photoViewer, e83Var, (byte) 7));
+                                arrayList.add(textView);
+                            }
+                        } else {
+                            f = 300.0f;
+                        }
+                        if (photoViewer.S4.W0 != null) {
+                            TextView textView2 = new TextView(photoViewer.F);
+                            hxb.X(textView2, jwb.E8, e83Var);
+                            textView2.setTextSize(1, 14.0f);
+                            textView2.setPadding(am.M(18.0f), am.M(10.0f), am.M(18.0f), am.M(10.0f));
+                            textView2.setMaxWidth(am.M(f));
+                            textView2.setText(photoViewer.S4.W0);
+                            int i5 = jwb.I5;
+                            pg0 Y2 = jwb.Y(photoViewer.y0(i5), 0, photoViewer.S4.X0 == null ? 6 : 0);
+                            dxb M3 = hxb.M(i5);
+                            textView2.setBackground(Y2);
+                            hxb.j(textView2, Y2, null, M3, e83Var);
+                            textView2.setOnClickListener(new View.OnClickListener() { // from class: oh8
+                                @Override // android.view.View.OnClickListener
+                                public final void onClick(View view2) {
+                                    byte b6 = b4;
+                                    e83 e83Var2 = e83Var;
+                                    PhotoViewer photoViewer2 = photoViewer;
+                                    switch (b6) {
+                                        case 0:
+                                            Drawable[] drawableArr6 = PhotoViewer.f9;
+                                            if (am.g(photoViewer2.S4.W0)) {
+                                                new m41(x21.a(photoViewer2.F), e83Var2).i(jh6.M0(2131743766, null)).j();
+                                                break;
+                                            }
+                                            break;
+                                        default:
+                                            Drawable[] drawableArr7 = PhotoViewer.f9;
+                                            if (am.g(photoViewer2.S4.X0)) {
+                                                new m41(x21.a(photoViewer2.F), e83Var2).i(jh6.M0(2131743766, null)).j();
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            arrayList.add(textView2);
+                        }
+                        if (photoViewer.S4.X0 != null) {
+                            TextView textView3 = new TextView(photoViewer.F);
+                            hxb.X(textView3, jwb.E8, e83Var);
+                            textView3.setTextSize(1, 14.0f);
+                            textView3.setPadding(am.M(18.0f), am.M(10.0f), am.M(18.0f), am.M(10.0f));
+                            textView3.setMaxWidth(am.M(f));
+                            textView3.setText(photoViewer.S4.X0);
+                            int i6 = jwb.I5;
+                            pg0 Y3 = jwb.Y(photoViewer.y0(i6), 0, 6);
+                            dxb M4 = hxb.M(i6);
+                            textView3.setBackground(Y3);
+                            hxb.j(textView3, Y3, null, M4, e83Var);
+                            final byte b6 = 1;
+                            textView3.setOnClickListener(new View.OnClickListener() { // from class: oh8
+                                @Override // android.view.View.OnClickListener
+                                public final void onClick(View view2) {
+                                    byte b62 = b6;
+                                    e83 e83Var2 = e83Var;
+                                    PhotoViewer photoViewer2 = photoViewer;
+                                    switch (b62) {
+                                        case 0:
+                                            Drawable[] drawableArr6 = PhotoViewer.f9;
+                                            if (am.g(photoViewer2.S4.W0)) {
+                                                new m41(x21.a(photoViewer2.F), e83Var2).i(jh6.M0(2131743766, null)).j();
+                                                break;
+                                            }
+                                            break;
+                                        default:
+                                            Drawable[] drawableArr7 = PhotoViewer.f9;
+                                            if (am.g(photoViewer2.S4.X0)) {
+                                                new m41(x21.a(photoViewer2.F), e83Var2).i(jh6.M0(2131743766, null)).j();
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            arrayList.add(textView3);
+                        }
+                        for (int i7 = 0; i7 < arrayList.size(); i7++) {
+                            View view2 = (View) arrayList.get(i7);
+                            if (i7 > 0) {
+                                FrameLayout frameLayout = new FrameLayout(photoViewer.F);
+                                hxb.h(jwb.d7, e83Var, frameLayout);
+                                i = -1;
+                                LinearLayout.LayoutParams o = b1f.o(-1, 1);
+                                o.height = 1;
+                                M.r(frameLayout, o);
+                            } else {
+                                i = -1;
+                            }
+                            M.r(view2, b1f.o(i, -2));
+                        }
+                        J.b(R.drawable.msg_channel, jh6.M0(2131744824, null), new j20(J, M, (byte) 8), false);
+                        if (!djc.h(i3).p()) {
+                            J.b(R.drawable.msg_block2, jh6.M0(2131749053, null), new Runnable() { // from class: ph8
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b52 = b4;
+                                    e83 e83Var2 = e83Var;
+                                    int i42 = i3;
+                                    PhotoViewer photoViewer2 = photoViewer;
+                                    switch (b52) {
+                                        case 0:
+                                            Drawable[] drawableArr6 = PhotoViewer.f9;
+                                            if (!djc.h(i42).p()) {
+                                                new os8(photoViewer2.l4, 3, true).show();
+                                                break;
+                                            } else {
+                                                new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                li7.s1(i42).n0(true);
+                                                e eVar = photoViewer2.l4;
+                                                if (eVar instanceof hw1) {
+                                                    hw1 hw1Var = (hw1) eVar;
+                                                    hw1Var.bb(photoViewer2.S4);
+                                                    hw1Var.db(photoViewer2.S4);
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            Drawable[] drawableArr7 = PhotoViewer.f9;
+                                            if (!djc.h(i42).p()) {
+                                                new os8(photoViewer2.l4, 3, true).show();
+                                                break;
+                                            } else {
+                                                new m41(photoViewer2.f0, e83Var2).c(jh6.M0(2131754481, null)).j();
+                                                li7.s1(i42).n0(true);
+                                                e eVar2 = photoViewer2.l4;
+                                                if (eVar2 instanceof hw1) {
+                                                    hw1 hw1Var2 = (hw1) eVar2;
+                                                    hw1Var2.bb(photoViewer2.S4);
+                                                    hw1Var2.db(photoViewer2.S4);
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            }, false);
+                        }
+                        if (photoViewer.S4.b1) {
+                        }
+                        if (J.A() <= 0) {
+                        }
+                    }
                 }
                 break;
             case 5:
-                Integer num = (Integer) obj;
                 Drawable[] drawableArr6 = PhotoViewer.f9;
-                Object obj2 = photoViewer.g7.get(photoViewer.O4);
-                if (obj2 instanceof hu6) {
-                    ((hu6) obj2).x = num.intValue();
-                } else if (obj2 instanceof lu6) {
-                    ((lu6) obj2).x = num.intValue();
+                ca7 ca7Var4 = photoViewer.S4;
+                if (ca7Var4 != null && ca7Var4.E2(true)) {
+                    bj2 bj2Var = photoViewer.K0;
+                    ca7 ca7Var5 = photoViewer.S4;
+                    LinearLayout linearLayout = bj2Var.b;
+                    if (ca7Var5 != null && (message = ca7Var5.k) != null && message.media != null && ca7Var5.E2(true)) {
+                        int i8 = ca7Var5.K1;
+                        TLRPC.MessageMedia messageMedia = ca7Var5.k.media;
+                        ArrayList X = tnc.X(i8, messageMedia.document, messageMedia.alt_documents, 0, true);
+                        linearLayout.removeAllViews();
+                        int i9 = 0;
+                        while (i9 < X.size()) {
+                            qnc qncVar2 = (qnc) X.get(i9);
+                            snc a = qncVar2.a();
+                            Object[] objArr = new Object[i2];
+                            objArr[0] = Integer.valueOf(qncVar2.b());
+                            String concat = jh6.a0(null, null, 2131746109, objArr).concat(qncVar2.a ? " (" + jh6.M0(2131746108, null) + ")" : "");
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                            if (a.b()) {
+                                qncVar = qncVar2;
+                                spannableStringBuilder.append(am.j0(a.g.size, false, false));
+                                spannableStringBuilder.append(jh6.M0(2131746112, null));
+                            } else {
+                                qncVar = qncVar2;
+                                SpannableString spannableString = new SpannableString("s ");
+                                wo2 wo2Var = new wo2(R.drawable.msg_mini_arrow_mediabold, 0);
+                                wo2Var.w = 90.0f;
+                                float M5 = am.M(1.0f);
+                                wo2Var.r = f2;
+                                wo2Var.s = M5;
+                                wo2Var.H = 0.85f;
+                                spannableString.setSpan(wo2Var, 0, 1, 33);
+                                spannableStringBuilder.append((CharSequence) spannableString);
+                                spannableStringBuilder.append(am.j0(a.g.size, false, false));
+                            }
+                            c8 c = t7.c(false, false, linearLayout, 0, concat, false, null);
+                            c.setSubtext(spannableStringBuilder);
+                            c.d(-328966, -328966);
+                            c.b.setPadding(0, 0, 0, 0);
+                            c.setOnClickListener(new c0(bj2Var, ca7Var5, qncVar, b2));
+                            c.setSelectorColor(268435455);
+                            i9++;
+                            f2 = 0.0f;
+                            i2 = 1;
+                        }
+                        photoViewer.u0.b();
+                        break;
+                    }
                 }
-                if (num.intValue() != 0 && !photoViewer.d.w(photoViewer.O4)) {
-                    photoViewer.V1();
+                e30 e30Var = photoViewer.G;
+                if (e30Var != null && e30Var.getActionBarMenuOnItemClick() != null) {
+                    photoViewer.G.getActionBarMenuOnItemClick().b(2);
+                    photoViewer.p0.U(null, null);
+                    break;
                 }
-                photoViewer.W1.setTimer(num.intValue());
                 break;
             case 6:
-                Integer num2 = (Integer) obj;
                 Drawable[] drawableArr7 = PhotoViewer.f9;
-                FrameLayout frameLayout = photoViewer.Y7;
-                if (frameLayout != null && frameLayout.getVisibility() != 8) {
-                    photoViewer.Y7.setTranslationY(photoViewer.Q0.getTranslationY() - (photoViewer.V1.getAlpha() * k10.d(46.0f, photoViewer.V1.getEditTextHeight(), 0)));
-                }
-                photoViewer.f1.setTranslationY(photoViewer.V1.getAlpha() * (-k10.d(46.0f, num2.intValue(), 0)));
-                photoViewer.g1.setTranslationY(photoViewer.V1.getAlpha() * (-k10.d(46.0f, num2.intValue(), 0)));
-                photoViewer.h1.setTranslationY(photoViewer.V1.getAlpha() * (-k10.d(46.0f, num2.intValue(), 0)));
-                wc1 wc1Var = photoViewer.V1.N;
-                if (wc1Var != null) {
-                    wc1Var.setTranslationY((-num2.intValue()) - bm.M(14.0f));
+                Activity activity = photoViewer.E;
+                if (activity != null) {
+                    photoViewer.Z3 = false;
+                    photoViewer.Y3 = (byte) 2;
+                    if (photoViewer.X3 == -10) {
+                        photoViewer.X3 = activity.getRequestedOrientation();
+                    }
+                    photoViewer.E.setRequestedOrientation(1);
                     break;
                 }
                 break;
             case 7:
-                Integer num3 = (Integer) obj;
                 Drawable[] drawableArr8 = PhotoViewer.f9;
-                Object obj3 = photoViewer.g7.get(photoViewer.O4);
-                if (obj3 instanceof hu6) {
-                    ((hu6) obj3).x = num3.intValue();
-                } else if (obj3 instanceof lu6) {
-                    ((lu6) obj3).x = num3.intValue();
-                }
-                if (num3.intValue() != 0 && !photoViewer.d.w(photoViewer.O4)) {
-                    photoViewer.V1();
-                }
-                photoViewer.V1.setTimer(num3.intValue());
-                break;
-            case 8:
-                Integer num4 = (Integer) obj;
-                Drawable[] drawableArr9 = PhotoViewer.f9;
-                wc1 wc1Var2 = photoViewer.W1.N;
-                if (wc1Var2 != null) {
-                    wc1Var2.setTranslationY(num4.intValue());
+                photoViewer.p0.p();
+                photoViewer.A(false, false);
+                Activity activity2 = photoViewer.E;
+                if (activity2 instanceof LaunchActivity) {
+                    ((LaunchActivity) activity2).u0(new zwa(), false, true);
                     break;
                 }
                 break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.f9;
-                photoViewer.w(0, false);
-                break;
             default:
-                Drawable[] drawableArr11 = PhotoViewer.f9;
-                photoViewer.w(0, false);
+                Drawable[] drawableArr9 = PhotoViewer.f9;
+                Activity activity3 = photoViewer.E;
+                if (activity3 != null) {
+                    photoViewer.Z3 = false;
+                    photoViewer.Y3 = (byte) 1;
+                    if (photoViewer.X3 == -10) {
+                        photoViewer.X3 = activity3.getRequestedOrientation();
+                    }
+                    int rotation = ((WindowManager) photoViewer.E.getSystemService("window")).getDefaultDisplay().getRotation();
+                    Activity activity4 = photoViewer.E;
+                    if (rotation == 3) {
+                        activity4.setRequestedOrientation(8);
+                    } else {
+                        activity4.setRequestedOrientation(0);
+                    }
+                    photoViewer.t2(false, false);
+                    break;
+                }
                 break;
         }
     }

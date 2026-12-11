@@ -1,20 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class inf {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
-
-    public inf(jlf jlfVar) {
-        this.a = jlfVar.a;
-        this.b = jlfVar.b;
-        this.c = jlfVar.c;
-        this.d = jlfVar.d;
-        this.e = jlfVar.e;
-    }
+public abstract class inf {
 }

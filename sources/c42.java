@@ -1,55 +1,28 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c42 extends i4d {
-    public final /* synthetic */ byte x;
-    public final /* synthetic */ gf9 y;
+public final class c42 extends qa6 {
+    public final /* synthetic */ d42 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c42(uz0 uz0Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = uz0Var;
+    public c42(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
-    @Override // i4d
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        gf9 gf9Var = this.y;
-        switch (b) {
-            case 0:
-                vv2 vv2Var = ((d42) ((uz0) gf9Var).f).O;
-                if (vv2Var != null) {
-                    vv2Var.accept(obj);
-                    break;
-                }
-                break;
-            case 1:
-                ((i5d) gf9Var).d.F0(this, obj, i);
-                break;
-            default:
-                ((j5d) gf9Var).F.presentFragment(new dzb(obj, null, true));
-                break;
-        }
+    @Override // qa6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        o42 o42Var = (o42) this.r.V;
+        return gp9.f(8.0f, o42Var.L.getPaddingTop() - o42Var.d.T.c, k);
     }
 
-    @Override // i4d
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((i5d) this.y).d.G0(this, obj, i);
-            default:
-                return super.b(obj, i);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c42(gf9 gf9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = gf9Var;
+    @Override // qa6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

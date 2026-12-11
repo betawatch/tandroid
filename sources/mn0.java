@@ -1,18 +1,301 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn0 implements ab4, yi0 {
-    public final /* synthetic */ View a;
+public final class mn0 extends thc {
+    public fb f;
+    public final wt h;
+    public final tt n;
+    public xta r;
+    public xta s;
+    public String w;
+    public final fb e = new fb(null, this.currentAccount, new tz(this, 16));
+    public final HashSet x = new HashSet();
+    public final HashSet y = new HashSet();
 
-    @Override // ab4
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        this.a.invalidate();
+    public mn0(wt wtVar, tt ttVar) {
+        this.h = wtVar;
+        this.n = ttVar;
     }
 
-    @Override // ab4
-    public final void D(float f, int i) {
+    public static boolean l0(String str, String str2) {
+        if (str == null || str2 == null) {
+            return false;
+        }
+        String lowerCase = str.toLowerCase();
+        String lowerCase2 = str2.toLowerCase();
+        if (!lowerCase.startsWith(lowerCase2) && !gp9.t(" ", lowerCase2, lowerCase) && !gp9.t(".", lowerCase2, lowerCase)) {
+            String L3 = am.L3(lowerCase);
+            String L32 = am.L3(lowerCase2);
+            if (!L3.startsWith(L32) && !L3.contains(" ".concat(L32)) && !L3.contains(".".concat(L32))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // thc
+    public final void a0(ArrayList arrayList, rhc rhcVar) {
+        CharSequence charSequence;
+        TLRPC.MessageMedia messageMedia;
+        HashSet hashSet = this.y;
+        hashSet.clear();
+        boolean isEmpty = TextUtils.isEmpty(this.w);
+        fb fbVar = this.e;
+        if (isEmpty) {
+            ArrayList arrayList2 = fbVar.a;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                ca7 ca7Var = (ca7) obj;
+                String a = hb.a(ca7Var);
+                if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
+                    hashSet.add(a);
+                    int i2 = db.b;
+                    ggc L = ggc.L(db.class);
+                    L.A = 3;
+                    L.r = false;
+                    L.I = ca7Var;
+                    L.M(j0(ca7Var));
+                    arrayList.add(L);
+                }
+            }
+            charSequence = null;
+            if (!fbVar.f) {
+                arrayList.add(ggc.q(arrayList.size(), 32));
+                arrayList.add(ggc.q(arrayList.size(), 32));
+                arrayList.add(ggc.q(arrayList.size(), 32));
+            }
+        } else {
+            charSequence = null;
+            ArrayList arrayList3 = fbVar.a;
+            int size2 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList3.get(i3);
+                i3++;
+                ca7 ca7Var2 = (ca7) obj2;
+                String a2 = hb.a(ca7Var2);
+                if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
+                    hashSet.add(a2);
+                    String K0 = am.K0(a2, true);
+                    v6d b = qa4.c().b(K0);
+                    TLRPC.Message message = ca7Var2.k;
+                    TLRPC.WebPage webPage = (message == null || (messageMedia = message.media) == null) ? null : messageMedia.webpage;
+                    String str = (webPage == null || TextUtils.isEmpty(webPage.site_name)) ? (b == null || TextUtils.isEmpty(b.d)) ? null : b.d : webPage.site_name;
+                    String str2 = (webPage == null || TextUtils.isEmpty(webPage.title)) ? null : webPage.title;
+                    if (l0(K0, this.w) || l0(str, this.w) || l0(str2, this.w)) {
+                        String str3 = this.w;
+                        int i4 = db.b;
+                        ggc L2 = ggc.L(db.class);
+                        L2.A = 3;
+                        L2.r = false;
+                        L2.I = ca7Var2;
+                        L2.n = str3;
+                        L2.M(j0(ca7Var2));
+                        arrayList.add(L2);
+                    }
+                }
+            }
+            ArrayList arrayList4 = this.f.a;
+            int size3 = arrayList4.size();
+            int i5 = 0;
+            while (i5 < size3) {
+                Object obj3 = arrayList4.get(i5);
+                i5++;
+                ca7 ca7Var3 = (ca7) obj3;
+                String a3 = hb.a(ca7Var3);
+                if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
+                    hashSet.add(a3);
+                    String str4 = this.w;
+                    int i6 = db.b;
+                    ggc L3 = ggc.L(db.class);
+                    L3.A = 3;
+                    L3.r = false;
+                    L3.I = ca7Var3;
+                    L3.n = str4;
+                    L3.M(j0(ca7Var3));
+                    arrayList.add(L3);
+                }
+            }
+            if (!this.f.f) {
+                arrayList.add(ggc.q(arrayList.size(), 32));
+                arrayList.add(ggc.q(arrayList.size(), 32));
+                arrayList.add(ggc.q(arrayList.size(), 32));
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        arrayList.add(ggc.D(charSequence));
+    }
+
+    @Override // thc
+    public final void c0(ggc ggcVar, View view) {
+        if (ggcVar.I(db.class)) {
+            if (this.simpleActionBar.M()) {
+                h0(ggcVar, view);
+                return;
+            }
+            finishFragment();
+            this.n.a(hb.a((ca7) ggcVar.I));
+        }
+    }
+
+    @Override // thc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        hxb.h(jwb.a7, getResourceProvider(), createView);
+        this.a.y1();
+        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 8));
+        wta A = this.simpleActionBar.A();
+        this.s = A.b(R.id.menu_link, R.drawable.msg_message, null, null, am.M(54.0f), jh6.M0(2131754873, null));
+        A.c(R.id.menu_delete, R.drawable.msg_delete, am.M(54.0f), jh6.M0(2131751557, null));
+        wta D = this.simpleActionBar.D();
+        getResourceProvider();
+        xta a = D.a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new ln0(this);
+        this.r = a;
+        a.setSearchFieldHint(jh6.M0(2131745492, null));
+        this.r.setContentDescription(jh6.M0(2131745492, null));
+        this.a.j(new y(this, (byte) 6));
+        gbb gbbVar = new gbb(context, null, 1, null);
+        gbbVar.d.setText(jh6.M0(2131742396, null));
+        gbbVar.e.setVisibility(8);
+        gbbVar.e(false, false);
+        gbbVar.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(gbbVar, b1f.c(-1.0f, -1));
+        this.a.setEmptyView(gbbVar);
+        return this.fragmentView;
+    }
+
+    @Override // thc
+    public final boolean d0(ggc ggcVar, View view) {
+        if (!ggcVar.I(db.class)) {
+            return false;
+        }
+        h0(ggcVar, view);
+        return true;
+    }
+
+    public final void g0() {
+        this.simpleActionBar.L();
+        this.x.clear();
+        am.e0(this.a, new jn0((byte) 0));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ye9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(ggc ggcVar, View view) {
+        eb ebVar = (eb) view;
+        ca7 ca7Var = (ca7) ggcVar.I;
+        boolean j0 = j0(ca7Var);
+        HashSet hashSet = this.x;
+        if (j0) {
+            if (ca7Var != null) {
+                hashSet.remove(Integer.valueOf(ca7Var.f1()));
+            }
+            ebVar.setChecked(false);
+        } else {
+            if (ca7Var != null) {
+                hashSet.add(Integer.valueOf(ca7Var.f1()));
+            }
+            ebVar.setChecked(true);
+        }
+        this.simpleActionBar.Z(hashSet.size(), this.simpleActionBar.M());
+        boolean isEmpty = hashSet.isEmpty();
+        qta qtaVar = this.simpleActionBar;
+        if (isEmpty) {
+            qtaVar.L();
+        } else {
+            qtaVar.g0();
+        }
+        am.S3(this.s, hashSet.size() == 1, true);
+    }
+
+    public final void i0() {
+        HashSet hashSet = this.x;
+        if (hashSet.size() != 1) {
+            return;
+        }
+        long e = djc.h(this.currentAccount).e();
+        int intValue = ((Integer) hashSet.iterator().next()).intValue();
+        finishFragment();
+        wt wtVar = this.h;
+        if (wtVar != null) {
+            wtVar.run();
+        }
+        am.g3(new kn0(e, intValue, (byte) 0), 80L);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final boolean j0(ca7 ca7Var) {
+        if (ca7Var != null) {
+            return this.x.contains(Integer.valueOf(ca7Var.f1()));
+        }
+        return false;
+    }
+
+    public final /* synthetic */ void k0(HashSet hashSet) {
+        li7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, djc.h(this.currentAccount).e(), 0, true, 0);
+        this.e.b(new ArrayList(hashSet));
+        fb fbVar = this.f;
+        if (fbVar != null) {
+            fbVar.b(new ArrayList(hashSet));
+        }
+        this.x.clear();
+        this.simpleActionBar.L();
+        this.a.h3.O(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        qta qtaVar = this.simpleActionBar;
+        if (qtaVar == null || !qtaVar.M()) {
+            return super.onBackPressed(z);
+        }
+        if (!z) {
+            return false;
+        }
+        g0();
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e.a();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        this.e.c();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

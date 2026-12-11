@@ -1,116 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ode extends sic {
-    public final /* synthetic */ byte b;
+public final class ode extends pff {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ode(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // sic
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // sic
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
+    @Override // pff
+    public final void a(Exception exc) {
+        switch (this.a) {
             case 0:
-                if (!qde.h) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!qde.h) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return qde.n(j, obj);
-    }
-
-    @Override // sic
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                exc.printStackTrace();
                 break;
             default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                exc.printStackTrace();
                 break;
         }
-    }
-
-    @Override // sic
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-        }
-    }
-
-    @Override // sic
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!qde.h) {
-                    qde.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    qde.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!qde.h) {
-                    qde.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    qde.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // sic
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (qde.h) {
-                    if (qde.m(j, obj) == 0) {
-                    }
-                } else if (qde.n(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (qde.h) {
-                    if (qde.m(j, obj) == 0) {
-                    }
-                } else if (qde.n(j, obj) == 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // sic
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
     }
 }

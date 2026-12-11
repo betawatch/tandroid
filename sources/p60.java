@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class p60 implements sy7 {
+public final class p60 implements fy7 {
     public static final p60 a = new p60();
-    public static final ce4 b = ce4.c("logRequest");
+    public static final be4 b = be4.c("logRequest");
 
-    @Override // x54
+    @Override // v54
     public final void a(Object obj, Object obj2) {
-        ((ty7) obj2).a(b, ((g90) ((ji0) obj)).a);
+        ((gy7) obj2).a(b, ((g90) ((ki0) obj)).a);
     }
 }

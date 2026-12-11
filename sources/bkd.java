@@ -1,49 +1,166 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.os.Bundle;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class bkd implements eld {
-    public final byte a;
+public abstract class bkd extends scd {
+    public final /* synthetic */ byte b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bkd(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return eld.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bkd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                break;
+            default:
+                break;
         }
-        if (!(obj instanceof eld)) {
-            return false;
+    }
+
+    public abstract void T(us usVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(qid qidVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        rsd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    public abstract void c0(cjd cjdVar);
+
+    @Override // scd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Bundle bundle = (Bundle) ztd.a(parcel, Bundle.CREATOR);
+                    ztd.b(parcel);
+                    U(bundle);
+                    break;
+                }
+                break;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        ztd.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        us usVar = (us) ztd.a(parcel, us.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        ztd.b(parcel);
+                        T(usVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        ztd.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = ztd.a;
+                        parcel.readInt();
+                        ztd.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        ztd.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        ztd.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        ztd.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        ztd.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        ztd.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        ztd.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        ztd.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        qid qidVar = (qid) ztd.a(parcel, qid.CREATOR);
+                        ztd.b(parcel);
+                        Y(qidVar);
+                        break;
+                    case 13:
+                        cjd cjdVar = (cjd) ztd.a(parcel, cjd.CREATOR);
+                        ztd.b(parcel);
+                        c0(cjdVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        ztd.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        ztd.b(parcel);
+                        h0(readInt8);
+                        break;
+                }
+                break;
         }
-        eld eldVar = (eld) obj;
-        return this.a == eldVar.zza() && wkd.a.equals(eldVar.zzb());
+        return true;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (wkd.a.hashCode() ^ 2041407134);
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        rsd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + wkd.a + ')';
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
     }
 
-    @Override // eld
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // eld
-    public final wkd zzb() {
-        return wkd.a;
+    public void h0(int i) {
     }
 }

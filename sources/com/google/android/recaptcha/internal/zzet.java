@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-final class zzet extends lob implements tv4 {
+final class zzet extends hob implements rv4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ String zzc;
@@ -10,23 +10,23 @@ final class zzet extends lob implements tv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzet(zzfp zzfpVar, String str, long j, gz2 gz2Var) {
-        super(2, gz2Var);
+    public zzet(zzfp zzfpVar, String str, long j, dz2 dz2Var) {
+        super(2, dz2Var);
         this.zzb = zzfpVar;
         this.zzc = str;
         this.zzd = j;
     }
 
     @Override // yg0
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, gz2Var);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, dz2Var);
         zzetVar.zze = obj;
         return zzetVar;
     }
 
-    @Override // tv4
+    @Override // rv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzet) create((zzgr) obj, (gz2) obj2)).invokeSuspend(whc.a);
+        return ((zzet) create((zzgr) obj, (dz2) obj2)).invokeSuspend(mhc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0041, code lost:
@@ -48,10 +48,10 @@ final class zzet extends lob implements tv4 {
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zza;
-        c03 c03Var = c03.a;
+        zz2 zz2Var = zz2.a;
         try {
             if (i == 0) {
-                f7f.b(obj);
+                w6f.b(obj);
                 zzgrVar = (zzgr) this.zze;
                 zzq zzb = zzfp.zzb(this.zzb);
                 String str = this.zzc;
@@ -61,19 +61,19 @@ final class zzet extends lob implements tv4 {
                 obj = zzb.zzb(str, j, this);
             } else {
                 if (i != 1) {
-                    f7f.b(obj);
+                    w6f.b(obj);
                     return (zzxx) obj;
                 }
                 zzgrVar = (zzgr) this.zze;
-                f7f.b(obj);
+                w6f.b(obj);
             }
             this.zze = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
-        } catch (a1c e) {
-            throw new zzcg(zzce.zzb, zzcd.zzb, e.getMessage(), null, 8, null);
-        } catch (zzcg e2) {
-            throw e2;
+        } catch (zzcg e) {
+            throw e;
+        } catch (v0c e2) {
+            throw new zzcg(zzce.zzb, zzcd.zzb, e2.getMessage(), null, 8, null);
         } catch (Exception e3) {
             throw new zzcg(zzce.zzb, zzcd.zzaa, e3.getMessage(), null, 8, null);
         }

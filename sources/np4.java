@@ -1,40 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class np4 extends ArrayAdapter {
-    public final /* synthetic */ tp4 a;
+public final class np4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rp4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public np4(tp4 tp4Var, Context context) {
-        super(context, 0);
-        this.a = tp4Var;
+    public /* synthetic */ np4(rp4 rp4Var, byte b) {
+        this.a = b;
+        this.b = rp4Var;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        tp4 tp4Var = this.a;
-        sp4 sp4Var = tp4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = tp4Var.I.getWidth();
-        if (view != null) {
-            int i2 = sp4Var.b;
-            vp4.e(view, menuItem, sp4Var.e.Q.j != null);
-        } else {
-            vp4 vp4Var = sp4Var.e.Q;
-            Context context = sp4Var.d;
-            hp4 hp4Var = vp4.p;
-            view = vp4Var.b(context, menuItem, true, false, false);
-            int i3 = sp4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ru7.f(djc.t0).d(new wk4(this, (byte) 7));
+                break;
+            default:
+                ru7.f(djc.t0).d(new wk4(this, (byte) 8));
+                break;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

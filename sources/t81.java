@@ -5,46 +5,46 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class t81 extends xk8 {
-    public hf9 a;
+public final class t81 extends nk8 {
+    public ye9 a;
     public final /* synthetic */ g91 b;
 
     public t81(g91 g91Var) {
         this.b = g91Var;
     }
 
-    @Override // xk8, dl8
-    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ora oraVar;
-        hf9 listView = this.b.getListView();
+    @Override // nk8, uk8
+    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        hra hraVar;
+        ye9 listView = this.b.getListView();
         int i2 = 0;
         while (true) {
             if (i2 >= listView.getChildCount()) {
-                oraVar = null;
+                hraVar = null;
                 break;
             }
             View childAt = listView.getChildAt(i2);
-            if (RecyclerView.S(childAt) == i && (childAt instanceof ora)) {
-                oraVar = (ora) childAt;
+            if (RecyclerView.S(childAt) == i && (childAt instanceof hra)) {
+                hraVar = (hra) childAt;
                 break;
             }
             i2++;
         }
-        if (oraVar == null) {
+        if (hraVar == null) {
             return null;
         }
         int[] iArr = new int[2];
-        oraVar.getLocationInWindow(iArr);
-        el8 el8Var = new el8();
-        el8Var.b = iArr[0];
-        el8Var.c = iArr[1];
-        el8Var.d = this.a;
-        ImageReceiver imageReceiver = oraVar.c;
-        el8Var.a = imageReceiver;
-        el8Var.e = imageReceiver.p();
-        el8Var.k = oraVar.getScaleX();
-        return el8Var;
+        hraVar.getLocationInWindow(iArr);
+        vk8 vk8Var = new vk8();
+        vk8Var.b = iArr[0];
+        vk8Var.c = iArr[1];
+        vk8Var.d = this.a;
+        ImageReceiver imageReceiver = hraVar.c;
+        vk8Var.a = imageReceiver;
+        vk8Var.e = imageReceiver.p();
+        vk8Var.k = hraVar.getScaleX();
+        return vk8Var;
     }
 }

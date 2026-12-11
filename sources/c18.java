@@ -1,221 +1,453 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.content.Context;
 import android.text.TextUtils;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.time.DayOfWeek;
+import j$.time.format.TextStyle;
+import java.util.ArrayList;
+import java.util.Calendar;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes2.dex */
-public final class c18 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+public final class c18 extends e implements nu7 {
+    public whc a;
+    public tta b;
+    public boolean c;
+    public boolean d;
+    public ArrayList[] e;
+    public ArrayList[] f;
+    public String h;
+    public String n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c18(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
+    public c18() {
+        super(null);
+        this.e = null;
+        this.f = new ArrayList[]{new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()};
     }
 
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+    public static ArrayList[] d0(ArrayList arrayList) {
+        int i;
+        ArrayList[] arrayListArr = new ArrayList[7];
+        for (int i2 = 0; i2 < 7; i2++) {
+            arrayListArr[i2] = new ArrayList();
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = (TL_account.TL_businessWeeklyOpen) arrayList.get(i3);
+            int i4 = tL_businessWeeklyOpen.start_minute;
+            int i5 = i4 % 1440;
+            arrayListArr[(i4 / 1440) % 7].add(new b18(i5, (tL_businessWeeklyOpen.end_minute - i4) + i5));
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        int i6 = 0;
+        while (i6 < 7) {
+            int i7 = i6 * 1440;
+            int i8 = i6 + 1;
+            int i9 = i8 * 1440;
+            int i10 = i7;
+            for (int i11 = 0; i11 < arrayList.size(); i11++) {
+                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen2 = (TL_account.TL_businessWeeklyOpen) arrayList.get(i11);
+                if (tL_businessWeeklyOpen2.start_minute <= i10 && (i = tL_businessWeeklyOpen2.end_minute) >= i10) {
+                    i10 = i + 1;
+                }
+            }
+            if (i10 >= i9) {
+                int i12 = (i6 + 6) % 7;
+                if (!arrayListArr[i12].isEmpty() && ((b18) j10.g(1, arrayListArr[i12])).b >= 1440) {
+                    ((b18) j10.g(1, arrayListArr[i12])).b = 1439;
+                }
+                int min = Math.min((i10 - i7) - 1, 2879);
+                ArrayList arrayList2 = arrayListArr[(i6 + 8) % 7];
+                if (min >= 1440 && !arrayList2.isEmpty() && ((b18) arrayList2.get(0)).a < min - 1440) {
+                    min = ((b18) arrayList2.get(0)).a + 1439;
+                }
+                arrayListArr[i6].clear();
+                arrayListArr[i6].add(new b18(0, min));
+            } else {
+                int i13 = i8 % 7;
+                if (!arrayListArr[i6].isEmpty() && !arrayListArr[i13].isEmpty()) {
+                    b18 b18Var = (b18) j10.g(1, arrayListArr[i6]);
+                    b18 b18Var2 = (b18) arrayListArr[i13].get(0);
+                    int i14 = b18Var.b;
+                    if (i14 > 1440 && i14 - 1439 == b18Var2.a) {
+                        b18Var.b = 1439;
+                        b18Var2.a = 0;
+                    }
+                }
+            }
+            i6 = i8;
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
+        return arrayListArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
+    public static String e0(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return jh6.M0(2131752730, null);
+        }
+        if (g0(arrayList)) {
+            return jh6.M0(2131752729, null);
+        }
+        String str = "";
+        for (int i = 0; i < arrayList.size(); i++) {
+            b18 b18Var = (b18) arrayList.get(i);
+            if (i > 0) {
+                str = str.concat("\n");
+            }
+            str = str + b18.a(b18Var.a) + " - " + b18.a(b18Var.b);
+        }
+        return str;
+    }
+
+    public static boolean g0(ArrayList arrayList) {
+        if (arrayList == null || arrayList.isEmpty()) {
+            return false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            b18 b18Var = (b18) arrayList.get(i2);
+            if (i < b18Var.a) {
+                return false;
+            }
+            i = b18Var.b;
+        }
+        return i == 1439 || i == 1440;
+    }
+
+    public static String l0(int i, TLRPC.User user, TL_account.TL_businessWorkHours tL_businessWorkHours) {
+        if (tL_businessWorkHours == null) {
+            return null;
+        }
+        ArrayList[] d0 = d0(tL_businessWorkHours.weekly_open);
+        StringBuilder sb = new StringBuilder();
+        if (user != null) {
+            sb.append(jh6.a0(null, null, 2131752734, rjc.r(user)));
+            sb.append("\n");
+        }
+        for (int i2 = 0; i2 < 7; i2++) {
+            ArrayList arrayList = d0[i2];
+            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, jh6.D0().y);
+            sb.append(displayName.substring(0, 1).toUpperCase() + displayName.substring(1));
+            sb.append(": ");
+            if (g0(arrayList)) {
+                sb.append(jh6.M0(2131752716, null));
+            } else if (arrayList.isEmpty()) {
+                sb.append(jh6.M0(2131752720, null));
+            } else {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    if (i3 > 0) {
+                        sb.append(", ");
+                    }
+                    b18 b18Var = (b18) arrayList.get(i3);
+                    sb.append(b18.a(b18Var.a));
+                    sb.append(" - ");
+                    sb.append(b18.a(b18Var.b));
+                }
+            }
+            sb.append("\n");
+        }
+        TLRPC.TL_timezone a = f1c.b(i).a(tL_businessWorkHours.timezone_id);
+        if (((Calendar.getInstance().getTimeZone().getRawOffset() / 1000) - (a == null ? 0 : a.utc_offset)) / 60 != 0 && a != null) {
+            f1c.b(i);
+            sb.append(jh6.a0(null, null, 2131752735, f1c.e(a, true)));
+        }
+        return sb.toString();
+    }
+
+    public final void a0(int i) {
+        if ((this.f[i].isEmpty() ? null : (b18) j10.g(1, this.f[i])) != null) {
+            int i2 = (i + 6) % 7;
+            b18 b18Var = this.f[i2].isEmpty() ? null : (b18) j10.g(1, this.f[i2]);
+            if (b18Var == null || b18Var.b <= 1439) {
+                return;
+            }
+            b18Var.b = 1439;
+            if (b18Var.a >= 1439) {
+                this.f[i2].remove(b18Var);
+            }
+            View I1 = this.a.I1(i2);
+            if (I1 instanceof cw7) {
+                ((cw7) I1).setValue(e0(this.f[i2]));
+            } else {
+                this.a.h3.O(true);
+            }
+        }
+    }
+
+    public final void b0(boolean z) {
+        if (this.b == null) {
+            return;
+        }
+        this.b.a(f0(), z);
+    }
+
+    public final void c0(ArrayList arrayList) {
+        String M0 = jh6.M0(2131752739, null);
+        String M02 = jh6.M0(2131752724, null);
+        ggc ggcVar = new ggc(2);
+        ggcVar.m = M0;
+        ggcVar.p = M02;
+        ggcVar.k = R.raw.biz_clock;
+        arrayList.add(ggcVar);
+        ggc i = ggc.i(-1, jh6.M0(2131752704, null));
+        i.M(this.d);
+        arrayList.add(i);
+        arrayList.add(ggc.C(-100, null));
+        if (!this.d) {
+            return;
+        }
+        arrayList.add(ggc.v(jh6.M0(2131752739, null)));
+        int i2 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = this.f;
+            if (i2 >= arrayListArr.length) {
+                arrayList.add(ggc.C(-101, null));
+                arrayList.add(ggc.f(jh6.M0(2131752703, null), f1c.b(this.currentAccount).d(this.n, false), -2));
+                arrayList.add(ggc.C(-102, null));
+                return;
+            }
+            if (arrayListArr[i2] == null) {
+                arrayListArr[i2] = new ArrayList();
+            }
+            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, jh6.D0().y);
+            String str = displayName.substring(0, 1).toUpperCase() + displayName.substring(1);
+            String e0 = e0(this.f[i2]);
+            ggc ggcVar2 = new ggc(5);
+            ggcVar2.d = i2;
+            ggcVar2.m = str;
+            ggcVar2.n = e0;
+            ggcVar2.M(!this.f[i2].isEmpty());
+            arrayList.add(ggcVar2);
+            i2++;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(jh6.M0(2131752739, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new px5(this, (byte) 14));
+        this.b = this.simpleActionBar.C(1, jh6.M0(2131745602, null), null, null);
+        b0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        whc whcVar = new whc(this, new qx4((Object) this, (byte) 25), new cp6(this, (byte) 24), null);
+        this.a = whcVar;
+        whcVar.y1();
+        whc whcVar2 = this.a;
+        whcVar2.h3.r = false;
+        whcVar2.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, b1f.c(-1.0f, -1));
+        k0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // nu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        rhc rhcVar;
+        if (i == ru7.G0) {
+            k0();
+            return;
+        }
+        if (i == ru7.u3) {
+            if (this.e == null) {
+                this.n = f1c.b(this.currentAccount).c();
+            }
+            whc whcVar = this.a;
+            if (whcVar == null || (rhcVar = whcVar.h3) == null) {
+                return;
+            }
+            rhcVar.O(true);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006b, code lost:
+    
+        return true;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static c18 c(TL_wallet.walletTransaction wallettransaction) {
-        int i;
-        long j;
-        TL_wallet.nftItem nftitem;
-        if (wallettransaction == null) {
-            return null;
+    public final boolean f0() {
+        if ((this.e != null) != this.d || !TextUtils.equals(this.h, this.n)) {
+            return true;
         }
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
-            return null;
-        }
-        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
-            long j2 = wallettransaction.amount;
-            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
-            long abs = Math.abs(j2);
-            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
-                TL_stars.StarGift starGift = nftitem.gift;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    i = b18.h((TL_stars.TL_starGiftUnique) starGift);
-                    if (i > 0 || i >= 10000) {
-                        j = 0;
-                    } else {
-                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
-                        j = abs - wallettransaction.amount;
+        if (this.e != null && this.d) {
+            if (this.f == null) {
+                return true;
+            }
+            int i = 0;
+            loop0: while (true) {
+                ArrayList[] arrayListArr = this.e;
+                if (i >= arrayListArr.length) {
+                    break;
+                }
+                if (arrayListArr[i].size() != this.f[i].size()) {
+                    return true;
+                }
+                for (int i2 = 0; i2 < this.f[i].size(); i2++) {
+                    b18 b18Var = (b18) this.e[i].get(i2);
+                    b18 b18Var2 = (b18) this.f[i].get(i2);
+                    if (b18Var.a != b18Var2.a || b18Var.b != b18Var2.b) {
+                        break loop0;
                     }
-                    return new c18(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749487 : 2131749479);
+                }
+                i++;
+            }
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ye9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final /* synthetic */ void h0(View view, String str) {
+        f1c b = f1c.b(this.currentAccount);
+        this.n = str;
+        ((btb) view).w(b.d(str, false), true);
+        b0(true);
+    }
+
+    public final void i0(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            this.b.b(false);
+            m41.e0(tL_error);
+        } else {
+            if (tLObject instanceof TLRPC.TL_boolFalse) {
+                if (getParentActivity() != null) {
+                    this.b.b(false);
+                    gwb.x(null, 2131743453, m41.b0(this), null);
+                    return;
+                }
+                return;
+            }
+            if (this.isFinished || this.finishing) {
+                return;
+            }
+            finishFragment();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        if (this.b.y.f) {
+            return;
+        }
+        if (!f0()) {
+            finishFragment();
+            return;
+        }
+        this.b.b(true);
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+        ArrayList[] arrayListArr = this.f;
+        ArrayList arrayList = new ArrayList();
+        if (arrayListArr != null) {
+            for (int i = 0; i < arrayListArr.length; i++) {
+                if (arrayListArr[i] != null) {
+                    for (int i2 = 0; i2 < arrayListArr[i].size(); i2++) {
+                        b18 b18Var = (b18) arrayListArr[i].get(i2);
+                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = new TL_account.TL_businessWeeklyOpen();
+                        int i3 = i * 1440;
+                        tL_businessWeeklyOpen.start_minute = b18Var.a + i3;
+                        tL_businessWeeklyOpen.end_minute = i3 + b18Var.b;
+                        arrayList.add(tL_businessWeeklyOpen);
+                    }
                 }
             }
-            i = -1;
-            if (i > 0) {
+        }
+        if (this.d && !arrayList.isEmpty()) {
+            TL_account.TL_businessWorkHours tL_businessWorkHours = new TL_account.TL_businessWorkHours();
+            tL_businessWorkHours.timezone_id = this.n;
+            tL_businessWorkHours.weekly_open.addAll(arrayList);
+            updatebusinessworkhours.flags |= 1;
+            updatebusinessworkhours.business_work_hours = tL_businessWorkHours;
+            if (Y1 != null) {
+                Y1.flags2 |= 1;
+                Y1.business_work_hours = tL_businessWorkHours;
             }
-            j = 0;
-            return new c18(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749487 : 2131749479);
+        } else if (Y1 != null) {
+            Y1.flags2 &= -2;
+            Y1.business_work_hours = null;
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
-            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
-            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
-            long j3 = wallettransaction.amount;
-            if (!hasOldPrice) {
-                return new c18(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
-            }
-            c18 c18Var = new c18(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
-            c18Var.i = walletonchaingiftactionchangeprice.old_price;
-            return c18Var;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
-            return new c18(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
-            long j4 = wallettransaction.amount;
-            return new c18(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742604);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
-            boolean z = walletonchaingiftactionofferaccept.buyer;
-            long j5 = wallettransaction.amount;
-            if (z) {
-                return new c18(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749479);
-            }
-            return new c18(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749487);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
-            c18 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
-            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
-            return d;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
-            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
-        }
-        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
-            return null;
-        }
-        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
-        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
+        getConnectionsManager().sendRequest(updatebusinessworkhours, new z65(this, (byte) 17));
+        getMessagesStorage().m2(Y1, false);
     }
 
-    public static c18 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4 = wallettransaction.amount;
-        return new c18(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742604);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return y7b.b1(true, kh6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
+    public final void k0() {
+        rhc rhcVar;
+        if (this.c) {
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        if (Y1 == null) {
+            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TL_account.TL_businessWorkHours tL_businessWorkHours = Y1.business_work_hours;
+        boolean z = tL_businessWorkHours != null;
+        this.d = z;
+        if (!z) {
+            String c = f1c.b(this.currentAccount).c();
+            this.n = c;
+            this.h = c;
+            this.e = null;
+            this.f = new ArrayList[7];
+            int i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = this.f;
+                if (i >= arrayListArr.length) {
+                    break;
                 }
-                return f(2131742644, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
+                arrayListArr[i] = new ArrayList();
+                if (i >= 0 && i < 5) {
+                    this.f[i].add(new b18(0, 1439));
                 }
-                return f(2131742633, j2);
-            case 2:
-                return f(2131742643, Math.abs(j));
-            case 3:
-                return j2 != 0 ? f(2131742637, j2) : kh6.M0(2131742638, null);
-            case 4:
-                return kh6.M0(2131742636, null);
-            case 5:
-                return kh6.M0(2131742639, null);
-            case 6:
-                return kh6.M0(2131742642, null);
-            case 7:
-                return kh6.M0(2131742641, null);
-            case 8:
-                return kh6.M0(2131742640, null);
-            case 9:
-                return f(2131742635, j2);
-            default:
-                return "";
+                i++;
+            }
+        } else {
+            String str = tL_businessWorkHours.timezone_id;
+            this.n = str;
+            this.h = str;
+            this.e = d0(tL_businessWorkHours.weekly_open);
+            this.f = d0(Y1.business_work_hours.weekly_open);
         }
+        whc whcVar = this.a;
+        if (whcVar != null && (rhcVar = whcVar.h3) != null) {
+            rhcVar.O(true);
+        }
+        b0(false);
+        this.c = true;
     }
 
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return kh6.M0(2131742630, null);
-            case 1:
-                return kh6.M0(2131742627, null);
-            case 2:
-                return kh6.M0(2131742632, null);
-            case 3:
-                return kh6.M0(2131742629, null);
-            case 4:
-                return kh6.M0(2131742628, null);
-            case 5:
-                return kh6.M0(2131742639, null);
-            case 6:
-                return kh6.M0(2131742642, null);
-            case 7:
-                return kh6.M0(2131742641, null);
-            case 8:
-                return kh6.M0(2131742640, null);
-            case 9:
-                return kh6.M0(2131742631, null);
-            default:
-                return "";
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        f1c.b(this.currentAccount).g();
+        this.n = f1c.b(this.currentAccount).c();
+        getNotificationCenter().b(this, ru7.G0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, ru7.G0);
+        super.onFragmentDestroy();
+        j0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

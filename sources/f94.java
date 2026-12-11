@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
 public final class f94 {
-    public final /* synthetic */ l94 a;
+    public final ArrayList a;
+    public final nsa b;
+    public final int c;
+    public final long d;
 
-    public f94(l94 l94Var) {
-        this.a = l94Var;
-    }
-
-    public final void a() {
-        l94 l94Var = this.a;
-        if (!l94Var.M) {
-            if (l94Var.U) {
-                l94Var.T.getClass();
-            } else if (!l94Var.k0) {
-                return;
-            }
-        }
-        l94Var.h.h(2);
+    public f94(ArrayList arrayList, nsa nsaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = nsaVar;
+        this.c = i;
+        this.d = j;
     }
 }

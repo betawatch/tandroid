@@ -1,62 +1,57 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes3.dex */
-public final class p4a implements TextWatcher {
-    public final z20 a;
-    public final n7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public final class p4a extends gbb {
+    public final /* synthetic */ byte L;
+    public final /* synthetic */ hl3 M;
 
-    public p4a(n7 n7Var, z20 z20Var) {
-        this.a = z20Var;
-        this.b = n7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p4a(hl3 hl3Var, Activity activity, ao4 ao4Var, byte b) {
+        super(activity, ao4Var, 1, null);
+        this.L = b;
+        this.M = hl3Var;
     }
 
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            z20 z20Var = this.a;
-            if (z20Var.c()) {
-                if (z) {
-                    z20Var.i();
+    @Override // gbb, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        hl3 hl3Var = this.M;
+        switch (b) {
+            case 0:
+                if (hl3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
                 } else {
-                    z20Var.h();
+                    super.setVisibility(8);
+                    break;
                 }
-                this.d = z;
-            }
+            case 1:
+                if (hl3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (hl3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            default:
+                if (hl3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

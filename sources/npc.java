@@ -1,10 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+import android.view.View;
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class npc implements yz7 {
-    @Override // yz7
-    public final iy2 a(iy2 iy2Var) {
-        return iy2Var;
+public abstract class npc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
     }
 }

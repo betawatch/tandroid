@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class r2e implements sy7 {
-    public static final r2e a = new r2e();
+import java.util.Arrays;
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes.dex */
+public final class r2e {
+    public final l6f a;
+    public final Boolean b;
+    public final yaf c;
+
+    public /* synthetic */ r2e(r0e r0eVar) {
+        this.a = (l6f) r0eVar.b;
+        this.b = (Boolean) r0eVar.c;
+        this.c = (yaf) r0eVar.d;
     }
 
-    @Override // x54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof r2e)) {
+            return false;
+        }
+        r2e r2eVar = (r2e) obj;
+        return d4f.a(this.a, r2eVar.a) && d4f.a(this.b, r2eVar.b) && d4f.a(null, null) && d4f.a(this.c, r2eVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

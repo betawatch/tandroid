@@ -1,237 +1,190 @@
 // default package
 
-import android.net.Uri;
-import android.os.AsyncTask;
-import java.io.ByteArrayOutputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.UnknownHostException;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+import android.graphics.drawable.Drawable;
+import j$.util.Objects;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class is5 extends AsyncTask {
-    public final js5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final /* synthetic */ vs5 e;
+public final class is5 {
+    public final /* synthetic */ us5 A;
+    public Runnable b;
+    public boolean c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public d6a h;
+    public vs5 i;
+    public Object j;
+    public long k;
+    public byte l;
+    public int m;
+    public int n;
+    public int o;
+    public File p;
+    public File q;
+    public File r;
+    public hs5 s;
+    public ps5 t;
+    public js5 u;
+    public boolean a = true;
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public final ArrayList z = new ArrayList();
 
-    public is5(vs5 vs5Var, js5 js5Var) {
-        this.e = vs5Var;
-        this.a = js5Var;
-        this.d = Uri.parse(js5Var.i.g).getQueryParameter("s") != null;
+    public is5(us5 us5Var) {
+        this.A = us5Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00ba, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c4, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x00ef A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00e6 A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x011c A[Catch: all -> 0x011f, TRY_LEAVE, TryCatch #15 {all -> 0x011f, blocks: (B:87:0x0118, B:89:0x011c), top: B:86:0x0118 }] */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x012b A[Catch: Exception -> 0x012e, TRY_ENTER, TRY_LEAVE, TryCatch #1 {Exception -> 0x012e, blocks: (B:39:0x00ce, B:93:0x012b), top: B:2:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0121 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
-        HttpURLConnection httpURLConnection;
-        int read;
-        int responseCode;
-        String str = null;
-        try {
-            try {
-                HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(this.a.i.g.replace("athumb://", "https://")).openConnection();
-                this.c = httpURLConnection2;
-                httpURLConnection2.setConnectTimeout(5000);
-                this.c.setReadTimeout(5000);
-                this.c.connect();
-                try {
-                    HttpURLConnection httpURLConnection3 = this.c;
-                    if (httpURLConnection3 != null && (responseCode = httpURLConnection3.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
-                        this.b = false;
-                    }
-                } catch (Exception e) {
-                    mf4.g(e, false);
+    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
+        ArrayList arrayList = this.v;
+        int indexOf = arrayList.indexOf(imageReceiver);
+        ArrayList arrayList2 = this.w;
+        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
+            arrayList2.set(indexOf, Integer.valueOf(i2));
+            return;
+        }
+        arrayList.add(imageReceiver);
+        arrayList2.add(Integer.valueOf(i2));
+        this.x.add(str);
+        this.y.add(str2);
+        this.z.add(Integer.valueOf(i));
+        this.A.k.put(imageReceiver.A(i), this);
+    }
+
+    public final void b(ImageReceiver imageReceiver) {
+        ArrayList arrayList;
+        int i = this.m;
+        int i2 = 0;
+        while (true) {
+            int size = this.v.size();
+            arrayList = this.v;
+            if (i2 >= size) {
+                break;
+            }
+            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
+            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
+                this.v.remove(i2);
+                this.w.remove(i2);
+                this.x.remove(i2);
+                this.y.remove(i2);
+                i = ((Integer) this.z.remove(i2)).intValue();
+                if (imageReceiver2 != null) {
+                    this.A.k.remove(imageReceiver2.A(i));
                 }
-                InputStream inputStream2 = this.c.getInputStream();
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+                i2--;
+            }
+            i2++;
+        }
+        if (arrayList.isEmpty()) {
+            if (this.i != null && !this.A.w.containsKey(this.d)) {
+                vs5 vs5Var = this.i;
+                if (vs5Var.f != null) {
+                    gf4.H(this.o).e(null, null, null, this.i.f, this.g, null);
+                } else if (vs5Var.i != null) {
+                    gf4.H(this.o).g(this.i.i);
+                } else if (vs5Var.h != null) {
+                    gf4.H(this.o).e(null, this.i.h, null, null, null, null);
+                } else if (vs5Var.v != null) {
+                    gf4.H(this.o).e(null, null, this.i.v, null, null, null);
+                }
+            }
+            js5 js5Var = this.u;
+            if (js5Var != null) {
+                us5 us5Var = this.A;
+                if (i == 1) {
+                    us5Var.q.a(js5Var);
+                } else {
+                    ((fr3) us5Var.p.b).remove(js5Var);
+                    wy2 wy2Var = this.A.p;
+                    Runnable runnable = this.b;
+                    if (runnable == null) {
+                        wy2Var.getClass();
+                    } else {
+                        ((fr3) wy2Var.b).remove(runnable);
+                    }
+                }
+                js5 js5Var2 = this.u;
+                synchronized (js5Var2.b) {
                     try {
-                        byte[] bArr = new byte[32768];
-                        while (!isCancelled() && (read = inputStream2.read(bArr)) > 0) {
-                            byteArrayOutputStream2.write(bArr, 0, read);
+                        js5Var2.d = true;
+                        Thread thread = js5Var2.a;
+                        if (thread != null) {
+                            thread.interrupt();
                         }
-                        this.b = false;
-                        JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream2.toByteArray())).getJSONArray("results");
-                        if (jSONArray.length() > 0) {
-                            String string = jSONArray.getJSONObject(0).getString("artworkUrl100");
-                            if (this.d) {
-                                try {
-                                    HttpURLConnection httpURLConnection4 = this.c;
-                                    if (httpURLConnection4 != null) {
-                                        httpURLConnection4.disconnect();
-                                    }
-                                } catch (Throwable unused) {
-                                }
-                                if (inputStream2 != null) {
-                                    try {
-                                        inputStream2.close();
-                                    } catch (Throwable th) {
-                                        mf4.g(th, true);
-                                    }
-                                }
-                                try {
-                                    byteArrayOutputStream2.close();
-                                } catch (Exception unused2) {
-                                }
-                                return string;
-                            }
-                            str = string.replace("100x100", "600x600");
-                            try {
-                                HttpURLConnection httpURLConnection5 = this.c;
-                                if (httpURLConnection5 != null) {
-                                    httpURLConnection5.disconnect();
-                                }
-                            } catch (Throwable unused3) {
-                            }
-                        } else {
-                            try {
-                                HttpURLConnection httpURLConnection6 = this.c;
-                                if (httpURLConnection6 != null) {
-                                    httpURLConnection6.disconnect();
-                                }
-                            } catch (Throwable unused4) {
-                            }
-                        }
-                        try {
-                            inputStream2.close();
-                        } catch (Throwable th2) {
-                            mf4.g(th2, true);
-                        }
-                        byteArrayOutputStream2.close();
-                    } catch (Throwable th3) {
-                        inputStream = inputStream2;
-                        th = th3;
-                        byteArrayOutputStream = byteArrayOutputStream2;
-                        try {
-                            if (th instanceof SocketTimeoutException) {
-                                if (th instanceof UnknownHostException) {
-                                    this.b = false;
-                                } else if (th instanceof SocketException) {
-                                    if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                                        this.b = false;
-                                    }
-                                } else if (th instanceof FileNotFoundException) {
-                                    this.b = false;
-                                }
-                            } else if (a.r()) {
-                                this.b = false;
-                            }
-                            mf4.g(th, false);
-                            try {
-                                httpURLConnection = this.c;
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                            } catch (Throwable unused5) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th4) {
-                                    mf4.g(th4, true);
-                                }
-                            }
-                            if (byteArrayOutputStream != null) {
-                                return null;
-                            }
-                            byteArrayOutputStream.close();
-                            return str;
-                        } catch (Throwable th5) {
-                            try {
-                                HttpURLConnection httpURLConnection7 = this.c;
-                                if (httpURLConnection7 != null) {
-                                    httpURLConnection7.disconnect();
-                                }
-                            } catch (Throwable unused6) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th6) {
-                                    mf4.g(th6, true);
-                                }
-                            }
-                            if (byteArrayOutputStream == null) {
-                                throw th5;
-                            }
-                            try {
-                                byteArrayOutputStream.close();
-                                throw th5;
-                            } catch (Exception unused7) {
-                                throw th5;
-                            }
-                        }
+                    } catch (Exception unused) {
                     }
-                } catch (Throwable th7) {
-                    inputStream = inputStream2;
-                    th = th7;
-                    byteArrayOutputStream = null;
                 }
-            } catch (Exception unused8) {
-                return str;
+                this.u = null;
             }
-        } catch (Throwable th8) {
-            th = th8;
-            inputStream = null;
-            byteArrayOutputStream = null;
-            if (th instanceof SocketTimeoutException) {
+            ps5 ps5Var = this.t;
+            if (ps5Var != null) {
+                this.A.n.remove(ps5Var);
+                this.t.cancel(true);
+                this.t = null;
             }
-            mf4.g(th, false);
-            httpURLConnection = this.c;
-            if (httpURLConnection != null) {
+            hs5 hs5Var = this.s;
+            if (hs5Var != null) {
+                this.A.o.remove(hs5Var);
+                this.s.cancel(true);
+                this.s = null;
             }
-            if (inputStream != null) {
+            String str = this.e;
+            if (str != null) {
+                this.A.g.remove(str);
             }
-            if (byteArrayOutputStream != null) {
+            String str2 = this.e;
+            if (str2 != null) {
+                this.A.h.remove(str2);
+            }
+            String str3 = this.d;
+            if (str3 != null) {
+                this.A.i.remove(str3);
+                this.A.j.remove(us5.j(this.d));
             }
         }
-        return str;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onCancelled() {
-        this.e.s.b(new hs5(this, (byte) 0));
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        vs5 vs5Var = this.e;
-        dr3 dr3Var = vs5Var.s;
-        byte b = 1;
-        if (str != null) {
-            dr3Var.b(new ui5(this, str, (byte) 11));
-        } else if (this.b) {
-            dr3Var.b(new zr5(vs5Var, this.a.e, b));
+    public final void c(Drawable drawable, String str) {
+        is5 is5Var;
+        us5 us5Var;
+        ArrayList arrayList = this.w;
+        ArrayList arrayList2 = this.v;
+        if (drawable != null) {
+            is5Var = this;
+            am.f3(new v15((Object) is5Var, (Object) drawable, (Object) new ArrayList(arrayList2), (Object) new ArrayList(arrayList), (Object) str, (byte) 8));
+        } else {
+            is5Var = this;
         }
-        dr3Var.b(new hs5(this, b));
+        int i = 0;
+        while (true) {
+            int size = arrayList2.size();
+            us5Var = is5Var.A;
+            if (i >= size) {
+                break;
+            }
+            us5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(is5Var.m));
+            i++;
+        }
+        arrayList2.clear();
+        arrayList.clear();
+        String str2 = is5Var.e;
+        if (str2 != null) {
+            us5Var.g.remove(str2);
+        }
+        String str3 = is5Var.e;
+        if (str3 != null) {
+            us5Var.h.remove(str3);
+        }
+        String str4 = is5Var.d;
+        if (str4 != null) {
+            us5Var.i.remove(str4);
+            us5Var.j.remove(us5.j(is5Var.d));
+        }
     }
 }

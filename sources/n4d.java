@@ -1,16 +1,9 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.RectF;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
-/* loaded from: classes.dex */
-public final class n4d {
-    public final RectF a;
-    public final Matrix b;
-
-    public n4d(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
-    }
+/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* loaded from: classes2.dex */
+public interface n4d {
+    void E(Canvas canvas, b4d b4dVar);
 }
